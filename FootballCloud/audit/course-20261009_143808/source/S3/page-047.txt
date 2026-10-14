@@ -1,0 +1,17 @@
+• Cloud Service Engineering is one of the discipline elective courses for undergraduate
+  students majoring in softwre engineer.
+The main target of this course is to clarify the knowledge and skills required for developing service
+computing software on cloud computing platforms.
+This course is focus on the basic concepts of cloud service engineering, SOA design patterns and
+methods, programming language basics, basic technical specifications, engineering design methods
+and implementation techniques, as well as the full lifecycle development and implementation for cloud
+service engineering.
+The teaching contents are mainly covered by the following aspects: Introduce the concepts, design
+methods, and strategies related to SaaS, PaaS, IaaS, as well as the relevant technologies for SOA design
+and implementation; Guide the configuration and establishment of a development environment and
+platform for cloud service engineering based on mainstream software architecture, and design,
+develop, code, compile, configure, and deploy SaaS and PaaS service components.
+The difficulties of teaching contents are described as followings: SOA software implementation
+methodology, SOA service component design, cloud service engineering technical specifications, and
+the design and implementation of distributed software architecture for cloud service platforms (SaaS,
+PaaS, IaaS).

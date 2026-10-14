@@ -1,0 +1,49 @@
+{
+  "observed_at": "2026-10-09T17:39:39.065764+08:00",
+  "excluded_content_read": false,
+  "source_modified": false,
+  "config_modified": false,
+  "formal_database_modified": false,
+  "services_started_or_stopped": false,
+  "new_build_class_comparison": "assigned B, C does not duplicate",
+  "evidence_index_rows": 32,
+  "mapped_candidate_requirements": {
+    "C-STACK-01": [
+      "REQ-STACK-001"
+    ],
+    "C-STACK-02": [
+      "REQ-LAB-020"
+    ],
+    "C-STACK-03": [
+      "REQ-STACK-007"
+    ],
+    "C-STACK-04": [
+      "REQ-STACK-002"
+    ],
+    "C-STACK-05": [
+      "REQ-STACK-003"
+    ],
+    "C-STACK-06": [
+      "REQ-STACK-005"
+    ],
+    "C-STACK-07": [
+      "REQ-STACK-004",
+      "REQ-LAB-011",
+      "REQ-LAB-014"
+    ],
+    "C-STACK-08": [
+      "REQ-LAB-023",
+      "REQ-LAB-026"
+    ],
+    "C-STACK-09": [
+      "REQ-STACK-008"
+    ],
+    "C-STACK-10": [
+      "REQ-ARCH-002",
+      "REQ-ARCH-003"
+    ],
+    "C-DEPLOY-01": [],
+    "C-DELIVERY-01": [],
+    "C-DATABASE-01": []
+  }
+}

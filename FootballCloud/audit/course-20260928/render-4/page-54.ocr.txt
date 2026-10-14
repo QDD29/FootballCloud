@@ -1,0 +1,9 @@
+saas 层 技 术
+Portal 扌 支 爿 ： lBM/Microsoft/OracIe/BEA PortaI Server, PortIet
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+到 We b Tier 技 术 ： TomCat, IIS, Java Servlet/Bean, ASP/VBScript, P H P
+到 CIient Tier 技 术 ： HTML/XHTML/HTML5, CSS/CSS3/ Bootstrap, XML/JSON,
+JavaScript/ jQuery/E4X, HTML/XML DOM, AJAX, DHTML, Java Applet
+到 软 件 组 装 线 技 术 ： MAVEN, G 汗 ，

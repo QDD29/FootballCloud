@@ -1,0 +1,16 @@
+   PaaS 服务器集群
+
+
+n PaaS 层：基础软件服务池，提供基础软件服务，包括
+   ü各种基础性的中间件服务器服务： Web 服务中间件服务： TOMCAT9.0，MAVEN，ANT，GIT，
+    Wildfly10.0(JBOSS)，Weblogic(可选), .Net Framework(可选), …….
+
+
+   ü开发环境与平台服务：JDK1.8，MyEclipse 2017, Visual Studio 2013/2015/2017/2019(可选
+    ), ………
+
+
+   ü数据库及管理服务： MySQL56，SQLyog，SQL Server(可选),Navicat(可选), ………
+
+
+   ü网络配置与管理服务： 专线网关，NAT网关，VPN网关，路由表, ………

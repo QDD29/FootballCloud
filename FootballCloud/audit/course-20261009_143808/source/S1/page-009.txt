@@ -1,0 +1,20 @@
+      实验一              实验二              实验三              实验四              实验五
+
+
+                                                   1     使用
+1     使用                                           PowerDesigner设计  1 远程访问  PaaS组件
+PowerDesigner绘图  1     使用         1 创建Web 项目，运     PaaS层开发环境与平      的远程接口。
+模拟云服务总体开发        PowerDesigner设计  用                台。               2 使用JNDI连接数据
+和应用环境。           云服务工程实施方案        CloudServiceFactory2  在     PaaS  库。
+2 搭建PaaS中间件环                      设计模式编写SaaS层      Application中创建
+境。               。                用户页面。            PaaS组件。          3 使用JPA机制操作数
+3 搭建J2EE PaaS集成  2 SaaS Web编程基本   2 可选（创新）：AI      3 PaaS组件API的设计   据库。
+开发环境与平台          技术。即前端用户门        辅助编程             与定义。             4 综合集成。
+                 户的设计与开发。                          4 PaaS组件API的实现   5 可选（创新）：    AI
+4 可选（创新）：   AI                                     。                辅助编程内容集成
+辅助编程环境                                             5 PaaS组件的本地/远
+                                                   程接口开放。
+
+
+
+                                云服务场景               课程大作业

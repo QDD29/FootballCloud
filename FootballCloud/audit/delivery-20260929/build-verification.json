@@ -1,0 +1,9 @@
+{
+  "tests": 44,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "reports": 15,
+  "builtAt": "2026-09-29T21:32:07+08:00",
+  "healthToday": "8088 connection refused; no services started/stopped during packaging"
+}

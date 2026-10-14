@@ -1,0 +1,17 @@
+JDK 1 · 8 环 境 安 装 及 配 置
+囗 DownIoad java_ee sdk-6u2-jdk-windows.exe from SUN
+囗 lnstall java_ee sdk-6u2-jdk-windows.exe
+-- Javac
+-- JVM (Java 虚 拟 机 》
+- Javaw
+-- javadoc
+Configuration for the Environment Of JDK 1 · 8
+1 JAVA_HOME c:\Program FiIes\Java\jdk1.8.O_341
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+2 CLASSPATH .;c:\Program FiIes\Java\jdk1.8.O_341\Iib\dt.jar; c:\Program
+FiIes\Java\jdk1.8.O_341\Iib\tooIs.jar;
+3 PATH: %JAVA_HOME%\bin

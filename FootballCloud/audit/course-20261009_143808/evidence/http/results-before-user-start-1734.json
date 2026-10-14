@@ -1,0 +1,100 @@
+[
+  {
+    "name": "tomcat-root",
+    "time": "2026-10-09T17:34:51.042344+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "wildfly-root",
+    "time": "2026-10-09T17:34:53.127520+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "portal",
+    "time": "2026-10-09T17:34:55.173802+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "health",
+    "time": "2026-10-09T17:34:57.205618+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/health",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "navigation",
+    "time": "2026-10-09T17:34:59.230045+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/navigation",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "me-anonymous",
+    "time": "2026-10-09T17:35:01.263401+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/me",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "admin-anonymous",
+    "time": "2026-10-09T17:35:03.296365+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/admin/users",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "release",
+    "time": "2026-10-09T17:35:05.312631+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/releases/active",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "competitions",
+    "time": "2026-10-09T17:35:07.346866+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/competitions",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "players",
+    "time": "2026-10-09T17:35:09.378986+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/players?limit=3",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "teams",
+    "time": "2026-10-09T17:35:11.397192+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/teams?limit=3",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "matches",
+    "time": "2026-10-09T17:35:13.429382+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/matches?limit=3",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "snapshots",
+    "time": "2026-10-09T17:35:15.470074+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/game/snapshots",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  },
+  {
+    "name": "scenarios-anonymous",
+    "time": "2026-10-09T17:35:17.488559+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/scenarios",
+    "error": "URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))"
+  }
+]

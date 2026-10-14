@@ -1,0 +1,190 @@
+[
+  {
+    "system_id": "REAL:PL:PLAYER:232356",
+    "name": "Jenson Jones",
+    "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_232356.webp",
+    "sha256": "b45e23d011b79557c42a80b1acff7543e8b9fc4029d18ae698483f35a4cc4b2f",
+    "manifest_sha_matches": true,
+    "source_bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\root-sources\\jenson-new-contract-dom.json",
+        "sha256": "0ac3e5af8ed66f1ecd17b2cc383bff7ab488fb94c29d3612de9efe6cb686cbfd",
+        "title": null,
+        "asset": "https://images.gc.safcservices.com/fit-in/2400x2400/4f6af220-7548-11f1-9535-1bcb74e7019f.webp",
+        "snippet": "{\n  \"images\": [\n    {\n      \"alt\": \"JENSON JONES SIGNS NEW CONTRACT\",\n      \"src\": \"https://images.gc.safcservices.com/fit-in/2400x2400/4f6af220-7548-11f1-9535-1bcb74e7019f.webp\",\n      \"srcset\": \"https://images.gc.safcservices.com/fit-in/2400x2400/4f6af220-7548-11f1-9535-1bcb74e7019f.webp\"\n    }\n  ],\n  \"text\": \"SAFC.COM\\n\\nTICKETS\\",
+        "method": "B independently read actual saved source/DOM locally"
+      }
+    ],
+    "visual_review": {
+      "method": "B actual individual full original tools.view_image on2026-10-09",
+      "quality": "pass_original",
+      "notes": "Single Sunderland signing player seated in white shirt; full brown hair with broad upper margin, large clear face and neck. Official July2026 contract DOM exact named alt and UUID."
+    },
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "source_evidence_from_collector": [
+      "Parent actualofficialSunderland DOM root-sources/jenson-new-contract-dom.json headingJensonnewcontract1July2026, namedfull-backU21->firstteam PL232356, exactimageALT/currentSrcbinding."
+    ],
+    "source_status": "verified_source_photo_binding",
+    "final_status": "verified_original_candidate",
+    "independent_stable_source_identity": {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-232356.html",
+      "sha256": "c1492a179a866117cfaa0c088774d557ac454ecfeb8ba9b7cfbd96263c0deb14",
+      "title": "Jenson Jones Sunderland U21 Defender, Profile & Stats | Premier League",
+      "exact_data_player_id_present": true,
+      "source_namespace": "PremierLeague",
+      "source_id": "232356",
+      "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+    }
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:499173",
+    "name": "Harrison Dudziak",
+    "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_499173.jpg",
+    "sha256": "0dd953643d0e91b7c162c8001c393f95d9123093fe3ef96cec245c5b12b13da5",
+    "manifest_sha_matches": true,
+    "source_bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\harrison-dudziak-observed.json",
+        "sha256": "f44179a07c287596761ba8bcc373a1c89692fd7788bea0631f9fbe141af77a2c",
+        "title": null,
+        "asset": "https://arsenalyouth.wordpress.com/wp-content/uploads/2025/12/img_6350.jpg?w=1024",
+        "snippet": "19yearold firstloan, scholarship2022 pro2024, matcheslocalPL499173Arsenal\",\n  \"linked_official_url\": \"https://www.arsenal.com/news/harrison-dudziak-joins-braintree-town-loan\",\n  \"actual_image_link\": \"https://arsenalyouth.wordpress.com/wp-content/uploads/2025/12/img_6350.jpg?w=1024\",\n  \"actual_visual\": \"Aview_image1024x880 loneArsenalplayer fullheadneck, GettyImages/DavidPrice watermarkunchanged\",\n  \"system_id\": \"REAL:PL:PLAYER:499173\",\n  \"local_o",
+        "method": "B independently read actual saved source/DOM locally"
+      }
+    ],
+    "visual_review": {
+      "method": "B actual individual full original tools.view_image on2026-10-09",
+      "quality": "pass_original",
+      "notes": "Single Arsenal dark-blue jacket close portrait; whole damp brown hair and neck, clear large face. Getty Images / David Price watermark is retained in original; no editing or removal performed."
+    },
+    "attribution": "Getty Images / David Price via Jeorge Bird Arsenal Youth; original watermark retained; no reuse license asserted.",
+    "source_evidence_from_collector": [
+      "JeorgeBird namedloanreport21December2025 ArsenalU21HarrisonDudziak19toBraintree, exactarticlemainimg; linkedofficialArsenal /news/harrison-dudziak-joins-braintree-town-loan forconfirmation. LocalPL499173namesArsenalHarrison distinctproviderIDs."
+    ],
+    "source_status": "verified_source_photo_binding",
+    "final_status": "verified_original_candidate",
+    "independent_stable_source_identity": {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-499173.html",
+      "sha256": "3d9e06f1703c28641370bb064b536069b888f0b4606765b622471026e2136846",
+      "title": "Harrison Dudziak Arsenal Midfielder, Profile & Stats | Premier League",
+      "exact_data_player_id_present": true,
+      "source_namespace": "PremierLeague",
+      "source_id": "499173",
+      "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+    }
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:514515",
+    "name": "Michael Laffey",
+    "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_514515.jpg",
+    "sha256": "3e0836b9117a67ee22b03e3bc936bd66ea2c2aae8d6bbb365c554d1c4ca7a4aa",
+    "manifest_sha_matches": true,
+    "source_bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-michael-laffey.html",
+        "sha256": "5807690a6fcc0af92e68b37c57cd18ee578641c01f4a578e2f049be469d2d63e",
+        "title": "Michael Laffey  - Academy - Liverpool FC",
+        "asset": "https://images.ctfassets.net/rm6ms1yxue4m/2JNY0TgOtqcUIyq20cE4u1/cb1f7933629f5ea01ac6eb6348574c7b/michael-laffey-liverpool-fc-131025.jpg",
+        "snippet": "\\\":\\\"ProfileBiographyEntries\\\",\\\"block\\\":[{\\\"__typename\\\":\\\"Image\\\",\\\"id\\\":\\\"43LKJrocS4LrC6T2l3mvD4\\\",\\\"attribution\\\":\\\"$undefined\\\",\\\"caption\\\":\\\"$undefined\\\",\\\"width\\\":1024,\\\"height\\\":715,\\\"url\\\":\\\"https://images.ctfassets.net/rm6ms1yxue4m/2JNY0TgOtqcUIyq20cE4u1/cb1f7933629f5ea01ac6eb6348574c7b/michael-laffey-liverpool-fc-131025.jpg\\\",\\\"alt\\\":\\\"Michael Laffey image - 13/10/25\\\",\\\"fit\\\":\\\"fill\\\",\\\"focalPoint\\\":{\\\"x\\\":395,\\\"y\\\":69},\\\"focus\\\":\\\"to",
+        "method": "B independently read actual saved source/DOM locally"
+      }
+    ],
+    "visual_review": {
+      "method": "B actual individual full original tools.view_image on2026-10-09",
+      "quality": "pass_original",
+      "notes": "Replacement Liverpool red jersey number94 player alone; whole brown hair with about30px top margin, face native about150px and neck complete. Prior clipped hero explicitly superseded and hold resolved for this new hash."
+    },
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "source_evidence_from_collector": [
+      "Official individuallynamedAcademyMichaelLaffeypage published alternative namedphoto exactfilename131025.jpg. PL514515 current source; croppedhero retained."
+    ],
+    "source_status": "verified_source_photo_binding",
+    "final_status": "verified_original_candidate",
+    "source_read_observation": "Official saved Liverpool profile title Michael Laffey - Academy - Liverpool FC, Image JSON actual alt Michael Laffey image - 13/10/25, exactURL1024x715. Explicit alt independently read; filename alone not used as sole identity evidence.",
+    "independent_stable_source_identity": {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-514515.html",
+      "sha256": "f852fc15e567a612c8ec48ffecdf56847817c852f76d2e47e15ef8d958c96142",
+      "title": "Michael Laffey Liverpool U21 Midfielder, Profile & Stats | Premier League",
+      "exact_data_player_id_present": true,
+      "source_namespace": "PremierLeague",
+      "source_id": "514515",
+      "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+    }
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:530121",
+    "name": "Zain Silcott-Duberry",
+    "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_530121.jpg",
+    "sha256": "a413a99f81c1f07bda68023b0e58a208d18f92d5c2b418ed4989e9dc00d34c88",
+    "manifest_sha_matches": true,
+    "source_bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\zain-olympiacos.html",
+        "sha256": "51dae5304d2f8981f35922ae7fa8c96a41d9be26460d9193576b22c44e0f5ccf",
+        "title": "O Ζέιν Σίλκοτ - Ντιούμπερι στον Ολυμπιακό - ΟΛΥΜΠΙΑΚΟΣ - Olympiacos.org",
+        "asset": "https://www.olympiacos.org/wp-content/uploads/2025/09/10/BK5I6681.jpg",
+        "snippet": "\" />\n\t<meta property=\"article:published_time\" content=\"2025-09-10T09:00:31+00:00\" />\n\t<meta property=\"article:modified_time\" content=\"2025-09-10T09:02:17+00:00\" />\n\t<meta property=\"og:image\" content=\"https://www.olympiacos.org/wp-content/uploads/2025/09/10/BK5I6681.jpg\" />\n\t<meta property=\"og:image:width\" content=\"2048\" />\n\t<meta property=\"og:image:height\" content=\"1325\" />\n\t<meta name=\"twitter:card\" content=\"summary_large_image\" />\n\t<meta name=\"",
+        "method": "B independently read actual saved source/DOM locally"
+      }
+    ],
+    "visual_review": {
+      "method": "B actual individual full original tools.view_image on2026-10-09",
+      "quality": "pass_original",
+      "notes": "Single Olympiacos red-white jersey seated signing; whole curly black hair with broad upper margin, clear front face and neck, no other subject."
+    },
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "source_evidence_from_collector": [
+      "Official Olympiacos10September2025 signing individually namesZain, Englishattacker born9July2005 fromBournemouth January2025Chelsea, exactimgalt Greek namedheadline and bodyDOB match PL530121. Saved A/pages/zain-olympiacos.html."
+    ],
+    "source_status": "verified_source_photo_binding",
+    "final_status": "verified_original_candidate",
+    "source_read_observation": "B actually read Greek official headline O Ζέιν Σίλκοτ – Ντιούμπερι στον Ολυμπιακό and paragraph: English attacking midfielder born9July2005, arrived fromBournemouth, which had signed him January2025 fromChelsea; individually named image BK5I6681.jpg matches retained source. Greek full-name transliteration, DOB and transfer history corroborate imported Bournemouth player; numerical IDs not compared.",
+    "independent_stable_source_identity": {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-530121.html",
+      "sha256": "5cb8b27663effc8e32ca2bd8148c0211364e7f05c713a759e48fcf592dc66998",
+      "title": "Zain Silcott-Duberry Rochdale Forward, Profile & Stats | Premier League",
+      "exact_data_player_id_present": true,
+      "source_namespace": "PremierLeague",
+      "source_id": "530121",
+      "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+    }
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:571087",
+    "name": "Jaydon Jones",
+    "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_571087.png",
+    "sha256": "944d76156ec5f3c54127e12f3848223f5c1efaa949693fdb9f991f408ca75085",
+    "manifest_sha_matches": true,
+    "source_bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\jaydon-jones-observed.json",
+        "sha256": "a0f8b95bceb1594d7e30a2c6e893f5c8f87a2ece3152feec6ee36f7c933a02f3",
+        "title": null,
+        "asset": "https://cdn-img.zerozero.pt/img/jogadores/new/09/37/1070937_jaydon_jones_20251121161205.png",
+        "snippet": " Jones :: 2026/2027 - England - Player Profile & Stats\",\n  \"date_of_birth\": \"2006-11-03\",\n  \"team\": \"Sunderland\",\n  \"position\": \"Midfielder\",\n  \"profile_person_id\": \"1070937\",\n  \"actual_image_link\": \"https://cdn-img.zerozero.pt/img/jogadores/new/09/37/1070937_jaydon_jones_20251121161205.png\",\n  \"official_corroboration\": \"Sunderland7July2025 JaydonJones firstprofessionalcontract. ActualwebclickedWikipedia officialreference observesURL /news/2025/j",
+        "method": "B independently read actual saved source/DOM locally"
+      }
+    ],
+    "visual_review": {
+      "method": "B actual individual full original tools.view_image on2026-10-09",
+      "quality": "pass_original",
+      "notes": "Single Sunderland red-white standard portrait grey background; full brown hair with about10px top margin, smiling face and neck complete. 500square native with slight softness but far above tiny action references."
+    },
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "source_evidence_from_collector": [
+      "Parent exact namedPlaymakerStats1070937 Sunderland index; official7July2025 Jaydonfirstprofessionalcontract; PL571087 separate from providerID; distinguishHarrisonJonesbrother and JensonJones, DOBconfirmation pending.",
+      "Actualweb PlaymakerStats1070937?edicao_id=222000 explicitly JaydonJones DOB2006-11-03 England, Sunderlandmidfielder; localPL571087 officialcachedpage namesJaydon; 7July2025firstprocontract, notHarrison/Jenson."
+    ],
+    "source_status": "verified_source_photo_binding",
+    "final_status": "verified_original_candidate",
+    "independent_stable_source_identity": {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-571087.html",
+      "sha256": "176ef59aa0d01edbd95f4fc3baf9fb7c0b406a433b8563685c00a74f16e04410",
+      "title": "Jaydon Jones Sunderland U21 Midfielder, Profile & Stats | Premier League",
+      "exact_data_player_id_present": true,
+      "source_namespace": "PremierLeague",
+      "source_id": "571087",
+      "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+    }
+  }
+]

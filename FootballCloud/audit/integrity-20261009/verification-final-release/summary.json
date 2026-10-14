@@ -1,0 +1,22 @@
+{
+  "observedUtc": "2026-10-09T06:23:12.132682+00:00",
+  "input": "final-release",
+  "real": 884,
+  "ability": 546,
+  "missingReal": 0,
+  "missingAbility": 0,
+  "uniqueAssets": 913,
+  "newPortraitRecords": 136,
+  "generatedPortraitRecords": 2,
+  "failedAssets": 0,
+  "sameNamespaceDuplicateHashes": [],
+  "failures": [],
+  "contactsGenerated": true,
+  "contactsVisualReview": "passed",
+  "reviewedTeamCount": 20,
+  "reviewedContactPages": 43,
+  "teamReviewReports": [
+    "portraits_a/final-team-review.json",
+    "portraits_b/final-team-review.json"
+  ]
+}

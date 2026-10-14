@@ -1,0 +1,17 @@
+WCF 的 机 制
+。 客 户 端 与 服 务 的 交 互 机 制
+客 户 端 与 服 务
+Clien
+Proxy
+ndpoint
+客 户 进 程
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+您 的 潜 力 ． 我 们 的 动 力
+软 还 中 国 》 有 公 司
+Serv ℃ e
+Endpoint
+Service 1
+Endpoint
+主 机 进 程

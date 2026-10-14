@@ -1,0 +1,53 @@
+软件设计的多维建模
+Multi-Dimensional Modeling for Software Design Engineering
+软件体系架构建模（
+ 
+Modeling for Software 
+Architecture
+）
+设计可以追溯到对特定领域模型、计算环境、性能标准和数据
+/
+信息实体等的理解。
+A design 
+can be 
+traced to understanding of domain-specific model
+, computing 
+environment, performance criteria and 
+data/information 
+entity etc.
+  
+作为构建软件体系结构的技术基础，本单元将介绍设计
+技术：
+ 
+  
+ 
+As the foundations of techniques for 
+architecting software 
+architecture
+，
+this unit will cover the 
+design 
+techniques : 
+绩效参考架构
+Performance 
+Reference 
+Architecture
+业务参考架构
+Business 
+Reference 
+Architecture
+技术参考架构
+Technical 
+Reference 
+Architecture
+组件参考架构
+Component Reference 
+Architecture
+数据参考架构
+Data/Information Reference 
+Architecture
+软件体系架构的表示技术
+Representation 
+Techniques of Software 
+Architecture
+[NOTES]

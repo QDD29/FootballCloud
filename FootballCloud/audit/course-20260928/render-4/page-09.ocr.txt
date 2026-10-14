@@ -1,0 +1,19 @@
+教 学 目 标
+Learrmng C)DJeCtIVes
+· 描 述 软 亻 牛 体 系 架 构 的 基 本 技 术
+Describe the Fundamental Technique Framework of SA
+· 研 讨 业 务 建 模 的 方 法 和 过 程
+Discuss the Approaches & Procedures tO Business Modeling
+· 技 术 参 考 架 构 和 业 务 参 考 架 构 的 需 求 分 析 和 设 计 实 践
+Practices on Requirement Acquisition, Design of TRA and P RA
+· 描 述 软 亻 牛 体 系 架 构 的 表 示 原 贝 刂
+Describe the Representation PrincipIe Of Softwa re Architecture
+· 描 述 多 层 机 制 下 不 同 类 型 的 软 件 体 系 架 构
+Describe the Different Types Of SA at MuIti-LeveI Mechanism
+· 软 亻 牛 体 系 架 构 建 模 的 方 法 论
+Methodology, Approaches on Modeling SA
+· 描 述 软 件 体 系 架 构 的 C RC 方 法
+Describe the CRC Approach for SA
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY

@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-09",
+  "method": "B actually viewed contact-increment-2.jpg via tools.view_image and all five individual full originals; current file same deterministic regeneration.",
+  "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\contact-increment-2.jpg",
+  "sha256": "32e1044017a5123286444c1fb13c626cce6977d7fce22e63b18b0bcf0dfff857",
+  "findings": {
+    "232356": "Single Sunderland signing player seated in white shirt; full brown hair with broad upper margin, large clear face and neck. Official July2026 contract DOM exact named alt and UUID.",
+    "499173": "Single Arsenal dark-blue jacket close portrait; whole damp brown hair and neck, clear large face. Getty Images / David Price watermark is retained in original; no editing or removal performed.",
+    "514515": "Replacement Liverpool red jersey number94 player alone; whole brown hair with about30px top margin, face native about150px and neck complete. Prior clipped hero explicitly superseded and hold resolved for this new hash.",
+    "530121": "Single Olympiacos red-white jersey seated signing; whole curly black hair with broad upper margin, clear front face and neck, no other subject.",
+    "571087": "Single Sunderland red-white standard portrait grey background; full brown hair with about10px top margin, smiling face and neck complete. 500square native with slight softness but far above tiny action references."
+  }
+}

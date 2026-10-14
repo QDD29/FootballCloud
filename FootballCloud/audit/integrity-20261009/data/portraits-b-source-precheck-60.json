@@ -1,0 +1,229 @@
+{
+  "observedUtc": "2026-10-09T03:15:40.022840+00:00",
+  "manifestSha256": "c74b0f867cdf8403c2d7c51c872b2b360e3a2816e1171233c0a29d1880ca7d54",
+  "count": 5,
+  "items": [
+    {
+      "index": 1,
+      "system_id": "REAL:PL:PLAYER:589117",
+      "name": "Murray Campbell",
+      "profileUrl": "https://www.thenpl.co.uk/articles/warrington-rylands-sign-young-burnley-defender",
+      "imageUrl": "https://www.thenpl.co.uk/img/murray-campbell-16081d19-79d9-45d6-baca-96bdc3a471d7.jpg?variant=detail_s&fit=contain&format=png",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p589117-0d0107a5dd.jpg",
+      "actualSha256": "0d0107a5ddb8b92f6c9bf69ab100115541ef58611e7c57069fbf6353f05c7723",
+      "manifestSha256": "0d0107a5ddb8b92f6c9bf69ab100115541ef58611e7c57069fbf6353f05c7723",
+      "hashMatches": true,
+      "rawSize": [
+        972,
+        546
+      ],
+      "manifestSize": [
+        972,
+        546
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-60-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589117-club.html",
+          "sha256": "6e1130387f5b212640de0c2778ebed4d8c3134e01c97d5d4282a4a6ff7312986",
+          "title": "Warrington Rylands sign young Burnley defender",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "\" href=\"/Flexo-Bold.woff2\" as=\"font\" type=\"font/woff2\" crossorigin />\n    <link rel=\"preload\" as=\"image\" href=\"https://www.thenpl.co.uk/img/murray-campbell-16081d19-79d9-45d6-baca-96bdc3a471d7.jpg?variant=detail_s&fit=contain\" fetchpriority=\"high\" imagesrcset=\"https://www.thenpl.co.uk/img/murray-campbell-16081d19-79d9-45d6-baca-96bdc3a471d7.jpg?variant=detail_xs&fit=contain",
+            "pbell-16081d19-79d9-45d6-baca-96bdc3a471d7.jpg?variant=detail_s&fit=contain\" fetchpriority=\"high\" imagesrcset=\"https://www.thenpl.co.uk/img/murray-campbell-16081d19-79d9-45d6-baca-96bdc3a471d7.jpg?variant=detail_xs&fit=contain 400w, https://www.thenpl.co.uk/img/murray-campbell-16081d19-79d9-45d6-baca-96bdc3a471d7.jpg?variant=detail_s&fit=contain 972w, https://www.thenpl.co."
+          ],
+          "nameTokensFound": [
+            "Murray",
+            "Campbell"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589117-pl.html",
+          "sha256": "5e4400e2589f79ba2e1eea1882df527a1ab339aba4b9b37bce9867cc93a76ae4",
+          "title": "Murray Campbell Burnley U21 Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Murray",
+            "Campbell"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589117-public.html",
+          "sha256": "042479437eb3d596bb25999781b68fc2702e3651f1d0b1968c8bb3b2c0e94dc6",
+          "title": "Murray Campbell",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Murray",
+            "Campbell"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "system_id": "REAL:PL:PLAYER:601956",
+      "name": "Saheed Olagunju",
+      "profileUrl": "https://www.chelseafc.com/en/news/article/saheed-olagunju-departs-on-permanent-transfer",
+      "imageUrl": "https://res.cloudinary.com/chelsea-production/image/upload/v1/editorial/news/2024/08/30/Saheed_Olagunju",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p601956-d7711024a4.jpg",
+      "actualSha256": "d7711024a4565e7e62388993e4a2fb1e6f070e910b56f6e4920ba1e8f3e788fd",
+      "manifestSha256": "d7711024a4565e7e62388993e4a2fb1e6f070e910b56f6e4920ba1e8f3e788fd",
+      "hashMatches": true,
+      "rawSize": [
+        3618,
+        2412
+      ],
+      "manifestSize": [
+        3618,
+        2412
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-60-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\601956-club.html",
+          "sha256": "990f151768bf8b7d65308914f7f198c10e73f9c6d613419dfb758ee27e6c1883",
+          "title": "Saheed Olagunju departs on permanent transfer  | News | Official Site | Chelsea Football Club",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "eta property=\"og:image\" content=\"https://res.cloudinary.com/chelsea-production/image/upload/c_fit,h_630,w_1200/v1/editorial/news/2024/08/30/Saheed_Olagunju\" />\n\n<meta property=\"og:type\" content=\"article\" />\n\n<meta property=\"og:url\" content=\"https://www.chelseafc.com/en/news/article/saheed-olagunju-departs-on-permanent-transfer\" />\n\n\n",
+            "ta name=\"twitter:image\" content=\"https://res.cloudinary.com/chelsea-production/image/upload/c_fit,h_630,w_1200/v1/editorial/news/2024/08/30/Saheed_Olagunju\"/>\n\n    <meta name=\"twitter:image:alt\" content=\"editorial/news/2024/08/30/Saheed_Olagunju\"/>\n\n\n\n\n\n    <meta http-equiv=\"content-language\" content=\"en-gb\"/>\n\n\n\n\n\n\n\n     \n\n<script>\n"
+          ],
+          "nameTokensFound": [
+            "Saheed",
+            "Olagunju"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "system_id": "REAL:PL:PLAYER:618027",
+      "name": "TJ Carroll",
+      "profileUrl": "https://www.avfc.co.uk/teams/u21/theodorecarroll",
+      "imageUrl": "https://images.gc.avfcservices.co.uk/fit-in/2400x1350/9b52d8f0-ac5d-11f1-8c65-91934b47dba4.webp",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p618027-a3e5ec4141.webp",
+      "actualSha256": "a3e5ec41411b1d8efcefe19b6fea2a36b23fc979ff3b7a93ed45b66bdd9e80b8",
+      "manifestSha256": "a3e5ec41411b1d8efcefe19b6fea2a36b23fc979ff3b7a93ed45b66bdd9e80b8",
+      "hashMatches": true,
+      "rawSize": [
+        1350,
+        1350
+      ],
+      "manifestSize": [
+        1350,
+        1350
+      ],
+      "exifOrientation": null,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-new-60-1.jpg",
+      "localPages": []
+    },
+    {
+      "index": 4,
+      "system_id": "REAL:PL:PLAYER:645618",
+      "name": "Bradley Burrowes",
+      "profileUrl": "https://www.avfc.co.uk/teams",
+      "imageUrl": "https://images.gc.avfcservices.co.uk/fit-in/2400x2400/d73e4bf0-adc6-11f1-9c6f-0527f590e562.png",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p645618-d9d9394580.webp",
+      "actualSha256": "d9d939458025750b832838208da96296de097ba36f3cd0ec2feb35bd8f77f2e8",
+      "manifestSha256": "d9d939458025750b832838208da96296de097ba36f3cd0ec2feb35bd8f77f2e8",
+      "hashMatches": true,
+      "rawSize": [
+        2400,
+        2397
+      ],
+      "manifestSize": [
+        2400,
+        2397
+      ],
+      "exifOrientation": null,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-new-60-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\645618-pl.html",
+          "sha256": "0d307441957325eff7a8e25c3738edcb904113fd68c72d57af07725d8fd14ec4",
+          "title": "Bradley Burrowes Aston Villa U21 Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Bradley",
+            "Burrowes"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\645618-wiki.html",
+          "sha256": "b91c0a8563485cfb68128c476aecc545067c5dfaf174bbf9fb5c843678b58979",
+          "title": "Bradley Burrowes - Wikipedia",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Bradley",
+            "Burrowes"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-fulham.html",
+          "sha256": "cc60f1f51e58b95a556918b3fd61b5fd01d4bf208962c45572684a5902edf93b",
+          "title": "Fulham FC - UNDER 21s",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Bradley"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "system_id": "REAL:PL:PLAYER:658013",
+      "name": "Charlie Stevens",
+      "profileUrl": "https://pooletownfc.co.uk/player/charlie-stevens/",
+      "imageUrl": "https://media.touchlinefc.co.uk/pooletown/2025/04/07135041/929A0453-e1744906440740.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p658013-c4f5fa1f88.jpg",
+      "actualSha256": "c4f5fa1f88463e01a142290c7408e015097cd9b5eed9310fe1e2325a06ecd1d3",
+      "manifestSha256": "c4f5fa1f88463e01a142290c7408e015097cd9b5eed9310fe1e2325a06ecd1d3",
+      "hashMatches": true,
+      "rawSize": [
+        1853,
+        2328
+      ],
+      "manifestSize": [
+        1853,
+        2328
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-60-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\658013-pl.html",
+          "sha256": "471174881e4ac59005fea10625ff0217446af4b5a660e8b80c545699becac467",
+          "title": "Charlie Stevens Bournemouth U21 Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Charlie",
+            "Stevens"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-fulham.html",
+          "sha256": "cc60f1f51e58b95a556918b3fd61b5fd01d4bf208962c45572684a5902edf93b",
+          "title": "Fulham FC - UNDER 21s",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Charlie"
+          ]
+        }
+      ]
+    }
+  ]
+}

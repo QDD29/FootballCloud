@@ -1,0 +1,46 @@
+{
+  "observed_at": "2026-10-09T17:51:53.5371215+08:00",
+  "context": "用户确认此前忘记启动，现已自行启动；只读观察，不改服务",
+  "processes": [
+    {
+      "Name": "mysqld.exe",
+      "ProcessId": 28088,
+      "ExecutablePath": "D:\\FootballCloudRuntime\\mysql-5.7.44-recovered-20261005\\bin\\mysqld.exe",
+      "CommandLine": "\"D:\\FootballCloudRuntime\\mysql-5.7.44-recovered-20261005\\bin\\mysqld.exe\" --defaults-file=\"D:\\FootballCloudRuntime\\mysql-5.7.44-recovered-20261005\\my.ini\""
+    },
+    {
+      "Name": "java.exe",
+      "ProcessId": 27644,
+      "ExecutablePath": "C:\\Users\\19148\\Desktop\\云服务器\\runtime\\jdk8u504-b01\\bin\\java.exe",
+      "CommandLine": "\"C:\\Users\\19148\\Desktop\\云服务器\\runtime\\jdk8u504-b01\\bin\\java.exe\" -Xms256m -Xmx1536m -Dfile.encoding=UTF-8 -Dfootball.real.directory=\"D:\\云服务工程项目\\足球云数据\\英超2025-26真实数据\" -Dfootball.game.zip=\"D:\\云服务工程项目\\球员球队联赛资源数据\\FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip\" -Djboss.server.base.dir=\"D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\" -Dfootball.uploads=\"D:\\云服务工程项目\\FootballCloud\\.runtime\\uploads\" -Djboss.home.dir=\"C:\\Users\\19148\\Desktop\\云服务器\\runtime\\wildfly-10.0.0.Final\" -Dfootball.real.zip=\"D:\\云服务工程项目\\足球云数据\\英超2025-26真实数据.zip\" -Dfootball.staging=\"D:\\云服务工程项目\\FootballCloud\\.runtime\\staging\" -Djava.net.preferIPv4Stack=\"true\" -Djboss.bind.address=\"127.0.0.1\" -Dfootball.bootstrap.passwordFile=\"D:\\云服务工程项目\\FootballCloud\\.local\\admin-password.txt\" -Djboss.bind.address.management=\"127.0.0.1\" -jar \"C:\\Users\\19148\\Desktop\\云服务器\\runtime\\wildfly-10.0.0.Final\\jboss-modules.jar\" -mp \"C:\\Users\\19148\\Desktop\\云服务器\\runtime\\wildfly-10.0.0.Final\\modules\" org.jboss.as.standalone -c standalone.xml"
+    },
+    {
+      "Name": "java.exe",
+      "ProcessId": 9628,
+      "ExecutablePath": "C:\\Users\\19148\\Desktop\\云服务器\\runtime\\jdk8u504-b01\\bin\\java.exe",
+      "CommandLine": "\"C:\\Users\\19148\\Desktop\\云服务器\\runtime\\jdk8u504-b01\\bin\\java.exe\" -Xms128m -Xmx512m -Dfile.encoding=UTF-8 -Dcatalina.home=\"C:\\Users\\19148\\Desktop\\云服务器\\runtime\\apache-tomcat-9.0.24\" -Dcatalina.base=\"D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\" -Djava.io.tmpdir=\"D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\temp\" -Dfootball.client.config=\"D:\\云服务工程项目\\FootballCloud\\.local\\portal.properties\" -cp \"C:\\Users\\19148\\Desktop\\云服务器\\runtime\\apache-tomcat-9.0.24\\bin\\bootstrap.jar;C:\\Users\\19148\\Desktop\\云服务器\\runtime\\apache-tomcat-9.0.24\\bin\\tomcat-juli.jar\" org.apache.catalina.startup.Bootstrap start"
+    }
+  ],
+  "ports": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 9990,
+      "OwningProcess": 27644
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 8088,
+      "OwningProcess": 9628
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 8080,
+      "OwningProcess": 27644
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 3306,
+      "OwningProcess": 28088
+    }
+  ]
+}

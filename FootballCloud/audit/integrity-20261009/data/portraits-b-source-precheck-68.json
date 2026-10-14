@@ -1,0 +1,53 @@
+{
+  "observedUtc": "2026-10-09T06:05:18.729797+00:00",
+  "manifestSha256": "73bd54c9fce78a30a795bfaea3f71fb205fd268987dd7608553d64e2da7bc8fd",
+  "count": 1,
+  "items": [
+    {
+      "index": 1,
+      "system_id": "REAL:PL:PLAYER:678552",
+      "name": "Malcom DaCosta",
+      "profileUrl": "https://x.com/afcb_academy/status/2037179760527188000",
+      "imageUrl": "https://pbs.twimg.com/media/HEWD3qZXYAAaTE4.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p678552-250e3c370a.jpg",
+      "actualSha256": "250e3c370accef1b8ce874e12cea3482390873ae56347b3433e95715fd52fc4a",
+      "manifestSha256": "250e3c370accef1b8ce874e12cea3482390873ae56347b3433e95715fd52fc4a",
+      "hashMatches": true,
+      "rawSize": [
+        1200,
+        1200
+      ],
+      "manifestSize": [
+        1200,
+        1200
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-68-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\678552-pl.html",
+          "sha256": "e2e1e1b82296ab4b5dff9b2e75d43dfce0440a2b9ab0dfdc0473f15ec05a7e3e",
+          "title": "Malcom DaCosta Bournemouth U21 Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Malcom",
+            "DaCosta"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\678552-wave14-0.html",
+          "sha256": "ad6dc5c83d23d3eb6dc814102436ddbf4c44dd039db626b0d3ef65bb3462619c",
+          "title": "¿Quién es Malcom Dacosta? La joya del Bournemouth que sorprendió en la convocatoria de Ecuador | Fútbol | Deportes | El Universo",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Malcom",
+            "DaCosta"
+          ]
+        }
+      ]
+    }
+  ]
+}

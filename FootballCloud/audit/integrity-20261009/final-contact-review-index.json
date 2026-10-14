@@ -1,0 +1,260 @@
+[
+  {
+    "team": 1,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\1-1.jpg",
+    "sha256": "f7275ca8832ce3aef0fef07e27ace81a5f7adb4f705bdab1192f8e00db73546b",
+    "reviewer": "a"
+  },
+  {
+    "team": 1,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\1-2.jpg",
+    "sha256": "56d8d97732b2c513facb7dff7cb7713d0eacead53f22193b543cacb37fd490f5",
+    "reviewer": "a"
+  },
+  {
+    "team": 2,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\2-1.jpg",
+    "sha256": "0b60b568c210faa71dfb858cc3fd2961a5f44ed10ce72a01c731697ee61caf37",
+    "reviewer": "a"
+  },
+  {
+    "team": 2,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\2-2.jpg",
+    "sha256": "cb37214cee43ea96545c636f7f2d19f130e5dc1040ec6272a7bf1ac6e55be872",
+    "reviewer": "a"
+  },
+  {
+    "team": 3,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\3-1.jpg",
+    "sha256": "3d62877c67f7736b2039f736b830e37263df7027d6505a01ae08cd9eb914998d",
+    "reviewer": "a"
+  },
+  {
+    "team": 3,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\3-2.jpg",
+    "sha256": "d14d206d804b434297cdd47719305f02e2c15cdaa0a48c48af1c74f0cd0f22e8",
+    "reviewer": "a"
+  },
+  {
+    "team": 4,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\4-1.jpg",
+    "sha256": "495000955913d3e9a545bb524963e6b6a632ce7441dc09e5e1c0e333924c3afe",
+    "reviewer": "a"
+  },
+  {
+    "team": 4,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\4-2.jpg",
+    "sha256": "5b80285ed419d065bd6ac8183d7c69b313a110b361cb9d1cd34bc79a36c61961",
+    "reviewer": "a"
+  },
+  {
+    "team": 6,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\6-1.jpg",
+    "sha256": "d552518b5de23ebb7d50af72c47ff9adacb9badcf26b8f8d4df92d67db2f3ccf",
+    "reviewer": "a"
+  },
+  {
+    "team": 6,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\6-2.jpg",
+    "sha256": "9e542d6368f12a79cd9ddc21451cd52b52c51c0331459422e0ed67a0c4ad07b4",
+    "reviewer": "a"
+  },
+  {
+    "team": 6,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\6-3.jpg",
+    "sha256": "99365d1b0cf212a2f39c3a4e46ee125b18aef2ee488fc146b3d1adfa077846e8",
+    "reviewer": "a"
+  },
+  {
+    "team": 7,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\7-1.jpg",
+    "sha256": "b44d1391b85b073fa7f562855afaf7ce3f6705e0baa35dbf5611760434ac004b",
+    "reviewer": "a"
+  },
+  {
+    "team": 7,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\7-2.jpg",
+    "sha256": "18f9a2b355a2d847417d3962247d4a6b665d9c78866100190abb276698c4dbed",
+    "reviewer": "a"
+  },
+  {
+    "team": 7,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\7-3.jpg",
+    "sha256": "654401a0d5235ecc803ab9fe5cf7304b3263ef77ab1102ac7eff98393df29b09",
+    "reviewer": "a"
+  },
+  {
+    "team": 8,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\8-1.jpg",
+    "sha256": "b442fb7c3d5228d2f89e8709bd7dbd8feca5ac80c80565c333d0d5bf5232f15e",
+    "reviewer": "a"
+  },
+  {
+    "team": 8,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\8-2.jpg",
+    "sha256": "5391be750af139f4b553d9341bf7025aab5500f2900ebb739d114e0495f442b1",
+    "reviewer": "a"
+  },
+  {
+    "team": 11,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\11-1.jpg",
+    "sha256": "4773d97bcb38d924e8faf68ad0f57a86547d00c5de89cae891ff5b82fe5f049c",
+    "reviewer": "a"
+  },
+  {
+    "team": 11,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\11-2.jpg",
+    "sha256": "63267e724cf689caa2b95920f097b88b96df732fe001f4e10191e86c79255a02",
+    "reviewer": "a"
+  },
+  {
+    "team": 14,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\14-1.jpg",
+    "sha256": "b5c045269c521aa652297081de3ebd53080275e9d864d0eb9a1e8ddf64e7379a",
+    "reviewer": "a"
+  },
+  {
+    "team": 14,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\14-2.jpg",
+    "sha256": "df1c2f747041b62ecc08b8c9cb82537fe080e6233fff69350e08e3439baea803",
+    "reviewer": "a"
+  },
+  {
+    "team": 17,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\17-1.jpg",
+    "sha256": "43bb63e9d97a834921e416f77c9c95314475762b0ad9094c5f54c5b2598ef969",
+    "reviewer": "a"
+  },
+  {
+    "team": 17,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\17-2.jpg",
+    "sha256": "d5d4dd4c4cc55487380ed2937c1de619ba0994a75b5f637e0794a26da7e3e8f1",
+    "reviewer": "a"
+  },
+  {
+    "team": 21,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\21-1.jpg",
+    "sha256": "095dcc068fa13e1669587dada8c71af186a79412739815cab3b2de8f31d41378",
+    "reviewer": "b"
+  },
+  {
+    "team": 21,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\21-2.jpg",
+    "sha256": "a4dddf085cc99b4d1e0d9f2aa2412afcfd274207133220caae35bf61b34cd99b",
+    "reviewer": "b"
+  },
+  {
+    "team": 31,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\31-1.jpg",
+    "sha256": "62b5c935c25083e49dc28f51c1cb1510c40e380ceaf92c482ee8effb61402e93",
+    "reviewer": "b"
+  },
+  {
+    "team": 31,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\31-2.jpg",
+    "sha256": "32a53c929555dba7a9383a339ebfad0fc84a1cbbfc8edb17fd8e821595fefa1e",
+    "reviewer": "b"
+  },
+  {
+    "team": 36,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\36-1.jpg",
+    "sha256": "643d6d83bee4e9d58bb73423c1bde5599693c5c893216697f6ec5db268ff3610",
+    "reviewer": "b"
+  },
+  {
+    "team": 36,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\36-2.jpg",
+    "sha256": "b9784107584434db2cc194b0c4faf4b51df4e7f8b857ff1ba098614bb7893249",
+    "reviewer": "b"
+  },
+  {
+    "team": 39,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\39-1.jpg",
+    "sha256": "b7e3c9446b91b86749f51309229e49107d2e559defc17cb23799be2389043030",
+    "reviewer": "b"
+  },
+  {
+    "team": 39,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\39-2.jpg",
+    "sha256": "692bff7e137d9cfadf0229d50ce87b8970d5d008c1193d90f58be2145eac27e9",
+    "reviewer": "b"
+  },
+  {
+    "team": 43,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\43-1.jpg",
+    "sha256": "dbc2b7c3598ac3750e370500151f581e55858648bca961bd1666bc9c0f7f4460",
+    "reviewer": "b"
+  },
+  {
+    "team": 43,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\43-2.jpg",
+    "sha256": "00a77cf273d6968f87e4dcbb727b35ccd46b0bcb7568b288df42999f2b2f6f72",
+    "reviewer": "b"
+  },
+  {
+    "team": 54,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\54-1.jpg",
+    "sha256": "85f305ca3d6e6d755938ae5df37ba435a08034603b7eaa62a49ddcc8e34e9533",
+    "reviewer": "b"
+  },
+  {
+    "team": 54,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\54-2.jpg",
+    "sha256": "f407b4257ae02e47253ffb300d2f337e72aff3f593985db00fe9bd186ceedc98",
+    "reviewer": "b"
+  },
+  {
+    "team": 56,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\56-1.jpg",
+    "sha256": "9628654beff8178ca5d1e562b4189064b68d4ef8da5b035b82f7fcf817ec6ad7",
+    "reviewer": "b"
+  },
+  {
+    "team": 56,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\56-2.jpg",
+    "sha256": "f991056fb7fe3c3acbe2164dab1deed5ed30f20e9565eeb937334a2f3d03329f",
+    "reviewer": "b"
+  },
+  {
+    "team": 56,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\56-3.jpg",
+    "sha256": "ea90777f660c546d8da34e538833731107526d345b5a0f8f35e8c5b021d36e22",
+    "reviewer": "b"
+  },
+  {
+    "team": 90,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\90-1.jpg",
+    "sha256": "6fe9d282b040f74af7391bc39655a9be9500136e88123c59df77dd05c2b6be33",
+    "reviewer": "b"
+  },
+  {
+    "team": 90,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\90-2.jpg",
+    "sha256": "cc40bf0e31b0a126261df93b7c1d74f744aa4dac6026daf299fa525eda8e41eb",
+    "reviewer": "b"
+  },
+  {
+    "team": 91,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\91-1.jpg",
+    "sha256": "77d6fe6f8fcf27cf4f72b0800a40370f4db2382f18e6c1998831cfa81d8f2587",
+    "reviewer": "b"
+  },
+  {
+    "team": 91,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\91-2.jpg",
+    "sha256": "949bae55e0ece5b8281acd29d1a2ca4529704f29716a2bcc2da03dbd8adcc3b6",
+    "reviewer": "b"
+  },
+  {
+    "team": 94,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\94-1.jpg",
+    "sha256": "032f7dd9ecff1ba50f95e0c237138a7df068bf68562f343b763abe273671e8df",
+    "reviewer": "b"
+  },
+  {
+    "team": 94,
+    "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\94-2.jpg",
+    "sha256": "6f53fb6c3170f6d933f5178d7ef9262022ab8af6e891f9d1d0bfebee29de2bdb",
+    "reviewer": "b"
+  }
+]

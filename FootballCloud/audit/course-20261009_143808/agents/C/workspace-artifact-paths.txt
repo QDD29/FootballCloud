@@ -1,0 +1,41 @@
+D:\云服务工程项目\英超图片资源_样例提取.zip
+D:\云服务工程项目\球员球队联赛资源数据\fc界面.zip
+D:\云服务工程项目\球员球队联赛资源数据\FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip
+D:\云服务工程项目\交付包\FootballCloud_完整项目与说明_20260929.zip.sha256
+D:\云服务工程项目\交付包\FootballCloud_完整项目与说明_20260929.zip
+D:\云服务工程项目\交付包\FootballCloud_完整项目与说明_20260929.verification.json
+D:\云服务工程项目\老师下发的参考资料和作业\学号_姓名_班级一Cloud Service Enginee (1).doc
+D:\云服务工程项目\老师下发的参考资料和作业\C1云服务工程概述与基础20260917 (1).pdf
+D:\云服务工程项目\老师下发的参考资料和作业\C0云服务工程概述（Overview）20260910.pdf
+D:\云服务工程项目\老师下发的参考资料和作业\1 云计算平台和环境的搭建、配置、与部署机制20260924 (1).pdf
+D:\云服务工程项目\足球云数据\英超2025-26真实数据.zip
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\README.md
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\PROMPTS.md
+D:\云服务工程项目\进度记录归档\20261009_082358\FootballCloud\design\MATERIAL_MOTION_HANDOFF.md
+D:\云服务工程项目\FootballCloud\design\MATERIAL_MOTION_HANDOFF.md
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\concept-04\team.png
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\concept-04\match.png
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\concept-04\home.png
+D:\云服务工程项目\FootballCloud\design\liquid-glass-v1\PROMPTS.md
+D:\云服务工程项目\FootballCloud\design\liquid-glass-v1\03-transfer.png
+D:\云服务工程项目\FootballCloud\design\liquid-glass-v1\02-player.png
+D:\云服务工程项目\FootballCloud\design\liquid-glass-v1\01-home.png
+D:\云服务工程项目\FootballCloud\design\FRONTEND_DESIGN_SYSTEM_20261009.md
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\concept-03\team.png
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\concept-03\match.png
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\concept-03\home.png
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\concept-01\team.png
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\concept-01\match.png
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\concept-01\home.png
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\concept-02\team.png
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\concept-02\match.png
+D:\云服务工程项目\FootballCloud\design\ui-concepts-round-01\concept-02\home.png
+D:\云服务工程项目\FootballCloud\design\premier-glass-fusion-v1\README.md
+D:\云服务工程项目\FootballCloud\design\premier-glass-fusion-v1\04-team.png
+D:\云服务工程项目\FootballCloud\design\premier-glass-fusion-v1\03-comparison.png
+D:\云服务工程项目\FootballCloud\design\premier-glass-fusion-v1\02-player.png
+D:\云服务工程项目\FootballCloud\design\premier-glass-fusion-v1\01-home.png
+D:\云服务工程项目\FootballCloud\audit\course-20260928\slides-preview.pdf
+D:\云服务工程项目\FootballCloud\audit\course-20260928\assignment-preview.pdf
+D:\云服务工程项目\FootballCloud\audit\integrity-20261009\portraits_b\charlie-stevens-poole-programme.pdf
+D:\云服务工程项目\FootballCloud\audit\integrity-20261009\portraits_a\pages\fcf-u20-media-original.pdf

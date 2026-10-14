@@ -1,0 +1,16 @@
+服 务 计 算 工 程 基 础
+Services Computing Engineering FundamentaI
+月 艮 务 讠 十 算 工 程 (Services Computing Engineering)
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+/ 旨 在 介 绍 服 务 计 算 的 入 门 级 知 识 体 系 ， 包 括 服 务 、 服 务 技 术 和 服 务 系 统 的 基 本 概 念 和 方 法 。
+/ Aims tO introduce the entry-level bOdy Of knowledge areas Of services computing, including the basic
+concept and methodologies Of services, services technologies and services syste m S ．
+一 分 布 式 计 算 环 境 和 信 息 基 础 设 施 （ 云 计 算 、 网 格 计 算 环 境 ）
+Distributed Computing Environment and lnformation lnfrastructure (Cloud Computing,
+Grid-Computing Environment)
+- 面 向 月 务 的 计 算 基 础 Services-Oriented Computing FundamentaIs
+- SOA 框 架 和 设 计 模 式 The Framework of SOA and Design Patterns

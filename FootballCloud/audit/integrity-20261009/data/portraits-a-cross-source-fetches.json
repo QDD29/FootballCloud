@@ -1,0 +1,124 @@
+[
+  {
+    "system_id": "GAME:FC26:PLAYER:75772",
+    "url": "https://www.wolves.co.uk/news/academy/20240814-edozie-pens-first-professional-contract/",
+    "observedUtc": "2026-10-09T03:01:34.160900+00:00",
+    "finalUrl": "https://www.wolves.co.uk/news/academy/20240814-edozie-pens-first-professional-contract/",
+    "pagePath": "portrait-a-cross-source-pages/75772.html.gz",
+    "sha256": "2c1a2209e4251a16253d8878485b6efd6fdb1ddbe73b0a7cd17cbffca7fe4ec5",
+    "title": "Edozie pens first professional contract | Academy | Latest News | Wolverhampton Wanderers FC",
+    "imageAssetFound": true,
+    "imageContexts": [
+      ":title\" content=\"Edozie pens first professional contract\">\r\n    <meta name=\"twitter:image\" property=\"og:image\" content=\"https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg\">\r\n    <meta name=\"twitter:description\" property=\"og:description\" content=\"Tom Edozie has put pen-to-paper on his first professional contract with Wolves.\">\r\n    <meta name=\"twitter:url\" property=\"og:url\" content=\"https",
+      "        <div class=\"hero--image\"\r\n                 data-background-image\r\n                 data-background-image-small=\"https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg?width=600&height=400&rxy=0.684%2c0.5302491103202847\"\r\n                 data-background-image-medium=\"https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg?width=1000&height=400&rxy=0.684%2c",
+      "ract-1920x1080.jpg?width=600&height=400&rxy=0.684%2c0.5302491103202847\"\r\n                 data-background-image-medium=\"https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg?width=1000&height=400&rxy=0.684%2c0.5302491103202847\"\r\n                 data-background-image-large=\"https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg?width=1800&height=600&rxy=0.684%2c"
+    ],
+    "nameFound": true
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:78227",
+    "url": "https://www.brightonandhovealbion.com/pages/en/player-detail-statistics-midfielder/597320",
+    "observedUtc": "2026-10-09T03:01:34.162173+00:00",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:80816",
+    "url": "https://www.avfc.co.uk/teams",
+    "observedUtc": "2026-10-09T03:01:39.276957+00:00",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:82350",
+    "url": "https://www.avfc.co.uk/news/2024/april/05/hemmings-signs-pro-contract/",
+    "observedUtc": "2026-10-09T03:01:42.764079+00:00",
+    "finalUrl": "https://www.avfc.co.uk/news/2024/april/05/hemmings-signs-pro-contract/",
+    "pagePath": "portrait-a-cross-source-pages/82350.html.gz",
+    "sha256": "b234eb11c446e2e667d5cec34c81bfa93a54810f5ca78b675a17d786ab4d6c70",
+    "title": null,
+    "imageAssetFound": false,
+    "imageContexts": [],
+    "nameFound": false
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:82968",
+    "url": "https://www.avfc.co.uk/news/2026/january/01/signing-who-is-alysson-/",
+    "observedUtc": "2026-10-09T03:01:44.285129+00:00",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:153127",
+    "url": "https://www.newcastleunited.com/en/news/isaac-hayden-joins-qpr-on-loan",
+    "observedUtc": "2026-10-09T03:01:48.249801+00:00",
+    "finalUrl": "https://www.newcastleunited.com/en/news/isaac-hayden-joins-qpr-on-loan",
+    "pagePath": "portrait-a-cross-source-pages/153127.html.gz",
+    "sha256": "e63c8acfbd209f3c1060ad9c94ed79ee3d7113bc0ae9f1a6cce05b1afe856d32",
+    "title": "Isaac Hayden joins QPR on loan | NUFC",
+    "imageAssetFound": true,
+    "imageContexts": [
+      "ity=\"high\"/><link rel=\"preload\" as=\"image\" imageSrcSet=\"https://contentfulproxy.stadion.io/9ec6988xevcz/1WFdtgTaGz6ZvToaR3N9vQ/6c10bc55083e2efa2e0c97b419162db2/isaac-hayden-clapping-fans.jpg?fm=webp&fit=fill&f=face&w=360&h=203&q=75 360w, https://contentfulproxy.stadion.io/9ec6988xevcz/1WFdtgTaGz6ZvToaR3N9vQ/6c10bc55083e2efa2e0c97b419162db2/isaac-hayden-clapping-fans.jpg?fm=webp&fit=fill&f=face&w=768&h=432&q",
+      "fans.jpg?fm=webp&fit=fill&f=face&w=360&h=203&q=75 360w, https://contentfulproxy.stadion.io/9ec6988xevcz/1WFdtgTaGz6ZvToaR3N9vQ/6c10bc55083e2efa2e0c97b419162db2/isaac-hayden-clapping-fans.jpg?fm=webp&fit=fill&f=face&w=768&h=432&q=75 768w, https://contentfulproxy.stadion.io/9ec6988xevcz/1WFdtgTaGz6ZvToaR3N9vQ/6c10bc55083e2efa2e0c97b419162db2/isaac-hayden-clapping-fans.jpg?fm=webp&fit=fill&f=face&w=1024&h=576&",
+      "fans.jpg?fm=webp&fit=fill&f=face&w=768&h=432&q=75 768w, https://contentfulproxy.stadion.io/9ec6988xevcz/1WFdtgTaGz6ZvToaR3N9vQ/6c10bc55083e2efa2e0c97b419162db2/isaac-hayden-clapping-fans.jpg?fm=webp&fit=fill&f=face&w=1024&h=576&q=75 1024w, https://contentfulproxy.stadion.io/9ec6988xevcz/1WFdtgTaGz6ZvToaR3N9vQ/6c10bc55083e2efa2e0c97b419162db2/isaac-hayden-clapping-fans.jpg?fm=webp&fit=fill&f=face&w=1440&h=81"
+    ],
+    "nameFound": true
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:500058",
+    "url": "https://www.liverpoolfc.com/news/jayden-danns-signs-new-lfc-deal-and-joins-sunderland-loan",
+    "observedUtc": "2026-10-09T03:01:49.292088+00:00",
+    "finalUrl": "https://www.liverpoolfc.com/news/jayden-danns-signs-new-lfc-deal-and-joins-sunderland-loan",
+    "pagePath": "portrait-a-cross-source-pages/500058.html.gz",
+    "sha256": "6f5ac421246280df302bf759200fb149fbf677dab4f23902d94394acc874d4a0",
+    "title": "Jayden Danns signs new LFC deal and joins Sunderland on loan - Liverpool FC",
+    "imageAssetFound": false,
+    "imageContexts": [],
+    "nameFound": true
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:516234",
+    "url": "https://www.mancity.com/news/mens/who-is-manchester-citys-charlie-gray-63901602",
+    "observedUtc": "2026-10-09T03:01:52.793019+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:519909",
+    "url": "https://www.mancity.com/news/eds-academy/kian-noble-pl2-pots-nominee-63913743",
+    "observedUtc": "2026-10-09T03:01:54.814021+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:530331",
+    "url": "https://www.liverpoolfc.com/news/tommy-pilling-signs-first-professional-contract-lfc",
+    "observedUtc": "2026-10-09T03:01:55.060255+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:537403",
+    "url": "https://www.avfc.co.uk/teams",
+    "observedUtc": "2026-10-09T03:01:56.049850+00:00",
+    "finalUrl": "https://www.avfc.co.uk/teams/",
+    "pagePath": "portrait-a-cross-source-pages/537403.html.gz",
+    "sha256": "7f04dc7f086fafe322e69cfdd2ddb19d82aee1d4915f868e910e555f4863cf13",
+    "title": "Players  | Aston Villa",
+    "imageAssetFound": false,
+    "imageContexts": [],
+    "nameFound": false
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:547720",
+    "url": "https://rochdaleafc.co.uk/tasker-joins-on-loan/",
+    "observedUtc": "2026-10-09T03:02:00.335821+00:00",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:554054",
+    "url": "https://www.mancity.com/news/mens/kaden-braithwaite-dad-black-history-month-63863294",
+    "observedUtc": "2026-10-09T03:02:00.822858+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:566213",
+    "url": "https://www.mancity.com/news/mens/who-is-stephen-mfuni-1-63903658",
+    "observedUtc": "2026-10-09T03:02:01.051139+00:00",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  }
+]

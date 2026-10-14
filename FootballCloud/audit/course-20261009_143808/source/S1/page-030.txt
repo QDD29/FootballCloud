@@ -1,0 +1,15 @@
+    JDK 1.8 环境安装及配置
+
+
+p  Download  java_ee_sdk-6u2-jdk-windows.exe from SUN
+p  Install java_ee_sdk-6u2-jdk-windows.exe
+        -- javac
+        -- JVM (Java 虚拟机)
+        -- javaw
+        -- javadoc
+        -- ……
+Configuration for  the Environment of JDK 1.8
+   1 JAVA_HOME  c:\Program Files\Java\jdk1.8.0_341
+   2 CLASSPATH .;c:\Program Files\Java\jdk1.8.0_341\lib\dt.jar; c:\Program
+          Files\Java\jdk1.8.0_341\lib\tools.jar;
+   3 PATH: %JAVA_HOME%\bin

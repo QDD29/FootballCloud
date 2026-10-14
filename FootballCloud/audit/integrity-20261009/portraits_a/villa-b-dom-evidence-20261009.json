@@ -1,0 +1,9 @@
+{
+ "date":"2026-10-09","method":"CUA current /teams DOM snapshots then direct read-only img attribute reads","page_url":"https://www.avfc.co.uk/teams",
+ "entries":[
+ {"name":"Leon Routh","tab":"Under21","profile_url":"https://www.avfc.co.uk/teams/u21/leonrouth","img_data_uw_rm_alt_original":"Leon Routh","published_src":"https://images.gc.avfcservices.co.uk/fit-in/2400x1350/9b6e9e50-ac5d-11f1-98e9-21a2832348dd.webp"},
+ {"name":"TJ Carroll","tab":"Under21","profile_url":"https://www.avfc.co.uk/teams/u21/theodorecarroll","img_data_uw_rm_alt_original":"TJ Carroll","published_src":"https://images.gc.avfcservices.co.uk/fit-in/2400x1350/9b52d8f0-ac5d-11f1-8c65-91934b47dba4.webp"},
+ {"name":"Ben Broggio","tab":"Under21 Loaned Out","loan_club":"Stevenage","loan_until":"30/06/2027","img_alt":"Broggio","published_src":"https://images.gc.avfcservices.co.uk/fit-in/160x160/9b5dae60-ac5d-11f1-b0ae-a512a187c0d9.png"},
+ {"name":"Rhys Oakley","tab":"Under18","profile_url":"https://www.avfc.co.uk/teams/u18/rhysoakley","img_data_uw_rm_alt_original":"Rhys Oakley","published_src":"https://images.gc.avfcservices.co.uk/fit-in/2400x1350/352eaa30-ac5e-11f1-9390-359356b14ce2.webp"}
+ ]
+}

@@ -1,0 +1,21 @@
+• 领域云服务系统应用场景与功能模型
+• Case： 智慧企业云服务环境服务理论与模式
+    ü 应用场景图
+    ü 用例图                  客户端Client
+
+                              View
+                            Controller
+
+                           服务器Server
+                  Facade                  DTO
+                  Service              Service Model
+                 Mapper                   Entity
+
+
+                           数据库Databases
+
+
+                             硬件Hardware
+
+
+         Hardware ServerNetwork NodeDatabasesEMoble Devices

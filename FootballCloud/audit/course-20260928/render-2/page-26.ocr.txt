@@ -1,0 +1,22 @@
+软 件 ： 产 品 、 工 具
+丸 1 彳 上 /
+》 软 件 作 为 产 品 (Software is a product)
+· 提 供 计 算 潜 力
+Delivers computing potential
+产 生 、 管 理 、 获 取 、 修 改 、 显 示 或 传 输 信 息
+Produces, manages, acquires, modifies, displays, O r transmits
+information
+》 软 亻 牛 亻 乍 为 工 具 (Software is a vehicle fo r delivering a product)
+· 支 持 或 直 接 提 供 系 统 功 能
+Supports O r directly provides syste m functionality
+· 控 制 其 他 程 序 （ 如 操 作 系 统 ）
+Controls other programs (e.g., a n operating syste m ）
+· 效 果 通 信 （ 如 网 络 软 件 ）
+Effects communications (e.g., networking software)
+· 协 助 构 建 其 他 软 件 （ 如 软 件 工 具 ）
+Helps build other software (e.g., software tOOls)
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY

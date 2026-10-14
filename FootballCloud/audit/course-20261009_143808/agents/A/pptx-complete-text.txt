@@ -1,0 +1,4772 @@
+=== ORIGINAL SLIDE 1 hidden=False ===
+请
+签
+到！
+桌面电脑选择进入操作系统
+sys3
+到教室的同学，请到前面签到。
+请各组按分组集中入座，便于实验课时组员之间的讨论。
+NOTES:
+待补充二维码图片
+
+=== ORIGINAL SLIDE 2 hidden=False ===
+云服务工程
+SOA
+设计基础
+Core Technology for 
+SOA-Based 
+Design
+云
+计算开发环境与平台
+Cloud-Based Computing Platform & Environment
+林
+绍福
+2026
+年
+10
+月
+1
+日
+School of Software Engineering (BJUT-SSE)
+云服务工程（
+Cloud
+ 
+Service
+ 
+Engineering
+）
+ 
+NOTES:
+
+
+=== ORIGINAL SLIDE 3 hidden=False ===
+互动交流
+
+请各组
+(
+副
+)
+组长报告本次课考勤情况
+上次课讲了什么？课后做了什么？
+请各组
+(
+副
+)
+组长分别简介组队和选题情况
+第
+1
+组：
+第
+2
+组：
+第
+3
+组：
+第
+4
+组：
+第
+5
+组：
+霍泓予
+闫贺翔
+韦祥毅
+杨皓宇
+白恩驰
+杨羲和
+胡伯忞
+李子墨
+马睿泽
+文浩人
+吴方雨
+韩昊然
+王常奎
+赵达济
+沈博
+陈逸峰
+郭泽同
+赵墨涵
+杨喻凯
+王思博
+王赫
+边聿恒
+吴雨泽
+弓泽冉
+田鹏
+胡梦飞
+钱雨童
+王子晞
+许世达
+孙凌云
+王朝阳
+张洪午
+张童竣
+李袁隆煜
+芦宇轩
+刘赫石
+王子彤
+赵宇晨
+李翰霖
+李佳骏
+蒋含瑞
+宋佳琳
+张励涛
+丁梓涵
+阎思宇
+龚德庆
+邓本然
+王润石
+赵俊博
+袁泽熙
+第
+6
+组：
+王丽娜
+陈睿
+周璐
+刘睿涵
+魏汝青
+刘星语
+李卓霖
+高子欣
+王琪
+马茹玥
+NOTES:
+第
+1
+组：组长：贾宇凡
+ 
+陈子健
+ 
+祁世雄
+ 
+柳天铭
+ 
+马邬子轩
+ 
+宋志宏
+ 
+宁锦坤
+ 
+安思衡
+ 
+刘雨辰
+ 
+秦靖骁
+ 
+张紫文
+第
+2
+组：
+组长：
+ 张晋赫
+ 
+韦政赫
+ 
+冯茹一
+ 
+祝彦忱
+ 
+王锴
+ 
+刘胤圻
+ 
+喻臻凯
+第
+3
+组：
+组长：
+ 刘锦玉
+ 
+吕炫林
+ 
+安珂馨
+ 
+王亦心
+ 
+张迦瑜
+ 
+杨怡宁
+ 
+邓雯毓
+ 
+罗静怡
+ 
+王司钦
+ 
+张子涵
+ 
+玛丽安
+第
+4
+组：
+组长：
+ 许凤琪
+ 
+杨嘉
+ 
+于汶萱
+ 
+李雨晨
+ 
+庞浩然
+ 
+胡敏行
+ 
+刘沅宸
+ 
+石芮萌
+ 
+张佳琦
+ 
+梁宽
+ 
+张瀚垚
+第
+5
+组：
+组长：
+郑鑫鑫
+ 
+覃锦乐
+ 
+程浩翔
+ 
+顾仁宇
+ 
+刘宝江
+ 
+龙祺天
+ 
+邸炜
+ 
+何厚泽
+ 
+郭智恒
+ 
+张煜森
+ 
+
+=== ORIGINAL SLIDE 4 hidden=False ===
+前
+次
+课内容回顾
+主题：云
+服务工程概述与基础
+分布式计算环境和基础设施
+Web
+服务互操作与集成
+服务概念、服务描述发现绑定集成协议栈、服务互操作、服务编制
+/
+编排
+面向服务的计算基础知识
+SOA
+概念、模式、协议栈、体系架构、分析设计方法
+SOA
+系统分析设计示例
+业务模型、业务价值链
+(
+组织和业务处理模型
+)
+、
+IT
+解决方案
+(
+信息基础设施和数据资源构建
+)
+、业务域体系结构设计
+SCA
+设计示例
+Design 
+of SCA
+服务合约接口设计
+Design of Service Contract Interface
+安全模式设计
+Design of Security Pattern 
+绑定模式设计
+Design of Binding Pattern
+例外设计
+Design of Exceptions 
+集成和装配模式设计
+Design of Integration & Composition Pattern 
+NOTES:
+CDIO
+代表构思（
+Conceive
+）、设计（
+Design
+）、实现（
+Implement
+）和运作（
+Operate
+） ，它以产品研发到产品运行的生命周期为载体 
+,
+让学生以主动的、 实践的、 课程之间有机联系的方式学习工程。
+CDIO
+培养大纲将工程毕业生的能力分为工程基础知识、 个人能力、 人际团队能力和工程系统能力四个层面，大纲要求以综合的培养方式使学生在这四个层面达到预定目标。
+
+=== ORIGINAL SLIDE 5 hidden=False ===
+课后自学安排
+课后分发：讲课课件，实验课课件，实验一报告模板，操作录屏。
+学习
+UML
+建模技术
+访问
+UML 
+教程
+_w3cschool
+网站
+https://www.w3cschool.cn/uml_tutorial/uml_tutorial-19ew28y7.html
+。按照网页中的教程完成
+UML
+建模技术相关知识的学习。
+安装
+和学习
+PowerDesigner
+按照“
+PowerDesigner16.7
+中文教程
+-
+数据库模型操作教程”进行学习
+学习视频网址：
+https://www.bilibili.com/video/BV17t411T7ju?from=search&seid=13368073192704032172
+安装和配置
+JDK1.8
+Java
+学习
+网站“
+https://www.runoob.com/java/java-tutorial.html”
+。按照网页中的教程完成
+Java
+开发环境的配置和基础语法的学习。
+学习
+JAVA
+编程
+1
+、网站”
+”https://www.runoob.com/java/java-tutorial.html”
+Web
+应用编程学习参考（
+HTML, CSS, 
+Javascript
+, jQuery, JSON, Bootstrap, Java Applet
+）
+w3school 
+在线教程
+https://www.w3school.com.cn/
+菜鸟教程 
+- 
+ 
+https://www.runoob.com
+/
+AI
+编程学习参考
+《AI
+编程与智能体开发》，林子雨 编著，人民邮电出版社 预计2026年11月上市销售
+官网：
+https://dblab.xmu.edu.cn/post/ai-programming-agent/
+Vibe Coding：AI 
+时代的高效编程范式，
+https://app.ai-shifu.cn/c/652bdd163f4a4564a1da5e291b9c3a84
+NOTES:
+
+
+=== ORIGINAL SLIDE 6 hidden=False ===
+上次实验课内容回顾
+主题：云计算平台（
+SaaS
+、
+PaaS
+、
+IaaS
+）和环境的搭建、配置与部署机制
+实验课程综述
+：总体安排，实验一的目标、任务和实验报告要求
+搭建
+基于物理
+/
+虚拟机集群
+IaaS 
+层环境与配置
+用
+PowerDesigner16.5
+设计并展现
+IaaS
+层环境
+搭建
+J2EE
+集成开发环境与平台
+JDK1.8
+，
+PowerDesigner16.5
+，
+MyEclipse2017
+搭建掌握
+J2EE 
+PaaS
+中间件环境
+Tomcat9.0
+，
+WildFly10.0
+，
+MySQL
+SaaS
+服务器上部署软件方法
+在
+MyEclipse
+上部署运行
+JRE
+、
+Tomcat9.0
+、
+WildFly10.0
+可选：AI编程环境搭建与配置
+搭建
+AI
+编程工具环境，并配置与
+上述开发环境集成
+适配的
+参数
+NOTES:
+主题：云计算平台（
+SaaS
+、
+PaaS
+、
+IaaS
+）和环境的搭建、配置与部署机制
+实验课程综述：目标、任务、架构
+搭建基于物理
+/
+虚拟机集群
+IaaS 
+层环境与配置
+搭建
+J2EE PaaS
+中间件环境
+搭建掌握
+J2EE PaaS
+集成开发环境与平台
+SaaS
+服务器上部署软件方法
+搭建
+J2EE
+开发环境与平台
+搭建掌握
+J2EE PaaS
+集成开发环境与平台
+原来
+2.1
+　 
+J2EE Development Environment & Platform
+ 
+MyEclipse
+ 2017 + Tomcat 7/8+Jboss or 
+Weblogic
+ 12   J2EE
+开发环境与平台
+2.2
+呢？
+原
+PPT
+中
+3
+、
+4
+部分的内容没有，为什么？是否编号和纲要有错误？
+
+=== ORIGINAL SLIDE 7 hidden=False ===
+AI
+辅助编程工具链
+层次
+示例
+编辑器
+VS Code
+AI编程插件
+Cline
+模型运行服务
+Ollama、ModelScope
+模型
+千问、DeepSeek
+原项目部署工具
+MyEclipse、Tomcat、WildFly
+MyEclipse
+负责原项目构建和部署
+VS Code＋Cline
+负责AI对话、代码修改和差异审查
+Ollama本地模型
+千问/DeepSeek
+无平台调用额度
+ModelScope免费API
+千问/DeepSeek
+每人独立免费额度
+Git基线、差异、回滚和实验证据
+二选一
+NOTES:
+
+
+=== ORIGINAL SLIDE 8 hidden=False ===
+软件设计的多维建模
+Multi-Dimensional Modeling for Software Design Engineering
+软件体系架构建模（
+ 
+Modeling for Software 
+Architecture
+）
+设计可以追溯到对特定领域模型、计算环境、性能标准和数据
+/
+信息实体等的理解。
+A design 
+can be 
+traced to understanding of domain-specific model
+, computing 
+environment, performance criteria and 
+data/information 
+entity etc.
+  
+作为构建软件体系结构的技术基础，本单元将介绍设计
+技术：
+ 
+  
+ 
+As the foundations of techniques for 
+architecting software 
+architecture
+，
+this unit will cover the 
+design 
+techniques : 
+绩效参考架构
+Performance 
+Reference 
+Architecture
+业务参考架构
+Business 
+Reference 
+Architecture
+技术参考架构
+Technical 
+Reference 
+Architecture
+组件参考架构
+Component Reference 
+Architecture
+数据参考架构
+Data/Information Reference 
+Architecture
+软件体系架构的表示技术
+Representation 
+Techniques of Software 
+Architecture
+NOTES:
+
+
+=== ORIGINAL SLIDE 9 hidden=False ===
+教学目标
+Learning Objectives
+描述软件体系架构的基本技术
+    
+Describe 
+the Fundamental Technique Framework of SA
+研讨业务建模的方法和过程
+    Discuss 
+the Approaches & Procedures to Business Modeling
+技术参考架构和业务参考架构的需求分析和设计实践
+ 
+    
+Practices on Requirement Acquisition, Design of TRA and 
+PRA
+ 
+描述软件体系架构的表示原则
+    
+Describe the Representation  Principle of Software 
+Architecture 
+描述多层机制下不同类型的软件体系架构
+    Describe the Different Types of SA at Multi-Level 
+Mechanism
+软件体系架构建模的方法论
+    Methodology, Approaches on Modeling 
+SA 
+描述软件体系架构的
+CRC
+方法
+     
+Describe the CRC Approach for SA
+NOTES:
+
+
+=== ORIGINAL SLIDE 10 hidden=False ===
+一
+软件
+设计的
+多维建模
+内容纲要
+二
+云服务工程建模基础
+三
+COCI
+技术
+基础
+四
+J2EE
+架构
+五
+Windows
+通信基础
+WCF
+NOTES:
+COCI: Cloud-based Open Cyber-Infrastructure
+
+=== ORIGINAL SLIDE 11 hidden=False ===
+软件设计的目标和任务
+Task Set and Goal for Software Design
+软件设计的输入点（文档中设计问题和目标的表述）
+    
+  Input 
+Points for Software 
+Design (Statement 
+of Design Problems and Objectives in 
+Documents)
+：
+产品概念模型 
+Product 
+Concept Conceived 
+(
+Description of Products)
+业务模型
+Business 
+Model
+需求规范
+Requirement 
+Specification 
+限制条件
+Constraints 
+(
+资源、资金、技术、
+...)
+逻辑依据
+Rational 
+用途描述
+Description 
+of Usage
+思路（
+技术筛选、市场筛选、客户
+筛选）
+ 
+    
+Ideas (Technical Screening, Marketing Screening, Customer Screening)
+生产计划
+Plan 
+of Production
+学过
+《
+软件工程
+》
+课吗？是否了解软件分析设计的目标、任务、方法、产出物？
+了解企业架构的概念、方法吗？
+NOTES:
+
+
+=== ORIGINAL SLIDE 12 hidden=False ===
+软件设计的目标和任务
+Task Set and Goal for Software Design
+软件设计的输出点（
+用于实现目标软件系统
+/
+应用程序的人工制品的
+符号
+表达
+）
+      Software Design Output Points
+： 
+symbolic representation of an artefact for implementation of a targeted software system/application
+.
+系统层体系架构模型
+System-Level 
+Architectural Model
+包或命名空间
+Package 
+or namespace
+子系统
+Subsystem
+……
+组件层体系架构模型
+Component-Level 
+Architectural Model
+展现
+Presentation  
+-- 
+业务逻辑
+Business 
+Logic  -- 
+数据访问
+Data 
+Access  -- 
+接口
+Interface 
+-- ……
+ 
+数据
+/
+信息层体系架构模型
+Data/Information-Level 
+Architectural Model 
+项目计划（实施）
+Plan 
+of Project (Implementation)
+设计维度
+Design 
+dimension
+质量
+quality
+安全
+security
+项目管理
+project management
+（操作
+operation
+，实现
+implementation
+，成果
+a
+chievment
+，业务价值
+business value
+，知识空间
+knowledge 
+spaces 
+NOTES:
+
+
+=== ORIGINAL SLIDE 13 hidden=False ===
+软件架构设计的方法论
+企业架构
+(Enterprise Architecture)
+方法：
+Zachman
+:“
+企业架构是构成组织的所有关键元素和关系的综合描述。企业架构框架（
+EAF
+）是一个描述企业架构方法的蓝图。”
+Clinger
+－
+Cohen
+法案：
+"
+企业架构是一个集成的框架用于演进或维护存在的信息技术和引入新的信息技术来实现组织的战略目标和信息资源管理目标。
+"
+The OPEN GROUP
+：“企业架构是关于理解所有构成企业的不同企业元素，以及这些元素怎样相互关联。”
+Gartner Group : 
+企业架构是通过创建、沟通和提高用以描述企业未来状态和发展的关键原则来把商业远景和战略转化成有效的企业变更的
+过程。
+企业架构是一个多视图的体系结构，它由企业的业务架构、数据架构、应用架构和技术基础架构共同构成
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 14 hidden=True ===
+企业架构的发展历程 
+1987
+年，
+IBM
+员工
+John 
+Zachman
+率先提出了“信息系统架构
+框架（
+ 
+Zachman
+ Framework 
+）”。
+此后发展
+成为企业信息架构的标准，
+后来
+许多学者、业界先驱者（如美国联邦政府企业架构）及咨询公司纷纷提供的技术及工具都是以这一理论为基础。
+1996
+年美国的
+Clinger-Cohen 
+法案（也称信息技术管理改革法案）导致了术语“
+IT
+架构”的产生
+1999
+年
+9
+月，美国联邦
+CIO
+委员会出版了联邦企业架构框架（
+FEAF
+）
+2002
+年
+2
+月，美国的管理和预算办公室（
+OMB
+）建立了一个联邦企业架构程序管理办公室来开发联邦企业架构
+FEA
+到目前已经衍生出多种企业架构框架
+, 
+影响力比较大的有
+Zachman
+架构框架、联邦总体架构框架（
+FEAF/CIO
+协会框架）、欧共体总体框架（
+TOGAF
+）
+等
+NOTES:
+
+
+=== ORIGINAL SLIDE 15 hidden=False ===
+Zachman
+ 
+架构 
+Zachman
+框架是一个综合性分类系统
+。
+通过
+6×6
+的分类矩阵，把企业架构涉及的基本要素划分成
+36
+种单元（
+Cells
+），并清楚地定义了每个单元中的内容（组件、模型等）性质、语义、使用方法等。
+横向
+维度采用
+5W1H
+（
+what
+、
+how
+、
+where
+、
+who
+、
+when
+、
+why
+）进行组织
+纵向
+维度反映了
+IT
+架构层次，从上到下（
+Top-Down
+），分别为范围模型、企业模型、系统模型、技术模型、详细模型、功能模型
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 16 hidden=False ===
+美国联邦企业架构（
+FEA
+） 
+美国
+白宫
+管理与预算
+办公室
+(OMB)2002
+年
+6
+月成立
+了下属“
+联邦组织架构管理办公室
+” 
+(FEA-PMO)
+，
+主要负责建立联邦政府统一的电子政府结构体系
+--“
+联邦组织架构”（简称
+FEA
+）
+。
+FEA
+作为
+一个以业务为中心的框架，详细描述了联邦政府与公民互动之过程、政府履行的各种功能与各类业务以及关键的业务流程
+。
+FEA
+由
+5
+个相互关联的参考模型
+构成。
+目标
+控制
+IT
+拨款，发现并制止
+IT
+投资的冗余和重复现象
+IT
+预算与政务绩效和
+IT
+绩效紧密挂钩
+横向（跨部门）和纵向（联邦政府、州政府、地方政府）
+IT
+资源和信息资源的集成整合共享
+基于组件的架构，标准化、可重用
+任务
+建立战略模型和战略计划
+改进联邦政府的信息技术投资的管理
+创建跨部门的协同
+提高政府整体范围的信息共享
+可理解的战略框架，指导业务梳理、
+IT
+投资绩效、模块重用等
+未来发展的清晰的
+路线图
+业务参考模型 
+(BRM)
+各业务部门的业务规程
+政府机构
+,
+客户和 合作伙伴
+服务组件参考模型 
+(SRM)
+ 
+服务领域
+, 
+服务类型
+ 业务和服务组件
+技术参考模型 
+(TRM)
+ 
+服务组件接口
+, 
+互操作性
+ 技术
+,
+标准
+, 
+产品
+选型
+数据参考模型 
+(DRM)
+ 
+以业务为中心的数据标准化 
+ 跨政府机构的信息交换
+绩效和业务驱动
+绩效参考模型 
+(PRM)
+全政府绩效评估和结果
+业务部门特定的绩效评估和结果
+组件架构
+NOTES:
+FEA
+使得
+OMB 
+和联邦各部门可以控制、分析、评估电子政府建设投资，同时有助于政府各部门间的横向整合以及各级政府间的纵向集成。
+Business Reference Model
+The BRM now in version 2.0, is a function-driven framework that describes the Lines of Business
+and Sub-Functions performed by the federal government independent of the agencies that
+perform them.
+6 
+The model provides a common understanding of the federal government’s
+business for agencies, oversight bodies, IT decision makers, and other stakeholders; and facilitates
+the identification of cross-agency opportunities and redundancies.
+Of all the FEA reference models, the PRM is most closely tied to the BRM. The BRM provides a
+functional description of what Lines of Business and Sub-functions agencies currently conduct.
+Over time, the PRM can be applied to BRM Sub-functions to assess how well agencies conduct
+them. The BRM provides the content for the Mission and Business Results Measurement Area and
+the starting point to determine which Processes and Activities agencies should measure through
+the PRM. How the PRM is “operationalized” will vary depending on whether the Line of Business
+or Sub-function is in the Services for Citizens Measurement Area (e.g. Border Security) or Management
+of Government Resources (e.g. Goods Acquisition).
+Service Component Reference Model
+SRM now in version 1.0, is a business-driven, functional framework that classifies Service Components
+with respect to how they support business and/or performance objectives.
+7 
+The SRM is
+structured across horizontal service areas that, independent of the business functions, can provide
+a leverage-able foundation for re-use of applications, application capabilities, components,
+and business services.
+The SRM can be used to identify collaboration opportunities around services and applications. If
+capitalized on, these opportunities will lead to performance improvements as measured
+through the PRM, such as reduced costs, reduced time to implement services and applications,
+and ultimately improvements in processes and activities and results.
+Technical Reference Model
+The TRM, now in version 1.0, is a framework to describe how technology supports the delivery,
+exchange, and construction of service components.
+8 
+The TRM outlines the technology elements
+that collectively support the adoption and implementation of component-based architectures,
+as well as the identification of proven products and toolsets that are embraced by 
+governmentwide
+initiatives such as 
+FirstGov
+, Pay.gov, and the 24 Presidential Priority E-Government Initiatives.
+Technology decisions will need to be made in the specific context of the performance improvements
+they will contribute to as articulated through the PRM.
+Data and Information Reference Model
+The DRM, still being developed, will describe at an aggregate level the data and information
+that support program and business line operations. The DRM will help describe the interactions
+and information exchanges that occur between the federal government and its customers,
+stakeholders, and business partners. The DRM will categorize the government’s information
+along general content areas specific to BRM Sub-functions and decompose those content areas
+into greater levels of detail, ultimately to data elements that are common to many business
+processes.
+Data required to conduct business should be chosen in the specific context of the performance
+improvements having that data can help the business achieve. Prudent data management is
+also a key strategy to improving performance through the PRM.
+
+=== ORIGINAL SLIDE 17 hidden=False ===
+软件架构建模核心技术
+基础
+ 
+Core Technical Foundation for Modeling of 
+SA
+企业架构
+(Enterprise Architecture)
+设计标准
+业务参考模型
+Business 
+Reference Model
+技术参考模型
+Technical 
+Reference Model
+组件
+/
+服务参考模型
+Component/Service 
+Reference Model
+数据
+/
+信息参考模型
+Data/Information 
+Reference Model
+绩效参考模型
+Performance 
+Reference Model
+NOTES:
+
+
+=== ORIGINAL SLIDE 18 hidden=False ===
+绩效体系架构 
+任务和业务成果
+      Mission 
+& Business Results
+客户成果
+      Customers 
+Results
+业务流程和活动成果
+      Business 
+Process and Activities Results
+技术成果
+      Technology 
+Results
+第一级：
+ 评测领域
+（
+Measurement Area
+）
+第二级：
+评测类别
+（
+Measurement Category
+）
+ 
+第三级：
+评测指标（
+Measurement Indicator
+）
+ 
+通用评测指标
+（
+Generic 
+Measurement Indicator)
+ 
+操作评测指标
+（
+Operationalized
+Measurement Indicator
+）
+NOTES:
+
+
+=== ORIGINAL SLIDE 19 hidden=False ===
+绩效体系架构 
+FEA
+绩效参考架构
+ 
+战略性成果
+客户结果
+-
+客户受益 
+-
+响应程度
+-
+覆盖范围 
+-
+质量
+-
+服务之可使用性
+使命及业务结果
+-
+对公民之服务
+-
+传递服务之支持
+-
+政府资源管理
+价值
+业务流程及业务活动
+-
+财政                      
+-
+质量
+-
+生产力及效率      
+-
+安全及隐私
+-
+时间周期              
+-
+管理及创新
+价值
+          
+技术
+-
+财政
+-
+质量
+-
+效率
+-
+信息及数据
+-
+可靠性及可用性
+人力
+资本
+其他固定资本
+投入
+成果
+:  
+从业务、项目和客户满意度方面对关键领域工作成果的评测
+输出
+: 
+对政府日常每日活动的评测
+输入
+: 
+人员
+, 
+技术
+, 
+其它资产
+, 
+以它们的贡献进行评测
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 20 hidden=False ===
+业务体系架构 
+Business  Architecture
+FEA
+业务架构：
+第
+一级：
+ 
+4
+类业务域
+（
+Business Areas
+）
+第二级：
+39
+类业务线（
+Business Line
+） 
+第三级：
+   
+153
+项服务
+（
+Sub-function
+）
+ 
+对公民之服务
+国防和国家安全
+国土安全
+情报活动
+执法
+外交和对外贸易
+诉讼与司法
+矫正活动
+教育
+能源
+卫生保健
+交通
+公民之所得保障
+环境管理
+自然资源
+灾难管理
+社区和社会服务
+经济发展
+就业管理
+科技和创新
+交付模式
+政府服务交付
+对公民之直接服务
+知识创造及管理
+公共产品生产及管理
+监管和监督
+财政工具
+联邦财政扶助
+征信和保险
+转让至州或地方政府
+服务交付之支持
+行政监管
+公共事务
+行政立法
+规划和资源分配
+控制和监督
+税款征收
+内部风险管理和风险降低
+政府资源管理
+一般性政府事务
+供应链管理
+人力资源管理
+财政管理
+行政管理
+信息和技术管理
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 21 hidden=False ===
+业务体系架构 
+Business  Architecture
+业务架构：
+NOTES:
+
+
+=== ORIGINAL SLIDE 22 hidden=False ===
+服务组件体系架构 
+Service Component  Architecture
+服务组件架构：
+第一级
+：
+7
+大服务
+域
+(
+Service Domains
+)
+第二
+级
+：
+26
+大服务类型
+（
+Service Types
+）
+第三级
+：
+178 
+项组件（
+Components
+）
+ 
+NOTES:
+
+
+=== ORIGINAL SLIDE 23 hidden=False ===
+服务组件体系架构 
+Service Component  Architecture
+服务组件架构：
+客户服务
+客户喜好
+对公民之服务
+客户关系管理
+客户帮助
+流程自动化服务
+追踪和工作流程
+自动化日程
+业务管理服务
+流程管理
+内部通信协作管理
+供应链管理
+投资管理
+数字资产服务
+内容管理
+知识管理
+文档管理
+档案管理
+业务分析服务
+分析和统计
+商业智能
+可视化
+分析报表
+后台服务
+数据管理
+人力资源管理
+财务管理
+资产
+/
+物资管理
+开发和集成
+人力资本
+/
+就业管理
+支持服务
+安全管理
+系统管理
+表格管理
+交流
+协同
+搜索
+NOTES:
+
+
+=== ORIGINAL SLIDE 24 hidden=False ===
+技术体系架构 
+Technical 
+Architecture
+技术参考架构核心服务域：
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 25 hidden=False ===
+技术参考模型 
+Technical Reference Model
+技术参考模型：
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 26 hidden=False ===
+数据体系架构 
+Data 
+Architecture
+DRM
+将在整体上描述支撑项目和业务流运作的数据和信息
+有助于描述组织内部及其
+不同客户和业务伙伴之间的交互和信息交换。
+将
+根据内容领域特别是
+BRM
+的子功能，并且把它们分解成更详细的、直至对许多业务流程和活动都通用的数据元素，从而
+对组织的信息
+建立一个通用的易理解的分类，以识别重复数据资源，促进机构间信息共享
+数据分类
+信息管理
+:
+业务关联
+EA
+中
+DRM
+的用法
+信息索引
+数据安全
+数据标准要求
+数据交换
+数据结构
+信息架构
+:
+数据元素定义
+信息分类
+数据组
+基于流程的属性
+数据结构
+信息交换
+:
+核心
+DRM
+元素
+信息交换包
+联合数据分类
+数据模式
+数据交换要求
+元数据要求
+NOTES:
+提供标准化的数据分类，便于数据共享和交互
+提供通用数据主题领域
+机构
+/
+社区实践将定义信息交换包和数据对象
+
+=== ORIGINAL SLIDE 27 hidden=False ===
+数据
+/
+信息体系架构 
+Data/Information Architecture
+数据描述
+:
+提供一种统一描述数据的方法，从而支持数据的发现和共享。
+      
+Data Description
+: Provides a means to uniformly describe data ,thereby supporting its discovery and sharing.
+数据上下文：
+通过一种根据分类法对数据进行分类的方法来促进数据的发现。此外，还支持在
+COI
+中取消对权威数据资产的定义。
+      Data context: Facilitates discovery of data through an approach to the categorization of data according to taxonomies. Additionally, enables the 
+deifinition
+ of authoritative data assets within a COI.
+数据共享：
+支持数据的访问和交换，其中访问由临时请求（如数据资产的查询）组成，交换由各方之间固定的、重复发生的事务组成。由数据上下文和数据描述标准化区域提供的功能启用。 
+      Data Sharing: Supports the access and exchange of data where access consists of ad-hoc requests (such as a query of a data asset), and exchange consists of fixed, re-occurring transactions between parties. Enabled by capabilities provided by both the Data Context and Data Description standardization areas.
+     
+NOTES:
+
+
+=== ORIGINAL SLIDE 28 hidden=False ===
+FEA
+架构各参考模型关系 
+FEA
+各参考模型之间的关系
+监管管理
+服务交付之支持
+政策和指南开发
+公众评价跟踪
+规章制度的创立
+规章发布
+知识管理
+客户管理管理
+内容管理
+协同
+搜索
+门户
+个性化
+业务参考模型
+( BRM )
+规章发布
+服务组件参考模型
+( SRM )
+技术
+平台
+   
+J2EE
+   .NET
+   Windows NT
+数据管理
+   
+ODBC
+   JDBC
+业务逻辑
+技术参考模型
+( TRM )
+绩效参考模型 
+( PRM )
+成果和评估
+业务线和功能
+支持技术和标准
+支撑能力
+, 
+组件和服务
+基于组件的架构
+服务领域
+服务类型
+服务组件
+数据和信息参考模型 
+(DRM)
+分类明细
+, 
+分类
+, XML, 
+共享
+NOTES:
+
+
+=== ORIGINAL SLIDE 29 hidden=False ===
+一
+软件设计工程的多维建模
+内容纲要
+二
+云服务工程建模基础
+三
+COCI
+技术
+基础
+四
+J2EE
+架构
+五
+Windows
+通信基础
+WCF
+NOTES:
+
+
+=== ORIGINAL SLIDE 30 hidden=False ===
+软件开发过程       
+
+软件开发模型
+(Software Development Model)
+是指软件开发全部过程、活动和任务的结构框架。
+需求分析
+（开始阶段
+）
+
+概要设计
+（静态结构
+）
+ 
+详细设计
+（动态结构） 
+
+编码
+
+测试
+
+维护
+典型的开发
+模型：
+1
+. 
+边做边改
+模型
+(Build-and-Fix Model)
+2
+. 
+瀑布模型（
+Waterfall Model
+）
+3
+. 
+快速原型
+模型
+(Rapid 
+Prototype 
+Model)
+4
+. 
+增量
+模型
+(Incremental Model)
+5
+.
+螺旋
+模型
+(Spiral Model)
+6
+.
+演化模型
+(evolution model
+)
+7
+.
+喷泉模型
+(fountain model
+)
+8
+.
+智能模型
+(
+四代
+技术
+(4GL
+)
+)
+9
+.
+混合模型
+(hybrid model)
+10.
+快速应用开发
+RAD
+模型
+*
+图片引自
+互联
+网
+NOTES:
+软件开发模型
+_
+百度百科 
+(baidu.com)
+https://baike.baidu.com/item/%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91%E6%A8%A1%E5%9E%8B/223381?fr=aladdin
+边做边改型
+遗憾的是，许多产品都是使用
+"
+边做边改
+"
+模型来开发的。在这种模型中，既没有规格说明，也没有经过设计，软件随着客户的需要一次又一次地不断被修改
+.
+边做边改型
+在这个模型中，开发人员拿到项目立即根据需求编写程序，调试通过后生成软件的第一个版本。在提供给用户使用后，如果程序出现错误，或者用户提出新的要求，开发人员重新修改代码，直到用户满意为止。
+这是一种类似作坊的开发方式，对编写几百行的小程序来说还不错，但这种方法对任何规模的开发来说都是不能令人满意的，其主要问题在于：
+（
+1
+） 缺少规划和设计环节，软件的结构随着不断的修改越来越糟，导致无法继续修改；
+（
+2
+） 忽略需求环节，给软件开发带来很大的风险；
+（
+3
+） 没有考虑测试和程序的可维护性，也没有任何文档，软件的维护十分困难。
+瀑布模型
+瀑布模型
+1970
+年
+Winston Royce
+提出了著名的
+"
+瀑布模型
+"
+，直到
+80
+年代早期，它一直是唯一被广泛采用的软件开发模型。瀑布模型将
+软件生命周期
+划分为制定计划、
+需求分析
+、
+软件设计
+、程序编写、
+软件测试
+和运行维护等六个基本活动，并且规定了它们自上而下、相互衔接的固定次序，如同瀑布流水，逐级下落。
+在
+瀑布模型
+中，软件开发的各项活动严格按照线性方式进行，当前活动接受上一项活动的工作结果，实施完成所需的工作内容。当前活动的工作结果需要进行验证，如果验证通过，则该结果作为下一项活动的输入，继续进行下一项活动，否则返回修改。
+瀑布模型强调文档的作用，并要求每个阶段都要仔细验证。但是，这种模型的线性过程太理想化，已不再适合现代的软件开发模式，几乎被业界抛弃，其主要问题在于：
+（
+1
+） 各个阶段的划分完全固定，阶段之间产生大量的文档，极大地增加了工作量；
+（
+2
+） 由于开发模型是线性的，用户只有等到整个过程的末期才能见到开发成果，从而增加了开发的风险；
+（
+3
+） 早期的错误可能要等到开发后期的测试阶段才能发现，进而带来严重的后果。
+我们应该认识到，
+"
+线性
+"
+是人们最容易掌握并能熟练应用的思想方法。当人们碰到一个复杂的
+"
+非线性
+"
+问题时，总是千方百计地将其分解或转化为一系列简单的线性问题，然后逐个解决。一个软件系统的整体可能是复杂的，而单个子程序总是简单的，可以用线性的方式来实现，否则干活就太累了。线性是一种简洁，简洁就是美。当我们领会了线性的精神，就不要再呆板地套用
+线性模型
+的外表，而应该用活它。例如
+增量模型
+实质就是分段的线性模型，
+螺旋模型
+则是接连的弯曲了的线性模型，在其它模型中也能够找到线性模型的影子。
+快速原型模型
+快速原型
+快速原型模型
+的第一步是建造一个快速原型，实现客户或未来的用户与系统的交互，用户或客户对原型进行评价，进一步细化待开发软件的需求。通过逐步调整原型使其满足客户的要求，开发人员可以确定客户的真正需求是什么；第二步则在第一步的基础上开发客户满意的软件产品。
+显然，
+快速原型
+方法可以克服
+瀑布模型
+的缺点，减少由于
+软件需求
+不明确带来的开发风险，具有显著的效果。
+快速原型的关键在于尽可能快速地建造出软件原型，一旦确定了客户的真正需求，所建造的原型将被丢弃。因此，
+原型系统
+的内部结构并不重要，重要的是必须迅速建立原型，随之迅速修改原型，以反映客户的需求。
+增量模型
+增量模型
+又称
+演化模型
+。与建造大厦相同，软件也是一步一步建造起来的。在增量模型中，软件被作为一系列的增量
+构件
+来设计、实现、集成和测试，每一个构件是由多种相互作用的模块所形成的提供特定功能的代码片段构成
+.
+增量模型在各个阶段并不交付一个可运行的完整产品，而是交付满足客户需求的一个子集的可运行产品。整个产品被分解成若干个
+构件
+，开发人员逐个构件地交付产品，这样做的好处是软件开发可以较好地适应变化，客户可以不断地看到所开发的软件，从而降低开发风险。但是，增量模型也存在以下缺陷：
+（
+1
+） 由于各个构件是逐渐并入已有的
+软件体系结构
+中的，所以加入构件必须不破坏已构造好的系统部分，这需要软件具备开放式的体系结构。
+（
+2
+） 在开发过程中，需求的变化是不可避免的。
+增量模型
+的灵活性可以使其适应这种变化的能力大大优于
+瀑布模型
+和
+快速原型模型
+，但也很容易退化为
+边做边改模型
+，从而使
+软件过程
+的控制失去整体性。
+在使用增量模型时，第一个增量往往是实现基本需求的核心产品。核心产品交付用户使用后，经过评价形成下一个增量的开发计划，它包括对核心产品的修改和一些新功能的发布。这个过程在每个增量发布后不断重复，直到产生最终的完善产品。
+例如，使用增量模型开发文字处理软件。可以考虑，第一个增量发布基本的文件管理、编辑和文档生成功能，第二个增量发布更加完善的编辑和文档生成功能，第三个增量实现拼写和文法检查功能，第四个增量完成高级的
+页面布局
+功能。
+螺旋模型
+螺旋模型
+1988
+年，
+Barry Boehm
+正式发表了软件系统开发的
+"
+螺旋模型
+"
+，它将瀑布模型和
+快速原型模型
+结合起来，强调了其他模型所忽视的风险分析，特别适合于大型复杂的系统。螺旋模型沿着螺线进行若干次迭代，图中的四个象限代表了以下活动：
+（
+1
+） 制定计划：确定软件目标，选定实施方案，弄清项目开发的限制条件；
+（
+2
+） 风险分析：分析评估所选方案，考虑如何识别和消除风险；
+（
+3
+） 实施工程：实施软件开发和验证；
+（
+4
+） 客户评估：评价开发工作，提出修正建议，制定下一步计划。
+螺旋模型
+由风险驱动，强调可选方案和约束条件从而支持软件的重用，有助于将
+软件质量
+作为特殊目标融入产品开发之中。但是，螺旋模型也有一定的限制条件，具体如下：
+（
+1
+） 螺旋模型强调风险分析，但要求许多客户接受和相信这种分析，并做出相关反应是不容易的，因此，这种模型往往适应于内部的大规模软件开发。
+（
+2
+） 如果执行风险分析将大大影响项目的利润，那么进行风险分析毫无意义，因此，
+螺旋模型
+只适合于大规模软件项目。
+（
+3
+） 软件开发人员应该擅长寻找可能的风险，准确地分析风险，否则将会带来更大的风险
+一个阶段首先是确定该阶段的目标，完成这些目标的选择方案及其约束条件，然后从风险角度分析方案的开发策略，努力排除各种潜在的风险，有时需要通过建造原型来完成。如果某些风险不能排除，该方案立即终止，否则启动下一个开发步骤。最后，评价该阶段的结果，并设计下一个阶段。
+演化模型
+演化模型是一种全局的软件
+(
+或产品
+)
+生存周期模型。属于迭代开发方法。
+该模型可以表示为：第一次迭代
+(
+需求
+->
+设计
+->
+实现
+->
+测试
+->
+集成
+)->
+反馈
+->
+第二次迭代
+(
+需求
+->
+设计
+->
+实现
+->
+测试
+->
+集成
+)->
+反馈
+->……
+即根据用户的基本需求，通过快速分析构造出该软件的一个初始可运行版本，这个初始的软件通常称之为原型，然后根据用户在使用原型的过程中提出的意见和建议对原型进行改进，获得原型的新版本。重复这一过程，最终可得到令用户满意的软件产品。采用演化模型的开发过程，实际上就是从初始的原型逐步演化成最终软件产品的过程。演化模型特别适用于对
+软件需求
+缺乏准确认识的情况。
+喷泉模型
+喷泉模型
+(
+也称
+面向对象
+的生存期模型
+, OO
+模型
+)
+喷泉模型与传统的结构化生存期比较，具有更多的增量和迭代性质，生存期的各个阶段可以相互重叠和多次反复，而且在项目的整个生存期中还可以嵌入子生存期。就像水喷上去又可以落下来，可以落在中间，也可以落在最底部。
+智能模型
+智能模型
+智能模型
+拥有一组工具（如数据查询、报表生成、数据处理、屏幕定义、
+代码生成
+、高层图形功能及
+电子表格
+等），每个工具都能使开发人员在高层次上定义软件的某些特性，并把开发人员定义的这些软件自动地生成为
+源代码
+。
+这种方法需要四代语言（
+4GL
+）的支持。
+4GL
+不同于三代语言，其主要特征是用户界面极端友好，即使没有受过训练的非专业程序员，也能用它编写程序；它是一种声明式、交互式和非过程性编程语言。
+4GL
+还具有高效的程序代码、智能缺省假设、完备的数据库和
+应用程序生成器
+。市场上流行的
+4GL
+（如
+Foxpro
+等）都不同程度地具有上述特征。但
+4GL
+主要限于事务信息系统的中、小型应用程序的开发。
+混合模型
+过程开发模型又叫混合模型（
+hybrid model
+），或元模型（
+meta-model
+）
+,
+把几种不同模型组合成一种混合模型，它允许一个项目能沿着最有效的路径发展，这就是过程开发模型（或混合模型）。实际上，一些软件开发单位都是使用几种不同的开发方法组成他们自己的混合模型。
+RAD
+模型
+快速应用开发（
+RAD
+）模型是一个增量型的软件开发过程模型。强调极短的开发周期。
+RAD
+模型是瀑布模型
+图
+1
+的一个“高速”变种，通过大量使用可复用构件，采用基于构件的建造方法赢得快速开发。如果需求理解得好且约束了项目的范围，随后是数据建模、过程建模、应用生成、测试及反复。采用
+RAD
+模型的软件过程如右图
+1
+所示。
+RAD
+模型各个活动期所要完成的任务如下。
+（
+1
+）业务建模：以什么信息驱动业务过程运作？要生成什么信息？谁生成它？信息流的去向是哪里由谁处理？可以辅之以数据流图。
+（
+2
+）数据建模：为支持业务过程的数据流找数据对象集合，定义数据对象属性，与其他数据对象关系构成数据模型，可辅之以
+E-R
+图。
+（
+3
+）过程建模：使数据对象在信息流中完成各业务功能。创建过程以描述数据对象的增加、修改、删除、查找，即细化数据流图中的处理框。
+（
+4
+）应用程序生成：利用第四代语言（
+4GL
+）写出处理程序，重用已有构件或创建新的可重用构件，利用环境提供的工具自动生成并构造出整个应用系统。
+（
+5
+）测试与交付，由于大量重用，一般只做系统测试，但新创建的构件还是要测试的。
+ 
+[1]
+ 
+各模型比较
+每个软件开发组织应该选择适合于该组织的软件开发模型，并且应该随着当前正在开发的特定产品特性而变化，以减小所选模型的缺点，充分利用其优点，下表列出了几种常见模型的优缺点。
+瀑布模型
+ 文档驱动 系统可能不满足客户的需求
+快速原型模型
+ 关注满足客户需求 可能导致
+系统设计
+差、效率低，难于维护
+增量模型
+ 开发早期反馈及时，易于维护 需要
+开放式体系结构
+，可能会导致效率低下
+螺旋模型
+ 风险驱动 风险分析人员需要有经验且经过充分训练
+
+=== ORIGINAL SLIDE 31 hidden=False ===
+软件模型设计方
+法   
+
+结构化模型设计方法
+A
+．
+E-R
+图（实体关系图）
+实体
+：客观存在并可区分的事物。
+属性
+：实体所具有的某种特性，一个实体可以有多个属性。
+关系
+：实体之间的对应关系，可分为
+1
+：
+1
+联系、
+1
+：
+n
+联系、
+m
+：
+n
+联系
+B．
+数据流图
+C
+．功能模块图
+面向对象的模型设计方法
+定义：利用面向对象方法，把应用程序分成许多小
+块（对象
+），这些对象是独立的，然后组合这些对象，建立程序。
+OO
+方法：
+OOA
+、
+OOD
+、
+OOP
+基本概念：对象，类，属性，抽象，封装
+，方法
+，继承，消息与多态
+主要特点：
+封
+装
+、继承、多态
+。
+基本步骤：
+标
+识和
+定
+义对象及
+类；
+组织类间的
+关系
+；
+在
+类层
+中构造框架
+；
+建立可重用的
+类库
+和应用程序框架。
+组件思想：可
+重用的软件构件
+，预先
+构建的封装的代码
+模块，
+更核心的概念是接口
+常用
+的建模工具：
+PlayCase
+, Rational ROSE, 
+CA 
+BPWin
+/
+ERWin
+, Oracle Designer/2000, Sybase 
+PowerDesigner
+NOTES:
+1
+、
+面向对象方法的出现和发展
+当前人们所要开发的信息系统不同于以前，复杂性、多样性和 相互关联性是各个信息系统的重要特征。于是面向对象方法应 运而生。
+面向对象概念认为客观世界的任何事物都是“对象”，或者说对象是客 观世界的抽象。
+在程序设计中，对象表达为被描述事物的数据和对数据的处理的统一整体，也称为封装。
+面向对象方法简称为
+OO
+方法，它由面向对象分析（
+OOA
+）、面向对象 设计（
+OOD
+）和面向对象程序设计（
+OOP
+）组成。
+2
+、
+面向对象方法及基本特点
+面向对象方法简称为
+OO
+方法。
+它由面向对象分析（
+OOA
+）、面向对象设计（
+OOD
+）和面向对象程序设计 （
+OOP
+）组成。
+特点：强调对现实世界的理解和模拟，把现实世界到信息世界的转化工作减 少到最小，所以特别适用于系统分析和系统设计。
+3
+、
+面向对象的一些概念
+对象：对象是一些属性及操作行为的封装体，它是问题空间中一些东 西的抽象。从一般意义上讲，对象就是问题空间中的事物，它具有一组属性和一 组操作。
+类：类是对一组几乎相同的对象的描述。 从一组对象中抽象出公共数据与方法，并将它们保存在一类中，类是 面向对象功能的核心。 类是创建对象的框架，而对象是类的实例。在同一类中的对象也可根 据其他相似特征而分成子类，所以类具有层次特征。
+属性：属性是以静态的数据组成，用以描述类和对象所固有的特征， 是类和对象的性质，并以此来区分不同的类和对象。
+抽象：抽象是人们认识客观世界中复杂性的一种基本方法。 抽象是事物或现象的简括描述，突出事物或现象之间的共性，而暂不 考虑它们之间的差异。
+封装：封装即信息隐藏。 对象就实现了很好的封装，它向外提供了一组数据结构和一组操作， 而把内部的细节隐藏起来。 封装使一个对象形成两个部分：接口部分和实现部分。 对于用户来说，接口部分是可见的，而具体实现部分则不可见。
+方法：方法是驻留在对象中的过程。方法是当对象接受消息时执行的 操作，方法还能发送消息至其他请求动作或信息的对象。
+继承：继承指对象继承它所在类的结构。子类可以继承其父类的特性， 同时可以有自己的新特性和新方法。
+消息与多态： 在面向对象方法中，完成一件事情的方法就是向有关对象发送消息；多态指不同事物具有不同表现形式的能力，多态机制使具有不同内部 结构的对象可以共享相同的外部接口，这样又很好地支持了消息机制， 而不同对象接收到同一个消息可产生完全不同的结果也是多态的一种 体现形式。
+4
+、
+面向对象过程一般由四个步骤组成：标定 关系 类层 类库
+1
+）标识和定义对象及类；
+2
+）组织类间的关系；
+3
+）在类层中构造框架；
+4
+）建立可重用的类库和应用程序框架。
+5
+、
+组件思想
+组件是一个可重用的软件构件，一个预先构建的封装的代码模块。
+组件技术是建立在对象技术之上，它是对象技术的进一步发展，组件技术更核心的概念是接口
+
+=== ORIGINAL SLIDE 32 hidden=False ===
+软件建模流程
+软件建模基本步骤
+分析思考
+
+框架设计
+
+概要设计（信息组织）
+ 
+
+详细设计
+
+集成验证
+
+原型构造与测试
+
+评估与改进
+OO/UML
+建模流程
+客户描述需求，分析人员从用户描述中获取用例。
+分析人员从用例图中得出概念模型，并分析出活动图、顺序图、状态图
+设计人员从顺序图中设计出类图，以及边界。
+程序人员编程实现。
+OOA
+    
+——
+    
+OOD    ——
+ 
+    
+OOP
+1.Use-Case Diagram
+2. sequence diagram
+3. Collaboration/ Communication 
+diagram
+4.Class Diagram
+5.Package Diagram
+6.State 
+Diagrams
+7.Delpoyment 
+Diagram
+UML??
+*
+图片引自
+互联
+网
+NOTES:
+1
+、
+UML 
+教程
+_w3cschool
+https://www.w3cschool.cn/uml_tutorial/uml_tutorial-19ew28y7.html
+2
+、
+
+=== ORIGINAL SLIDE 33 hidden=False ===
+UML
+建模技术
+Collaboration
+UML(
+Unified Modeling Language
+)
+是
+面向对象开发中一种通用的图形化建模
+语言。
+指
+用模型元素来组建整个系统的模型，模型元素包括系统中的类、类和类之间的关联、类的实例相互配合实现系统的动态行为等
+。
+由视图
+view
+、图
+diagram
+、模型元素
+model element
+和通用机制
+general mechanism
+等部分组成。
+视图
+是表达系统的某一方面特征的
+UML
+建模元素的子集，由多个图构成，是在某一个抽象层
+上对
+系统的抽象表示
+图
+是模型元素集的图形表示，通常为弧（关 系）和顶点（其他模型元素）相互连接构成的
+模型元素代表面向对象中的类、对象、消息和关系等概念，是构成图的最基本的常用
+概念
+通用机制用于表示其它信 息，比如注释、模型元素的语义
+等
+它还提供扩展机制，使
+UML
+语言能够适应一个特殊的方法（或过程），或扩充至一个组织或用户
+UML
+构
+模块
+事物
+结构
+行为
+分组
+注释
+关系
+图
+*
+图片引自
+互联
+网
+NOTES:
+1
+、
+UML 
+教程
+_w3cschool
+https://www.w3cschool.cn/uml_tutorial/uml_tutorial-19ew28y7.html
+2
+、
+建模工具
+Rose
+的学习 
+- 
+篱笆博客 
+- 
+博客园 
+(cnblogs.com)
+https://www.cnblogs.com/fence/archive/2009/09/16/1568070.html
+3
+、
+Java设计模式：23种设计模式全面解析（超级详细） (biancheng.net)
+http://c.biancheng.net/design_pattern/
+4
+、
+GoF设计模式合集
+ - 
+知乎
+ (zhihu.com)
+https://zhuanlan.zhihu.com/p/169056474?ivk_sa=1024320u
+概述　　在这个面向对象应用程序开发不断变化的时代，在合理时间内开发和管理高质量应用程序变得越来越困难。为了面对这种挑战，制定出每个公司都能使用的通用对象模型语言，统一建模语言（
+UML
+）。
+UML
+是信息
+技术
+行 业的蓝图，是详细描述系统结构的方法。利用这个蓝图，我们越来越容易建立和维护系统，保证系统能适应需求的改变。一个系统的模型建得好，就为满足用户需 求、保证系统的稳定性和质量、提高系统的扩展性打下了良好的基础。
+ROSE
+是用
+UML
+快速开发应用程序的工具之一，它是一个面向对象的建模工具。
+UML
+统一建模语言
+　 　
+UML
+，
+Unified Modeling Language
+，统一建模语言，是一种面向对象的建模语言，它的主要作用是帮助我们对软件系统进行面向对象的描述和建模，它可以描述这个软件开发过程从 需求分析直到实现和测试的全过程。
+UML
+通过建立各种类、类之间的关联、类
+/
+对象怎样相互配合实现系统的动态行为等成分（这些都称为模型元素）来组建整个 模型，刻画客观世界。
+UML
+提供了各种图形，比如
+Use Case
+图、类图、顺序图、协作图、状态图等，来把这些模型元素及其关系可视化，让人们可以清楚容易的理解模型。我们可以从多个视角来考察模型，从而更加 全面的了解模型，这样同一个模型元素可能会出现在多个图中，对应多个图形元素。
+　　由视图 
+view
+，图
+diagram
+，模型元素
+model element
+和通用机制
+general mechanism
+等几个部分组成 
+.
+视图是表达系统的某一方面特征的
+UML
+建模元素的子集，由多个图构成，是在某一个抽象层上，对系统的抽象表示
+.
+图是模型元素集的图形表示，通常为弧（关 系）和顶点（其他模型元素）相互连接构成的
+.
+模型元素代表面向对象中的类、对象、消息和关系等概念，是构成图的最基本的常用概念
+.
+通用机制用于表示其它信 息，比如注释、模型元素的语义等。另外，它还提供扩展机制，使
+UML
+语言能够适应一个特殊的方法（或过程），或扩充至一个组织或用户
+.
+　　
+UML
+是用来描述模型的，用模型来描述系统的结构或静态特征，以及行为或动态特征。从不同的视角为系统的构架建模，形成系统的不同视图（
+VIEW
+）。
+　　用例视图
+(use case view)
+，强调从用户的角度看到的或需要的系统功能，是被称为参与者的外部用户所能观察到的系统功能的模型图；
+　　逻辑视图
+(logical view)
+，展现系统的静态或结构组成及特征，也称为结构模型视图
+(structural model view)
+或静态视图（
+static view
+）；
+　　并发视图
+(concurrent view)
+，体现了系统的动态或行为特征，也称为行为模型视图（
+behavioral model view
+）、动态视图
+(dynamic view)
+；
+　　组件视图
+(component view)
+，体现了系统实现的结构和行为特征，也称为实现模型视图
+(implementation model view) 
+；
+　　配置视图
+(deployment view)
+，体现了系统实现环境的结构和行为特征，也称为环境模型视图（
+environment model view
+）或物理视图
+(physical view)
+。
+
+=== ORIGINAL SLIDE 34 hidden=False ===
+UML
+建模技术
+UML
+是用来描述模型的，用模型来描述系统的结构或静态特征，以及行为或动态特征。从不同的视角为系统的构架建模，形成系统的不同视图（
+VIEW
+）。
+用例视图
+(use case view)
+逻辑视图
+(logical view)/
+结构模型视图
+(structural model view)/
+静态视图
+(static view)
+并发视图
+(concurrent view)/
+行为模型视图
+(behavioral model view)/
+动态视图
+(dynamic view)
+组件视图
+(component view)/
+实现模型视图
+(implementation model view)
+配置视图
+(deployment view)/
+环境模型视图
+(environment model view)/
+物理视图
+(physical view)
+*
+图片引自
+互联
+网
+NOTES:
+1
+、
+UML 
+教程
+_w3cschool
+2
+、
+UML
+建模技术
+|
+兄弟在线
+|
+专注技术
+|
+专注思想
+|
+专注生活
+|www.xdlmn.com
+面向对象的分析主要在加强对问题空间和系统任务的理解、改进各方交流、与需求保持一致和支持
+软件重用
+等
+4
+个方面表现出比其他
+系统分析方法
+更好的能力，成为主流的系统分析方法。
+UML
+建模技术主要分为结构建模、动态建模和模型管理建模
+3
+个方面：
+第
+1
+个方面是从系统的内部结构和静态角度来描述系统的，在静态视图、用例视图、实施视图和配置视图中适用，采用了类图、用例图、组件图和配置图等图形。例如类图用于描述系统中各类的内部结构（类的属性和操作）及相互间的关联、聚合和依赖等关系，包图用于描述系统的分层结构等；
+第
+2
+个方面是从系统中对象的动态行为和组成对象间的相互作用、消息传递来描述系统的，在状态机视图、活动视图和交互视图中适用，采用了状态机图、活动图、顺序图和合作图等图形，例如状态机图用于一个系统或对象从产生到结束或从构造到清除所处的一系列不同的状态；
+第
+3
+个方面描述如何将模型自身组织到高层单元，在模型管理视图中适用，采用的图形是类图。建模的工作集中在前两方面，而且并非所有图形元素都适用或需要采用。
+UML
+建模技术的目的与原则：
+1
+、帮助我们按照实际情况或按我们需要的样式对系统进行可视化
+;
+提供一种详细说明系统的结构或行为的方法
+;
+给出一个指导系统构造的模板
+;
+对我们所做出的决策进行文档化。
+2
+、仅当需要模型时，才构建它。
+3
+、选择要创建什么模型对如何动手解决问题和如何形成解决方案有着意义深远的影响
+;
+每一种模型可以在不同的精度级别上表示
+;
+最好的模型是与现实相联系的
+;
+单个模型是不充分的。对每个重要的系统最好用一组几乎独立的模型去处理。
+谁应该使用
+UMl
+建模技术：
+1
+、业务建模：以领域专家为主，需求分析人员是主力，系统分析员、架构师可参与
+2
+、需求模型：以需求分析人员为主，系统分析员是主力，领域专家提供指导，架构师和资深开发人员参与
+3
+、设计模型：高层设计模型以架构师为主，系统分析员从需求方面提供支持，资深开发人员从技术实现方面提供支持。详细设计模型则以资深开发人员为主，架构师提供指导。
+4
+、实现模型：以资深开发人员
+(
+设计人员
+)
+为主，架构师提供总体指导。
+5
+、数据库模型：以数据库开发人员为主，架构师提供指导，资深开发人员
+(
+设计人员
+)
+予以配合。
+使用
+Rational Rose
+建模
+UML
+建模的三大部分：
+使用
+UML 
+建模时一般分为用例视图设计、逻辑设计和物理设计三大部 分
+用例视图：
+设计主要是借助用例图、活动图、状态图来了解用户的需求
+逻辑设计：
+要用到类图、顺序图和交互图，主要通过设计相应的类和对象 实现前面用例所定义的用户需求，其中可以用类图来表现出系统 的静态信息，用顺序图、交互图等表现出系统的动态信息
+物理设计：
+在系统物理设计阶段，要借助部署图等视图，确定系统的物理体系结 构，而物理体系结构揭示了系统硬件的结构
+需求分析之用例图与活动图
+用例图主要通过用例来描述系统的 功能性需求，它是系统中与实现无 关的视图。
+活动图在本质上就是 流程图，它很好地描 述了系统的活动、判 定点、先后顺序和分 支等。
+顺序图是强调消息时间顺序的交互图。 顺序图描述类系统中类和类之间的交互 ，它将这些交互建模成消息交换。 换句话说，顺序图描述了类以及类之间相互交换以完成期望行为的消息。
+协作图是强调参加交互的各对象的组织。协作图只对相互间有交互作用的 对象和这些对象间的关系建模。
+系统分析与设计
+组件图描述了软件的各种组件和它们之间的依赖关系。组件图通常包含 三种元素，即组件、接口和依赖关系。每个组件实现一些接口，并使用 另一些接口
+类图是根据系统中的类以及各个类之间的关系描述系统的静态视图。类 图不仅显示系统内信息的结构，还描述系统内这些信息的行为。
+
+=== ORIGINAL SLIDE 35 hidden=False ===
+UML
+建模技术
+UML
+建模技术主要
+分为
+3
+个方面：
+结构
+建模
+：
+从系统的内部结构和静态角度来描述系统的，在静态视图、用例视图、实施视图和配置视图中适用，采用了类图
+、包图、用
+例图、组件图和配置图等图形。
+动态建模
+：
+从系统中对象的动态行为和组成对象间的相互作用、消息传递来描述系统的，在状态机视图、活动视图和交互视图中适用，采用了状态机图、活动图、顺序图和合作图等
+图形。
+模型
+管理
+建模
+：
+描述如何将模型自身组织到高层单元，在模型管理视图中适用，采用
+的是
+类图
+。
+UML2.0
+的
+14
+种视图
+diagram
+：
+1. 
+类图 
+Class Diagram
+2
+. 
+组件图
+Component Diagram
+3. 
+对象图 
+Object 
+Diagram
+4.
+轮廓图
+Profile Diagram
+5. 
+组合结构图
+Composite Structure Diagram
+6. 
+部署图 
+Deployment Diagram
+7. 
+包图 
+Package Diagram
+8. 
+用例图 
+Use Case Diagram
+9. 
+活动图 
+Activity Diagram
+10. 
+状态机图 
+State Machine Diagram
+11. 
+序列图 
+Sequence Diagram
+12. 
+时
+序
+图 
+Timing Diagram
+13. 
+交互概览图 
+Interaction Overview Diagram
+14. 
+通讯图 
+Communication 
+Diagram
+*
+图片引自
+互联
+网
+NOTES:
+1
+、
+UML 
+教程
+_w3cschool
+2
+、
+《UML
+用户指南
+(
+第
+2
+版
+)》
+UML 2.0 
+快速记忆
+14
+种图功能及运用场景
+1)
+类图
+(Class Diagram)
+。类图描述一组类、 接口、协作和它们之间的关系。在
+00
+系统的建模中，最常见的图就是类图。类图给出了系统的静态设计视图，活动类的类图给出了系统的静态进程视图。
+(2)
+对象图
+(Object Diagram)
+。对象图描述一组对象 及它们之间的关系。对象图描述了在类图中所建立的事物实例的静态快照。和类图一样，这些图给出系统的静态设计视图或静态进程视图，但它们是从真实案例或原型案例的角度建立的。
+(3)
+构件图
+(Component Diagram)
+。构件图描述一个封装的类和它的接口、端口，以及由内嵌的构件和连接件构成的内部结构。构件图用于表示系统的静态设计实现视图。对于由小的部件构建大的系统来说，构件图是很重要的。构件图是类图的变体。
+(4)
+组合结构图
+(Composite Structure Diagram)
+。组合结构图描述结构化类
+(
+如构件或类
+)
+的内部结构，包括结构化类与系统其余部分的交互点。组合结构图用于画出结构化类的内部内容。
+(5)
+用例图
+(Use Case Diagram)
+。用例图描述组用例、参与者及它们之间的关系。用例图给出系统的静态用例视图。这些图在对系统的行为进行组织和建模时是非常重要的。
+(6)
+顺序图
+( Sequence Diagram,
+序列图
+)
+。顺序图是一种交互图
+( Interaction Diagram),
+交互图展现了一种交互，由一组对象或参与者以及它们之间可能发送的消息构成。交互图专注于系统的动态视图。顺序图是强调消息的时间次序的交互图。
+(7)
+通信图
+(Communication Diagram)
+。 通信图也是一种交互图，强调收发消息的对象或参与者的结构组织。该图反映了对象之间的消息交互，与顺序图相似，但与顺序图不同的是，协作图不但描述了对象之间的交互还描述了交互的对象之间的链接关系，即通信图同时反映了系统的动态和静态特征。在
+UML 1.X
+版本中，通信图称为协作图
+(Collaboration Diagram)
+。 
+(8)
+定时图
+(Timing; 
+Dagamn
+, 
+计时图
+)
+。定时图也是一种交互图，强调消息跨越不同对象或参与者的实际时间，而不仅仅只是关心消息的相对顺序。
+(9)
+状态图
+(State Diagram)
+。状态图描述一个状态机，由状态、转移、事件和活动组成。状态图给出了对象的动态视图。它对于对于校口、类或协作的行为建模尤为重要，而且它强调事件导致的对象行为，有助于对反应式系统建模。
+(10)
+活动图
+(Activity Diagram)
+。活动图将进程或其他计算结构展示为计算机内部一步步的控制流和数据流。活动图专注于系统的动态视图。它对系统的功能建模和业务流程建模特别重要，并强调对象间的控制流程。
+(11)
+部署图
+(Deployment Diagram)
+。部署图描述对运行时的的处理结点及在其中生存的构件的配望。部署图给出架构的静态部署视图，通常个结点包含一个或多个部署图。
+(12)
+制品图
+(
+Arifiet
+ 
+Digm
+)
+。制品图描述计算机中一个系统的物理结构。制品包括文件、数据库和类似的物理比特集合。制品图通常与部署图一起使用。 制品也给出了它们实现的类和构件。
+(13)
+包图
+(Package 
+Diagam
+)
+。包图描述由模型本身分解而成的组织单元，以及它们之间的依赖关系。
+(14)
+交互概览图
+(Interaction Overview Diagram)
+。交互概览图是活动图和顺序图的混合物。结构性视图包括：对象图、包图、组合结构图、构件图、、部署图和制品图行为性视图包括：例图、顺序图、通信图、定时图、状态图、活动图、交互图概览图交互图：顺序图、通信图、定时图和交互概览图
+!! UML
+十四图打油诗记忆法
+http://www.cnitpm.com/pm/7458.html
+UML
+十四图打油诗记忆法
+UML
+十四图打油诗记忆法
+UML
+它有十四图
+包含静态和动态（分类）
+类图构件搞对象（类图、构件图、对象图）
+复合生下部署图（复合结构图、部署图）
+还送一个小包图（包图）
+六个都是静态图
+剩下八个动态图
+用例状态在活动（用例图、状态图、活动图）
+定时顺序来通信（定时图、顺序图、通信图）
+二者交互制成品（交互概观图、制品图）
+十四兄弟是一家
+记住我们的名字
+保你高项科不挂
+UML
+静态图和动态图记忆法
+静态图：部队负包累成狗！
+静态
+-
+部队
+(
+对
+)
+负（复）包累（类）成狗（构） 
+(
+部署图，对象图，复合结构图，包图，类图，构建图
+)
+动态图：制定交通，顺桩活用 （想象汽车考试倒桩）
+动态
+-
+制定交通，顺桩（状）活用（制品图，定时图，交互概观图，通信图，顺序图，状态图，活动图，用例图）
+一文掌握
+14
+种
+UML
+图
+https://cloud.tencent.com/developer/article/1684161
+
+=== ORIGINAL SLIDE 36 hidden=False ===
+UML
+建模技术
+用
+UML
+建模时，对软件开发
+过程的要求：用例
+驱动，以架构为中心，迭代和递增的
+开发。
+UML
+建模技术的应用场景及适用主体
+业务
+建模
+：领域
+专家为主，需求分析人员是主力，系统分析员、架构师可
+参与。
+需求
+模型
+：需求分析
+人员为主，系统分析员是主力，领域
+专家指导
+，架构师和资深开发人员
+参与。
+设计
+模型：高层设计模型以架构师为主，系统分析员从需求方面提供支持，资深开发人员从技术实现方面提供支持。详细设计模型则以资深开发人员为主，架构师提供指导
+。
+实现
+模型
+：资深
+开发人员
+(
+设计人员
+)
+为主，架构师提供总体指导
+。
+数据库模型：数据库
+开发人员为主，架构师提供指导，资深开发人员
+(
+设计人员
+)
+予以配合。
+*
+图片引自
+互联
+网
+NOTES:
+1
+、
+UML 
+教程
+_w3cschool
+2
+、
+UML
+建模技术
+|
+兄弟在线
+|
+专注技术
+|
+专注思想
+|
+专注生活
+|www.xdlmn.com
+面向对象的分析主要在加强对问题空间和系统任务的理解、改进各方交流、与需求保持一致和支持
+软件重用
+等
+4
+个方面表现出比其他
+系统分析方法
+更好的能力，成为主流的系统分析方法。
+UML
+建模技术主要分为结构建模、动态建模和模型管理建模
+3
+个方面：
+第
+1
+个方面是从系统的内部结构和静态角度来描述系统的，在静态视图、用例视图、实施视图和配置视图中适用，采用了类图、用例图、组件图和配置图等图形。例如类图用于描述系统中各类的内部结构（类的属性和操作）及相互间的关联、聚合和依赖等关系，包图用于描述系统的分层结构等；
+第
+2
+个方面是从系统中对象的动态行为和组成对象间的相互作用、消息传递来描述系统的，在状态机视图、活动视图和交互视图中适用，采用了状态机图、活动图、顺序图和合作图等图形，例如状态机图用于一个系统或对象从产生到结束或从构造到清除所处的一系列不同的状态；
+第
+3
+个方面描述如何将模型自身组织到高层单元，在模型管理视图中适用，采用的图形是类图。建模的工作集中在前两方面，而且并非所有图形元素都适用或需要采用。
+UML
+建模技术的目的与原则：
+1
+、帮助我们按照实际情况或按我们需要的样式对系统进行可视化
+;
+提供一种详细说明系统的结构或行为的方法
+;
+给出一个指导系统构造的模板
+;
+对我们所做出的决策进行文档化。
+2
+、仅当需要模型时，才构建它。
+3
+、选择要创建什么模型对如何动手解决问题和如何形成解决方案有着意义深远的影响
+;
+每一种模型可以在不同的精度级别上表示
+;
+最好的模型是与现实相联系的
+;
+单个模型是不充分的。对每个重要的系统最好用一组几乎独立的模型去处理。
+谁应该使用
+UMl
+建模技术：
+1
+、业务建模：以领域专家为主，需求分析人员是主力，系统分析员、架构师可参与
+2
+、需求模型：以需求分析人员为主，系统分析员是主力，领域专家提供指导，架构师和资深开发人员参与
+3
+、设计模型：高层设计模型以架构师为主，系统分析员从需求方面提供支持，资深开发人员从技术实现方面提供支持。详细设计模型则以资深开发人员为主，架构师提供指导。
+4
+、实现模型：以资深开发人员
+(
+设计人员
+)
+为主，架构师提供总体指导。
+5
+、数据库模型：以数据库开发人员为主，架构师提供指导，资深开发人员
+(
+设计人员
+)
+予以配合。
+使用
+Rational Rose
+建模
+UML
+建模的三大部分：
+使用
+UML 
+建模时一般分为用例视图设计、逻辑设计和物理设计三大部 分
+用例视图：
+设计主要是借助用例图、活动图、状态图来了解用户的需求
+逻辑设计：
+要用到类图、顺序图和交互图，主要通过设计相应的类和对象 实现前面用例所定义的用户需求，其中可以用类图来表现出系统 的静态信息，用顺序图、交互图等表现出系统的动态信息
+物理设计：
+在系统物理设计阶段，要借助部署图等视图，确定系统的物理体系结 构，而物理体系结构揭示了系统硬件的结构
+需求分析之用例图与活动图
+用例图主要通过用例来描述系统的 功能性需求，它是系统中与实现无 关的视图。
+活动图在本质上就是 流程图，它很好地描 述了系统的活动、判 定点、先后顺序和分 支等。
+顺序图是强调消息时间顺序的交互图。 顺序图描述类系统中类和类之间的交互 ，它将这些交互建模成消息交换。 换句话说，顺序图描述了类以及类之间相互交换以完成期望行为的消息。
+协作图是强调参加交互的各对象的组织。协作图只对相互间有交互作用的 对象和这些对象间的关系建模。
+系统分析与设计
+组件图描述了软件的各种组件和它们之间的依赖关系。组件图通常包含 三种元素，即组件、接口和依赖关系。每个组件实现一些接口，并使用 另一些接口
+类图是根据系统中的类以及各个类之间的关系描述系统的静态视图。类 图不仅显示系统内信息的结构，还描述系统内这些信息的行为。
+
+=== ORIGINAL SLIDE 37 hidden=True ===
+常用的软件建模工具
+常用的软件建模工具：
+Rational Rose
+，
+Power Designer
+，
+Visio
+，
+ERWin
+，
+BPWin
+，
+ORACLE Designer/2000
+建模工具
+产品公司
+适用范围
+建模方法学
+建模内容
+主要特点
+Rose
+IBM (Rational)
+需求分析，详细设计，软件框架生成
+(C++
+，
+Java
+，
+ ANSI SQL
+，
+Oracle)
+一体化建模语言
+UML
+object 
+ciagram
+，
+class diagram
+，
+deploy diagram
+，
+state diagram
+，
+collaboration diagram
+，
+activity diagram
+，
+use-case diagram
+，
+sequence diagram
+源于支持
+UML
+建模，后来扩展支持数据库建模，一站式分析设计
+Power Designer
+SAP Sybase
+总体设计，详细设计，软件框架生成
+(
+C++
+，
+Java
+，
+VB
+，
+C#
+，
+ANSI SQL
+，
+Oracle
+，
+Sybase
+，
+SQL Anywhere)
+一体化建模语言
+UML
+，功能建模方法：数据流图
+，
+信息建模方法：
+E-R
+图
+数据库建模
+(
+数据流图
+)
+，面向对象建模，业务逻辑建模及需求分析建模
+源于支持数据库建模，后来扩展支持
+UML
+建模；一站式分析设计
+Visio 2000
+Microsoft
+总体设计，详细设计，软件框架生成
+(VB
+，
+VC++
+，
+C#
+，
+MS SQL)
+源于画图工具，后来扩展支持软件分析设计到代码生成
+ERWin
+CA
+详细设计，软件框架生成
+(C++
+，
+Java
+，
+Delphi
+，
+VB
+，
+ANSI SQL
+，
+Oracle
+，
+Sybase
+，
+DB2
+，
+MS SQL
+，
+SQL Anywhere
+，
+Informix
+，
+Ingress
+，
+Rdb
+，
+Progress) 
+信息建模方法：
+IDEF1x(E-R
+图的代表作
+)
+IDEF1x
+图
+BPWin
+CA
+总体设计
+功能建模方法：
+IDEF0(
+数据流图的代表作
+) 
+node tree
+，
+IDEF0
+图
+ORACLE Designer/2000
+ORACLE
+总体设计，详细设计，软件框架生成
+(ANSI SQL
+，
+Oracle)
+功能建模方法：数据流图
+，
+信息建模方法：
+E-R
+图
+。
+数据流图
+NOTES:
+参考文献：
+1
+、
+几种常用建模工具核心对比 
+- 
+篱笆博客 
+- 
+博客园 
+(cnblogs.com)
+2
+、
+常用建模工具比较浅析
+.doc-
+全文可读 
+(book118.com)
+3
+、
+常见
+UML
+和建模工具比较 
+(360doc.com)
+4
+、
+
+=== ORIGINAL SLIDE 38 hidden=False ===
+PowerDesigner
+建模技术
+数据库建模
+工具
+
+面向对象建模
+
+业务
+逻辑建模及需求分析
+建模
+
+一体化分析建模
+模型
+组织层级：工作空间
+
+模型类型
+
+具体
+语言
+/
+数据库的
+模型
+
+包
+
+文件夹
+ 
+Diagram
+
+设计
+元素。
+一
+个工作空间下可以同时打开多个设计模型
+文件
+支持多种设计模型，
+突出
+亮点在
+数据库建模和对象模型的设计
+主要功能和作用
+使
+业务与 
+IT 
+部门一致协作：借助
+“链接并同步”技术建立需求、业务语言与数据模型之间的连接
+提供团队共享环境、提高团队生产效率 ：借助适用于所有建模类型的安全元数据资源库
+记录现有系统：通过灵活的向导驱动型文档生成和基于 
+Web 
+的报告功能，加强企业协作
+支持开放的
+软件环境：在
+单个工具和框架内支持 
+XML
+、数据库和过程语言，支持超过 
+80 
+种
+RDBMS
+强化标准：通过
+嵌入式 
+VB
+脚本编写、完全脚本化的接口、可定制的元模型以及完整记录的
+API
+接口
+高度定制型界面：从用户界面到软件管理建模任务和生成代码的方式，优化生产率
+需求
+管理：需求分析链接到模型实现
+可追溯性；导入和与
+Word 
+同步可直接
+进入分析和
+设计周期
+文档
+生成：向导
+驱动型列表、多模型文档和完全实现超链接的 
+Web 
+报告，安全受控地访问元数据
+全局影响分析
+信息映射 
+元数据共享
+NOTES:
+1
+、
+2
+、
+可以通过模型转换工具进行数据库建模和面向对象模型的相互转换
+
+=== ORIGINAL SLIDE 39 hidden=False ===
+PowerDesigner
+模型架构
+Power Designer
+十类模型
+企业架构模型
+Enterprise Architecture Model
+需求模型
+Requirements Model
+业务流程模型
+Business Process Model
+信息流模型
+Information Liquidity Model 
+（含数据
+流动模型
+Data Movement 
+Model
+）
+概念
+数据模型
+Conceptual Data Model
+逻辑数据模型
+Logical Data Model
+物理数据模型
+Physical Data Model
+面向对象模型
+Object-Oriented Model
+XML
+模型
+XML Model
+自由
+模型
+Free Model
+输入输出功能
+反向工程
+文档导出
+代码导出
+生成测试数据
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 40 hidden=True ===
+软件设计模式
+设计模式（
+Design Pattern
+）是前辈们对代码开发经验的总结，是解决特定问题的一系列套路。它不是语法规定，而是一套用来提高代码可复用性、可维护性、可读性、稳健性以及安全性的解决方案
+。
+1995 
+年，
+GoF
+（
+Gang of Four
+，四人组
+/
+四人帮）合作出版了
+《
+设计模式：可复用面向对象软件的基础
+》
+一书，共收录了 
+23 
+种设计模式，从此树立了软件设计模式领域的里程碑，人称「
+GoF
+设计模式」
+。
+5
+种
+创建型
+模式
+7
+种
+结构型
+模式
+11
+种
+行为型模式
+软件设计模式是什么
+?
+*
+图片引自
+互联
+网
+NOTES:
+1
+、
+Java设计模式：23种设计模式全面解析（超级详细） (biancheng.net)
+http://c.biancheng.net/design_pattern/
+2
+、
+GoF设计模式合集
+ - 
+知乎
+ (zhihu.com)
+https://zhuanlan.zhihu.com/p/169056474?ivk_sa=1024320u
+
+=== ORIGINAL SLIDE 41 hidden=False ===
+云服务工程建模基础
+PowerDesigner
+构建
+云服务理论和服务模式
+Cloud
+： 
+Cloud 
+（云）是一种利用云计算平台（含可定制化 
+IaaS 
+服务器集群、
+PaaS
+服务器集群、
+SaaS
+服务器集群 ）作为技术基础设施和技术基础，分析、设计、构建、配置、部署的一种软件系统和软件系统环境，其特征是
+：
+所
+述的软件系统形成一种开放、共享、协同、可持续性演化的数字化生态服务环境
+，
+数字化
+服务生态环境由
+IP
+地址与端口号识别，通过
+IP
+地址与端口号，适于支撑异构、异质、异地、异域的组织机构向
+E-
+组织机构或称云端组织机构的战略转型
+，
+所
+述的组织机构至少包括企业、教育、医疗、政府等，针对所述的领域成为企业云服务、教育云服务、医疗云服务、政府云服务。
+ICloudService
+： 是 
+CloudService
+ 
+的组件接口，用于定义由
+Cloud
+提供上下文引用机制所提供的领域云服务
+；
+CloudServiceFactory
+： 是产生领域云服务，至少包括企业云、教育云、医疗云、政府云的工厂模式，通过 
+produce 
+生产具体领域云
+服务
+NOTES:
+
+
+=== ORIGINAL SLIDE 42 hidden=False ===
+云服务工程建模基础
+EnterpriseCloudService
+:
+EducationCloudService
+: 
+HealthcareCloudService
+: 
+GovermentCloudService
+:  
+NOTES:
+
+
+=== ORIGINAL SLIDE 43 hidden=False ===
+企业云服务 
+Enterprise Cloud Service
+EnterpriseCloudSerice
+: 
+用于作为构建针对多领域、多组织、多租户、多产品
+/
+资源管理的云服务软件的公用基础设施资源池；其特征是
+：
+包括多租户服务门户、实体多企业组织加盟形成实体组织的实体单位或组织目录、实体单位或组织目录的每一个组织，每一个目录中的实体单位或组织都按一种
+E-
+组织机构建设和管理服务程序，形成一个具体领域的
+E-
+组织，或称具体领域云端
+-
+组织
+；
+E-
+核心流程，作用在于针对具体领域的一个
+E-
+单位，通过定制、授权、个性化机制，为其业务工人、业务主管提供统一化、标准化领域信息化核心内核服务，使
+E-
+单位业务工人、业务主管通过多租户服务门户，进行业务任务信息化处理，
+E-
+核心流程，实现
+E-
+单位核心业务的业务系统信息化处理
+；
+E-
+产品
+/E-
+资源，作用在于针对一个具体领域，实现
+E-
+单位通过云端提供产品、资源和服务的信息数据，消费者通过云端搜索、发现、过滤获取产品、资源和服务，进行相关在线交易；
+NOTES:
+
+
+=== ORIGINAL SLIDE 44 hidden=False ===
+多企业组织
+E-
+组织模型 
+Multi-
+Organiztion
+ E-Organization
+E-Enterprise, Cyber-Enterprise, 
+云端企业： 是基于数据资源、
+IT
+能力、知识
+能力
+基础所建立的一种虚拟企业模式。包括
+：
+实体企业组织加盟服务： 基础或重要数据采集（手工、自动抽取、
+…
+），编辑，认证、授权、所形成的实体企业单位目录；
+E-Enterprise 
+组织
+模式
+董事会
+Boarding Committee
+（管理委员会）
+CEO CTO CFO CMO, ……
+R&D
+Marketing
+……
+NOTES:
+
+
+=== ORIGINAL SLIDE 45 hidden=False ===
+多组织管理服务
+多组织机制
+： 使用 “云服务系统” 来构建多个组织的组织数据目录，利用大数据、知识能力、信息技术能力
+, ……
+满足任何组织向 
+E-
+组织机构的转化
+。
+任何
+机构基本信息（包括基本信息、记录、信息变动
+/
+更新、档案
+…..
+）的
+采集
+、录入，形成机构的数据目录；
+组织
+分类、量化管理
+组织
+的认证、授权、上线，
+组织
+上线： 包括发布组织的信息、服务、新闻、公告、电商服务、
+…..
+E-
+组织建设： 提供任何机构的组织建设，包括：部门的设置、增删查改
+服务
+，角色定义（业务工人、业务主管）及岗位设置与变动、人员基本信息
+、人员
+人事档案，角色的维护、组织与各部门建设，
+……
+E-
+机构的上线（电商、业务系统） 
+NOTES:
+
+
+=== ORIGINAL SLIDE 46 hidden=False ===
+E-
+组织建设目标
+E-Enterprise
+组织一览表：
+ 
+包括
+董事会
+（负责规划战略发展方向、管理层绩效管理、风险控制、薪酬控制、
+....
+）
+ 
+ 
+管理委员会
+ 
+               
+CEO
+   COO CTO CMO CFO , .........
+R&D
+,  
+Manufacting
+ & Quality, Marketing CRM, ...Logistic, Company Communication, .........
+Position
+, Roles, Responsibility, ..........
+E-Organization 
+Construction: 
+E-Enterprise
+NOTES:
+
+
+=== ORIGINAL SLIDE 47 hidden=False ===
+多租户服务门户
+多租户服务门户，用户：
+ User, Customer, 
+BusinessWorker
+, ….
+Multi-Tenant 
+服务管理
+User:
+Customer:
+BusinessWorker
+ (): 
+BusinessAdministrator
+:
+GovernmentWorker
+:
+GovernmentAdministrator
+:
+ITWorker
+:
+ITAdministrator
+: 
+门户
+Portal
+Header, Footer, 
+ServicePortfolio
+, 
+ContentNav
+, Workplace, 
+…….
+门户构建者
+PortalBuilder
+:
+用户外观
+UserFacade
+:
+NOTES:
+
+
+=== ORIGINAL SLIDE 48 hidden=False ===
+E-
+产品
+/
+服务
+/
+资源模型 
+E-
+产品
+/
+服务
+/
+资源服务管理建设
+目标
+ 
+E-Product 
+模型
+:
+ 
+E-Product 
+入库管理服务（分类、录入、采集、查询、
+….
+）
+:
+ 
+E-Product 
+上架管理服务 （定价、优惠、
+…….
+: 
+ 
+E-Product 
+电子商务服务 
+(
+查找
+/
+搜寻
+/
+过滤、查询、选择、订单、配送、
+…..)
+:
+ 
+E-Product 
+市场调研管理服务
+:
+ 
+E-Product 
+知识产权保护服务
+:
+ 
+E-Product 
+市场推广服务
+(
+广告
+)
+:
+ 
+E-Product  …….. 
+: 
+电子商务 
+Portal
+、
+Marketing & CRM Portal
+:
+Header, Footer, 
+ServicePortfolio
+, 
+ContentNav
+, Workplace, …….
+电子商务门户构建者
+PortalBuilder
+:
+用户外观
+UserFacade
+NOTES:
+
+
+=== ORIGINAL SLIDE 49 hidden=False ===
+云服务技术参考模型
+云服务技术参考模型
+云机房服务
+云计算服务
+云通信服务
+云存储服务
+IaaS
+应用服务集群
+测试环境服务
+开发环境服务
+中间件环境服务
+Secure(
+授权
+)
+服务
+个人配置管理服务
+业务角色服务
+Myspace
+服务
+(
+企业、教育、健康、
+……)
+云服务
+(IP: Port ---- Portal)
+企业客户终端
+Internet
+PaaS
+应用服务集群
+用户
+User
+、服务外观
+Fascade
+、
+PortalBuilder
+云安全防护服务
+云虚拟化服务
+基础设施服务
+硬件资源池服务
+其他服务
+……
+服务
+日志
+服务
+存储及管理服务
+多组织管理服务
+身份认证服务
+访问控制服务
+多租户管理服务
+产品管理服务
+业务战略服务
+其它服务
+核心业务模型服务
+Profile(
+个性化
+)
+服务
+Subscribe(
+定制化
+)
+服务
+E-
+组织加盟服务
+E-
+组织建设服务
+……
+服务
+用户门户
+User Portal
+IE
+浏览器或移动终端
+业务
+人员
+/
+主管终端
+IE
+浏览器或移动终端
+政府监管人员终端
+IE
+浏览器或移动终端
+IT
+人员终端
+IE
+浏览器或移动终端
+NOTES:
+
+
+=== ORIGINAL SLIDE 50 hidden=False ===
+IaaS
+层应用
+IaaS 
+层
+ 
+：硬件资源池
+--
+以服务的方式提供云计算、云通讯、云存储的基础设施
+                    
+服务，改变 
+IT 
+基础设施获取与建设的模式成本，解决
+                       
+* 硬件设备和资源花费成本高、耗能高、建设扩容能力难以控制
+                          
+系统维护困难（硬件资源浪费、系统维护
+/
+升级成本太高
+….
+）；
+                       
+* 标准化程度低；
+                       
+* 通用性不高；
+                       
+* 扩展能力有限
+                       
+*  
+……
+提供信息技术能力
+： 机房服务、基础设施服务、云计算服务、云通讯服务、云存
+                       
+储服务、云安全防护、云系统维护、
+……..
+NOTES:
+
+
+=== ORIGINAL SLIDE 51 hidden=False ===
+IaaS
+层体系结构与技术
+底层
+资源共享
+：整合计算资源成为硬件资源池，实现资源的 
+On-Demand 
+配置
+         
+* 高性能服务器的虚拟化（虚拟化内核软件）： 屏蔽底层硬件的差异性，消
+            
+除上层用户对硬件设备和底层驱动的依赖性；强调： 兼容性、高可靠性
+             
+、高可用性，可扩展性、并优化性能；
+            
+技术 
+OpenStack, VMWare, ESXI, WEN, HYPER-V, ….
+          
+* 网络连接的虚拟化： 任意计算节点，在任何位置可以互联，实现屏蔽网
+             
+络硬件资源的差异性，避免计算资源组网时对网络底层设备的依赖；
+               
+Overlay 
+技术： 
+支持服务器与虚拟服务器之间的组网互通
+           
+* 存储设备的虚拟化： 实现不同数据间的保护； 
+Hadoop
+虚拟
+计算、虚拟网络、虚拟存储，高可用性、动态资源调度，虚拟机容灾与备份、虚拟机模板管理、集群文件系统、虚拟交换机策略、
+NOTES:
+
+
+=== ORIGINAL SLIDE 52 hidden=False ===
+IaaS
+层体系结构与技术
+多
+租户技术： 一种技术架构，实现多用户环境下共用相同资源、服务、
+程序等，
+并且确保各用户间数据的屏蔽性、可隔离性，每个屏蔽、隔离用户称之为租户。
+机房
+管理、集群监控、资源管理、远程过程调用、安全管理、分布协同服务，集群部署
+任务
+调度、分布式存储系统
+弹性
+服务计算、负载均衡服务、关系数据库服务、对象存储服务、大数据处理服务
+行业
+（企业、教育、医疗、政府、电商）行业解决方案，通用云服务
+市场
+NOTES:
+
+
+=== ORIGINAL SLIDE 53 hidden=False ===
+PaaS
+层服务
+PaaS 
+层：
+ 基础软件服务池，提供基础软件服务，包括
+     
+* 各种基础性的中间件服务器服务： 
+Web 
+服务中间件服务： 
+IIS
+、
+TOMCAT
+， 
+        MAVEN
+，
+ANT
+，
+GIT
+， 
+JBOSS
+， 
+Weblogic
+, 
+.Net
+ Framework, …….
+     
+* 
+开发环境与平台服务：  
+ 
+MyEclipse
+ 2017, Visual Studio 
+2013/2015/2017/2019, ……
+     
+* 
+测试平台服务：
+     
+* 服务集成平台服务：
+     
+* 数据库及管理服务： 
+     
+* 网络配置与管理服务： 
+NOTES:
+
+
+=== ORIGINAL SLIDE 54 hidden=False ===
+PaaS
+层技术
+N-Tier
+架构
+服务
+架构及设计模式： 
+WCF
+、
+OSGI
+、
+RESTful
+、
+…….
+Web 
+Tier 
+技术： 
+HTML/CSS/JAVASCRIPT/, Servlet/JSP
+，
+ASP/ASP.NET, …
+BusinessLogic
+ 
+Tier 
+技术： 
+EJB
+， 
+Spring
+， 
+…….. JNDI
+Data 
+Resource Tier: Database, Hadoop, JPA, Hibernate, DAO 
+Design 
+Pattern: Factory, 
+AbstractFactory
+, Builder, Façade, Strategy, …….
+核心
+业务流程服务
+NOTES:
+
+
+=== ORIGINAL SLIDE 55 hidden=False ===
+PaaS
+层应用
+网络
+通讯与服务： 
+业务
+模型服务： 
+多
+租户管理服务
+多
+组织管理服务
+E-
+组织管理服务
+E-
+流程管理服务 
+E-
+产品管理服务
+……….
+NOTES:
+
+
+=== ORIGINAL SLIDE 56 hidden=False ===
+SaaS
+层应用
+云
+接入门户
+多
+租户服务管理门户
+多
+组织服务管理门户
+电
+商服务门户
+E-
+组织机构服务门户
+E-
+组织业务服务
+门户
+NOTES:
+
+
+=== ORIGINAL SLIDE 57 hidden=False ===
+SaaS
+层技术
+Portal 
+技术： 
+IBM/Microsoft/Oracle/BEA Portal Server, Portlet, ……
+Web 
+Tier 
+技术
+：
+TomCat
+, IIS, 
+ 
+Java Servlet/Bean, ASP/VBScript, PHP, ……
+Client 
+Tier 
+技术： 
+HTML/XHTML/HTML5, 
+CSS/CSS3/ 
+Bootstrap, XML/JSON, 
+JavaScript/ 
+jQuery/E4X, 
+HTML/XML 
+DOM, AJAX, DHTML, Java Applet, ……
+软件
+组装线技术： 
+MAVEN
+， 
+GIT
+， 
+…….
+NOTES:
+
+
+=== ORIGINAL SLIDE 58 hidden=False ===
+COCI
+技术基础
+COCI: Cloud-based Open Cyber-Infrastructure
+COCI
+：数字服务 
+--
+（
+Cyber 
+服务）资源的集散地、组织中心、应用服务中心、模拟及数字化实现医疗服务产业链的组织间进行协调交互、与服务虚拟化的接入环境和平台。
+SaaS
+智能服务终端、软件体系结构及应用，采用数字服务内容的适配器、通讯活动适配器、
+GUIs 
+适配器的结构，实现可动态地配置和接入数字服务云端所提供数字计算服务；客户端能实现以声音、图像、多模式文档、
+2
+维、
+3
+维等模式所表示和表达的服务模型，并进行渲染；如 
+SaaS
+智能服务终端作服务作为 
+E-Doctor Portal
+、
+E-Clinic Portal
+、
+E-Interactive Body Guide Portal
+、
+HealthyLiving
+ e-newsletter Portal
+，
+Self-Healthcare Portal
+、定位器、支付系统、患者社交中心、患者论坛等
+PaaS
+服务其集群，通过数字工场（
+Digital Workplace
+），提供针对数字服务和数字实体的数字表示方法和模型理论，提供将声音、图像、视频、多模式文档、
+2
+维、
+3
+维等素材生产、制造出数字化的服务
+实体，如
+数字化
+医生、数字
+诊室、
+数字导诊、
+......
+IaaS
+服务器集群，通过虚拟化组织技术，建立声音、图像、视频、多模式文档、
+2
+维、
+3
+维等素材的虚拟化组织、存储机制，实现对计算资源、模型资源、素材资源的
+储存
+NOTES:
+COCI: Cloud-based Open Cyber-Infrastructure
+
+=== ORIGINAL SLIDE 59 hidden=False ===
+一
+软件设计工程的多维建模
+内容纲要
+二
+云服务工程建模基础
+三
+COCI
+技术
+基础
+四
+J2EE
+架构
+五
+Windows
+通信基础
+WCF
+NOTES:
+COCI: Cloud-based Open Cyber-Infrastructure
+
+=== ORIGINAL SLIDE 60 hidden=False ===
+SaaS
+智能客户服务终端
+SaaS
+智能客户服务终端技术
+NOTES:
+
+
+=== ORIGINAL SLIDE 61 hidden=False ===
+SaaS
+服务器集群及中间件
+SaaS 
+服务器集群及中间件技术
+NOTES:
+Step#2
+呢？
+
+=== ORIGINAL SLIDE 62 hidden=False ===
+PaaS
+服务器集群及中间件
+PaaS 
+服务器集群及中间件技术
+NOTES:
+Step#4
+呢？
+
+=== ORIGINAL SLIDE 63 hidden=False ===
+IaaS
+服务器集群技术
+IaaS 
+服务器
+集群技术
+NOTES:
+Step#4
+呢
+？
+
+=== ORIGINAL SLIDE 64 hidden=False ===
+IaaS
+服务器
+集群
+IaaS
+服务器集群，通过虚拟化组织技术，建立声音、图像、视频、多模式文档、
+2
+维、
+3
+维等素材的虚拟化组织、存储机制，实现对计算资源、模型资源、素材资源的储存
+NOTES:
+
+
+=== ORIGINAL SLIDE 65 hidden=False ===
+J2EE
+架构
+J2EE Framework
+J2EE
+架构
+客户端层：负责与用户直接
+交互，
+WEB
+浏览器、专用
+的
+Java
+客户端等。
+服务器端组件层
+：基于
+WEB
+的应用
+服务，
+利用
+J2EE
+中的
+JSP
+与
+Java Servlet
+技术
+，响应
+客户端的请求，并向后访问封装有商业逻辑的组件
+。
+EJB
+层
+：主要封装商务逻辑，基于服务器提供的事务处理、负载
+均衡、安全、资源连接等各种基本服务，程序在编写
+EJB
+时可以不关心这些基本的服务，集中注意力于商务逻辑的实现
+。
+企业信息系统层
+：包括企业
+的现有系统
+（数据库系统
+、
+文件系统等），
+J2EE
+提供了多种技术以访问这些系统，如
+JDBC
+访问
+DBMS
+。
+*
+图片引自
+互联
+网
+NOTES:
+J2EE
+的体系结构可以分为四层，如图：
+J2EE
+体系结构图所示。
+·
+客户端层：负责与用户直接交互，
+J2EE
+支持多种客户端，所以客户端既可以是
+WEB
+浏览器，也可以是专用的
+Java
+客户端。
+·
+服务器端组件层：本层是为了基于
+WEB
+的应用服务的，利用
+J2EE
+中的
+JSP
+与
+Java Servlet
+技术，可以响应客户端的请求，并向后访问封装有商业逻辑的组件。
+·EJB
+层：本层主要封装了商务逻辑，完全企业计算机，提供了事务处理，负载均衡、安全、资源连接等各种基本服务，程序在编写
+EJB
+时可以不关心这些基本的服务，集中注意力于商务逻辑的实现。
+·
+企业信息系统层：企业信息系统层包括了企业的现有系统（包括数据库系统、文件系统），
+J2EE
+提供了多种技术以访问这些系统，如
+JDBC
+访问
+DBMS
+。
+在
+J2EE
+规范中，
+J2EE
+平台包括有一整套的服务、应用编程接口和协议，可用于开发一般的多层应用和基于
+WEB
+的多层应用，是
+J2EE
+的核心和基础。它还提供了
+EJB
+、
+Java Servlets API
+、
+JSP
+和
+XML
+技术的全面支持等。
+
+=== ORIGINAL SLIDE 66 hidden=False ===
+一
+软件设计工程的多维建模
+内容纲要
+二
+云服务工程建模基础
+三
+COCI
+技术基础
+四
+J2EE
+架构
+五
+Windows
+通信基础
+WCF
+NOTES:
+
+
+=== ORIGINAL SLIDE 67 hidden=False ===
+J2EE
+多层模型
+J2EE Multitier Model
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 68 hidden=False ===
+J2EE
+技术体系
+J2EE Technological Specifications
+J2EE
+技术体系
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 69 hidden=False ===
+J2EE
+体系架构
+RMI
+J2EE
+ 
+Architecture RMI
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 70 hidden=False ===
+J2EE
+技术
+J2EE
+主要技术
+Java Servlets
+JSP
+（
+Java Server Pages
+）
+EJB
+（
+Enterprise JavaBean
+）
+RMI/IIOP
+（
+Remote Method Invocation/Internet Inter-ORB 
+Protocol
+互联网
+内部对象请求代理
+协议）
+JAF
+（
+JavaBeans Activation Framework
+，
+JavaBeans 
+激活框架）
+JTA/JTS
+（
+Java Transaction Architecture
+，
+Java
+事务构架
+/Java Transaction Service
+，
+Java
+事务服务）
+JMS
+（
+Java Message Service
+）
+JDBC
+（
+Java Database Connectivity
+）
+JNDI
+（
+Java Name and Directory Interface
+）
+Java IDL/CORBA
+JavaMail
+JAAS
+XML
+（
+Extensible Markup Language
+）
+*
+图片引自
+互联
+网
+NOTES:
+1
+、
+J2EE的体系架构——J2EE - 
+zzfx
+ - 
+博客园
+ (cnblogs.com)
+https://www.cnblogs.com/feng9exe/p/11196602.html
+2
+、
+J2EE的体系架构——J2EE - 
+yutingliuyl
+ - 
+博客园
+ (cnblogs.com)
+https://www.cnblogs.com/yutingliuyl/p/7281352.html
+J2EE
+的体系架构
+——J2EE
+基础设施 
+= 
+类库 
++ 
+功能组件
+;
+J2EE
+是开发平台中的基础设施层？
+J2EE
+是
+Java2
+平台企业版（
+Java 2 
+Platform,Enterprise
+ Edition
+），它的核心是一组技术规范与指南，提供基于组件的方式来设计、开发、组装和部署企业应用。
+J2EE
+使用多层分布式的应用模型。
+J2EE
+分层：
+        客户层，运行在客户计算机上的组件，用户与系统的接口逻辑，通过
+http
+协议的来访问应用服务器。
+        表示层，运行在
+J2EE
+服务器上的组件，通过与业务逻辑层互动，将用户需要的数据以适当的方式输出。
+        业务逻辑层，同样是运行在
+J2EE
+服务器上的组件。
+        企业信息系统层（
+EIS
+），是指运行在
+EIS
+服务器上的软件系统。
+        以上层次一般也指三层应用，也就是客户层
++J2EE
+应用服务层
++
+企业信息系统层，分布在三个不同位置：客户计算机、
+J2EE
+服务器及后台的数据库或过去遗留下来的系统。
+J2EE
+的体系架构
+——J2EE
+        
+J2EE
+是
+Java2
+平台企业版（
+Java 2 
+Platform,Enterprise
+ Edition
+），它的核心是一组技术规范与指南，提供基于组件的方式来设计、开发、组装和部署企业应用。
+J2EE
+使用多层分布式的应用模型。
+J2EE
+分层：
+                         
+        客户层，执行在客户计算机上的组件，用户与系统的接口逻辑，通过
+http
+协议的来訪问应用
+server
+。
+        表示层，执行在
+J2EEserver
+上的组件，通过与业务逻辑层互动。将用户须要的数据以适当的方式输出。
+        业务逻辑层，相同是执行在
+J2EEserver
+上的组件。
+        企业信息系统层（
+EIS
+），是指执行在
+EISserver
+上的软件系统。
+        以上层次一般也指三层应用，也就是客户层
++J2EE
+应用服务层
++
+企业信息系统层。分布在三个不同位置：客户计算机、
+J2EEserver
+及后台的数据库或过去遗留下来的系统。
+客户层
+        
+Web
+浏览器
+        也称
+Webclient
+， 以标准格式来显示从
+server
+传递过来的网页，它们传递给浏览器时已经是
+HTML
+或者
+XML
+格式，浏览器正确的显示给用户。
+        小应用程序（
+Applet
+）
+        是嵌在浏览器中的一种轻量级
+client
+。当
+web
+页面不能充分的表现数据或者应用界面的时候，才使用它，
+Applet
+是一种替代
+web
+页面的手段。可以使用
+J2SE
+开发
+Applet
+。
+Applet
+无法使用
+J2EE
+中的各种
+Service
+和
+API
+。须要执行在
+client
+安装了
+Java
+虚拟机的
+Web
+浏览器上。
+         应用程序
+client
+        
+J2EE
+应用程序
+client
+相对
+Applet
+而言。是一个较重量级的
+client
+，可以使用大多数的服务和
+API
+，它执行在客户机上，能提供强大而灵活易用的用户界面，如使用
+Swing
+或
+AWT
+创建的图形化的用户界面（
+GUI
+）。当然。应用程序可直接訪问执行在业务层的
+Bean
+，假设需求同意。也可以打开
+HTTP
+连接，建立与执行在
+Web
+层上的
+Servlet
+之间的通讯。
+J2EE
+应用
+server
+两大容器
+        
+EJB
+容器
++Web
+容器，即业务逻辑层
++
+表示层
+Web
+容器
+        管理全部的
+Servlet
+等
+Web
+组件的执行。对响应客户请求和返回结果提供了执行时的支持。
+EJB
+容器：
+        负责全部的
+EJB
+的执行。支持
+EJB
+组件的事务处理和生命周期管理。以及
+Bean
+的查找和其它服务，支持
+J2EE
+多层架构的基础结构。是一个控制业务实现的执行期环境，并提供事务服务、持久性、安全性等重要的系统服务，让开发者不必开发基础服务而将注意力集中在业务逻辑的实现。
+两大组件
+Web
+组件
++
+Ejb
+组件
+Web
+组件
+        与基于
+Web
+的
+client
+进行交互，
+J2EE
+中有三类
+Web
+组件：
+Servlet
+、
+JSP
+、
+JavaBean
+，
+Servlet
+是
+Webserver
+的功能扩展。接受
+Web
+请求，返回动态的
+Web
+页面。
+Web
+容器中的组件能够使用
+EJB
+中的组件来完毕复杂的业务逻辑。值得注意的是静态的
+HTML
+页面和
+Applets
+不算是
+Web
+层组件。
+EJB
+组件
+        包括三种不同类型的
+EJB
+：会话
+Bean
+、消息驱动
+Bean
+、实体
+Bean
+        
+第一：会话
+Bean
+：着重业务逻辑的实现与控制，负责与
+Web
+层通信，给
+Web
+层提供訪问业务数据的接口。
+当
+client
+完毕运行过程的时候。会话
+Bean
+及相关数据会消失。
+        第二：实体
+Bean
+：代表持久数据。数据相当于存储在数据库表中，它负责保存业务数据，给会话
+Bean
+訪问业务数据的接口。
+        第三：消息驱动
+Bean
+：用于接收、处理客户通过
+JMS
+发送过来的消息，同意业务组件接收衣服的
+JMS
+消息。
+企业信息系统层
+        负责执行企业信息系统软件，包含
+ERP
+、数据库、文件夹服务、其它遗留系统等。
+总结
+       
+J2EE
+所包括的各类组件、服务架构及技术层次。均有共同的标准及规格，让各种依循
+J2EE
+架构的不同平台之间，存在良好的兼容性。解决过去企业后端使用的信息产品彼此之间无法兼容，企业内部或外部难以互通的窘境。
+
+=== ORIGINAL SLIDE 71 hidden=False ===
+J2EE
+客户端
+J2EE Clients
+ Application Clients
+Web Clients
+Applets
+Wireless clients
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 72 hidden=False ===
+J2EE
+标准服务
+J2EE
+标准服务：连接器
+J2EE Standard Services – Connector
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 73 hidden=False ===
+一
+软件设计工程的多维建模
+内容纲要
+二
+云服务工程建模基础
+三
+COCI
+技术基础
+四
+J2EE
+架构
+五
+Windows
+通信基础
+WCF
+NOTES:
+
+
+=== ORIGINAL SLIDE 74 hidden=False ===
+SOA
+基本概念
+面向服务的体系结构
+Service-Oriented Architecture
+，
+SOA
+SOA
+是一
+种
+组件架构模型
+，它将应用程序的不同功能单元称为
+服务，通过
+这些服务之间定义良好的接口和契约联系起来。接口是采用中立的方式进行定义的，它应该独立于实现服务的硬件平台、操作系统和编程语言。这使得构建在各种这样的系统中的服务可以一种统一和通用的方式进行交互。
+服务
+Service
+是
+公开的一组功能的集合
+主要
+特点
+每个服务具有明确的服务边界。
+服务独立，低耦合。
+采用标准的契约定义和通信协议。
+服务是自解释的。
+NOTES:
+
+
+=== ORIGINAL SLIDE 75 hidden=False ===
+什么是
+WCF
+？
+Windows Communication Foundation WCF 
+是 
+Microsoft 
+为构建面向服务的应用程序而提供的统一编程模型。借助这一模型，开发人员可以构建既能跨平台与现有投资集成又能与现有投资交互的安全、可靠和事务处理的解决方案
+。
+WCF
+就是微软对于分布式处理的编程技术的集大成者，它将 
+Enterprise Services
+、
+Remoting
+、
+Web Service
+、
+WSE
+、
+MSMQ
+集成在一起，从而降低了分布式系统开发者的学习曲线，并统一了开发标准。
+WCF
+与以往的分布式
+技术的区别和联系
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 76 hidden=False ===
+WCF
+的定位及适用场景
+WCF
+在
+Windows .NET Framework v3.0
+的架构中的定位
+WCF
+的适用场景
+面向
+SOA
+体系的解决方案
+安全的服务体系
+需要与其他平台交互
+在多个服务器上运行服务以支撑大量的访问负荷、大数据量处理、数据挖掘等工作
+通信技术之间的迁移
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 77 hidden=False ===
+WCF
+的特性
+WCF
+的主要特性
+主要特性
+可配置性
+安全可靠
+高度可扩展性
+属性化编程
+统一性
+任何宿主程序
+互操作性
+兼容性
+NOTES:
+
+
+=== ORIGINAL SLIDE 78 hidden=False ===
+WCF
+与
+SOA
+体系结构
+WCF
+与
+SOA
+的关系
+*
+图片引自
+互联
+网
+NOTES:
+
+
+=== ORIGINAL SLIDE 79 hidden=False ===
+WCF
+的机制
+客户端与服务的交互机制
+NOTES:
+
+
+=== ORIGINAL SLIDE 80 hidden=False ===
+服务端点（
+EndPoint
+）
+服务端点
+ABC
+A(Address)
+：物理地址，逻辑地址
+B
+(
+Binding)
+C(Contract)
+地址（
+Address
+）
+契约（
+Contract
+）
+绑定（
+Binding
+）
+NOTES:
+
+
+=== ORIGINAL SLIDE 81 hidden=True ===
+实验二
+云
+服务工程设计环境、编程及开发技术
+云服务工程设计环境与平台
+预操作讲解
+School of Software Engineering (BJUT-SSE)
+云服务工程（
+Cloud
+ 
+Service
+ 
+Engineering
+）
+ 
+NOTES:
+
+
+=== ORIGINAL SLIDE 82 hidden=False ===
+小结
+主题：云服务工程
+SOA
+设计基础
+软件设计的多维建模：
+EA
+方法论，软件体系架构（
+SA
+）的核心技术基础
+绩效参考架构
+Performance Reference Architecture
+业务参考架构
+Business Reference Architecture
+技术参考架构
+Technical Reference Architecture
+组件参考架构
+Component Reference Architecture
+数据参考架构
+Data/Information Reference Architecture
+云服务工程建模基础：
+PowerDesigner
+ 
+构建云服务理论和服务模式
+软件开发模型、软件模型设计方法、
+UML
+建模技术、
+PowerDesigner
+建模技术
+ICloudService
+、
+CloudServiceFactory
+EnterpriseCloudService
+、
+ 
+EducationCloudService
+、
+ 
+HealthcareCloudService
+、
+ 
+GovermentCloudService
+云
+服务技术参考模型：
+IaaS
+层体系架构与技术、
+PaaS
+层应用与技术、
+SaaS
+层应用与技术
+COCI
+技术基础：
+SaaS
+智能客户服务终端及
+SaaS
+、
+PaaS
+、
+IaaS
+服务器集群与中间件
+J2EE
+框架：
+J2EE
+架构、多层模型、技术体系（服务器端和客户端）、
+J2EE
+标准服务
+WCF
+技术基础：
+SOA
+和
+WCF
+的概念，
+WCF
+的定位及适用场景、特性、体系架构、机制
+NOTES:
+
+
+=== ORIGINAL SLIDE 83 hidden=False ===
+课后自学安排
+课后分发：讲课课件
+，实验
+课课件
+，
+实验二报告
+模板，操作录屏。
+继续
+学习
+UML
+建模技术
+访问
+UML 
+教程
+_w3cschool
+网站
+https://www.w3cschool.cn/uml_tutorial/uml_tutorial-19ew28y7.html
+。按照网页中的教程完成
+UML
+建模技术相关知识的学习。
+继续学习
+PowerDesigner
+按照“
+PowerDesigner16.7
+中文教程
+-
+数据库模型操作教程”进行学习
+学习视频网址：
+https://www.bilibili.com/video/BV17t411T7ju?from=search&seid=13368073192704032172
+继续
+学习
+JAVA
+编程
+Java
+学习网站
+”https://www.runoob.com/java/java-tutorial.html”
+。按照网页中的教程完成
+Java
+开发环境的配置和基础语法的学习。
+Web
+应用编程学习参考（
+HTML, CSS, 
+Javascript
+, jQuery, JSON, Bootstrap, Java Applet
+）
+w3school 
+在线教程
+https://www.w3school.com.cn/
+菜鸟教程 
+- 
+ 
+https://www.runoob.com
+/
+AI
+编程学习参考
+《AI
+编程与智能体开发》，林子雨 编著，人民邮电出版社 预计2026年11月上市销售
+官网：
+https://dblab.xmu.edu.cn/post/ai-programming-agent/
+Vibe Coding：AI 
+时代的高效编程范式，
+https://app.ai-shifu.cn/c/652bdd163f4a4564a1da5e291b9c3a84
+NOTES:
+
+
+=== ORIGINAL SLIDE 84 hidden=False ===
+问题与
+研讨
+Q & A
+林绍福
+软件楼
+313D
+， 
+linshaofu@bjut.edu.cn
+2026
+年
+10
+月
+1
+日
+School of Software Engineering (BJUT-SSE)
+云服务工程（
+Cloud
+ 
+Service
+ 
+Engineering
+）
+ 
+NOTES:

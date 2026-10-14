@@ -1,0 +1,361 @@
+{
+  "archives": [
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\target\\football-portal.war",
+      "manifest": "Manifest-Version: 1.0\r\nBuild-Jdk-Spec: 1.8\r\nCreated-By: Maven WAR Plugin 3.4.0\r\n\r\n",
+      "classes": [
+        {
+          "entry": "WEB-INF/classes/cloud/football/portal/ApiServlet.class",
+          "major": 52
+        },
+        {
+          "entry": "WEB-INF/classes/cloud/football/portal/CloudServiceFactory.class",
+          "major": 52
+        },
+        {
+          "entry": "WEB-INF/classes/cloud/football/portal/SecurityHeadersFilter.class",
+          "major": 52
+        },
+        {
+          "jar": "WEB-INF/lib/football-contracts-1.0.0-SNAPSHOT.jar",
+          "class_count": 4,
+          "major_values": [
+            52
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "WEB-INF/lib/jackson-annotations-2.17.3.jar",
+          "class_count": 74,
+          "major_values": [
+            50,
+            53
+          ],
+          "higher_than_java8": [
+            {
+              "entry": "module-info.class",
+              "major": 53,
+              "versioned_or_module_info": true
+            }
+          ]
+        },
+        {
+          "jar": "WEB-INF/lib/jackson-core-2.17.3.jar",
+          "class_count": 219,
+          "major_values": [
+            52,
+            53,
+            55,
+            61,
+            65
+          ],
+          "higher_than_java8": [
+            {
+              "entry": "META-INF/versions/9/module-info.class",
+              "major": 53,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/11/com/fasterxml/jackson/core/io/doubleparser/BigSignificand.class",
+              "major": 55,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/11/com/fasterxml/jackson/core/io/doubleparser/FastDoubleSwar.class",
+              "major": 55,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/11/com/fasterxml/jackson/core/io/doubleparser/FastIntegerMath.class",
+              "major": 55,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/17/com/fasterxml/jackson/core/io/doubleparser/FastDoubleSwar.class",
+              "major": 61,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/17/com/fasterxml/jackson/core/io/doubleparser/FastIntegerMath.class",
+              "major": 61,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/21/com/fasterxml/jackson/core/io/doubleparser/FastDoubleSwar.class",
+              "major": 65,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/21/com/fasterxml/jackson/core/io/doubleparser/FastIntegerMath.class",
+              "major": 65,
+              "versioned_or_module_info": true
+            }
+          ]
+        },
+        {
+          "jar": "WEB-INF/lib/jackson-databind-2.17.3.jar",
+          "class_count": 785,
+          "major_values": [
+            52,
+            53
+          ],
+          "higher_than_java8": [
+            {
+              "entry": "META-INF/versions/9/module-info.class",
+              "major": 53,
+              "versioned_or_module_info": true
+            }
+          ]
+        },
+        {
+          "jar": "WEB-INF/lib/jboss-ejb-api_3.2_spec-1.0.0.Final.jar",
+          "class_count": 81,
+          "major_values": [
+            51
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "WEB-INF/lib/jboss-ejb-client-2.1.4.Final.jar",
+          "class_count": 212,
+          "major_values": [
+            50
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "WEB-INF/lib/jboss-logging-3.3.0.Final.jar",
+          "class_count": 48,
+          "major_values": [
+            50
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "WEB-INF/lib/jboss-marshalling-1.4.10.Final.jar",
+          "class_count": 188,
+          "major_values": [
+            50
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "WEB-INF/lib/jboss-marshalling-river-1.4.10.Final.jar",
+          "class_count": 32,
+          "major_values": [
+            50
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "WEB-INF/lib/jboss-remote-naming-2.0.4.Final.jar",
+          "class_count": 123,
+          "major_values": [
+            50
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "WEB-INF/lib/jboss-remoting-4.0.18.Final.jar",
+          "class_count": 185,
+          "major_values": [
+            50
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "WEB-INF/lib/jboss-sasl-1.0.5.Final.jar",
+          "class_count": 54,
+          "major_values": [
+            50
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "WEB-INF/lib/jboss-transaction-api_1.2_spec-1.0.0.Final.jar",
+          "class_count": 22,
+          "major_values": [
+            50
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "WEB-INF/lib/xnio-api-3.3.4.Final.jar",
+          "class_count": 375,
+          "major_values": [
+            51
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "WEB-INF/lib/xnio-nio-3.3.4.Final.jar",
+          "class_count": 55,
+          "major_values": [
+            51
+          ],
+          "higher_than_java8": []
+        }
+      ]
+    },
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-paas\\target\\football-paas.ear",
+      "manifest": "Manifest-Version: 1.0\r\nBuild-Jdk-Spec: 1.8\r\nCreated-By: Maven EAR Plugin 3.3.0\r\n\r\n",
+      "classes": [
+        {
+          "jar": "football-persistence.jar",
+          "class_count": 48,
+          "major_values": [
+            52
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "football-services.jar",
+          "class_count": 26,
+          "major_values": [
+            52
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "lib/cloud.football-football-contracts-1.0.0-SNAPSHOT.jar",
+          "class_count": 4,
+          "major_values": [
+            52
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "lib/cloud.football-football-domain-1.0.0-SNAPSHOT.jar",
+          "class_count": 7,
+          "major_values": [
+            52
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "lib/cloud.football-football-ingestion-1.0.0-SNAPSHOT.jar",
+          "class_count": 12,
+          "major_values": [
+            52
+          ],
+          "higher_than_java8": []
+        },
+        {
+          "jar": "lib/com.fasterxml.jackson.core-jackson-annotations-2.17.3.jar",
+          "class_count": 74,
+          "major_values": [
+            50,
+            53
+          ],
+          "higher_than_java8": [
+            {
+              "entry": "module-info.class",
+              "major": 53,
+              "versioned_or_module_info": true
+            }
+          ]
+        },
+        {
+          "jar": "lib/com.fasterxml.jackson.core-jackson-core-2.17.3.jar",
+          "class_count": 219,
+          "major_values": [
+            52,
+            53,
+            55,
+            61,
+            65
+          ],
+          "higher_than_java8": [
+            {
+              "entry": "META-INF/versions/9/module-info.class",
+              "major": 53,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/11/com/fasterxml/jackson/core/io/doubleparser/BigSignificand.class",
+              "major": 55,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/11/com/fasterxml/jackson/core/io/doubleparser/FastDoubleSwar.class",
+              "major": 55,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/11/com/fasterxml/jackson/core/io/doubleparser/FastIntegerMath.class",
+              "major": 55,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/17/com/fasterxml/jackson/core/io/doubleparser/FastDoubleSwar.class",
+              "major": 61,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/17/com/fasterxml/jackson/core/io/doubleparser/FastIntegerMath.class",
+              "major": 61,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/21/com/fasterxml/jackson/core/io/doubleparser/FastDoubleSwar.class",
+              "major": 65,
+              "versioned_or_module_info": true
+            },
+            {
+              "entry": "META-INF/versions/21/com/fasterxml/jackson/core/io/doubleparser/FastIntegerMath.class",
+              "major": 65,
+              "versioned_or_module_info": true
+            }
+          ]
+        },
+        {
+          "jar": "lib/com.fasterxml.jackson.core-jackson-databind-2.17.3.jar",
+          "class_count": 785,
+          "major_values": [
+            52,
+            53
+          ],
+          "higher_than_java8": [
+            {
+              "entry": "META-INF/versions/9/module-info.class",
+              "major": 53,
+              "versioned_or_module_info": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "relative": "index.html",
+      "source_sha256": "ca691e7e0c38f2033491fac7588b7d3dcec681d5d1dca134af0dfb86e84898a4",
+      "war_sha256": "ca691e7e0c38f2033491fac7588b7d3dcec681d5d1dca134af0dfb86e84898a4",
+      "exploded_sha256": "ca691e7e0c38f2033491fac7588b7d3dcec681d5d1dca134af0dfb86e84898a4"
+    },
+    {
+      "relative": "assets/app.js",
+      "source_sha256": "212a446478ef93ad6cae99ed0b7a27cbbf569ac3b7183170dde5144291fa1185",
+      "war_sha256": "212a446478ef93ad6cae99ed0b7a27cbbf569ac3b7183170dde5144291fa1185",
+      "exploded_sha256": "212a446478ef93ad6cae99ed0b7a27cbbf569ac3b7183170dde5144291fa1185"
+    },
+    {
+      "relative": "assets/media.js",
+      "source_sha256": "6f6d27bf8a7509d2615bb0991fd9f1bfb818c70461d59f0baa572dd48017dabe",
+      "war_sha256": "6f6d27bf8a7509d2615bb0991fd9f1bfb818c70461d59f0baa572dd48017dabe",
+      "exploded_sha256": "6f6d27bf8a7509d2615bb0991fd9f1bfb818c70461d59f0baa572dd48017dabe"
+    },
+    {
+      "relative": "assets/styles.css",
+      "source_sha256": null,
+      "war_sha256": null,
+      "exploded_sha256": null
+    }
+  ],
+  "jdbc": {
+    "path": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\deployments\\mysql-connector-java-5.1.49.jar",
+    "sha256": "5bba9ff50e5e637a0996a730619dee19ccae274883a4d28c890d945252bb0e12",
+    "manifest": "Manifest-Version: 1.0\r\nAnt-Version: Apache Ant 1.8.2\r\nCreated-By: 1.8.0_241-b07 (Oracle Corporation)\r\nBuilt-By: pb2user\r\nSpecification-Title: JDBC\r\nSpecification-Version: 4.2\r\nSpecification-Vendor: Oracle Corporation\r\nImplementation-Title: MySQL Connector Java\r\nImplementation-Version: 5.1.49\r\nImplementation-Vendor-Id: com.mysql\r\nImplementation-Vendor: Oracle\r\nBundle-Vendor: Oracle Corporation\r\nBundle-ClassPath: .\r\nBundle-Version: 5.1.49\r\nBundle-Name: Oracle Corporation's JDBC Driver for MySQL\r\nBundle-ManifestVersion: 2\r\nBundle-SymbolicName: com.mysql.jdbc\r\nExport-Package: com.mysql.jdbc;version=\"5.1.49\";uses:=\"com.mysql.jdbc.\r\n log,javax.management,javax.naming,javax.net.ssl,javax.xml.parsers,jav\r\n ax.xml.stream,javax.xml.transform,javax.xml.transform.dom,javax.xml.t\r\n ransform.sax,javax.xml.transform.stax,javax.xml.transform.stream,org.\r\n xml.sax\",com.mysql.jdbc.jdbc2.optional;version=\"5.1.49\";uses:=\"com.my\r\n sql.jdbc,com.mysql.jdbc.log,javax.sql,javax.naming,javax.naming.spi,j\r\n avax.transaction.xa\",com.mysql.jdbc.log;version=\"5.1.49\",com.mysql.jd\r\n bc.profiler;version=\"5.1.49\",com.mysql.jdbc.util;version=\"5.1.49\",com\r\n .mysql.jdbc.exceptions;version=\"5.1.49\",com.mysql.jdbc.exceptions.jdb\r\n c4;version=\"5.1.49\",com.mysql.jdbc.interceptors;version=\"5.1.49\",com.\r\n mysql.jdbc.integration.c3p0;version=\"5.1.49\";uses:=\"com.mchange.v2.c3\r\n p0\",com.mysql.jdbc.integration.jboss;version=\"5.1.49\";uses:=\"org.jbos\r\n s.resource.adapter.jdbc,org.jboss.resource.adapter.jdbc.vendor\",com.m\r\n ysql.jdbc.configs;version=\"5.1.49\",org.gjt.mm.mysql;version=\"5.1.49\";\r\n uses:=\"com.mysql.jdbc\",com.mysql.fabric;com.mysql.fabric.hibernate;co\r\n m.mysql.fabric.jdbc;version=\"5.1.49\";uses:=\"com.mysql.jdbc,javax.xml.\r\n datatype;org.hibernate;org.hibernate.cfg;org.hibernate.service;org.hi\r\n bernate.service.jdbc.connections.spi\"\r\nImport-Package: javax.net.ssl;javax.crypto;resolution:=optional,javax.\r\n xml.parsers;javax.xml.stream;javax.xml.transform;javax.xml.transform.\r\n dom;javax.xml.transform.sax;javax.xml.transform.stax;javax.xml.transf\r\n orm.stream;org.w3c.dom;org.xml.sax;org.xml.sax.helpers;resolution:=op\r\n tional,javax.sql;javax.naming;javax.naming.spi;javax.transaction.xa;r\r\n esolution:=optional,javax.management;resolution:=optional,com.mchange\r\n .v2.c3p0;version=\"[0.9.1.2,1.0.0)\";resolution:=optional,org.jboss.res\r\n ource.adapter.jdbc;org.jboss.resource.adapter.jdbc.vendor;resolution:\r\n =optional,org.slf4j;resolution:=optional,javax.xml.datatype;org.hiber\r\n nate;org.hibernate.cfg;org.hibernate.service;org.hibernate.service.jd\r\n bc.connections.spi;resolution:=optional\r\n\r\n"
+  }
+}

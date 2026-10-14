@@ -1,0 +1,1784 @@
+=== page 1 ===
+丸 1 彳上 /
+飞彳计算机学院
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+
+=== page 2 ===
+《 彐丿
+coMPUTE&
+“ 上计算机字院
+“ CS
+COLLEGE OF COMPUTER SCIENCE
+\ ， ，@ BEIJING UNIVERSITY OF TECHNOLOGY
+云计算平台 (saas 、 Paas 、 《 aas) 和环境
+0 北 《 过 0
+
+=== page 3 ===
+丁梓氵函
+王氵闰石
+王子日希
+第 5 组 （ 表 5 + 6 ） 第 6 组 ：
+赵墨氵函
+刘睿氵函
+
+=== page 4 ===
+实战项目 ： " 物联网与智慧城市关钅建技术及示范 " 2020 年度重点专项项目 " 面向城市宜居的认知计
+算与一体化服务平台及其应用示范 " 课题 2 " 宜居城市全域联动认知计算关键技术研究与系统研发 "
+欢谱入医疗云
+． ） 0 ht@丿40醚《 hO 8081 / Cloud 0 尾 t/l- 这 M nageS 酊 TO 引誦 on 到 og & u rname 西张三 & 些 0 冠 = 123455 鼕
+] 0 ] ho 守 8 1 稀示
+迎进入医疗云
+首页说明就 /i]
+诊断记录
+2022 £ & 14
+2022 £ 16
+早否嵇
+工 0 的
+
+=== page 5 ===
+实战项目 ： 数智北京创新场景揭榜挂帅项目一一北京市域光伏资源分级评估
+谄 ， ； ， 与旧 ； 萨生适是
+· 0 0 这緬计
+的 0 （ ， 0 霖吓
+52360
+1 760 ， 148 ． 14
+5 7 1
+
+=== page 6 ===
+一 + 卜 ` 厶匕
+卫目匕 ． 厶 ．
+0 0 100r00 巛
+欢迎进入节能云
+云芒到 § 圣佐们
+的对光@的雄醖
+云芒到 § 圣们
+的对光@的地醖
+
+=== page 7 ===
+欢迎进入企业云
+
+=== page 8 ===
+实验环节
+· 实验 1 ： 云计算平台 (saas 、 Paas 、 laas) 和环境的搭建 、 配置 、 与部署机制
+· 实验 3 ： saas p 。 rta 丨编程与 saas 服务中间件技术
+
+=== page 9 ===
+云计算实验课程总体安排
+2 使用 」 ND 丨连接数据
+3 使用 」 PA 机制操作数
+
+=== page 10 ===
+实验四 ： 后台逻辑层面编程一 > WildF 《 y 中间件容器 （ 逻辑代码接
+实验三 ： SaaS Web 编程一 > mcat 中间件容器 （ 页面部署发布
+实验二 ． 细化总体环境设计 (PowerDesigner) +SaaS Web 编
+总体环境设计 (PowerDesigner) + 环境安装配置
+
+=== page 11 ===
+云计算实验课程组内分工安排
+》 s 0A 云体系结构 ： 组员
+》 SaaS 层实施 ： 组员
+》 PaaS 层实施 ： 组员
+
+=== page 12 ===
+0 内容纲要
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+搭建 A 《 编程环境
+
+=== page 13 ===
+教学目标
+l-earrung ODJeCtlVeS
+． 搭建基于物王野虚拟机集群 | aaS 层环境与配置
+成果交付物 ： CIoud Service Engineering-Lab 一 1 Report （ 试填模板 ）
+成果交付时间 ： 2026 · 10 · 7
+
+=== page 14 ===
+用 powerDesigner 进行 laas 服务器集群建模
+· lntel i5 3.2GHz （ 3 ． 2 * 2 ^ 10 * 2 ^ 10 次运算 ）
+
+=== page 15 ===
+首信云提供的服务必须符合本服务条款的约定 。
+1 ． 1
+1 ． 2
+1 ． 3
+项目内容 ： 本项目内容主要是为甲方提供必要的软硬件基础设施 ， 并为甲方系
+统运行提供必要的技术服务 。
+服务清单 ： 乙方为甲方提供 1 台云虚拟主机 （ 配置 ： 4C/8g ， ） ； 含
+100G
+性能存储 、 《 个外网 IP 、 5M 外网带宽 ， 另外赠送的 25 方直信视题云服务时间
+截至到 2020 年 12 月 30 日 。
+实施范围 ： 本期建设范围是 “ 国家速滑馆智能化服务关键技术研宄与应用 ， ， 项目
+中国家速滑过转输与数据汇聚共亨智能化服务关键技术部分的研究内容
+(http: / / 219 ． 232 ． 206 ． 195 ） ， 包括 ： 构建智能终端和传感器网络集成示范系统 ；
+搭建基于 “ 云网一雾一端 ” 的国家速滑馆智能融合网络示范系统 ； 构建国家速滑
+簋汇聚共享平台 ， 实现对感知层多源异 + 勾数据的采集 、 传输 、 交换 、 共享 ，
+实现跨系统数据端到端实时可达和高性能传输 ， 支撑场馆建筑设备设施和运行管
+理业务数据和外部系统数据的汇集和共享 ， 为智慧场馆一体化支撑平台及相关业
+务应用服务提供数据支撑 。
+北京首
+钢自动
+化信息
+技术有
+限登司
+误用捡到 ， 支持对干工是否误用的
+磴 。 安全略磴 ， 能郇到包言
+认巛访问制 、 机密性 、 密码使用
+和特权管理方面的缺陷 ·
+很惦冬与后续苜钢园运相关保
+密性@求， 采用首自信云服务作为系
+罟与环 （ 配詈 ： 菽据厍
+1 台 ， QU 4 忮 E ， 惦厍版本
+& 0 ， 存储空间 100 B ， 亏用网
+络 ； 云务 1 台 ， C 删 16 ， 内存
+64 GB ， 内网芾宽 IOGEPS ， 存储空
+10 ； ， 回绍类型支持叩小
+附加插服务 、 云防火服务等 ，
+外带宽 1 ） 《 甩期 2 年 ， 相
+赁用 0 元 ／ 年 ， 共计 5 力元
+5 ． 0
+1 & 0
+（ 3 ） 燃料动力
+（ 4 〕 出版 / 文献 / 信息传播 / 知识产事务费
+根据 《 国家苤点研发汁划重点项项目硕算编报指南 》 （ 国科发责 〔 团 17 〕
+
+=== page 16 ===
+/ 通用性不咼 ；
+
+=== page 17 ===
+整合计算资源成为硬件资源池 ， 实现资源的 0n-Demand 配置
+
+=== page 18 ===
+使用 PowerDesigner 进行 laas 服务器集群建模
+
+=== page 19 ===
+Wildfly10. 0 (JBOSS) ， WebIogic （ 可选 ） ， ． Net Framework （ 可选 ） ，
+JDKI. 8 ， MyEcIipse 2017 ， Visual Studio 2013 / 2015 / 2017 / 2019 （ 可选
+MySQL56 ， SQLyog, SQL Server （ 可选 ） ， Navicat （ 可选 ） ，
+
+=== page 20 ===
+囗 MyEcIipse 2017
+· JDK l. 8
+WeIcome tO WildFly ] 0
+Your Wild Fly ] 0 running.
+Documentation | Ou 忙 st 忒丨 t 、 Administration Console
+WildFlv Project 《 IJ 、 “ Forum 《 Report dn 休 、 ue
+JBcssCommunity
+10 0 嗎 db 庵 it. the for 凌 t'O 们 ； 山七 undettOW 、 ub 、 、 tem ．
+Java
+ORACLE
+me mueclipse
+Your Full-Stack IDE
+Continuous Release Train
+Apache Tomca 9 · 0 · 24
+If you're see
+Recommen
+Security_CQI
+Manage-LApl
+CIusteringIS
+
+=== page 21 ===
+、 VebLogic Server
+Microsoft
+Welcome tO WildFly 1 0
+Your WildFly ] 0
+《 Qu 忙 00 、 》 旮 dmini 《 000n [ on 、 0
+／ 0e0 《 U5er 《 Report an 区 S
+」 Bcss （ 0m1 《 丽
+Apache Tomca 9 ． 0 ． 24
+Recommenl
+$ecurity Con
+ManageLA}2E
+r.Inefarinrt/Ri
+
+=== page 22 ===
+File Fdit Navigare Search Projecr Run Windo•.X' Help
+， CIoud ， 0 VVebRoot ， 《 0 indeYJSP
+《 MyEclipse DashOoard
+project?
+2 《 《 m 卩 0 冒 pro 怍 0 from 0 已 5 口
+Get 3tarted so•ething ，
+Latest
+MyEc'igse 2021 雪 24 一 R 射 「 hed and Refined!
+COt source C ontrol ？
+《 0 诞 & out 虻 n 0 ct 行 0 口 SCM
+忌 《 m 00 0 已亡 trom Git
+Developing a REST 0 SeNice With MyEClipse
+Exgosing 卵三 ntiti 凸 vi& REST Web Services
+DeveIoping JAX-RPC We5 Se 、 tor WebSphere
+a 」 ． 0 与 V 已 0 5 已 ice & Client
+VisuaI Studi0
+Cloud
+nt to do ？
+C Web 忙 0 已 0
+． 彳 a Web Service
+Modern Web
+， CreaIe a Web Service CIienI
+Reports DB
+General 《 Learning Center Examples [ 09 Templares Metrics
+」 Don't show dashboard on startup
+
+=== page 23 ===
+
+
+=== page 24 ===
+SQL Server Management Studio
+v180P 「 cview 4
+0 2 創 6 Mir_rOSOft
+
+=== page 25 ===
+囗 We b Tier 技术 ： HTM L/CSS/JAVASCRI PT/, ServIet/JSP ， ASP/ASP.NET, 。
+
+=== page 26 ===
+日 ， 甲
+制造业
+未成年用户
+零售企业
+青年用户
+信息技术企业
+中年用户
+农林企业
+服务产品
+软件产品
+老年用户
+
+=== page 27 ===
+到使用 」 2EE 平台 、 」 2EE 架构 、 」 2EE 中间件技术
+/ 用 」 2EE 平台实施软件应用 lmplementing Application Using J2EE Platform （ C re ate Web Sites that
+/ 亻吏用 J2EE APls ， UsingJ2EE APls ：
+J2SE, JDBC, ServIet/JSP, EJ B, JNDI.
+Working with components of J2EE ： 」 ava application, Applet, ServIet, JSP,EJB (JNDI, JTA, JmaiI, ）
+
+=== page 28 ===
+
+
+=== page 29 ===
+囗 J ava DeveIopment Kits (JDK Java 开发包 ） ： JDK 1 · 8
+囗 J2EE 集成开发环境 ： Eclipse ， MyEclipse' Jbuilder, NetBean ， IBM WSAD （
+
+=== page 30 ===
+JDK 1 · 8 环境安装及配置
+囗 lnstall java_ee sdk-6u2-jdk-windows.exe
+1 JAVA_HOME c:\Program FiIes\Java\jdk1.8.O_341
+2 CLASSPATH .;c:\Program FiIes\Java\jdk1.8.O_341\Iib\dt.jar; c:\Program
+FiIes\Java\jdk1.8.O_341\Iib\tooIs.jar;
+
+=== page 31 ===
+0 MyEclipse 旧 E Environment
+
+=== page 32 ===
+囗 Setup TOMCAT's Home Directory
+
+=== page 33 ===
+SourceCodes -Java - Dashboard 一 M li se Ente •se Workbench
+File Edit Navigate Search Project Run Window Help
+MyEclipse Dashboard
+A1ready have project?
+0 lmport project from file system
+Get started on S o•ething nev ！
+Latest Hevs
+MyEclipse 2021 Sneak Peek—Awesome AF
+GOt a project in S ource control?
+0 Check out as Maven project 行 om SCM
+lmport projects from Git
+Docu•entation
+JEE
+C10ud
+Reports & DB
+General Learning Center
+'hat dO you vant tO
+． · Create an EAR Project
+Create an EJB Project
+0 Create a Web Project
+do ？
+Create 月 Weh Fraament Proipct
+Examples Delivery Log Templates
+MetrlCS
+Developing 」 EE Enterprise Applications
+Developing an EJB 3 Stateless Session Bean
+Creating Web Projects in MyEclipse
+Using Web Fragments with Web Projects
+[ ] Don't show dashboard on startup
+
+=== page 34 ===
+Apache Tomca 羽 ． 0 ， 24
+if you•re soeing this. youVe successfully installod Tomcat. Congratulations!
+Rocommonded Roadlng:
+Deve p 此 k Start
+Managing Tomcat
+Documontation
+Getting Help
+EAA and M• 山 ，
+
+=== page 35 ===
+囗 Unzip jboss-as-distribution-6.I.O.Final.zip intO directory
+」 BOSS HOME: D:\env\wildfIy-10.0.O.FinaI
+path D:\env\wiIdfIy-IO.O.O.FinaI\bin
+
+=== page 36 ===
+C 0 127n0 ， 1 ： 80 閽
+江撷两鱼一
+Your WildFly 10 running.
+Documentauon 《 QuiCkStarts | AdminiStration Console
+WlIcIFIy Project 《 user Forum 《 Report an lSSUe
+1 匕不工业士 # ·
+HIS 2021 》 0 枘 0
+h 引可或一
+0 迎学
+
+=== page 37 ===
+
+
+=== page 38 ===
+SourceCodes - Java - Dashboard - MyEclipse Enterprise Workbench
+File Edit Navigate Search Project Run Wlndow Help
+生 MyEcIipse Dashboard
+Cet started on so•ething nev ！
+Close
+COt proj ect in S our C e control?
+了 4 Check out as Maven project from SCM
+Docunentation
+Developing JEE Enterprise Applications
+． Create an EAR Project
+0 Create an EJB Project
+Cre 刁怡闩 Weh Fraa ment Proiect
+General Learning Center Examples Delivery Log Templates
+Metrics
+囗 Don't show dashboard on startup
+
+=== page 39 ===
+MyEclipse _ Window _ Show View -- Servers
+problems Tasks web Browser 0 console
+Mode
+Locaüon
+． MyEclipse Derby
+． MyEclipse Tomcat
+Status
+Stopped
+花 Stopped
+00 0 《 是凹
+
+=== page 40 ===
+Problems Tasks web Browser 0 “ e
+胴 0s5 5
+冫 MYEclipseTomcat
+Tomcat 7 以
+） 、 webLogic
+Running oebug
+戔 stopped
+0 《 0 鬱
+
+=== page 41 ===
+
+
+=== page 42 ===
+。 vs code/ 旧 E 开发环境令 A | 能力接入层令大模型服务
+AP 《 调用模式
+
+=== page 43 ===
+刁 \ 纟吉
+到主题 ： 云计算平台 (saas 、 Paas 、 laas) 和环境的搭建 、 配置与部署机制
+囗搭建基于物理 / 虚拟机集群 | aas 层环境与配置
+/ 」 DKI ． 8 ， PowerDesigner16.5 ， MyEcIipse2017
+VTomcat9.0 ， Wi 尾 F | y10 ． 0 ， MySQL
+囗可选 ： A | 编程环境搭建与配置
+
+=== page 44 ===
+
+
+=== page 45 ===
+0 实验流程
+搭建基于物理 / 虚拟机集群 《 aaS 层环境与配置
+搭建掌握 A 《 编程环境及部署实现
+
+=== page 46 ===
+庾用 powerDesigner 进行 laas 服务器集群建模
+a. 安装 [ 些四 〔 ， 工具
+解压 pgg 四 《 安装文件 ， 并双击些些四些猸 ，
+0 教 0 麟
+在卩四鰉 〔 安装界面 ， 点击 Next,
+； 虍 “ ' 0 。 “ 0 “ 匆 " ^ ． 16.S “ 1 & 50 」 ge2
+Sybase PowerDes ig ner 16 ． 5
+ri'* lr“咆引“@曾远“d 司 S 虍 《 P «O “ 0 “ 1 & 5 on 虍上 《@伊家“ 《 0 妯
+
+=== page 47 ===
+吏用 PowerDesigner 进行 laas 服务器集群建模
+在本页面点击 Tna | ， 然后点击 Next,
+S 、 七 0 不 e POwerOesigr•er 165 · 165 ． 03982
+Sybase PowerDesigner 16 ， 5
+Se ct ， 瞒 」 ' ou ：
+T'id
+} " 0e0 “ 015d
+S Se ． L 引 L en 帕
+(¯ 引以 S 和 ． S 到
+臼 L “ ．
+
+=== page 48 ===
+在该页面中选择 | Agree 。 并击 Next, 并选择安装路径
+流 00。唾'0@刂呛。和' 5 - 1 & 5 ℃ 3
+LINIIED SIATES
+却緔 TN 囗 Re 到 《 № · “ # 0 “ “ “ “ 〕 c “ h 地 》
+0 0 和囗 E
+8 刂卩 8YTHESE ． 阉珩 USE THE FF 囗
+以 ℃ K 《 、 H 丨 0 OR I&SIÅLL THE
+TERYSOF 凵 「 E E,
+1 TR41JSE 0 和 A00 》 0 0 的地 0 到 0 的
+000 慵 m40 @000 的地 0 0 》 0 ， 0 ， 0 到 01
+OO ， 到 《 AßREE ℃ 0 、，酽收@ 嘜 0 刂0吓引@
+@ 00 0 0q0 ， 05 1 5 ℃ 3 2
+丨 0 貊 0 引 《 山 0 ， 0 珧性紀 0 0 》 《 苫 0 ， 齒 000y
+上 0 」
+
+=== page 49 ===
+安装完成后点击 Flmsh0
+S 》 心孬 “ PowerDes;gner 16 ． 5 。 16 ． ， 3 2
+以 a 》 d Wizud Ct—åete
+T № 汾@硒鼾础， WÉ dh 《 区 《 0 》 ' 0 曲 dS 虍 eP 鼕酆 000 ， 〔 k FÉgth 《 0 0 妯
+
+=== page 50 ===
+b. 打开 gn 工具
+文 # 旧 《 K):2 以嗖黜 0过@ 工風 C) ： 4 工風 0 口 》 旦口鬲助
+到司云巫 I 囌嫔 * 胃
+云工理目
+
+=== page 51 ===
+f 吏用 PowerDesigner 进行 laas 服务器集群建模
+a. 创建项目 ． 文件一 > 新建项目 ->Location( 创建自己的文件夹 ， 所有项目都要放在自己
+的文件夹中 ）
+CtH•F3
+
+=== page 52 ===
+0 •:Empty Pr 《 ： 1 、
++ 」 Frame. 、 0 '
+面的云脲务鯿方
+- 。 《 0 ' 儲 mn ' 还忙噝 〔 0 甾 2020750 〕 0 ^ “ 0 ' ' 0
+、 面的云
+1 、 创建项目名称 （ 可自定义 ）
+2 、 设定项目存储地 ±
+3 、 点击 OK, 创建项目
+
+=== page 53 ===
+丨吏用 PowerDesigner 进行 laas 服务器集群建模
+0 ， 私 2 0 、 过 《 ； 还 ： 0 《 ： ； 过还吲 0 主 ． 0 飞上 》 ！ 还 I ， 匚 》 毳 ， 0 0 暫
+． 0 韭間云舞工决方
+刂建成功
+
+=== page 54 ===
+c. 创建总体结构图
+‰ ` · ． ， ` 蟲 0 1 0 / 《 0 “ 、 戈过訓以 《 000
+0 0 馴 0 女到利
+1 、 在项目上右键创建总体结构图
+00 过 《 和
+0 “ t« rm•• E00 ' 伊 se A ， ct 的饩 0 “ e M 《 妁
+
+=== page 55 ===
+New Enterprise Architecture Model
+0 萨 Bustness
+萨 ApplIcatJOn
+Categones 萨 TechnoIogy
+1 、 选择 TechnoIog
+C 宀阳 rns ．
+echnolog
+D 《 agram
+Network
+Dlagram
+Sybase | 0
+Reference 一
+择 Tech nology Diagram
+3 、 图片命名 （ 可自定义
+A technology 貊 tructure diagram provldes a hlgh-level graphtcal Of the phys ℃ al
+archltecture reqwr tO support the appl ℃ atlOn architecture.
+[ 总休缮一图
+Extens•ons
+4 、 点击 OK 完成创建
+
+=== page 56 ===
+点击 OK 完
+
+=== page 57 ===
+飞二 ， ； 0 》 徊@；缪2症还还 《 V/J 巪生 0 》 0 、 ， 为 《 會飞凶 # 《 041 ： 射 0
+工作皇河
+向云淋务工樘鱘决方生 ．
+O ' a 旧彐
+n 矸不 00
+1 、 点击右键 ， 重命名为
+用笏景图 "
+
+=== page 58 ===
+PowerDesigner IEAM 总体皓构苤智医 0 云服务工应用场景图
+Eile Edit w M0del ， m № | geport ßepository lools Window Eelp
+一@ Chagram_1
+三 0 总体结 ．
+， 智疗云服务工应用场景
+2 、 点击右侧 Palette 面板
+中的 Architecture Area
+（ 黄色方框 ） ， 随后点击
+空白处创建 ' Architecture
+Area
+心 L R90!itory
+‰ 30 是 《
+（ 下 ） Standard
+0 岐咸驽
+〈 三 》 rechnology lnfrastructure
+囗 0 秘 0
+tj 」 0 」
+@》 Free symbols
+@） Predefined SymbOls
+
+=== page 59 ===
+。 丸呵 」 謗丿
+PowerDesigner IEAM # 彗彗医疗云报务上场剑
+File Edit View Mcdel Symb01 Report Repository rools Window Help
+智慧医疔云脹务工程应场景图 Diagram_1
+W01kspace
+卜面向云牖务工稃解决方案 ．
+0 0 辶 1
+建成功后 ， 右侧会出现
+慧医厅云能务工匚甲场图
+0 Arch1tecture Areas
+囗 Architecture Area Properties “ Area 1 (Area 月
+General ROle Associations Attached Obj 区 Sub-Areas Notes
+Toolbox
+Standard
+雪 X 0
+{ 下 Technoloqy lnfrastruc
+№ me ． Cloud-based Hardware lnfrastruzturel
+CO ： Cloud-based 《 n 5 了 e
+Comment:
+Stereotype
+6 、 点击确定
+应瞓 A ）
+4 、 双击已创建的
+Architecture Area
+
+=== page 60 ===
+智慧医厅云服工陧应用景图 Diaqram 1
+爿 0 面的 《 务工穆解决方蒹 ．
+同 0 皂体箔茨
+， 萏老疖云务 I 裎场景 0
+」 1 緗 e
+7 、 右键 ， 选择格式
+powerDesigner IEAM 息体 , 医疗云务工应丰场景
+file Edit “ Mo Sy 《 nb01 鼷凶 rt Repository 这 Window Help
+FirXi in 8rowser
+lmpact and Lineage A 《
+Attached 角 〔 & ．
+Sub Areas—
+Spell （ h 丫如一
+Related 闪 rn
+CompoqteView
+Formatm
+Change lmage-
+Get Format
+Adjustto Text
+Disposition
+Order
+Fdit
+Rename
+Pro 卩
+Ctrl+B
+〔 仫 + f ] 1
+Ctrt+T
+Ctrl+J
+Alt+Ente 「
+lo 引 box
+^ Standard
+驽 X 兰
+^ TeChnOlogy lnfra5truc
+
+=== page 61 ===
+Symbol Format
+大小线条样式填充
+0 色 0
+样式 0
+Notatlor
+使用垂 0
+阴影 〈 ） 字体自定戈状 Content
+8 、 根据个人喜好 ， 修改 “ 大
+小 " 、 线条样式 、 填充等属性
+
+=== page 62 ===
+PowerDesigner IEAM 唪结梅邑智慧区疗务工埕山甲肠雲图
+丨 Edit V1ew 》 跹回 S n № 《 Report Repository TOOIS indO 卜回 p
+智慧医疔云服务程瓯用还景图
+100b0
+〈 0 Standard
+X 0 。
+hnoloqv 厢化 stru 《
+囗 0 ．
+面云务工方 ．
+． 俩 〔 阉 am 一 1
+、 萏疗云服秀江程二用巧景图
+é:; 囗 C 幻 5 HaTövvare 貊恤思
+」 Stb•Areas
+」 建成功后 ， 右俱一出现组件
+组件结构 。
+过 local 0 玳@卿sj100'
+9 、 击 Architecture Area
+1 以在已有的组件部单
+击 ， 创建子 Architecture Area 组件
+
+=== page 63 ===
+、 右键
+PcwerDecigner (FAM 总结智彗医疗云工应則场景图 1
+File Edit View 帥元曰 Symbol Report Repository TODIS 敲 w Help
+智慧医疔云服务工程瓯场景图
+workspace
+三 0 面向云号工程解决方蒹
+0 囗倉 1 地 1
+冒医疗 《 工程应用量戔
+CIOud•based Ha1dware lrl astru 《
+0 Local 0 Rep5sitory
+Cloud—based r 耵 tnfragtructLu•e
+^ Technology lnfrastrut
+选择更改图像 。
+Find in 所然豇
+lmpact and Linea Anal 这 “
+Attach OW
+Sub
+Spell Ch
+Related Diagram
+Composlte View
+Format..
+Change lmage
+厶 pp 》 y Format
+Edit
+Properties
+Ctr14B
+Ctrl+Fl ]
+Ctrl+T
+Alt+Enter
+中 。 ， 導
+
+=== page 64 ===
+Select lmage
+Browse lmages Searc 卜 lmages
+14 、 选择适合的图片
+13 、 搜索
+合的图片
+12 、 选择
+database
+<AII>
+貊 ： 0 醚 s ：
+Recent lmages
+囤 Enterprise Architectur
+Objects and concepts
+的 Windows System ℃ on 《
+Ce 酊
+： m es ：
+ComputeDat
+Database 2 ico
+Database iCO
+ComputeDat.
+2png
+Database 记 0
+Connect tO
+Database iCO Database png
+Cluster iCO
+Clusterpng
+Database iCO DataBase 0
+N 狮岜 0 心 ： / 旧 “ 士亡邑 0 0 b “ Dat 0 2 ．
+Ty ： P 》 Dimenstons ： 7x 1 四 Size ： 1 之 Colors ： 1 &
+15 、 点击确定
+
+=== page 65 ===
+PowerDesigner (EAM 总体然檢图智医 0 云务工砀景图 ]
+File Edit View Model Symbol Re 》 ℃ Repository ] 0 s WindOw HeIp
+智慧疔云服务工程应用協景图
+WMkspace
+． 0 r 1 一 1
+彗彗疗过服务工医应用嫣景目
+曰 Arctutectwe Areas
+囗 C 幻 ud ． 0 兯 H 0 《 nfr 的 t c' 《
+0 囗分市式存系统
+Lo 「 £ flepository
+ReadY
+通过以上步骤 ， 可完成数据库的模
+拟创建 。 亦可通过右侧 PaIette 栏中
+的数据库图标直接创建 。
+CI d 也 “ 到土 r 酾 3 “ lntrastnacnxe
+分芾存统
+To 酬 〕
+@standard
+〈 三 ） Techn010gy lnfrastructul
+囗 0 世 0
+v Free SymbOls
+（ 9 Predefined Symbols
+
+=== page 66 ===
+PowerDesigner [EAM 总体 0 智慧医疗云服务工程应用场置
+File Ed1t Vie••u Model SymbOl Report R 叩 0 姒 0 《 y TOOIS WindOW Help
+智慧医疗云腦务工应用场景图
+臼 0 面向云服务工程鞴决方案 ·
+， 智医 0 云务工程 0 用景图
+白 」 A e Areas
+囗 〔 ld•b Harci*are 匿 tt
+匚分韦式到
+囗还拟化损幸
+17 、 在两个组件 、 间拉一条一 、
+即可生成组件之冂连接
+LqCdl t0 盯
+Architecture A 「 ea •Area 2'
+16 、 单击选择 Link 图标
+拟化幸
+C10 》 卜 № d ] n 佞 t 鬥跹 t 0
+分市賁存儲年统
+^ Te 〔 № 地 《 y lnfrastructul
+匚 0 酽 0
+旨 Symbols
+v 闻 n m № 卜
+
+=== page 67 ===
+PowerDesigner [EAM 息忭过 0 智疔云服务工应 4 00 - D № r 昧 ct 回 cl 。 尾 m 些 ter\p 。 we 祀囟 gner\ 面向八謡务工 《 凄方 \ 才渲图 “ ml
+File Edit View Model mbo 《 Report Repository 化 0 、 Window Help
+智慧医疔云服务工程应坯景图
+W sp 瓿
+彐 0 面简云旧
+囗国 am
+二叾我二
+蘇 00 是 0
+乽礻殲吓网
+
+=== page 68 ===
+PowerDesiqner (EAM 急沟盈智医疖云务 T 用场图一 D.*-
+file Edit View Model Symbol Report Reposit01Y 100 、 ，
+1 、 右键
+Object Browser
+ram 1
+垤叾瞓
+」 .Archite
+囗生护
+一囗獼夯
+tw 劊
+智疔云服务工程应用景图
+2 、 新建
+Save
+Save As-
+Save As New
+Detdch from Workspace
+ove 忆 Project Directory
+Find Objects,.
+lmpdCt dnd Linedge Ar1dlysis.„
+Check ModeI..
+Merge MOdel...
+Model Options,..
+Listof
+Check ln„
+Upddte from RepositorY„
+Compare with Repository„
+Spell Check„
+Propertles
+Ctrl+S
+Ctrl+Alt+F4
+Ctrl+F
+Ctrl+F11
+ShifttF6
+Ctrl+Alt+l
+Application Architecture Diagram
+Business Communication Didg1dm
+City Planning Diagram
+Organizdtion Chart
+Process Map
+Service Oriented Diagram
+Technology lnfrastructure Diagram
+Dependency Matrix
+Application
+Application Link
+Application Service
+Artifact Folder
+Business FID
+Eusiness Function
+Business Rule
+Component
+Contract
+Data
+Deployment lnstance
+Document
+File
+Form
+Hardware Server
+lnfrastructure 凵 n
+LiSt Report
+云贈务工解决方案 \ 息体结构 eam ]
+TechnoIogy lnfrastructur Diagram
+3 、 technology lnffåstructure Di gram
+护 T 祚人
+不书 0 屏 R5
+Local 戛 Repositorv
+
+=== page 69 ===
+． PowerDesigner [EAM 总体继 laaS 务器 1 - D № 砌 ectFile cloudCornputer 、 powe 虍画 gner\ 向云虧务二 [ 魚决方桌隸体圣 0 勾图 、 ea
+File Edit View Model Symbol Report Repository Tools Window Help
+服务器一 N 防病
+七彐 00 以彗
+FiIter.
+詞 Workspace
+彐 0 面向云牖务工程解方椠
+0 g m 1
+是翁茫构
+， 習亓云身工应
+Archltecture ^ 唣 a 、
+0 囗 ] 宀 S 务群 ． N
+． 囗 Ne 地故
+Wndows7
+CLJ 云计 + 台层
+0 囗企云务层
+囗护工作人员
+． ． 囗卫生 E 菅皆局
+囗基 T 云的硬基醋 0
+《 0 Su 江 A ℃ as
+囗身接囗开就人员
+囗瑋化术层
+的 0 Network N00a5
+的 0 Targat M0005
+过 LDC 已 1 》 Repository
+laaS 服务器 1 智医厅云务工程西贈场到图
+la 务
+3 0 之
+
+=== page 70 ===
+2 绘制 | aaS 服务器集群图 ， 示例图 ： laas 服务器集群的服务模式
+PowerDesigner [EAM 体结鱼服务器集群型 - D \ proj 咀 Fi ] \ cl “ d mput 巳 № “ 巳 rD 然 ig 皿 r 、 面苘云服务工程解决方忘体结构 “ 回
+File Edit View Model Symbol Report Repository T00 卜 Window Help
+laaS 服务器集群模型 laaS 服务器的智蒜医厅云服务工幄场柰生
+W ks
+自面向云务工决方
+、 《 翮 S 脂务器筚群型
+， 智肀云甲务工悍甲
+A ℃ h № 0 山吧 Areas
+王 0 《 S 脂 ． N
+33S 〔 N = 7 〗
+Wlnd 7
+干在云计干旨层
+王 0 企云旧务好媲
+0 蔭护工作人员
+0 卫生监菅官过局
+0 因祷
+00 莖于 《 的硬件草础设
+Sub4reas
+0 务 # 囗开 0 人仄
+匚虚拟化技卞层
+Target MOdels
+L 發 Reposit01Y
+拟土分过
+络接囗
+《 《 明二草一
+牡 《 务器 1
+还拟号器一 2
+网缮接匚
+10 下 0 器 2
+TaaS 000 〕
+还拟务 3
+路掹囗
+络节卢
+型务器 《
+刈络囗
+二冫冫
+一巛网打囗 ） ）
+上务器蕻
+网络囗
+
+=== page 71 ===
+
+
+=== page 72 ===
+PcwerDesigner [EAM 总体纭构图基 TPaaS 服模式的琢境设计与分忻 - D № roje （ tFi \ cloudCom 些 te № owerDe 的 n 虽面向云报工程解决乃体箔图 “ m ]
+File Edit View Model ， m № 1 Report Repository Tools Window Help
+%PaaS 服务膜的环境设计与分沂 《 aaS 服务器模型 laaS 服务器刁智医疗云服务工程应用场景窒
+身工齷决方案 '
+laaS 务器 ． 1
+基 TPaaS 模式的环境设十与分析
+鼕医疗云务工程应的场景图
+c 恤 A
+《 s 务群 N
+laaS ： N “ 70
+PaaS 服务模式环
+Wlndows7
+云计笪平台屏
+企业三务环境芒
+护二作人员
+卫生监替
+基云的硬 # 基础设瓶层
+。 」 Sub-Areas
+服务囗开扎辶员
+虐拟化术层
+软件行发干 MyEC1ipse,
+Hardware e 下
+Network N
+æget d
+过 Loca 」
+VßuaI ：
+paas 服务模式耳
+中间件 ： IIS, J2EE Web Midd1eware ， N 0 lipge ， Visual Studo
+软什开发平台 ： MyEcl ipse ， Visual Studi0,
+运仃时坏境 ： Net Framework' J2EE Middleare ，
+硬件 、 作系统 、 网络配置等舉设施
+
+=== page 73 ===
+下载并安装 MyEcIipse2017
+1 、 输入网址
+https://www.g
+enuitec.com/
+products/mye
+clipse/downlo
+ad/
+3 、 选择
+MyEcI i pse
+2017 稳定版
+2 ． 0 。 随后选择
+自己的系统 ，
+开始下载
+， 之 = Genuitec
+我的 E 凸 e
+选择您的版本
+20 、 13
+ctip 瑟 20 ， 120
+0 1 ， 2 ． 0
+的以0卩@ 1 0 10
+、 、 fctip 是 0160 7
+过阑 + 出 0 0 辜 ·
+和 2 Ga 司内卩盍
+以的的啸出@“1
+0 ． 0
+2 、 点击
+查看较
+旧的版
+× 网使用 Go 地 ， Ocs 00 匿名网数 ． 单士以逸摁逖比网分析 · Genuitee 过筏的能私 。 并且仅转的身佾 《 如睾明甾 0 供 ， 用于客户服务活
+动以及产品许可的扈用和执行 · 我 《 刂的稻生已更新 · 详了牖我们的私
+
+=== page 74 ===
+下载完成后 ， 双击打开 MyEcl i pse 安装包 。
+Llcense
+Destlnatlon
+lnstallation
+MyEcIipse 2017 CI S lnstallation Wizard
+This wizard will install MyEcIipse 17 CI 5 on your computer TO continue, click
+Next
+Genuitec
+4 、 点击
+Cancel
+
+=== page 75 ===
+License
+Destlnat•on
+Opt10ns
+5 、 勾选接
+License Agreement
+Please read the following ltcense agreement carefully.
+MyEcI tpse End lJser L1cense Agreement
+PLEASE READ THIS END-USER LICENSE AGREEM ENT CAREFULLY BEFORE
+IJSING TH E SOFTVVARE. REGARDLESS OF HOW YOIJ ACQUIRE THE
+SOFTWARE (ELECTRONICALLY, PRE-LOADED, ON MEDIA OR OTHERV/ISE),
+DOWN LOADING. INSTALLING OR USING THE SOFTVVARE SHALL INOICATE
+YOIJ (• UCENSEE*) ACCEPT THE TERMS AND CONDITIONS CONTAINED IN
+THIS END-USER UCENSE AGREEMENT. YOIJ DO NOT AGREE TO THE
+TERMS AND CONDITIONS OF THtS END-USER UCENSE AGREEM ENT, YOIJ
+MAY NOT DOWNLOAD, INSTALL OR IJSE THE SOFTV/ARE
+1 ， 0 Definitions. 1 ， 1 ） 'Licensor• means Genuitec LL.C.; 1 ， · b ri 疒 means
+registered members of the MyEclipse community whose dues have been paid
+in 地 1 ， 3 ） •update• sh 訓 refer t0 mamtenance releases specific to the
+“ t t “ oft “ agreement
+6 、 点击
+Back
+
+=== page 76 ===
+7 、 修改安
+装路径
+8 、 点击
+（ h00 e lnstallation Location
+lnstall MyEcIipse 。 17 CI 5 to the following location
+Destination
+C:wsers\AdmtmstratOf\AppData\LocaI\MyEcItpse 却 17 CI
+Opt 《 0n5
+
+=== page 77 ===
+（ h00 e
+MyEclipse 17 CI is avallable for multiple archltectures and your machine
+supports more than one. SeIect one of the items | ow to install that version
+9 、 根据系
+统位数选
+择适合的
+安装版本
+10 、 点击
+32 Bit
+64 ．
+
+=== page 78 ===
+上作亭 „lava Fnter 00 「 、 hhn 黼 d 。 MyFr F 0 pri 以 ： Workhc:r1rh
+卜 i Edit Navigate Search ProJect Run Window Help
+聖 0 丛 00 艹 0 《
+的 MyEclipm 1 @乸《 ka “ 舂 ] 、 H 0
+飞 type filter text
+， 二 RESTful Web Services
+《 MyEcIipse Dashboard
+have a
+》 mpcn 0 「 Oject 00m tile system
+Cet
+ethin%
+dO YOu
+do?
+CodeTogether 《 l—Se 「 Sharing, SAP 42A 卩 § 凵 pp 囗 「 & Coding Enhancements
+G d t a ] Ct SOu_rce
+Checkcut 已 5 Maven 卩 rg （ t om 50v
+以 《 mpc projects Otm Git
+Developing JFF F 伊 i 声 4 〕 p 《 忆囗肟
+Create an FAR oject
+0 an 」 3 Oject
+Hodern Web
+Create a Web 0 沁 0
+》 Create 恤 0 Fragment 0 」 匚 t
+Sprin8
+Create an Application 0 论旧 PrDjec1
+， 3 《 onnecto 「 着 Oject
+酽 Configure 3 Server
+」 3 tarted f as t a profegsional the•e
+General Learning axamples Log Metrics
+Problems TasksL 0 0 。 ns 。 50 “ “ ， Workspace Migratton
+NO 〔 onso 、 ℃ display 訕 this m 巳
+Developing an FJB S 恫 S 00n Bea n
+Creating Web PrOjects in MyFclipse
+《 Web Fragmen1s i 出 Web projects
+《 MyFcIipse Ap 的 〔 ation Servers
+WebSphere Conn2c101S in MyFclipse
+Creating a Web Application 出 SIruts 2
+u 《 吣化 「 b 厶 pplic 00 上
+Migrating a R00 内 0 民 0 to MyEclivse
+[ ] 00 亻 t show dashboard on staftup
+0 Minimap
+An 0 凵 iS
+门 Praperties
+Property Value
+
+=== page 79 ===
+11 、 Window
+一 > preference
+@00r到0
+№ '0～0@凵0 d 咩 ， y
+
+=== page 80 ===
+GeneraI->Startup
+and Shutdown 。
+'@ preferences
+： type filter text
+General
+Appearance
+Capabilities
+Compare/PatCh
+Content Types
+） Editors
+GIobalization
+Network Connections
+Notifications
+rspecuves
+S ch
+Sec ty
+） Startup and Shutdown
+Tractng
+IJI R 印 0 iv 以 S Mon
+user Storage Service
+Web Brovser
+） workspace
+， Ant
+》 Files and Editors
+， Frameworks
+GradIe
+Help
+， Java
+、 JavaScriot
+Startup and Shutdown
+囗 Refresh wOrkspace on Startup
+囝 Confirm exit when closing last window
+Plug•ins activated on startup:
+[ 二 ] Fires clean after software installation
+[ 」 MyEclipse JavaScript lntegratton
+[ ] Enhanced Explorer
+[ ] MyEclipse Memory Monitor
+[ 」 MyEclipse Migration Support UI
+[ ] Angular Support IJI
+[ 二丨 Webclipse's Theming Contributions
+[ ] TypeScript
+[ 二 Slack
+[ 〕 MyEclipse File Creation Wizards
+[ ] MyEclipse Backward CompatibiIity
+[ 二 1 lCEfaces lntegration for MyEclipse
+[ ] MyEcIipse Perspective Plug-in
+[ 」 Delivery Runtime JRE
+[ ] Delivery Package Runtime UI
+[ 二丨 Delivery Package Runtime 引
+[ 二 Delivery Package Runtime UI for E42
+[ ] P2 Update Protection
+[ ] Skyway Composite Editor Framework
+〔 一 1 Skvwav MvEcliDse For Sprina
+13 、 所有勾选的项
+目全部去掉 ， 不勾
+选任何项目 。 防止
+启动和终止时有其
+他活动影响 ， 进而
+延长启动和结束的
+等待时间 。
+
+=== page 81 ===
+14 、
+～ Preferences
+@ype filter text
+Ant
+Files and Editors
+Frameworks
+Gradle
+） JavaScript
+JDT Weaving
+） JET Transformations
+JSON
+Maven
+Archetypes
+Discovery
+Errors/Warnings
+lnstallations
+Java EE lntegration
+Lifecycle Mappings
+Templates
+User lnterface
+User Settings
+截取安装成功界面 、
+验报告中 。
+囗 Offine
+[ 」 DO not automatically update dependencies from remote repositories
+[ ] 貊 the Maven Dependencies container, include classpath specified in JARs• manifest
+囗 Debug Output
+囗 Download Artifact Sources
+[ 」 Download Artifact JavaDoc
+囗 Download repository index updates on startup
+囗 Update Maven projects on Startup
+囗 Automatically update Maven projects configuration (experimental)
+囗 Hide folders Of physically nested modules (experimental)
+Global Checksum POlicy: Default
+Java JDK VM 1 · & 0 vl 12 Windows
+Maven JDK:
+16 、 点击 OK 完成设置
+Restore Defaults
+15 、 有勾选的项
+目全口去掉 ， 不勾
+选任 。 项目 。 防止
+M aven 自动下载更
+新和一行
+Add..
+Apply
+"Sta rtup and Shutdown 配置图 "
+、 "Mave 配置图 " 等作为结果放入实
+
+=== page 82 ===
+https://www.runoob ℃ om/mysql/mvsql-install.html
+链接 ． https //pan baidu com/s/1mgxxq6Svt8 vzcMIjQ2HhQ 提取码 ．
+RU 00 以 ℃ ()M
+首页 HTML CSS JAVASCRIPT .nlFRY Vl_F2
+pythonstring
+VlJF3
+BOOTSTRAP
+P 、 TH 〔 3
+P 、 到 0N2
+[ 本地书籤
+3bWSQL 教 &
+MySQL P 》 0 法
+MySOL 0
+MySQL 创 0 致 0
+MySQL 孬致 0
+MySQL 刨逞数表
+MySQL 濰 0 满
+MySQL WHERE 子匈
+M ， QL IJPOATE 生新
+MySQL DELETE 过
+所半台的 MySOL 下载地址为幌 500 卜 ． 选的 UySGL S 、 r 版下对的半 ．
+注 ． 一 0 》 熠瑟 0 0 孬 00g 的 0 黑 ， 否干 0 下 0 过諾 0
+凵 nuX/UNlX 上安装 MySQL
+山 “ 干台上荐使 RPM 包来安櫃 0 引 MySOL A8 过了以下 RP 0 下我地址 ·
+MySQL M 师 aLF 嵇箬你 = 葚泛顶 ， 你只悭座 00 行在爿一台机器上的 My LÅ 嵇 0 器 。
+MySQL-client- MySQL 0 监 0 。 用于还的 # 作 M 另器
+MySQL-devel ． 0 和包件 ， 0 里 0 00 巪苞 M CL 厂 ， 如 P 囈块 ， # 要过 RP 包 。
+MySQL•ghared 讼较#包包」昱些0叾和0生监序'*芸动．亠蓑轨的熹毕片(li@彗、q℃尾nt ， J, 厦生 M 师 QL 。
+MySQL•bench - 義 SQL 数聳辗箬的基灕和性詣涩讠 0 工 0 。
+， 我们 0 以就是甴帮安 M/SQL
+如里 0 条菹萑 0 是可以择进行到
+分类号航
+X 、 生阼
+。 Google 提供的
+化吡厂眚
+
+=== page 83 ===
+按上述链接下载后解压 。 双击 SQLyogEnt.exe
+1 、 注册企
+注册信息
+用户名 ， YY0j!AQ
+注册码 ： 81f43d3dd20872b6
+矧 0 ； 《 0
+
+=== page 84 ===
+3 、 点击连接
+2 、 填写连接配置
+MySQL 主机地址
+localhost
+用户名 ． 安装
+MySQL 时的用户
+密码 ： 安装 MySQL
+时的密码
+端口 ， 3306
+MgSQl-,
+
+=== page 85 ===
+就到 · · ． 卜 0 ． d 0
+到 。 ． 卜粼 ． “ 鲈 《 卜
+截取数据库连接配置图及上图作为结果放入实验报告中 ， 证明 § QLY9 连接数据库成功 。
+
+=== page 86 ===
+
+
+=== page 87 ===
+2 、 向下滑动 ，
+根据电脑位数
+选择合适的压
+缩包 ， 点击下
+10 < 10 ． 1 的临 》
+Get “ d
+M 山孬
+MiSC
+僦 030
+0 虹 0
+。 ． 」 亡上訓 0 之辶 2J
+· 到 ， 巧性川 ：
+0 · 窆
+
+=== page 88 ===
+下载 Tomcat 9
+访问 https://tomcat.apache.org/
+APACHE
+1 、 点击左侧
+Tomcat 9
+TO 酽 ' 10 ． 1 № 》
+1 学 at N 、 的
+Apache Tomcat
+A （ Tomcat
+到@归k訕1》 ， 学 m 底 ' 四 》 《 醚 EE 師 00 Tc••«ar 10 嫲 0 № 囟忙 0 0 ' d 湘 EE, T 又 9 and ' 咿 ，
+们@丙“莨铲地 0 ' e （@抻期羚， ， 丬虍 0 到 0 粼兯 at1Y 0 “ 0 到 •ele•sed uf&f ' 区 0 哽 0 ． T 伽戕伊 0 t i n dtO a （ 囝 × 才 0 、
+0 地 0 重 《 种冲 、 两 、 咖 ' 叼 0@ 箩 “ 》 0 《 0 吓训吓 0 帅 、 0 n 《 （ 伊脚 《 0 m 俨以 8d0 “ 六然飞 0 J00
+Ton 跹 f № 地 、 、 啊 ． 0 《 0 萨 ， 就 0 以 0 满以血铥 ． 家 i00 ， 0 山瑟 0 《 嚼 e Of 过到晓 ， ， 000 ' 到 · Sa ， 在瑟愆就 0 妃 st衡@《 d
+Tomcat 8 《 d
+202 ， ， ，
+· R eHTT 2 铲 0 00 ti ， 0戊rt《e适夂0@苤隐a蛋 00n 1 加 ， 0 世山以硭 u ， 」 嚼 e rmOtO
+· '@0噁巧幻僭」n 》 、 ， i00 硭 0 、 e ．
+貊苓 ' 0 p 罨 10 亨和@cmßy ' 》 ， 醚 en 飞以 per 跹 72 1
+Tom 《 以 9 ． 0 ． Released
+2021 7 2
+0@ 铲 ' P ' · 0 ． 以 v “ 就 《 《 翩 、 暂 》 产 《 以又 ． “ 以萨妒引还过 1 、 酽 0 “ · twt tti 只 d*fnrrn ru 过耘亠
+
+=== page 89 ===
+解压已下载的压缩包 ， 得到如下文件列表
+囗名称
+logs
+temp
+webapps
+BUlLDlNG.txt
+． 动 CONTRlBUTlNG.md
+NOTICE
+动 README.md
+RELEASE-NOTES
+RU NNI NG.txt
+修改日期
+2021 ／ 27 16 ： 32
+2021 / 27 16 ： 32
+2021 / 7 ／ 27 16 ： 32
+2021 / 7 / 27 16 ： 32
+2019 / 8 / 14 22 ： 17
+进入 bin 文件夹 ， 双击 "startup.bat" 文件 ， 打
+开浏览器 ， 地址栏输入 “ 127 ℃ ． 0 ． 1 ： 8080 " 或
+“ 127 ． 0 ． 0 ． 1 ： 8088 " ， 出现 Tomcat 欢迎界面后 ，
+bin 文件夹中的 "shutdown.bat" 文件 ， 停止
+
+=== page 90 ===
+下载刂吐反 10 (JBOSS)
+访问 https://www.wildfly.org/downloads/
+1 、 向下滑动 ， 找到
+10.0.0Final ， 点击右
+侧 Java EE7 Full &
+Web Distribution
+的 zip
+10 ， 1 .O.Final
+10.O.O.Final
+O 冫 Fin
+佚 t 抟咩炖 1 ，
+
+=== page 91 ===
+解压后 ， 文件列表如下 ．
+.installation
+appclient
+C bin
+docs
+》 modules
+stand alone
+welcome-content
+copyng
+j boss-modulesja r
+0 LICENSE.b<t
+0 README.txt
+2016 / 1 / 29 1 & 12
+2021 / 7 / 27 1 & 33
+2021 / 7 / 27 1033
+2021 / 7 / 27 16 ： 33
+2021 / 7 / 27 16 ： 34
+2016 / 1 / 29 16 ： 12
+文 # 夹
+文体戛
+Executa ble Ja r Flle
+357 KB
+26 KB
+3 KB
+
+=== page 92 ===
+双击进入 bin 目录
+standalone.bat
+凵 0 、 、 " 叫 099m9 ． Pt 0
+0 》 jconsole.bat
+厶 jconsole.psl
+Jconsole
+西 jdr.bat
+」 jdr.psl
+jdr.sh
+卤 lau
+， 动 productcon
+0 〕 standalone.bat
+standalone.conf
+01 standalone.conf. bat
+standalone.conf.psl
+standalone.psl
+囗 standalone.sh
+01 vault.bat
+vault.psl
+Zu 0 / 《 / 乙 ， 《 0 湖 Z
+2016 ／ 1 / 29 16 ： 12
+2016 / 1 ／ 29 16 ： 12
+2016 / 1 / 29 ． 16 ： 12
+Windows 批处理文件
+Windows PowerShell “
+SH 文件
+Windows 扌比处理文件
+Windows PowerShell ·
+Executable Jar File
+CONF 文件
+CONF24#-
+wndows 批处理文件
+Windows PowerShell ，
+Windows PowerShell 。
+
+=== page 93 ===
+》 亡 0 0
+3 、 打开 127 ℃ ． 0 ． 1 ：
+8080
+0 0 0 7n01 迎 ）
+Welcome t0 WildFly 1 0
+Your WildV'v 》 O runninq.
+用 c “ （ Omn “ 丽呼
+将上图界面截图 ， 截图作为结果放入实验报告中 。
+
+=== page 94 ===
+
+
+=== page 95 ===
+1 、 Wlndow
+->Preferences
+@00r苤0 @
+《 0 ． 《 t 飞 ed 以以 ， 0f010 庵 0 玉 0 以
+」 ： · 门山 0 d ． 山 b04 旧 0
+
+=== page 96 ===
+0 № preferences
+lwpe filter text
+） JSON
+Mylyn
+） PDE-Tools
+PIug-in Development
+Report Design
+Run/Debug
+••• Servers
+Audio
+Launching
+Overlays
+Profilers
+Runtime Environments
+Terminal
+Server Runtime Environments
+Add, remove, or edit server runtime environments.
+environments:
+Name
+MyEcIipse Tomcat v8.5
+Type
+MyEcIipse Tomcat v8..
+3 、 Add••
+Service->Runtime
+Add...
+Edit...
+RemOVe
+Search..
+Columns...
+
+=== page 97 ===
+～ Ne•w Server Runtime Environment
+New Server Runtime Environment
+Define a new server runtime environment
+Select the type Of runtime environment:
+type filter text
+JOnAS
+丿 JRun
+冫 0 Oracle
+> Payara
+> Resin
+Sun Java System Application Server
+） tc Server
+Apache Tomcat v 王 2
+Apache Tomcat v4 ℃
+就 Apache Tomcat v4 口
+就 Apache Tomcat v5 ℃
+就 Apache Tomcat v5 丐
+就 Apache Tomcat v6 ℃
+《 Apache Tomcat v7 ℃
+Apache Tom 《 v8 ℃
+Apache Tomcat v8.5
+众 p Tom 《 四 ℃
+Apache Geronimo vl .X supports J2EE 1 卫 1.3 and 1 互
+Create a new | 0 （ a 《 server
+5eNext
+Download additional server adapters
+4 、 Apache Tomcat v9 ， 0
+Next >
+Finish
+
+=== page 98 ===
+～ N Server Runtime Environment
+Tomcat Server
+specify the installation directory
+Apache Tomcat 四
+Tomcat installation directory•.
+D ： \Programmer\CloudComputingV2EE\apache-tomcat-9.O.24
+JRE ：
+Workbench default JRE
+6 、 选择 tomcat 9 的安装路径
+Browse..
+0 n 《 Oad and 《 nstall.
+lnstalled JREs …
+7 、 Finish,
+完成配置
+心 Back
+
+=== page 99 ===
+、 preferences
+;type filter text
+> JSON
+） Mylyn
+） Plug-in Development
+） Run/Debug
+•.• Servers
+OverIays
+） Team
+） Terminal
+Server runtime environments ：
+Apac he!omcat v9•Q_Apache Tomcat 四 ． 0 一 」
+鯊 MyEcIi pse Tomcat v8 ． 5 MyEcIipse Tomcat v8..
+出现 Tomcat v9 ． 0
+Search...
+
+=== page 100 ===
+10 、 Servers 栏中出现新配
+置的 Tomcat v9 ， 0
+C•t ． •i “ ， i• 生 0 “ ' 嘥地 0 ， ' 01 ，
+0 = 韩哿
+Oe然'@箩 Lu9 、 ， 以 0
+： 轧 · 以山 《 山 bO d
+
+=== page 101 ===
+， 以 Web 、 叫
+11 、 右键 Tomcat v9 ， 0 ，
+选择 Sta rt ， 开启 Tomcat
+- 0 0 ， 两 ， · Morvtor•vO
+Ctr' · 川 0
+0@0 以 《 00- ： 1 ， 和 0
+、 《 伊酽 0 ， 0 产 00
+
+=== page 102 ===
+Apache Tomcat/9.O.24
+12 、 打开浏览器 ， 输入甲 ．
+Port 访问 to mcat 中间件
+主页 。
+a. 若使用官网下载的
+tf you 、 0 的 00 g you 、 0 噁 ucce 的 ul ， 的 《 以 Tomcat. C0t 》 g ' 0 № t ' ，
+Rocommonded R•ading:
+Po rt
+127 ． 0 ． 0 ． 1 ： 8080
+b. 若为实验提供的
+Dev• 幻 pe ' 以 k 5 rt
+000m 旧 nta 心 on
+G•tting HøIp
+EAQ •nd 的世 、 0 炀
+127n0 ． 1 ： 8088
+
+=== page 103 ===
+13 、 右键 Tomcat v9 ． 0 ，
+选择 Sto p ， 停止 Tomcat
+《 0 ， 0f0j0 《 ． 0 ． 00f 《 0 00 ， ' ，
+： 00 妇 @斯山心0应旧 ． t 》
+将 Tomcat 配置过程中的重要步骤截图放入实验报告中 ， 如 Tomcat 路径的选择 ； Tomcat
+启动后 ， MyEcl i pse 中 co nsole 中实现的内容 ， 浏览器访问 Tomcat 欢迎界面等 。
+
+=== page 104 ===
+2 ． 基于 saas 模式 WildFly 10 (JBOSS) 中间件服务器
+～ ， preferences
+ltype filter text
+PDE-Tools
+Servers
+Team
+Tools
+） UMLI
+） UML2
+） Validation
+WindowBuilder
+Add, remOVe, or server envlronments.
+envlronments:
+*Apache Tomcat v9 ． 0
+RMyEcIipse Tomcat v8 ． 5
+Apache Tomcat v9 刀
+MyEclipse Tomcat v8..
+1 、 点击 Add••
+如配置 Tomcat 相同 ， 打开
+Wlndow->Preference->Servers->R
+untime Environments
+
+=== page 105 ===
+2 ． 基于 SaaS 模式 WiIdFIy 10
+(JBOSS) 中间件服务器
+'@ New Server Runtime Environment
+De 絎艹 a new server runtime environment
+Select the type 0f runtime environment:
+） 0 Or
+0 on
+tc Server
+TomEE
+@WebLogic
+， WebSphere Application Server
+， WebSphere Community Edition
+， WebSphere Liberty Profile
+， WebSphere PortaI Server
+0 w 劂 AS
+Runtime
+W11dFly 9 ℃ Runtime
+脚 10 ． 0R “ № 'e
+《 闹 0 addition•il eerver 00 忡 0
+选择刂 ！ Y 10 0
+Runtlme
+WildFly ApplicatiOn Server v10 supports J2EE 1 之 13 ， 1 Java EE 6 and
+@Create a new | 0 （ server
+一 3 、 一点击 Next-
+
+=== page 106 ===
+Create a new WiIdFly 10 · 0 Runtime
+Provide details for the new runtime
+WildFly 10 ． 0 Runtime
+lnstallation directory
+D;\Programmer\CIoudComputingV2EE\wildfly-10 ℃ ,O.Final
+Configured 丿 DK
+<default JDK>
+4 、 选择旦 10 的安
+装目录
+5 、 点击 Finish 完成配置
+、 0 lnstalled JDKS
+（ 出 e 《
+
+=== page 107 ===
+0 preferences
+丷 Servers
+Environments
+> UMLI
+為 、 dd, remOVe, or server envlronments.
+Edit..
+Apache Tomcat v9 ． 0
+5WildFly 10 ． 0 Runtime
+现刂 10 运行环境
+
+=== page 108 ===
+8 、 右键 servers-> 型
+10 ， 点击 sta rt ， 开启型又
+0 山 li 妇
+《 0 ． 0 00000 00 ， f01 ，
+
+=== page 109 ===
+0 0 ， 0
+0 0 0 ' 2700 ，
+9 、 打开浏览器输入 ．
+127n0 ． 1 ： 8080 ， 即可访问
+埠中间件欢迎界面
+忆 FI
+， 0 WOdHY IO 《 unn•n
+瓶 “ Comny.ntY
+
+=== page 110 ===
+10 、 右键 Sewers-> 上
+10 ， 点击 stop, 关闭 ·
+、 的 ， 、 ， 0 0 卧黼1，T@ 》 0 吖 ． 以然
+（ 帛 · 00
+将配置过程中的重要步骤截图放入实验报告中 ， 如丝 ！ 路径的选择 ， 型蹴 · 启
+动后 ， MyEcl i pse 中 console 中现实的内容 ， 浏览器访问刂欢迎界面等 。
+
+=== page 111 ===
+
+
+=== page 112 ===
+在线路线 A: 在 VS Code 中使用
+[ ℃ c 《 use cases 、 rra 《 n 》 r
+Overview Features 00n1 u tion Dev 引 e•p 过
+Quickstart
+Sng'lsh
+Security 厶 dm 忙 i 《 0
+Get started
+Qui*start
+lJse ChatGPT
+Get startea lh WorK
+》 m00 戊 from 引 》 0 额
+Foundations
+Prompting
+PerscnaIize CnatGPT
+S 1 & PluginC
+WhatS new
+Get sta rted in your IDE
+lnstal 《 or enable COdex, 3ign 《 n ， Start 0 Chat 、 划 t tne COnteKt 0@000y open in editor.
+lnstall or enable Codex
+ChOG yOur 旧匚 VS C 卜 and cnrnp 心吊 05 use 山 COdex e 对 》 s 心 n ： 00 〔 卜
+的 J8tBrains IDES prouide 卣 r 0 n integrations-
+Studo Code 虫
+Windsurf 圭
+Open Codex
+C 」 倦 0 「 土
+“ ] S 0 CO 《 ] 门 de “
+」 etErains IDEs ，
+VS Code, Cursor, Windsurf: :hoose the C000K 化 on 。 lt it is 1 § b 《 0 open the
+Command tte and run Codex: 0 n Codex S 记 ar.
+Xcode: open the coding assistant, 0 酊 t a new chat, a00 0h0000 Codex 0 3 the agent.
+
+=== page 113 ===
+Claude Code Docs snglish
+中使用 CIaude Code
+0 Search... Ctrl K 众 s CTRU Claude Developer PlatfOrrn
+Gøt 山堂 a 戊 Od 3 山 》 d 、 、 ith ClaudO COde AdminiStration Contiguration RetOrence AgentSOK Whate Ne RO 《 our 亡 CS
+ClaUde C 厄 on 剋 Web ）
+《 n 、 t the extension
+use the prompt bOx
+Reference 到 es “@ 阉 d “ 5
+ReStJme ClOJd
+Chcck accountand ugage
+Customize your 0 no “
+Choose where CIaude 底噁 s
+Run multiple convergations
+Best pr “ 1 厩 、
+PIatformS and lntegratlonS
+Overview
+Control
+CIaLJde C0de the web
+Cla 」 dO Code Dn 00g op
+M0010
+Chromeexten5ion
+Computer use (preview)
+Visual Studio Code
+det ns 《 D [ 5
+CIaLJdeCode in SIack
+lnstall and conf 地町 e the Claude Code extension for Code, Get AI
+coding assistance with inline 凶「飞，@-mentions, plan review, and
+keyboard shortcuts.
+Copy page
+The VS Code extenzion provides a natlve graphical interface for
+Claude Code ， integrated directly into 四 」 r IDE. This is the
+recommended way tO use Claude Code in VS Code.
+Ask aquestiom.
+0 a 五 $ ons into gr0LJPS
+SWitch tO terminal rn
+Manage plugins
+lnstall plugins
+Manage marketplaces
+Automatø brOwS2r taSkS with Chrome
+VS COde and 0 「 t 就 ts
+Launch Codetab from other
+Cons01e/API 账户 。
+
+=== page 114 ===
+IDE EKtensions
+STARTEO
+Cu 雪 ： 0 祚 2 〕 ： 邝 0 “ ℃ 嗶 ℃
+FZATLJR%
+0 到 ℃ 0m0
+CuSTOVlZE
+*ompts
+000s
+ON 7H P 0 匚
+00 卩刂
+CCt 山 1 山 0
+（ 〕 VO 」 Can get an 众 ℃ 《 the 」 00ps00k C 引 0
+Confiugration
+」 SO \
+n 蒹 ！ Conftg
+亡俨 ： VI
+0 [ 09 过 g ：
+pcoviaer ：
+0 亡 001 ： CMODEL_IO>
+倉01〖@曳 CYOUR_*E?SEEK_API_KEY>
+
+=== page 115 ===
+本地路线 ： OIIama
+0到在℃0m0@偃
+M000 POIOC
+How to lnstall Ollama 一 Step-by-Step
+Step 1 ： lnstall Ollama
+Cnoose the installation method tor your oDerating svstem:
+， 0 逡 00s
+D [ Ir,gta11 011an 凵
+-f=SL ： / 0 ] 00 ． 1 / 10 11
+卉二 n10 d 011 旧 ， i
+Step 2 ： Start OlLama Servlce
+After i 閼 t 引巛 ℃ n ， gtart 1 № Cllama s 訓 v ℃ 岜
+ChgCV
+0[1@引@
+囗 11 [ ] 0
+- @Is100
+湖 ， a 〔 冂 5
+ugr1Ty ， S 1 自台 ] ] 」
+background)
+ON TH 《 3 P 二 0 匚
+What 緗 the 雪山引
+HOw tO lnstall 0n0 的 Step
+巧 № p
+Ste;2 艺 S 恂戕 C 《 生 0 旧
+Stgg 00W0
+目然 0 目 ma
+十的刂 9
+卧们 ； 划 00
+巳 《 0 亡 00 0 士
+2 ： 正 0
+0 就 dO [ ：
+yeth± 3 ；
+CCtiTi•JuQi•zn
+VOdel Ca0000 山舡 ℃ 《
+如 《 r00
+0 M00@ 00
+•NOt 3u0 《 坨 d 。
+1 安装 OlIamao 建议内存 1 6 以上
+coder:l .5b
+http://1 27 · 0 · 0 · 1 ： 1 1434
+
+=== page 116 ===
+基础运行环境已過过育
+小实使用在线川生成代码 ， 小机只承袒 J a 编 、 Tor at 部叾和到麾謡 “
+Apache Toncat/g ． 0 ． 24
+1.8.0 · ． 轔 1
+卜 i 卜哣
+127 ． 0 ． 0 ． 1 ： 8088
+UTF ． 8
+IAVA 卜丿 iava.hn••no
+（ 点丨川 INA
+（ ： \Program Fi les\Java\jdk1 ． 8 ． 的 341 巧叩
+「 ： 阜 lser 不 \ 31984 \ 〔 loud [ 訃 、 apa 「 he ． tc “ c 酣 ． 9 ． ø ． 冫
+可以廾蛤实 3 ： 生成厶入日 5 贞血骨完成后在实 5 中集成到统一 portal.
+。 实验报告须包含环境 、 A 丨分折 、 差异审查和部署结果 。
+java 与 javac 均显示 1 · 8 。 Tomcat 在
+
+=== page 117 ===

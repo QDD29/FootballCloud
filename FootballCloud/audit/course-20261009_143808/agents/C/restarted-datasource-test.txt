@@ -1,0 +1,9 @@
+{
+    "outcome" => "success",
+    "result" => true
+}
+{
+    "outcome" => "success",
+    "result" => [true]
+}
+Press any key to continue . . . 

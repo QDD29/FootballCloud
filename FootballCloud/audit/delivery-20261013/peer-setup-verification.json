@@ -1,0 +1,10 @@
+{
+  "configurationGeneration": "PASS",
+  "xmlParse": "PASS",
+  "bothMigrationsIncluded": true,
+  "realmDigest": "PASS",
+  "existingConfigurationRefused": "PASS",
+  "sqlExecuted": false,
+  "servicesStarted": false,
+  "boundary": "Temporary project; data ZIP path fixtures only. Not a fresh-machine end-to-end deployment."
+}

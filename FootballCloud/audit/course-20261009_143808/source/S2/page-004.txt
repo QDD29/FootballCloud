@@ -1,0 +1,35 @@
+ 
+数据库详情页面图 
+ 
+3．搭建掌握 J2EE PaaS 集成开发环境与平台（可选 Visual Studio WCF 开发环境）; 
+要求： 
+展示 Tomcat 和 WildFly 中间件的运行时主界面 
+以上为基本要求， 同学可根据课上的学习和网络查找资料的方式配置安装 Visual Studio 的集成开发环
+境。 
+3．1 基于 PaaS 模式 SaaS 门户开发环境与平台 
+ 
+Tomcat 界面（127.0.0.1:8080 或 127.0.0.1:8088） 
+3.2 基于 PaaS 模式智慧医疗核心业务内核开发环境与平台 
+ 
+WildFly 界面（127.0.0.1:8080） 
+3.3 基于 PaaS 模式 Visual Studio SaaS 门户开发环境（可选） 
+ 
+3.4 基于 PaaS 智慧 XXX 核心业务内核开发环境与平台（可选） 
+ 
+4. SaaS 服务器上部署软件方法 
+ 
+4.1 基于 SaaS 模式 TOMCAT 中间件服务器 
+ 
+ 
+MyEclipse 的 Server Runtime Environments 配置 Tomcat 界面 
+ 
+使用 MyEclipse 打开 Tomcat，Console 控制台截图 
+ 
+Tomcat 界面（127.0.0.1:8080 或 127.0.0.1:8088） 
+4.2 基于 SaaS 模式 JBOSS  中间件服务器 
+ 
+MyEclipse 的 Server Runtime Environments 配置 WildFly 界面 
+ 
+使用 MyEclipse 打开 WildFly，Console 控制台截图 
+ 
+WildFly 界面（127.0.0.1:8080） 

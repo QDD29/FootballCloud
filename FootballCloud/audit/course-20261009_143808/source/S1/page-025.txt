@@ -1,0 +1,18 @@
+    核心业务线模型工场
+
+
+
+
+p N-Tier 架构
+
+p 面向服务架构及设计模式： WCF、OSGI、RESTful、…….
+
+p Web Tier 技术： HTML/CSS/JAVASCRIPT/, Servlet/JSP，ASP/ASP.NET, …
+
+p BusinessLogic Tier 技术： EJB， Spring， …….. JNDI
+
+p Data Resource Tier: Database, Hadoop, JPA, Hibernate, DAO
+
+p Design Pattern: Factory, AbstractFactory, Builder, Façade, Strategy, …….
+
+p 核心业务流程服务

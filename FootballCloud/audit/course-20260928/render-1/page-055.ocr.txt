@@ -1,0 +1,31 @@
+吏 用 PowerDesigner 进 行 laas 服 务 器 集 群 建 模
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+1
+绘 制 “ 智 慧 医 疗 云 服 务 工 程 应 用 场 景 图 "
+New Enterprise Architecture Model
+0 萨 Bustness
+萨 ApplIcatJOn
+Categones 萨 TechnoIogy
+1 、 选 择 TechnoIog
+C 宀 阳 rns ．
+生
+echnolog
+D 《 agram
+生
+Network
+Dlagram
+Sybase | 0
+Reference 一
+2 、
+择 Tech nology Diagram
+3 、 图 片 命 名 （ 可 自 定 义
+A technology 貊 tructure diagram provldes a hlgh-level graphtcal Of the phys ℃ al
+archltecture reqwr tO support the appl ℃ atlOn architecture.
+[ 总 休 缮 一 图
+Extens•ons
+4 、 点 击 OK 完 成 创 建
+C ”

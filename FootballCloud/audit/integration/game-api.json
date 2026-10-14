@@ -1,0 +1,273 @@
+{
+  "checkedAt": "2026-09-25T10:17:25.605732+00:00",
+  "baseUrl": "http://127.0.0.1:8098/football-portal/api/v1",
+  "releaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232",
+  "gameSnapshotId": "game-649871d5-4906-46ba-a47b-40b6a0cabbca",
+  "qaMappingVersion": "qa-ebbd0ba6d14842028cf7e23e6f3b9367",
+  "sourceArchive": "D:\\云服务工程项目\\球员球队联赛资源数据\\FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip",
+  "cases": [
+    {
+      "name": "active published release",
+      "status": "PASS",
+      "detail": {
+        "releaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232",
+        "mappingVersion": "UNMATCHED_V1"
+      }
+    },
+    {
+      "name": "FC26 ready snapshot 546/20",
+      "status": "PASS",
+      "detail": {
+        "players": 546,
+        "teams": 20,
+        "packageHash": "15d2d2a92a2976786c3bb11cd668c988ad763da5b096ad9427bef9bde94017ce"
+      }
+    },
+    {
+      "name": "paginated player roster and 20 team references",
+      "status": "PASS",
+      "detail": {
+        "uniquePlayers": 546,
+        "distinctRosterTeams": 20
+      }
+    },
+    {
+      "name": "149 definitions, 34 approved",
+      "status": "PASS",
+      "detail": {
+        "definitions": 149,
+        "approvedNumeric": 34,
+        "pending": 115
+      }
+    },
+    {
+      "name": "Kepa G1 exact raw and numeric fidelity",
+      "status": "PASS",
+      "detail": {
+        "gamePlayerId": "GAME:FC26:PLAYER:206585",
+        "sourcePath": "FC26_LiveStart_2026-05-25_PL_Data_2D/data/offline/pl_players_full_from_save.csv",
+        "rawFieldsMatched": 149,
+        "approvedNumericMatched": 34,
+        "pendingNull": 115,
+        "selectedRaw": {
+          "preferredfoot": "1",
+          "acceleration": "38",
+          "overallrating": "79"
+        }
+      }
+    },
+    {
+      "name": "two-player numeric comparison",
+      "status": "PASS",
+      "detail": {
+        "players": 2,
+        "series": [
+          "acceleration",
+          "overallrating"
+        ]
+      }
+    },
+    {
+      "name": "three-player numeric comparison",
+      "status": "PASS",
+      "detail": {
+        "players": 3,
+        "series": [
+          "acceleration",
+          "overallrating"
+        ]
+      }
+    },
+    {
+      "name": "unknown enum comparison rejected",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 422,
+        "errorCode": "ATTRIBUTE_UNINTERPRETED"
+      }
+    },
+    {
+      "name": "unknown enum filter rejected",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 422,
+        "errorCode": "ATTRIBUTE_UNINTERPRETED"
+      }
+    },
+    {
+      "name": "duplicate compare IDs rejected",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "errorCode": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "four-person comparison rejected",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "errorCode": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "cross-snapshot comparison rejected",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 422,
+        "errorCode": "DATASET_INVALID"
+      }
+    },
+    {
+      "name": "anonymous match creation denied by CSRF",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 403,
+        "errorCode": "FORBIDDEN"
+      }
+    },
+    {
+      "name": "unpublished QA mapping hidden from public API",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 422,
+        "errorCode": "DATASET_INVALID"
+      }
+    },
+    {
+      "name": "maintainer login",
+      "status": "PASS",
+      "detail": {
+        "userId": "usr-ccadf67a-8ed3-4e60-9470-fc9104513e6c",
+        "role": "ADMIN"
+      }
+    },
+    {
+      "name": "published mapping version frozen",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "errorCode": "VERSION_CONFLICT"
+      }
+    },
+    {
+      "name": "candidate remains unlinked",
+      "status": "PASS",
+      "detail": {
+        "candidateId": 26,
+        "status": "CANDIDATE",
+        "visibleLinks": 0
+      }
+    },
+    {
+      "name": "maintainer candidate queue",
+      "status": "PASS",
+      "detail": {
+        "candidateId": 26,
+        "gamePlayerName": "Kepa",
+        "filteredVersion": "qa-ebbd0ba6d14842028cf7e23e6f3b9367"
+      }
+    },
+    {
+      "name": "duplicate candidate idempotent",
+      "status": "PASS",
+      "detail": {
+        "sameCandidateId": 26
+      }
+    },
+    {
+      "name": "maintainer confirmation creates link",
+      "status": "PASS",
+      "detail": {
+        "status": "CONFIRMED",
+        "visibleLinks": 1
+      }
+    },
+    {
+      "name": "one GAME player cannot confirm two REAL IDs in one version",
+      "status": "PASS",
+      "detail": {
+        "candidateId": 27,
+        "confirmation": "VERSION_CONFLICT",
+        "cleanup": "REJECTED"
+      }
+    },
+    {
+      "name": "one REAL player cannot confirm two GAME IDs in one version",
+      "status": "PASS",
+      "detail": {
+        "candidateId": 28,
+        "confirmation": "VERSION_CONFLICT",
+        "cleanup": "REJECTED"
+      }
+    },
+    {
+      "name": "QA confirmation does not alter published match status",
+      "status": "PASS",
+      "detail": {
+        "publishedMappingVersion": "UNMATCHED_V1",
+        "publishedMatchStatus": "UNMATCHED"
+      }
+    },
+    {
+      "name": "stale review version rejected",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "errorCode": "VERSION_CONFLICT"
+      }
+    },
+    {
+      "name": "revoke removes QA link",
+      "status": "PASS",
+      "detail": {
+        "status": "REVOKED",
+        "visibleLinks": 0
+      }
+    }
+  ],
+  "observations": {
+    "approvedCodes": [
+      "acceleration",
+      "aggression",
+      "agility",
+      "balance",
+      "ballcontrol",
+      "composure",
+      "crossing",
+      "curve",
+      "defensiveawareness",
+      "dribbling",
+      "finishing",
+      "freekickaccuracy",
+      "gkdiving",
+      "gkhandling",
+      "gkkicking",
+      "gkpositioning",
+      "gkreflexes",
+      "interceptions",
+      "jumping",
+      "longpassing",
+      "longshots",
+      "overallrating",
+      "penalties",
+      "potential",
+      "reactions",
+      "shortpassing",
+      "shotpower",
+      "slidingtackle",
+      "sprintspeed",
+      "stamina",
+      "standingtackle",
+      "strength",
+      "vision",
+      "volleys"
+    ],
+    "draftMappingLifecycle": "The same unpublished qa mappingVersion returned 0 candidate links, 1 confirmed link, then 0 revoked links. Published or scenario-referenced versions must be frozen before consumers pin them."
+  },
+  "cleanup": {
+    "status": "REVOKED",
+    "action": "none"
+  },
+  "result": "PASS"
+}

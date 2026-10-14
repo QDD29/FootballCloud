@@ -1,0 +1,44 @@
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+1
+智 慧 医 厅 云 服 工 陧 应 用 景 图 Diaqram 1
+爿 0 面 的 《 务 工 穆 解 决 方 蒹 ．
+同 0 皂 体 箔 茨
+， 萏 老 疖 云 务 I 裎 场 景 0
+」 1 緗 e
+7 、 右 键 ， 选 择 格 式
+使 用 PowerDesigner 进 行 laas 服 务 器 集 群 建 模
+绘 制 “ 智 慧 医 疗 云 服 务 工 程 应 用 场 景 图 "
+powerDesigner IEAM 息 体 , 医 疗 云 务 工 应 丰 场 景
+file Edit “ Mo Sy 《 nb01 鼷 凶 rt Repository 这 Window Help
+FirXi in 8rowser
+lmpact and Lineage A 《
+Attached 角 〔 & ．
+Sub Areas—
+Spell （ h 丫 如 一
+Related 闪 rn
+CompoqteView
+Formatm
+Change lmage-
+Get Format
+Adjustto Text
+Disposition
+Order
+Fdit
+Rename
+Pro 卩
+Ctrl+B
+〔 仫 + f ] 1
+Ctrt+T
+Ctrl+J
+F2
+Alt+Ente 「
+lo 引 box
+^ Standard
+驽 X 兰
+^ TeChnOlogy lnfra5truc
+囗 过
+0

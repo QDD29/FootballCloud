@@ -1,0 +1,24 @@
+SOA 的 概 念
+What is SOA ？
+到 简 单 地 说 ， 就 是 可 以 相 互 通 信 的 服 务 集 合 。
+Simply, a collection Of services which ca n communicate with each other.
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+0
+0
+务 Services
+/ 你 把 什 么 联 系 在 一 起 What YO u connect together
+/ 服 务 提 供 者 提 供 的 连 接 的 端 点 Endpoints of connections provided by service providers
+/ 一 般 所 指 是 web 服 务 By default: web services
+讠 flCommunication
+/ 接 口 协 议 lnterface agreements
+/ 互 联 网 协 议 lnternet protocols
+从 概 念 上 讲 ， SOA 并 不 是 一 个 新 概 念 ConceptuaIIy, SOA is n 0t a new idea
+0
+远 程 过 程 调 用 RPC (Remote Procedure CaII) tO invoke a procedure anywhere as if O n the same machine
+RMI (Remote Method lnvocation),
+CORBA (Common Object Request Broker Architecture)
+DCOM (Distributed-Component Object Model)

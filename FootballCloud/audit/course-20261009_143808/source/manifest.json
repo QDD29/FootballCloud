@@ -1,0 +1,536 @@
+[
+  {
+    "id": "S1",
+    "name": "1 云计算平台和环境的搭建、配置、与部署机制20260924 (1).pdf",
+    "path": "D:\\云服务工程项目\\老师下发的参考资料和作业\\1 云计算平台和环境的搭建、配置、与部署机制20260924 (1).pdf",
+    "format": ".pdf",
+    "bytes": 9290043,
+    "mtime": "2026-09-25T13:19:26.256031+08:00",
+    "sha256": "500cee3cb2831c5e6f27d6e357182d2cd80cd7dd9204f6f97c3853c3b8d3ab59",
+    "pages": 117
+  },
+  {
+    "id": "S2",
+    "name": "学号_姓名_班级一Cloud Service Enginee (1).doc",
+    "path": "D:\\云服务工程项目\\老师下发的参考资料和作业\\学号_姓名_班级一Cloud Service Enginee (1).doc",
+    "format": ".doc",
+    "bytes": 39936,
+    "mtime": "2026-09-25T13:19:20.868753+08:00",
+    "sha256": "a52bcbbee115f50f2f22572b33e90d689a458d9e5c64eff6f9022cac397c271e",
+    "reading": "Pending read-only Word COM extraction and PDF conversion"
+  },
+  {
+    "id": "S3",
+    "name": "C0云服务工程概述（Overview）20260910.pdf",
+    "path": "D:\\云服务工程项目\\老师下发的参考资料和作业\\C0云服务工程概述（Overview）20260910.pdf",
+    "format": ".pdf",
+    "bytes": 5813967,
+    "mtime": "2026-09-25T13:19:30.146043+08:00",
+    "sha256": "78846a2a97b65ef6c822ba97ac151ffa997d445daf1194b0f4067b798322624a",
+    "pages": 72
+  },
+  {
+    "id": "S4",
+    "name": "C1+2SOA设计基础和云计算开发环境与平台20261001.pptx",
+    "path": "D:\\云服务工程项目\\老师下发的参考资料和作业\\C1+2SOA设计基础和云计算开发环境与平台20261001.pptx",
+    "format": ".pptx",
+    "bytes": 7147690,
+    "mtime": "2026-09-28T20:08:59.644988+08:00",
+    "sha256": "9039e545f1f2264618bd740706790c93231ec4934fdd462e7cfb46f4ff916625",
+    "slides": 84,
+    "hidden_slides": [
+      14,
+      37,
+      40,
+      81
+    ],
+    "embedded_objects": [],
+    "smartart_parts": [
+      "ppt/diagrams/",
+      "ppt/diagrams/colors1.xml",
+      "ppt/diagrams/colors2.xml",
+      "ppt/diagrams/data1.xml",
+      "ppt/diagrams/data2.xml",
+      "ppt/diagrams/drawing1.xml",
+      "ppt/diagrams/drawing2.xml",
+      "ppt/diagrams/layout1.xml",
+      "ppt/diagrams/layout2.xml",
+      "ppt/diagrams/quickStyle1.xml",
+      "ppt/diagrams/quickStyle2.xml"
+    ],
+    "external_relationships": [
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId9",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId8",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E8%BD%AF%E4%BB%B6%E6%B5%8B%E8%AF%95",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId7",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E8%BD%AF%E4%BB%B6%E8%AE%BE%E8%AE%A1",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId6",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId5",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E8%BD%AF%E4%BB%B6%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId4",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E7%80%91%E5%B8%83%E6%A8%A1%E5%9E%8B",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId30",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E5%BC%80%E6%94%BE%E5%BC%8F%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91%E6%A8%A1%E5%9E%8B/223381?fr=aladdin",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId29",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId28",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E7%94%9F%E6%88%90%E5%99%A8/16102404",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId27",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E6%BA%90%E4%BB%A3%E7%A0%81",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId26",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E7%94%B5%E5%AD%90%E8%A1%A8%E6%A0%BC",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId25",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId24",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9E%8B",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId23",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId22",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E8%BD%AF%E4%BB%B6%E8%B4%A8%E9%87%8F",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId21",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E9%A1%B5%E9%9D%A2%E5%B8%83%E5%B1%80",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId20",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E8%BD%AF%E4%BB%B6%E8%BF%87%E7%A8%8B",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId19",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E8%BE%B9%E5%81%9A%E8%BE%B9%E6%94%B9%E6%A8%A1%E5%9E%8B",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId18",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E8%BD%AF%E4%BB%B6%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId17",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E6%9E%84%E4%BB%B6",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId16",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E6%BC%94%E5%8C%96%E6%A8%A1%E5%9E%8B",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId15",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E5%8E%9F%E5%9E%8B%E7%B3%BB%E7%BB%9F",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId14",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E8%BD%AF%E4%BB%B6%E9%9C%80%E6%B1%82",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId13",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E5%BF%AB%E9%80%9F%E5%8E%9F%E5%9E%8B",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId12",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E5%BF%AB%E9%80%9F%E5%8E%9F%E5%9E%8B%E6%A8%A1%E5%9E%8B",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId11",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E8%9E%BA%E6%97%8B%E6%A8%A1%E5%9E%8B",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide16.xml.rels",
+        "Id": "rId10",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E5%A2%9E%E9%87%8F%E6%A8%A1%E5%9E%8B",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide18.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.w3cschool.cn/uml_tutorial/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide19.xml.rels",
+        "Id": "rId7",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "http://www.3800hk.com/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide19.xml.rels",
+        "Id": "rId6",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://zhuanlan.zhihu.com/p/169056474?ivk_sa=1024320u",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide19.xml.rels",
+        "Id": "rId5",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "http://c.biancheng.net/design_pattern/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide19.xml.rels",
+        "Id": "rId4",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.cnblogs.com/fence/archive/2009/09/16/1568070.html",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide19.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.w3cschool.cn/uml_tutorial/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide20.xml.rels",
+        "Id": "rId6",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E7%B3%BB%E7%BB%9F%E5%88%86%E6%9E%90%E6%96%B9%E6%B3%95/9549282",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide20.xml.rels",
+        "Id": "rId5",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E8%BD%AF%E4%BB%B6%E9%87%8D%E7%94%A8",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide20.xml.rels",
+        "Id": "rId4",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "http://www.xdlmn.com/detail.aspx?id=167",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide20.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.w3cschool.cn/uml_tutorial/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide21.xml.rels",
+        "Id": "rId5",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "http://www.cnitpm.com/pm/7458.html",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide21.xml.rels",
+        "Id": "rId4",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.cnblogs.com/carl2380/p/3624725.html",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide21.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.w3cschool.cn/uml_tutorial/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide22.xml.rels",
+        "Id": "rId6",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E7%B3%BB%E7%BB%9F%E5%88%86%E6%9E%90%E6%96%B9%E6%B3%95/9549282",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide22.xml.rels",
+        "Id": "rId5",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://baike.baidu.com/item/%E8%BD%AF%E4%BB%B6%E9%87%8D%E7%94%A8",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide22.xml.rels",
+        "Id": "rId4",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "http://www.xdlmn.com/detail.aspx?id=167",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide22.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.w3cschool.cn/uml_tutorial/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide23.xml.rels",
+        "Id": "rId5",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "http://www.360doc.com/content/18/0318/17/835902_738182139.shtml",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide23.xml.rels",
+        "Id": "rId4",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://max.book118.com/html/2018/0907/7040061013001146.shtm",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide23.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.cnblogs.com/fence/archive/2009/09/16/1568047.html",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide26.xml.rels",
+        "Id": "rId4",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://zhuanlan.zhihu.com/p/169056474?ivk_sa=1024320u",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide26.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "http://c.biancheng.net/design_pattern/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide36.xml.rels",
+        "Id": "rId4",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.cnblogs.com/yutingliuyl/p/7281352.html",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/notesSlides/_rels/notesSlide36.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.cnblogs.com/feng9exe/p/11196602.html",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide11.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "file:///E:\\云服务工程2024\\Lab2024\\课堂随机点名20240904.pptx#-1,1,课堂点名",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide3.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "课堂随机点名20260910.pptx",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide30.xml.rels",
+        "Id": "rId12",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "file:///E:\\云服务工程2024\\Lab2024\\课堂随机点名20240904.pptx#-1,1,课堂点名",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide31.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "file:///E:\\云服务工程2024\\Lab2024\\课堂随机点名20240904.pptx#-1,1,课堂点名",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide32.xml.rels",
+        "Id": "rId6",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "file:///E:\\云服务工程2024\\Lab2024\\课堂随机点名20240904.pptx#-1,1,课堂点名",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide40.xml.rels",
+        "Id": "rId5",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "file:///E:\\课程-Web服务工程\\Tutorial2021\\课堂随机点名20210827.pptx#-1,1,随机点名",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide5.xml.rels",
+        "Id": "rId6",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.runoob.com/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide5.xml.rels",
+        "Id": "rId5",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.w3school.com.cn/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide5.xml.rels",
+        "Id": "rId4",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.w3cschool.cn/uml_tutorial/uml_tutorial-19ew28y7.html。",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide5.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.w3cschool.cn/uml_tutorial/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide83.xml.rels",
+        "Id": "rId6",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.runoob.com/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide83.xml.rels",
+        "Id": "rId5",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.w3school.com.cn/",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide83.xml.rels",
+        "Id": "rId4",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.w3cschool.cn/uml_tutorial/uml_tutorial-19ew28y7.html。",
+        "TargetMode": "External"
+      },
+      {
+        "part": "ppt/slides/_rels/slide83.xml.rels",
+        "Id": "rId3",
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        "Target": "https://www.w3cschool.cn/uml_tutorial/",
+        "TargetMode": "External"
+      }
+    ]
+  },
+  {
+    "id": "S5",
+    "name": "C1云服务工程概述与基础20260917 (1).pdf",
+    "path": "D:\\云服务工程项目\\老师下发的参考资料和作业\\C1云服务工程概述与基础20260917 (1).pdf",
+    "format": ".pdf",
+    "bytes": 7758310,
+    "mtime": "2026-09-25T13:19:30.279571+08:00",
+    "sha256": "41ae66d14cba94252f19ed347fc2f3f1e6a3485e7cabcb8b30c6301211ff024b",
+    "pages": 91
+  }
+]

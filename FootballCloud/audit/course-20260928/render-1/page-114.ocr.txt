@@ -1,0 +1,40 @@
+API 路 线 ： Continue 调 用 DeepSeek 或 其 他 模 型
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+0 Continue
+IDE EKtensions
+STARTEO
+Cu 雪 ： 0 祚 2 〕 ： 邝 0 “ ℃ 嗶 ℃
+FZATLJR%
+0 到 ℃ 0m0
+CuSTOVlZE
+*ompts
+Model 0
+000s
+ON 7H P 0 匚
+00 卩 刂
+CCt 山 1 山 0
+DeepSeek
+（ 〕 VO 」 Can get an 众 ℃ 《 the 」 00ps00k C 引 0
+Confiugration
+YAML
+」 SO \
+n 蒹 ！ Conftg
+亡 俨 ： VI
+0 [ 09 过 g ：
+pcoviaer ：
+0 亡 001 ： CMODEL_IO>
+倉01〖@曳 CYOUR_*E?SEEK_API_KEY>
+1 在 VS Code 中 安 装 Continueo
+2 在 config.yaml 中 填 写 provider
+和 modelo
+3 API Key 使 用 环 境 变 量 或 Secret
+引 用 。
+4 干 问 等 接 口 按 当 学 期 官 方 文 档 填 写
+供 应 商 和 模 型 IDO
+5 API 调 用 次 数 和 Token 用 量 分 另 刂
+记 录 。
+0 截 图 来 源 ： Continue 官 方 DeepSeek 配 置 文 档 。 任 何 截 图 和 实 验 报 告 都 不 得 显 示 真 实 密 钥 。

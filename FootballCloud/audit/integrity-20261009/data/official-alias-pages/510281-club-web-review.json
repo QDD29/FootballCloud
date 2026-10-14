@@ -1,0 +1,12 @@
+{
+  "url": "https://www.mancity.com/news/mens/savinho-joins-manchester-city-63856915",
+  "title": "City complete signing of Savinho",
+  "observedDate": "2026-10-09",
+  "retrievalMethod": "web tool official page read",
+  "reviewer": "data_audit",
+  "verified": true,
+  "shortExcerpts": ["Full name Savio Moreira de Oliveira", "Savinho – or Savio for short"],
+  "claim": "The official club article explicitly links the common name Savinho, the short form Savio, and the full name Savio Moreira de Oliveira.",
+  "scope": "Names and display/search aliases only. No business identity link or season membership change.",
+  "limitations": "Direct urllib requests returned HTTP 403. The official page was successfully read through the web tool. This file is a reviewed excerpt record, not a downloaded full HTML page."
+}

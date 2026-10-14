@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-10-09T14:48:28.034257+08:00",
+  "read_only": true,
+  "credential_transport": "MYSQL_PWD inherited process environment; no command argument/file/log password",
+  "queries": [
+    {
+      "sql": "SELECT VERSION() AS server_version, @@port AS port, @@character_set_server AS character_set_server, @@tx_isolation AS transaction_isolation;",
+      "exit_code": 0,
+      "stdout": "server_version\tport\tcharacter_set_server\ttransaction_isolation\n5.7.44\t3306\tutf8mb4\tREPEATABLE-READ\n",
+      "stderr": ""
+    },
+    {
+      "sql": "SELECT TABLE_NAME,ENGINE,TABLE_COLLATION FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() ORDER BY TABLE_NAME;",
+      "exit_code": 0,
+      "stdout": "TABLE_NAME\tENGINE\tTABLE_COLLATION\ncatalog_entry\tInnoDB\tutf8mb4_unicode_ci\ncatalog_membership\tInnoDB\tutf8mb4_unicode_ci\ncatalog_source\tInnoDB\tutf8mb4_unicode_ci\ngame_attribute_definition\tInnoDB\tutf8mb4_unicode_ci\ngame_attribute_value\tInnoDB\tutf8mb4_unicode_ci\ngame_player\tInnoDB\tutf8mb4_unicode_ci\ngame_player_snapshot\tInnoDB\tutf8mb4_unicode_ci\ngame_roster_snapshot\tInnoDB\tutf8mb4_unicode_ci\ngame_snapshot\tInnoDB\tutf8mb4_unicode_ci\ngame_team\tInnoDB\tutf8mb4_unicode_ci\ngame_team_snapshot\tInnoDB\tutf8mb4_unicode_ci\nmeta_active_release\tInnoDB\tutf8mb4_unicode_ci\nmeta_artifact\tInnoDB\tutf8mb4_unicode_ci\nmeta_import_batch\tInnoDB\tutf8mb4_unicode_ci\nmeta_release\tInnoDB\tutf8mb4_unicode_ci\nmeta_release_receipt\tInnoDB\tutf8mb4_unicode_ci\nmeta_validation_issue\tInnoDB\tutf8mb4_unicode_ci\nplayer_identity_match\tInnoDB\tutf8mb4_unicode_ci\nreal_match\tInnoDB\tutf8mb4_unicode_ci\nreal_player_match\tInnoDB\tutf8mb4_unicode_ci\nreal_player_season\tInnoDB\tutf8mb4_unicode_ci\nreal_team_match\tInnoDB\tutf8mb4_unicode_ci\nsim_club\tInnoDB\tutf8mb4_unicode_ci\nsim_club_manager\tInnoDB\tutf8mb4_unicode_ci\nsim_command_receipt\tInnoDB\tutf8mb4_unicode_ci\nsim_event\tInnoDB\tutf8mb4_unicode_ci\nsim_loan\tInnoDB\tutf8mb4_unicode_ci\nsim_membership_history\tInnoDB\tutf8mb4_unicode_ci\nsim_offer\tInnoDB\tutf8mb4_unicode_ci\nsim_player\tInnoDB\tutf8mb4_unicode_ci\nsim_registration\tInnoDB\tutf8mb4_unicode_ci\nsim_scenario\tInnoDB\tutf8mb4_unicode_ci\nsim_shortlist\tInnoDB\tutf8mb4_unicode_ci\nsim_transfer\tInnoDB\tutf8mb4_unicode_ci\nusr_account\tInnoDB\tutf8mb4_unicode_ci\nusr_audit_event\tInnoDB\tutf8mb4_unicode_ci\nusr_favorite\tInnoDB\tutf8mb4_unicode_ci\nusr_lineup\tInnoDB\tutf8mb4_unicode_ci\nusr_session\tInnoDB\tutf8mb4_unicode_ci\nusr_workspace_member\tInnoDB\tutf8mb4_unicode_ci\n",
+      "stderr": ""
+    },
+    {
+      "sql": "SELECT COUNT(*) AS tables_total FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE();",
+      "exit_code": 0,
+      "stdout": "tables_total\n40\n",
+      "stderr": ""
+    },
+    {
+      "sql": "SELECT CONSTRAINT_NAME,TABLE_NAME,REFERENCED_TABLE_NAME FROM information_schema.REFERENTIAL_CONSTRAINTS WHERE CONSTRAINT_SCHEMA=DATABASE() ORDER BY TABLE_NAME,CONSTRAINT_NAME;",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

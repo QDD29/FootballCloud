@@ -1,0 +1,20 @@
+10884:	java:app/football-services/FootballFacade!cloud.football.contracts.FootballRemote
+10885:	java:module/FootballFacade!cloud.football.contracts.FootballRemote
+10886:	java:jboss/exported/football-paas/football-services/FootballFacade!cloud.football.contracts.FootballRemote
+10997:2026-10-09 10:47:08,920 INFO  [org.jboss.as.jpa] (ServerService Thread Pool -- 59) WFLYJPA0010: Starting Persistence Unit (phase 2 of 2) Service 'football-paas.ear/football-persistence.jar#FootballPU'
+11004:2026-10-09 10:47:12,706 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 34) WFLYSRV0010: Deployed "mysql-connector-java-5.1.49.jar" (runtime-name : "mysql-connector-java-5.1.49.jar")
+11005:2026-10-09 10:47:12,708 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 34) WFLYSRV0010: Deployed "football-paas.ear" (runtime-name : "football-paas.ear")
+11008:2026-10-09 10:47:12,935 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.0.0.Final (WildFly Core 2.0.10.Final) started in 10726ms - Started 1206 of 1493 services (404 services are lazy, passive or on-demand)
+11450:2026-10-09 13:35:25,986 INFO  [org.jboss.as.jpa] (MSC service thread 1-2) WFLYJPA0002: Read persistence.xml for FootballPU
+11456:2026-10-09 13:35:26,326 INFO  [org.jboss.as.connector.subsystems.datasources] (MSC service thread 1-8) WFLYJCA0001: Bound data source [java:/jdbc/FootballDS]
+11457:2026-10-09 13:35:26,342 INFO  [org.jboss.as.jpa] (ServerService Thread Pool -- 58) WFLYJPA0010: Starting Persistence Unit (phase 1 of 2) Service 'football-paas.ear/football-persistence.jar#FootballPU'
+11459:	name: FootballPU
+11462:2026-10-09 13:35:27,124 INFO  [org.hibernate.Version] (ServerService Thread Pool -- 58) HHH000412: Hibernate Core {5.0.7.Final}
+11579:	java:global/football-paas/football-services/FootballFacade!cloud.football.contracts.FootballRemote
+11580:	java:app/football-services/FootballFacade!cloud.football.contracts.FootballRemote
+11581:	java:module/FootballFacade!cloud.football.contracts.FootballRemote
+11582:	java:jboss/exported/football-paas/football-services/FootballFacade!cloud.football.contracts.FootballRemote
+11675:2026-10-09 13:35:28,892 INFO  [org.jboss.as.jpa] (ServerService Thread Pool -- 59) WFLYJPA0010: Starting Persistence Unit (phase 2 of 2) Service 'football-paas.ear/football-persistence.jar#FootballPU'
+11683:2026-10-09 13:35:36,965 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 34) WFLYSRV0010: Deployed "mysql-connector-java-5.1.49.jar" (runtime-name : "mysql-connector-java-5.1.49.jar")
+11684:2026-10-09 13:35:36,970 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 34) WFLYSRV0010: Deployed "football-paas.ear" (runtime-name : "football-paas.ear")
+11687:2026-10-09 13:35:37,337 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.0.0.Final (WildFly Core 2.0.10.Final) started in 22746ms - Started 1206 of 1493 services (404 services are lazy, passive or on-demand)

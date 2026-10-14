@@ -1,0 +1,2025 @@
+{
+  "reviewer": "portraits_b",
+  "date": "2026-10-09",
+  "scope": "Current A66 originals after frozen57 and reviewed increments including replacementLaffey; superseded clipped original review retained separately",
+  "count": 66,
+  "hash_pass": 66,
+  "source_pass": 66,
+  "quality_holds": [],
+  "small_face_review": [
+    "REAL:PL:PLAYER:516875",
+    "REAL:PL:PLAYER:554054",
+    "REAL:PL:PLAYER:566213",
+    "REAL:PL:PLAYER:567121"
+  ],
+  "declared_sameperson_display_reuse": [
+    [
+      "GAME:FC26:PLAYER:81895",
+      "REAL:PL:PLAYER:556637"
+    ],
+    [
+      "GAME:FC26:PLAYER:82187",
+      "REAL:PL:PLAYER:499716"
+    ]
+  ],
+  "namespace_note": "RowswellandOriola repeatedREAL/GAME sha correspondsamepublicperson; separatebusinessIDs remain. No IDunification, no pretendingnumericcrosssource identity.",
+  "current_A_ready_count": 66,
+  "current_unreviewed_new_or_changed": [],
+  "entries": [
+    {
+      "system_id": "GAME:FC26:PLAYER:276718",
+      "name": "Kaden Rodney",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_276718.png",
+      "sha256": "dea3f8058c0d62760fcc537e3460c2a27c40c49cb414031e6bdf1723056b1f56",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-kaden-rodney.html",
+          "sha256": "da9eeb901f18a2dbc9b28c1e873e81b38c3e75ec1474c7ef91a793a650097fbf",
+          "title": "Kaden Rodney - Midfielder | Under-23",
+          "asset": "e8bf2324-3e19-4174-9bc2-2bf22f556e2b.png",
+          "snippet": "l the latest information, stats, news and player highlights.\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"4\\\",{\\\"property\\\":\\\"og:image\\\",\\\"content\\\":\\\"https://media-cdn.cortextech.io/e8bf2324-3e19-4174-9bc2-2bf22f556e2b.png\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"5\\\",{\\\"name\\\":\\\"twitter:card\\\",\\\"content\\\":\\\"summary_large_image\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"6\\\",{\\\"name\\\":\\\"twitter:title\\\",\\\"content\\\":\\\"Kaden Rodney - Midfielder | Under-23\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"7\\\",{\\\"name\\\":\\\"twitter:d",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 1,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:75770",
+      "name": "Callum Olusesi",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_75770.png",
+      "sha256": "03415857f6aa6f9f5d1c7bf747e554758a909286dd123126c1359e37cd9a32f9",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "system_id": "GAME:FC26:PLAYER:75770",
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\GAME_FC26_PLAYER_75770.html",
+          "sha256": "842edfdb55f0b24a1bb54cd8eef8a04dd0203df209c38df1617dc36a61cae9d2",
+          "name_present": true,
+          "asset_hits": [
+            "https://static-files.thfc.pulselive.com/players/450x570/499726.png"
+          ],
+          "bytes": 131071
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 1,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:75772",
+      "name": "Tom Edozie",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_75772.jpg",
+      "sha256": "972adf25bd1e9a44c0de6be22fc64b91d396ad33963373e0ff1eaa0189448047",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portrait-a-cross-source-pages\\75772.html.gz",
+          "sha256": "f6937a639a9e36aaec4608a5f348e33b39bde58bfa3ee4c69ed0d35dc02e0d3d",
+          "decoded_sha256": "2c1a2209e4251a16253d8878485b6efd6fdb1ddbe73b0a7cd17cbffca7fe4ec5",
+          "title": "Edozie pens first professional contract | Academy | Latest News | Wolverhampton Wanderers FC",
+          "asset": "https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg",
+          "snippet": " <meta name=\"twitter:title\" property=\"og:title\" content=\"Edozie pens first professional contract\">\r\n    <meta name=\"twitter:image\" property=\"og:image\" content=\"https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg\">\r\n    <meta name=\"twitter:description\" property=\"og:description\" content=\"Tom Edozie has put pen-to-paper on his first professional contract with Wolves.\">",
+          "name_present": true
+        },
+        {
+          "system_id": "GAME:FC26:PLAYER:75772",
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\GAME_FC26_PLAYER_75772.html",
+          "sha256": "b69d49da1091273ba06ba7115c59994cc6b1a47733632454172349a0ea04c892",
+          "name_present": true,
+          "asset_hits": [
+            "https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg"
+          ],
+          "bytes": 83170
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 1,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:77540",
+      "name": "Shumaira Mheuka",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_77540.png",
+      "sha256": "6b4bd7ff14cc2a35552412ddcbd1858881157c2443176178e947c25f2235c678",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-shumaira-mheuka.html",
+          "sha256": "90c039e434eb0123da078bf9efd237d437cc2fe7f0e3beac300bd97cd1716eed",
+          "title": "Shumaira Mheuka | Profile | Official Site | Chelsea Football Club",
+          "asset": "Shumaira_Mheuka_profile_2026-27_avatar-removebg.png",
+          "snippet": ":&quot;upload&quot;,&quot;format&quot;:&quot;png&quot;,&quot;url&quot;:&quot;http://img.chelseafc.com/image/upload/v1787092021/editorial/people/academy/2026-27/Shumaira_Mheuka_profile_2026-27_avatar-removebg.png&quot;,&quot;urlObject&quot;:{&quot;baseUrl&quot;:&quot;https://res.cloudinary.com/&quot;,&quot;cloudName&quot;:&quot;chelsea-production&quot;,&quot;resourceType&quot;:&quot;image&quot;,&quot;type&quot;:&quot;upload&quot;,&quot;p",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 1,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:78227",
+      "name": "Harry Howell",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_78227.png",
+      "sha256": "4d066ee0deb1922b5d39f1bc20c8eeac85f801e35893dbdb86456c37d6e3f388",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-harry-howell.html",
+          "sha256": "0c687f63024144a6a821993df3004acfb8cb67a94e5b69223d4fbdfe07cef2bd",
+          "title": "undefined ",
+          "asset": "Harry%20Howell%20Cutout.png",
+          "snippet": "e.png?__w=500&__h=500\"},BackgroundImageUrl:{},CardHeadshotImageUrl:{},HeadlineImageUrl:{},ActionImageUrl:{_text:\"https://cmscdnus.yinzcam.com/Toolbox/fa/FA_LEI/Harry%20Howell%20Cutout.png?__w=1152&__h=1500\"},LineupImageUrl:{},Team:{_text:\"Leicester City\"},Debut:{_text:\"August 15, 2026\"},Number:{_text:20},Position:{_text:\"Forward\"},BirthDate:{_text:\"April 20, 2008\"},BirthPlace:{_text:\"England\"},BirthCountry:{_text:\"England\"},BirthCountry",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 1,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:80711",
+      "name": "Rio Cardines",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_80711.png",
+      "sha256": "df4721c18ffaab405f5e7e4e80e6e64da73f046fa2153d00492bc8744576205b",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-rio-cardines.html",
+          "sha256": "2833205474af4987f7691f593bb7cb25183f1dcad02d690dca41fe61dc6e2933",
+          "title": "Rio Cardines - Midfielder | Under-21 - Crystal Palace F.C.",
+          "asset": "860fa954-879a-4bff-a0e9-059a7c115d36.png",
+          "snippet": "l the latest information, stats, news and player highlights.\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"4\\\",{\\\"property\\\":\\\"og:image\\\",\\\"content\\\":\\\"https://media-cdn.cortextech.io/860fa954-879a-4bff-a0e9-059a7c115d36.png\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"5\\\",{\\\"name\\\":\\\"twitter:card\\\",\\\"content\\\":\\\"summary_large_image\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"6\\\",{\\\"name\\\":\\\"twitter:title\\\",\\\"content\\\":\\\"Rio Cardines - Midfielder | Under-21 - Crystal Palace F.C.\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"7\\\"",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 1,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:80816",
+      "name": "Bradley Burrowes",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_80816.webp",
+      "sha256": "d9d939458025750b832838208da96296de097ba36f3cd0ec2feb35bd8f77f2e8",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\villa-dom-evidence-20261009.json",
+          "sha256": "25ca6b371137a6b67852ffd8a0c52fc27b6795302c475baf4e5f2b68878a233c",
+          "title": null,
+          "asset": "d73e4bf0-adc6-11f1-9c6f-0527f590e562.png",
+          "snippet": "\": \"Wigan Athletic\",\n      \"loan_until\": \"30/06/2027\",\n      \"img_alt\": \"Burrowes\",\n      \"published_src\": \"https://images.gc.avfcservices.co.uk/fit-in/160x160/d73e4bf0-adc6-11f1-9c6f-0527f590e562.png\",\n      \"published_srcset\": \"https://images.gc.avfcservices.co.uk/fit-in/160x160/d73e4bf0-adc6-11f1-9c6f-0527f590e562.png 1x, https://images.gc.avfcservices.co.uk/fit-in/160x160/d73e4bf0-adc6-11f1-9c6f-0527f590e562.png 2x\",\n      \"original",
+          "name_present": false
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": "OfficialDOMBradBurrowes aliasBradley",
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 1,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:81895",
+      "name": "Nehemiah Oriola",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_81895.webp",
+      "sha256": "60a51a8c6ea08d4c25c724d1eca1cdc3a5bc5f8fec81f097b7815b1c1ade391c",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-nehemiah-oriola.html",
+          "sha256": "04a2e4a79d18ab58d62aebb2d08eb4cfa3bde1d58d8ea86047ef8ece1ae58e74",
+          "title": "Nehemiah Oriola signs new three-year contract",
+          "asset": "29JUN26-Nehemiah-Oriola-Signing-JB-0007.jpg",
+          "snippet": "-> <!--[--><meta property=\"og:image\" content=\"https://contentful-assets.yinzcam.com/images/rrpvignygaa1/5u8uIhS2H2P6oHp0gJD9yu/090a6598fa7d1d1d7e85f09014ca435e/29JUN26-Nehemiah-Oriola-Signing-JB-0007.jpg\"> <meta property=\"og:image:width\" content=\"300\"> <meta property=\"og:image:height\" content=\"300\"><!--]--> <meta property=\"twitter:card\" content=\"summary_large_image\"> <meta property=\"twitter:url\" content=\"https://www.brightonandhovealbio",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 1,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:82187",
+      "name": "James Rowswell",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_82187.png",
+      "sha256": "48460a079f52600657dd8e3f4927ef4a7475d16c397566ea5f2b460db3f3755f",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "system_id": "GAME:FC26:PLAYER:82187",
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\GAME_FC26_PLAYER_82187.html",
+          "sha256": "1ab29bf45ec2b7ec575de1d41aa385859fe7478875d372e6fa221f7e008b82f5",
+          "name_present": true,
+          "asset_hits": [
+            "https://static-files.thfc.pulselive.com/players/450x570/499716.png"
+          ],
+          "bytes": 125460
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 1,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:82350",
+      "name": "George Hemmings",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_82350.webp",
+      "sha256": "6dbbcdfd24e98006cc7a861c8f3a4de315716a9da2bca1299ef64e7eb7c5df13",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [],
+      "actual_web_observation": {
+        "page": "https://www.avfc.co.uk/news/2024/april/05/hemmings-signs-pro-contract/",
+        "observed": "B independentlyread officialsearchfulltext5Apr2024GeorgeHemmingsfirstpro, JanuaryForest→VillaU18. A actualbrowserDOM snapshotread/hash: heading+body+imgalt andexactUUIDc9f89cb0-f32f-11ee-8a4b-15e8b160c6e7."
+      },
+      "extra_artifacts": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\hemmings-dom-evidence-20261009.json",
+          "sha256": "122eb4557e8d58cd0154bdb33ad8b70cbb51f6511cbd3f60f21292ea973c3eb3"
+        }
+      ],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 1,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:82853",
+      "name": "Bendito Mantato",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_82853.webp",
+      "sha256": "c73d33cb1c598c61e369bf0ad037936f0364775345c5d944d39af685fc8970e2",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-bendito-mantato.html",
+          "sha256": "e143d327bed819363c1ee139d354862825d7b3a67108e2d9d91e1a5e601322d8",
+          "title": "Bendito Mantato - Men U21s | Manchester United",
+          "asset": "media_125895625_125511537_compressed.jpg",
+          "snippet": "g:url\" content=\"https://www.manutd.com/en/teams/men-u19s/bendito-mantato\"/><meta property=\"og:image\" content=\"https://dynamic-crop-cdn.scoreplay.io/472/6364053/media_125895625_125511537_compressed.jpg?fmt=jpg&amp;f=CENTER&amp;w=1200\"/><meta property=\"og:image:width\" content=\"1200\"/><meta property=\"og:image:height\" content=\"630\"/><meta property=\"og:type\" content=\"website\"/><meta name=\"twitter:card\" content=\"summary_large_image\"/><meta na",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 1,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:82968",
+      "name": "Alysson",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_82968.png",
+      "sha256": "25cbafb5c838f9a996483ec35acb09e81eada6afaa1ae0be79600594ff4eeb92",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portrait-a-cross-source-pages\\653481-pl.html.gz",
+          "sha256": "2dbcea747d1e043cb5e4f1c036a174bef64b61c2f5378eeefb687e6638201622",
+          "decoded_sha256": "ecb8c94a58dedf6b1cc8ba747d921f55bbb6173a6436c4965f53f5b0f43cad78",
+          "title": "Alysson Aston Villa Forward, Profile & Stats | Premier League",
+          "asset": "653481.png",
+          "snippet": "ound, otherwise fall back to the old one -->\n\n\n    \n\t\n\n    <link rel=\"preload\" href=\"https://resources.premierleague.com/premierleague25/photos/players/110x140/653481.png\" as=\"image\" fetchPriority=\"high\" />\n\n\n</head>\n\n<body class=\"js-lazy-load-images wireframe-ui {{theme}}\" data-widget=\"viewport-glue\">\n\n\t\n\n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n  ",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 1,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:83381",
+      "name": "Souza",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_83381.png",
+      "sha256": "ca1d7452c43a61ebf88fff38e59f1a7a2e218141888e12bd5a857691368d3eba",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "system_id": "GAME:FC26:PLAYER:83381",
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\GAME_FC26_PLAYER_83381.html",
+          "sha256": "5afac170156453918bce26ce6d7acf164ca979e933e53471a1b24fc84870e3a8",
+          "name_present": true,
+          "asset_hits": [
+            "https://static-files.thfc.pulselive.com/players/450x570/616221.png"
+          ],
+          "bytes": 130208
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 2,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:85333",
+      "name": "Jesse Derry",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\GAME_FC26_PLAYER_85333.png",
+      "sha256": "037f2b8275d638092cdc8a1463cb872d7ea12c51a9235bf0f770e88e18bdcec6",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-jesse-derry.html",
+          "sha256": "2fbb0562cc4b555b342241b313d3ed3356e37b67baeb92ecaf72e23cdc188c71",
+          "title": "Jesse Derry  | Profile | Official Site | Chelsea Football Club",
+          "asset": "Jesse_Derry_profile_2025-26_avatar-removebg",
+          "snippet": " />\n\n\n\n    <meta property=\"og:image\" content=\"https://res.cloudinary.com/chelsea-production/image/upload/c_fit,h_630,w_1200/v1/editorial/people/academy/2025-26/Jesse_Derry_profile_2025-26_avatar-removebg\" />\n\n<meta property=\"og:type\" content=\"profile\" />\n\n<meta property=\"og:url\" content=\"https://www.chelseafc.com/en/teams/profile/jesse-derry\" />\n\n\n\n\n\n\n\n    \n\n    <meta name=\"twitter:card\" content=\"summary_large_image\"/>\n\n    <meta name=\"",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 2,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:153127",
+      "name": "Isaac Hayden",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_153127.webp",
+      "sha256": "0f5dc955456ed90f50d5dab6bcc2f2449559e7d002803a30815421a3a2236fb5",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portrait-a-cross-source-pages\\153127.html.gz",
+          "sha256": "0f21665f1e187ad11f483efc34f0070935496019db0cc5124515f6c17359f3de",
+          "decoded_sha256": "e63c8acfbd209f3c1060ad9c94ed79ee3d7113bc0ae9f1a6cce05b1afe856d32",
+          "title": "Isaac Hayden joins QPR on loan | NUFC",
+          "asset": "isaac-hayden-clapping-fans.jpg",
+          "snippet": "ity=\"high\"/><link rel=\"preload\" as=\"image\" imageSrcSet=\"https://contentfulproxy.stadion.io/9ec6988xevcz/1WFdtgTaGz6ZvToaR3N9vQ/6c10bc55083e2efa2e0c97b419162db2/isaac-hayden-clapping-fans.jpg?fm=webp&fit=fill&f=face&w=360&h=203&q=75 360w, https://contentfulproxy.stadion.io/9ec6988xevcz/1WFdtgTaGz6ZvToaR3N9vQ/6c10bc55083e2efa2e0c97b419162db2/isaac-hayden-clapping-fans.jpg?fm=webp&fit=fill&f=face&w=7",
+          "name_present": true
+        },
+        {
+          "system_id": "REAL:PL:PLAYER:153127",
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\REAL_PL_PLAYER_153127.html",
+          "sha256": "15e35621a972552dbf38ee12d390c5487ce628cd9d13c3978f35215c5c25b34d",
+          "name_present": true,
+          "asset_hits": [
+            "isaac-hayden-clapping-fans.jpg"
+          ],
+          "bytes": 480220
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 2,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:232356",
+      "name": "Jenson Jones",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_232356.webp",
+      "sha256": "b45e23d011b79557c42a80b1acff7543e8b9fc4029d18ae698483f35a4cc4b2f",
+      "manifest_sha_matches": true,
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\root-sources\\jenson-new-contract-dom.json",
+          "sha256": "0ac3e5af8ed66f1ecd17b2cc383bff7ab488fb94c29d3612de9efe6cb686cbfd",
+          "title": null,
+          "asset": "https://images.gc.safcservices.com/fit-in/2400x2400/4f6af220-7548-11f1-9535-1bcb74e7019f.webp",
+          "snippet": "{\n  \"images\": [\n    {\n      \"alt\": \"JENSON JONES SIGNS NEW CONTRACT\",\n      \"src\": \"https://images.gc.safcservices.com/fit-in/2400x2400/4f6af220-7548-11f1-9535-1bcb74e7019f.webp\",\n      \"srcset\": \"https://images.gc.safcservices.com/fit-in/2400x2400/4f6af220-7548-11f1-9535-1bcb74e7019f.webp\"\n    }\n  ],\n  \"text\": \"SAFC.COM\\n\\nTICKETS\\",
+          "method": "B independently read actual saved source/DOM locally"
+        }
+      ],
+      "visual_review": {
+        "method": "B actual individual full original tools.view_image on2026-10-09",
+        "quality": "pass_original",
+        "notes": "Single Sunderland signing player seated in white shirt; full brown hair with broad upper margin, large clear face and neck. Official July2026 contract DOM exact named alt and UUID."
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "source_evidence_from_collector": [
+        "Parent actualofficialSunderland DOM root-sources/jenson-new-contract-dom.json headingJensonnewcontract1July2026, namedfull-backU21->firstteam PL232356, exactimageALT/currentSrcbinding."
+      ],
+      "source_status": "verified_source_photo_binding",
+      "final_status": "verified_original_candidate",
+      "independent_stable_source_identity": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-232356.html",
+        "sha256": "c1492a179a866117cfaa0c088774d557ac454ecfeb8ba9b7cfbd96263c0deb14",
+        "title": "Jenson Jones Sunderland U21 Defender, Profile & Stats | Premier League",
+        "exact_data_player_id_present": true,
+        "source_namespace": "PremierLeague",
+        "source_id": "232356",
+        "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+      }
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:250735",
+      "name": "Darko Churlinov",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_250735.jpg",
+      "sha256": "782e66cd216641412ec6ea47a158f67e08245572182d0535ee8adde3c389cd17",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-darko-churlinov.html",
+          "sha256": "6bbff219755c0e1814d33ba9af54bf8cdec8e04bbce4f1ec5f188ef79ace51b1",
+          "title": "Darko Churlinov returns to FC Schalke 04 - Fußball",
+          "asset": "240123_churlinov_wilmots_hechelmann-1440x810-1.jpg",
+          "snippet": ">\n<meta property=\"article:modified_time\" content=\"2024-01-23T09:04:53+00:00\" />\n<meta property=\"og:image\" content=\"https://storage.schalke04.de/sites/1/2024/01/240123_churlinov_wilmots_hechelmann-1440x810-1.jpg\" />\n<meta property=\"og:image:width\" content=\"1440\" />\n<meta property=\"og:image:height\" content=\"810\" />\n<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<script typ",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 2,
+        "notes": "Actualfulloriginalview_image: CENTRAL youngerblackovercoat/blackturtleneck man Darko, leftolderbluejacket andrightgray/glasses are officials. Completehair/neck.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:474907",
+      "name": "Reece Welch",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_474907.jpg",
+      "sha256": "474dfc1a7498280ea8a2273e7743768d5fec0cf077bc51a9b91d8c3cfd2dc66c",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-reece-welch.html",
+          "sha256": "fd658df6a41d91fbd153f2fa5eb6688e8f2db4d219fa159d3d7d045f985cb4c8",
+          "title": "Welch joins on season-long loan | WE ARE FGR",
+          "asset": "1765965032-welch_website_3.jpg",
+          "snippet": "eact-helmet=\"true\" property=\"og:image:height\" content=\"1202\"/><meta data-react-helmet=\"true\" property=\"og:image\" content=\"https://www.datocms-assets.com/187683/1765965032-welch_website_3.jpg?auto=format\"/><meta data-react-helmet=\"true\" property=\"og:locale\" content=\"en_GB\"/><meta data-react-helmet=\"true\" property=\"og:type\" content=\"website\"/><meta data-react-helmet=\"true\" property=\"og:title\" content=\"Welch joins on season-long loan\"/><me",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 2,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:476502",
+      "name": "Boubacar Traoré",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_476502.jpg",
+      "sha256": "364ace079d673fc40fa0b02cb10e82cdb6f4a7c1aed84f3d64ca19f4eb715912",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-boubacar-traore.html",
+          "sha256": "7deaa15d9e6197e047453fa7168ad00c2bebc101743c383915dbd2aac76e4a55",
+          "title": "Gallery | Traore secures deadline day loan to Wolves | Men's First-Team | Latest News | Wolverhampton Wanderers FC",
+          "asset": "traore-signing1.jpg",
+          "snippet": "ssible-link--margin\">Skip gallery content</a>\n\n\t\t<div class=\"container\">\n\n\t\t\t<ul class=\"lightslider\">\n\n\t\t\t\t<li data-thumb=\"https://www.wolves.co.uk/media/26581/traore-signing1.jpg?width=290&amp;height=164&amp;quality=80&amp;v=1d95c14fc6d67b0\" class=\"lslide\" style=\"width: 1000px; margin-right: 10px;\">\n\n\t\t\t\t<picture>\n\n\t\t\t\t\t<source srcset=\"https://www.wolves.co.uk/media/26581/traore-signing1.jpg?width=1000&amp;height=564&amp;quality=80&amp",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 2,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:494556",
+      "name": "Ollie Shield",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_494556.png",
+      "sha256": "a99952273ca65bbc386aab14b99c05766cb0c2a2dae8b63355349c03da73d7e5",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-ollie-shield.html",
+          "sha256": "38979fc244e79422eeead04ef39bbc0e39bb1f2eaf63103b10639f67106f0786",
+          "title": "Ollie  Shield  - Player Profile, News & Stats - Brentford FC",
+          "asset": "shield_nqwt8p",
+          "snippet": "  Shield , including stats, news and highlights.\"/><meta property=\"og:image\" content=\"https://res.cloudinary.com/brentford-fc/image/upload/g_auto,f_auto,q_auto/shield_nqwt8p?w=1200&amp;h=630&amp;fit=crop&amp;f=face\"/><meta property=\"og:image:width\" content=\"1200\"/><meta property=\"og:image:height\" content=\"630\"/><meta property=\"og:type\" content=\"website\"/><meta name=\"twitter:card\" content=\"summary_large_image\"/><meta name=\"twitter:title\"",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 2,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:496279",
+      "name": "Isaac Heath",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_496279.jpg",
+      "sha256": "bd91db4df3147890139fe580fcac05400a413b1398f5f89ef4ebe2eea140c460",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\batch2-isaac-heath.html",
+          "sha256": "93920fa8afecc36f972689f81b039345599f228cf501f410bc437b0a866f60ed",
+          "title": "Heath joins the ranks | Cambridge United F.C.",
+          "asset": "DSC00881.jpg",
+          "snippet": "0% 50%; font-family: 'object-fit:cover;object-position:50% 50%'\" srcset=\"https://cdn.cambridgeunited.com/sites/default/files/styles/cc_320_scale/public/2026-06/DSC00881.jpg?itok=ON-yvKTJ 320w, https://cdn.cambridgeunited.com/sites/default/files/styles/cc_640_scale/public/2026-06/DSC00881.jpg?itok=q32a7Ct- 640w, https://cdn.cambridgeunited.com/sites/default/files/styles/cc_960_scale/public/2026-06/DSC00881.jpg?itok=y3KOWMiu 960w, https:/",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 2,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:499167",
+      "name": "Josh Nichols",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_499167.jpg",
+      "sha256": "5160b79f5e4a558841adee4f25bdfea7d3ed6b9346deddc9c11ae61af2be2634",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-josh-nichols.html",
+          "sha256": "775c9008903b61b3e688a2d3424660cbba9c98911ea9774e58e9939562bd79ba",
+          "title": "Young Gun: Josh Nichols | Arsenal FC Official Website | Arsenal.com",
+          "asset": "203eee7e8274-josh-nichols-in-action-for-arsenal-u18.webp",
+          "snippet": "scription\":\"We catch up with our young Gunners to find out more about their route to our academy\",\"image\":[\"https://assets.arsenal.com/prod/images/xl_landscape/203eee7e8274-josh-nichols-in-action-for-arsenal-u18.webp\"],\"datePublished\":\"2022-10-25T10:37:22.000Z\",\"dateModified\":\"2022-10-25T10:37:22.000Z\",\"author\":{\"@type\":\"Organization\",\"name\":\"Arsenal FC\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Arsenal FC\",\"logo\":{\"@type\":\"ImageObje",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 2,
+        "notes": "Actualfulloriginalview_image: RIGHT Arsenal redwhite facingcamera; excludeLEFTVilla number6 back. Completebraids, clearface ~250px.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:499173",
+      "name": "Harrison Dudziak",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_499173.jpg",
+      "sha256": "0dd953643d0e91b7c162c8001c393f95d9123093fe3ef96cec245c5b12b13da5",
+      "manifest_sha_matches": true,
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\harrison-dudziak-observed.json",
+          "sha256": "f44179a07c287596761ba8bcc373a1c89692fd7788bea0631f9fbe141af77a2c",
+          "title": null,
+          "asset": "https://arsenalyouth.wordpress.com/wp-content/uploads/2025/12/img_6350.jpg?w=1024",
+          "snippet": "19yearold firstloan, scholarship2022 pro2024, matcheslocalPL499173Arsenal\",\n  \"linked_official_url\": \"https://www.arsenal.com/news/harrison-dudziak-joins-braintree-town-loan\",\n  \"actual_image_link\": \"https://arsenalyouth.wordpress.com/wp-content/uploads/2025/12/img_6350.jpg?w=1024\",\n  \"actual_visual\": \"Aview_image1024x880 loneArsenalplayer fullheadneck, GettyImages/DavidPrice watermarkunchanged\",\n  \"system_id\": \"REAL:PL:PLAYER:499173\",\n  \"local_o",
+          "method": "B independently read actual saved source/DOM locally"
+        }
+      ],
+      "visual_review": {
+        "method": "B actual individual full original tools.view_image on2026-10-09",
+        "quality": "pass_original",
+        "notes": "Single Arsenal dark-blue jacket close portrait; whole damp brown hair and neck, clear large face. Getty Images / David Price watermark is retained in original; no editing or removal performed."
+      },
+      "attribution": "Getty Images / David Price via Jeorge Bird Arsenal Youth; original watermark retained; no reuse license asserted.",
+      "source_evidence_from_collector": [
+        "JeorgeBird namedloanreport21December2025 ArsenalU21HarrisonDudziak19toBraintree, exactarticlemainimg; linkedofficialArsenal /news/harrison-dudziak-joins-braintree-town-loan forconfirmation. LocalPL499173namesArsenalHarrison distinctproviderIDs."
+      ],
+      "source_status": "verified_source_photo_binding",
+      "final_status": "verified_original_candidate",
+      "independent_stable_source_identity": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-499173.html",
+        "sha256": "3d9e06f1703c28641370bb064b536069b888f0b4606765b622471026e2136846",
+        "title": "Harrison Dudziak Arsenal Midfielder, Profile & Stats | Premier League",
+        "exact_data_player_id_present": true,
+        "source_namespace": "PremierLeague",
+        "source_id": "499173",
+        "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+      }
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:499716",
+      "name": "James Rowswell",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_499716.png",
+      "sha256": "48460a079f52600657dd8e3f4927ef4a7475d16c397566ea5f2b460db3f3755f",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "system_id": "REAL:PL:PLAYER:499716",
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\REAL_PL_PLAYER_499716.html",
+          "sha256": "1ab29bf45ec2b7ec575de1d41aa385859fe7478875d372e6fa221f7e008b82f5",
+          "name_present": true,
+          "asset_hits": [
+            "https://static-files.thfc.pulselive.com/players/450x570/499716.png"
+          ],
+          "bytes": 125460
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 2,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:499731",
+      "name": "Jaden Dixon",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_499731.jpg",
+      "sha256": "035c75a53de90e0a6089715cd2f5ec92b9cebe00563e8aa5f0597a4ce13e1c9a",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-jaden-dixon.html",
+          "sha256": "045a3215c150ca4e3df70959bf3fd37029a0be11f13f8156e557efef4270ee20",
+          "title": "Jaden Dixon | Arsenal FC Official Website | Arsenal.com",
+          "asset": "576a7ab98269-jaden-dixon-debut.webp",
+          "snippet": "bPage\",\"@id\":\"https://www.arsenal.com/academy/jaden-dixon-ayL7n0r2c1e9\"},\"headline\":\"Jaden Dixon\",\"image\":[\"https://assets.arsenal.com/prod/images/xl_landscape/576a7ab98269-jaden-dixon-debut.webp\"],\"datePublished\":\"2026-02-10T10:03:21.000Z\",\"dateModified\":\"2026-02-10T10:03:21.000Z\",\"author\":{\"@type\":\"Organization\",\"name\":\"Arsenal FC\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Arsenal FC\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://as",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 2,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:500058",
+      "name": "Jayden Danns",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_500058.webp",
+      "sha256": "94bf5915141933e4afd8f63188dfa4c2081edf7e47df3a37ae674e26f216db02",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [],
+      "actual_web_observation": {
+        "page": "https://www.liverpoolfc.com/news/jayden-danns-signs-new-lfc-deal-and-joins-sunderland-loan",
+        "observed": "4February2025 JaydenDanns19yoLiverpoolnewdeal/Sunderlandloan; currentsourceHTML matches precisebasename/hash Jayden-Danns-030225_99619fa3a9b38a4fa8ba04a5d10d62eb inmigratedcontentful JPG, oldbackendWEBP sameassetstem."
+      },
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 2,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:502988",
+      "name": "Danny Imray",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_502988.png",
+      "sha256": "7f5099370a28c51ca2b17ea43560ca9eb80394fd0016ec355f743a902f6c6931",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-danny-imray.html",
+          "sha256": "1d970c5b5dad0bab9b25918872acc45a7a69056c7215014842f12febd5dfd0fc",
+          "title": "Danny Imray - Defender | Under-23",
+          "asset": "07d2dd67-d644-4c2f-9541-f8a271a1c1cc.png",
+          "snippet": "\",\\\"leaveDate\\\":null,\\\"nationality\\\":\\\"England\\\",\\\"newTeam\\\":null,\\\"preferredFoot\\\":null,\\\"weight\\\":null},\\\"playerImage\\\":\\\"https://media-cdn.incrowdsports.com/07d2dd67-d644-4c2f-9541-f8a271a1c1cc.png\\\",\\\"playerHero\\\":{\\\"id\\\":\\\"a593e0d0-f1e7-4735-ae47-1463b51b062c\\\",\\\"contentType\\\":\\\"PLAYER_HERO\\\",\\\"goods\\\":{\\\"title\\\":\\\"Imray\\\",\\\"subtitle\\\":\\\"50\\\",\\\"image\\\":{\\\"url\\\":\\\"https://media-cdn.incrowdsports.com/593b638e-75b5-44cc-a3df-233ba645d",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 3,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:504296",
+      "name": "Coby Ebere",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_504296.webp",
+      "sha256": "db898066be206f541a303f3cd04de2c323313e83b9b3b38ded23553775407368",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\root-sources\\ebere-dom.json",
+          "sha256": "d7ddce334ded5108ab2ec8592bcf028c6736dd2a9e6b23d5d71b5f121d767bef",
+          "method": "B independentlyreadactualsavedparentbrowserDOM textandimages",
+          "name": "Coby Ebere",
+          "exact_image": "https://images.gc.evertonfcservices.co.uk/fit-in/3200x3200/879ed5d0-5b45-11f0-b8f8-f78656522baf.webp"
+        }
+      ],
+      "visual_review": {
+        "method": "B actualindividualfulloriginalview_image 2026-10-09",
+        "notes": "Single seatedEvertonbluekit playercenter, generousuppermargin, completehairandneck, clearlargeface; Cobybraids/Batesbrownfringe distinctsubjects.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:505079",
+      "name": "Alfie McNally",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_505079.png",
+      "sha256": "167a382d58b624a806c411e4d96b7f99ce9354140938b2f5b91b21e1a12b1495",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-alfie-mcnally.html",
+          "sha256": "c3709f21eccbbfdcf027653d30ace5ddaf6dc87b26b85342647584f98e1d41a5",
+          "title": "Fulham FC - Alfie McNally",
+          "asset": "8d90ff20-7906-11f0-8e3f-73bec55397df.png",
+          "snippet": "th-container\" data-v-5756cbe4><!----> <div class=\"player-hero__headshot--mobile\" data-v-5756cbe4><img srcset=\"https://images.webapi.fulhamfc.com/fit-in/600x600/8d90ff20-7906-11f0-8e3f-73bec55397df.png\" alt class=\"player-hero__headshot-image\" data-v-5756cbe4></div> <div class=\"player-hero__bio-wrapper\" data-v-5756cbe4><div class=\"player-hero__main\" data-v-5756cbe4><div class=\"player-hero__details\" data-v-5756cbe4><div class=\"player-hero_",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 3,
+        "notes": "Actualfulloriginalview_image: genuine600squarefrontheadshotAlfie, wholehair nearupperedgebutoutlinevisible, neckcomplete.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:514315",
+      "name": "Lino da Cruz Sousa",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_514315.jpg",
+      "sha256": "9f591d24a6dcec98ac3099300a24d7551148e02920127c97c9e3eaf48d5f55aa",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "system_id": "REAL:PL:PLAYER:514315",
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\REAL_PL_PLAYER_514315.html",
+          "sha256": "25d579a97a4c1899083b8aeecce8fd37f8298790c7e7076437775a07e969fc9b",
+          "name_present": false,
+          "asset_hits": [
+            "https://cdn.bristolrovers.co.uk/sites/default/files/styles/cc_2000_scale/public/2024-08/Sousa2.jpg?itok=i_K2OohH"
+          ],
+          "bytes": 98306
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 3,
+        "notes": "Actualfulloriginalview_image: soleLino blueRoversshirt scarfabovehead; completecurlyhair andneck, largeclearface.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:514362",
+      "name": "Temple Ojinnaka",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_514362.jpg",
+      "sha256": "fc4d5d889b6ba1ef93ba172bd48a71acdab07dac28b91f1390f4ae3a87372907",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-temple-ojinnaka.html",
+          "sha256": "7d7168b26b09b72fdd4a87f4214a1ab23d7acb7aaa527f0622a0c57232545323",
+          "title": "Ojinnaka signs professional deal | Academy | Latest News | Wolverhampton Wanderers FC",
+          "asset": "0202-ojinnaka-website.jpg",
+          "snippet": "operty=\"og:title\" content=\"Ojinnaka signs professional deal\">\n\n    <meta name=\"twitter:image\" property=\"og:image\" content=\"https://www.wolves.co.uk/media/29270/0202-ojinnaka-website.jpg\">\n\n    <meta name=\"twitter:description\" property=\"og:description\" content=\"Temple Ojinnaka has put pen-to-paper on his first professional contract at Wolves.\">\n\n    <meta name=\"twitter:url\" property=\"og:url\" content=\"https://www.wolves.co.uk/news/academy",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 3,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:514515",
+      "name": "Michael Laffey",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_514515.jpg",
+      "sha256": "3e0836b9117a67ee22b03e3bc936bd66ea2c2aae8d6bbb365c554d1c4ca7a4aa",
+      "manifest_sha_matches": true,
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-michael-laffey.html",
+          "sha256": "5807690a6fcc0af92e68b37c57cd18ee578641c01f4a578e2f049be469d2d63e",
+          "title": "Michael Laffey  - Academy - Liverpool FC",
+          "asset": "https://images.ctfassets.net/rm6ms1yxue4m/2JNY0TgOtqcUIyq20cE4u1/cb1f7933629f5ea01ac6eb6348574c7b/michael-laffey-liverpool-fc-131025.jpg",
+          "snippet": "\\\":\\\"ProfileBiographyEntries\\\",\\\"block\\\":[{\\\"__typename\\\":\\\"Image\\\",\\\"id\\\":\\\"43LKJrocS4LrC6T2l3mvD4\\\",\\\"attribution\\\":\\\"$undefined\\\",\\\"caption\\\":\\\"$undefined\\\",\\\"width\\\":1024,\\\"height\\\":715,\\\"url\\\":\\\"https://images.ctfassets.net/rm6ms1yxue4m/2JNY0TgOtqcUIyq20cE4u1/cb1f7933629f5ea01ac6eb6348574c7b/michael-laffey-liverpool-fc-131025.jpg\\\",\\\"alt\\\":\\\"Michael Laffey image - 13/10/25\\\",\\\"fit\\\":\\\"fill\\\",\\\"focalPoint\\\":{\\\"x\\\":395,\\\"y\\\":69},\\\"focus\\\":\\\"to",
+          "method": "B independently read actual saved source/DOM locally"
+        }
+      ],
+      "visual_review": {
+        "method": "B actual individual full original tools.view_image on2026-10-09",
+        "quality": "pass_original",
+        "notes": "Replacement Liverpool red jersey number94 player alone; whole brown hair with about30px top margin, face native about150px and neck complete. Prior clipped hero explicitly superseded and hold resolved for this new hash."
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "source_evidence_from_collector": [
+        "Official individuallynamedAcademyMichaelLaffeypage published alternative namedphoto exactfilename131025.jpg. PL514515 current source; croppedhero retained."
+      ],
+      "source_status": "verified_source_photo_binding",
+      "final_status": "verified_original_candidate",
+      "source_read_observation": "Official saved Liverpool profile title Michael Laffey - Academy - Liverpool FC, Image JSON actual alt Michael Laffey image - 13/10/25, exactURL1024x715. Explicit alt independently read; filename alone not used as sole identity evidence.",
+      "independent_stable_source_identity": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-514515.html",
+        "sha256": "f852fc15e567a612c8ec48ffecdf56847817c852f76d2e47e15ef8d958c96142",
+        "title": "Michael Laffey Liverpool U21 Midfielder, Profile & Stats | Premier League",
+        "exact_data_player_id_present": true,
+        "source_namespace": "PremierLeague",
+        "source_id": "514515",
+        "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+      }
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:516234",
+      "name": "Charlie Gray",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_516234.jpg",
+      "sha256": "807d55227523f408d9393493a53dd9f889a26d333a66d705d75e50bd53da1cf9",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [],
+      "actual_web_observation": {
+        "page": "https://www.mancity.com/news/mens/who-is-manchester-citys-charlie-gray-63901602",
+        "observed": "Headline Who is City CharlieGray, 19yomidfielder academyUnder9; image19 actualclicktarget /meta/media/y2rirjfx/gray.jpg?width=1620."
+      },
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 3,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:516875",
+      "name": "Ronnie Hollingshead",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_516875.jpg",
+      "sha256": "01dcb0230b81d7426cca1f7e9eb77956540ddddccd7f06b16c07836ae3a0ed34",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-ronnie-hollingshead.html",
+          "sha256": "5843ef0240162d933bb904c9ef899c1361e9005adb4b920a9708e9335bbe8a5d",
+          "title": "NEW SIGNING: Ronnie Hollingshead | King's Lynn Town",
+          "asset": "ronnie.jpeg",
+          "snippet": "=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"image\" imageSrcSet=\"https://cdn.standbased.app/kingslynn/ronnie.jpeg 640w, https://cdn.standbased.app/kingslynn/ronnie.jpeg 750w, https://cdn.standbased.app/kingslynn/ronnie.jpeg 828w, https://cdn.standbased.app/kingslynn/ronnie.jpeg 1080w, https://cdn.standbased.app/kingslynn/ronnie.jpeg 1200w, https://cdn.standbased.app/kingslynn/ron",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 3,
+        "notes": "Actualfulloriginalview_image: CENTERblackVillaGK, excludehugeblurredwhiteplayerLEFT. Wholehair/neck butface~70-100px, parentfinalnativecropqualityreview.",
+        "quality": "native_crop_review_small_face"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:519909",
+      "name": "Kian Noble",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_519909.jpg",
+      "sha256": "cdb88a6222483b975bb6beb15082a786f04580a128b23e061933b3cc29d4645d",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [],
+      "actual_web_observation": {
+        "page": "https://www.mancity.com/news/eds-academy/kian-noble-pl2-pots-nominee-63913743",
+        "observed": "HeadlineNoble PL2PlayerofSeason nomination; CityU21Englandyouthdefender; image15 clicktarget /meta/media/xgpjo4j0/noble.jpg?width=1620."
+      },
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 3,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:520280",
+      "name": "Keyrol Figueroa",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_520280.webp",
+      "sha256": "f9774dc677a1afae52100efb9aa4f92f49ecffe2a3140f2404fb58495938954c",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-keyrol-figueroa.html",
+          "sha256": "54c61c8f93b44ff707148cafd8df2ba0abff67a10333870a4b2fc0a8588c379a",
+          "title": "Keyrol Figueroa  - Academy - Liverpool FC",
+          "asset": "keyrol-figueroa-hero-image.jpg",
+          "snippet": " Liverpool Football Club\"/><meta property=\"og:image\" content=\"https://images.ctfassets.net/rm6ms1yxue4m/4xJqQn9QpFcbLDZ6Ovn5IK/528cd1dac60719968ec6bc0bfcff8e20/keyrol-figueroa-hero-image.jpg?w=1200&amp;h=630&amp;fit=crop&amp;f=face\"/><meta property=\"og:image:width\" content=\"1200\"/><meta property=\"og:image:height\" content=\"630\"/><meta property=\"og:type\" content=\"website\"/><meta name=\"twitter:card\" content=\"summary_large_image\"/><meta nam",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 3,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:530121",
+      "name": "Zain Silcott-Duberry",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_530121.jpg",
+      "sha256": "a413a99f81c1f07bda68023b0e58a208d18f92d5c2b418ed4989e9dc00d34c88",
+      "manifest_sha_matches": true,
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\zain-olympiacos.html",
+          "sha256": "51dae5304d2f8981f35922ae7fa8c96a41d9be26460d9193576b22c44e0f5ccf",
+          "title": "O Ζέιν Σίλκοτ - Ντιούμπερι στον Ολυμπιακό - ΟΛΥΜΠΙΑΚΟΣ - Olympiacos.org",
+          "asset": "https://www.olympiacos.org/wp-content/uploads/2025/09/10/BK5I6681.jpg",
+          "snippet": "\" />\n\t<meta property=\"article:published_time\" content=\"2025-09-10T09:00:31+00:00\" />\n\t<meta property=\"article:modified_time\" content=\"2025-09-10T09:02:17+00:00\" />\n\t<meta property=\"og:image\" content=\"https://www.olympiacos.org/wp-content/uploads/2025/09/10/BK5I6681.jpg\" />\n\t<meta property=\"og:image:width\" content=\"2048\" />\n\t<meta property=\"og:image:height\" content=\"1325\" />\n\t<meta name=\"twitter:card\" content=\"summary_large_image\" />\n\t<meta name=\"",
+          "method": "B independently read actual saved source/DOM locally"
+        }
+      ],
+      "visual_review": {
+        "method": "B actual individual full original tools.view_image on2026-10-09",
+        "quality": "pass_original",
+        "notes": "Single Olympiacos red-white jersey seated signing; whole curly black hair with broad upper margin, clear front face and neck, no other subject."
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "source_evidence_from_collector": [
+        "Official Olympiacos10September2025 signing individually namesZain, Englishattacker born9July2005 fromBournemouth January2025Chelsea, exactimgalt Greek namedheadline and bodyDOB match PL530121. Saved A/pages/zain-olympiacos.html."
+      ],
+      "source_status": "verified_source_photo_binding",
+      "final_status": "verified_original_candidate",
+      "source_read_observation": "B actually read Greek official headline O Ζέιν Σίλκοτ – Ντιούμπερι στον Ολυμπιακό and paragraph: English attacking midfielder born9July2005, arrived fromBournemouth, which had signed him January2025 fromChelsea; individually named image BK5I6681.jpg matches retained source. Greek full-name transliteration, DOB and transfer history corroborate imported Bournemouth player; numerical IDs not compared.",
+      "independent_stable_source_identity": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-530121.html",
+        "sha256": "5cb8b27663effc8e32ca2bd8148c0211364e7f05c713a759e48fcf592dc66998",
+        "title": "Zain Silcott-Duberry Rochdale Forward, Profile & Stats | Premier League",
+        "exact_data_player_id_present": true,
+        "source_namespace": "PremierLeague",
+        "source_id": "530121",
+        "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+      }
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:530331",
+      "name": "Tommy Pilling",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_530331.webp",
+      "sha256": "5e43e87d50d64f0be0f19d87bc5686d16160dcda567a8e2224eaf011686638f0",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [],
+      "actual_web_observation": {
+        "page": "https://www.liverpoolfc.com/news/tommy-pilling-signs-first-professional-contract-lfc",
+        "observed": "1August2022 official17yoTommyPillingfromStHelensacademy5yo; mainimage2actualclicktarget exactbackend/acquiadam/2022-08/tommy-pilling-contract-01082022.webp?itok=o-S_Tp2g&width=1680."
+      },
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 3,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:534836",
+      "name": "Travis Patterson",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_534836.png",
+      "sha256": "ed4375fedb73f57fb3f7bc287685e17f0134b8de683dd3e1f62a427c3d0331ba",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\villa-dom-evidence-20261009.json",
+          "sha256": "25ca6b371137a6b67852ffd8a0c52fc27b6795302c475baf4e5f2b68878a233c",
+          "title": null,
+          "asset": "d12f2c50-b737-11f1-b30d-1b2c00b8b350.png",
+          "snippet": "\",\n      \"joined\": \"March 2021\",\n      \"img_alt\": \"Travis Patterson Profile Image\",\n      \"published_src\": \"https://images.gc.avfcservices.co.uk/fit-in/600x600/d12f2c50-b737-11f1-b30d-1b2c00b8b350.png\",\n      \"biography_evidence\": \"Academy since Under9, August2024 long-term contract, first-team debut Wycombe Carabao Cup, MKDons loan with seven LeagueTwo appearances; second half2025/26 Annecy loan\",\n      \"system_id\": \"REAL:PL:PLAYER:534",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 3,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:536241",
+      "name": "Martin Sherif",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_536241.webp",
+      "sha256": "8554d667c516a5d959654de53478189b14cbe79c87fb8ba1ee2f5fda2aee8520",
+      "manifest_sha_matches": true,
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\root-sources\\sherif-rotherham-dom.json",
+          "sha256": "707cb1e9b776e03bbab1961ea077c7663fa8a4ceaebd434566698f72604466d6",
+          "title": null,
+          "asset": "https://images.gc.rotherhamunitedfcservices.co.uk/fit-in/3200x3200/635a4c30-7c52-11f0-a9a8-ed074d0fc2d5.webp",
+          "snippet": "\",\n      \"src\": \"https://images.gc.rotherhamunitedfcservices.co.uk/fit-in/120x120/a846f7d0-5a9b-11f1-b810-e736f67e5360.png\"\n    },\n    {\n      \"alt\": \"Everton loanee Sherif is in town\",\n      \"src\": \"https://images.gc.rotherhamunitedfcservices.co.uk/fit-in/3200x3200/635a4c30-7c52-11f0-a9a8-ed074d0fc2d5.webp\"\n    },\n    {\n      \"alt\": \"\",\n      \"src\": \"https://images.gc.rotherhamunitedfcservices.co.uk/fit-in/600x600/f96ae6b0-59a3-11f1-bc0c-453c5e5",
+          "method": "B independently read actual saved source/DOM locally"
+        }
+      ],
+      "visual_review": {
+        "method": "B actual individual full original tools.view_image on2026-10-09",
+        "quality": "pass_original",
+        "notes": "Single Martin Sherif red Rotherham kit official named signing poster, short hair complete with about60 native pixels top margin and full neck; eyes look upward but face large and clear. Source3200x1600, photo itself names Martin Sherif; crop central head and neck, exclude surrounding typography."
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "source_evidence_from_collector": [
+        "Official Rotherham named article 18 August 2025: Martin Sherif, Everton Under-21 loan to Rotherham; actual named headline/body plus exact hero image UUID 635a4c30-7c52-11f0-a9a8-ed074d0fc2d5 observed in saved root-sources/sherif-rotherham-dom.json.",
+        "Local official PL exact source ID 536241 and Martin Sherif/Everton record; PL ID and Rotherham image UUID retained separately, no cross-source numeric inference."
+      ],
+      "source_status": "verified_source_photo_binding",
+      "final_status": "verified_original_candidate",
+      "independent_stable_source_identity": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-536241.html",
+        "sha256": "6566f94f6d0a2c8d26c11d4f89976e9c5ff349bf90e692c1b3b58c0c680e29bf",
+        "title": "Martin Sherif Everton U21 Forward, Profile & Stats | Premier League",
+        "exact_data_player_id_present": true,
+        "source_namespace": "PremierLeague",
+        "source_id": "536241",
+        "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+      }
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:536682",
+      "name": "Aaron Bott",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_536682.webp",
+      "sha256": "3659939bbbea277e85b9b14058d9c053cb75cae90d80d7c2ad449f930d96ad02",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\forest-dom-evidence-20261009.json",
+          "sha256": "e5c6187130efad1f1544e4c969a991d52d4cb25563dfbfad2173899e600ae464",
+          "title": null,
+          "asset": "6c4c67c0-a851-11f1-8735-f5659f329ad4.webp",
+          "snippet": "\",\n    \"profile_url\": \"https://www.nottinghamforest.co.uk/teams/b-team/aaron-bott\",\n    \"published_src\": \"https://images.gc.nffcservices.co.uk/fit-in/2400x1350/6c4c67c0-a851-11f1-8735-f5659f329ad4.webp\",\n    \"download_src\": \"https://images.gc.nffcservices.co.uk/fit-in/2400x1350/6c4c67c0-a851-11f1-8735-f5659f329ad4.webp\",\n    \"identity_evidence\": \"CUA browser official Forest /teams tab B TEAM explicitly names Aaron Bott with same img alt",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 3,
+        "notes": "Actualfulloriginalview_image: soleAaronBott tealForestGK, generousmargin completehair/face/neck.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:536687",
+      "name": "Justin Hanks",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_536687.jpg",
+      "sha256": "2d305945a2f894030c5c2f65c5b56e7a6b623e6f597e49080d4d9f0768080f42",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-justin-hanks.html",
+          "sha256": "d8732b23ed9216ba2e39d428900e83516de0c3a8f878dd22e51ec60396d405ab",
+          "title": "\n\n    \n    Moors secure the signing of Justin Hanks\n  \n\n  ",
+          "asset": "7A5A8132-1920w.JPG",
+          "snippet": "itter:title\" content=\"Moors secure the signing of Justin Hanks\"/>\n\n  <meta name=\"twitter:image\" content=\"https://irp.cdn-website.com/4f155bad/dms3rep/multi/opt/7A5A8132-1920w.JPG\"/>\n\n  <meta name=\"article:published_time\" content=\"2026-06-10T09:00Z\"/>\n\n  <meta property=\"og:url\" content=\"https://www.solihullmoorsfc.co.uk/moors-secure-the-signing-of-justin-hanks\"/>\n\n  <meta property=\"og:title\" content=\"Moors secure the signing of Justin Ha",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 4,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:537403",
+      "name": "Kadan Young",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_537403.webp",
+      "sha256": "4ef477a6faacd06a8e80c8095968b094c98f14ae42d82aa4bdef6e4ea315d69f",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\villa-dom-evidence-20261009.json",
+          "sha256": "25ca6b371137a6b67852ffd8a0c52fc27b6795302c475baf4e5f2b68878a233c",
+          "title": null,
+          "asset": "137f4ce0-7b86-11f1-8064-0b2b3bacfba0.png",
+          "snippet": "oan_club\": \"FC Annecy\",\n      \"loan_until\": \"30/06/2027\",\n      \"img_alt\": \"Young\",\n      \"published_src\": \"https://images.gc.avfcservices.co.uk/fit-in/160x160/137f4ce0-7b86-11f1-8064-0b2b3bacfba0.png\",\n      \"original_download_src\": \"https://images.gc.avfcservices.co.uk/fit-in/2400x2400/137f4ce0-7b86-11f1-8064-0b2b3bacfba0.png\",\n      \"system_id\": \"REAL:PL:PLAYER:537403\"\n    },\n    {\n      \"name_in_dom\": \"Travis Patterson\",\n      \"prof",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 4,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:546865",
+      "name": "Jackson Izquierdo",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_546865.png",
+      "sha256": "b6512682ceab9b6985ed034c1f283b2cd92a38d96abe74d74780704589388c5d",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-jackson-izquierdo.html",
+          "sha256": "8d68de74ada95c7f5881d76a4c9feca8aac6966952399daf89119ac3954512be",
+          "title": "Jackson Izquierdo - Goalkeeper | Under-23 - Crystal Palace F.C.",
+          "asset": "1d8fefee-5f22-4093-a8f8-49bdca52c28e.png",
+          "snippet": "e latest information, stats, news and player highlights.\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"4\\\",{\\\"property\\\":\\\"og:image\\\",\\\"content\\\":\\\"https://media-cdn.incrowdsports.com/1d8fefee-5f22-4093-a8f8-49bdca52c28e.png\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"5\\\",{\\\"name\\\":\\\"twitter:card\\\",\\\"content\\\":\\\"summary_large_image\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"6\\\",{\\\"name\\\":\\\"twitter:title\\\",\\\"content\\\":\\\"Jackson Izquierdo - Goalkeeper | Under-23 - Crystal Palace F.C.\\\"}],[\\\"$\\\",\\\"meta\\\",",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 4,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:547671",
+      "name": "Riley Owen",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_547671.png",
+      "sha256": "4c9719817f252c6dc88f8ccdf4c8fccfeb78de3b7a6d1cebfbadf0997f4eafff",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-riley-owen.html",
+          "sha256": "e5413bb6863e8b266d881417333324be371bfee2675fea615c8764ad06851fb8",
+          "title": "Riley  Owen  - Player Profile, News & Stats - Brentford FC",
+          "asset": "owen_sd1ffc",
+          "snippet": "ey  Owen , including stats, news and highlights.\"/><meta property=\"og:image\" content=\"https://res.cloudinary.com/brentford-fc/image/upload/g_auto,f_auto,q_auto/owen_sd1ffc?w=1200&amp;h=630&amp;fit=crop&amp;f=face\"/><meta property=\"og:image:width\" content=\"1200\"/><meta property=\"og:image:height\" content=\"630\"/><meta property=\"og:type\" content=\"website\"/><meta name=\"twitter:card\" content=\"summary_large_image\"/><meta name=\"twitter:title\" c",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 4,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:547720",
+      "name": "Charlie Tasker",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_547720.jpg",
+      "sha256": "792d9ab6fe50f66c9dcffe99e9e34f193e491dfc33d264ca765fa8b8602ea545",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [],
+      "actual_web_observation": {
+        "page": "https://rochdaleafc.co.uk/tasker-joins-on-loan/",
+        "observed": "1September2026 namedCharlieTasker20yoBrightonfullbackloan, mainimage51actualtarget /wp-content/uploads/2026/09/Tasker-16x9-1.jpg."
+      },
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 4,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:547801",
+      "name": "Callum Bates",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_547801.webp",
+      "sha256": "a45da2f7fb1489369e617d65f2706baeab4bc41a7898149925cde5e0048a2fea",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\root-sources\\bates-dom.json",
+          "sha256": "7e08a239dae93f1c19e87ddaec8cd5d04f129129e95ee879c34f5b2883cb2d87",
+          "method": "B independentlyreadactualsavedparentbrowserDOM textandimages",
+          "name": "Callum Bates",
+          "exact_image": "https://images.gc.evertonfcservices.co.uk/fit-in/2400x2400/924dde60-60b1-11f0-b80d-8f2214280d22.webp"
+        }
+      ],
+      "visual_review": {
+        "method": "B actualindividualfulloriginalview_image 2026-10-09",
+        "notes": "Single seatedEvertonbluekit playercenter, generousuppermargin, completehairandneck, clearlargeface; Cobybraids/Batesbrownfringe distinctsubjects.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:550596",
+      "name": "Dominic Sadi",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_550596.png",
+      "sha256": "289e5e5e18a031d3266beba5494f77786853c29b64991de5075a317c507e80bf",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\batch7-dominic-sadi.html",
+          "sha256": "0a286d9ab9da2526bc55ad6596c950e02cefe6b18b94c1e6566f640bf35175f1",
+          "title": "DOMINIC SADI SPEAKS AFTER JOINING UNITED | Carlisle United Football Club",
+          "asset": "untitled-2_2.png",
+          "snippet": "-sadi-speaks-after-joining-united\" />\n<link rel=\"image_src\" href=\"https://cdn.carlisleunited.co.uk/sites/default/files/styles/og_image_style_2_1/public/2024-08/untitled-2_2.png?h=b97e23e0&itok=DnxVfH8o\" />\n<meta property=\"og:url\" content=\"https://www.carlisleunited.co.uk/news/dominic-sadi-speaks-after-joining-united\" />\n<meta property=\"og:title\" content=\"DOMINIC SADI SPEAKS AFTER JOINING UNITED | Carlisle United Football Club\" />\n<meta ",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 4,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:553747",
+      "name": "Alexei Rojas",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_553747.jpg",
+      "sha256": "f656f7b52d565fc951e36bcd730f703e1a1953a48cf419519b45845f4504f572",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [],
+      "actual_web_observation": {
+        "page": "https://fcf.com.co/wp-content/uploads/2025/10/GUIA-DE-MEDIOS-MIUNDIAL-S20-8-de-octubre-.pdf#page=59",
+        "observed": "OfficialFCF2025U20guide actualwebPDFread + fullpage59PNG view_image: middlegreenkeeper AlexeiRojas, ArsenalFCENG, DOB28/09/2005,BasildonEngland184cm; otherkeepersLuisMena/JordanGarciaexcluded."
+      },
+      "extra_artifacts": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\fcf-rojas-page-59.png",
+          "sha256": "187404bb1225006aa05e6e27f1d1d45038060dc4f0ca61a8d1181b2c0de22418"
+        }
+      ],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 4,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:554054",
+      "name": "Kaden Braithwaite",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_554054.jpg",
+      "sha256": "b50aeb19696b97f012c58fbe11a7a7431ff633a0f54d52a7475c767d55a462d8",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [],
+      "actual_web_observation": {
+        "page": "https://www.mancity.com/news/mens/kaden-braithwaite-dad-black-history-month-63863294",
+        "observed": "KadenBraithwaite16yoCity debutWatford dedicatestodad; mainimage19 actualclicktarget /meta/media/n3hbgnhc/braithwaite-bhm-wide.jpg?width=1620."
+      },
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 4,
+        "notes": "Actualfulloriginalview_image: foregroundCENTERCityskyblue, fullbraids/neck, face~100-130px; avoid spectators. Parentfinalnativecropqualityreview.",
+        "quality": "native_crop_review_small_face"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:556637",
+      "name": "Nehemiah Oriola",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_556637.webp",
+      "sha256": "60a51a8c6ea08d4c25c724d1eca1cdc3a5bc5f8fec81f097b7815b1c1ade391c",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-nehemiah-oriola.html",
+          "sha256": "04a2e4a79d18ab58d62aebb2d08eb4cfa3bde1d58d8ea86047ef8ece1ae58e74",
+          "title": "Nehemiah Oriola signs new three-year contract",
+          "asset": "29JUN26-Nehemiah-Oriola-Signing-JB-0007.jpg",
+          "snippet": "-> <!--[--><meta property=\"og:image\" content=\"https://contentful-assets.yinzcam.com/images/rrpvignygaa1/5u8uIhS2H2P6oHp0gJD9yu/090a6598fa7d1d1d7e85f09014ca435e/29JUN26-Nehemiah-Oriola-Signing-JB-0007.jpg\"> <meta property=\"og:image:width\" content=\"300\"> <meta property=\"og:image:height\" content=\"300\"><!--]--> <meta property=\"twitter:card\" content=\"summary_large_image\"> <meta property=\"twitter:url\" content=\"https://www.brightonandhovealbio",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 4,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:559610",
+      "name": "Luka Bentt",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_559610.png",
+      "sha256": "bf2cce3627b5c41edb73b3b21aab6ac25e4e90f37b2f5d278df5425894dfa7d7",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-luka-bentt.html",
+          "sha256": "4a0b4369a4be59ed4595346dcadeb2690469379c87ea05c8ef91234fc36175a9",
+          "title": "Luka Bentt - Player Profile, News & Stats - Brentford FC",
+          "asset": "bentt_rwhajf",
+          "snippet": "uka Bentt, including stats, news and highlights.\"/><meta property=\"og:image\" content=\"https://res.cloudinary.com/brentford-fc/image/upload/g_auto,f_auto,q_auto/bentt_rwhajf?w=1200&amp;h=630&amp;fit=crop&amp;f=face\"/><meta property=\"og:image:width\" content=\"1200\"/><meta property=\"og:image:height\" content=\"630\"/><meta property=\"og:type\" content=\"website\"/><meta name=\"twitter:card\" content=\"summary_large_image\"/><meta name=\"twitter:title\" ",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 4,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:560248",
+      "name": "Bastien Meupiyou Menadjou",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_560248.webp",
+      "sha256": "4bc303877764cc2c3b6bbe2d8329e99bd91357eec7578d4f2e2e264b867c2ee9",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\batch2-bastien-meupiyou-menadjou.html",
+          "sha256": "4a07b59070c92ca2de974c3b4c176227437789074bee2516290a420e66c829e3",
+          "title": "Gallery | Meupiyou signs in at Molineux | Men's First-Team | Latest News | Wolverhampton Wanderers FC",
+          "asset": "meupiyou-signing1.jpg",
+          "snippet": "ble-link--margin\">Skip gallery content</a>\n\n\t\t<div class=\"container\">\n\n\t\t\t<ul class=\"lightslider\">\n\n\t\t\t\t<li data-thumb=\"https://www.wolves.co.uk/media/ksiobncm/meupiyou-signing1.jpg?width=290&height=164&quality=80&v=1daf8a6237ff960\" class=\"lslide\" style=\"width: 1000px; margin-right: 10px;\">\n\n\t\t\t\t<picture>\n\n\t\t\t\t\t<source srcset=\"https://www.wolves.co.uk/media/ksiobncm/meupiyou-signing1.jpg?width=1000&height=564&quality=80&v=1daf8a6237ff96",
+          "name_present": false
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": "OfficialarticleMeupiyou andBastien shortform match fullrequestedname",
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 4,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:560441",
+      "name": "Luis Eduardo Soares da Silva",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_560441.webp",
+      "sha256": "7da7c8f1a01b16fc80a5e8f5aa5782d3bb6b28943998bbd40def4c29d50a3602",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\forest-dom-evidence-20261009.json",
+          "sha256": "e5c6187130efad1f1544e4c969a991d52d4cb25563dfbfad2173899e600ae464",
+          "title": null,
+          "asset": "4aba0320-ca34-11f0-9cb3-b1dad19c38c6.png",
+          "snippet": "ardo Soares da Silva\",\n    \"profile_url\": \"https://www.nottinghamforest.co.uk/teams\",\n    \"published_src\": \"https://images.gc.nffcservices.co.uk/fit-in/160x160/4aba0320-ca34-11f0-9cb3-b1dad19c38c6.png\",\n    \"download_src\": \"https://images.gc.nffcservices.co.uk/fit-in/2400x2400/4aba0320-ca34-11f0-9cb3-b1dad19c38c6.png\",\n    \"identity_evidence\": \"CUA browser official Forest /teams mens Loaned Out explicitly names Cuiabano Defender loaned ",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 4,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:563324",
+      "name": "Brayden Clarke",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_563324.png",
+      "sha256": "8ed646c5f0540b83569fbd4d2bf740c32ef7e1264d26c3884b2131426b75ed54",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-brayden-clarke.html",
+          "sha256": "e5f62d63fbd88cb70a8a935fa9acbdb56013b41301b6d6980f4fc973ef103ee2",
+          "title": "Brayden Clarke ready for historic third EURO Finals with Cymru - FAW",
+          "asset": "brayden-intevriew-article_-1024x576.png",
+          "snippet": "roperty=\"article:modified_time\" content=\"2026-06-22T12:31:02+00:00\" />\n\t<meta property=\"og:image\" content=\"https://d3ltsdzld9nilp.cloudfront.net/20260622090552/brayden-intevriew-article_-1024x576.png\" />\n\t<meta property=\"og:image:width\" content=\"1024\" />\n\t<meta property=\"og:image:height\" content=\"576\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n\t<meta name=\"author\" content=\"Mackenzie Thomas\" />\n\t<meta name=\"twitter:card\" c",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 5,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:564505",
+      "name": "Sam Proctor",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_564505.jpg",
+      "sha256": "89438a42fc06cc22b2b137d35f203f7da6a98213ebcc4ef83d6829a9aa4be7ba",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "system_id": "REAL:PL:PLAYER:564505",
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\REAL_PL_PLAYER_564505.html",
+          "sha256": "83b0e0b74acd6b43f016550168a58e4a9e53cf370693e0222d0e6c4519c57127",
+          "name_present": true,
+          "asset_hits": [
+            "https://www.shrewsburytown.com/api/r2-upload?key=dXNlcnMvY21xZ2V1ZzNxMDAwMDAxczZmbDRrdmJudy8xNzg0MjE1NTczMjI0LURTQ18xOTcyLmpwZw"
+          ],
+          "bytes": 72875
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 5,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:564510",
+      "name": "Garang Kuol",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_564510.webp",
+      "sha256": "d893d132f0358103bb257c01caae8be090f59713cb6e736ab555abbec5c0f20e",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-garang-kuol.html",
+          "sha256": "813b85c2b6f400580b1c8f5ec1c905a19a396a8c89eba6ba1500b633651de1b3",
+          "title": "Garang Kuol joins Sparta | sparta.cz",
+          "asset": "DZ9_6473.webp",
+          "snippet": "ef=\"/_next/static/media/sparta-logo.9d66bdc8.svg\" fetchPriority=\"high\"/><link rel=\"preload\" href=\"https://1742741114.rsc.cdn77.org/articles/2025/08/29/16-54-26/DZ9_6473.webp\" as=\"image\" fetchPriority=\"high\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b6dd556832380b49.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/4f20c837f2947788.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 5,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:566213",
+      "name": "Stephen Mfuni",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_566213.jpg",
+      "sha256": "14c04568fd45e5b48ff97d3024ef1d159affd85c7740d5c6050bd577b9d7209e",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [],
+      "actual_web_observation": {
+        "page": "https://www.mancity.com/news/mens/who-is-stephen-mfuni-1-63903658",
+        "observed": "StephenMfuni17yoCitydebutExeter, Under9academy; mainimage19actualclicktarget /meta/media/4rllwrt4/stephen-mfuni-youth-league.jpg?width=1620."
+      },
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 5,
+        "notes": "Actualfulloriginalview_image: soleforegroundCityskyblue, fullbraids/neck, sideface~100px. Parentfinalnativecropqualityreview.",
+        "quality": "native_crop_review_small_face"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:566214",
+      "name": "Brandon Pouani",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_566214.webp",
+      "sha256": "f572f19f57980ca7fe76aab414dbe282e23973da0092566459b9d90ab4fbe215",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-brandon-pouani.html",
+          "sha256": "72138ccb2f7bb086a358a30908362fd6640eeb4fe3bda7d184feda56c1e352f4",
+          "title": "Brandon Pouani ",
+          "asset": "1787350352933-asfdgh.jpg",
+          "snippet": " alt=\"Pouani interview\" height=\"1080\" width=\"1920\" src=\"https://contentful-assets.yinzcam.com/images/pxdskn6sumdq/media_d59bbp/b3d85843ef67d4ac67fb50cd7177e921/1787350352933-asfdgh.jpg?clxf=t_general_medium\" data-real-src=\"https://contentful-assets.yinzcam.com/images/pxdskn6sumdq/media_d59bbp/b3d85843ef67d4ac67fb50cd7177e921/1787350352933-asfdgh.jpg?clxf=t_general_medium\" loading=\"lazy\" fetchpriority=\"auto\" draggable=\"false\" class=\"svel",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 5,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:567121",
+      "name": "Joe Knight",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_567121.webp",
+      "sha256": "4f16dc92cd7b4356ddf876be808c15e359cb04e623b0e2bde36572d6d5279081",
+      "manifest_sha_matches": true,
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\joe-knight-observed.json",
+          "sha256": "381de2070598342801fa411a0a28c4c0e761eeeaf7ece3b403d80804cdb33156",
+          "title": null,
+          "asset": "https://cdn.suttonunited.net/wp-content/uploads/2026/09/11201221/Joe-Knight-240x300.webp",
+          "snippet": " \"method\": \"Actualwebread and picturelinkobserved viaweb; normal publicdownload urllib then actualview_image by A\",\n  \"profile_url\": \"https://www.suttonunited.net/player/joe-knight/\",\n  \"image_url\": \"https://cdn.suttonunited.net/wp-content/uploads/2026/09/11201221/Joe-Knight-240x300.webp\",\n  \"identity_evidence\": [\n    \"OfficialSuttonactualwebprofiletitle/altJoeKnight andpublishedURL samefilename; academyBrighton->Stevenage->Suttonchain.\"\n  ],\n  \"",
+          "method": "B independently read actual saved source/DOM locally"
+        }
+      ],
+      "visual_review": {
+        "method": "B actual individual full original tools.view_image on2026-10-09",
+        "quality": "native_crop_review_small_face",
+        "notes": "Single Sutton yellow-black shirt standard portrait, blond hair with about10px top margin, complete ears/chin and neck. Native240x300, face about80x95px; clear enough for small output, preserve original detail and avoid enlarging beyond native face quality."
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "source_evidence_from_collector": [
+        "OfficialSuttonactualwebprofiletitle/altJoeKnight andpublishedURL samefilename; academyBrighton->Stevenage->Suttonchain."
+      ],
+      "source_status": "verified_source_photo_binding",
+      "final_status": "verified_original_candidate",
+      "independent_stable_source_identity": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-567121.html",
+        "sha256": "2a4d0c734c0fc87284009a049cd62e875e57b4cb07279fe5bc5f2b10d8ca6050",
+        "title": "Joe Knight Stevenage Midfielder, Profile & Stats | Premier League",
+        "exact_data_player_id_present": true,
+        "source_namespace": "PremierLeague",
+        "source_id": "567121",
+        "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+      }
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:568159",
+      "name": "Archie Whitehall",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_568159.webp",
+      "sha256": "1c405e9aa1aa56403b571c8aa7aa1009c953cd757f6e2a240941d6054b5a1f2a",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\forest-dom-evidence-20261009.json",
+          "sha256": "e5c6187130efad1f1544e4c969a991d52d4cb25563dfbfad2173899e600ae464",
+          "title": null,
+          "asset": "19393ba0-a84f-11f1-8735-f5659f329ad4.webp",
+          "snippet": " \"profile_url\": \"https://www.nottinghamforest.co.uk/teams/b-team/archie-whitehall\",\n    \"published_src\": \"https://images.gc.nffcservices.co.uk/fit-in/2400x1350/19393ba0-a84f-11f1-8735-f5659f329ad4.webp\",\n    \"download_src\": \"https://images.gc.nffcservices.co.uk/fit-in/2400x1350/19393ba0-a84f-11f1-8735-f5659f329ad4.webp\",\n    \"identity_evidence\": \"CUA browser official Forest /teams tab B TEAM explicitly names Archie Whitehall with same i",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 5,
+        "notes": "Actualfulloriginalview_image: soleArchieWhitehallForestredstudio, leanedheadcompletehair/face/neck.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:568791",
+      "name": "Callan McKenna",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_568791.jpg",
+      "sha256": "476c2f53c965df361fa61c1f22049f46b93f0e09de027e2b2a0b7db676088624",
+      "manifest_sha_matches": true,
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\callan-mckenna-observed.json",
+          "sha256": "33276dcba4894830756adfbcea540217f07a1b9d98596797e4eac5988ea6eeaa",
+          "title": null,
+          "asset": "https://s.yimg.com/ny/api/res/1.2/C7E0lx761iFquqZAa_cORQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTE2MjA7aD0xMDc4O2NmPXdlYnA-/https%3A/media.zenfs.com/en/manchester_evening_news_792/246c3de4821e4ecd08b2a6eca86411a5",
+          "snippet": "d and picturelinkobserved viaweb; normal publicdownload urllib then actualview_image by A\",\n  \"profile_url\": \"https://uk.news.yahoo.com/teen-star-explains-why-snubbed-083143380.html\",\n  \"image_url\": \"https://s.yimg.com/ny/api/res/1.2/C7E0lx761iFquqZAa_cORQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTE2MjA7aD0xMDc4O2NmPXdlYnA-/https%3A/media.zenfs.com/en/manchester_evening_news_792/246c3de4821e4ecd08b2a6eca86411a5\",\n  \"identity_evidence\": [\n    \"Actualimage_query",
+          "method": "B independently read actual saved source/DOM locally"
+        }
+      ],
+      "visual_review": {
+        "method": "B actual individual full original tools.view_image on2026-10-09",
+        "quality": "pass_original",
+        "notes": "Single Bournemouth grey goalkeeper tracksuit subject beside white goalpost, whole short blond hair with about30px top margin, clear front face about120x160px and neck. Original810x539 manually opened."
+      },
+      "attribution": "Manchester Evening News via Yahoo; original public interview image retained unchanged; no reuse license asserted.",
+      "source_evidence_from_collector": [
+        "Actualimage_query namedManchesterEveningNews/Yahooarticle Callan17Bournemouthkeeper explainschosenclubJan2024; samePL568791DOB22Dec2006 fromQueensPark;imageactualsearchlink."
+      ],
+      "source_status": "verified_source_photo_binding",
+      "final_status": "verified_original_candidate",
+      "independent_stable_source_identity": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-568791.html",
+        "sha256": "68d2d784c2a9f195e43268b7669f35862b49c9fdede79749b32239fb53ac4137",
+        "title": "Callan McKenna Bournemouth U21 Goalkeeper, Profile & Stats | Premier League",
+        "exact_data_player_id_present": true,
+        "source_namespace": "PremierLeague",
+        "source_id": "568791",
+        "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+      }
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:569577",
+      "name": "Triston Rowe",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_569577.jpg",
+      "sha256": "5405798c6755e6cc7ba89bacd97b67c96685fc727786c254ef8e6940db7f2802",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-triston-rowe.html",
+          "sha256": "372e78dfdfd9fa504d2c29361153d46865201859fc563541c6cfe48d62567792",
+          "title": "\n                Triston Rowe prêté au FC Annecy ! - FC ANNECY Site officiel    ",
+          "asset": "5v7a8479.jpg",
+          "snippet": "\n            \"https://www.fc-annecy.fr/thumbnails/microdata_1x1/rc/8FpQ9nq9/thumbnails/media85/rc/NDxuVmhg/thumbnails/media85/rc/j8J6YLkS/uploads/65a0e86251d26/5v7a8479.jpg\",\n            \"https://www.fc-annecy.fr/thumbnails/microdata_4x3/rc/8FpQ9nq9/thumbnails/media85/rc/NDxuVmhg/thumbnails/media85/rc/j8J6YLkS/uploads/65a0e86251d26/5v7a8479.jpg\",\n            \"https://www.fc-annecy.fr/thumbnails/microdata_16x9/rc/8FpQ9nq9/thumbnails/medi",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 5,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:570929",
+      "name": "Jack Whittaker",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_570929.jpg",
+      "sha256": "d26b6e1bb33c76a78921a87bf88799457c44cf128e1e593839513764023c8775",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-jack-whittaker.html",
+          "sha256": "36a155f6b53e8444c808caa9c2aace4eab93412a4e9ba53a65120a6ef1c8b407",
+          "title": "“He’s a wonderful technical player” – Murty praises Whittaker performance – SportsByte",
+          "asset": "DSC_5567.jpg",
+          "snippet": "-performance/\"/>\n<meta property=\"og:type\" content=\"article\"/>\n<meta property=\"og:image\" content=\"https://sportsbyte.sunderland.ac.uk/wp-content/uploads/2026/04/DSC_5567.jpg\"/>\n<meta property=\"og:description\" content=\"Sunderland Under-21 Lead Coach Graeme Murty hailed Jack Whittaker as a &quot;wonderful, technical player&quot; after reaching the Premier League Cup final on Wednesday. The Black Cats beat Blackburn Rovers 4-2 in an enthral",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 5,
+        "notes": "Truehuman visible in namedsource candidate, wholeheadoutline/neck atcontactscale; no obviouslogo/silhouette/otherpersonsubstitution.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:571087",
+      "name": "Jaydon Jones",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_571087.png",
+      "sha256": "944d76156ec5f3c54127e12f3848223f5c1efaa949693fdb9f991f408ca75085",
+      "manifest_sha_matches": true,
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\jaydon-jones-observed.json",
+          "sha256": "a0f8b95bceb1594d7e30a2c6e893f5c8f87a2ece3152feec6ee36f7c933a02f3",
+          "title": null,
+          "asset": "https://cdn-img.zerozero.pt/img/jogadores/new/09/37/1070937_jaydon_jones_20251121161205.png",
+          "snippet": " Jones :: 2026/2027 - England - Player Profile & Stats\",\n  \"date_of_birth\": \"2006-11-03\",\n  \"team\": \"Sunderland\",\n  \"position\": \"Midfielder\",\n  \"profile_person_id\": \"1070937\",\n  \"actual_image_link\": \"https://cdn-img.zerozero.pt/img/jogadores/new/09/37/1070937_jaydon_jones_20251121161205.png\",\n  \"official_corroboration\": \"Sunderland7July2025 JaydonJones firstprofessionalcontract. ActualwebclickedWikipedia officialreference observesURL /news/2025/j",
+          "method": "B independently read actual saved source/DOM locally"
+        }
+      ],
+      "visual_review": {
+        "method": "B actual individual full original tools.view_image on2026-10-09",
+        "quality": "pass_original",
+        "notes": "Single Sunderland red-white standard portrait grey background; full brown hair with about10px top margin, smiling face and neck complete. 500square native with slight softness but far above tiny action references."
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "source_evidence_from_collector": [
+        "Parent exact namedPlaymakerStats1070937 Sunderland index; official7July2025 Jaydonfirstprofessionalcontract; PL571087 separate from providerID; distinguishHarrisonJonesbrother and JensonJones, DOBconfirmation pending.",
+        "Actualweb PlaymakerStats1070937?edicao_id=222000 explicitly JaydonJones DOB2006-11-03 England, Sunderlandmidfielder; localPL571087 officialcachedpage namesJaydon; 7July2025firstprocontract, notHarrison/Jenson."
+      ],
+      "source_status": "verified_source_photo_binding",
+      "final_status": "verified_original_candidate",
+      "independent_stable_source_identity": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-571087.html",
+        "sha256": "176ef59aa0d01edbd95f4fc3baf9fb7c0b406a433b8563685c00a74f16e04410",
+        "title": "Jaydon Jones Sunderland U21 Midfielder, Profile & Stats | Premier League",
+        "exact_data_player_id_present": true,
+        "source_namespace": "PremierLeague",
+        "source_id": "571087",
+        "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+      }
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:571449",
+      "name": "Keehan Willows",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_571449.webp",
+      "sha256": "4be211acdbb448c793e5921fef134bef2aca5f1e671b4290de76f51c8cb19791",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\forest-dom-evidence-20261009.json",
+          "sha256": "e5c6187130efad1f1544e4c969a991d52d4cb25563dfbfad2173899e600ae464",
+          "title": null,
+          "asset": "f1686e90-a84c-11f1-8735-f5659f329ad4.webp",
+          "snippet": "   \"profile_url\": \"https://www.nottinghamforest.co.uk/teams/b-team/keehan-willows\",\n    \"published_src\": \"https://images.gc.nffcservices.co.uk/fit-in/2400x1350/f1686e90-a84c-11f1-8735-f5659f329ad4.webp\",\n    \"download_src\": \"https://images.gc.nffcservices.co.uk/fit-in/2400x1350/f1686e90-a84c-11f1-8735-f5659f329ad4.webp\",\n    \"identity_evidence\": \"CUA browser official Forest /teams tab B TEAM explicitly names Keehan Willows with same img",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 5,
+        "notes": "Actualfulloriginalview_image: soleKeehanWillows tealForestGKstudio, generousmargin wholehair/face/neck.",
+        "quality": "pass_original"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "verified_original_candidate"
+    }
+  ],
+  "source_holds": [],
+  "superseded_reviews": [
+    {
+      "system_id": "REAL:PL:PLAYER:514515",
+      "name": "Michael Laffey",
+      "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_514515.webp",
+      "sha256": "df61f488c8eb1078e5c0a05915d59cb62ee28ed5b363dfc476aa8b608aaaf310",
+      "manifest_sha_matches": true,
+      "source_status": "verified_source_photo_binding",
+      "source_bindings": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\club-michael-laffey.html",
+          "sha256": "5807690a6fcc0af92e68b37c57cd18ee578641c01f4a578e2f049be469d2d63e",
+          "title": "Michael Laffey  - Academy - Liverpool FC",
+          "asset": "michael-laffey-hero-image.jpg",
+          "snippet": " Liverpool Football Club\"/><meta property=\"og:image\" content=\"https://images.ctfassets.net/rm6ms1yxue4m/1t6PE5Xal8Xatpwv3L56wv/a169c28a957e14e70b500bfae4e4ee6a/michael-laffey-hero-image.jpg?w=1200&amp;h=630&amp;fit=crop&amp;f=face\"/><meta property=\"og:image:width\" content=\"1200\"/><meta property=\"og:image:height\" content=\"630\"/><meta property=\"og:type\" content=\"website\"/><meta name=\"twitter:card\" content=\"summary_large_image\"/><meta name",
+          "name_present": true
+        }
+      ],
+      "actual_web_observation": null,
+      "extra_artifacts": [],
+      "alias_note": null,
+      "visual_review": {
+        "method": "B manually viewed cross-a/contact1..5 covering57originals; separatelyopened flagged originals; originalsandcontactsreviewed, not download-only",
+        "contact_page": 3,
+        "notes": "Actualfulloriginalview_image2000x1015 shows topmosthair strands cross topedge; qualityHOLD; A notified and removedoldready, awaitingreplacement.",
+        "quality": "hold_clipped_hair"
+      },
+      "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+      "final_status": "hold_quality"
+    }
+  ]
+}

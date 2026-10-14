@@ -1,0 +1,36 @@
+SOA 标 准 协 议 栈
+。 基 于 web 服 务 的 SOA 标 准 协 议 栈
+SOA with We b Services - standards sta ck
+Ma n ag M anag•
+巳 P 彐 」 、 MS ， BPML Business p Orchestration
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+》 S Security
+Sec u rity
+C 0 aneard
+斗 ia 凵 枞
+ReIiabIe
+messaging
+WS-ReIi ab
+M 0 0 ng
+S-Coordination. WS
+tomicTran 霉 actio
+usinessA ctlv ity
+Transaction
+W3RP
+rovisioni
+MSFT/IBM
+OASIS
+Other
+攵 A 亡 ， ． WS-Trust
+WS.Federati on
+' S · 点 dd 鬈 巧 9
+U001 ． 、 MS•Oiecovery
+Addressing
+Di scovery and Registty
+Descrip60n WS•PoIi cy. 、 NS*oIicyAttachment
+Messag ing
+Transp01t

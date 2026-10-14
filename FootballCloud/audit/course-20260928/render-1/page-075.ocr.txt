@@ -1,0 +1,34 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 基 于 PaaS 模 式 MyEclipse 2017 面 向 服 务 开 发 环 境
+CS
+License
+Destlnat•on
+Opt10ns
+lnstallation
+5 、 勾 选 接
+0
+License Agreement
+Please read the following ltcense agreement carefully.
+MyEcI tpse End lJser L1cense Agreement
+PLEASE READ THIS END-USER LICENSE AGREEM ENT CAREFULLY BEFORE
+IJSING TH E SOFTVVARE. REGARDLESS OF HOW YOIJ ACQUIRE THE
+SOFTWARE (ELECTRONICALLY, PRE-LOADED, ON MEDIA OR OTHERV/ISE),
+DOWN LOADING. INSTALLING OR USING THE SOFTVVARE SHALL INOICATE
+YOIJ (• UCENSEE*) ACCEPT THE TERMS AND CONDITIONS CONTAINED IN
+THIS END-USER UCENSE AGREEMENT. YOIJ DO NOT AGREE TO THE
+TERMS AND CONDITIONS OF THtS END-USER UCENSE AGREEM ENT, YOIJ
+MAY NOT DOWNLOAD, INSTALL OR IJSE THE SOFTV/ARE
+1 ， 0 Definitions. 1 ， 1 ） 'Licensor• means Genuitec LL.C.; 1 ， · b ri 疒 means
+registered members of the MyEclipse community whose dues have been paid
+in 地 1 ， 3 ） •update• sh 訓 refer t0 mamtenance releases specific to the
+“ t t “ oft “ agreement
+飞 彳 计 算 机 学 院
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+6 、 点 击
+Next
+Genuitec
+Back
+Next
+Cancel

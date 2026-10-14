@@ -1,0 +1,21 @@
+服 务 计 算 基 础
+Service Computing Fundamental
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+到 服 务 计 算 ： 利 用 信 息 技 术 基 础 设 施 作 为 技 术 支 撑 环 境 ， 分 析 、 设 计 和 实 现 领 域
+具 体 （ 教 育 、 医 疗 、 企 业 、 “ · ） 的 软 件 系 统 ， 通 过 软 件 提 供 自 上 而 下 标 准 化 、 规
+范 化 的 服 务 模 式 。 比 如 从 CRM ， SupplyChain, ERP ， Marketing ， · 一 形 成 开 放 、
+灬 旱 、 元 善 、 标 准 、 “ 的 服 务 定 义 ， 形 成 独 立 的 软 件 组 件 （ Softwa re components
+） ， 为 领 域 异 构 、 异 质 的 组 织 提 供 信 息 技 术 能 力 支 撑 。
+到 面 向 服 务 计 算 ：
+/ 一合 约 Contract (ServiceContract ， OperationContract, DataContract ）
+/ 端 点 / 绑 定 EndPoint/Binding
+/ 托 管 Hosting
+VSOAP/XML
+智 能 工 厂
+0
+CIoud Computing
+吓 m 釧 0 乖

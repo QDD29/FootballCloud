@@ -1,0 +1,32 @@
+  API 路线：Continue 调用 DeepSeek 或其他模型
+
+
+
+
+
+                                                            1  在 VS Code 中安装 Continue。
+
+                                                            2  在 config.yaml 中填写 provider
+                                                            和 model。
+
+                                                            3  API Key 使用环境变量或 Secret
+                                                            引用。
+
+                                                            4  千问等接口按当学期官方文档填写
+                                                            供应商和模型 ID。
+
+                                                            5  API 调用次数和 Token 用量分别
+                                                            记录。
+
+
+
+
+
+
+
+
+
+
+
+
+截图来源：Continue 官方 DeepSeek 配置文档。任何截图和实验报告都不得显示真实密钥。

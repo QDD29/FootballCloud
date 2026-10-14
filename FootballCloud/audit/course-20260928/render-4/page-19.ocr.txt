@@ -1,0 +1,79 @@
+业 务 体 系 架 构
+Business Architecture
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+。 FEA 业 务 架 构 ：
+第 一 级 ：
+4 类 业 务 域 （
+Business Areas)
+第 二 级 ： 39 类 业 务 线
+(Business Line)
+第 三 级 ：
+153 顶 服 务
+(Sub-function)
+Purpo
+GOVe
+Mechan
+ach
+国 防 和 国 家 安 全
+国 土 安 全
+情 报 活 动
+执 法
+外 交 和 对 外 贸 易
+诉 讼 与 司 法
+of 矫 正 活 动
+e nt
+对 公 民 之 直 接 服 务
+知 识 创 造 及 管 理
+公 共 产 品 生 产 及 管 理
+监 管 和 监 督
+对 公 民 之 服 务
+教 育
+能 源
+卫 生 保 健
+交 通
+公 民 之 所 得 保 障
+交 付 模 式
+服 务 交 付 之 支 持
+环 境 管 理
+自 然 资 源
+灾 难 管 理
+社 区 和 社 会 服 务
+Enviro 经 济 发 展
+就 业 管 理
+科 技 和 创 新
+联 邦 财 政 扶 助
+征 信 和 保 险
+转 让 至 州 或 地 方 政 府
+税 款 征 收
+uSIne
+reas ）
+Line Of
+i ess （ 39 ）
+Gove
+op
+行 政 监
+公 共 事 务
+行 政 立 法
+nmel
+ati 。 《 规 划 和 资 源 分 配
+UPPO
+Cti 0h0
+on S
+lopment
+Ä,urce Allocatior
+} 供 应 链 管 理
+人 力 资 源 管 理
+Management
+source Management
+rlIld[lCIdI lvlanagement
+一 般 性 政 府 事 务
+政 府 资 源 管 理
+内 部 风 险 管 理 和 风 险 降 低
+lnternal Risk Management&
+MItigation
+行 政 管 理
+ne nt
+信 息 和 技 术 管 理
+Management

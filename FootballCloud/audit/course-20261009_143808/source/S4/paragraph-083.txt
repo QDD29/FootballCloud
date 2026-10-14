@@ -1,0 +1,17 @@
+课后自学安排
+课后分发：讲课课件，实验课课件，实验二报告模板，操作录屏。
+继续学习UML建模技术
+访问UML 教程_w3cschool网站https://www.w3cschool.cn/uml_tutorial/uml_tutorial-19ew28y7.html。按照网页中的教程完成UML建模技术相关知识的学习。
+继续学习PowerDesigner
+按照“PowerDesigner16.7中文教程-数据库模型操作教程”进行学习
+学习视频网址：https://www.bilibili.com/video/BV17t411T7ju?from=search&seid=13368073192704032172
+继续学习JAVA编程
+Java学习网站”https://www.runoob.com/java/java-tutorial.html”。按照网页中的教程完成Java开发环境的配置和基础语法的学习。
+Web应用编程学习参考（HTML, CSS, Javascript, jQuery, JSON, Bootstrap, Java Applet）
+w3school 在线教程https://www.w3school.com.cn/
+菜鸟教程 -  https://www.runoob.com/
+AI编程学习参考
+《AI编程与智能体开发》，林子雨 编著，人民邮电出版社 预计2026年11月上市销售
+官网：https://dblab.xmu.edu.cn/post/ai-programming-agent/
+Vibe Coding：AI 时代的高效编程范式，https://app.ai-shifu.cn/c/652bdd163f4a4564a1da5e291b9c3a84
+NOTES:

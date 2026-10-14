@@ -1,0 +1,64 @@
+常 用 的 软 件 建 模 工 具
+《 上 计 算 机 学 院
+． CS
+COLLEGE 0 F COMPUTER 、 C 丨 E 、 C E
+常 用 的 软 件 建 模 工 具 ： RationaI Rose ， Power Designer ， Visi0 ， ERWin ，
+0
+ORACLE Designer/2000
+建 模 工 具
+Rose
+Power
+Designer
+ViSiO
+2000
+产 品 公 司
+旧 M
+(Rational)
+SA P
+Sybase
+Microsoft
+适 用 范 围
+建 模 方 法 学
+需 求 分 析 ， 详 细 设 计 ， 软
+一 体 化 建 模 语
+件 框 架 生 成 0 + ， Java,
+UML
+ANSI 5Q0 OracIe 丿
+总 体 设 计 ， 详 细 设 计 ， 软
+一 体 化 建 模 语 言
+件 框 架 生 成 〖 c + + ， 」 ava ， VB ， U M L ， 功 能 建 模 方
+法 ： 数 据 流 图 ， 信
+C# ， ANSI SQL, OracIe ，
+息 建 模 方 法 ： E-R 图
+Sybase' SQ [ Anywhere 丿
+总 体 设 计 ， 详 细 设 计 ， 软
+件 框 架 生 成 B ， + + ， C# ，
+MS 5Q0
+建 模 内 容
+Object C / ag 厂 at 刀 ，
+class d / ag 厂 0n1 ，
+deploy diagram ，
+state diagram ，
+CO / / abora 0 冂 diagram ，
+0 ivi diagram ， use-
+case d ／ ag 厂 0n1 ，
+sequence d 了 ag 厂 0 刀
+数 据 库 建 模 （ 数 据 流
+图 ） ， 面 向 对 象 建 模 ，
+业 务 逻 辑 建 模 及 需 求
+分 析 建 模
+BEIJI 、 G UMVERSITY OF TECIINOLOGY
+BPWin ，
+主 要 特 点
+源 于 支 持 UML 建
+模 ， 后 来 扩 展 支
+持 数 据 库 建 模 ，
+一 站 式 分 析 设 计
+源 于 支 持 数 据 库
+建 模 ， 后 来 扩 展
+支 持 UML 建 模 ；
+一 站 式 分 析 设 计
+源 于 画 图 工 具 ，
+后 来 扩 展 支 持 软
+件 分 析 设 计 到 代
+码 生 成

@@ -1,0 +1,23 @@
+• 云服务工程总体架构：
+                           领域终端客户        产品（/服务/资源）组          政府监管与服务        云服务环境平台开发
+                            （消费者）        织提供者（业务人员）            （业务人员）         与维护（IT人员）
+                                                     Internet
+
+             领域云服务                领域(教育、医疗健康、企业、防疫、用能……)数字化生态环境
+                环境                            领域云服务门户端口(IP Address: Port)
+
+                            E-组织和E-组织机制服务          E-业务线和E-流程服务         E-产品（服务）和渠道服务
+
+             云计算平台                                    SaaS Application
+                Cloud                                 PaaS Application
+              Computing
+               Platform                               IaaS Application
+
+              虚拟化技术
+              Virtualized                    OpenStack, VMWare, Hypervisors, ……
+             Technologies
+             云基础设施
+             Cloud-based
+              Hardware    High-Performance       High-Speed         Large Scale       Embedded
+             Infrastruture  Cluster Servers    Communication        Databases          Devices
+                                                   Devices

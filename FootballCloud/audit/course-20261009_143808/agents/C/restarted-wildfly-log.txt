@@ -1,0 +1,10 @@
+11450:2026-10-09 13:35:25,986 INFO  [org.jboss.as.jpa] (MSC service thread 1-2) WFLYJPA0002: Read persistence.xml for FootballPU
+11456:2026-10-09 13:35:26,326 INFO  [org.jboss.as.connector.subsystems.datasources] (MSC service thread 1-8) WFLYJCA0001: Bound data source [java:/jdbc/FootballDS]
+11683:2026-10-09 13:35:36,965 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 34) WFLYSRV0010: Deployed "mysql-connector-java-5.1.49.jar" (runtime-name : "mysql-connector-java-5.1.49.jar")
+11684:2026-10-09 13:35:36,970 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 34) WFLYSRV0010: Deployed "football-paas.ear" (runtime-name : "football-paas.ear")
+11687:2026-10-09 13:35:37,337 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.0.0.Final (WildFly Core 2.0.10.Final) started in 22746ms - Started 1206 of 1493 services (404 services are lazy, passive or on-demand)
+15166:2026-10-09 17:40:47,952 INFO  [org.jboss.as.jpa] (MSC service thread 1-7) WFLYJPA0002: Read persistence.xml for FootballPU
+15172:2026-10-09 17:40:48,083 INFO  [org.jboss.as.connector.subsystems.datasources] (MSC service thread 1-7) WFLYJCA0001: Bound data source [java:/jdbc/FootballDS]
+15398:2026-10-09 17:40:53,440 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 34) WFLYSRV0010: Deployed "mysql-connector-java-5.1.49.jar" (runtime-name : "mysql-connector-java-5.1.49.jar")
+15399:2026-10-09 17:40:53,440 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 34) WFLYSRV0010: Deployed "football-paas.ear" (runtime-name : "football-paas.ear")
+15402:2026-10-09 17:40:53,598 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.0.0.Final (WildFly Core 2.0.10.Final) started in 9351ms - Started 1206 of 1493 services (404 services are lazy, passive or on-demand)

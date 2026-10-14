@@ -1,0 +1,198 @@
+{
+  "checkedAt": "2026-09-28T20:46:12.405769+08:00",
+  "scope": "Read-only source/hash/test-report checks and live health GET; no deployment, database mutation, IDE or full browser acceptance",
+  "sourceHashes": [
+    {
+      "file": "D:\\云服务工程项目\\老师下发的参考资料和作业\\1 云计算平台和环境的搭建、配置、与部署机制20260924 (1).pdf",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\云服务工程项目\\老师下发的参考资料和作业\\C0云服务工程概述（Overview）20260910.pdf",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\云服务工程项目\\老师下发的参考资料和作业\\C1+2SOA设计基础和云计算开发环境与平台20261001.pptx",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\云服务工程项目\\老师下发的参考资料和作业\\C1云服务工程概述与基础20260917 (1).pdf",
+      "unchanged": true
+    },
+    {
+      "file": "D:\\云服务工程项目\\老师下发的参考资料和作业\\学号_姓名_班级一Cloud Service Enginee (1).doc",
+      "unchanged": true
+    }
+  ],
+  "tests": [
+    {
+      "suite": "cloud.football.domain.identity.PasswordsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:24.637164"
+    },
+    {
+      "suite": "cloud.football.domain.real.StandingsCalculatorTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:24.666008"
+    },
+    {
+      "suite": "cloud.football.domain.simulation.TransferRulesTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:24.669815"
+    },
+    {
+      "suite": "cloud.football.ingestion.common.CsvTableTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:25.684635"
+    },
+    {
+      "suite": "cloud.football.ingestion.game.Fc26SnapshotImporterTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:26.102296"
+    },
+    {
+      "suite": "cloud.football.ingestion.real.RealPlCsvAdapterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:26.169076"
+    },
+    {
+      "suite": "cloud.football.persistence.game.GameRepositoryTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:26.993879"
+    },
+    {
+      "suite": "cloud.football.service.catalog.CatalogImportServiceTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:32.401302"
+    },
+    {
+      "suite": "cloud.football.service.catalog.CatalogServiceBeanTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:32.411728"
+    },
+    {
+      "suite": "cloud.football.service.game.GameActualPackageTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:33.095956"
+    },
+    {
+      "suite": "cloud.football.service.game.GameServiceBeanTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:33.106346"
+    },
+    {
+      "suite": "cloud.football.service.JsonBoundaryTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:33.121776"
+    },
+    {
+      "suite": "cloud.football.service.provenance.SafeArchivesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:43.910786"
+    },
+    {
+      "suite": "cloud.football.service.real.RealImportServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reportModified": "2026-09-28T20:32:44.739780"
+    }
+  ],
+  "testTotals": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "moduleDependencies": {
+    "football-contracts": [],
+    "football-domain": [],
+    "football-ingestion": [
+      "football-domain"
+    ],
+    "football-persistence": [
+      "football-domain"
+    ],
+    "football-services": [
+      "football-contracts",
+      "football-domain",
+      "football-ingestion",
+      "football-persistence"
+    ],
+    "football-portal": [
+      "football-contracts"
+    ],
+    "football-paas": [
+      "football-services",
+      "football-contracts",
+      "football-domain",
+      "football-ingestion",
+      "football-persistence"
+    ],
+    "football-integration-tests": [
+      "football-contracts",
+      "football-domain"
+    ]
+  },
+  "moduleGraphAcyclic": true,
+  "portalBoundaryMatches": [],
+  "coursePatternDeclarations": {
+    "ICloudService": [],
+    "CloudServiceFactory": [
+      "football-portal\\src\\main\\java\\cloud\\football\\portal\\CloudServiceFactory.java"
+    ],
+    "PortalBuilder": [],
+    "UserFacade": []
+  },
+  "health": {
+    "http": 200,
+    "status": "UP",
+    "layer": "WildFly EJB / JPA / MySQL"
+  },
+  "existingLabReport": {
+    "path": "C:\\Users\\19148\\Desktop\\云服务器\\云服务工程实验一报告_待填写信息.docx",
+    "exists": true,
+    "textCharacters": 3607,
+    "embeddedImages": 4,
+    "pendingParagraphs": []
+  }
+}

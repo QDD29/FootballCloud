@@ -1,0 +1,17 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 基 于 paaS 模 式 智 慧 医 疗 核 心 业 务 内 核 开 发 环 境 与 平 台
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+0
+》 亡 0 0
+和
+3 、 打 开 127 ℃ ． 0 ． 1 ：
+8080
+0 0 0 7n01 迎 ）
+Welcome t0 WildFly 1 0
+Your WildV'v 》 O runninq.
+用 c “ （ Omn “ 丽 呼
+将 上 图 界 面 截 图 ， 截 图 作 为 结 果 放 入 实 验 报 告 中 。

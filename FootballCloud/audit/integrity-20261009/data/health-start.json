@@ -1,0 +1,18 @@
+{
+  "data": {
+    "status": "UP",
+    "layer": "WildFly EJB / JPA / MySQL",
+    "release": {
+      "releaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232",
+      "realPublicationId": "real-e0d4c7fb-bb97-4fa0-ae82-5ee9d03975e8",
+      "catalogPublicationId": "real-e0d4c7fb-bb97-4fa0-ae82-5ee9d03975e8",
+      "gameSnapshotId": "game-649871d5-4906-46ba-a47b-40b6a0cabbca",
+      "identityMappingVersion": "UNMATCHED_V1",
+      "version": 1
+    }
+  },
+  "meta": {
+    "requestId": "b5a32b0f-7881-4026-bf1d-9cfa5b67457e"
+  },
+  "warnings": []
+}

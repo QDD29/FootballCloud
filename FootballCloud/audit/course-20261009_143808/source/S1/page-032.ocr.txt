@@ -1,0 +1,14 @@
+Tomcat 酉 己 置
+0 We b Container Server ： Tomcat Configuration
+囗 Download Tomcat apache-tomcat-7.0.26-windows-x86.zip
+囗 Unzip apache-tomcat-7.0.26-windows-x86.zip intO d irectory
+D:\Programmer\Tomcat\apache-tomcat-9.0.24
+囗 Setup TOMCAT's Home Directory
+TOMCAT HOME: D:\env\apache-tomcat-9.O.24
+Add Path
+path D:\env\apache-tomcat-9.0.24\bin
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY

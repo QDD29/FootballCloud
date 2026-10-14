@@ -1,0 +1,55 @@
+{
+  "phase": "failure",
+  "apiBase": "http://127.0.0.1:8088/football-portal/api/v1",
+  "database": "football_cloud_dev_20260925",
+  "command": "python tools/verify_publication.py failure",
+  "exitCode": 0,
+  "timestampUtc": "2026-09-25T09:19:05.213668+00:00",
+  "checks": [
+    {
+      "name": "artifact_hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "invalid_zip_failed",
+      "pass": true,
+      "detail": "FAILED"
+    },
+    {
+      "name": "invalid_zip_unpublished",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "duplicate_import_idempotent",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "reprocess_new_batch_and_version",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "reprocess_failed_unpublished",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "failure_active_unchanged",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "fixture": {
+    "uploadId": "faceb05b-c7f4-4d61-9ab3-e36aee7890f4",
+    "sha256": "d9c66c904ae36e0594222b943a88c7670e9cafb92b16c9966165619ab7010f05"
+  },
+  "failure": {
+    "artifactId": "artifact-bc2fa456-5709-4582-823f-33f9da9c50ec",
+    "firstBatchId": "batch-6a43507d-f662-4d7e-9c90-25074a88a401",
+    "secondBatchId": "batch-1577b64f-e541-4555-bfe2-10ed6de1adac",
+    "activeReleaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232"
+  }
+}

@@ -1,0 +1,9 @@
+       搭建掌握J2EE PaaS中间件环境
+
+
+3. 基于 PaaS 模式 MySQL数据库存储环境
+
+         下载MySQL数据库和SQLyog数据库客户端工具
+         MySQL安装可参考https://www.runoob.com/mysql/mysql-install.html
+         SQLyog安装
+         链接：https://pan.baidu.com/s/1mgxxq6Svt8_vzcM1jQ2HhQ       提取码：bjut

@@ -1,0 +1,22 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 ． 基 于 saas 模 式 WildFly 10 (JBOSS) 中 间 件 服 务 器
+～ N Server Runtime EnvirOnment
+Create a new WiIdFly 10 · 0 Runtime
+Provide details for the new runtime
+WildFly 10 ． 0 Runtime
+lnstallation directory
+D;\Programmer\CIoudComputingV2EE\wildfly-10 ℃ ,O.Final
+Configured 丿 DK
+<default JDK>
+4 、 选 择 旦 10 的 安
+装 目 录
+5 、 点 击 Finish 完 成 配 置
+0
+Finish
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+、 0 lnstalled JDKS
+（ 出 e 《

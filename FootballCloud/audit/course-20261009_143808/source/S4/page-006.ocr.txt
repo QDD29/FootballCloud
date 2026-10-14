@@ -1,0 +1,17 @@
+上 次 实 验 课 内 容 回 顾
+： 冫 积 计 算 机 学 院
+CS
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+。 主 题 ： 云 计 算 平 台 (saas 、 Paas 、 laas) 和 环 境 的 搭 建 、 配 置 与 部 署 机 制
+囗 实 验 课 程 综 述 ： 总 体 安 排 ， 实 验 一 的 目 标 、 任 务 和 实 验 报 告 要 求
+囗 搭 建 基 于 物 理 / 虚 拟 机 集 群 《 层 环 境 与 配 置
+/ 用 设 计 并 展 现 层 环 境
+囗 搭 建 」 2EE 集 成 开 发 环 境 与 平 台
+昀 DKI ． 8 ， PowerDesigner16.5, MyEclipse2017
+囗 搭 建 掌 握 」 2EE paas 中 间 件 环 境
+VTomcat9.0 ， WildFly10.0 ， MySQL
+囗 saas 服 务 器 上 部 署 软 件 方 法
+/ 在 MyEcIipse 上 部 署 运 行 JRE 、 Tomcat9.0 、 WildFly10.0
+囗 可 选 ： A | 编 程 环 境 搭 建 与 配 置
+/ 搭 建 A | 编 程 工 具 环 境 ， 并 配 置 与 上 述 开 发 环 境 集 成 适 配 的 参 数

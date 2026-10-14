@@ -1,0 +1,26 @@
+web 服 务 内 涵 和 基 本 技 术 标 准
+的 web 服 务 的 内 涵
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+/ 服 务 ： web 服 务 是 由 服 务 描 述 定 义 的 接 口 。 服 务 是 部 署 在 服 务 供 应 商 所 提 供 的 网 络 可 访 问 的
+平 台 上 的 软 件 模 块 ， 是 web 服 务 的 具 体 实 现 。
+/ 服 务 描 述 ： 说 明 服 务 接 口 和 实 现 的 细 节 ， 包 括 数 据 类 型 、 操 作 、 绑 定 信 息 和 网 络 位 置 ， 也 可
+以 包 括 分 类 和 其 它 元 数 据 以 方 便 服 务 请 求 者 发 现 和 使 用 服 务 。
+到 web 服 务 的 基 本 技 术 标 准
+/ 发 布 操 作 使 用 “ 通 用 描 述 、 发 现 和 集 成 （ UDDI) ，
+/ 查 找 操 作 使 用 UDD 丨 和 web 服 务 描 述 语 言 （ WSD 刂 的 组 合 ；
+/ 绑 定 操 作 处 理 WSDL 和 简 单 对 象 访 问 协 议 （ 刃 AP 》 。
+（ 引 自 旧 M ）
+WSDL
+S OAP
+HTTP
+Service Descnption
+服 务 描 述
+XML-B ased Messagmg
+基 于 XML 的 消 息 机 制
+Network
+网 络
+web 服 务 互 操 作 基 本 协 议

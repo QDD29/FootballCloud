@@ -1,0 +1,32 @@
+{
+  "status": "D 未验证：用户排除本轮实际内容审查",
+  "scope": "实际实验报告正文、格式、身份信息均排除。下面是原老师DOC模板验收条件，非实际成果判断。",
+  "template_source": "source/S2/body.txt, structure.json",
+  "template_read": "老师原DOC4页1表；完整正文StoryRange及页码故事由主Agent提供，本C完整读文本",
+  "required_columns": [
+    "课程/报告性质",
+    "学号/姓名/班级",
+    "小组成员",
+    "日期",
+    "Lab-1题目",
+    "实验要求",
+    "实验项目1.1/1.2/1.3",
+    "2.1/2.2或2.3/2.4",
+    "3.1/3.2",
+    "4.1/4.2"
+  ],
+  "not_student_self_rating": [
+    "成绩栏Lab pass为模板预设",
+    "教师评语和Overrate Score为教师栏"
+  ],
+  "not_independently_explicit": [
+    "单独问题与解决方法栏目",
+    "单独实验总结栏目",
+    "仅从原模板文件名推断精确强制提交命名"
+  ],
+  "optional": [
+    "2.2 Visual Studio WCF与2.3 MyEclipse二选一",
+    "3.3/3.4 Visual Studio可选"
+  ],
+  "actual_findings": []
+}

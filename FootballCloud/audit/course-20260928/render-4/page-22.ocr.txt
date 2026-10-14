@@ -1,0 +1,76 @@
+服 务 组 件 体 系 架 构
+Service Component Architecture
+。 服 务 组 件 架 构 ：
+Services
+学
+第 少 彳 上 计 算 机 字 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNIVERSITY OF TECHNOLOGY
+Customer
+Custom« l'itiated A 《 《 tance
+Customer Re 《 0 五 on 飞 p anagement （ C ， ^ ）
+Process Automafion Services
+Tracking and
+Routing 0 》 Autornation
+Services
+Supply Chain Managen 、 en 會
+Managen 、 en 忄 000 《 《
+Orga 補 za 五 0n0 《 nagen 、 ent
+Content Managemenf
+Knowiedge Management
+创 g 计 0 Asæt ServiceS
+Business Analyfical Services
+Back Offce Services
+lnvesfment Managen 、 en
+Docu ment Management
+Rec«ds Management
+Reporfing
+Ana 《 and Sta 五 C 过
+Buainess lnteUigence
+Data Management
+Hurnan Resources
+financial
+Seeurity Management
+Systems Managemenf
+Forms
+DeveIopment and lntegration
+Hurnan Capitd / W«kf«ce Managemenf
+Support Services
+Communication
+Cdlaborafion
+Seareh
+客 户 喜 好
+客 户 关 系 管
+追 踪 和 工 作 流 程
+流 程 管 理
+内 容 管 理
+知 识 理
+分 析 和 统 计
+商 业 智 能
+数 据 管 理
+人 力 资 源 管 理
+财 务 管 理
+安 全 管 理
+系 统 管 理
+表 格 管 理
+客 户 服 务
+流 程 自 动 化 服 务
+业 务 管 理 服 务
+数 字 资 产 服 务
+业 务 分 析 服 务
+后 台 服 务
+支 持 服 务
+客 户 帮 助
+自 动 化 日 程
+供 应 链 管 理
+资 理
+文 档 管 理
+丷 理
+可 视 化
+分 析 报 表
+资 产 / 物 资 管 理
+开 发 和 集 成
+人 力 资 本 / 就 业 管 理
+交 流
+协 同
+搜 索

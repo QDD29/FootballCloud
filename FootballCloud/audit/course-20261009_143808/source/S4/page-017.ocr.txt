@@ -1,0 +1,12 @@
+软 件 架 构 建 模 核 心 技 术 基 础
+Core TechnicaI Foundation f0 r M0deIing 0f SA
+企 业 架 构 (Enterpri Architecture) 设 计 标 准
+绩 效 参 考 模 型 Performance Reference ModeI
+业 务 参 考 模 型 Business Reference M0deI
+组 件 / 服 务 参 考 模 型 Component/Service Reference Model
+技 术 参 考 模 型 Technical Reference ModeI
+数 据 / 信 息 参 考 模 型 Data/Information Reference Model
+CS
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY

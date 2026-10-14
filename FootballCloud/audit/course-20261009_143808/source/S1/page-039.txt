@@ -1,0 +1,5 @@
+   安装服务器运行时环境
+
+
+n Installed Server Run-Time Environment
+Ø MyEclipse – Window – Show View -- Servers

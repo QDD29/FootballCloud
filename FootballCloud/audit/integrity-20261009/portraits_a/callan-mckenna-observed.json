@@ -1,0 +1,18 @@
+{
+  "system_id": "REAL:PL:PLAYER:568791",
+  "method": "Actualwebread and picturelinkobserved viaweb; normal publicdownload urllib then actualview_image by A",
+  "profile_url": "https://uk.news.yahoo.com/teen-star-explains-why-snubbed-083143380.html",
+  "image_url": "https://s.yimg.com/ny/api/res/1.2/C7E0lx761iFquqZAa_cORQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTE2MjA7aD0xMDc4O2NmPXdlYnA-/https%3A/media.zenfs.com/en/manchester_evening_news_792/246c3de4821e4ecd08b2a6eca86411a5",
+  "identity_evidence": [
+    "Actualimage_query namedManchesterEveningNews/Yahooarticle Callan17Bournemouthkeeper explainschosenclubJan2024; samePL568791DOB22Dec2006 fromQueensPark;imageactualsearchlink."
+  ],
+  "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_568791.jpg",
+  "sha256": "476c2f53c965df361fa61c1f22049f46b93f0e09de027e2b2a0b7db676088624",
+  "visual_review": "A actualview_image810x539JPEG: onecorrespondingpersonBournemouth keepertracksuit bygoalpost, fullhairtopears chinandneck, nativefaceapprox170px clear.",
+  "title": "Teen star explains why he snubbed Manchester United transfer and joined Bournemouth",
+  "image_query": "Callan McKenna Bournemouth headshot",
+  "image_query_article_caption": "17yearold goalkeeperCallanMcKenna choseBournemouthJanuary2024 and explainsdecision; MediaManchesterEveningNewsviaYahoo",
+  "official_identity_profile": "https://www.premierleague.com/en/players/568791/callan-mckenna/overview",
+  "date_of_birth": "2006-12-22",
+  "official_identity": "BournemouthU21 goalkeeperScotland, actualwebsameexactPLID/name/DOB."
+}

@@ -1,0 +1,37 @@
+飞 彳 计 算 机 学 院
+领 域 云 服 务 环 境
+CS
+COLLEGE 0 COMPUTER SCIENCE
+丸 1 彳 上 /
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+· 领 域 云 服 务 环 境 （ 教 育 、 医 疗 、 企 业 、 政 府 、 · · · · ）
+正 一 种 基 于 信 息 技 术 能 力 、 信 息 技 术
+资 源 、 知 识 能 力 、 知 识 管 理 、 大 数 据 资 源 （ 领 域 数 据 库 ） 为 基 础 ， 所 创 建 的 一 种 具 有
+'ZOpen （ 开 放 ） 、
+'ZShared （ 共 享 ） 、
+VCollaborative （ 协 同 ）
+VMulti-Tenants （ 多 租 户 ）
+VMuIti-Organizations （ 多 组 织 ）
+"lnnovative （ 创 新 / 可 持 续 性 演 化 ）
+的 领 域 数 字 化 服 务 生 态 环 境
+端
+Terminals
+Cloud
+（ Termina 5 ）
+SaaS
+平 台 即 服 务 （ PaaS ）
+应 用 平 台 即 服 务 （ aPaaS ）
+即 aaS)
+软 件 平 台 （ Software PIatform for PaaS ）
+基 础 设 施 即 服 务
+（ laa S ）
+* 图 片 引 自 网 络
+S
+B
+(Digital Service Ecosystem fO r Domain-Specific)
+2 一
+M
+3 。
+4
+的 理 即 服 务

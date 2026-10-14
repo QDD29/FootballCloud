@@ -1,0 +1,62 @@
+[
+  {
+    "name": "player-detail",
+    "time": "2026-10-09T17:54:44.293822+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/players/REAL%3APL%3APLAYER%3A622758",
+    "status": 200,
+    "requestId": "642e77e4-dc0d-4b3b-8654-c83210e4abc4",
+    "sha256": "0d96d51f78f3b780f2bb825740521159341e165c2d8456b005865f651f4d7c35",
+    "body_file": "evidence/http/player-detail.json"
+  },
+  {
+    "name": "match-detail",
+    "time": "2026-10-09T17:54:44.371314+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/matches/REAL%3APL%3AMATCH%3A2561895",
+    "status": 200,
+    "requestId": "d3320123-b465-446d-87bd-660a5a2c3967",
+    "sha256": "e8019777c6f436928fb68b11d457f051413e2c6ce5694acaca2ea7c86f76bfa6",
+    "body_file": "evidence/http/match-detail.json"
+  },
+  {
+    "name": "invalid-page",
+    "time": "2026-10-09T17:54:44.417868+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/players?pageSize=0",
+    "status": 400,
+    "requestId": "fc9304a5-4d74-4a90-b2be-6f01a1d0f4dc",
+    "sha256": "48927f633ed97b359db55253c25f430d41b91429d95f9e541591e4e250cf88be",
+    "body_file": "evidence/http/invalid-page.json"
+  },
+  {
+    "name": "duplicate-query",
+    "time": "2026-10-09T17:54:44.437017+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/players?pageSize=3&pageSize=4",
+    "status": 400,
+    "requestId": "9d144490-b140-4e39-8b85-4c3a6fec4240",
+    "sha256": "58425d8d46c4284effb3aab79b5783685b8dc0d8ce72fb2163e011805f773c3f",
+    "body_file": "evidence/http/duplicate-query.json"
+  },
+  {
+    "name": "unknown-route",
+    "time": "2026-10-09T17:54:44.459095+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/audit-nonexistent-route",
+    "status": 404,
+    "requestId": "40a17a1c-3407-4da4-b33e-000a63e613ef",
+    "sha256": "15fb24922988a45b2266e8500ac820eb3004a5d8e09e1a70ae2479f663115703",
+    "body_file": "evidence/http/unknown-route.json"
+  },
+  {
+    "name": "players-small",
+    "time": "2026-10-09T17:54:44.483211+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/players?pageSize=3",
+    "status": 200,
+    "requestId": "23f7e81f-85d1-41fb-a791-d40529970264",
+    "sha256": "02c0ec7d21f2ce423b96429a9c8bba72e88f8e08daa0d7065453df6c24132bf7",
+    "body_file": "evidence/http/players-small.json"
+  }
+]

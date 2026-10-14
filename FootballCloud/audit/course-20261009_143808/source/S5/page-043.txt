@@ -1,0 +1,4 @@
+  WSDL服务描述
+
+
+nWSDL的基本服务描述                     n WSDL元素结构

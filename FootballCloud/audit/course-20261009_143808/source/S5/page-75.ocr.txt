@@ -1,0 +1,20 @@
+业 务 服 务 案 例
+CS
+专
+Step # 2 ． Apply business dimensions
+飞 彳 计 算 机 学 院
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+。 步 骤 2 ： 应 用 业 务 维 度
+Production
+(PRD)
+BLJSIness dimension
+Package tour
+Production
+Package Tours
+PT)
+oducts
+Custom tour
+Product10n
+Custom Tours
+PCT)

@@ -1,0 +1,10 @@
+{
+  "effective_instruction": "用户最新明确：实际实验报告和 PowerDesigner 原生模型不要看",
+  "status": "D 未验证",
+  "reason": "用户排除本轮实际内容审查",
+  "apply_to": ["实际实验报告正文、个人信息、版式", "实际实验报告的嵌图和截图", "PowerDesigner 原生模型的内部元素、数量、对应关系、打开能力", "模型导出图与报告图的内容评定"],
+  "do_not_use_in_conclusions": ["actual-report-extraction.json", "actual-report-text.txt", "models-inspection.json", "report-media/", "report-contact-01.jpg", "report-contact-02.jpg", "report-contact-03.jpg", "report-contact-04.jpg", "report-contact-05.jpg", "report-contact-06.jpg", "supplemental-delivery-inventory.csv"],
+  "retention": "用户限制到达前产生的材料保留为过程记录，不继续读取，不并入当前证据链，不复制到总报告",
+  "script": "inspect_artifacts.py 已禁用，禁止重跑",
+  "still_in_scope": ["老师原始五份资料包括原始 DOC 模板", "软件安装、版本、当前进程", "IDE 配置文件", "部署产物和旧交付包的一般包级一致性检查", "当前数据库只读元数据"]
+}

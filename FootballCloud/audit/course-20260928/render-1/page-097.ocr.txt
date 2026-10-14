@@ -1,0 +1,40 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+1 基 于 SaaS 模 式 TOMCAT 中 间 件 服 务 器 A
+～ Ne•w Server Runtime Environment
+New Server Runtime Environment
+Define a new server runtime environment
+Select the type Of runtime environment:
+type filter text
+JOnAS
+丿 JRun
+冫 0 Oracle
+> Payara
+> Resin
+Sun Java System Application Server
+） tc Server
+Tomcat
+Apache Tomcat v 王 2
+Apache Tomcat v4 ℃
+就 Apache Tomcat v4 口
+就 Apache Tomcat v5 ℃
+就 Apache Tomcat v5 丐
+就 Apache Tomcat v6 ℃
+《 Apache Tomcat v7 ℃
+Apache Tom 《 v8 ℃
+Apache Tomcat v8.5
+众 p Tom 《 四 ℃
+。 Tom
+Apache Geronimo vl .X supports J2EE 1 卫 1.3 and 1 互
+Create a new | 0 （ a 《 server
+5eNext
+0
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+Download additional server adapters
+4 、 Apache Tomcat v9 ， 0
+Next >
+Finish
+Cancel

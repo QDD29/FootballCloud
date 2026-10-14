@@ -1,0 +1,106 @@
+[
+  {
+    "id": "REAL:PL:TEAM:3",
+    "name": "Arsenal",
+    "asset": "assets/media/crest/light/l1.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:7",
+    "name": "Aston Villa",
+    "asset": "assets/media/crest/light/l2.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:91",
+    "name": "Bournemouth",
+    "asset": "assets/media/crest/light/l1943.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:94",
+    "name": "Brentford",
+    "asset": "assets/media/crest/light/l1925.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:36",
+    "name": "Brighton",
+    "asset": "assets/media/crest/light/l1808.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:90",
+    "name": "Burnley",
+    "asset": "assets/media/crest/light/l1796.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:8",
+    "name": "Chelsea",
+    "asset": "assets/media/crest/light/l5.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:31",
+    "name": "Crystal Palace",
+    "asset": "assets/media/crest/light/l1799.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:11",
+    "name": "Everton",
+    "asset": "assets/media/crest/light/l7.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:54",
+    "name": "Fulham",
+    "asset": "assets/media/crest/light/l144.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:2",
+    "name": "Leeds",
+    "asset": "assets/media/crest/light/l8.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:14",
+    "name": "Liverpool",
+    "asset": "assets/media/crest/light/l9.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:43",
+    "name": "Man City",
+    "asset": "assets/media/crest/light/l10.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:1",
+    "name": "Man Utd",
+    "asset": "assets/media/crest/light/l11.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:4",
+    "name": "Newcastle",
+    "asset": "assets/media/crest/light/l13.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:17",
+    "name": "Nott'm Forest",
+    "asset": "assets/media/crest/light/l14.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:6",
+    "name": "Spurs",
+    "asset": "assets/media/crest/light/l18.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:56",
+    "name": "Sunderland",
+    "asset": "assets/media/crest/light/l106.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:21",
+    "name": "West Ham",
+    "asset": "assets/media/crest/light/l19.png"
+  },
+  {
+    "id": "REAL:PL:TEAM:39",
+    "name": "Wolves",
+    "asset": "assets/media/crest/light/l110.png"
+  },
+  {
+    "id": "REAL:PL:COMP:PL",
+    "asset": "assets/media/league512x512/light/l13.png"
+  }
+]

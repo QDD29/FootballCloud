@@ -1,0 +1,31 @@
+{
+  "scope": "实际PowerDesigner原生模型及导出内容被用户排除；只保留老师验收条件",
+  "status": "D 未验证：用户排除本轮实际内容审查",
+  "requirements": [
+    {
+      "source": "S2 §1.2；S1 p14,p51",
+      "topic": "智慧XXX应用场景图",
+      "acceptance": "基础设施、虚拟化、SaaS/PaaS/IaaS、组件/接口、Internet、4类用户",
+      "status": "D 未验证：用户排除本轮实际内容审查"
+    },
+    {
+      "source": "S2 §1.3",
+      "topic": "70台IaaS节点",
+      "acceptance": "70台，i5 3.2GHz/4G/100G/Windows/IPv4IPv6/防火墙防病毒/安全机房/网络互联；区分逻辑模型与实部署",
+      "status": "D 未验证：用户排除本轮实际内容审查",
+      "teacher_question": "必须实际70节点还是PowerDesigner逻辑建模验收？"
+    },
+    {
+      "source": "S2 §2.1；S1 p72",
+      "topic": "PaaS服务分析设计环境",
+      "acceptance": "基础设施/运行时/开发平台/中间件分层",
+      "status": "D 未验证：用户排除本轮实际内容审查"
+    },
+    {
+      "source": "用户请求§11；五原文件适用强制度由A归类",
+      "topic": "CDM/LDM/PDM/UML组件部署交互/SCA/参考模型",
+      "acceptance": "不能将理论提及全部升级为实验一明确必交",
+      "status": "D 未验证：用户排除本轮实际内容审查"
+    }
+  ]
+}

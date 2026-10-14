@@ -1,0 +1,41 @@
+{
+  "time": "2026-10-09T18:09:19.984665+08:00",
+  "rows": 124,
+  "baseline": 104,
+  "columns": 23,
+  "coverage": 368,
+  "coverage_by_source": {
+    "S1": 117,
+    "S2": 4,
+    "S3": 72,
+    "S4": 84,
+    "S5": 91
+  },
+  "source_files_checked": 1416,
+  "source_files_changed": [],
+  "original_hashes_unchanged": true,
+  "diagrams": 5,
+  "deliverables": [
+    "01_AUDIT_REPORT.md",
+    "02_SOURCE_MANIFEST.json",
+    "02_SOURCE_MANIFEST.md",
+    "03_READING_COVERAGE.csv",
+    "03_READING_COVERAGE.json",
+    "03_READING_NOTES.md",
+    "04_REQUIREMENTS.csv",
+    "04_REQUIREMENTS.json",
+    "05_TRACEABILITY_MATRIX.csv",
+    "05_TRACEABILITY_MATRIX.json",
+    "05_TRACEABILITY_MATRIX.md",
+    "06_TECHNOLOGY_STACK.md",
+    "07_ARCHITECTURE.md",
+    "08_PATTERNS_AND_CONTRACTS.md",
+    "09_MODEL_CHECKLIST.md",
+    "10_REPORT_SCREENSHOT_CHECKLIST.md",
+    "11_VERIFICATION_LEDGER.md",
+    "12_REMEDIATION_PRIORITIES.md",
+    "13_TEACHER_QUESTIONS.md",
+    "14_PREVIOUS_AUDIT_COMPARISON.md"
+  ],
+  "issues": []
+}

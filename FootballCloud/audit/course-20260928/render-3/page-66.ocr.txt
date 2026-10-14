@@ -1,0 +1,21 @@
+企 业 架 构 框 架 （ 2 / 4 ）
+。 需 求 与 实 现 分 离
+Separating requirements from implementation
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+mentS
+lmplemen-
+tation
+Business
+Business Strategy
+Buslness Architecture
+(Business Services ，
+Business Processes ，
+Business Objects,
+Organisation)
+仃 Strategy
+IT Architecture
+(Application Landscape)

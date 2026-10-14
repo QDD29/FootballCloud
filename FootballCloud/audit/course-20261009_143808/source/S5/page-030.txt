@@ -1,0 +1,15 @@
+    应用领域示例
+
+n  电信/协作服务Telecom/Collaborative Services
+n  Emerging standards will enable
+    ü Flexible, dynamic incorporation of features
+    ü Convergence of telecom and web services
+n  Bearer traffic vs. signaling/control traffic
+                                              会话协调
+                                              Session
+                        预付                  Coordinator
+                      Pre-Pay
+                                                                       在场服务器
+                                  媒体服务器             媒体服务器              Presence
+                                 Media Server      Media Server          Server
+                                    (video)           (voice)

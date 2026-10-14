@@ -1,0 +1,18 @@
+{
+  "players": 546,
+  "columns": 149,
+  "approvedColumns": 34,
+  "uninterpretedColumns": 115,
+  "sourceAttributeCells": 81354,
+  "apiAttributePlayers": 546,
+  "comparisonRequests": 187,
+  "comparisonPlayerCoverage": 546,
+  "gameDate": "2026-05-25",
+  "exportBatch": "pl_roster_20260925_082335.csv",
+  "packageHash": "15d2d2a92a2976786c3bb11cd668c988ad763da5b096ad9427bef9bde94017ce",
+  "sourcePaths": [
+    "FC26_LiveStart_2026-05-25_PL_Data_2D/data/offline/pl_players_full_from_save.csv",
+    "FC26_LiveStart_2026-05-25_PL_Data_2D/data/runtime/pl_roster_20260925_082335.csv"
+  ],
+  "positionSourceRule": "Unknown FC numeric position codes remain uninterpreted; do not infer from PL/FPL or media mappings"
+}

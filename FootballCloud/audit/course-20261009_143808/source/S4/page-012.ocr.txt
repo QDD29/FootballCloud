@@ -1,0 +1,21 @@
+软 件 设 计 的 目 标 和 任 务
+尾 5 d 日 u IO(J 引 旧 丨 ） IW d 丨 e
+CS
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+到 软 件 设 计 的 输 出 点 （ 用 于 实 现 目 标 软 件 系 统 / 应 用 程 序 的 人 工 制 品 的 符 号 表 达 ）
+Software Design Output POints ： symbolic representation Of an artefact for implementation Of a
+targeted softwa re system/application.
+》 系 统 层 体 系 架 构 模 型 System-LeveI Architectural ModeI
+包 或 命 名 空 间 package or namespace
+子 系 统 Subsystem
+》 组 件 层 体 系 架 构 模 型 Component-Level ArchitecturaI M0deI
+展 现 Presentation -- 业 务 逻 辑 Business Logic -- 数 据 访 问 Data Access -- 接 ßlnterface --
+》 数 据 / 信 息 层 体 系 架 构 模 型 Data/lnformation-Level Architectural ModeI
+》 项 目 计 划 （ 实 施 ） PIan of P roj e ct (lmplementation)
+》 设 计 维 度 Design dimension
+质 量 quality
+安 全 security
+项 目 管 理 project management （ 操 作 operation, 头 现 implementation, 成 果 achievment, 业 务 价 值 business value ， 知
+识 空 间 knowledge spaces

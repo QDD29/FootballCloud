@@ -1,0 +1,14 @@
+业 务 服 务 案 例
+。 输 入 2 ： 业 务 对 象 （ 第 一 层 ）
+lnput # 2 ： Business objects (LeveI 1 ）
+Customer
+Product
+Business Object
+Order
+Supplier
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+Resource

@@ -1,0 +1,83 @@
+业 务 体 系 架 构
+Business Architecture
+CS
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+到 FEA 业 务 架 构 ：
+第 一 级 ： 4 类 业 务 域 （
+Business Areas)
+第 二 级 ： 39 类 业 务 线
+(Business Line)
+第 三 级 ：
+153 顶 服 务
+(Sub•function)
+rpo
+Govern
+Mechan
+ach
+Pur
+国 防 和 国 家 安 全
+国 土 安 全
+情 报 活 动
+执 法
+外 交 和 对 外 贸 易
+诉 讼 与 司 法
+0f 矫 正 活 动
+ent
+对 公 民 之 直 接 服 务
+知 识 创 造 及 管 理
+公 共 产 品 生 产 及 管 理
+监 管 和 监 督
+对 公 民 之 服 务
+教 育
+厶 匕
+rit
+卫 生 保 健
+交 通
+公 民 之 所 得 保 障
+交 付 模 式
+服 务 交 付 之 支 持
+一 般 性 政 府 事 务
+Enviro
+CommI
+环 境 管 理
+自 然 资 源
+灾 难 管 理
+社 区 和 社 会 服 务
+经 济 发 展
+就 业 管 理
+科 技 和 创 新
+usme S
+reas ）
+Line of
+ess （ 39 ）
+行 政 监 目
+公 共 事 务
+行 政 立 法
+Gove nmel
+0p rati01 规 划 和 资 源 分 配
+ement
+ons
+lopment
+LIPPO
+F Cti OI'>
+丨 供 应 链 管 理
+人 力 资 源 管 理
+urce Allocatior
+Management
+source Management
+「 llld 目 凵 引 lvlanagement
+政 府 资 源 管 理
+联 邦 财 政 扶 助
+征 信 和 保 险
+转 让 至 州 或 地 方 政 府
+Local Gov
+税 款 征 收
+内 部 风 险 管 理 和 风 险 降 低
+| nterna 丨 Risk Management &
+Mitigation
+行 政 管 理
+nent
+信 息 和 技 术 管 理
+Management

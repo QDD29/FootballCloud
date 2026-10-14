@@ -1,0 +1,18 @@
+多租户服务门户
+多租户服务门户，用户： User, Customer, BusinessWorker, ….
+Multi-Tenant 服务管理
+User:
+Customer:
+BusinessWorker (): 
+BusinessAdministrator:
+GovernmentWorker:
+GovernmentAdministrator:
+ITWorker:
+ITAdministrator: 
+门户Portal
+Header, Footer, ServicePortfolio, ContentNav, Workplace, …….
+门户构建者PortalBuilder:
+
+用户外观UserFacade:
+
+NOTES:

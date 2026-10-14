@@ -1,0 +1,50 @@
+[
+  {
+    "system_id": "REAL:PL:PLAYER:504296",
+    "name": "Coby Ebere",
+    "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_504296.webp",
+    "sha256": "db898066be206f541a303f3cd04de2c323313e83b9b3b38ded23553775407368",
+    "manifest_sha_matches": true,
+    "source_status": "verified_source_photo_binding",
+    "source_bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\root-sources\\ebere-dom.json",
+        "sha256": "d7ddce334ded5108ab2ec8592bcf028c6736dd2a9e6b23d5d71b5f121d767bef",
+        "method": "B independentlyreadactualsavedparentbrowserDOM textandimages",
+        "name": "Coby Ebere",
+        "exact_image": "https://images.gc.evertonfcservices.co.uk/fit-in/3200x3200/879ed5d0-5b45-11f0-b8f8-f78656522baf.webp"
+      }
+    ],
+    "visual_review": {
+      "method": "B actualindividualfulloriginalview_image 2026-10-09",
+      "notes": "Single seatedEvertonbluekit playercenter, generousuppermargin, completehairandneck, clearlargeface; Cobybraids/Batesbrownfringe distinctsubjects.",
+      "quality": "pass_original"
+    },
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "final_status": "verified_original_candidate"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:547801",
+    "name": "Callum Bates",
+    "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_547801.webp",
+    "sha256": "a45da2f7fb1489369e617d65f2706baeab4bc41a7898149925cde5e0048a2fea",
+    "manifest_sha_matches": true,
+    "source_status": "verified_source_photo_binding",
+    "source_bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\root-sources\\bates-dom.json",
+        "sha256": "7e08a239dae93f1c19e87ddaec8cd5d04f129129e95ee879c34f5b2883cb2d87",
+        "method": "B independentlyreadactualsavedparentbrowserDOM textandimages",
+        "name": "Callum Bates",
+        "exact_image": "https://images.gc.evertonfcservices.co.uk/fit-in/2400x2400/924dde60-60b1-11f0-b80d-8f2214280d22.webp"
+      }
+    ],
+    "visual_review": {
+      "method": "B actualindividualfulloriginalview_image 2026-10-09",
+      "notes": "Single seatedEvertonbluekit playercenter, generousuppermargin, completehairandneck, clearlargeface; Cobybraids/Batesbrownfringe distinctsubjects.",
+      "quality": "pass_original"
+    },
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "final_status": "verified_original_candidate"
+  }
+]

@@ -1,0 +1,16 @@
+课 程 内 容 安 排 （ 2 ）
+丸 1 彳 上 /
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+· 云 服 务 工 程 编 程 基 础 Java / c # 及 web 应 用 编 程 ： Java/J2EE 、 C#/. N et Framework 语 言 关 键 字 /
+变 量 类 型 与 赋 值 / 运 算 / 顺 序 结 构 / 选 择 结 构 / 循 环 结 构 刀 ava / c # 基 础 类 库 、 Java/C# 面 向 对 象
+编 程 基 础 / 类 / 对 象 / 实 例 / 继 承 / 封 装 / 异 常 处 理 、 we b Site/Web 应 用 基 础 、
+HTML/CSS/Javascript/JQuery/JSon 基 础 、 静 态 网 页 编 程 / 动 态 网 页 编 程 技 术 、 HTTP/HTTPS 结
+构 及 规 范 、 web 应 用 结 构 及 规 范 。
+· SOA 架 构 及 技 术 规 范 ： 创 建 新 一 代 、 可 信 、 安 全 SOA 服 务 技 术 与 方 法 ， 」 2EE 和 SOA 设 计 技
+术 与 规 范 ， WCF 与 SOA 服 务 组 件 设 计 技 术 与 规 范 ， J2EE/0SGl/Servlet/EJB SOA 组 件 设 计 与 方
+法 ， C#/.N et Framework/WCF SOA 组 件 设 计 与 方 法 ，
+J2EE/.Net Framework SOA Specification （
+包 括 ServIet/JSP 、 EJ B 、 WCF 、 JNDI/JDBC/JMS/JTA

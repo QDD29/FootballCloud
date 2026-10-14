@@ -1,0 +1,12 @@
+•SaaS 技术与方法：SaaS Portal 技术,  SaaS服务器基本概念和知识，IIS/TOMCAT/JBOSS等服务
+ 器工作原理，Header、Footer、Service Portifolio、Service NavBar、Service Workplace、
+ ….GUIs 实现方法，HTML/CSS/Javascript/JSP/Servlet等编程的技能与方法，SaaS GUIs工作原
+ 理与编程方法, SaaS 层 N-Tier、MVC设计及设施。
+•PaaS技术及方法：PaaS中间件服务器（IIS/TOMCAT/JBOSS等）概念、技术与方法，Web中
+ 间件容器，J2EE/.Net Framework中间件容器服务作为PaaS方法，PaaS 开发环境与平台（
+ MyEclipse/Visual Studio），PaaS 设计模式（MAVEN、ANT、J2EE模式、.Net Framework 模式
+ ），PaaS 工场，PaaS 组装线 IOC方法，PaaS 数据库资源池及配置。
+•云服务工程应用项目案例研究：云计算环境（SaaS、PaaS、IaaS）、 基于SOA体系结构及
+ 设计方法、绩效/技术/业务/服务组件/数据参考模型与结构规范、客户层体系结构与设计
+ 、SaaS Portal表示层体系结构与设计、PaaS 层体系结构与设计、资源访问层体系结构与设
+ 计。

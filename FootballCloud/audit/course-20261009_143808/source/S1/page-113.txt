@@ -1,0 +1,22 @@
+  在线路线 B：在 VS Code 中使用 Claude Code
+
+
+
+
+
+                                                            1  在扩展商店搜索 Claude Code 并
+                                                            安装。
+                                                            2  登录 Claude 订阅账号或
+                                                            Console/API 账户。
+                                                            3  课堂中使用 Plan 或 Manual 权
+                                                            限模式。
+                                                            4  命令行扩展练习可安装 Claude
+                                                            Code CLI。
+                                                            5  可用 claude --version 和
+                                                            claude doctor 检查环境。
+
+
+
+
+
+截图来源：Anthropic 官方 VS Code 文档。免费 Claude 网页账户不保证包含 Claude Code。

@@ -1,0 +1,31 @@
+基 于 架 构 的 T 解 决 方 案
+0 SOA 架 构 的 汗 解 决 方 案 汗 SOIution: Service Oriented Architecture
+Build Applications Effectively
+。 两 个 基 本 概 念
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+囗 服 务 services: 可 认 为 是 组 件 components 、 业 务 功 能 business functions, 或 者 web 服 务 web services
+/ 例 女 日 ： Create lnvoice
+Delete Account
+囗 编 排 Orchestration. 将 服 务 组 合 到 业 务 流 程 中 the combining of services into business processes
+/ 优 点 ： 快 速 构 建 和 集 成 一 无 需 软 件 编 码 / 开 发
+BuiId and integrate quickly 一 without software coding/development
+Application Stove Piping
+/ 轻 松 优 雅 地 处 理 错 误
+Flexible
+Architecture
+HandIe errors easily and elegantly
+0
+SOA
+SCOPE
+FLOW
+invoke
+receive
+etSS
+getRat
+ke
+select
+reVleW

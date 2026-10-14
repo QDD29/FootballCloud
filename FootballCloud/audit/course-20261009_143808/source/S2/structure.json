@@ -1,0 +1,29 @@
+﻿{
+    "sections":  1,
+    "inlineShapes":  0,
+    "pages":  4,
+    "tables":  1,
+    "stories":  [
+                    {
+                        "text":  "北京工业大学\r2026-2027学年第一学期\r计算机学院\r\r\r课程名称：\r\u0007云服务工程（Cloud Service Engineering） \r\u0007\r\u0007报告性质：\r\u0007□作业报告        ■实验报告\r\u0007\r\u0007学号：\r\u0007\r\u0007姓名：\r\u0007\r\u0007\r\u0007任课教师：\r\u0007林绍福\r\u0007课程性质：\r\u0007专业选修课\r\u0007\r\u0007学分：\r\u00072\r\u0007学时：\r\u000732\r\u0007\r\u0007班级：\r\u0007\r\r\u0007成绩：\r\u0007Lab #1 : pass\rLab #2 : pass\rLab #3 : pass\rLab #4 : pass\rLab #5 : pass\rLab #6 : pass\r\u0007\r\u0007小组成员：\r\u0007\r\u0007\r\u0007教师评语：\r\u00071 Lab performance : far above in the requirement: excellent   : \r2 Lab performance : above in the requirement: good         : \r3 Lab performance : average in the requirement: satisfactory  : \r4 Lab performance : below in the requirement: pass         :       \r5 Lab performance : far below in the requirement: poor \u0026 fail  : \rOverrate Score:\r\u0007\r\u0007\r2026年  月  日\r\r\rLab-1(报告题目): \r云计算平台（SaaS、PaaS、IaaS）和环境的\r搭建、配置与部署机制\r\r一、Lab Requirement (实验要求)\r本实验目的：实验和掌握云计算平台（SaaS、PaaS、IaaS）和环境的搭建、配置、与部署机制：能够利用物理/虚拟机作为IaaS服务器，进行PaaS中间件的安装、配置与部署，进一步部署SaaS服务器，要求学生能按理论教学要求，实现云服务工程开发与运行平台与环境；具体任务包括\r\r搭建基于物理/虚拟机集群IaaS 层环境与配置；\r搭建掌握J2EE PaaS 中间件环境；\r搭建掌握J2EE PaaS 集成开发环境与平台；\rSaaS 服务器上部署软件方法。\r\r\r评分标准： \r按实验 PPT_1 和老师在课堂上的演示，学生在完成每个实验项，成绩： 通过\r每个实验项目的每一项，按老师要求，完成实验结果，并把实验结果的截图进行拷贝，成绩： 优（90--99）\r     良 (80-89)\r     中 (70-79)\r     合格 (60-69)\r     未通过 (0-59)\r老师根据学生在实验中的表现，包括实验态度、团队协作、实验环节的表现，写出实验评语，根据每一个实验的具体内容，进行打分。  \r\r二、Lab Requirement Details (实验项目)\r1．搭建基于物理/虚拟机集群IaaS 层环境与配置；\r1.1 安装并打开PowerDesigner。\r\r双击打开PowerDesigner.exe文件，进行PowerDesigner的安装\r\r安装结束时，点击Finish\r\r打开PowerDesigner工具，进入到初始界面\r1.2 使用PowerDesigner 进行 IaaS 服务器集群建模，绘制智慧XX云服务工程应用场景图。\r要求：\r基础设层（高性能服务器+高速通讯网络+大规模的存储设备+动态分配技术）\r虚拟化技术层\r云计算平台层（IaaS+PaaS+SaaS）\rXXX云服务环境层（云服务组件集合+云服务接口）\r因特网\r用户（服务对象/客户+服务提供者/业务人员+服务监管者/管理机构人员+服务接口开发人员）\r以上为基本要求，同学可根据课上的学习和网络查找资料的方式继续细化完善SaaS、PaaS、IaaS层的结构。\r\r智慧XXX云服务工程应用场景图\r1.3 产生 IaaS 服务器集群:\r要求：\r按需提供 70 台 IaaS 服务器，每台服务器配置如下：\rIntel i5 3.2GHz (3.2*2^10*2^10 次运算)\rMemory 4G\r100G Storage\rIpv4 Ipv6 网络\rWindow OS\r防火墙（反入侵+防病毒）\r安全机房  \r70台服务器通过网络节点进行互联互通。\r以上为基本要求，同学可根据课上的学习和网络查找资料的方式绘制服务器集群的分布式计算和存储逻辑。\r运行结果\r\rIaaS 服务器-N计算资源 （N=1， 2， …. 70）\r\rIaaS 服务器-N 防病毒、防火墙安全机制\r\rIaaS 服务器-N IPV4 网络通讯能力\r\rIaaS 服务器集群（70台实体/虚拟服务器）的服务模式\r\r2．搭建掌握J2EE PaaS 中间件环境（可选Visual Studio 2012 WCF开发环境）;\r2.1 基于PaaS 模式 使用 PowerDesigner 基础软件的软件服务分析和设计环境\r要求：\rPaaS服务模式环境要求如下：\r基础设施（硬件+操作系统+网络配置等）\r运行时环境（.Net Frameword 或 J2EE Middleare）\r软件开发平台（MyEclipse 或 Visual Studio）\r中间件（IIS+J2EE Web Middleware等）\r以上为基本要求，同学可根据课上的学习和网络查找资料的方式细化运行时环境和中间件部分。\r\r基于PaaS 模式分析设计环境\r\r2.2 基于 Visual Studio WCF 面向服务开发环境（与2.3小节二选一）\r基于PaaS 模式 Visual Studio WCF 开发环境\r2.3 基于 PaaS 模式 MyEclipse面向服务开发环境（与2.2小节二选一）\r\rMyEclipse安装成功界面截图\r\rMaven 界面截图\r\rStartup and Shutdown 页面配置截图\r2.4 基于 PaaS 模式MySQL数据库存储环境\r\r数据库连接页面配置图\r\r数据库详情页面图\r\r3．搭建掌握J2EE PaaS 集成开发环境与平台（可选Visual Studio WCF开发环境）;\r要求：\r展示Tomcat和WildFly中间件的运行时主界面\r以上为基本要求，同学可根据课上的学习和网络查找资料的方式配置安装Visual Studio的集成开发环境。\r3．1 基于PaaS 模式SaaS 门户开发环境与平台\r\rTomcat 界面（127.0.0.1:8080 或 127.0.0.1:8088）\r3.2 基于PaaS 模式智慧医疗核心业务内核开发环境与平台\r\rWildFly界面（127.0.0.1:8080）\r3.3 基于PaaS模式 Visual Studio SaaS 门户开发环境（可选）\r\r3.4 基于 PaaS 智慧XXX核心业务内核开发环境与平台（可选）\r\r4. SaaS 服务器上部署软件方法\r\r4.1 基于 SaaS 模式 TOMCAT 中间件服务器\r\r\rMyEclipse的Server Runtime Environments配置Tomcat界面\r\r使用MyEclipse打开Tomcat，Console 控制台截图\r\rTomcat 界面（127.0.0.1:8080 或 127.0.0.1:8088）\r4.2 基于 SaaS 模式 JBOSS  中间件服务器\r\rMyEclipse的Server Runtime Environments配置WildFly界面\r\r使用MyEclipse打开WildFly，Console 控制台截图\r\rWildFly界面（127.0.0.1:8080）\r",
+                        "type":  1
+                    },
+                    {
+                        "text":  "\u0003\r",
+                        "type":  12
+                    },
+                    {
+                        "text":  "\u0004\r",
+                        "type":  13
+                    },
+                    {
+                        "text":  "\u0003\r",
+                        "type":  15
+                    },
+                    {
+                        "text":  "\u0004\r",
+                        "type":  16
+                    }
+                ],
+    "shapes":  0
+}

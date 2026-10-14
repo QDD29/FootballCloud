@@ -1,0 +1,3 @@
+Browser tab: 1, Title: "绿茵云 Football Cloud · 英超数据与球员", URL: "http://127.0.0.1:8088/football-portal/#home".
+There has been no change in the accessibility tree.
+The focused UI element is 0 AXWebArea 绿茵云 Football Cloud · 英超数据与球员, URL: 127.0.0.1:8088/football-portal/#home

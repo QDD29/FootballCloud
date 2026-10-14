@@ -1,0 +1,29 @@
+软件建模流程
+软件建模基本步骤
+分析思考框架设计概要设计（信息组织） 详细设计集成验证原型构造与测试评估与改进
+
+
+OO/UML建模流程
+客户描述需求，分析人员从用户描述中获取用例。
+分析人员从用例图中得出概念模型，并分析出活动图、顺序图、状态图
+设计人员从顺序图中设计出类图，以及边界。
+程序人员编程实现。
+
+
+OOA    ——    OOD    ——     OOP
+1.Use-Case Diagram
+2. sequence diagram
+3. Collaboration/ Communication diagram
+4.Class Diagram
+5.Package Diagram
+6.State Diagrams
+7.Delpoyment Diagram
+UML??
+
+*图片引自互联网
+
+NOTES:
+
+1、UML 教程_w3cschool
+https://www.w3cschool.cn/uml_tutorial/uml_tutorial-19ew28y7.html
+2、

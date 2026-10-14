@@ -1,0 +1,20 @@
+教 学 目 标
+Learmng C)DJeCtlVeS
+． 描 述 软 件 体 系 架 构 的 基 本 技 术
+Describe the Fundamental Technique Framework of SA
+· 研 讨 业 务 建 模 的 方 法 和 过 程
+Discuss the Approaches & Procedures tO Business ModeIing
+． 技 术 参 考 架 构 和 业 务 参 考 架 构 的 需 求 分 析 和 设 计 实 践
+Practices on Requirement Acquisition, Design 0f T RA and P RA
+． 描 述 软 件 体 系 架 构 的 表 示 原 则
+Describe the Representation Principle Of S0ftware Architecture
+． 描 述 多 层 机 制 下 不 同 类 型 的 软 件 体 系 架 构
+Describe the Different Types 0f SA at Multi-LeveI Mechanism
+． 软 件 体 系 架 构 建 模 的 方 法 论
+Meth0d010gy, Approaches on M0deIing SA
+． 描 述 软 件 体 系 架 构 的 CRC 方 法
+Describe the CRC Approach for SA
+CS
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY

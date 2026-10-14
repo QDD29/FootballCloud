@@ -1,0 +1,16 @@
+服务端点（EndPoint）
+服务端点ABC
+A(Address)：物理地址，逻辑地址
+B(Binding)
+C(Contract)
+
+
+
+
+
+
+
+地址（Address）
+契约（Contract）
+绑定（Binding）
+NOTES:

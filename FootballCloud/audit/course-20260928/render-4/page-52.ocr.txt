@@ -1,0 +1,13 @@
+0
+Paas 层 应 用
+到 网 络 通 讯 与 服 务 ：
+到 业 务 模 型 服 务 ：
+/ 多 租 户 管 理 服 务
+/ 多 组 织 管 理 服 务
+/ E 一 组 织 管 理 服 务
+/ E 一 流 程 管 理 服 务
+/ E- 口
+产 口 口 吕 理 服 务
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY

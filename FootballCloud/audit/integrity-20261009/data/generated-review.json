@@ -1,0 +1,151 @@
+{
+  "observedUtc": "2026-10-09T06:09:45.505250+00:00",
+  "count": 2,
+  "photographicRecords": 0,
+  "aiDerivedRecords": 2,
+  "entries": [
+    {
+      "observedUtc": "2026-10-09T05:42:17.312972+00:00",
+      "system_id": "REAL:PL:PLAYER:517179",
+      "name": "Alfie Pond",
+      "status": "approved_as_explicitly_labelled_ai_derivative",
+      "mediaKind": "AI_DERIVED",
+      "countAsRealPhotography": false,
+      "referenceIdentity": {
+        "status": "confirmed",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_517179.jpg",
+        "sha256": "2528091866d1e6662d48c84b77c554ce021da7c9faa0e498dfe431634b598185",
+        "visuallyOpened": true,
+        "sourcePage": "https://crewe.nub.news/news/local-sport/crewe-complete-first-2026-signing-as-another-defender-departs-284058",
+        "sourceImageUrl": "https://nub.news/api/image/719883/article.jpeg",
+        "independentWebObservation": {
+          "method": "Reviewer web.open article and click its observed lead-image25",
+          "articleTitle": "Crewe complete first 2026 signing as another defender departs",
+          "date": "2026-01-05",
+          "publisher": "Crewe Nub News",
+          "author": "Ryan Parker",
+          "facts": "Lead-photo caption explicitly identifies Alfie Pond, age21 centre-back, Wolves loan to Crewe, credit Crewe Alex. This is named public press photography. Article body corroborates Wolves/Exeter/Stockport history.",
+          "imageClickResult": "Exact nub.news/api/image/719883/article.jpeg target returned with Cache miss; original image was separately opened locally, no successful web pixel fetch claimed."
+        },
+        "sourceLimitation": "Reference source cuts highest hair at top; not approved as a complete photographic head portrait."
+      },
+      "generatedVisualReview": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\imagegen\\alfie-pond-generated-final.png",
+        "sha256": "4a29a275ed0f650f191e350f011dd3c8173f80918a2309619bafd40c137f55fc",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visuallyOpened": true,
+        "transparentBackground": true,
+        "alphaBoundingBox": [
+          0,
+          39,
+          1226,
+          1254
+        ],
+        "quality": "Full visible reconstructed crown, both ears, complete neck and blue/yellow collar, clear face and upper canvas margin. No second subject or text. Adequate head-and-neck display candidate.",
+        "likeness": "Side-by-side manual review finds broadly similar eye region, nose, smile, ears, facial proportions, light-brown swept hair and collar to verified reference. It is a visual similarity assessment, not biometric verification or a guarantee of unchanged facial pixels.",
+        "reconstruction": "Top-of-hair contour and sharpened detail are AI-derived; source does not prove reconstructed strands or facial texture as photographed reality.",
+        "minorArtifact": "Small thin color/alpha fringe at bottom shirt edge is visible in full1254px output; outside head/neck and low impact in intended portrait framing."
+      },
+      "generatedEvidence": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\imagegen\\alfie-pond-generation-evidence.json",
+        "sha256": "a301278d803893ca0545579e326827ab663ff66b56f4182a2c02570d826fea1a",
+        "tool": "image_gen.imagegen",
+        "authorization": "User explicitly authorized realistic generated head portraits based on verified real reference photographs when suitable real portraits cannot be found."
+      },
+      "integratedDisplayCopy": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\media-integration\\display-copies\\real-p517179.png",
+        "sha256": "4a29a275ed0f650f191e350f011dd3c8173f80918a2309619bafd40c137f55fc",
+        "visuallyOpened": true,
+        "rectangularCropReview": "Complete reconstructed head and neck remain visible; keep top/side external space before circular masking.",
+        "finalCircularRenderReviewed": false
+      },
+      "labelling": {
+        "codePath": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\webapp\\assets\\media.js",
+        "codeSha256": "6f6d27bf8a7509d2615bb0991fd9f1bfb818c70461d59f0baa572dd48017dabe",
+        "observed": "AI_DERIVED conditional adds AI-assisted reference-photo description to alt, title and data-fc-media-provenance; no photographic-authenticity claim.",
+        "creditsPageReview": "Parent pending integration/deployment; not independently reviewed in live UI."
+      },
+      "businessIdentityMergeAllowed": false,
+      "sourceGroupingChangeAllowed": false,
+      "limitations": [
+        "Reference identity confirmed separately from generated likeness/quality.",
+        "AI-generated image does not establish player identity, current club, historical affiliation or source dataset links.",
+        "AI-generated record must remain separately counted and clearly labelled."
+      ]
+    },
+    {
+      "observedUtc": "2026-10-09T06:09:45.462552+00:00",
+      "system_id": "REAL:PL:PLAYER:491460",
+      "name": "Alfie Brooks",
+      "status": "approved_as_explicitly_labelled_ai_derivative",
+      "mediaKind": "AI_DERIVED",
+      "countAsRealPhotography": false,
+      "referenceIdentity": {
+        "status": "confirmed",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_491460.png",
+        "sha256": "5d4162881180c4848c7661745153e8a19bad3d9ad8c9a6155f392b0655c4320f",
+        "visuallyOpened": true,
+        "subject": "Only GREEN goalkeeper on RIGHT half; white-shirt personLEFT is defender Freddie Cook and excluded.",
+        "sourcePage": "https://telfordunited.com/news/2025/08/08/welcome-freddie-and-alfie",
+        "sourceImageUrl": "https://storage.googleapis.com/touchline-uploads/afctelfordunited/clubMedia/Freddie-and-Alfie.png",
+        "retainedEvidence": [
+          "Official cachedPL491460 exactdata-player-id/nameAlfieBrooks/WolverhamptonU21Goalkeeper.",
+          "OfficialTelford8Aug2025 names21yearold goalkeeper AlfieBrooks fromWestBrom/Birmingham/Stoke; rightgreenkeeper inFreddie/Alfiecomposite, leftpersondefenderFreddieCook.",
+          "ActualwebSoccerbase182214 DOB2003-10-15 England, TelfordAugust2025->WolvesU21September2025; actualwebOptaAnalyst13372fullnameAlfieJoeBrooks sameDOBWolves corroborates clubs andage. ProviderIDs remain distinctPL491460; no numericguesscrosssource."
+        ],
+        "officialPlEvidence": {
+          "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-491460.html",
+          "sha256": "6931a552b967ec0a264d29587b2b8fc2b9d646579dc5ad0b7659d7951be93b7a",
+          "finding": "Exact PL491460 name Alfie Brooks; separate provider/source IDs not merged. Source collectors corroborate DOB2003-10-15/goalkeeper history Telford then Wolves using named profiles."
+        },
+        "identityLimitation": "Reference head is relatively small action face; evidence establishes person, not detail of new synthetic texture."
+      },
+      "generatedVisualReview": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\imagegen\\alfie-brooks-generated-final.png",
+        "sha256": "97806b8e4f131a1e3072131d76364fbc744448c6c536901f78c84ad3cc36cf33",
+        "size": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "visuallyOpened": true,
+        "alphaBoundingBox": [
+          0,
+          29,
+          1234,
+          1254
+        ],
+        "quality": "Entire reconstructed curly brown crown, visible ears, complete neck and green collar; clear face, no second player/text. Actual upper margin approximately5 percent rather than prompt-requested12 percent; current rectangular framing retains full hair.",
+        "likeness": "Side-by-side manual inspection broadly matches right green goalkeeper reference in curly hair, brow/eye region, nose/jaw, skin tone and serious slight three-quarter expression. Generated high-resolution face texture and expanded crown are inferred, not original captured photography or biometric verification.",
+        "minorArtifact": "Thin green/yellow alpha fringe near some hair/shirt edges; small at avatar scale, outside core facial features."
+      },
+      "generatedEvidence": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\imagegen\\alfie-brooks-generation-evidence.json",
+        "sha256": "3103f82f9101908407b89ebd2eb415cdee965c17998f0bfe354febc93e11d00e",
+        "tool": "image_gen.imagegen",
+        "authorization": "User authorized realistic generated head portraits based on verified real references when suitable originals unavailable"
+      },
+      "integratedDisplayCopy": {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\media-integration\\display-copies\\real-p491460.png",
+        "sha256": "97806b8e4f131a1e3072131d76364fbc744448c6c536901f78c84ad3cc36cf33",
+        "visuallyOpened": true,
+        "rectangularCropReview": "Full reconstructed head and neck remain visible; final circular mask must preserve hair width and top margin.",
+        "finalCircularRenderReviewed": false
+      },
+      "labelling": {
+        "mediaKind": "AI_DERIVED",
+        "codePath": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\webapp\\assets\\media.js",
+        "codeSha256": "6f6d27bf8a7509d2615bb0991fd9f1bfb818c70461d59f0baa572dd48017dabe",
+        "observed": "Actual source conditional appends AI-assisted-reference description to image alt/title and data-fc-media-provenance; staged record explicitly AI_DERIVED.",
+        "creditsLivePageReview": false
+      },
+      "businessIdentityMergeAllowed": false,
+      "sourceGroupingChangeAllowed": false
+    }
+  ],
+  "limitation": "Independent reference identity confirmation and approximate generated likeness/quality reviews are separate. Final live circular rendering and credits page pending deployment review."
+}

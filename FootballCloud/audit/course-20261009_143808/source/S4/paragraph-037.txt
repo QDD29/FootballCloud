@@ -1,0 +1,53 @@
+常用的软件建模工具
+常用的软件建模工具：Rational Rose，Power Designer，Visio，ERWin，BPWin，ORACLE Designer/2000
+
+
+建模工具
+产品公司
+适用范围
+建模方法学
+建模内容
+主要特点
+Rose
+IBM (Rational)
+需求分析，详细设计，软件框架生成(C++，Java， ANSI SQL，Oracle)
+一体化建模语言UML
+object ciagram，class diagram，deploy diagram，state diagram，collaboration diagram，activity diagram，use-case diagram，sequence diagram
+源于支持UML建模，后来扩展支持数据库建模，一站式分析设计
+Power Designer
+SAP Sybase
+总体设计，详细设计，软件框架生成(C++，Java，VB，C#，ANSI SQL，Oracle，Sybase，SQL Anywhere)
+一体化建模语言UML，功能建模方法：数据流图，信息建模方法：E-R图
+数据库建模(数据流图)，面向对象建模，业务逻辑建模及需求分析建模
+源于支持数据库建模，后来扩展支持UML建模；一站式分析设计
+Visio 2000
+Microsoft
+总体设计，详细设计，软件框架生成(VB，VC++，C#，MS SQL)
+
+
+
+源于画图工具，后来扩展支持软件分析设计到代码生成
+ERWin
+CA
+详细设计，软件框架生成(C++，Java，Delphi，VB，ANSI SQL，Oracle，Sybase，DB2，MS SQL，SQL Anywhere，Informix，Ingress，Rdb，Progress) 
+信息建模方法：IDEF1x(E-R图的代表作)
+IDEF1x图
+
+BPWin
+CA
+总体设计
+功能建模方法：IDEF0(数据流图的代表作) 
+node tree，IDEF0图
+
+ORACLE Designer/2000
+ORACLE
+总体设计，详细设计，软件框架生成(ANSI SQL，Oracle)
+功能建模方法：数据流图，信息建模方法：E-R图。
+数据流图
+
+NOTES:
+参考文献：
+1、几种常用建模工具核心对比 - 篱笆博客 - 博客园 (cnblogs.com)
+2、常用建模工具比较浅析.doc-全文可读 (book118.com)
+3、常见UML和建模工具比较 (360doc.com)
+4、

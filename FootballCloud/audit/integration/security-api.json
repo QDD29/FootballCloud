@@ -1,0 +1,161 @@
+{
+  "startedAt": "2026-09-25T09:53:43.766030+00:00",
+  "baseUrl": "http://127.0.0.1:8098/football-portal/api/v1",
+  "cases": [
+    {
+      "name": "isolated acceptance API and admin login",
+      "status": "PASS",
+      "detail": {
+        "releaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232",
+        "adminRole": "ADMIN"
+      }
+    },
+    {
+      "name": "initial password change revokes prior session",
+      "status": "PASS",
+      "detail": {
+        "qaUsers": 3,
+        "roles": [
+          "USER",
+          "USER",
+          "USER"
+        ]
+      }
+    },
+    {
+      "name": "mismatched Origin blocks authenticated write",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 403,
+        "errorCode": "FORBIDDEN"
+      }
+    },
+    {
+      "name": "missing CSRF blocks cookie write",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 403,
+        "errorCode": "FORBIDDEN"
+      }
+    },
+    {
+      "name": "body actor and role cannot elevate USER",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 403,
+        "errorCode": "FORBIDDEN"
+      }
+    },
+    {
+      "name": "JSON null body rejected",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "errorCode": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "JSON array body rejected",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "errorCode": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "JSON duplicate field rejected",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "errorCode": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "concurrent same-user favorite is one row",
+      "status": "PASS",
+      "detail": {
+        "concurrentRequests": 4,
+        "distinctReturnedIds": 1,
+        "persistedRows": 1
+      }
+    },
+    {
+      "name": "lineup stale expectedVersion rejected",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "errorCode": "VERSION_CONFLICT"
+      }
+    },
+    {
+      "name": "lineup duplicate starter slot rejected",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "errorCode": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "workspace revocation blocks lineup GET PUT copy",
+      "status": "PASS",
+      "detail": {
+        "membershipActive": false,
+        "detailWriteCopyHttpStatuses": [
+          403,
+          403,
+          403
+        ]
+      }
+    },
+    {
+      "name": "revoked workspace lineup filtered from list",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "revokedLineupHidden": true
+      }
+    },
+    {
+      "name": "disabled account immediately loses session and login",
+      "status": "PASS",
+      "detail": {
+        "oldSession": 401,
+        "newLogin": 401
+      }
+    },
+    {
+      "name": "old SIM lineup retained with out-of-club warning",
+      "status": "PASS",
+      "detail": {
+        "scenarioId": "scenario-430959c7-5044-4d6c-bf52-303b17976281",
+        "lineupId": "lineup-6d3ab1ec-8eb3-4654-8eca-09f3672bfe1a",
+        "transferredPlayerId": "sim-player-f248d900-2b70-4b14-8f76-f6770ec5c1a2",
+        "retainedSlots": 11,
+        "warnings": 1
+      }
+    }
+  ],
+  "qa": {
+    "owner": {
+      "username": "qa_owner_1790330024_2b9a67",
+      "userId": "usr-02b3b8a3-2d95-4232-a642-0388d1dccef5",
+      "workspaceId": "ws-usr-02b3b8a3-2d95-4232-a642-0388d1dccef5"
+    },
+    "member": {
+      "username": "qa_member_1790330024_2b9a67",
+      "userId": "usr-c73d9931-0fcf-4bb5-9110-c02876e274a8",
+      "workspaceId": "ws-usr-c73d9931-0fcf-4bb5-9110-c02876e274a8"
+    },
+    "disabled": {
+      "username": "qa_disabled_1790330024_2b9a67",
+      "userId": "usr-4b2d07ae-a915-4ecf-91ac-a3b74dbf7c7e",
+      "workspaceId": "ws-usr-4b2d07ae-a915-4ecf-91ac-a3b74dbf7c7e"
+    },
+    "ownerLineupId": "lineup-5b0027cd-cee6-4548-a299-8a1d5d626448",
+    "memberLineupId": "lineup-f86515c1-e69d-4682-80ac-a5c1fa2f7414",
+    "scenarioId": "scenario-430959c7-5044-4d6c-bf52-303b17976281",
+    "simLineupId": "lineup-6d3ab1ec-8eb3-4654-8eca-09f3672bfe1a"
+  },
+  "finishedAt": "2026-09-25T09:53:51.857055+00:00",
+  "result": "PASS"
+}

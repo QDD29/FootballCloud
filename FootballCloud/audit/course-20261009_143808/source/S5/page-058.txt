@@ -1,0 +1,11 @@
+    SOA的定义
+    Defining SOA
+
+
+n SOA是一种遵循面向服务原则的技术体系结构。当通过Web服务技术平台实现时，
+  SOA就可以在企业的整个业务流程和自动化领域中支持和促进这些原则。
+p SOA is a form of technology architecture that adheres to the principles of service-
+  orientation. When realized through the Web services technology platform, SOA
+  establishes the potential to support and promote these principles throughout the
+  business process and  automation domains of an enterprise.
+---By Thomas Erl

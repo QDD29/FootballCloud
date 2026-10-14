@@ -1,0 +1,30 @@
+飞 彳 计 算 机 学 院
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+1
+f 吏 用 PowerDesigner 进 行 laas 服 务 器 集 群 建 模
+绘 制 “ 智 慧 医 疗 云 服 务 工 程 应 用 场 景 图 "
+PowerDesigner [EAM 总 体 0 智 慧 医 疗 云 服 务 工 程 应 用 场 置
+File Ed1t Vie••u Model SymbOl Report R 叩 0 姒 0 《 y TOOIS WindOW Help
+智 慧 医 疗 云 腦 务 工 应 用 场 景 图
+CS
+^ Standard
+臼 0 面 向 云 服 务 工 程 鞴 决 方 案 ·
+， 智 医 0 云 务 工 程 0 用 景 图
+白 」 A e Areas
+囗 〔 ld•b Harci*are 匿 tt
+匚 分 韦 式 到
+囗 还 拟 化 损 幸
+17 、 在 两 个 组 件 、 间 拉 一 条 一 、
+即 可 生 成 组 件 之 冂 连 接
+LqCdl t0 盯
+Architecture A 「 ea •Area 2'
+16 、 单 击 选 择 Link 图 标
+拟 化 幸
+C10 》 卜 № d ] n 佞 t 鬥 跹 t 0
+分 市 賁 存 儲 年 统
+^ Te 〔 № 地 《 y lnfrastructul
+匚 0 酽 0
+旨 Symbols
+v 闻 n m № 卜

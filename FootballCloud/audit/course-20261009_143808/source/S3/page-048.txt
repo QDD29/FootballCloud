@@ -1,0 +1,12 @@
+• 林绍福：云服务工程及实践（讲义），2021-2025
+• 张建：云服务工程及实践（讲义），2020
+• Mike Rosen,Boris Lublinsky etc., Applied SOA Service-Oriented Architecture and Design
+  Strategies, Wiley Publishing, Inc., 2008
+• Thomas Erl, Andre Tost, etc., SOA with Java-Realizing Service-Orientation with Java
+  Technologies,Pretice Hall Publishing,2014
+• Michael J. Kavis, Architecting The Cloud-Design Decision For Cloud Computing Service
+  Models(SaaS,PaaS,IaaS), John Wiley & Sons, Inc, Hoboken, New Jersey, 2014
+• Pethuru Raj Cheliah, Torsten Winterberg, etc.,Next Generation SOA - Real-World Guide
+  to Modern Service-Oriented Computing, Prentice Hall Publising, 2014
+• David Chou, John deVadoss, Thomas Erl,etc., SOA With .Net and Windows Azure-
+  Realizing Service-Orientation with the Microsoft Platform,PRENTICE HALL,2014

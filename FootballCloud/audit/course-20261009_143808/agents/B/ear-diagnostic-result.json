@@ -1,0 +1,21 @@
+{
+  "finished": "2026-10-09T14:50:27.8221995+08:00",
+  "started": "2026-10-09T14:50:06.3511495+08:00",
+  "command": "D:\\大学\\移动软件开发\\SoftwareDeveloping\\apache-maven-3.9.16\\bin\\mvn.cmd",
+  "check": "ear-diagnostic",
+  "exitCode": 0,
+  "arguments": [
+    "-f",
+    "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\isolated-src\\pom.xml",
+    "-Dmaven.repo.local=D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\m2-cache",
+    "-B",
+    "-ntp",
+    "-o",
+    "-e",
+    "-pl",
+    "football-paas",
+    "-am",
+    "package",
+    "-DskipTests"
+  ]
+}

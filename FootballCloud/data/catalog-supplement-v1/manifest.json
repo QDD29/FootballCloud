@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "CatalogSupplementV1",
+  "packageVersion": "2025-26-official-minimum-1",
+  "scope": {
+    "season": "2025/26",
+    "competitions": [
+      "LALIGA EA SPORTS",
+      "Bundesliga"
+    ],
+    "minimumTeamsPerCompetition": 2,
+    "minimumPlayersPerTeam": 5
+  },
+  "observedAt": "2026-09-25T08:17:02Z",
+  "idPolicy": "Package-scoped local identifiers; no cross-provider identity assertion",
+  "coverage": {
+    "competitions": 2,
+    "seasons": 2,
+    "teams": 4,
+    "players": 20,
+    "memberships": 20,
+    "status": "PARTIAL",
+    "basis": "One historical league match plus dated club season/squad evidence per team"
+  },
+  "missing": [
+    "Full league rosters",
+    "Contract validity dates",
+    "Fixtures beyond cited matches",
+    "Standings",
+    "Match statistics",
+    "Game attributes",
+    "Media assets",
+    "Commercial/publication rights review"
+  ],
+  "rightsStatus": "UNVERIFIED; minimal factual extraction only; review before public distribution",
+  "files": {
+    "competitions.csv": {
+      "sha256": "194870f2985ea874ffbfc2bae4ebebc2f4959d9a86dd55060c978ca58b93b3d7",
+      "records": 2
+    },
+    "seasons.csv": {
+      "sha256": "f5052048fc97555e4e17a9b124d099b4948c978e2e8d2b2c7a6b1db4fa20f461",
+      "records": 2
+    },
+    "teams.csv": {
+      "sha256": "338b7c001f159fb07676a114fec0fff0588c1828200030fbe0a99516eb8b24c1",
+      "records": 4
+    },
+    "players.csv": {
+      "sha256": "9cc519c590fb0bfaea265f60bef7cb83c7876bda544135158b943aab8690d12f",
+      "records": 20
+    },
+    "memberships.csv": {
+      "sha256": "78c1ea69cceffcf978fcc90543a672ffcd69d4425f0b3acb17795b8e2ea09127",
+      "records": 20
+    },
+    "sources.csv": {
+      "sha256": "04f93e647f08f93b0d59920d43cde12816e878c1e6cc71922d046e8b219d16a2",
+      "records": 6
+    }
+  }
+}

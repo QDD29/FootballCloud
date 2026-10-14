@@ -1,0 +1,37 @@
+[
+  {
+    "sha256": "194870F2985EA874FFBFC2BAE4EBEBC2F4959D9A86DD55060C978CA58B93B3D7",
+    "size": 141,
+    "path": "D:\\云服务工程项目\\FootballCloud\\data\\catalog-supplement-v1\\competitions.csv"
+  },
+  {
+    "sha256": "E5258880AB807D0F9EDD0B67F45D8AA5AD52BC8FD46BDAE3237A88B6F6C8A20A",
+    "size": 1858,
+    "path": "D:\\云服务工程项目\\FootballCloud\\data\\catalog-supplement-v1\\manifest.json"
+  },
+  {
+    "sha256": "78C1EA69CCEFFCF978FCC90543A672FFCD69D4425F0B3ACB17795B8E2EA09127",
+    "size": 3020,
+    "path": "D:\\云服务工程项目\\FootballCloud\\data\\catalog-supplement-v1\\memberships.csv"
+  },
+  {
+    "sha256": "9CC519C590FB0BFAEA265F60BEF7CB83C7876BDA544135158B943AAB8690D12F",
+    "size": 1417,
+    "path": "D:\\云服务工程项目\\FootballCloud\\data\\catalog-supplement-v1\\players.csv"
+  },
+  {
+    "sha256": "F5052048FC97555E4E17A9B124D099B4948C978E2E8D2B2C7A6B1DB4FA20F461",
+    "size": 150,
+    "path": "D:\\云服务工程项目\\FootballCloud\\data\\catalog-supplement-v1\\seasons.csv"
+  },
+  {
+    "sha256": "04F93E647F08F93B0D59920D43CDE12816E878C1E6CC71922D046E8B219D16A2",
+    "size": 1991,
+    "path": "D:\\云服务工程项目\\FootballCloud\\data\\catalog-supplement-v1\\sources.csv"
+  },
+  {
+    "sha256": "338B7C001F159FB07676A114FEC0FFF0588C1828200030FBE0A99516EB8B24C1",
+    "size": 332,
+    "path": "D:\\云服务工程项目\\FootballCloud\\data\\catalog-supplement-v1\\teams.csv"
+  }
+]

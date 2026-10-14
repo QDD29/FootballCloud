@@ -1,0 +1,44 @@
+BPEL 协 议 栈 及 要 素 结 构
+。 BPE L 在 web 服 务 标 准 协 议 栈 中 的 位 置
+0 ^ 引 S
+WS-BPEL in the WS-* Stack
+。 BPEL 语 言 要 素 组 成 结 构
+Variables
+、 凵
+WS-BPEL
+WSDL, POlicy, UDDI, lnspection
+ReliabIe
+Security
+Messaging
+SOAP (Logical Messaging)
+XML ， Encoding
+Transactions
+Coordi
+Other protocols
+Other services
+Business
+processes
+Description
+Qual ity
+0
+Service
+Transport
+and
+Encodi ng
+Basic
+Activities
+Stru ctured
+Activities
+0
+0
+Properti es
+Correlation Sets
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+Partner
+Links
+Handlers
+囗 亠 - 灬 ”

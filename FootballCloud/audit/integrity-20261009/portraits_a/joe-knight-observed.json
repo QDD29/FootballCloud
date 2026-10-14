@@ -1,0 +1,16 @@
+{
+  "system_id": "REAL:PL:PLAYER:567121",
+  "method": "Actualwebread and picturelinkobserved viaweb; normal publicdownload urllib then actualview_image by A",
+  "profile_url": "https://www.suttonunited.net/player/joe-knight/",
+  "image_url": "https://cdn.suttonunited.net/wp-content/uploads/2026/09/11201221/Joe-Knight-240x300.webp",
+  "identity_evidence": [
+    "OfficialSuttonactualwebprofiletitle/altJoeKnight andpublishedURL samefilename; academyBrighton->Stevenage->Suttonchain."
+  ],
+  "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_567121.webp",
+  "sha256": "4f16dc92cd7b4356ddf876be808c15e359cb04e623b0e2bde36572d6d5279081",
+  "visual_review": "Aactualview_image official240x300Suttonstandardportrait: completehairtop/ears/chin/neck; singlecorrespondingpersonwearingSutton19loanfromStevenage explicitlywritten; face~90px, limitednativebutclear.",
+  "title": "Joe Knight - Sutton United Football Club",
+  "image_alt": "Joe Knight",
+  "published_image_link": "https://cdn.suttonunited.net/wp-content/uploads/2026/09/11201221/Joe-Knight-240x300.webp",
+  "body": "Brightonacademy->Stevenage->Suttonloan8September2026; officialcurrentnamedprofile."
+}

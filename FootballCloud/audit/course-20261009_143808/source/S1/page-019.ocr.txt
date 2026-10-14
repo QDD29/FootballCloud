@@ -1,0 +1,18 @@
+Paas 服 务 器 集 群
+基 础 软 件 服 务 池 ， 提 供 基 础 软 件 服 务 ， 包 括
+0 PaaS 层 ：
+/ 各 种 基 础 性 的 中 间 件 服 务 器 服 务 ： web 服 务 中 间 件 服 务 ： TOMCAT9. 0 ，
+Wildfly10. 0 (JBOSS) ， WebIogic （ 可 选 ） ， ． Net Framework （ 可 选 ） ，
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+MAVEN ， ANT ，
+GIT ，
+/ 开 发 环 境 与 平 台 服 务 ：
+JDKI. 8 ， MyEcIipse 2017 ， Visual Studio 2013 / 2015 / 2017 / 2019 （ 可 选
+/ 数 据 库 及 管 理 服 务 ：
+MySQL56 ， SQLyog, SQL Server （ 可 选 ） ， Navicat （ 可 选 ） ，
+/ 网 络 配 置 与 管 理 服 务 ：
+专 线 网 关 ， NAT 网 关 ， VPN 网 关 ， 路 由 表 ，

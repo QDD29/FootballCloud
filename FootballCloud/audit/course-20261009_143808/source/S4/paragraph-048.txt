@@ -1,0 +1,17 @@
+E-产品/服务/资源模型 
+E-产品/服务/资源服务管理建设目标
+ E-Product 模型:
+ E-Product 入库管理服务（分类、录入、采集、查询、….）:
+ E-Product 上架管理服务 （定价、优惠、…….: 
+ E-Product 电子商务服务 (查找/搜寻/过滤、查询、选择、订单、配送、…..):
+ E-Product 市场调研管理服务:
+ E-Product 知识产权保护服务:
+ E-Product 市场推广服务(广告):
+ E-Product  …….. : 
+电子商务 Portal、Marketing & CRM Portal:
+Header, Footer, ServicePortfolio, ContentNav, Workplace, …….
+电子商务门户构建者PortalBuilder:
+用户外观UserFacade
+
+
+NOTES:

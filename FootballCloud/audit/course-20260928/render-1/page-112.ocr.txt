@@ -1,0 +1,50 @@
+在 线 路 线 A: 在 VS Code 中 使 用
+Codex
+[ ℃ c 《 use cases 、 rra 《 n 》 r
+Overview Features 00n1 u tion Dev 引 e•p 过
+Quickstart
+Try ChatGPT
+Sng'lsh
+0
+Security 厶 dm 忙 i 《 0
+Get started
+Qui*start
+lJse ChatGPT
+Get startea lh WorK
+》 m00 戊 from 引 》 0 额
+Foundations
+Prompting
+PerscnaIize CnatGPT
+S 1 & PluginC
+WhatS new
+MOde
+Get sta rted in your IDE
+lnstal 《 or enable COdex, 3ign 《 n ， Start 0 Chat 、 划 t tne COnteKt 0@000y open in editor.
+lnstall or enable Codex
+ChOG yOur 旧 匚 VS C 卜 and cnrnp 心 吊 05 use 山 COdex e 对 》 s 心 n ： 00 〔 卜
+的 J8tBrains IDES prouide 卣 r 0 n integrations-
+Studo Code 虫
+Windsurf 圭
+Xcode ，
+Open Codex
+C 」 倦 0 「 土
+“ ] S 0 CO 《 ] 门 de “
+」 etErains IDEs ，
+VS Code, Cursor, Windsurf: :hoose the C000K 化 on 。 lt it is 1 § b 《 0 open the
+Command tte and run Codex: 0 n Codex S 记 ar.
+Xcode: open the coding assistant, 0 酊 t a new chat, a00 0h0000 Codex 0 3 the agent.
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+1 在 扩 展 商 店 安 装 官 方 Codexo
+2 打 开 实 验 工 程 根 目 录 ， 再 打 开
+Codex 侧 边 栏 。
+3 使 用 ChatGPT 登 录 ， 或 在 登
+录 界 面 选 择 API Keyo
+4 第 一 次 提 示 只 要 求 分 析 工 程 ，
+不 允 许 修 改 。
+5 学 生 检 查 计 划 和 差 异 后 ， 再 接
+受 局 部 修 改 。
+0 截 图 来 源 ： OpenAI 官 方 Codex IDE 文 档 。 登 录 后 先 分 析 ， 再 授 权 修 改 。

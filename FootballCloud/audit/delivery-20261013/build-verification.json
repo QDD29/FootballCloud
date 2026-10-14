@@ -1,0 +1,135 @@
+{
+  "date": "2026-10-13",
+  "command": "tools/build.ps1 -Goal verify -RealData -Offline",
+  "result": "BUILD SUCCESS",
+  "completedAt": "2026-10-13T14:11:26+08:00",
+  "tests": {
+    "tests": 49,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reports": [
+    {
+      "path": "football-domain/target/surefire-reports/TEST-cloud.football.domain.identity.PasswordsTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-domain/target/surefire-reports/TEST-cloud.football.domain.real.StandingsCalculatorTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-domain/target/surefire-reports/TEST-cloud.football.domain.simulation.TransferRulesTest.xml",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-ingestion/target/surefire-reports/TEST-cloud.football.ingestion.common.CsvTableTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-ingestion/target/surefire-reports/TEST-cloud.football.ingestion.game.Fc26SnapshotImporterTest.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-ingestion/target/surefire-reports/TEST-cloud.football.ingestion.real.RealPlCsvAdapterTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-persistence/target/surefire-reports/TEST-cloud.football.persistence.catalog.PlayerSearchAliasesTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-persistence/target/surefire-reports/TEST-cloud.football.persistence.game.GameRepositoryTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-services/target/surefire-reports/TEST-cloud.football.service.catalog.CatalogImportServiceTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-services/target/surefire-reports/TEST-cloud.football.service.catalog.CatalogServiceBeanTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-services/target/surefire-reports/TEST-cloud.football.service.game.GameActualPackageTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-services/target/surefire-reports/TEST-cloud.football.service.game.GameServiceBeanTest.xml",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-services/target/surefire-reports/TEST-cloud.football.service.JsonBoundaryTest.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-services/target/surefire-reports/TEST-cloud.football.service.provenance.SafeArchivesTest.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-services/target/surefire-reports/TEST-cloud.football.service.real.HistoricalAttributionTest.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-services/target/surefire-reports/TEST-cloud.football.service.real.PlayerStatisticsViewTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "football-services/target/surefire-reports/TEST-cloud.football.service.real.RealImportServiceTest.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "deployedThisRound": false,
+  "newMachineEndToEnd": "NOT EXECUTED"
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "GAME:FC26:PLAYER:164835",
+    "name": "Łukasz Fabiański",
+    "asset": "assets/media/heads/p164835.png",
+    "source_name": "Łukasz Fabiański",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "51856d515cd22b75debf185b98f4ef49f20ca7a02f18c443921d7fb75488719c",
+    "resource_id": "164835"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:212831",
+    "name": "Alisson",
+    "asset": "assets/media/heads/p212831.png",
+    "source_name": "Alisson",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "fbf0da9dcde63d4236a93b68d4fb02c4dde7121bbdc9bb3e68f203d4f72129cb",
+    "resource_id": "212831"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:229391",
+    "name": "Palhinha",
+    "asset": "assets/media/heads/p229391.png",
+    "source_name": "Palhinha",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "e00d20540a9d15ce010ae9ea668ebe4b45a755d02f5d795b88a60df958e7170a",
+    "resource_id": "229391"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:232580",
+    "name": "Gabriel",
+    "asset": "assets/media/heads/p232580.png",
+    "source_name": "Gabriel",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "0483ae307eb36702476f405280bc5144374c923caa4ef4ef1fd429d4dc0bb9ff",
+    "resource_id": "232580"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:236045",
+    "name": "Reinildo",
+    "asset": "assets/media/heads/p236045.png",
+    "source_name": "Reinildo",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "d6336d103fbec9aa92ebcfa2f52ffdc66666536ca687de46b7e29f3e12946ae7",
+    "resource_id": "236045"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:237712",
+    "name": "Taty Castellanos",
+    "asset": "assets/media/heads/p237712.png",
+    "source_name": "Taty Castellanos",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "36e90b62b91884fa2d42b422e65686bbf591f77bb03cd9773f192f9e8b2d2349",
+    "resource_id": "237712"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:244380",
+    "name": "Vitaliy Mykolenko",
+    "asset": "assets/media/heads/p244380.png",
+    "source_name": "Vitaliy Mykolenko",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "7295dc1392434e8a617ca09dd802a067135576862b04bd0f78d64133342ee47e",
+    "resource_id": "244380"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:248148",
+    "name": "Zubimendi",
+    "asset": "assets/media/heads/p248148.png",
+    "source_name": "Zubimendi",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "2c656de762d80d14fa4273da32260f8941f8199a8fdf9a50b83a7e41db10bb9d",
+    "resource_id": "248148"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:248158",
+    "name": "Gabriel Slonina",
+    "asset": "assets/media/heads/p248158.png",
+    "source_name": "Gabriel Slonina",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "83d33c4dd5a1d887f0700fcedd95e1d7fbe9d2726721eb6efe7736ea1cde137c",
+    "resource_id": "248158"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:254088",
+    "name": "Amad",
+    "asset": "assets/media/heads/p254088.png",
+    "source_name": "Amad",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "5aec1ec7ad5a1e4d0d9523227e7b80efff5ee39acf1fbcb25e9793b8dd17b741",
+    "resource_id": "254088"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:256402",
+    "name": "Carlos Alcaraz",
+    "asset": "assets/media/heads/p256402.png",
+    "source_name": "Carlos Alcaraz",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "8b408131bbf92112001f280becbb4197d18da2a7e07984f0abe33390787d7bcd",
+    "resource_id": "256402"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:258171",
+    "name": "Hannibal",
+    "asset": "assets/media/heads/p258171.png",
+    "source_name": "Hannibal",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "57482798c18e9b30fcf832ef56b039b5ac621b964f3696faf981f27982a26518",
+    "resource_id": "258171"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:258607",
+    "name": "Toti",
+    "asset": "assets/media/heads/p258607.png",
+    "source_name": "Toti",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "ed4c886470b43938f6f9b0de8493d8b974120ddd2ac7e0c1065da5914dd17031",
+    "resource_id": "258607"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:274102",
+    "name": "Oliver Scarles",
+    "asset": "assets/media/heads/p274102.png",
+    "source_name": "Oliver Scarles",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "3834764d05cd25d2ef98618affff5521e2002380d7ccf79c637ccbce189525fa",
+    "resource_id": "274102"
+  },
+  {
+    "id": "GAME:FC26:PLAYER:83236",
+    "name": "Jocelin Ta Bi",
+    "asset": "assets/media/heads/p83236.png",
+    "source_name": "Jocelin Ta Bi",
+    "identity_check": "same_FC_source_ID",
+    "decode": "ok",
+    "team": "",
+    "format": "PNG",
+    "size": [
+      180,
+      180
+    ],
+    "sha256": "c67e56ddd7f948b9c16b4075077edac47abc21987571cd01cf1453ae04e0623c",
+    "resource_id": "83236"
+  }
+]

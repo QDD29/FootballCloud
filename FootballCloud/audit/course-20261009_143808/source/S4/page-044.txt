@@ -1,0 +1,27 @@
+多企业组织
+E-
+组织模型 
+Multi-
+Organiztion
+ E-Organization
+E-Enterprise, Cyber-Enterprise, 
+云端企业： 是基于数据资源、
+IT
+能力、知识
+能力
+基础所建立的一种虚拟企业模式。包括
+：
+实体企业组织加盟服务： 基础或重要数据采集（手工、自动抽取、
+…
+），编辑，认证、授权、所形成的实体企业单位目录；
+E-Enterprise 
+组织
+模式
+董事会
+Boarding Committee
+（管理委员会）
+CEO CTO CFO CMO, ……
+R&D
+Marketing
+……
+[NOTES]

@@ -1,0 +1,15 @@
+《 彐 丿
+coMPUTE&
+“ 上 计 算 机 字 院
+“ CS
+0
+COLLEGE OF COMPUTER SCIENCE
+\ ， ，@ BEIJING UNIVERSITY OF TECHNOLOGY
+实 验 一
+云 计 算 平 台 (saas 、 Paas 、 《 aas) 和 环 境
+的 搭 建 、 配 置 、 与 部 署 机 制
+林 绍 福
+2026 年 9 月 24 日
+School of Software Engineering (BJUT-SSE)
+0 北 《 过 0
+云 月 艮 务 工 程 (CIoud Service Engineering)

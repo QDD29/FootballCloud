@@ -1,0 +1,40 @@
+J2EE 多 层 模 型
+到 J2EE Multitier Model
+Client Tier
+Java
+Client
+Web
+Client
+Web
+CI ient
+Firewall
+Middle Tier
+EJB
+Container
+(EJBs)
+Web
+Container
+(Servlets
+JSPs
+HTML)
+J2EE
+Services
+(JNDI, JMS ，
+JavaMaiI)
+CS
+Enterprise
+lnformation
+Systems
+Tier
+Legacy
+Applications
+Relational
+Databases
+Enterprise
+Resource
+PIanning
+Systems
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+* 图 片 引 自 互 联 网

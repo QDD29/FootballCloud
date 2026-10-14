@@ -1,0 +1,42 @@
+J2EE 客 户 端
+0 J2EE Clients
+/ Application Clients
+VWeb Clients
+/ Applets
+VWireless clients
+* 图 片 引 自 互 联 网
+客 户 层
+Web 浏 览 器
+〕 2EE 应 用 服 务 器
+A
+丨 et
+表 示 层
+WebG 器
+〕 SP
+Servlet
+〕 彐 V 彐 巳 ean
+业 务 逻 辑 层
+实 体 EJB
+会 话 曰 8
+消 息 驱 动 B an
+、 第 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+业 信 息 系 纟
+数 据 库
+ERP
+他 遗 留 系 纟
+冖
+宀
+0
+Z
+0
+0
+0 〕
+当
+0
+0
+0
+0
+二
+0

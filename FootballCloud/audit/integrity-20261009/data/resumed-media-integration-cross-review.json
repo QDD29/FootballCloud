@@ -1,0 +1,134 @@
+{
+  "observedUtc": "2026-10-09T06:23:47.346813+00:00",
+  "scope": "Read-only cross-review of all six latest parent rectangular crop contact sheets. Final production circular mask not observed.",
+  "crossReviews": {
+    "a": {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json",
+      "sha256": "6d21945e346602784370236be1b5c6d1f1ee602717edc9ed62972e554deace18",
+      "count": 66,
+      "holds": []
+    },
+    "b": {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json",
+      "sha256": "9142784b6f903962a67aa9d3cbed2d66c735f00e47499acf7287753e669a74c0",
+      "count": 68,
+      "holds": []
+    }
+  },
+  "rawHashMismatches": 0,
+  "integratedLedger": {
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\media-integration\\integrated.json",
+    "sha256": "08b636d0a3c122330a636ec903ada988cbb01ef2738d4cdfe6d8cc63e6b58668",
+    "entries": 136
+  },
+  "reviewedContactSheets": [
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\media-integration\\a-crop-review-1.jpg",
+      "sha256": "fcd426aac0f6857a85b74a42ce10049d405d11e92c05f3d360279c860056a317",
+      "visuallyOpened": true,
+      "previousReviewedSha256": null
+    },
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\media-integration\\a-crop-review-2.jpg",
+      "sha256": "ac4990b174ec04e53e4260ad789faa4e3a05e9a61c1fa8e3386a69f4a6350161",
+      "visuallyOpened": true,
+      "previousReviewedSha256": null
+    },
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\media-integration\\a-crop-review-3.jpg",
+      "sha256": "10d33d63728a5ddbb8e3678a5dc41e1365aac2fd6816e6257064103386f0bdc4",
+      "visuallyOpened": true,
+      "previousReviewedSha256": null
+    },
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\media-integration\\b-crop-review-1.jpg",
+      "sha256": "326c514e1e55210c6aba0fd7db3179ae87f8981d84a0e4b0e7bed158e602e421",
+      "visuallyOpened": true,
+      "previousReviewedSha256": null
+    },
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\media-integration\\b-crop-review-2.jpg",
+      "sha256": "608d31422da92a8572bfa7d1894a41b485580866cc9cd067a53bf3fa740fce77",
+      "visuallyOpened": true,
+      "previousReviewedSha256": null
+    },
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\media-integration\\b-crop-review-3.jpg",
+      "sha256": "c1d7e2a4e0764a4f38cf2d7e15db5bf9bf7a1af4237972d31da543631189ac61",
+      "visuallyOpened": true,
+      "previousReviewedSha256": null
+    }
+  ],
+  "findings": [
+    {
+      "system_id": "REAL:PL:PLAYER:499731",
+      "status": "verified_with_render_caution",
+      "finding": "Parent final dixon-fixed-crop.png independently opened: expanded425,0,650,680 rectangle retains broad left afro and complete visible head/neck. Preserve outer circle padding; no further cover crop."
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:577722",
+      "status": "verified",
+      "finding": "New official Carter close-up has complete buzz-cut hair and neck and visibly clear face."
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:640108",
+      "status": "verified",
+      "finding": "New official Cadiz Cordero photo has complete brown hair, front three-quarter clear face and neck; stronger portrait than old back-facing shirt."
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:574398",
+      "status": "verified",
+      "finding": "Central Palace subject is correctly isolated, visible full dreadlocks and neck; exclude fluorescent opponent; medium side-profile risk."
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:589117",
+      "status": "verified",
+      "finding": "New1280x720 official Burnley Scotland-duty navy4 source and back-left group photo independently opened; named group caption binds person. Full head and neck, better native face resolution, medium downward gaze risk. Supersedes quality hold of old small NorthernPremierLeague image. Current recommendation from owned cross-preview; parent original reviewed sheet formerly contained old photo."
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:610818",
+      "status": "verified",
+      "finding": "New2185x1457 Armenpress2026-07-07 Sunderland red-white photograph independently opened. Full tousled crown with generous upper margin and clear face/neck; current crop low risk. Supersedes tiny-margin FFA training image. Current recommendation from owned cross-preview."
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:514515",
+      "status": "verified",
+      "finding": "New officialLiverpool131025 source hash3e0836b9 independently opened: complete crown/full neck with clear top margin. Low native head resolution remains medium compact-display limitation. Supersedes old clipped-highest-flyaway source; old hold kept only in frozen history."
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:678552",
+      "status": "verified",
+      "finding": "New1200x1200 official Bournemouth Academy training-post photo hash250e3c37: exact named post binds HEWD3qZXYAAaTE4 published asset. Full braids and neck, clear medium side-profile face; supersedes blurred cap photo, old hold retained only in history."
+    },
+    {
+      "system_ids": [
+        "GAME:FC26:PLAYER:83381",
+        "GAME:FC26:PLAYER:276718",
+        "GAME:FC26:PLAYER:75770",
+        "GAME:FC26:PLAYER:77540",
+        "REAL:PL:PLAYER:590035",
+        "REAL:PL:PLAYER:591385",
+        "REAL:PL:PLAYER:608028",
+        "REAL:PL:PLAYER:664015"
+      ],
+      "status": "verified_with_render_caution",
+      "finding": "Wide curls/long braids visible in rectangular assets; preserve complete horizontal hair extent under circular mask with roughly10–15% external padding."
+    },
+    {
+      "system_ids": [
+        "REAL:PL:PLAYER:550596",
+        "REAL:PL:PLAYER:564510",
+        "REAL:PL:PLAYER:536682",
+        "REAL:PL:PLAYER:568159",
+        "REAL:PL:PLAYER:571449",
+        "REAL:PL:PLAYER:640108",
+        "REAL:PL:PLAYER:577722"
+      ],
+      "status": "verified_with_render_caution",
+      "finding": "Full visible head and neck preserved in current parent rectangle. Some crown margins are small; object-fit cover or tight circle may cut hair. Do not use missing-source hair padding as reconstruction."
+    }
+  ],
+  "businessIdentityMergeAllowed": false,
+  "sourceGroupingChangeAllowed": false,
+  "finalCircularRenderReviewed": false
+}

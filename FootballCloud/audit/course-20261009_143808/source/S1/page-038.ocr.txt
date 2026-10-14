@@ -1,0 +1,42 @@
+的
+J2EE 环 境 配 置
+Configure J2EE Environment 0 n MyEclipse
+SourceCodes - Java - Dashboard - MyEclipse Enterprise Workbench
+File Edit Navigate Search Project Run Wlndow Help
+生 MyEcIipse Dashboard
+mueclipse
+A1ready have project?
+0 lmport project from file system
+Cet started on so•ething nev ！
+Close
+0
+Latest Hevs
+MyEclipse 2021 Sneak Peek—Awesome AF
+COt proj ect in S our C e control?
+了 4 Check out as Maven project from SCM
+lmport projects from Git
+Docunentation
+Developing JEE Enterprise Applications
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+0
+0
+0
+do ？
+Cloud
+'hat dO YOu vant tO
+． Create an EAR Project
+0 Create an EJB Project
+Modern Web
+0 Create a Web Project
+Reports & DB
+Cre 刁 怡 闩 Weh Fraa ment Proiect
+General Learning Center Examples Delivery Log Templates
+Metrics
+Developing an EJB 3 Stateless Session Bean
+Creating Web Projects in MyEclipse
+Using Web Fragments with Web Projects
+囗 Don't show dashboard on startup

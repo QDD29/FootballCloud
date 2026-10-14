@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "finishedAt": "2026-09-25T17:30:18",
+  "database": "football_cloud_acceptance_20260925",
+  "scenarioId": "scenario-aa9f2a55-3a8b-42e1-9a89-8289c2f25948",
+  "faultFixture": "qa-fault-6a3137fe-d2e9-46c6-a7cc-f7574edbc9d6",
+  "checks": [
+    {
+      "name": "draft cannot complete",
+      "result": "PASS"
+    },
+    {
+      "name": "competing offers can reserve at most once",
+      "result": "PASS"
+    },
+    {
+      "name": "expiry releases accepted reservation",
+      "result": "PASS"
+    },
+    {
+      "name": "expired offer stays terminal offer-3d6089de-0757-4bae-8e1e-3c22beba4464",
+      "result": "PASS"
+    },
+    {
+      "name": "expired offer stays terminal offer-5182f56c-cdea-4c5e-a90a-248201fd4486",
+      "result": "PASS"
+    },
+    {
+      "name": "expired offer cannot revive",
+      "result": "PASS"
+    },
+    {
+      "name": "database uniqueness failure rolls back offer, membership and registration atomically",
+      "result": "PASS"
+    }
+  ]
+}

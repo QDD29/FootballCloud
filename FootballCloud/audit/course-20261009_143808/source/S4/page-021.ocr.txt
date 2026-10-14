@@ -1,0 +1,58 @@
+业 务 体 系 架 构
+Business Architecture
+到 业 务 架 构 ：
+061 ） security
+Management
+8 n № n and
+Authenticatbn
+9 ： Access Con 廿 0 |
+6 ． CryptographY
+651 ： D 丨 Sgnature
+Management
+652 ： lntrusion Prevention
+653 ： lntusbn te 确 佣
+6 ： lncident Response
+655 ： A Trail and Capture
+656 ： Certification and
+Ac 仃 而 № n
+657 ： FISMA Management
+658 ： Virus Protecbon
+CS
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+Support Se
+（ 2 ） conaborabon
+659 ： Email
+0 ： Threaded Discussbns
+1 ： Document Library
+2 ： Shared CaIendamg
+6 ： Task Management
+064 ） Commumcabon
+8 Real Time / Chat
+9 ： lnstant Messaging
+670 ： A Conferencing
+671 ： V Conferencing
+672 ： Event / News
+Management
+673 ： Community
+Management
+674 ， Computer / Telephony
+lntegrabon
+675 ： Voice Comm 皿 忙 at
+帏 3 ） 山
+6 Q
+5 ： Prectsnn ／ RecalI Ranking
+6 ： C ti ℃ at 》
+7 ： Pattem Matchhg
+065 ） systems
+Management
+676 ： License Management
+677 ： Remote Systems C 创
+678 ： S t 1 Resource
+Monitoring
+679 ： Software Distrib1 」 t01
+0 ： | s 引 汜 Trackng
+066 ） Foms Management
+1 ： Foms Creation
+2 ： Foms M 币 № n

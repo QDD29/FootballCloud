@@ -1,0 +1,12 @@
+{
+  "url": "https://www.premierleague.com/en/players/653481/alysson/overview",
+  "sha256": "ecb8c94a58dedf6b1cc8ba747d921f55bbb6173a6436c4965f53f5b0f43cad78",
+  "exactIdFound": true,
+  "fullNameFound": true,
+  "imageFound": true,
+  "excerpts": [
+    "he new obj path if found, otherwise fall back to the old one -->\n\n\n    \n\t\n\n    <link rel=\"preload\" href=\"https://resources.premierleague.com/premierleague25/photos/players/110x140/653481.png\" as=\"image\" fetchPriority=\"high\" />\n\n\n</head>\n\n<body class=\"js-lazy-load-images wireframe-ui {{theme}}\" data-widget=\"viewport-glue\">\n\n\t\n\n        \n        \n        \n        \n      ",
+    "class=\"profile-template__sidebar col-4 col-4-wide col-6-tab\">\n        \n\n<section class=\"player-profile player-profile__sidebar\" data-widget=\"player-profile/player-profile-sidebar\" data-player-id=\"653481\">\n    <!-- Rendered by JS -->\n</section>\n    </div>\n\n    <div class=\"profile-template__tabs col-8 col-8-wide col-6-tab\">\n        \n<!-- Assign apiResponse according to the new obj p",
+    "e new obj path if found, otherwise fall back to the old one -->\n\n\n<section\n    class=\"player-profile player-profile__tabs\"\n    data-widget=\"player-profile/player-profile-tabs\"\n    data-player-id=\"653481\"\n    data-player-name=\"Alysson\"\n    data-club-id=\"7\"\n    data-club-name=\"Aston Villa\"\n    data-page-content=\"overview\"\n    >\n    <!-- Rendered by JS -->\n</section>\n\n    </div>\n</di"
+  ]
+}

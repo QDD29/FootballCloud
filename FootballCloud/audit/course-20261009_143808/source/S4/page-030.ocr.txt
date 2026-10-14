@@ -1,0 +1,65 @@
+软 件 开 发 过 程
+： 冫 积 计 算 机 学 院
+CS
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+软 件 开 发 模 型 (software DeveIopment ModeI) 是 指 软 件 开 发 全 部 过 程 、 活 动 和 任 务 的 结 构 框 架 。
+/ 需 求 分 析 （ 开 始 阶 段 ） 9 概 要 设 计 （ 静 态 结 构 ） 9 详 细 设 计 （ 动 态 结 构 ） 9 编 码 9 测 试 9 维 护
+。 典 型 的 开 发 模 型 ：
+建 立 一 个 版 本
+1 ， 边 做 边 改 模 型 (BuiId-and-Fix Mode
+2 ， 瀑 布 模 型 （ Waterfall Model)
+3 ， 快 速 原 型 模 型 （ Rapid P roto ty pe ModeI)
+4 ， 增 量 模 型 (lncremental ModeI)
+修 改 直 到
+用 户 满 意
+用 P 要 求
+分 桁 告
+求 分 忻
+糸 设 汁 告
+r 设 计 6
+源 程 序
+A 系 分 桁 员
+M 顶 目 员
+P 程 序 员
+T 高 级 程 序 员
+U ÆP
+袢 溽 试 13
+电 改 要
+A 以 徉 庭 沪 67
+5， 螺 旋 模 型 (spiral ModeI)
+6 ． 演 化 模 型 （ e ution model)
+7， 喷 泉 模 型 (fountain model)
+& 智 能 模 型 （ 四 代 技 术 （ 4GL ） ）
+9， 混 合 模 型 (hybrid model)
+10 · 快 速 应 用 开 发 RAD 模 型
+小 逦
+家 分 忻
+知 识 在 《 和 表 示
+推 理 机 制
+仁 系 计
+运 行 状 态
+分 斩
+改 息 见
+（ 駛 型 侵 用
+默 产
+同 开 发 过 程
+制 定 计 划
+苤 求
+反 》
+与 裣 证
+分 析
+分 析
+分 析
+认 原 1 原 2
+可 运 行
+原 型
+丨 单 元 《
+理 剁 优 必
+设 计 实 施
+， 试 优 化 |
+地 1 分 析 汾 諞 冯 测
+是 2 分 析 计 振 灧 试
+地 3 分 计 冯 《 试
+4 分 计 諞 冯 0 试
+* 图 片 引 自 互 联 网

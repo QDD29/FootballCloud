@@ -1,0 +1,30 @@
+课 后 自 学 安 排
+《 头 、 讠
+。 学 习 UML 建 模 技 术
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+口
+访 问 UML 呈 w3cschool 网 站 htt s ： WWW.W3CSCh001.cn uml tutorial uml tutoriaI-19ew28 7.html
+。 按 照 网 页
+程 元 成 UML
+、 相 关 知 识 、 学 习 。
+安 装 和 学 习 PowerDesigner
+0
+/ 按 照 “ powerDesigner16 ． 7 中 文 教 程 一 数 据 库 模 型 操 作 教 程 ” 进 行 学 习
+/ 学 习 视 频 网 址 ：
+https://www.bilibili.com/video/BV17t411T7ju?from=search&seid=13368073192704032172
+安 装 和 配 置 」 DKI · 8
+0
+/ 」 ava 学 习 网 站 https://www.runoob.com/java/java-tutorial.html"o 按 照 网 页 中 的 教 程 完 成 」 ava 开 发
+环 境 的 配 置 和 基 础 语 法 的 学 习 。
+。 学 习 」 AVA 编 程
+/ 1 、 网 站 ” "https://www.runoob.com/java/java-tutorial.html"
+0 web 应 用 编 程 学 习 参 考 (HTML, CSS, Javascript, jQuery, JSON, Bootstrap, Java Applet)
+w3school 纟
+王 htt S ： www.w3school.com/cn
+呈 ． h tt S ： www.runoob.com
+到 AI 呈 子 习 彡
+/ 《 A 丨 编 程 与 智 能 体 开 发 》 ， 林 子 雨 编 著 ， 人 民 邮 电 出 版 社 预 计 2026 年 11 月 上 市 销 售
+coding ： AI 时 代 的 高 效 程 范 式 ， https://app.ai-
+shifu.cn/c/652bdd163f4a4564a1da5e291b9c3a84

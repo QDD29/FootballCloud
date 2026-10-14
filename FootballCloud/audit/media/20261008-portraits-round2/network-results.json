@@ -1,0 +1,4185 @@
+[
+  {
+    "id": "244731",
+    "name": "Luis Díaz Marulanda",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "status": "downloaded",
+    "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p244731.png?width=250",
+    "local_path": "assets/media/real-heads/p244731.png",
+    "sha256": "40079b55e4470f94e8b9e1033edc9ed2dcb8a7d6226b1767d92cc64ad7972c1e",
+    "width": 220,
+    "height": 280,
+    "bytes": 107532,
+    "attempts": [],
+    "framing": "Original official portrait; no cropping applied",
+    "pixel_sha256": "6a051239fcef88fb2748602b0b38cb0d15982571a15325fdab7cdd39a1460caf",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "profile_url": "https://www.premierleague.com/en/players/244731/overview",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "536119",
+    "name": "Charlie Crew",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "status": "downloaded",
+    "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/536119.png?width=500",
+    "local_path": "assets/media/real-heads/p536119.png",
+    "sha256": "370c41685d6792abe356f250c431e07c604734208490722809b147a5dcad98ae",
+    "width": 500,
+    "height": 500,
+    "bytes": 301896,
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p536119.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "framing": "Original official portrait; no cropping applied",
+    "pixel_sha256": "4fda4e4f3aabaf3aa1f2aaa946823f2d85f7f845fcb60aa06352c926ec61eaad",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "profile_url": "https://www.premierleague.com/en/players/536119/overview",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "551221",
+    "name": "Tommy Setford",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "status": "downloaded",
+    "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/551221.png?width=500",
+    "local_path": "assets/media/real-heads/p551221.png",
+    "sha256": "b8070d1d67346d5c52cbfb4d3cd298324c714e82a8c1aa8c2dffa4d0adf39831",
+    "width": 500,
+    "height": 500,
+    "bytes": 304881,
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p551221.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "framing": "Original official portrait; no cropping applied",
+    "pixel_sha256": "e03df32f9c85239e04ffb15ec5832f3685e52bd8d6a011c8fef939aa63e69610",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "profile_url": "https://www.premierleague.com/en/players/551221/overview",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "153127",
+    "name": "Isaac Hayden",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/153127/isaac-hayden/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p153127.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/153127.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/153127.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p153127.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/153127.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/153127.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "494556",
+    "name": "Ollie Shield",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/494556/ollie-shield/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p494556.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/494556.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/494556.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p494556.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/494556.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/494556.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "476502",
+    "name": "Boubacar Traoré",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); candidate rejected after visual identity verification",
+    "profile_url": "https://www.wolves.co.uk/teams/mens-first-team/boubacar-traore/",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p476502.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/476502.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/476502.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p476502.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/476502.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/476502.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/boubacar-traore/",
+        "error": "<urlopen error _ssl.c:993: The handshake operation timed out>"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/boubacar-traore/",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.wolves.co.uk/media/xg3fduk4/boubacar-traore.png?width=600",
+        "error": "Visual QA: candidate wears Sutton United kit, incompatible with confirmed Wolves FPL source ID 476502; same-name or official resource mismatch. Not accepted."
+      }
+    ],
+    "rejected_candidate": {
+      "url": "https://www.wolves.co.uk/media/xg3fduk4/boubacar-traore.png?width=600",
+      "profile_url": "https://www.wolves.co.uk/teams/mens-first-team/boubacar-traore/",
+      "reason": "Visual QA: candidate wears Sutton United kit, incompatible with confirmed Wolves FPL source ID 476502; same-name or official resource mismatch. Not accepted."
+    },
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error _ssl.c:993: The handshake operation timed out>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "Visual QA: candidate wears Sutton United kit, incompatible with confirmed Wolves FPL source ID 476502; same-name or official resource mismatch. Not accepted."
+    ]
+  },
+  {
+    "id": "461537",
+    "name": "Dermot Mee",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.manutd.com/en/teams/mens-team/dermot-mee",
+    "profile_identity_verified": true,
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p461537.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/461537.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/461537.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p461537.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/461537.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/461537.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "url": "https://dynamic-crop-cdn.scoreplay.io/472/4896327/media_102559949_102167071.jpg?fmt=webp&f=center&w=720&h=981",
+    "local_path": "assets/media/real-heads/p461537.png",
+    "sha256": "63fc8ccb74ad14c63597c4ffdf036a81f637f3fa32ca312f16d02d80c2621bb1",
+    "width": 720,
+    "height": 981,
+    "bytes": 737768,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "eb7e4c8171c9eb3457b23f8de1b7240bb413f261bdc642238b069a752ca29051",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "496279",
+    "name": "Isaac Heath",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/496279/isaac-heath/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p496279.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/496279.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/496279.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p496279.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/496279/isaac-heath/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "499173",
+    "name": "Harrison Dudziak",
+    "source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/499173/harrison-dudziak/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p499173.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/499173.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/499173.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p499173.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/499173.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/499173.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/499173/harrison-dudziak",
+        "error": "Club profile title does not confirm player identity"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/499173/harrison-dudziak",
+        "error": "Club profile title does not confirm player identity"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/499173/harrison-dudziak",
+        "error": "Club profile title does not confirm player identity"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "Club profile title does not confirm player identity",
+      "Club profile title does not confirm player identity",
+      "Club profile title does not confirm player identity"
+    ]
+  },
+  {
+    "id": "499716",
+    "name": "James Rowswell",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/499716/james-rowswell/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p499716.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/499716.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/499716.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p499716.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/499716.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/499716.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "499167",
+    "name": "Josh Nichols",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/499167/josh-nichols/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p499167.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/499167.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/499167.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p499167.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/499167.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/499167.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "502988",
+    "name": "Danny Imray",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/502988/danny-imray/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p502988.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/502988.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/502988.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p502988.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/502988/danny-imray/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.cpfc.co.uk/teams/first-team/defender/danny-imray/",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "500058",
+    "name": "Jayden Danns",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/500058/jayden-danns/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p500058.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/500058.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/500058.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p500058.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/500058.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/500058.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "474907",
+    "name": "Reece Welch",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/474907/reece-welch/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p474907.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/474907.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/474907.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p474907.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/474907.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/474907.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "504296",
+    "name": "Coby Ebere",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/504296/coby-ebere/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p504296.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/504296.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/504296.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p504296.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/504296/coby-ebere/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "514315",
+    "name": "Lino da Cruz Sousa",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/514315/lino-da-cruz-sousa/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p514315.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/514315.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/514315.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p514315.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/514315/lino-da-cruz-sousa/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "514362",
+    "name": "Temple Ojinnaka",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/514362/temple-ojinnaka/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p514362.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/514362.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/514362.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p514362.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/514362/temple-ojinnaka/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/temple-ojinnaka/",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/temple-ojinnaka/",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "id": "514515",
+    "name": "Michael Laffey",
+    "source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/514515/michael-laffey/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p514515.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/514515.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/514515.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p514515.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/514515/michael-laffey/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "517179",
+    "name": "Alfie Pond",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/517179/alfie-pond/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p517179.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/517179.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/517179.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p517179.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/517179/alfie-pond/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/alfie-pond/",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/alfie-pond/",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "id": "505079",
+    "name": "Alfie McNally",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/505079/alfie-mcnally/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p505079.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/505079.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/505079.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p505079.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/505079.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/505079.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "518335",
+    "name": "Max Merrick",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.chelseafc.com/en/teams/profile/max-merrick",
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p518335.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/518335.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/518335.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p518335.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/518335/max-merrick/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.chelseafc.com/en/teams/profile/max-merrick",
+        "error": "image file is truncated (0 bytes not processed)"
+      }
+    ],
+    "url": "https://res.cloudinary.com/chelsea-production/image/upload/c_fit,h_900,w_600/v1/editorial/people/academy/2025-26/Max_Merrick_profile_2025-26_avatar-removebg",
+    "local_path": "assets/media/real-heads/p518335.png",
+    "sha256": "2b815acbd38b66875c4cc8b9a16ff5e8c9dc3403cf0a8bf90763dfabbc3c07b3",
+    "width": 600,
+    "height": 900,
+    "bytes": 475605,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "cc781cf2f50eb64db42097a1d61557c73a222281a7e8aed09e06bea833a5be25",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "516234",
+    "name": "Charlie Gray",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/516234/charlie-gray/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p516234.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/516234.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/516234.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p516234.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/516234.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/516234.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "536108",
+    "name": "Luca Gunter",
+    "source": "pl_stats\\Spurs_6\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId; official club profile title and player-specific portrait",
+    "profile_url": "https://www.tottenhamhotspur.com/player/536108/luca-gunter",
+    "profile_identity_verified": true,
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p536108.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/536108.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/536108.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p536108.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/536108.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/536108.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/536108/luca-gunter",
+        "error": "No identity-labelled portrait img in official profile"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/536108/luca-gunter",
+        "error": "No identity-labelled portrait img in official profile"
+      }
+    ],
+    "url": "https://static-files.thfc.pulselive.com/players/450x570/536108.png",
+    "local_path": "assets/media/real-heads/p536108.png",
+    "sha256": "f3d5049e4ce9211a1b83f45c2178f203b35fa590c54bab06a55c22a0803ee4b0",
+    "width": 450,
+    "height": 570,
+    "bytes": 108176,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "5ce1cfd0c17c0a1f97c6a02a97387d43edde3c23debff89df360cfaf63e37d25",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "530331",
+    "name": "Tommy Pilling",
+    "source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/530331/tommy-pilling/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p530331.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/530331.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/530331.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p530331.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/530331.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/530331.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "536134",
+    "name": "Rio Kyerematen",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.tottenhamhotspur.com/player/536134/rio-kyerematen",
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p536134.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/536134.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/536134.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p536134.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/536134/rio-kyerematen/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/536134/rio-kyerematen",
+        "error": "No identity-labelled portrait img in official profile"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/536134/rio-kyerematen",
+        "error": "No identity-labelled portrait img in official profile"
+      }
+    ],
+    "url": "https://static-files.thfc.pulselive.com/players/450x570/536134.png",
+    "local_path": "assets/media/real-heads/p536134.png",
+    "sha256": "8000f2609ff3cc34268f6acb9401c23f07bb4a7ebe1817737eb8be6c5d971377",
+    "width": 450,
+    "height": 570,
+    "bytes": 87873,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "9ed7c6796583c64027935d5c8906d003b623f400c2ad773e2ef9050386ce39dc",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "520280",
+    "name": "Keyrol Figueroa",
+    "source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/520280/keyrol-figueroa/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p520280.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/520280.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/520280.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p520280.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/520280.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/520280.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "519909",
+    "name": "Kian Noble",
+    "source": "pl_stats\\Man_City_43\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/519909/kian-noble/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p519909.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/519909.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/519909.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p519909.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/519909.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/519909.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "536682",
+    "name": "Aaron Bott",
+    "source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/536682/aaron-bott/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p536682.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/536682.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/536682.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p536682.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/536682/aaron-bott/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "547671",
+    "name": "Riley Owen",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/547671/riley-owen/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p547671.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/547671.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/547671.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p547671.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/547671.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/547671.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/547671/riley-owen",
+        "error": "Club profile title does not confirm player identity"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/547671/riley-owen",
+        "error": "Club profile title does not confirm player identity"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/547671/riley-owen",
+        "error": "Club profile title does not confirm player identity"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "Club profile title does not confirm player identity",
+      "Club profile title does not confirm player identity",
+      "Club profile title does not confirm player identity"
+    ]
+  },
+  {
+    "id": "556639",
+    "name": "Jayce Fitzgerald",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.manutd.com/en/teams/under-21s-team/jayce-fitzgerald",
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p556639.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/556639.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/556639.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p556639.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/556639/jayce-fitzgerald/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/mens-team/jayce-fitzgerald",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "url": "https://dynamic-crop-cdn.scoreplay.io/472/6364057/media_125895775_125511687.jpg?fmt=webp&f=center&w=720&h=981",
+    "local_path": "assets/media/real-heads/p556639.png",
+    "sha256": "07277da75c669ed9f59621b82fbc4a7b5df9077840285d8c4da18c0c09a4ad93",
+    "width": 720,
+    "height": 981,
+    "bytes": 684013,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "fa05de6fb97a5c49585a62997120b2dd9d6edf2bf4fda7c53b93c10d7d389473",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "559610",
+    "name": "Luka Bentt",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/559610/luka-bentt/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p559610.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/559610.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/559610.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p559610.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/559610.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/559610.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "536687",
+    "name": "Justin Hanks",
+    "source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/536687/justin-hanks/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p536687.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/536687.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/536687.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p536687.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/536687.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/536687.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "553747",
+    "name": "Alexei Rojas",
+    "source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/553747/alexei-rojas/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p553747.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/553747.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/553747.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p553747.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/553747.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/553747.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "556637",
+    "name": "Nehemiah Oriola",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/556637/nehemiah-oriola/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p556637.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/556637.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/556637.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p556637.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/556637.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/556637.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "559684",
+    "name": "Jack Moorhouse",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.manutd.com/en/teams/under-21s-team/jack-moorhouse",
+    "profile_identity_verified": true,
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p559684.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/559684.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/559684.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p559684.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/559684.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/559684.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/mens-team/jack-moorhouse",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/under-21s-team/jack-moorhouse",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "url": "https://dynamic-crop-cdn.scoreplay.io/472/6364057/media_125895769_125511681_compressed.jpg?fmt=webp&f=center&w=720&h=981",
+    "local_path": "assets/media/real-heads/p559684.png",
+    "sha256": "639ce6d8de186c4dcdbc038dee2c230bdd184a278cd0b18051c9bd83ffa4ca80",
+    "width": 720,
+    "height": 981,
+    "bytes": 704087,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "7038ab1cfbc67ff9467100885658e2169b405070fcc2e4ce6047c1776fb1339b",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "560248",
+    "name": "Bastien Meupiyou Menadjou",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/560248/bastien-meupiyou-menadjou/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p560248.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/560248.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/560248.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p560248.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/560248.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/560248.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/bastien-meupiyou/",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/bastien-meupiyou/",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "id": "564505",
+    "name": "Sam Proctor",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/564505/sam-proctor/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p564505.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/564505.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/564505.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p564505.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/564505.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/564505.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "568791",
+    "name": "Callan McKenna",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/568791/callan-mckenna/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p568791.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/568791.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/568791.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p568791.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/568791.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/568791.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "569577",
+    "name": "Triston Rowe",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/569577/triston-rowe/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p569577.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/569577.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/569577.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p569577.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/569577.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/569577.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "574398",
+    "name": "Franco Umeh-Chibueze",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/574398/franco-umeh-chibueze/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p574398.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/574398.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/574398.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p574398.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/574398/franco-umeh-chibueze/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "563324",
+    "name": "Brayden Clarke",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/563324/brayden-clarke/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p563324.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/563324.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/563324.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p563324.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/563324.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/563324.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "567119",
+    "name": "Shumaira Mheuka",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.chelseafc.com/en/teams/profile/shumaira-mheuka",
+    "profile_identity_verified": true,
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p567119.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/567119.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/567119.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p567119.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/567119.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/567119.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.chelseafc.com/en/teams/profile/shumaira-mheuka",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "url": "https://res.cloudinary.com/chelsea-production/image/upload/c_fit,h_900,w_600/v1/editorial/people/academy/2026-27/Shumaira_Mheuka_profile_2026-27_avatar-removebg",
+    "local_path": "assets/media/real-heads/p567119.png",
+    "sha256": "a3d0174d89af0e58179d463b7ba8f9f12f7419b6de622af819fc14fa406b6774",
+    "width": 600,
+    "height": 900,
+    "bytes": 536935,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "92bf82aeed6a720ad4e2346bbe2047e0950080c8e08105b865654636c04ea529",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "571449",
+    "name": "Keehan Willows",
+    "source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/571449/keehan-willows/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p571449.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/571449.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/571449.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p571449.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/571449.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/571449.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "576620",
+    "name": "Bendito Mantato",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.manutd.com/en/teams/under-21s-team/bendito-mantato",
+    "profile_identity_verified": true,
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p576620.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/576620.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/576620.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p576620.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/576620.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/576620.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/mens-team/bendito-mantato",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "url": "https://dynamic-crop-cdn.scoreplay.io/472/6364053/media_125895625_125511537_compressed.jpg?fmt=webp&f=center&w=720&h=981",
+    "local_path": "assets/media/real-heads/p576620.png",
+    "sha256": "14bbe29cacf06c244707ea7703eaab95eda993315ca22e085e1171483d620603",
+    "width": 720,
+    "height": 981,
+    "bytes": 551955,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "8b273b6750f4ff9884961ef1aac147ef2617ef7d43ca09f9c8d12a4e6aa86889",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "576323",
+    "name": "Oluwaseun Adewumi",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/576323/oluwaseun-adewumi/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p576323.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/576323.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/576323.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p576323.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/576323.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/576323.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "576637",
+    "name": "Godwill Kukonki",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.manutd.com/en/teams/under-21s-team/godwill-kukonki",
+    "profile_identity_verified": true,
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p576637.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/576637.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/576637.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p576637.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/576637.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/576637.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/mens-team/godwill-kukonki",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "url": "https://dynamic-crop-cdn.scoreplay.io/472/6364048/media_125895470_125511382.jpg?fmt=webp&f=center&w=720&h=981",
+    "local_path": "assets/media/real-heads/p576637.png",
+    "sha256": "d29533f8571118640f5a019f1b5127f4fea86eb094578e8622048e005b596ba3",
+    "width": 720,
+    "height": 981,
+    "bytes": 717535,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "4981c676b7e2d00c9568bec731efa47e8d57ce6e7c884745cf0ef191c2340cb7",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "576634",
+    "name": "Jim Thwaites",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.manutd.com/en/teams/under-21s-team/jim-thwaites",
+    "profile_identity_verified": true,
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p576634.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/576634.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/576634.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p576634.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/576634.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/576634.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/mens-team/jim-thwaites",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "url": "https://dynamic-crop-cdn.scoreplay.io/472/6364057/media_125895777_125511689_compressed.jpg?fmt=webp&f=center&w=720&h=981",
+    "local_path": "assets/media/real-heads/p576634.png",
+    "sha256": "ad99df01356a6d56333cbd2f30b62ebfa8646f15a5a6a0b281edd8d1ac6ceeb4",
+    "width": 720,
+    "height": 981,
+    "bytes": 626169,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "93e8792cf83947412d6f0202b7c1f47e45dfae1c4163ad33eee469593cd0eb5f",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "577722",
+    "name": "Carter Pinnington",
+    "source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/577722/carter-pinnington/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p577722.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/577722.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/577722.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p577722.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/577722/carter-pinnington/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "579075",
+    "name": "Asher Agbinone",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/579075/asher-agbinone/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p579075.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/579075.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/579075.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p579075.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/579075.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/579075.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "577731",
+    "name": "Ben Broggio",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/577731/ben-broggio/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p577731.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/577731.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/577731.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p577731.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/577731.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/577731.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "587433",
+    "name": "Conor McManus",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/587433/conor-mcmanus/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p587433.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/587433.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/587433.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p587433.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/587433/conor-mcmanus/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "576980",
+    "name": "Zach Marsh",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/576980/zach-marsh/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p576980.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/576980.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/576980.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p576980.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/576980.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/576980.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "576756",
+    "name": "Zépiqueno Redmond",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/576756/zepiqueno-redmond/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p576756.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/576756.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/576756.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p576756.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/576756.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/576756.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "589117",
+    "name": "Murray Campbell",
+    "source": "pl_stats\\Burnley_90\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/589117/murray-campbell/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p589117.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/589117.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/589117.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p589117.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/589117.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/589117.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "589507",
+    "name": "Leon Chiwome",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/589507/leon-chiwome/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p589507.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/589507.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/589507.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p589507.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/589507.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/589507.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/leon-chiwome/",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/leon-chiwome/",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "id": "590014",
+    "name": "Rio Cardines",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/590014/rio-cardines/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p590014.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/590014.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/590014.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p590014.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/590014/rio-cardines/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "590035",
+    "name": "Yusuf Akhamrich",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/590035/yusuf-akhamrich/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p590035.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/590035.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/590035.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p590035.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/590035.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/590035.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/590035/yusuf-akhamrich",
+        "error": "No identity-labelled portrait img in official profile"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/590035/yusuf-akhamrich",
+        "error": "No identity-labelled portrait img in official profile"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/590035/yusuf-akhamrich",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "No identity-labelled portrait img in official profile",
+      "No identity-labelled portrait img in official profile",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "589100",
+    "name": "Jacob Slater",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/589100/jacob-slater/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p589100.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/589100.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/589100.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p589100.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/589100.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/589100.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "590760",
+    "name": "Daniel Adu-Adjei",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/590760/daniel-adu-adjei/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p590760.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/590760.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/590760.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p590760.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/590760/daniel-adu-adjei/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "590040",
+    "name": "Jimmy Sinclair",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/590040/jimmy-sinclair/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p590040.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/590040.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/590040.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p590040.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/590040.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/590040.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "591385",
+    "name": "Samuel Amissah",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/591385/samuel-amissah/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p591385.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/591385.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/591385.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p591385.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/591385.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/591385.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.fulhamfc.com/players/under-21s/samuel-amissah/",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "591384",
+    "name": "George King",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/591384/george-king/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p591384.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/591384.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/591384.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p591384.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/591384.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/591384.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.fulhamfc.com/players/under-21s/george-king/",
+        "error": "Club profile title does not confirm player identity"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "Club profile title does not confirm player identity"
+    ]
+  },
+  {
+    "id": "595480",
+    "name": "Floyd Samba",
+    "source": "pl_stats\\Man_City_43\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/595480/floyd-samba/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p595480.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/595480.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/595480.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p595480.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/595480.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/595480.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "605319",
+    "name": "Luke Rawlings",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/605319/luke-rawlings/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p605319.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/605319.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/605319.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p605319.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/605319.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/605319.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.chelseafc.com/en/teams/profile/luke-rawlings",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.chelseafc.com/en/teams/profile/luke-rawlings",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "id": "591894",
+    "name": "Zyan Blake",
+    "source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/591894/zyan-blake/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p591894.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/591894.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/591894.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p591894.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/591894.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/591894.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "611134",
+    "name": "Kendry Páez Andrade",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.chelseafc.com/en/teams/profile/kendry-paez",
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p611134.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/611134.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/611134.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p611134.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/611134/kendry-paez-andrade/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.chelseafc.com/en/teams/profile/kendry-paez",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "url": "https://res.cloudinary.com/chelsea-production/image/upload/c_fit,h_900,w_600/v1/editorial/people/first-team/2025-26/Kendry_Paez_profile_2025-26_avatar-removebg",
+    "local_path": "assets/media/real-heads/p611134.png",
+    "sha256": "7159614717f0bbe0a34226d5cbf4e1bda511ccc756994be3af5790cce5edf166",
+    "width": 600,
+    "height": 900,
+    "bytes": 647052,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "66becbdedec3946f1323b88f625e99732bac06bee0f7cc750b63c543448b7209",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "606796",
+    "name": "Adam Harrison",
+    "source": "pl_stats\\Newcastle_4\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/606796/adam-harrison/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p606796.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/606796.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/606796.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p606796.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/606796.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/606796.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "611912",
+    "name": "Landon Emenalo",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.chelseafc.com/en/teams/profile/landon-emenalo",
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p611912.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/611912.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/611912.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p611912.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/611912/landon-emenalo/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.chelseafc.com/en/teams/profile/landon-emenalo",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "url": "https://res.cloudinary.com/chelsea-production/image/upload/c_fit,h_900,w_600/v1/editorial/people/first-team/2026-27/Landon_Emenalo_2026-27_profile_avatar-removebg",
+    "local_path": "assets/media/real-heads/p611912.png",
+    "sha256": "0f771d7938457405b3434c84eca8375a69f4144e0ff220caacaeb919c5d45a41",
+    "width": 600,
+    "height": 900,
+    "bytes": 650311,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "a7ac54ab37bdf8a8e4d45dfbd976867cdaa033a24372946486000f28d9dedaed",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "611926",
+    "name": "Amara Nallo",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/611926/amara-nallo/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p611926.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/611926.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/611926.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p611926.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/611926/amara-nallo/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.chelseafc.com/en/teams/profile/amara-nallo",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "613232",
+    "name": "James Wilson",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/613232/james-wilson/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p613232.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/613232.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/613232.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p613232.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/613232/james-wilson/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "616252",
+    "name": "Charlie Holland",
+    "source": "pl_stats\\Chelsea_8\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId; official club profile title and player-specific portrait",
+    "profile_url": "https://www.chelseafc.com/en/teams/profile/charlie-holland",
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p616252.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/616252.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/616252.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p616252.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/616252/charlie-holland/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.chelseafc.com/en/teams/profile/charlie-holland",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "url": "https://res.cloudinary.com/chelsea-production/image/upload/c_fit,h_900,w_600/v1/editorial/people/academy/2025-26/Charlie_Holland_profile_2025-26_avatar-removebg",
+    "local_path": "assets/media/real-heads/p616252.png",
+    "sha256": "c5b0f979fc525e2c0d73c62b63203093a219905a7b8ecee93f8fa818405756a6",
+    "width": 600,
+    "height": 900,
+    "bytes": 529787,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "70139b3355de609309ae21494633a912b9c7759b2cdaf624760a8da1c25b6ce5",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "616286",
+    "name": "Ryan Kavuma-McQueen",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.chelseafc.com/en/teams/profile/ryan-kavuma-mcqueen",
+    "profile_identity_verified": true,
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p616286.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/616286.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/616286.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p616286.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/616286.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/616286.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.chelseafc.com/en/teams/profile/ryan-kavuma-mcqueen",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "url": "https://res.cloudinary.com/chelsea-production/image/upload/c_fit,h_900,w_600/v1/editorial/people/first-team/2026-27/Ryan_Kavuma-McQueen_2026-27_profile_avatar-removebg",
+    "local_path": "assets/media/real-heads/p616286.png",
+    "sha256": "cfad82199b5cbd3473653b375e11a85d52222ea61ebec1bc7a0147bdd60e56f9",
+    "width": 600,
+    "height": 900,
+    "bytes": 590439,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "a27f20ef97343835fbfc63993fc1cee369023ecc7d7790fdafde956c190a9aa2",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "616059",
+    "name": "Jack Porter",
+    "source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/616059/jack-porter/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p616059.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/616059.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/616059.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p616059.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/616059.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/616059.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "611917",
+    "name": "Lucá Williams-Barnett",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.tottenhamhotspur.com/player/611917/luca-williams-barnett",
+    "profile_identity_verified": true,
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p611917.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/611917.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/611917.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p611917.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/611917.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/611917.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/611917/luca-williams-barnett",
+        "error": "No identity-labelled portrait img in official profile"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/611917/luca-williams-barnett",
+        "error": "No identity-labelled portrait img in official profile"
+      }
+    ],
+    "url": "https://static-files.thfc.pulselive.com/players/450x570/611917.png",
+    "local_path": "assets/media/real-heads/p611917.png",
+    "sha256": "f198cbdae7ee2ae922e1b60b7c1f6f920566e324646af2cf836c1fd7fd2cca56",
+    "width": 450,
+    "height": 570,
+    "bytes": 89174,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "f5ae87ae08d8a7d2d6415d1c1c048cfc7abc90d767a6f7f361ba2ddf731e608f",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "616957",
+    "name": "Joshua Ajala",
+    "source": "pl_stats\\West_Ham_21\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/616957/joshua-ajala/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p616957.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/616957.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/616957.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p616957.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/616957.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/616957.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "619536",
+    "name": "Seth Ridgeon",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/619536/seth-ridgeon/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p619536.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/619536.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/619536.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p619536.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/619536/seth-ridgeon/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.fulhamfc.com/players/under-21s/seth-ridgeon/",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "617719",
+    "name": "Kornel Misciur",
+    "source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/617719/kornel-misciur/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p617719.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/617719.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/617719.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p617719.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/617719.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/617719.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "623095",
+    "name": "Yang Min-hyeok",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/623095/yang-min-hyeok/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p623095.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/623095.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/623095.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p623095.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/623095/yang-min-hyeok/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/623095/yang-min-hyeok",
+        "error": "No identity-labelled portrait img in official profile"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/623095/yang-min-hyeok",
+        "error": "No identity-labelled portrait img in official profile"
+      },
+      {
+        "url": "https://www.tottenhamhotspur.com/player/623095/yang-min-hyeok",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "No identity-labelled portrait img in official profile",
+      "No identity-labelled portrait img in official profile",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "627550",
+    "name": "Nils Ramming",
+    "source": "pl_stats\\Brighton_36\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/627550/nils-ramming/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p627550.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/627550.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/627550.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p627550.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/627550/nils-ramming/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "618873",
+    "name": "Sékou Koné",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID); official club profile title and player-specific portrait",
+    "profile_url": "https://www.manutd.com/en/teams/under-21s-team/sekou-kone",
+    "profile_identity_verified": true,
+    "status": "downloaded",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p618873.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/618873.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/618873.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p618873.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/618873.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/618873.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/mens-team/sekou-kone",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "url": "https://dynamic-crop-cdn.scoreplay.io/472/6364057/media_125895782_125511694_compressed.jpg?fmt=webp&f=center&w=720&h=981",
+    "local_path": "assets/media/real-heads/p618873.png",
+    "sha256": "a41fb7b2517a354621f05313bc0eb875a0bb17d1865f25d5e06b79e0fbd6b779",
+    "width": 720,
+    "height": 981,
+    "bytes": 502191,
+    "framing": "Original club image; no local cropping applied",
+    "pixel_sha256": "33807f064a479af1446ca957fa3a3edf323246addb3ab57fb66d3ac019617bcc",
+    "validation": "Pillow decoded PNG; non-empty; SHA256 verified; unique decoded pixels across assignment",
+    "visual_validation": "Contact sheet reviewed: real distinct standard portrait; no generic placeholder"
+  },
+  {
+    "id": "629068",
+    "name": "Braiden Graham",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/629068/braiden-graham/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p629068.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/629068.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/629068.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p629068.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/629068/braiden-graham/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "627888",
+    "name": "Josh Gracey",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/627888/josh-gracey/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p627888.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/627888.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/627888.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p627888.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/627888.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/627888.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "631106",
+    "name": "Ben Casey",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/631106/ben-casey/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p631106.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/631106.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/631106.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p631106.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/631106/ben-casey/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/mens-team/ben-casey",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/under-21s-team/ben-casey",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/under-21s-team/ben-casey",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/under-18s-team/ben-casey",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "id": "630668",
+    "name": "Malik Olayiwola",
+    "source": "pl_stats\\Everton_11\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/630668/malik-olayiwola/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p630668.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/630668.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/630668.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p630668.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/630668.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/630668.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "643473",
+    "name": "Airidas Golambeckis",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/643473/airidas-golambeckis/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p643473.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/643473.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/643473.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p643473.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/643473.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/643473.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/mens-team/airidas-golambeckis",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "id": "666607",
+    "name": "Sam Alabi",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/666607/sam-alabi/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p666607.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/666607.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/666607.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p666607.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/666607.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/666607.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "645551",
+    "name": "Ceadach O’Neill",
+    "source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/645551/ceadach-oneill/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p645551.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/645551.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/645551.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p645551.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/645551.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/645551.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "672492",
+    "name": "Joél Drakes-Thomas",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/672492/joel-drakes-thomas/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p672492.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/672492.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/672492.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p672492.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/672492/joel-drakes-thomas/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "680832",
+    "name": "Tye Hall",
+    "source": "pl_stats\\Spurs_6\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/680832/tye-hall/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p680832.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/680832.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/680832.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p680832.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/680832/tye-hall/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  },
+  {
+    "id": "664015",
+    "name": "Leon Routh",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/664015/leon-routh/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p664015.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/664015.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/664015.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p664015.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/664015.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/664015.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/mens-team/leon-routh",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/under-21s-team/leon-routh",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/under-21s-team/leon-routh",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/under-18s-team/leon-routh",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "id": "704232",
+    "name": "George Brierley",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/704232/george-brierley/overview",
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p704232.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/704232.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/704232.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p704232.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/704232/george-brierley/overview",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/mens-team/george-brierley",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/under-21s-team/george-brierley",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/under-21s-team/george-brierley",
+        "error": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.manutd.com/en/teams/under-18s-team/george-brierley",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "id": "685628",
+    "name": "Jerome Abbey",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/685628/jerome-abbey/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p685628.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/685628.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/685628.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p685628.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/685628.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/685628.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "718875",
+    "name": "Talla Ndiaye",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/718875/talla-ndiaye/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p718875.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/718875.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/718875.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p718875.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/718875.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/718875.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "704962",
+    "name": "Ellis Clark",
+    "source": "pl_stats\\Burnley_90\\players_stats\\2025-26_players_stats.csv",
+    "evidence": "PL playerId",
+    "profile_url": "https://www.premierleague.com/en/players/704962/ellis-clark/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p704962.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/704962.png?width=500",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/704962.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p704962.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/704962.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/704962.png",
+        "error": "HTTP Error 403: Forbidden"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "id": "678552",
+    "name": "Malcom DaCosta",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "evidence": "FPL player_code (= PL source ID)",
+    "profile_url": "https://www.premierleague.com/en/players/678552/malcom-dacosta/overview",
+    "profile_identity_verified": true,
+    "status": "unavailable",
+    "attempts": [
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/110x140/p678552.png?width=250",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/500x500/678552.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/678552.png?width=250",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague/photos/players/250x250/p678552.png?width=500",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/678552.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/678552.png",
+        "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      }
+    ],
+    "errors": [
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "HTTP Error 403: Forbidden",
+      "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ]
+  }
+]

@@ -1,0 +1,682 @@
+{
+  "preparedAt": "2026-09-25T17:26:48",
+  "username": "qa_owner_1790327658",
+  "root": "/scenarios/scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+  "snapshot": {
+    "/me/favorites": [
+      {
+        "id": "favorite-7f8e0eeb4248767fa9cfdae829f02367f4b4516571336e0193ffb81cf8fa61e4",
+        "ownerId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+        "type": "PLAYER",
+        "subjectId": "REAL:PL:PLAYER:622758",
+        "dataVersion": "real-e0d4c7fb-bb97-4fa0-ae82-5ee9d03975e8",
+        "createdAt": 1790327665888
+      }
+    ],
+    "/me/lineups": [
+      {
+        "id": "lineup-27b6a8bd-af2c-470c-8258-533484f90faf",
+        "name": "qa copy",
+        "workspaceId": "ws-usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+        "contextType": "REAL",
+        "contextId": "real-e0d4c7fb-bb97-4fa0-ae82-5ee9d03975e8",
+        "actingClub": null,
+        "formation": "4-2-3-1",
+        "slots": [
+          {
+            "slot": "S1",
+            "playerId": "REAL:PL:PLAYER:622758",
+            "starter": true
+          },
+          {
+            "slot": "S2",
+            "playerId": "REAL:PL:PLAYER:536682",
+            "starter": true
+          },
+          {
+            "slot": "S3",
+            "playerId": "REAL:PL:PLAYER:472713",
+            "starter": true
+          },
+          {
+            "slot": "S4",
+            "playerId": "REAL:PL:PLAYER:225321",
+            "starter": true
+          },
+          {
+            "slot": "S5",
+            "playerId": "REAL:PL:PLAYER:447715",
+            "starter": true
+          },
+          {
+            "slot": "S6",
+            "playerId": "REAL:PL:PLAYER:214590",
+            "starter": true
+          },
+          {
+            "slot": "S7",
+            "playerId": "REAL:PL:PLAYER:516211",
+            "starter": true
+          },
+          {
+            "slot": "S8",
+            "playerId": "REAL:PL:PLAYER:477851",
+            "starter": true
+          },
+          {
+            "slot": "S9",
+            "playerId": "REAL:PL:PLAYER:578153",
+            "starter": true
+          },
+          {
+            "slot": "S10",
+            "playerId": "REAL:PL:PLAYER:155511",
+            "starter": true
+          },
+          {
+            "slot": "S11",
+            "playerId": "REAL:PL:PLAYER:499300",
+            "starter": true
+          }
+        ],
+        "note": "",
+        "version": 0,
+        "warnings": []
+      },
+      {
+        "id": "lineup-3380f0a9-60b5-4068-890b-90716022babf",
+        "name": "qa plan",
+        "workspaceId": "ws-usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+        "contextType": "REAL",
+        "contextId": "real-e0d4c7fb-bb97-4fa0-ae82-5ee9d03975e8",
+        "actingClub": null,
+        "formation": "4-2-3-1",
+        "slots": [
+          {
+            "slot": "S1",
+            "playerId": "REAL:PL:PLAYER:622758",
+            "starter": true
+          },
+          {
+            "slot": "S2",
+            "playerId": "REAL:PL:PLAYER:536682",
+            "starter": true
+          },
+          {
+            "slot": "S3",
+            "playerId": "REAL:PL:PLAYER:472713",
+            "starter": true
+          },
+          {
+            "slot": "S4",
+            "playerId": "REAL:PL:PLAYER:225321",
+            "starter": true
+          },
+          {
+            "slot": "S5",
+            "playerId": "REAL:PL:PLAYER:447715",
+            "starter": true
+          },
+          {
+            "slot": "S6",
+            "playerId": "REAL:PL:PLAYER:214590",
+            "starter": true
+          },
+          {
+            "slot": "S7",
+            "playerId": "REAL:PL:PLAYER:516211",
+            "starter": true
+          },
+          {
+            "slot": "S8",
+            "playerId": "REAL:PL:PLAYER:477851",
+            "starter": true
+          },
+          {
+            "slot": "S9",
+            "playerId": "REAL:PL:PLAYER:578153",
+            "starter": true
+          },
+          {
+            "slot": "S10",
+            "playerId": "REAL:PL:PLAYER:155511",
+            "starter": true
+          },
+          {
+            "slot": "S11",
+            "playerId": "REAL:PL:PLAYER:499300",
+            "starter": true
+          }
+        ],
+        "note": "",
+        "version": 0,
+        "warnings": []
+      }
+    ],
+    "/scenarios/scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775": {
+      "id": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+      "name": "qa acceptance 1790327658",
+      "workspaceId": "ws-usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+      "ownerId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+      "catalogPublicationId": "real-e0d4c7fb-bb97-4fa0-ae82-5ee9d03975e8",
+      "gameSnapshotId": "game-649871d5-4906-46ba-a47b-40b6a0cabbca",
+      "simulationClock": "2026-12-02T00:00:00Z",
+      "version": 2,
+      "context": "SIMULATION",
+      "initializationNote": "依据版本化赛季资料建立模拟初始归属，不代表该日现实合同"
+    },
+    "/scenarios/scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775/clock": {
+      "simulationClock": "2026-12-02T00:00:00Z",
+      "activeLoans": [
+        {
+          "id": "loan-cd3ca688-69a0-46aa-a58b-07a836959cf9",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "transferId": "transfer-eefc5f6c-a3ce-41ab-b3cc-6b56bdfc2933",
+          "ownerClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "borrowerClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "startsAt": 1796169600000,
+          "endsAt": 1797897600000,
+          "returnedAt": null,
+          "status": "ACTIVE"
+        }
+      ],
+      "openOffers": []
+    },
+    "/scenarios/scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775/transfers": {
+      "transfers": [
+        {
+          "id": "transfer-eefc5f6c-a3ce-41ab-b3cc-6b56bdfc2933",
+          "offerId": "offer-2c4520f4-6fc9-465c-be98-cde35d362115",
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "fromClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "toClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "fromLeague": "REAL:PL:COMP:PL",
+          "toLeague": "REAL:PL:COMP:PL",
+          "type": "LOAN",
+          "fee": "0.00",
+          "currency": "GBP",
+          "completedAt": "2026-12-02T00:00:00Z",
+          "recordedAt": "2026-09-25T09:26:48.154Z",
+          "context": "SIMULATION"
+        },
+        {
+          "id": "transfer-074486d7-e45e-42ff-9f6f-335d75c29927",
+          "offerId": "offer-6206492c-9852-4d18-bbab-7aa70709c73d",
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "fromClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "toClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "fromLeague": "REAL:PL:COMP:PL",
+          "toLeague": "REAL:PL:COMP:PL",
+          "type": "PERMANENT",
+          "fee": "1000.25",
+          "currency": "GBP",
+          "completedAt": "2026-08-16T00:00:00Z",
+          "recordedAt": "2026-09-25T09:14:27.230Z",
+          "context": "SIMULATION"
+        },
+        {
+          "id": "transfer-fc921f0b-16d5-418c-b9b6-4b80b649d1e2",
+          "offerId": "offer-1be5f866-06e5-4d0f-bf65-872b058d36fe",
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "fromClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "toClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "fromLeague": "REAL:PL:COMP:PL",
+          "toLeague": "REAL:PL:COMP:PL",
+          "type": "LOAN",
+          "fee": "0.00",
+          "currency": "GBP",
+          "completedAt": "2026-08-16T00:00:00Z",
+          "recordedAt": "2026-09-25T09:23:51.134Z",
+          "context": "SIMULATION"
+        },
+        {
+          "id": "transfer-727fad9e-deeb-4f22-9c69-a735f6e1c646",
+          "offerId": "offer-b2a58c7c-e43b-44bb-82e1-5d0cea17d55a",
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "fromClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "toClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "fromLeague": "REAL:PL:COMP:PL",
+          "toLeague": "REAL:PL:COMP:PL",
+          "type": "LOAN",
+          "fee": "1000.25",
+          "currency": "GBP",
+          "completedAt": "2026-07-01T00:00:00Z",
+          "recordedAt": "2026-09-25T09:14:26.241Z",
+          "context": "SIMULATION"
+        },
+        {
+          "id": "transfer-dedca020-8486-4007-9234-65bbcef3ab45",
+          "offerId": "offer-9f18387f-e8df-4a1d-8d73-b01cd176ba55",
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "fromClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "toClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "fromLeague": "REAL:PL:COMP:PL",
+          "toLeague": "REAL:PL:COMP:PL",
+          "type": "PERMANENT",
+          "fee": "1000.25",
+          "currency": "GBP",
+          "completedAt": "2026-07-01T00:00:00Z",
+          "recordedAt": "2026-09-25T09:14:26.078Z",
+          "context": "SIMULATION"
+        }
+      ],
+      "events": [
+        {
+          "id": "event-890e269b-8c82-4f74-85bc-9ac962134685",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-9f18387f-e8df-4a1d-8d73-b01cd176ba55",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "requestId": "ef631b15-f97b-4167-b99b-5fa0a9e0e07b",
+          "beforeState": null,
+          "afterState": "DRAFT",
+          "operation": "CREATE",
+          "reason": null,
+          "simulationTime": 1782864000000,
+          "recordedAt": 1790327665998
+        },
+        {
+          "id": "event-d1b01978-2f49-41e5-ab8a-6dcf3db026dc",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-9f18387f-e8df-4a1d-8d73-b01cd176ba55",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "requestId": "679b3aec-9ab6-4428-90e0-c8c8adc1d343",
+          "beforeState": "DRAFT",
+          "afterState": "SUBMITTED",
+          "operation": "submit",
+          "reason": null,
+          "simulationTime": 1782864000000,
+          "recordedAt": 1790327666030
+        },
+        {
+          "id": "event-f61076a0-e526-4ceb-a0bc-003f89bcfa9d",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-9f18387f-e8df-4a1d-8d73-b01cd176ba55",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-4ee1c143-5583-465d-b1c2-0d51f7197da2",
+          "actingClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "requestId": "91a784c9-1742-4243-8016-e7b780a3e3f2",
+          "beforeState": "SUBMITTED",
+          "afterState": "ACCEPTED",
+          "operation": "accept",
+          "reason": null,
+          "simulationTime": 1782864000000,
+          "recordedAt": 1790327666062
+        },
+        {
+          "id": "event-66aad5e4-9c3a-4772-8e1a-aef3fc1dc69b",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-9f18387f-e8df-4a1d-8d73-b01cd176ba55",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "requestId": "244c44ec-4e4f-410e-b8d5-5b53c371821e",
+          "beforeState": "ACCEPTED",
+          "afterState": "COMPLETED",
+          "operation": "complete",
+          "reason": null,
+          "simulationTime": 1782864000000,
+          "recordedAt": 1790327666078
+        },
+        {
+          "id": "event-743d5783-5bf9-4f2b-a690-fcaa2fee43c4",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-b2a58c7c-e43b-44bb-82e1-5d0cea17d55a",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "requestId": "91a9d59b-e030-40c0-bb56-e762ce0c47dd",
+          "beforeState": null,
+          "afterState": "DRAFT",
+          "operation": "CREATE",
+          "reason": null,
+          "simulationTime": 1782864000000,
+          "recordedAt": 1790327666161
+        },
+        {
+          "id": "event-ea1ef955-73c1-45f5-a962-5447d7a0ddfc",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-b2a58c7c-e43b-44bb-82e1-5d0cea17d55a",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "requestId": "d7cdb9f0-e744-4d47-aa52-74d8b67eeecc",
+          "beforeState": "DRAFT",
+          "afterState": "SUBMITTED",
+          "operation": "submit",
+          "reason": null,
+          "simulationTime": 1782864000000,
+          "recordedAt": 1790327666187
+        },
+        {
+          "id": "event-36ea4628-3369-4315-a3da-dafaa522735e",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-b2a58c7c-e43b-44bb-82e1-5d0cea17d55a",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "requestId": "0b7780c6-75c3-49bf-ae10-64dade06d87a",
+          "beforeState": "SUBMITTED",
+          "afterState": "ACCEPTED",
+          "operation": "accept",
+          "reason": null,
+          "simulationTime": 1782864000000,
+          "recordedAt": 1790327666219
+        },
+        {
+          "id": "event-127a9df4-6526-495e-a1e2-eca57fb02f7c",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-b2a58c7c-e43b-44bb-82e1-5d0cea17d55a",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "requestId": "4daca5f1-e1e2-4a2c-9ad2-efc3ba996e33",
+          "beforeState": "ACCEPTED",
+          "afterState": "COMPLETED",
+          "operation": "complete",
+          "reason": null,
+          "simulationTime": 1782864000000,
+          "recordedAt": 1790327666251
+        },
+        {
+          "id": "event-ecce4721-3cc5-42ef-9826-e000d9792432",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": null,
+          "transferId": "transfer-727fad9e-deeb-4f22-9c69-a735f6e1c646",
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": null,
+          "requestId": "e87ba9b2-ff6b-4254-92d5-61a1623e9606",
+          "beforeState": null,
+          "afterState": null,
+          "operation": "LOAN_RETURN",
+          "reason": null,
+          "simulationTime": 1786752000000,
+          "recordedAt": 1790327666311
+        },
+        {
+          "id": "event-a83414db-e000-4cc6-b25f-afd1bd6cbac8",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-6206492c-9852-4d18-bbab-7aa70709c73d",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "requestId": "5d76bc1d-72bd-493e-bf70-65c4319dafbe",
+          "beforeState": null,
+          "afterState": "DRAFT",
+          "operation": "CREATE",
+          "reason": null,
+          "simulationTime": 1786838400000,
+          "recordedAt": 1790327666355
+        },
+        {
+          "id": "event-f1663ffa-4f25-426d-b1cc-38674bbf830e",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-6206492c-9852-4d18-bbab-7aa70709c73d",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "requestId": "11e91cb6-8973-4948-8fe2-23b7d1921162",
+          "beforeState": "DRAFT",
+          "afterState": "SUBMITTED",
+          "operation": "submit",
+          "reason": null,
+          "simulationTime": 1786838400000,
+          "recordedAt": 1790327666370
+        },
+        {
+          "id": "event-73cb3090-1239-4981-86b3-d6aa22b2d9cd",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-6206492c-9852-4d18-bbab-7aa70709c73d",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "requestId": "26a96f7e-d340-4eab-b4d8-8638d8d68a89",
+          "beforeState": "SUBMITTED",
+          "afterState": "ACCEPTED",
+          "operation": "accept",
+          "reason": null,
+          "simulationTime": 1786838400000,
+          "recordedAt": 1790327666401
+        },
+        {
+          "id": "event-bb6b97f8-a135-4115-8350-edb149d5d344",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-6206492c-9852-4d18-bbab-7aa70709c73d",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "requestId": "1fb502f0-3bf5-4878-876e-075cfc902ec2",
+          "beforeState": "ACCEPTED",
+          "afterState": "COMPLETED",
+          "operation": "complete",
+          "reason": null,
+          "simulationTime": 1786838400000,
+          "recordedAt": 1790327667232
+        },
+        {
+          "id": "event-35d041da-c329-4574-bc94-77f5a2f1326e",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-1be5f866-06e5-4d0f-bf65-872b058d36fe",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "requestId": "810d7612-4eda-4f3c-b13d-c31b7d86bf3f",
+          "beforeState": null,
+          "afterState": "DRAFT",
+          "operation": "CREATE",
+          "reason": null,
+          "simulationTime": 1786838400000,
+          "recordedAt": 1790328231050
+        },
+        {
+          "id": "event-f79425c4-1da5-47a5-b35f-09a10870d9ca",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-1be5f866-06e5-4d0f-bf65-872b058d36fe",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "requestId": "b5d062da-08f9-4f5a-817d-90cf938546b3",
+          "beforeState": "DRAFT",
+          "afterState": "SUBMITTED",
+          "operation": "submit",
+          "reason": null,
+          "simulationTime": 1786838400000,
+          "recordedAt": 1790328231086
+        },
+        {
+          "id": "event-1c69d503-2935-43d4-b989-119a88ac02f4",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-1be5f866-06e5-4d0f-bf65-872b058d36fe",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "requestId": "68dfdeff-5fcc-4cea-907e-d6edd007c5be",
+          "beforeState": "SUBMITTED",
+          "afterState": "ACCEPTED",
+          "operation": "accept",
+          "reason": null,
+          "simulationTime": 1786838400000,
+          "recordedAt": 1790328231113
+        },
+        {
+          "id": "event-d701719b-4f9d-491d-a605-465faf546e88",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-1be5f866-06e5-4d0f-bf65-872b058d36fe",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "requestId": "35ebc9b4-bcfb-40a9-b58c-0440200f9187",
+          "beforeState": "ACCEPTED",
+          "afterState": "COMPLETED",
+          "operation": "complete",
+          "reason": null,
+          "simulationTime": 1786838400000,
+          "recordedAt": 1790328231169
+        },
+        {
+          "id": "event-7e774fda-cede-4683-9fa6-2c81b123d4d5",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": null,
+          "transferId": "transfer-fc921f0b-16d5-418c-b9b6-4b80b649d1e2",
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": null,
+          "requestId": "c9e3b640-a667-438c-bdec-b2467d928c76",
+          "beforeState": null,
+          "afterState": null,
+          "operation": "LOAN_RETURN",
+          "reason": null,
+          "simulationTime": 1796083200000,
+          "recordedAt": 1790328315729
+        },
+        {
+          "id": "event-a919842e-6335-40a3-bea1-38c7ea6d8b3c",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-2c4520f4-6fc9-465c-be98-cde35d362115",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "requestId": "bee22285-f12a-4d9a-8ccc-7a24930f3298",
+          "beforeState": null,
+          "afterState": "DRAFT",
+          "operation": "CREATE",
+          "reason": null,
+          "simulationTime": 1796169600000,
+          "recordedAt": 1790328408066
+        },
+        {
+          "id": "event-acd2c473-96c1-4704-b417-344a3f344d48",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-2c4520f4-6fc9-465c-be98-cde35d362115",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "requestId": "d6f283c8-e503-477e-bff3-dca9283d9329",
+          "beforeState": "DRAFT",
+          "afterState": "SUBMITTED",
+          "operation": "submit",
+          "reason": null,
+          "simulationTime": 1796169600000,
+          "recordedAt": 1790328408101
+        },
+        {
+          "id": "event-ec283505-d753-40f6-8bab-cc110b742cb8",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-2c4520f4-6fc9-465c-be98-cde35d362115",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+          "requestId": "94fef7da-9085-4f94-81c2-5dc5bae01dd1",
+          "beforeState": "SUBMITTED",
+          "afterState": "ACCEPTED",
+          "operation": "accept",
+          "reason": null,
+          "simulationTime": 1796169600000,
+          "recordedAt": 1790328408134
+        },
+        {
+          "id": "event-5fb6d8fc-1175-4f66-aa61-ed09be3e6915",
+          "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+          "offerId": "offer-2c4520f4-6fc9-465c-be98-cde35d362115",
+          "transferId": null,
+          "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+          "actorId": "usr-0aafe8f8-3a4d-4e5e-94d3-7f5c9775beb7",
+          "actingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+          "requestId": "3a1d6ec4-825f-42ee-8549-3d453a74bb44",
+          "beforeState": "ACCEPTED",
+          "afterState": "COMPLETED",
+          "operation": "complete",
+          "reason": null,
+          "simulationTime": 1796169600000,
+          "recordedAt": 1790328408158
+        }
+      ]
+    }
+  },
+  "digest": "620f79e581ee8b2306479610f372991876a9db6daa7273d8c2f76690f5505362",
+  "commandPath": "/offers/offer-2c4520f4-6fc9-465c-be98-cde35d362115/complete",
+  "commandBody": {
+    "actingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+    "expectedVersion": 2,
+    "idempotencyKey": "935ac8c6-4203-424c-a106-1751f87d3873"
+  },
+  "commandResponse": {
+    "offer": {
+      "id": "offer-2c4520f4-6fc9-465c-be98-cde35d362115",
+      "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+      "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+      "fromClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+      "toClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+      "type": "LOAN",
+      "status": "COMPLETED",
+      "fee": "0.00",
+      "currency": "GBP",
+      "feeBasis": "全租借期模拟租借费",
+      "expiresAt": "2026-12-12T00:00:00Z",
+      "loanEndAt": "2026-12-22T00:00:00Z",
+      "version": 3,
+      "allowedActions": [],
+      "context": "SIMULATION"
+    },
+    "registration": {
+      "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+      "scenarioId": "scenario-cf6d75f0-b0e6-4441-af68-8cae01d7b775",
+      "owningClub": "club-138b716c-b7ac-405b-906a-62fd91bb4790",
+      "playingClub": "club-9523ab72-83d6-4cd2-aebe-8138ad46aeb4",
+      "activeLoanId": "loan-cd3ca688-69a0-46aa-a58b-07a836959cf9",
+      "reservedOfferId": null,
+      "version": 12
+    },
+    "context": "SIMULATION"
+  },
+  "playerId": "sim-player-66756709-7404-4f97-a3a3-16c502d8ca7d",
+  "loanId": "loan-cd3ca688-69a0-46aa-a58b-07a836959cf9",
+  "transferId": "transfer-eefc5f6c-a3ce-41ab-b3cc-6b56bdfc2933",
+  "returnTime": "2026-12-23T00:00:00Z",
+  "checks": [
+    {
+      "name": "WildFly stopped returns explicit 503, no fallback",
+      "result": "PASS",
+      "requestId": "a7e64ab2-d54e-4ee2-b56b-bc81a6024ef4",
+      "elapsedSeconds": 0.03
+    },
+    {
+      "name": "favorites, lineups, scenario clock, transfers and active loan survive restart",
+      "result": "PASS"
+    },
+    {
+      "name": "pre-restart completion key returns original receipt",
+      "result": "PASS"
+    },
+    {
+      "name": "loan due return executes exactly once after restart",
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS",
+  "finishedAt": "2026-09-25T17:27:08"
+}

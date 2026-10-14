@@ -1,0 +1,5 @@
+  SOA的应用集成视角
+
+
+n SOA，通过ESB实现的企业应用集成视图
+SOA: An EAI Perspective realized through ESB

@@ -1,0 +1,50 @@
+{
+  "phase": "rollback",
+  "apiBase": "http://127.0.0.1:8098/football-portal/api/v1",
+  "database": "football_cloud_acceptance_20260925",
+  "command": "python tools/verify_publication.py rollback --base-url http://127.0.0.1:8098/football-portal/api/v1",
+  "timestampUtc": "2026-09-25T09:31:24.583263+00:00",
+  "checks": [
+    {
+      "name": "temporary_release_active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "temporary_release_same_realPublicationId",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "temporary_release_same_catalogPublicationId",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "temporary_release_same_gameSnapshotId",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "temporary_release_same_identityMappingVersion",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "rollback_restored_original",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "rollback_personal_and_simulation_unchanged",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "rollback": {
+    "originalReleaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232",
+    "temporaryReleaseId": "release-33a125b6-a7f8-4166-894f-6810cbcda11e",
+    "restoredVersion": 3
+  },
+  "exitCode": 0
+}

@@ -1,0 +1,4756 @@
+[
+  {
+    "file": "p101148.png",
+    "size": [
+      217,
+      280
+    ],
+    "sha256": "59f4714f18cdf0da41f9170d3f2d59023ed63797505a7e44095322ae8f77a48f",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Newcastle half-body: short hair, chin and neck retained; cut below striped collar.",
+    "headWidth": 76,
+    "neckWidth": 82,
+    "neckY": 101,
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p105717.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "fcf8b0cc2f67300b8492c7b7a4b218bb8a72a8a95e23e76010365611aba0a100",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      50,
+      0,
+      121,
+      121
+    ],
+    "headWidth": 70,
+    "neckWidth": 62,
+    "neckY": 101,
+    "shoulderY": 114
+  },
+  {
+    "file": "p106468.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "b536c908a9ca9bde01f86a00a9bbb67cb3afadb4fa814ed73c3189e6d07b3cd4",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      106,
+      3,
+      277,
+      277
+    ],
+    "headWidth": 158,
+    "neckWidth": 108,
+    "neckY": 213,
+    "shoulderY": 268
+  },
+  {
+    "file": "p106617.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "d9055598faecf4e8462b03ab8134c72dada936adca0aa73bedd0d4e4fe1e1fc8",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Leeds half-body: swept hair and long neck retained; little white jersey below collar.",
+    "rect": [
+      40,
+      0,
+      145,
+      140
+    ]
+  },
+  {
+    "file": "p109533.png",
+    "size": [
+      217,
+      278
+    ],
+    "sha256": "22732b2f65830054bf4b1e0507f77ef30a35038c214baad20099ae80aa02cfcf",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed West Ham half-body: retain short hair, face and neck; omit shirt sponsor.",
+    "headWidth": 66,
+    "neckWidth": 67,
+    "neckY": 101,
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p111452.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "50dc5613af01d1da7d1889810fb5b923245532d846df0f4bd14831e1184811ad",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      40,
+      3,
+      141,
+      141
+    ],
+    "headWidth": 75,
+    "neckWidth": 48,
+    "neckY": 106,
+    "shoulderY": 137
+  },
+  {
+    "file": "p116535.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "921ffed2ecc7d6db94e58342acfaa642a56d988cd787095a9577408e3315304e",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Liverpool goalkeeper: wider window retains tied-back long hair and beard, neck and collar.",
+    "headWidth": 76,
+    "neckWidth": 75,
+    "neckY": 107,
+    "rect": [
+      35,
+      0,
+      155,
+      145
+    ]
+  },
+  {
+    "file": "p121160.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "f44ed545a5e5b8aa1ee3cad1c55942cb01c57507a5ffe332e839f8cf3ba05e8b",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      42,
+      0,
+      120,
+      120
+    ],
+    "headWidth": 74,
+    "neckWidth": 57,
+    "neckY": 101,
+    "shoulderY": 113
+  },
+  {
+    "file": "p124165.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "8c501ae99dd234816acb61228a9f876f1280377e652f51e5e60d8d302dbc146a",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      126,
+      0,
+      233,
+      233
+    ],
+    "headWidth": 140,
+    "neckWidth": 86,
+    "neckY": 181,
+    "shoulderY": 221
+  },
+  {
+    "file": "p149519.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "8d77c44a670655eba8554dd0bded57fd304140452d7b5fca52ff3441b20bdcd8",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      100,
+      0,
+      281,
+      281
+    ],
+    "headWidth": 187,
+    "neckWidth": 110,
+    "neckY": 197,
+    "shoulderY": 269
+  },
+  {
+    "file": "p151589.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "fa115d5a08f39bfca70c72810371758ab0b2fce87e1bf8493a700583d90616a0",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      2,
+      278,
+      278
+    ],
+    "headWidth": 162,
+    "neckWidth": 111,
+    "neckY": 187,
+    "shoulderY": 268
+  },
+  {
+    "file": "p154296.png",
+    "size": [
+      220,
+      279
+    ],
+    "sha256": "5370377db4f94a31f1e4b22e38424a3417cd542d13fa1837ebb62ac909b98451",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      44,
+      0,
+      124,
+      124
+    ],
+    "headWidth": 76,
+    "neckWidth": 53,
+    "neckY": 100,
+    "shoulderY": 117
+  },
+  {
+    "file": "p156074.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "4be3de5d0bc636dd11232d9f4dc544d2d2cfee0da418cf1bb0ac8c3ebfd5b7c3",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      106,
+      0,
+      294,
+      294
+    ],
+    "headWidth": 174,
+    "neckWidth": 113,
+    "neckY": 206,
+    "shoulderY": 282
+  },
+  {
+    "file": "p156689.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "3c22191a9df6403d8b96d5b4dfadee6c293afdd6e5914b582cd6b767d71aa253",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      104,
+      0,
+      257,
+      257
+    ],
+    "headWidth": 155,
+    "neckWidth": 106,
+    "neckY": 180,
+    "shoulderY": 245
+  },
+  {
+    "file": "p168991.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "75c3e4abd5d467328be7576bbffd1f5b2c770c8c4466061c4e8c52e152bcc8c7",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      104,
+      0,
+      283,
+      283
+    ],
+    "headWidth": 173,
+    "neckWidth": 102,
+    "neckY": 207,
+    "shoulderY": 271
+  },
+  {
+    "file": "p169359.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "9f663468c7cd00c1af30e5fe136da8dfbbd522597fa966bcc49db57aad1fb73e",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      118,
+      0,
+      266,
+      266
+    ],
+    "headWidth": 156,
+    "neckWidth": 105,
+    "neckY": 185,
+    "shoulderY": 254
+  },
+  {
+    "file": "p171422.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "824d9ff070b0ee69f890d4f6075951ff36d7c49058903c6494bd69474a0bc1d4",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      108,
+      0,
+      280,
+      280
+    ],
+    "headWidth": 177,
+    "neckWidth": 108,
+    "neckY": 192,
+    "shoulderY": 268
+  },
+  {
+    "file": "p176297.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "11162f3fcbe4553f0077d6e603163ba76ac52bef320baef062f3d914c3815d01",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      108,
+      0,
+      265,
+      265
+    ],
+    "headWidth": 148,
+    "neckWidth": 106,
+    "neckY": 185,
+    "shoulderY": 253
+  },
+  {
+    "file": "p181284.png",
+    "size": [
+      220,
+      260
+    ],
+    "sha256": "7a9cbeb5328a947ddd8a96a466992991fceac7e2987337099b93971e998c529c",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      44,
+      0,
+      126,
+      126
+    ],
+    "headWidth": 79,
+    "neckWidth": 50,
+    "neckY": 94,
+    "shoulderY": 120
+  },
+  {
+    "file": "p183751.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "3fc1e65d783324f92c129df889a667110d41fe73d5acce8ac132b955a35b54ba",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      126,
+      0,
+      235,
+      235
+    ],
+    "headWidth": 141,
+    "neckWidth": 98,
+    "neckY": 181,
+    "shoulderY": 223
+  },
+  {
+    "file": "p197024.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "a3ea28d61934ebed0049a6b1b46d70be64f30d2632be56a460235b285bb63372",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      94,
+      0,
+      254,
+      254
+    ],
+    "headWidth": 138,
+    "neckWidth": 90,
+    "neckY": 181,
+    "shoulderY": 242
+  },
+  {
+    "file": "p199670.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "4a53dd48f32ccace62d24ad1d5726fca6a6d138955bd1614ac7e96598560aee3",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      103,
+      0,
+      283,
+      283
+    ],
+    "headWidth": 154,
+    "neckWidth": 111,
+    "neckY": 203,
+    "shoulderY": 271
+  },
+  {
+    "file": "p202641.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "49b7dc83ead2131b1f7d8b73b4c42ccf90e256dc412aa823a36a55cdc541075c",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      129,
+      0,
+      231,
+      231
+    ],
+    "headWidth": 135,
+    "neckWidth": 105,
+    "neckY": 181,
+    "shoulderY": 219
+  },
+  {
+    "file": "p204214.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "356cfe64b364e0f15086730aaae2553fea39e4d5014b88ea0672bcacc77750ad",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Brighton half-body: retain full cropped hair and neck; only top of blue-white collar.",
+    "headWidth": 73,
+    "neckWidth": 79,
+    "neckY": 107,
+    "rect": [
+      40,
+      0,
+      145,
+      135
+    ]
+  },
+  {
+    "file": "p204646.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "5870aec7e2356eb1e64309f7eb0535eff2c96e991ec187d7db17c1077279895f",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      112,
+      0,
+      258,
+      258
+    ],
+    "headWidth": 171,
+    "neckWidth": 115,
+    "neckY": 184,
+    "shoulderY": 246
+  },
+  {
+    "file": "p204822.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "f4c1d815443f1bf04bb1191be15ced635259344865764e946e0228b145d6c257",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Sunderland 500px bust: long locks extend to shoulders; retain all locks, neck and red collar.",
+    "headWidth": 178,
+    "neckWidth": 178,
+    "neckY": 180,
+    "rect": [
+      100,
+      0,
+      300,
+      300
+    ]
+  },
+  {
+    "file": "p206325.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "856b96da6dcd0309456227834c6181eb5169345950ac11465b37ff77aa008253",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      50,
+      0,
+      123,
+      123
+    ],
+    "headWidth": 73,
+    "neckWidth": 61,
+    "neckY": 103,
+    "shoulderY": 116
+  },
+  {
+    "file": "p210494.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "50a6993b74e356550b8161c3c9f4eb6293ddc3d42ec351596f7e99894af05033",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      108,
+      0,
+      264,
+      264
+    ],
+    "headWidth": 157,
+    "neckWidth": 99,
+    "neckY": 181,
+    "shoulderY": 252
+  },
+  {
+    "file": "p211975.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "59ce5fca74f5c0670e6c8694db858244f88574064aedd3b18818369d8bfe7d77",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      0,
+      266,
+      266
+    ],
+    "headWidth": 195,
+    "neckWidth": 109,
+    "neckY": 196,
+    "shoulderY": 254
+  },
+  {
+    "file": "p213198.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "8eb040449bbec3cb2d2e0c4e10948bdf4abb8b0b5bf21af811b5b567a1087f52",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Chelsea half-body: full short hair, beard and neck; small blue neckline.",
+    "headWidth": 104,
+    "neckWidth": 108,
+    "neckY": 104,
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p213999.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "910acf6aa98ff4bc3f9f6ccde83d156bd3dd35c31b0756a6249fc9e14cdbcfd5",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      106,
+      0,
+      264,
+      264
+    ],
+    "headWidth": 166,
+    "neckWidth": 103,
+    "neckY": 203,
+    "shoulderY": 252
+  },
+  {
+    "file": "p214285.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "b17d153a6228b2072226e6c76d6a26fecf23330d3ceafa509f838cd4260c0a12",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      116,
+      0,
+      271,
+      271
+    ],
+    "headWidth": 160,
+    "neckWidth": 101,
+    "neckY": 208,
+    "shoulderY": 259
+  },
+  {
+    "file": "p215460.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "7f2a4de55fc13b94df95fef6c124cea078fcc208b05c3a8019146efe5630b232",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      124,
+      0,
+      244,
+      244
+    ],
+    "headWidth": 170,
+    "neckWidth": 91,
+    "neckY": 181,
+    "shoulderY": 232
+  },
+  {
+    "file": "p220598.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "44dc0151081d16e81cf66fa088c94f0adb6698b42fd922152e39efca9b47df8b",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Burnley half-body: retain locks at both sides of face and neck, end below pale-blue collar.",
+    "headWidth": 91,
+    "neckWidth": 95,
+    "neckY": 105,
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p220684.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "02cdcbe893aaf4179347204d1bf0c3417ab1d860baf4acab6be2410ae2faf37f",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      136,
+      0,
+      223,
+      223
+    ],
+    "headWidth": 138,
+    "neckWidth": 101,
+    "neckY": 181,
+    "shoulderY": 211
+  },
+  {
+    "file": "p220695.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "bf1bf0672f39daaca6a9b250e24a12f6251d91595dc1dd2494b2c05ec5c7f8b0",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      122,
+      0,
+      250,
+      250
+    ],
+    "headWidth": 188,
+    "neckWidth": 171,
+    "neckY": 181,
+    "shoulderY": 238
+  },
+  {
+    "file": "p221399.png",
+    "size": [
+      216,
+      277
+    ],
+    "sha256": "03d90b608a5d04221f72b0b604afa5f36ddeea7882e8844ea80799249b7c3eac",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Leeds half-body: complete short hair and long neck, small white shirt below neckline.",
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p223336.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "711dcc7aa8c32090a6734eaf7607abdc1d11931425d175cf4af155eca2aa9dad",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      42,
+      0,
+      132,
+      132
+    ],
+    "headWidth": 81,
+    "neckWidth": 49,
+    "neckY": 102,
+    "shoulderY": 125
+  },
+  {
+    "file": "p223911.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "0ce49e821937a133cbe373c44eb4b88b5268bcb543ab0813a1d9bdf1a48263d5",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      113,
+      0,
+      274,
+      274
+    ],
+    "headWidth": 152,
+    "neckWidth": 99,
+    "neckY": 194,
+    "shoulderY": 262
+  },
+  {
+    "file": "p224024.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "8205d2e08c4dffde9812640ba902e26a20ea93f8428357421908b706633c6fa0",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed West Ham half-body: swept hair, beard and neck retained, small claret shoulder tops.",
+    "rect": [
+      40,
+      0,
+      140,
+      135
+    ]
+  },
+  {
+    "file": "p224068.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "c02d7483f0a1149493c2a9bd6bf914eba85528ac01f95b050840c5386b2a05b5",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      109,
+      0,
+      281,
+      281
+    ],
+    "headWidth": 170,
+    "neckWidth": 101,
+    "neckY": 192,
+    "shoulderY": 269
+  },
+  {
+    "file": "p224967.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "77c0bb962d176e00c135044b86ec7751a3ab72706a2a0edcb9abcba08aa7c72f",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      116,
+      2,
+      257,
+      257
+    ],
+    "headWidth": 164,
+    "neckWidth": 101,
+    "neckY": 196,
+    "shoulderY": 247
+  },
+  {
+    "file": "p224995.png",
+    "size": [
+      218,
+      280
+    ],
+    "sha256": "96b7b8e102c39d152bb24cba4e005f947f94e8324a92be9e53d45c5796736c6f",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      50,
+      0,
+      121,
+      121
+    ],
+    "headWidth": 68,
+    "neckWidth": 49,
+    "neckY": 101,
+    "shoulderY": 114
+  },
+  {
+    "file": "p226597.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "6aaf11732a03e0ec108f565c937b251635a299d852721365ce9b6aed94a0d675",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      95,
+      0,
+      281,
+      281
+    ],
+    "headWidth": 156,
+    "neckWidth": 110,
+    "neckY": 183,
+    "shoulderY": 269
+  },
+  {
+    "file": "p226956.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "bc9a347e7b522100f10568fe2794cd79a4de6d6e6286dd8dd77a45ab7bb94cd0",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      110,
+      0,
+      260,
+      260
+    ],
+    "headWidth": 150,
+    "neckWidth": 95,
+    "neckY": 181,
+    "shoulderY": 248
+  },
+  {
+    "file": "p229384.png",
+    "size": [
+      216,
+      280
+    ],
+    "sha256": "526cb3722cf6c756d06bd618f441ec05d8a6df5bd9c2aa936ff6879c287f8d1f",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      36,
+      0,
+      132,
+      132
+    ],
+    "headWidth": 76,
+    "neckWidth": 50,
+    "neckY": 101,
+    "shoulderY": 125
+  },
+  {
+    "file": "p230376.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "bf14fa077bb5d21fd6ef996e1e9bae7d36e65b6087f4b91f2297fa1c40dfc7a6",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      98,
+      0,
+      278,
+      278
+    ],
+    "headWidth": 163,
+    "neckWidth": 119,
+    "neckY": 211,
+    "shoulderY": 266
+  },
+  {
+    "file": "p232571.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "7f3cf790de1cafa93dd2705f7e41f1e141f0d23fe516264f7128f448f10ea615",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      132,
+      0,
+      236,
+      236
+    ],
+    "headWidth": 155,
+    "neckWidth": 100,
+    "neckY": 180,
+    "shoulderY": 224
+  },
+  {
+    "file": "p232792.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "12ca9e720848f5fa5f74ec62c144dc502cb077300c74d6639db995e5b161ddd3",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      40,
+      0,
+      144,
+      144
+    ],
+    "headWidth": 90,
+    "neckWidth": 58,
+    "neckY": 102,
+    "shoulderY": 137
+  },
+  {
+    "file": "p232820.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "7feb1e682217e5d19e80d9d8dfd8897869c0ca59a007de32a4ef2c89824694ac",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      127,
+      0,
+      233,
+      233
+    ],
+    "headWidth": 145,
+    "neckWidth": 86,
+    "neckY": 182,
+    "shoulderY": 221
+  },
+  {
+    "file": "p235674.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "200b8566a426bf645d9fc0a086b4b3c00821b7f61e870bb5e6998f532694e730",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      0,
+      250,
+      250
+    ],
+    "headWidth": 143,
+    "neckWidth": 99,
+    "neckY": 181,
+    "shoulderY": 238
+  },
+  {
+    "file": "p240299.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "e7369b10c32201a189a46658a3b968ca17a9405f9cae8f54338bfdac58c58462",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      42,
+      1,
+      134,
+      134
+    ],
+    "headWidth": 80,
+    "neckWidth": 55,
+    "neckY": 105,
+    "shoulderY": 128
+  },
+  {
+    "file": "p240514.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "d1829d4311482d297dd54e81f99babda3811924ffeaf61888aca09e5f257623f",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      125,
+      0,
+      270,
+      270
+    ],
+    "headWidth": 153,
+    "neckWidth": 104,
+    "neckY": 185,
+    "shoulderY": 258
+  },
+  {
+    "file": "p243345.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "98d5c5550b2d8a08d80172882230ff5b5c0a773d8b56f1d53d2626e8da08fe43",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      42,
+      4,
+      132,
+      132
+    ],
+    "headWidth": 74,
+    "neckWidth": 45,
+    "neckY": 107,
+    "shoulderY": 129
+  },
+  {
+    "file": "p244731.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "40079b55e4470f94e8b9e1033edc9ed2dcb8a7d6226b1767d92cc64ad7972c1e",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      44,
+      0,
+      129,
+      129
+    ],
+    "headWidth": 76,
+    "neckWidth": 49,
+    "neckY": 103,
+    "shoulderY": 122
+  },
+  {
+    "file": "p247245.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "69f7510c5b38ab9d18f790b903f9a53ba60e1bafd7b1f00df370002a3cb72028",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      0,
+      252,
+      252
+    ],
+    "headWidth": 132,
+    "neckWidth": 91,
+    "neckY": 180,
+    "shoulderY": 240
+  },
+  {
+    "file": "p247670.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "8e21fa28bb2e3af57b1478a8faa88ceb08834935a8d66f01fc373f4995e57f4d",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      112,
+      0,
+      276,
+      276
+    ],
+    "headWidth": 159,
+    "neckWidth": 106,
+    "neckY": 196,
+    "shoulderY": 264
+  },
+  {
+    "file": "p248937.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "9dfa1cdc70d4aee5744ef27a7a7a0797caa0476f13b10bdbc299d443c3e00675",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Leeds half-body: retain curled hair, beard and neck; stop below black-edged collar.",
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p37096.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "6d06e987b466140d15b7820ea82cef579ad345cfbe36b8fda51dfc2705d933fb",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      0,
+      275,
+      275
+    ],
+    "headWidth": 153,
+    "neckWidth": 104,
+    "neckY": 183,
+    "shoulderY": 263
+  },
+  {
+    "file": "p424044.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "b6c69771604fb96dc7d778e022fca8ef52cfafa20a8670d151bf8d408ec40529",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      120,
+      0,
+      252,
+      252
+    ],
+    "headWidth": 151,
+    "neckWidth": 111,
+    "neckY": 185,
+    "shoulderY": 240
+  },
+  {
+    "file": "p428580.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "db29e25f1f6892f5cd3350267a5f3a55084eb9ecb34bc3eee6582704bf6d6f77",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Coventry half-body: short hair, face and neck retained; little striped jersey.",
+    "headWidth": 93,
+    "neckWidth": 98,
+    "neckY": 107,
+    "rect": [
+      40,
+      0,
+      140,
+      125
+    ]
+  },
+  {
+    "file": "p428971.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "e77c8390ac523dce742f6e7824223aac58cacb57630f4aefbf7d2a20d01239a8",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      0,
+      274,
+      274
+    ],
+    "headWidth": 154,
+    "neckWidth": 97,
+    "neckY": 186,
+    "shoulderY": 262
+  },
+  {
+    "file": "p429414.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "bfc2d0ab01f7e35aea383cbcecd2303f5897eadbca8621607c4c8113bcd024d7",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      109,
+      0,
+      282,
+      282
+    ],
+    "headWidth": 157,
+    "neckWidth": 106,
+    "neckY": 195,
+    "shoulderY": 270
+  },
+  {
+    "file": "p433312.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "25828e04416b0e4cb0e0bcb7180e28f3fef48ef62821806316a4c5859419bfd8",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Wolves half-body: retain high curly hair and full long neck, yellow shirt collar.",
+    "headWidth": 70,
+    "neckWidth": 70,
+    "neckY": 101,
+    "rect": [
+      40,
+      0,
+      140,
+      140
+    ]
+  },
+  {
+    "file": "p433952.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "05ce6794069ef351134644afb727605aa0c1a56eecc9a8397350889921af8dcf",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      118,
+      0,
+      267,
+      267
+    ],
+    "headWidth": 175,
+    "neckWidth": 112,
+    "neckY": 191,
+    "shoulderY": 255
+  },
+  {
+    "file": "p434399.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "6ebc4b822d433aec66ed75ba3286353670ec418fbe8098426c345d555d6c3d8e",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      92,
+      0,
+      286,
+      286
+    ],
+    "headWidth": 161,
+    "neckWidth": 110,
+    "neckY": 222,
+    "shoulderY": 274
+  },
+  {
+    "file": "p436234.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "6dbcae628c0af5e11e3ca9e8ab9a95e4415a6e563f4f5a24d95b88d36b8fec53",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      40,
+      0,
+      131,
+      131
+    ],
+    "headWidth": 80,
+    "neckWidth": 48,
+    "neckY": 102,
+    "shoulderY": 124
+  },
+  {
+    "file": "p436893.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "79aaf8dd81413e82d61144946976a45f86d18db7a1f9115833f877fdd7e4a6eb",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      125,
+      0,
+      250,
+      250
+    ],
+    "headWidth": 168,
+    "neckWidth": 111,
+    "neckY": 190,
+    "shoulderY": 238
+  },
+  {
+    "file": "p437742.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "21bd228e58efc9a5e6f366cdf421b86e102f332fa3930b09b388dc5336dd24c0",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      111,
+      0,
+      280,
+      280
+    ],
+    "headWidth": 152,
+    "neckWidth": 99,
+    "neckY": 214,
+    "shoulderY": 268
+  },
+  {
+    "file": "p438098.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "e9fc58e0c27d6f36eb007448bda4814ee29c524d8769f4924a48d9394b9614e3",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      102,
+      0,
+      284,
+      284
+    ],
+    "headWidth": 147,
+    "neckWidth": 93,
+    "neckY": 204,
+    "shoulderY": 272
+  },
+  {
+    "file": "p439135.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "188533b571f0ac27d2110dd8631bbf723deea97d2f673e0c9d4dd379c2e4ec8d",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      118,
+      0,
+      265,
+      265
+    ],
+    "headWidth": 158,
+    "neckWidth": 109,
+    "neckY": 185,
+    "shoulderY": 253
+  },
+  {
+    "file": "p440148.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "94d07bb9bb7cf99d69f63a37488ba504020fea8f2513b71aa18bf6ae59a13c09",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      50,
+      0,
+      123,
+      123
+    ],
+    "headWidth": 79,
+    "neckWidth": 51,
+    "neckY": 101,
+    "shoulderY": 116
+  },
+  {
+    "file": "p440854.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "ac1a34cf2c9eee991020f0bafe200916292811828e68d91e4a2d927a195ae47f",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      0,
+      258,
+      258
+    ],
+    "headWidth": 150,
+    "neckWidth": 96,
+    "neckY": 181,
+    "shoulderY": 246
+  },
+  {
+    "file": "p440955.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "01704e81727c2019dc61fa77be0e8a24c84fb21d729b05ef7139074c894a1d15",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      122,
+      0,
+      236,
+      236
+    ],
+    "headWidth": 135,
+    "neckWidth": 99,
+    "neckY": 181,
+    "shoulderY": 224
+  },
+  {
+    "file": "p441024.png",
+    "size": [
+      219,
+      280
+    ],
+    "sha256": "54246cdd8affb764e58a062bc8ddd46be71eb2a92104c13a3ffc812f4c07d6dc",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      38,
+      0,
+      127,
+      127
+    ],
+    "headWidth": 72,
+    "neckWidth": 49,
+    "neckY": 101,
+    "shoulderY": 120
+  },
+  {
+    "file": "p441192.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "5dd4c9851cb395179ab6753ec4da91b5003635f5c64568f2f90334b2ffae6697",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      112,
+      0,
+      258,
+      258
+    ],
+    "headWidth": 158,
+    "neckWidth": 103,
+    "neckY": 181,
+    "shoulderY": 246
+  },
+  {
+    "file": "p441240.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "2207a5945d9586677108db2257b93db431132ded352f0827b7ffde2275ae1bb1",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Bournemouth half-body: full spiked hair and neck retained, small black collar.",
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p441271.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "92da4f4d22fc2663df490d677038f3fbe232826c4badcdb8aabcda39adc6a322",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      118,
+      0,
+      259,
+      259
+    ],
+    "headWidth": 158,
+    "neckWidth": 120,
+    "neckY": 181,
+    "shoulderY": 247
+  },
+  {
+    "file": "p444172.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "4ab665a02eae00881b10cd405976501a8c03980a50b8500f16c5446fd64d938a",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      104,
+      0,
+      274,
+      274
+    ],
+    "headWidth": 148,
+    "neckWidth": 108,
+    "neckY": 186,
+    "shoulderY": 262
+  },
+  {
+    "file": "p447203.png",
+    "size": [
+      214,
+      279
+    ],
+    "sha256": "7d7495be4c4f4edbcb30d80b1dcfa03228bebbbdac956cd2218d6ee7d8bf02e1",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Liverpool half-body: retain short hair and tall neck with top of red shirt.",
+    "headWidth": 68,
+    "neckWidth": 72,
+    "neckY": 103,
+    "rect": [
+      35,
+      0,
+      145,
+      140
+    ]
+  },
+  {
+    "file": "p447325.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "20beac6e1bdc698c439f1bc47818dd865d82f88bb4455371a24b4175139343a6",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      52,
+      0,
+      129,
+      129
+    ],
+    "headWidth": 79,
+    "neckWidth": 52,
+    "neckY": 101,
+    "shoulderY": 122
+  },
+  {
+    "file": "p447715.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "a2128759b008929a935d80bfe50a271948dc34e68fffeb5acadc4861f36d30b4",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      116,
+      0,
+      240,
+      240
+    ],
+    "headWidth": 145,
+    "neckWidth": 94,
+    "neckY": 181,
+    "shoulderY": 228
+  },
+  {
+    "file": "p449988.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "f3bec6178f030e722dcd1bdc1c5051dcdbd3cfe42cb3593b1fcabf26833bc8f5",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      90,
+      0,
+      307,
+      307
+    ],
+    "headWidth": 222,
+    "neckWidth": 140,
+    "neckY": 237,
+    "shoulderY": 295
+  },
+  {
+    "file": "p450072.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "14e5e39f765a10a6ef195cd32479e75b7158fdf2a7dae96c9d0ffe093bc13b32",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      0,
+      242,
+      242
+    ],
+    "headWidth": 141,
+    "neckWidth": 103,
+    "neckY": 181,
+    "shoulderY": 230
+  },
+  {
+    "file": "p450535.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "3e98433a967c3f76b4bf575b2588220c624185f5903fd857e1d403a96996a4e0",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      32,
+      0,
+      152,
+      152
+    ],
+    "headWidth": 95,
+    "neckWidth": 55,
+    "neckY": 107,
+    "shoulderY": 145
+  },
+  {
+    "file": "p450539.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "259fc042ae036bd1aba1c4d7554a28cff026ae1b9d09ddbefa436a86c057c79a",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      97,
+      0,
+      265,
+      265
+    ],
+    "headWidth": 151,
+    "neckWidth": 106,
+    "neckY": 183,
+    "shoulderY": 253
+  },
+  {
+    "file": "p450542.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "2566ebe4d9e5aaca01b08d86ccf3419de3f85f45f48fa1d72c7519166854da60",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      100,
+      0,
+      295,
+      295
+    ],
+    "headWidth": 181,
+    "neckWidth": 102,
+    "neckY": 188,
+    "shoulderY": 283
+  },
+  {
+    "file": "p451432.png",
+    "size": [
+      220,
+      279
+    ],
+    "sha256": "da00a81397e9817ce7a78081af2a984bf821c297416894082c7884e15db8374b",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      52,
+      0,
+      124,
+      124
+    ],
+    "headWidth": 67,
+    "neckWidth": 54,
+    "neckY": 100,
+    "shoulderY": 117
+  },
+  {
+    "file": "p458297.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "fe485a19b87cf919539939a3e23e2b2e06db437e81579be07c6cdbafd9e39571",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      130,
+      0,
+      259,
+      259
+    ],
+    "headWidth": 185,
+    "neckWidth": 84,
+    "neckY": 200,
+    "shoulderY": 247
+  },
+  {
+    "file": "p461421.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "f9607e3da3b61b7cb58899eafc46e0251431f3564747b41d09e8f18857a02429",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Villa three-quarter pose: face sits left of image centre; retain full hair and neck, omit hands and sponsor.",
+    "headWidth": 93,
+    "neckWidth": 99,
+    "neckY": 103,
+    "rect": [
+      35,
+      0,
+      135,
+      130
+    ]
+  },
+  {
+    "file": "p461446.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "7b991466d1c3c5382ad31114d588d920bd10cf1a67b8a5d902a120b62cc3b286",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      132,
+      0,
+      272,
+      272
+    ],
+    "headWidth": 191,
+    "neckWidth": 100,
+    "neckY": 210,
+    "shoulderY": 260
+  },
+  {
+    "file": "p461484.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "343e46925e8f40a6255de5f706c34e2616dac459daa493bf7695d6906fa9dbbd",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      37,
+      4,
+      138,
+      138
+    ],
+    "headWidth": 78,
+    "neckWidth": 45,
+    "neckY": 111,
+    "shoulderY": 135
+  },
+  {
+    "file": "p461537.png",
+    "size": [
+      720,
+      981
+    ],
+    "sha256": "63fc8ccb74ad14c63597c4ffdf036a81f637f3fa32ca312f16d02d80c2621bb1",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed opaque MU black goalkeeper bust: hair begins near y20 and neck ends near y665; include slight black collar, omit chest badge.",
+    "rect": [
+      10,
+      10,
+      700,
+      700
+    ]
+  },
+  {
+    "file": "p461567.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "ded8f4c7fe85d304bf99c33339e5aaa8396d3192a811b29095366a0447f2208e",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Burnley half-body: full short hair and neck, small pale-blue collar.",
+    "headWidth": 92,
+    "neckWidth": 98,
+    "neckY": 105,
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p462381.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "09005d3516c1abf70542b6c4afd611989562b3504f492956d2ea355246a604c2",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Villa goalkeeper side-facing pose: shift crop right to preserve blond fringe and nose, include neck and black collar, omit gloves.",
+    "rect": [
+      60,
+      0,
+      135,
+      135
+    ]
+  },
+  {
+    "file": "p462492.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "d0fbcf92ddb11c7265b205bde4b885fe8ed48ebbe7fb34d63d59b3ddc55bf601",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Villa goalkeeper half-body: short hair and neck retained, only upper black jersey.",
+    "headWidth": 94,
+    "neckWidth": 103,
+    "neckY": 101,
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p462635.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "eede0ce34a28c6b8f1a01ccf0271e90c1b817db3832731328b5dbb97d8434165",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      112,
+      1,
+      268,
+      268
+    ],
+    "headWidth": 161,
+    "neckWidth": 104,
+    "neckY": 186,
+    "shoulderY": 257
+  },
+  {
+    "file": "p463748.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "7b9ddfce9ec5fb8578dd1036edd75c3625eee8a151986509a5a7c0bd8adc1f4c",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      109,
+      0,
+      261,
+      261
+    ],
+    "headWidth": 148,
+    "neckWidth": 105,
+    "neckY": 181,
+    "shoulderY": 249
+  },
+  {
+    "file": "p465527.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "b513ffe80c7466bc4bdbc9402208b27d5af85b8c7d0762b5743e63e8c13f93eb",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      115,
+      0,
+      260,
+      260
+    ],
+    "headWidth": 164,
+    "neckWidth": 137,
+    "neckY": 215,
+    "shoulderY": 248
+  },
+  {
+    "file": "p465680.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "d01adce9211617370a7c2e1f0574b7fc6cec64cfe291d7c6d8fdf4131f018f23",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      126,
+      0,
+      258,
+      258
+    ],
+    "headWidth": 149,
+    "neckWidth": 113,
+    "neckY": 184,
+    "shoulderY": 246
+  },
+  {
+    "file": "p465702.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "8d4a3e878d1df777ea47a6aea6787d2a8e1ae7295534ed73763aea1bf335315b",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      38,
+      0,
+      133,
+      133
+    ],
+    "headWidth": 82,
+    "neckWidth": 52,
+    "neckY": 101,
+    "shoulderY": 126
+  },
+  {
+    "file": "p465920.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "e28e6c2cfbcbb28d3b68f20869c44358c12408ff665651a7cc7cc14c76b7f7d8",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      118,
+      2,
+      275,
+      275
+    ],
+    "headWidth": 156,
+    "neckWidth": 112,
+    "neckY": 190,
+    "shoulderY": 265
+  },
+  {
+    "file": "p466117.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "222bd5f4fdaf160f445543bfb574d4d854933accda6e877f9b3f3c909e73d2cf",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      120,
+      0,
+      276,
+      276
+    ],
+    "headWidth": 164,
+    "neckWidth": 106,
+    "neckY": 180,
+    "shoulderY": 264
+  },
+  {
+    "file": "p467169.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "7632b2d7071b5e3cc83ef4e83efe46e5ce27cef4d1dd1e3bbc50c8f9140ceb20",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      46,
+      0,
+      138,
+      138
+    ],
+    "headWidth": 76,
+    "neckWidth": 51,
+    "neckY": 103,
+    "shoulderY": 131
+  },
+  {
+    "file": "p469247.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "208aef6bcd26307a5c184971865334f67de2573141f6a5673378e68ed3813784",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      112,
+      0,
+      253,
+      253
+    ],
+    "headWidth": 150,
+    "neckWidth": 107,
+    "neckY": 187,
+    "shoulderY": 241
+  },
+  {
+    "file": "p470294.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "925987c1899302680f75553abb79f3511bbb8736a8f2a835088cd204fbb976d3",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      40,
+      2,
+      136,
+      136
+    ],
+    "headWidth": 85,
+    "neckWidth": 73,
+    "neckY": 108,
+    "shoulderY": 131
+  },
+  {
+    "file": "p471798.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "91cf463695571e8240102a9f32fb2eba1e01aed0dabb21549ddf89f022671297",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      117,
+      0,
+      268,
+      268
+    ],
+    "headWidth": 168,
+    "neckWidth": 107,
+    "neckY": 189,
+    "shoulderY": 256
+  },
+  {
+    "file": "p472739.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "2139b63e472b2c02ad47d0d9b3bb1805b0125c996bf57766665b70d5de242d34",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      106,
+      0,
+      272,
+      272
+    ],
+    "headWidth": 160,
+    "neckWidth": 104,
+    "neckY": 210,
+    "shoulderY": 260
+  },
+  {
+    "file": "p474120.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "7b0a3505020ad8fdce3901a81333b71e810318bd98e6e5dc5b6390f835e22efe",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      42,
+      1,
+      139,
+      139
+    ],
+    "headWidth": 85,
+    "neckWidth": 50,
+    "neckY": 105,
+    "shoulderY": 133
+  },
+  {
+    "file": "p475123.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "0ce9667f3ae37450de461642be98fb03cfc0b97f0eab2db726c0770666cd6aa5",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      112,
+      0,
+      266,
+      266
+    ],
+    "headWidth": 159,
+    "neckWidth": 116,
+    "neckY": 186,
+    "shoulderY": 254
+  },
+  {
+    "file": "p477547.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "a64030b549c34a5aac5347b2f02b2547a4f70a7c6997d15e2fc905fa083a3009",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Leeds half-body: swept hair and long neck retained, little white jersey below collar.",
+    "rect": [
+      40,
+      0,
+      140,
+      135
+    ]
+  },
+  {
+    "file": "p477580.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "8b35a989a19a5c92ebbc493a7cd8499b64d0747b64a8450614c7132528a00425",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      47,
+      1,
+      126,
+      126
+    ],
+    "headWidth": 76,
+    "neckWidth": 53,
+    "neckY": 105,
+    "shoulderY": 120
+  },
+  {
+    "file": "p481283.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "80d5eb6336b8e65aa7598c11ec8594ee6d5f333c44e4408a64ac4ddd0221b628",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      108,
+      5,
+      268,
+      268
+    ],
+    "headWidth": 141,
+    "neckWidth": 95,
+    "neckY": 220,
+    "shoulderY": 261
+  },
+  {
+    "file": "p481655.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "f31749e2e018d0cf9eece91e05d40c9400b7cbfc8db34338bfa8a36005d0e38b",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      95,
+      0,
+      281,
+      281
+    ],
+    "headWidth": 163,
+    "neckWidth": 107,
+    "neckY": 183,
+    "shoulderY": 269
+  },
+  {
+    "file": "p483364.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "eb94948ca242937348464a9e69fd6ae781d0768d8fde63cb4fed50565b096947",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      48,
+      2,
+      123,
+      123
+    ],
+    "headWidth": 64,
+    "neckWidth": 46,
+    "neckY": 105,
+    "shoulderY": 118
+  },
+  {
+    "file": "p487117.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "51b3ecf2dba39e86029f9369ddd9682cd2647d6e8783272c5bc72575bfcade07",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      118,
+      0,
+      255,
+      255
+    ],
+    "headWidth": 143,
+    "neckWidth": 99,
+    "neckY": 183,
+    "shoulderY": 243
+  },
+  {
+    "file": "p487702.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "73430fa14c2e5ca349b8db3b9c0a9f886995bb5568b2b5b9ae5e1e2704223fb0",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      119,
+      0,
+      241,
+      241
+    ],
+    "headWidth": 189,
+    "neckWidth": 172,
+    "neckY": 194,
+    "shoulderY": 229
+  },
+  {
+    "file": "p489571.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "20d3498613892305224b9d9a2b75a647f4cfc769b9e5a2ac12e0815b19182256",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      116,
+      0,
+      257,
+      257
+    ],
+    "headWidth": 135,
+    "neckWidth": 95,
+    "neckY": 181,
+    "shoulderY": 245
+  },
+  {
+    "file": "p490000.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "1b24ab503df56da90471d3558145489e12bc9e4b5c83a881bd195c5c126cb0ce",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      144,
+      0,
+      231,
+      231
+    ],
+    "headWidth": 138,
+    "neckWidth": 103,
+    "neckY": 182,
+    "shoulderY": 219
+  },
+  {
+    "file": "p490145.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "94e17b8361cccaba337e0c82355d33222aecb22b0e7c8c57bfac35e8e5cc4f6e",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Spurs half-body: preserve tall flat-top hair and neck, small white neckline.",
+    "headWidth": 80,
+    "neckWidth": 86,
+    "neckY": 102,
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p490881.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "a6642f380f1f54bb253b0118593efba0a6076c35b0033b1bde2733b4a5b53406",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      131,
+      0,
+      255,
+      255
+    ],
+    "headWidth": 147,
+    "neckWidth": 100,
+    "neckY": 180,
+    "shoulderY": 243
+  },
+  {
+    "file": "p490885.png",
+    "size": [
+      216,
+      279
+    ],
+    "sha256": "3b91a51da838303b2bc9262517bb99e3f3f2a44a15cc46e9d0162b27b70997a2",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      42,
+      0,
+      126,
+      126
+    ],
+    "headWidth": 74,
+    "neckWidth": 49,
+    "neckY": 101,
+    "shoulderY": 119
+  },
+  {
+    "file": "p491012.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "54a37ef3bf8627012a49db8c09bec19fca7749eea0b106a3b3c351bcec3b9df5",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      0,
+      272,
+      272
+    ],
+    "headWidth": 159,
+    "neckWidth": 106,
+    "neckY": 195,
+    "shoulderY": 260
+  },
+  {
+    "file": "p491287.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "e924d76e450dcb991221507e82135317494201718059508c272e418faa95872c",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      39,
+      0,
+      134,
+      134
+    ],
+    "headWidth": 72,
+    "neckWidth": 47,
+    "neckY": 104,
+    "shoulderY": 127
+  },
+  {
+    "file": "p491557.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "fc4deb70210e550def327c434a0e49c1436ff0bce21fee94c7295104cf7874fc",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      50,
+      0,
+      125,
+      125
+    ],
+    "headWidth": 68,
+    "neckWidth": 50,
+    "neckY": 103,
+    "shoulderY": 118
+  },
+  {
+    "file": "p491745.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "df6ed53843c12f28a9cc27cf648a1e0bf00c6b34d356bb2a37c93697b51ee8b1",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      48,
+      0,
+      125,
+      125
+    ],
+    "headWidth": 73,
+    "neckWidth": 51,
+    "neckY": 103,
+    "shoulderY": 118
+  },
+  {
+    "file": "p492066.png",
+    "size": [
+      219,
+      280
+    ],
+    "sha256": "9c07cc47bb0843613ac8fbd65c233d23d150893532b90272e944adc2a66ba627",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      46,
+      0,
+      128,
+      128
+    ],
+    "headWidth": 71,
+    "neckWidth": 47,
+    "neckY": 101,
+    "shoulderY": 121
+  },
+  {
+    "file": "p492368.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "f785068600692d7f0a744be9a49da1adfb0b990d645b211eee9942f1d9f58dd9",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Leeds 500px bust: long wide locks extend to collar level; wider crop retains all locks and neck, small white shoulder tops.",
+    "headWidth": 209,
+    "neckWidth": 208,
+    "neckY": 185,
+    "rect": [
+      80,
+      0,
+      340,
+      320
+    ]
+  },
+  {
+    "file": "p493250.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "20fd78de768938a2f3434153c36ddee11a7c6b152e61ca710ca315d6abd1c875",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      40,
+      0,
+      135,
+      135
+    ],
+    "headWidth": 77,
+    "neckWidth": 50,
+    "neckY": 101,
+    "shoulderY": 128
+  },
+  {
+    "file": "p493837.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "e70147861dc9645b68fc6dcce390860c06607d34cc6f3a8c8afedfcea6f52a7a",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Sunderland half-body: full short hair and neck retained, stop below striped collar.",
+    "headWidth": 72,
+    "neckWidth": 77,
+    "neckY": 102,
+    "rect": [
+      45,
+      0,
+      135,
+      130
+    ]
+  },
+  {
+    "file": "p495145.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "c85dc242e432094631dbf1189eab4299914b12209f92d5c7ea12afa02e0b8819",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      104,
+      0,
+      281,
+      281
+    ],
+    "headWidth": 165,
+    "neckWidth": 100,
+    "neckY": 181,
+    "shoulderY": 269
+  },
+  {
+    "file": "p495161.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "f6fe2927072a4e5bf54cf56d0aff7847c1cb005a474f8f60c661a7d84405dddd",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      120,
+      0,
+      274,
+      274
+    ],
+    "headWidth": 155,
+    "neckWidth": 105,
+    "neckY": 186,
+    "shoulderY": 262
+  },
+  {
+    "file": "p496178.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "3873ebe6c57a06b257f94640f1dbd7519f701e27480115b9dc771d77abe1ec05",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      48,
+      2,
+      126,
+      126
+    ],
+    "headWidth": 73,
+    "neckWidth": 52,
+    "neckY": 105,
+    "shoulderY": 121
+  },
+  {
+    "file": "p496185.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "ff891cf5e0a5c2dcee4d3912cfcf982bb1ab1b1124eba802223171a2ef6b4072",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      38,
+      0,
+      144,
+      144
+    ],
+    "headWidth": 92,
+    "neckWidth": 46,
+    "neckY": 101,
+    "shoulderY": 137
+  },
+  {
+    "file": "p497606.png",
+    "size": [
+      220,
+      279
+    ],
+    "sha256": "d5baa9dda7dfba29204191099cdb0ecc76d329ab41c62115f6b6598cf154830b",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      44,
+      0,
+      131,
+      131
+    ],
+    "headWidth": 98,
+    "neckWidth": 91,
+    "neckY": 111,
+    "shoulderY": 124
+  },
+  {
+    "file": "p497894.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "a5142bbaf8ae859b7908edb3de6289fe9a13cd50746083db5f0bcb960d59c168",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      138,
+      0,
+      254,
+      254
+    ],
+    "headWidth": 150,
+    "neckWidth": 104,
+    "neckY": 181,
+    "shoulderY": 242
+  },
+  {
+    "file": "p499175.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "c824515381c009835f4ba945c23dd4d21d22f26378f7618ca087dddf65ea2053",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      40,
+      1,
+      132,
+      132
+    ],
+    "headWidth": 72,
+    "neckWidth": 52,
+    "neckY": 105,
+    "shoulderY": 126
+  },
+  {
+    "file": "p499717.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "57215fc5ae2d2c550cd837e635180f8aa8820ff7a0b9889186e4a5967445da74",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      105,
+      1,
+      272,
+      272
+    ],
+    "headWidth": 157,
+    "neckWidth": 109,
+    "neckY": 200,
+    "shoulderY": 261
+  },
+  {
+    "file": "p499721.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "cd64c6126cb69f578ab9aa8da011ea26fed49bc7e344675c5306606325d1afab",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Spurs half-body: swept hair and long neck retained, little navy-edged white shirt.",
+    "headWidth": 81,
+    "neckWidth": 85,
+    "neckY": 104,
+    "rect": [
+      40,
+      0,
+      140,
+      135
+    ]
+  },
+  {
+    "file": "p499726.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "67d39476e3f85a338b68bc6dd536bae7392321000d75741a83e76854058207a4",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      118,
+      0,
+      267,
+      267
+    ],
+    "headWidth": 167,
+    "neckWidth": 96,
+    "neckY": 185,
+    "shoulderY": 255
+  },
+  {
+    "file": "p500696.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "8cfe9df4c01b795823816be6a4cd2c286d1414494a0b8c1de4255b20f2e42079",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      128,
+      0,
+      238,
+      238
+    ],
+    "headWidth": 143,
+    "neckWidth": 86,
+    "neckY": 186,
+    "shoulderY": 226
+  },
+  {
+    "file": "p502697.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "7de0853afe28ec9e71b20e5a0f01572f752a0fb81ac39088e63c72ce587145fd",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      110,
+      0,
+      271,
+      271
+    ],
+    "headWidth": 163,
+    "neckWidth": 108,
+    "neckY": 184,
+    "shoulderY": 259
+  },
+  {
+    "file": "p503300.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "07243edcf2bdae2e444cfc7c5d100f8a2251774568ae9f4b4b239d121dd756a9",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      97,
+      0,
+      271,
+      271
+    ],
+    "headWidth": 151,
+    "neckWidth": 96,
+    "neckY": 195,
+    "shoulderY": 259
+  },
+  {
+    "file": "p510362.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "263bd687307cc2b174105868e4fd9985cece7a96d52a7877a63eecdc7345f6eb",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      130,
+      0,
+      265,
+      265
+    ],
+    "headWidth": 164,
+    "neckWidth": 118,
+    "neckY": 185,
+    "shoulderY": 253
+  },
+  {
+    "file": "p510500.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "5e917bc12933b57ceb31926ae6e7ecf9dc849d82d068f0c293b42752dcd6b85b",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      0,
+      267,
+      267
+    ],
+    "headWidth": 168,
+    "neckWidth": 114,
+    "neckY": 181,
+    "shoulderY": 255
+  },
+  {
+    "file": "p513433.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "367d1d296f66db078b616cdeb450e08e9edb42781df624d02c32f9ea1ff96411",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      121,
+      0,
+      259,
+      259
+    ],
+    "headWidth": 144,
+    "neckWidth": 101,
+    "neckY": 183,
+    "shoulderY": 247
+  },
+  {
+    "file": "p513834.png",
+    "size": [
+      220,
+      279
+    ],
+    "sha256": "e25e3ac5c81df3e1e74b7dd8cd26ef3305bb11d3caf2febda34f909d7c3f1fc3",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      42,
+      0,
+      142,
+      142
+    ],
+    "headWidth": 82,
+    "neckWidth": 52,
+    "neckY": 108,
+    "shoulderY": 135
+  },
+  {
+    "file": "p514613.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "8d5de09dff6d375798f0f0c183232bef58f47bb46489467a043564f09e85fbf9",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      110,
+      0,
+      249,
+      249
+    ],
+    "headWidth": 138,
+    "neckWidth": 90,
+    "neckY": 181,
+    "shoulderY": 237
+  },
+  {
+    "file": "p515024.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "98d1aa0461d0b6459845ea8d6254a0a431c7e6b8ff62317c514496dbc8a16ae0",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      44,
+      1,
+      127,
+      127
+    ],
+    "headWidth": 74,
+    "neckWidth": 56,
+    "neckY": 105,
+    "shoulderY": 121
+  },
+  {
+    "file": "p516211.png",
+    "size": [
+      220,
+      277
+    ],
+    "sha256": "cadfefd7ae89c8f946926cbe77613bbe0db4fbae89d0178f788de3df953ca49b",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      34,
+      0,
+      132,
+      132
+    ],
+    "headWidth": 73,
+    "neckWidth": 49,
+    "neckY": 100,
+    "shoulderY": 125
+  },
+  {
+    "file": "p516939.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "d6e26117487a2a98d99424fd5647cb3d274bb75720d5160b0c281829c4e40f66",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      96,
+      0,
+      270,
+      270
+    ],
+    "headWidth": 162,
+    "neckWidth": 118,
+    "neckY": 207,
+    "shoulderY": 258
+  },
+  {
+    "file": "p517052.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "dd1e3b0350868803a99707adbc1be58e87cbcac772f170be0ce0f5cf179a1375",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      1,
+      267,
+      267
+    ],
+    "headWidth": 161,
+    "neckWidth": 113,
+    "neckY": 190,
+    "shoulderY": 256
+  },
+  {
+    "file": "p518335.png",
+    "size": [
+      600,
+      900
+    ],
+    "sha256": "2b815acbd38b66875c4cc8b9a16ff5e8c9dc3403cf0a8bf90763dfabbc3c07b3",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Chelsea 600x900 full torso: curly hair at y20, chin near y240 and neck ends y345; crop ends just below black collar.",
+    "headWidth": 319,
+    "neckWidth": 323,
+    "neckY": 336,
+    "rect": [
+      110,
+      0,
+      380,
+      380
+    ]
+  },
+  {
+    "file": "p518438.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "18e06953f528c5d8363ef3fef5e3f2a5f0327bba55fd8d762348ca7bb9a61dee",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      36,
+      8,
+      142,
+      142
+    ],
+    "headWidth": 75,
+    "neckWidth": 48,
+    "neckY": 109,
+    "shoulderY": 143
+  },
+  {
+    "file": "p519440.png",
+    "size": [
+      1600,
+      1600
+    ],
+    "sha256": "0f155e7ed963e236b7f4e023642d23d59ea2b803216cc6ae008fbd0b6502e9c9",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      358,
+      0,
+      794,
+      794
+    ],
+    "headWidth": 493,
+    "neckWidth": 345,
+    "neckY": 576,
+    "shoulderY": 754
+  },
+  {
+    "file": "p519634.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "53cca56aba757aefb5f5582c9d6d3bbd35b0b71edfd1007d3dcb20a6c9edd5b5",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      88,
+      0,
+      288,
+      288
+    ],
+    "headWidth": 158,
+    "neckWidth": 111,
+    "neckY": 200,
+    "shoulderY": 276
+  },
+  {
+    "file": "p519895.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "dec3ef26bc37dae78a8b34913fd31fc70820a544f4efa3b79c6ab7eff79d8dbc",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      117,
+      0,
+      251,
+      251
+    ],
+    "headWidth": 149,
+    "neckWidth": 95,
+    "neckY": 182,
+    "shoulderY": 239
+  },
+  {
+    "file": "p530318.png",
+    "size": [
+      626,
+      929
+    ],
+    "sha256": "b193d6603c8178e0f8b996058b3f8ba396d9e8cdd71d5e2e944f482cf774bee3",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Palace 626x929 crossed-arm image: locks start y25, neck ends near y345; retain locks and striped collar, omit crossed arms.",
+    "headWidth": 443,
+    "neckWidth": 445,
+    "neckY": 350,
+    "rect": [
+      135,
+      10,
+      380,
+      380
+    ]
+  },
+  {
+    "file": "p531363.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "6d2d9cfdb1755e0d9d6073fa92e2050037ac770361e41af09a5015091313592d",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      51,
+      0,
+      123,
+      123
+    ],
+    "headWidth": 70,
+    "neckWidth": 56,
+    "neckY": 103,
+    "shoulderY": 116
+  },
+  {
+    "file": "p531989.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "89d78cda700c508d29df8898cb7d92460637a3fbd96ef22a00299c2092d04d00",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      106,
+      0,
+      273,
+      273
+    ],
+    "headWidth": 168,
+    "neckWidth": 140,
+    "neckY": 226,
+    "shoulderY": 261
+  },
+  {
+    "file": "p533710.png",
+    "size": [
+      220,
+      278
+    ],
+    "sha256": "a0eba8a63368529e18eba534528530d96c80e1a1c956575837f6a65aeb1ffb32",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Brentford half-body: complete short hair, face and neck; little striped collar.",
+    "headWidth": 73,
+    "neckWidth": 76,
+    "neckY": 101,
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p535818.png",
+    "size": [
+      220,
+      279
+    ],
+    "sha256": "b643c6bb9c1905dfa25db91a7e97d28ec083d31f4bb203d02b36bfd18f96929a",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      42,
+      0,
+      132,
+      132
+    ],
+    "headWidth": 77,
+    "neckWidth": 50,
+    "neckY": 102,
+    "shoulderY": 125
+  },
+  {
+    "file": "p536108.png",
+    "size": [
+      450,
+      570
+    ],
+    "sha256": "f3d5049e4ce9211a1b83f45c2178f203b35fa590c54bab06a55c22a0803ee4b0",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Spurs 450x570 goalkeeper half-body: retain full curly hair, chin and neck, small blue collar; omit chest sponsor.",
+    "rect": [
+      95,
+      0,
+      260,
+      260
+    ]
+  },
+  {
+    "file": "p536109.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "3febc14bbb7150b2d41ee6ea9ac3a547ef767966089719abfc5707599f37b9a9",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      94,
+      0,
+      273,
+      273
+    ],
+    "headWidth": 153,
+    "neckWidth": 106,
+    "neckY": 181,
+    "shoulderY": 261
+  },
+  {
+    "file": "p536119.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "370c41685d6792abe356f250c431e07c604734208490722809b147a5dcad98ae",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      112,
+      0,
+      279,
+      279
+    ],
+    "headWidth": 159,
+    "neckWidth": 99,
+    "neckY": 186,
+    "shoulderY": 267
+  },
+  {
+    "file": "p536134.png",
+    "size": [
+      450,
+      570
+    ],
+    "sha256": "8000f2609ff3cc34268f6acb9401c23f07bb4a7ebe1817737eb8be6c5d971377",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      100,
+      0,
+      246,
+      246
+    ],
+    "headWidth": 171,
+    "neckWidth": 154,
+    "neckY": 209,
+    "shoulderY": 232
+  },
+  {
+    "file": "p536694.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "d208768cf589ca15d265d77baf4c0235b36bbc55b32e49fd24028f221de374c5",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed QPR half-body: full short hair and neck retained; slight white-blue-red collar.",
+    "headWidth": 79,
+    "neckWidth": 83,
+    "neckY": 105,
+    "rect": [
+      40,
+      0,
+      140,
+      125
+    ]
+  },
+  {
+    "file": "p548308.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "3c8e10839e5f5fab1d3ecfcf1eba5ecf1fc74ff9a904ce9640e6cc19856e27e0",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Spurs half-body: wider window retains locks hanging beside face and full neck, white neckline.",
+    "rect": [
+      35,
+      0,
+      150,
+      140
+    ]
+  },
+  {
+    "file": "p549074.png",
+    "size": [
+      220,
+      278
+    ],
+    "sha256": "e2cc3983e956897459ffa505d77540f75e0e51091b5530da4ea3e27b05589bd2",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      35,
+      0,
+      140,
+      140
+    ],
+    "headWidth": 79,
+    "neckWidth": 51,
+    "neckY": 110,
+    "shoulderY": 133
+  },
+  {
+    "file": "p549939.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "2abc8de7f7e39e7a4365c084dd8a7954cf7fbb88e62cbb3a5e9cf2c7b95caaea",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      110,
+      0,
+      296,
+      296
+    ],
+    "headWidth": 169,
+    "neckWidth": 110,
+    "neckY": 199,
+    "shoulderY": 284
+  },
+  {
+    "file": "p550090.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "f88194cfd03d3a718a530c5d0e458ec1f23bfaa6ab8597de9b33e086c84b793f",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      118,
+      0,
+      269,
+      269
+    ],
+    "headWidth": 147,
+    "neckWidth": 103,
+    "neckY": 181,
+    "shoulderY": 257
+  },
+  {
+    "file": "p550141.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "ab6e7a1ce077b56dbb52655a1e7006163768fd25cf5d86f89dd6f6d498491e7f",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Brighton half-body: swept hair and tall neck retained; little blue-white collar.",
+    "rect": [
+      40,
+      0,
+      140,
+      140
+    ]
+  },
+  {
+    "file": "p551153.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "d9cdf474a325dfd09d0cf518534a0f91ee148e3b6d9fbaf8b7fdc22a34fb4901",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      118,
+      0,
+      243,
+      243
+    ],
+    "headWidth": 140,
+    "neckWidth": 90,
+    "neckY": 181,
+    "shoulderY": 231
+  },
+  {
+    "file": "p551206.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "de38af27e2b7b795f9ad5f7f01d0395629790e81b505c920859d16f78d443188",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      40,
+      0,
+      134,
+      134
+    ],
+    "headWidth": 76,
+    "neckWidth": 51,
+    "neckY": 102,
+    "shoulderY": 127
+  },
+  {
+    "file": "p551221.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "b8070d1d67346d5c52cbfb4d3cd298324c714e82a8c1aa8c2dffa4d0adf39831",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      94,
+      0,
+      301,
+      301
+    ],
+    "headWidth": 163,
+    "neckWidth": 106,
+    "neckY": 202,
+    "shoulderY": 289
+  },
+  {
+    "file": "p552427.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "23f0887b3427dcd296fe4095a62ea9649010c9bfdb7e450a0ba5fb2d332e85ec",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      48,
+      1,
+      122,
+      122
+    ],
+    "headWidth": 71,
+    "neckWidth": 64,
+    "neckY": 105,
+    "shoulderY": 116
+  },
+  {
+    "file": "p553299.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "609f60b7aa09ae36c9dae0cde40aaa3b6c66bed5cd21d396210eac810bc7f2ac",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      110,
+      0,
+      267,
+      267
+    ],
+    "headWidth": 162,
+    "neckWidth": 89,
+    "neckY": 191,
+    "shoulderY": 255
+  },
+  {
+    "file": "p553742.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "740754c7d8d4590d77015ac88efc30573cef11a1c9e973d1d33e2171280d7d73",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      38,
+      9,
+      131,
+      131
+    ],
+    "headWidth": 75,
+    "neckWidth": 46,
+    "neckY": 110,
+    "shoulderY": 133
+  },
+  {
+    "file": "p556639.png",
+    "size": [
+      720,
+      981
+    ],
+    "sha256": "07277da75c669ed9f59621b82fbc4a7b5df9077840285d8c4da18c0c09a4ad93",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed opaque MU red bust: full broad swept hair begins y30, long neck and folded collar end near y720; cut before chest logos.",
+    "rect": [
+      5,
+      20,
+      710,
+      710
+    ]
+  },
+  {
+    "file": "p559684.png",
+    "size": [
+      720,
+      981
+    ],
+    "sha256": "639ce6d8de186c4dcdbc038dee2c230bdd184a278cd0b18051c9bd83ffa4ca80",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed opaque MU red bust: hair begins y45, chin near y505, neck and collar end near y660; crop keeps hair and a little shirt.",
+    "rect": [
+      40,
+      30,
+      650,
+      650
+    ]
+  },
+  {
+    "file": "p559962.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "f1538338fa431164eba99bffa7014e481ff4c0ef7dcadfed4336e4a530183913",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      96,
+      0,
+      301,
+      301
+    ],
+    "headWidth": 180,
+    "neckWidth": 109,
+    "neckY": 225,
+    "shoulderY": 289
+  },
+  {
+    "file": "p565297.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "4f33e94fa77186af2db99f41ba49908a66a11161012b99d205f56db4d76a4e43",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Leeds three-quarter action pose: hair and face sit left of torso centre; preserve curls, nose and neck, omit chest and arm.",
+    "headWidth": 86,
+    "neckWidth": 92,
+    "neckY": 101,
+    "rect": [
+      35,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p565431.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "658c2c92e4c38ddf1db56f9dda2181c228a1672c551730d465fe87895697bfdb",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      118,
+      0,
+      258,
+      258
+    ],
+    "headWidth": 171,
+    "neckWidth": 106,
+    "neckY": 193,
+    "shoulderY": 246
+  },
+  {
+    "file": "p567119.png",
+    "size": [
+      600,
+      900
+    ],
+    "sha256": "a3d0174d89af0e58179d463b7ba8f9f12f7419b6de622af819fc14fa406b6774",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Chelsea 600x900 full torso: all locks begin y30 and end beside jaw; neck and folded blue collar end near y400; omit chest crests.",
+    "headWidth": 243,
+    "neckWidth": 248,
+    "neckY": 344,
+    "rect": [
+      115,
+      10,
+      410,
+      410
+    ]
+  },
+  {
+    "file": "p570241.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "0b38a36f2101a0cb56e65454096e94c8f6e60d2dce09fa6479e7f9264e05d8cd",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      122,
+      1,
+      274,
+      274
+    ],
+    "headWidth": 161,
+    "neckWidth": 107,
+    "neckY": 196,
+    "shoulderY": 263
+  },
+  {
+    "file": "p573062.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "e27c86d31e39890dfa29546e0693f5eab37a06a94e18fe3a7500627753d9b0a8",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      41,
+      0,
+      126,
+      126
+    ],
+    "headWidth": 91,
+    "neckWidth": 68,
+    "neckY": 101,
+    "shoulderY": 119
+  },
+  {
+    "file": "p575034.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "218f5a2115a0544d4cc6560b1b16ec0a345228b0cbb2a2912543fab25c498945",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      33,
+      0,
+      154,
+      154
+    ],
+    "headWidth": 91,
+    "neckWidth": 48,
+    "neckY": 103,
+    "shoulderY": 147
+  },
+  {
+    "file": "p575204.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "336017c882c8ab8c2b8ec814be518cf37c1e09a0f0bcd06c881f450de5090572",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      48,
+      0,
+      123,
+      123
+    ],
+    "headWidth": 75,
+    "neckWidth": 54,
+    "neckY": 103,
+    "shoulderY": 116
+  },
+  {
+    "file": "p576620.png",
+    "size": [
+      720,
+      981
+    ],
+    "sha256": "14bbe29cacf06c244707ea7703eaab95eda993315ca22e085e1171483d620603",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed opaque MU red bust: retain full dark hair starting y60, face and neck through folded collar near y720; omit chest crests.",
+    "rect": [
+      20,
+      40,
+      680,
+      700
+    ]
+  },
+  {
+    "file": "p576634.png",
+    "size": [
+      720,
+      981
+    ],
+    "sha256": "ad99df01356a6d56333cbd2f30b62ebfa8646f15a5a6a0b281edd8d1ac6ceeb4",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed opaque MU red bust: swept hair begins y45, neck extends to y690 and collar to y715; retain complete hair and neck.",
+    "rect": [
+      20,
+      20,
+      680,
+      710
+    ]
+  },
+  {
+    "file": "p576637.png",
+    "size": [
+      720,
+      981
+    ],
+    "sha256": "d29533f8571118640f5a019f1b5127f4fea86eb094578e8622048e005b596ba3",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed opaque MU red bust: wide locks start y65 and end beside shoulders; retain complete locks, neck and collar near y680.",
+    "rect": [
+      35,
+      45,
+      650,
+      650
+    ]
+  },
+  {
+    "file": "p577114.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "56d874eec7f39fed54a40a2b042079029e51b2e65998aad83fad6c5bca9dc9cc",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed West Ham half-body: high curls and long neck retained; little claret shirt below collar.",
+    "rect": [
+      40,
+      0,
+      145,
+      140
+    ]
+  },
+  {
+    "file": "p577285.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "999d4cae080318346ab352570dc210590975d2418b02a46d853bc8000c2ab7df",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      116,
+      3,
+      267,
+      267
+    ],
+    "headWidth": 151,
+    "neckWidth": 102,
+    "neckY": 197,
+    "shoulderY": 258
+  },
+  {
+    "file": "p577974.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "59d2a9df7e541d4baffe55df42f32c6e46afea452d1353c67104f3c6bec1f007",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      112,
+      0,
+      277,
+      277
+    ],
+    "headWidth": 159,
+    "neckWidth": 108,
+    "neckY": 193,
+    "shoulderY": 265
+  },
+  {
+    "file": "p577978.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "b6965a94e9857453e64bb28e1e0fa7555d4f1dc682b733283026d771701a5c20",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      112,
+      0,
+      286,
+      286
+    ],
+    "headWidth": 168,
+    "neckWidth": 104,
+    "neckY": 187,
+    "shoulderY": 274
+  },
+  {
+    "file": "p577980.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "c34c6ed4be073568353e69c56beb3f2a124cb3a1b20d851b15a404275e2944b6",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      131,
+      0,
+      253,
+      253
+    ],
+    "headWidth": 164,
+    "neckWidth": 107,
+    "neckY": 196,
+    "shoulderY": 241
+  },
+  {
+    "file": "p588555.png",
+    "size": [
+      1000,
+      940
+    ],
+    "sha256": "7cddcc3b274dd6eff0578749950e329c48e88f8335db1d4df86855fa00342027",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed opaque 1000x940 MU goalkeeper bust: hair begins near y45 and neck ends near y610; centre on face, retain small black collar, omit sponsor.",
+    "rect": [
+      180,
+      20,
+      640,
+      640
+    ]
+  },
+  {
+    "file": "p591357.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "e5a0443b0dc59e2e90251f0bd08f19e4a6c55b0be4a3b2fcd5f310fe25c190ce",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      48,
+      0,
+      133,
+      133
+    ],
+    "headWidth": 78,
+    "neckWidth": 52,
+    "neckY": 103,
+    "shoulderY": 126
+  },
+  {
+    "file": "p592740.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "1619b7013ddaee31f46400dbcd4cc8403e29ea9fcd5dd44f8c17b77947166f5a",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      1,
+      273,
+      273
+    ],
+    "headWidth": 166,
+    "neckWidth": 111,
+    "neckY": 191,
+    "shoulderY": 262
+  },
+  {
+    "file": "p596042.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "55e8bf7010f37edb60947c2545020b08578e24a7ba789eba62d6a9e6a939761a",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      44,
+      0,
+      134,
+      134
+    ],
+    "headWidth": 75,
+    "neckWidth": 51,
+    "neckY": 104,
+    "shoulderY": 127
+  },
+  {
+    "file": "p597320.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "50f5995a660273f552c5b9f0250a27b055792b334517c616320e2e5ade376ce7",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      81,
+      0,
+      299,
+      299
+    ],
+    "headWidth": 166,
+    "neckWidth": 113,
+    "neckY": 180,
+    "shoulderY": 287
+  },
+  {
+    "file": "p597983.png",
+    "size": [
+      3333,
+      5002
+    ],
+    "sha256": "cafb664d0a358562670e4fb5ade1996129f9470c6e9e96629c6265096441db94",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Chelsea 3333x5002 full torso: viewed at 1280x1920; complete hair starts about y90 original, neck ends about y1960; crop ends just below white neckline, omit torso.",
+    "headWidth": 2165,
+    "neckWidth": 2166,
+    "neckY": 1869,
+    "rect": [
+      620,
+      45,
+      2100,
+      2100
+    ]
+  },
+  {
+    "file": "p59859.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "3dde0a82ae7f053de007ddebf227d384580ad2c00cdac0185a0f817eb55393e6",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      110,
+      0,
+      261,
+      261
+    ],
+    "headWidth": 150,
+    "neckWidth": 102,
+    "neckY": 198,
+    "shoulderY": 249
+  },
+  {
+    "file": "p600882.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "0c0ca47da547ce0b82820aee62af595a7aa8783595171148a2e44903e2b39049",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      108,
+      0,
+      291,
+      291
+    ],
+    "headWidth": 163,
+    "neckWidth": 103,
+    "neckY": 183,
+    "shoulderY": 279
+  },
+  {
+    "file": "p604211.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "1070ce80389be7403920701105a0edf3b5040cad6c776071112adf9253bded74",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      34,
+      0,
+      146,
+      146
+    ],
+    "headWidth": 77,
+    "neckWidth": 52,
+    "neckY": 104,
+    "shoulderY": 139
+  },
+  {
+    "file": "p606775.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "4a1692fbcb252ebdfcecb20dfc5e0f4f1c21fe91bf9851cf3b7af4dbeba28a0a",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      130,
+      0,
+      265,
+      265
+    ],
+    "headWidth": 165,
+    "neckWidth": 108,
+    "neckY": 206,
+    "shoulderY": 253
+  },
+  {
+    "file": "p606921.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "40f4a8a74265d80c62436ae30ccd90f2ec13a0f1cf6ff5bdf0b4b47a739956d8",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      121,
+      0,
+      278,
+      278
+    ],
+    "headWidth": 188,
+    "neckWidth": 116,
+    "neckY": 218,
+    "shoulderY": 266
+  },
+  {
+    "file": "p610799.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "61f75cd4380af367aa936b1262c53114208686935eca6394aa107e6936ecd0c3",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      124,
+      0,
+      257,
+      257
+    ],
+    "headWidth": 141,
+    "neckWidth": 104,
+    "neckY": 182,
+    "shoulderY": 245
+  },
+  {
+    "file": "p611134.png",
+    "size": [
+      600,
+      900
+    ],
+    "sha256": "7159614717f0bbe0a34226d5cbf4e1bda511ccc756994be3af5790cce5edf166",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Chelsea 600x900 full torso: close hair starts y15, chin near y290 and neck ends y380; stop just below white collar.",
+    "headWidth": 368,
+    "neckWidth": 376,
+    "neckY": 334,
+    "rect": [
+      105,
+      0,
+      400,
+      400
+    ]
+  },
+  {
+    "file": "p611695.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "4472e09d48180510e4091e1e9c6deb9014e7d4250314662452f3e024ca78fda4",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      134,
+      3,
+      237,
+      237
+    ],
+    "headWidth": 149,
+    "neckWidth": 100,
+    "neckY": 188,
+    "shoulderY": 228
+  },
+  {
+    "file": "p611912.png",
+    "size": [
+      600,
+      900
+    ],
+    "sha256": "0f771d7938457405b3434c84eca8375a69f4144e0ff220caacaeb919c5d45a41",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Chelsea 600x900 full torso: broad blond locks span x135-465 and start y15, long neck ends y450; wide crop retains every lock and small folded collar.",
+    "headWidth": 314,
+    "neckWidth": 213,
+    "neckY": 332,
+    "rect": [
+      45,
+      0,
+      500,
+      500
+    ]
+  },
+  {
+    "file": "p611917.png",
+    "size": [
+      450,
+      570
+    ],
+    "sha256": "f198cbdae7ee2ae922e1b60b7c1f6f920566e324646af2cf836c1fd7fd2cca56",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      89,
+      0,
+      275,
+      275
+    ],
+    "headWidth": 176,
+    "neckWidth": 97,
+    "neckY": 209,
+    "shoulderY": 261
+  },
+  {
+    "file": "p611920.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "908ab7372a2ff9c2acde3840e08e015dd1ae4192662328f601b20306dcec3ee7",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      103,
+      0,
+      287,
+      287
+    ],
+    "headWidth": 176,
+    "neckWidth": 93,
+    "neckY": 208,
+    "shoulderY": 275
+  },
+  {
+    "file": "p611921.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "ecaa2baaa2d795f28fe08ca14bdc54b1c8513ef4712852baad26d9753d71c48b",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      102,
+      0,
+      295,
+      295
+    ],
+    "headWidth": 169,
+    "neckWidth": 108,
+    "neckY": 188,
+    "shoulderY": 283
+  },
+  {
+    "file": "p612534.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "f4eae6ee12b6d874ad7fe23164fa1388748b04a73d4308012597f967f95957f9",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      112,
+      0,
+      269,
+      269
+    ],
+    "headWidth": 170,
+    "neckWidth": 149,
+    "neckY": 225,
+    "shoulderY": 257
+  },
+  {
+    "file": "p616065.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "693282f80457ea9a536aebd3375e220d62b78ea3ac1aa09b8b29739877a86dcc",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      40,
+      3,
+      142,
+      142
+    ],
+    "headWidth": 78,
+    "neckWidth": 49,
+    "neckY": 106,
+    "shoulderY": 138
+  },
+  {
+    "file": "p616077.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "8a4927602d52ac239da024be7d63d691c0a8cc3b84f0a4fd61e73c6d6d323f98",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      30,
+      0,
+      147,
+      147
+    ],
+    "headWidth": 86,
+    "neckWidth": 51,
+    "neckY": 103,
+    "shoulderY": 140
+  },
+  {
+    "file": "p616221.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "bff2bc5029350f9428e19c14ef530b0f684e150e47adabed9f7656bb95534488",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      100,
+      0,
+      286,
+      286
+    ],
+    "headWidth": 216,
+    "neckWidth": 107,
+    "neckY": 200,
+    "shoulderY": 274
+  },
+  {
+    "file": "p616222.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "f2850e6a2fd66d4502fb4351c8cbfd01b2ac847daeee0e93cead19573880710e",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      107,
+      0,
+      277,
+      277
+    ],
+    "headWidth": 159,
+    "neckWidth": 103,
+    "neckY": 183,
+    "shoulderY": 265
+  },
+  {
+    "file": "p616252.png",
+    "size": [
+      600,
+      900
+    ],
+    "sha256": "c5b0f979fc525e2c0d73c62b63203093a219905a7b8ecee93f8fa818405756a6",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Chelsea 600x900 full torso: curly hair starts y15, chin near y245, neck ends y345; small white neckline retained.",
+    "headWidth": 396,
+    "neckWidth": 397,
+    "neckY": 336,
+    "rect": [
+      110,
+      0,
+      370,
+      370
+    ]
+  },
+  {
+    "file": "p616286.png",
+    "size": [
+      600,
+      900
+    ],
+    "sha256": "cfad82199b5cbd3473653b375e11a85d52222ea61ebec1bc7a0147bdd60e56f9",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Chelsea 600x900 full torso: large afro begins y10, chin near y310 and neck ends y440; retain complete afro and small blue collar.",
+    "headWidth": 231,
+    "neckWidth": 230,
+    "neckY": 332,
+    "rect": [
+      65,
+      0,
+      460,
+      460
+    ]
+  },
+  {
+    "file": "p616288.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "504992940e64c63ef9df94d6f84e6f42ae947abed087c47441b108a9d4884241",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      45,
+      1,
+      134,
+      134
+    ],
+    "headWidth": 79,
+    "neckWidth": 50,
+    "neckY": 105,
+    "shoulderY": 128
+  },
+  {
+    "file": "p618873.png",
+    "size": [
+      720,
+      981
+    ],
+    "sha256": "a41fb7b2517a354621f05313bc0eb875a0bb17d1865f25d5e06b79e0fbd6b779",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed opaque MU red bust: locks start y35 and frame the face, long neck ends y690 and collar y730; preserve all locks and collar.",
+    "rect": [
+      10,
+      20,
+      700,
+      720
+    ]
+  },
+  {
+    "file": "p619734.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "7ba1414e249029fa673194f5e139c768fd322b002ad77b00b0a5e526d5831a53",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      98,
+      0,
+      294,
+      294
+    ],
+    "headWidth": 162,
+    "neckWidth": 104,
+    "neckY": 193,
+    "shoulderY": 282
+  },
+  {
+    "file": "p622536.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "726b5e06ffc36d34bb5ece095e81822b3af0345ec8ea9314836c03fcdd8d9c9a",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      45,
+      0,
+      125,
+      125
+    ],
+    "headWidth": 71,
+    "neckWidth": 56,
+    "neckY": 102,
+    "shoulderY": 118
+  },
+  {
+    "file": "p622758.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "0eadd54475edab33ce35ce31022e0ec551cddd2daede4ef95a29dae289ac4b15",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      108,
+      0,
+      290,
+      290
+    ],
+    "headWidth": 160,
+    "neckWidth": 109,
+    "neckY": 207,
+    "shoulderY": 278
+  },
+  {
+    "file": "p623110.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "8dc5f479da1cac1fa329668774d6a716c67d01d2285f7988c176bce8d8c7c1a1",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      98,
+      0,
+      267,
+      267
+    ],
+    "headWidth": 168,
+    "neckWidth": 98,
+    "neckY": 198,
+    "shoulderY": 255
+  },
+  {
+    "file": "p626464.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "d9387123b87d9118de01e3ca46d16b836a17a71e32f6793f41e129f5bdcbecc1",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      108,
+      0,
+      284,
+      284
+    ],
+    "headWidth": 158,
+    "neckWidth": 103,
+    "neckY": 209,
+    "shoulderY": 272
+  },
+  {
+    "file": "p628204.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "0e7b3ab1f99c87cb54d1ffb74e583e2d995bac888ef3e551e1b96bf423ab3cfc",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      121,
+      0,
+      268,
+      268
+    ],
+    "headWidth": 160,
+    "neckWidth": 108,
+    "neckY": 195,
+    "shoulderY": 256
+  },
+  {
+    "file": "p643135.png",
+    "size": [
+      218,
+      279
+    ],
+    "sha256": "152dfdcf245d3d32e65c607cd1494f93da03e2d6189ecf6e96d72b857a1af9ac",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      48,
+      0,
+      130,
+      130
+    ],
+    "headWidth": 86,
+    "neckWidth": 52,
+    "neckY": 101,
+    "shoulderY": 123
+  },
+  {
+    "file": "p643426.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "60e93f1c1e3ba6dcd36847be8925168706781837cb7de525ae96f2cb1c34c2a5",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      48,
+      1,
+      125,
+      125
+    ],
+    "headWidth": 69,
+    "neckWidth": 53,
+    "neckY": 105,
+    "shoulderY": 119
+  },
+  {
+    "file": "p643970.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "51b941f0c07a347e8774d3cd03a11b4313a1f301e87a154a44a062c39cfb25b0",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      38,
+      0,
+      144,
+      144
+    ],
+    "headWidth": 89,
+    "neckWidth": 51,
+    "neckY": 104,
+    "shoulderY": 137
+  },
+  {
+    "file": "p646243.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "d8c944a2133857e800fa2b4ee430b3bc7a27b514120bbfc383b2598be6d0a845",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      116,
+      0,
+      269,
+      269
+    ],
+    "headWidth": 145,
+    "neckWidth": 97,
+    "neckY": 183,
+    "shoulderY": 257
+  },
+  {
+    "file": "p647429.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "b832e44f5ad10a311e025fa4b91e9d3ae16cab582b334544b9acf9d979b9e1cc",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      114,
+      0,
+      269,
+      269
+    ],
+    "headWidth": 163,
+    "neckWidth": 120,
+    "neckY": 212,
+    "shoulderY": 257
+  },
+  {
+    "file": "p649240.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "4a0f5c081bb6ac64618a9e28ffbe805c372d98189b7b295724786fc6187752fc",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Brentford half-body: short hair, face and neck retained; small black-edged striped collar.",
+    "headWidth": 71,
+    "neckWidth": 76,
+    "neckY": 105,
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ]
+  },
+  {
+    "file": "p653481.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "25cbafb5c838f9a996483ec35acb09e81eada6afaa1ae0be79600594ff4eeb92",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      116,
+      0,
+      256,
+      256
+    ],
+    "headWidth": 153,
+    "neckWidth": 105,
+    "neckY": 187,
+    "shoulderY": 244
+  },
+  {
+    "file": "p671606.png",
+    "size": [
+      3333,
+      5000
+    ],
+    "sha256": "9170e0a233a7b3cc4be6064a2937a64f4eb433df7e5c2a634ec5f7cef8b064c8",
+    "status": "cropped",
+    "reason": "reviewed override: Reviewed Chelsea 3333x5000 full torso: viewed at 1280x1920; broad afro starts about y35 original and spans x1010-2440, neck and folded collar end near y2320; preserve all hair and small collar.",
+    "headWidth": 1299,
+    "neckWidth": 862,
+    "neckY": 1858,
+    "rect": [
+      525,
+      0,
+      2350,
+      2350
+    ]
+  },
+  {
+    "file": "p690838.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "74258efc2f5471c1833e81192b582eb604ea0870186fa9bd596310a578a9a0ef",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      132,
+      6,
+      239,
+      239
+    ],
+    "headWidth": 162,
+    "neckWidth": 107,
+    "neckY": 190,
+    "shoulderY": 233
+  },
+  {
+    "file": "p69752.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "27ad54ed892c2b0c2200c57f82475a993536ba25f9aecf53c5f37e06ef1f0689",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      106,
+      0,
+      272,
+      272
+    ],
+    "headWidth": 136,
+    "neckWidth": 94,
+    "neckY": 210,
+    "shoulderY": 260
+  },
+  {
+    "file": "p699989.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "827810c42f699b0b17e473b85e07286ac20dd7f46cc425f8be01e2e5e490e50c",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      98,
+      0,
+      276,
+      276
+    ],
+    "headWidth": 162,
+    "neckWidth": 110,
+    "neckY": 200,
+    "shoulderY": 264
+  },
+  {
+    "file": "p82143.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "a235c6ea406e215d696e9d36154ffb6a3d77e2cd2bbd92b6e95cf73b09c2b94f",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      110,
+      0,
+      256,
+      256
+    ],
+    "headWidth": 147,
+    "neckWidth": 106,
+    "neckY": 180,
+    "shoulderY": 244
+  },
+  {
+    "file": "p85971.png",
+    "size": [
+      220,
+      280
+    ],
+    "sha256": "2649f1d9f54e167e166e32d4dac8168351c8c9caba86cb0b9d0b6f8af8966a4f",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      44,
+      2,
+      133,
+      133
+    ],
+    "headWidth": 77,
+    "neckWidth": 46,
+    "neckY": 105,
+    "shoulderY": 128
+  },
+  {
+    "file": "p91889.png",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "817456044b6b115431ab38bccac07280b838e184283201a49e439cff8baca0b9",
+    "status": "cropped",
+    "reason": "alpha head / neck / shoulder transition",
+    "rect": [
+      117,
+      0,
+      272,
+      272
+    ],
+    "headWidth": 160,
+    "neckWidth": 107,
+    "neckY": 218,
+    "shoulderY": 260
+  }
+]

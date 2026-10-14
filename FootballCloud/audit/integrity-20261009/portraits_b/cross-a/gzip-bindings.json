@@ -1,0 +1,260 @@
+[
+  {
+    "system_id": "GAME:FC26:PLAYER:276718",
+    "bindings": []
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:75770",
+    "bindings": []
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:75772",
+    "bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portrait-a-cross-source-pages\\75772.html.gz",
+        "sha256": "f6937a639a9e36aaec4608a5f348e33b39bde58bfa3ee4c69ed0d35dc02e0d3d",
+        "decoded_sha256": "2c1a2209e4251a16253d8878485b6efd6fdb1ddbe73b0a7cd17cbffca7fe4ec5",
+        "title": "Edozie pens first professional contract | Academy | Latest News | Wolverhampton Wanderers FC",
+        "asset": "https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg",
+        "snippet": " <meta name=\"twitter:title\" property=\"og:title\" content=\"Edozie pens first professional contract\">\r\n    <meta name=\"twitter:image\" property=\"og:image\" content=\"https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg\">\r\n    <meta name=\"twitter:description\" property=\"og:description\" content=\"Tom Edozie has put pen-to-paper on his first professional contract with Wolves.\">",
+        "name_present": true
+      }
+    ]
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:77540",
+    "bindings": []
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:78227",
+    "bindings": []
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:80711",
+    "bindings": []
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:80816",
+    "bindings": []
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:81895",
+    "bindings": []
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:82187",
+    "bindings": []
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:82350",
+    "bindings": []
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:82853",
+    "bindings": []
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:82968",
+    "bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portrait-a-cross-source-pages\\653481-pl.html.gz",
+        "sha256": "2dbcea747d1e043cb5e4f1c036a174bef64b61c2f5378eeefb687e6638201622",
+        "decoded_sha256": "ecb8c94a58dedf6b1cc8ba747d921f55bbb6173a6436c4965f53f5b0f43cad78",
+        "title": "Alysson Aston Villa Forward, Profile & Stats | Premier League",
+        "asset": "653481.png",
+        "snippet": "ound, otherwise fall back to the old one -->\n\n\n    \n\t\n\n    <link rel=\"preload\" href=\"https://resources.premierleague.com/premierleague25/photos/players/110x140/653481.png\" as=\"image\" fetchPriority=\"high\" />\n\n\n</head>\n\n<body class=\"js-lazy-load-images wireframe-ui {{theme}}\" data-widget=\"viewport-glue\">\n\n\t\n\n        \n        \n        \n        \n        \n        \n        \n        \n        \n        \n  ",
+        "name_present": true
+      }
+    ]
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:83381",
+    "bindings": []
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:85333",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:153127",
+    "bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portrait-a-cross-source-pages\\153127.html.gz",
+        "sha256": "0f21665f1e187ad11f483efc34f0070935496019db0cc5124515f6c17359f3de",
+        "decoded_sha256": "e63c8acfbd209f3c1060ad9c94ed79ee3d7113bc0ae9f1a6cce05b1afe856d32",
+        "title": "Isaac Hayden joins QPR on loan | NUFC",
+        "asset": "isaac-hayden-clapping-fans.jpg",
+        "snippet": "ity=\"high\"/><link rel=\"preload\" as=\"image\" imageSrcSet=\"https://contentfulproxy.stadion.io/9ec6988xevcz/1WFdtgTaGz6ZvToaR3N9vQ/6c10bc55083e2efa2e0c97b419162db2/isaac-hayden-clapping-fans.jpg?fm=webp&fit=fill&f=face&w=360&h=203&q=75 360w, https://contentfulproxy.stadion.io/9ec6988xevcz/1WFdtgTaGz6ZvToaR3N9vQ/6c10bc55083e2efa2e0c97b419162db2/isaac-hayden-clapping-fans.jpg?fm=webp&fit=fill&f=face&w=7",
+        "name_present": true
+      }
+    ]
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:250735",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:474907",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:476502",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:494556",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:496279",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:499167",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:499716",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:499731",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:500058",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:502988",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:505079",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:514315",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:514362",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:514515",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:516234",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:516875",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:519909",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:520280",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:530331",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:534836",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:536682",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:536687",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:537403",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:546865",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:547671",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:547720",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:550596",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:553747",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:554054",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:556637",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:559610",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:560248",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:560441",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:563324",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:564505",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:564510",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:566213",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:566214",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:568159",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:569577",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:570929",
+    "bindings": []
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:571449",
+    "bindings": []
+  }
+]

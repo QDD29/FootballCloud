@@ -1,0 +1,1002 @@
+=== 1 ===
+请签到！
+p 桌面电脑选择进入操作系统sys3
+p 到教室的同学，请到前面签到。
+p 请各组按分组集中入座，便于实验课时组员之间的讨论。
+
+
+=== 2 ===
+云计算平台（SaaS、PaaS、IaaS）和环境
+的搭建、配置、与部署机制
+林绍福
+2026年9月24日
+School of Software Engineering (BJUT-SSE) 云服务工程（Cloud Service Engineering） 
+实验一
+
+
+=== 3 ===
+互动交流
+n 请各组副组长分别简要介绍各组自学
+Java、UML、Power Designer的进展
+Ø 课后的学习进展？
+Ø 请各组组长报告分组及本次课考勤情况
+n 请各组同学简要补充学习进展
+第1组： 第2组： 第3组： 第4组： 第5组(表5+6)
+：霍泓予
+闫贺翔
+韦祥毅
+杨皓宇
+白恩驰
+杨羲和
+胡伯忞
+李子墨
+马睿泽
+文浩人
+吴方雨
+韩昊然
+王常奎
+赵达济
+沈博
+陈逸峰
+郭泽同
+赵墨涵
+杨喻凯
+王思博
+王赫
+边聿恒
+吴雨泽
+弓泽冉
+田鹏
+胡梦飞
+钱雨童
+王子晞
+许世达
+孙凌云
+王朝阳
+张洪午
+张童竣
+李袁隆煜
+芦宇轩
+刘赫石
+王子彤
+赵宇晨
+李翰霖
+李佳骏
+蒋含瑞
+宋佳琳
+张励涛
+丁梓涵
+阎思宇
+龚德庆
+邓本然
+王润石
+赵俊博
+袁泽熙
+第6组：
+王丽娜
+陈睿
+周璐
+刘睿涵
+魏汝青
+刘星语
+李卓霖
+高子欣
+王琪
+马茹玥
+
+=== 4 ===
+课程设计项目选题（示例）
+医疗云
+简介：医疗云是在医疗护理领域采用现代计算技术，使用“云计算”的理念来构建医疗保健服
+务的系统。这种医疗保健服务系统能有效地提高医疗保健的质量、控制成本和能够便捷访问的
+医疗保健服务。本课程实现的功能包括：预约挂号、疾病诊断及缴费功能。
+服务人员：病人
+使用人员：医护工作人员、卫生监管机构
+实战项目：“物联网与智慧城市关键技术及示范”2020年度重点专项项目“面向城市宜居的认知计
+算与一体化服务平台及其应用示范”课题2“宜居城市全域联动认知计算关键技术研究与系统研发” 
+
+
+=== 5 ===
+课程设计项目选题（示例）
+光伏资源云
+简介：光伏资源云是面向能源管理业务人员的北京市光伏资源 空间数据库和"一张图"决策支持系统，提供数据接
+入、数据预处理、行政区级联筛选、筛选服务、容量计算、Web地图展示、统计展示与导出等功能。本课程设计
+需实现数据接入、预处理、按照行政区划或地图筛选、屋顶面积和发电潜力展示、统计分析与导出等功能。
+使用人员：能源管控监管部门
+实战项目：数智北京创新场景揭榜挂帅项目——北京市域光伏资源分级评估
+本项目面向北京市16区及经开区，通过整合高分辨率遥感影像、建筑与用地属性、电网接入与
+消纳、气象辐射、既有光伏项目等多源数据，构建覆盖屋顶光伏、已有集中式光伏及农业光伏
+资源的智能化分级评估框架，为光伏资源开发规划、能效预测和政策制定提供技术支撑。
+筛选条件区：进行面积、区域、类型上的筛选
+消纳能力展示模块，当前区域建筑物类型比例
+统计展示
+结果明细模块：显示在当前筛选条件下的每个
+屋顶的详细信息
+实时统计模块：显示在当前筛选条件下的计算
+结果
+AI问答模块：根据筛选情况提供建议
+
+=== 6 ===
+课程设计项目选题（示例）
+节能云
+简介：节能云是把能源相关的所有业务对象，进行管理、调度、控制。比如能源设备运维、分
+布式能源监控、能源安全管理、费用管理、质量、相关管理流程优化、能源工艺等，并且面向
+工业和建筑，包括能源的生产、输配、转换等功能。本课程所讲解的节能云需实现设备管理功
+能、设备监测功能以及灯光调节功能。
+使用人员：能源管控监管部门
+实战项目：国家重点研发计划项目“冬奥会首钢赛区数字化生态创意设计研究与示范”之课
+题二“首钢赛区数字化生态自适应协同管控集成服务系统设计与开发”的智慧用能管控系统
+
+
+=== 7 ===
+课程设计项目选题（示例）
+企业云/电商云
+简介：企业云是在云计算模式下对工业企业提供软件服务，使工业企业的社会资源实现共享化。
+“工业云”有望成为我国中小型工业企业进行信息化建设的另外一个理想选择，因为“工业云”
+的出现将大大降低我国制造业信息建设的门槛。主要实现的功能包括订单管理、人员管理、生产
+管理和财务管理等功能。
+服务人员：企业用户
+使用人员：企业工作人员、企业监管机构
+
+
+=== 8 ===
+• 实验 1：云计算平台（SaaS、PaaS、IaaS）和环境的搭建、配置、与部署机制           2 学时
+• 实验 2：云服务工程设计环境、编程及开发技术                                                                  2学时
+• 实验 3：SaaS Portal编程与SaaS服务中间件技术                                                                     2学时
+• 实验4：PaaS 层技术与业务逻辑服务组件设计与编程                                                          2学时
+• 实验5：云服务工程设计模式、服务组件设计及案例实现综合实验                                2学时
+• 根据同学们的进度情况，考虑申请安排实验室时间，供同学们课后自行开展实验操作。
+• 建议同学们自带电脑，课后自行开展实验操作。
+
+
+=== 9 ===
+实验一 实验二 实验三 实验四 实验五
+1 使 用
+PowerDesigner 设 计
+云服务工程实施方案
+。
+2 SaaS Web编程基本
+技术。即前端用户门
+户的设计与开发。
+1 使 用
+PowerDesigner 绘 图
+模拟云服务总体开发
+和应用环境。
+2 搭建PaaS中间件环
+境。
+3 搭建J2EE PaaS集成
+开发环境与平台
+4 可选（创新）：AI 
+辅助编程环境
+1 创建Web 项目，运
+用
+CloudServiceFactory
+设计模式编写SaaS层
+用 户 页 面 。
+2 可选（创新）：AI 
+辅助编程
+1 使 用
+PowerDesigner 设 计
+PaaS层开发环境与平
+台。
+2 在 PaaS 
+Application 中 创 建
+PaaS组件。
+3 PaaS组件API的设计
+与定义。
+4 PaaS组件API的实现
+。
+5 PaaS组件的本地/远
+程接口开放。
+1 远程访问PaaS组件
+的远程接口。
+2 使用JNDI连接数据
+库。
+3 使用JPA机制操作数
+据库。
+4 综 合 集 成 。
+5 可选（创新）：AI 
+辅助编程内容集成
+云服务场景 课程大作业
+
+
+=== 10 ===
+大作业：加入场景（医疗云、
+用能云、抗疫云、企业云或教
+育云等）
+实验二：细化总体环境设计（PowerDesigner）+SaaS Web编
+程（页面实现）
+实验四：后台逻辑层面编程->WildFly中间件容器（逻辑代码接
+口开放）
+实验一：总体环境设计（PowerDesigner）+环境安装配置
+实验三：SaaS Web编程->Tomcat中间件容器（页面部署发布
+）
+接口 实验五：数
+据库JNDIJPA
+
+
+=== 11 ===
+n 组长 ： Team Leader 实验项目总体统筹安排
+n 副组长：Academic Leader 实验项目技术指导，各模块组合
+Ø 服务理论与服务模式: 组员 设计云服务的服务理论与服务模式
+Ø SOA 云体系结构: 组员 设计云服务面向服务的体系架构
+Ø SaaS 层实施:  组员 SaaS层的编程实现
+Ø PaaS 层实施: 组员 PaaS层的编程实现
+Ø IaaS 数据资源层实施: 组员 IaaS层数据资源的组织实现
+l 原则：每人都需要实现以上工作，将实现的结果放在1-5次实验报告中。
+l 由组长和副组长统筹安排，组织小组成员合作，完成在特定场景（医疗云、用能云
+、抗疫云、企业云、教育云等）下的完整云服务工程，即本次课程大作业。
+
+
+=== 12 ===
+1. 实验课程综述
+2. 搭建J2EE开发环境与平台
+3. 搭建AI编程环境
+
+=== 13 ===
+• 搭建基于物理/虚拟机集群IaaS 层环境与配置
+• 搭建掌握J2EE PaaS 中间件环境
+• 搭建掌握J2EE PaaS 集成开发环境与平台
+• SaaS 服务器上部署软件方法
+
+
+=== 14 ===
+搭建基于物理/虚拟机集群
+             IaaS 层环境与配置
+n 使用PowerDesigner 进行 IaaS 服务器集群建模
+ü高性能服务器
+ü高速通讯网络 
+ü大规模的存储设备
+ü虚拟化技术
+ü动态分配技术
+p 按需提供
+ü安全、可靠、按需的计算资源： 用于开发、测试、部署云服务的计算资源
+• Intel i5 3.2GHz (3.2*2^10*2^10 次运算)
+• Memory 4G
+• 100G Storage
+
+
+=== 15 ===
+云服务需求及配置的实例
+n 智慧场馆云服务配置 n 冬奥首钢赛区数字生态云服务环境
+
+
+=== 16 ===
+IaaS服务器集群服务
+p IaaS 层 ：硬件资源池--以服务的方式提供云计算、云通讯、云存储的基础设施服
+务，改变 IT 基础设施获取与建设的模式成本，解决
+ü硬件设备和资源花费成本高、耗能高、建设扩容能力难以控制系统维护困难（硬件资源浪费
+、系统维护/升级成本太高….）；
+ü标准化程度低；
+ü通用性不高；
+ü扩展能力有限
+ü……
+p 提供信息技术能力：机房场地服务、硬件（服务器、网络设备、存储设备）基
+础设施服务、云计算服务、云通讯服务、云存储服务、云安全防护、云系统维
+护、…….. 通过租用这些设施来搭建软件开发环境、数据库资源环境、文件存储
+环境、测试环境、软件运行环境， …
+
+
+=== 17 ===
+IaaS 层体系结构与技术
+n 底层资源共享：整合计算资源成为硬件资源池，实现资源的 On-Demand 配置
+ü高性能服务器的虚拟化（虚拟化内核软件）：屏蔽底层硬件的差异性，消除上层用户对硬件设
+备和底层驱动的依赖性；强调： 兼容性、高可靠性、高可用性，可扩展性、并优化性能；
+    技术 OpenStack, VMWare, ESXI, WEN, HYPER-V, ….
+ü网络连接的虚拟化：任意计算节点，在任何位置可以互联，实现屏蔽网络硬件资源的差异性，
+避免计算资源组网时对网络底层设备的依赖；
+    Overlay 技术：支持服务器与虚拟服务器之间的组网互通
+ü存储设备的虚拟化： 实现不同数据间的保护； Hadoop
+虚拟计算、虚拟网络、虚拟存储，高可用性、动态资源调度，虚拟机容灾与备份、
+虚拟机模板管理、集群文件系统、虚拟交换机策略
+
+
+=== 18 ===
+IaaS 层体系结构与技术
+n 多租户技术： 一种技术架构，实现多用户环境下共用相同资源、服务、程序、，
+并且确保各用户间数据的屏蔽性、可隔离性，每个屏蔽、隔离用户称之为租户。
+n 机房管理、集群监控、资源管理、远程过程调用、安全管理、分布协同服务，集
+群部署
+n 任务调度、分布式存储系统
+n 弹性服务计算、负载均衡服务、关系数据库服务、对象存储服务、大数据处理服
+务
+n 行业（防疫、教育、医疗、政府、电商）行业解决方案，通用云服务市场
+使用PowerDesigner 进行 IaaS 服务器集群建模
+
+
+=== 19 ===
+PaaS 服务器集群
+                        
+n PaaS 层：基础软件服务池，提供基础软件服务，包括
+ü各种基础性的中间件服务器服务： Web 服务中间件服务： TOMCAT9.0，MAVEN，ANT，GIT， 
+Wildfly10.0(JBOSS)，Weblogic(可选), .Net Framework(可选), …….
+ü开发环境与平台服务：JDK1.8，MyEclipse 2017, Visual Studio 2013/2015/2017/2019(可选
+), ………
+ü数据库及管理服务： MySQL56，SQLyog，SQL Server(可选),Navicat(可选), ………
+ü网络配置与管理服务： 专线网关，NAT网关，VPN网关，路由表, ………
+
+
+=== 20 ===
+搭建J2EE PaaS中间件环境
+p MyEclipse 2017
+p 中间件 
+• TOMCAT9.0
+• Wildfly10.0(JBOSS)
+• JDK 1.8
+• MAVEN
+• …….. 
+
+
+=== 21 ===
+各种基础性中间件服务器
+Web 服务中间件服务： IIS、TOMCAT， 
+MAVEN，
+ANT，
+GIT， 
+JBOSS， 
+Weblogic, 
+.Net Framework, 
+…….
+
+
+=== 22 ===
+开发环境与平台服务
+p MyEclipse 2017, 
+p Visual Studio 2012/2013/2015/2017/2019 
+p ………..
+
+
+=== 23 ===
+测试平台服务
+n 测试平台服务
+由于软件产品的多样性和复杂性，市面上没有统一的自动化测试平台服务。针对特殊
+场景下的软件测试，仍依靠人工测试。
+黑盒测试：之所以被称为黑盒测试是因为可以将被测程序看成是一个无法打开的黑盒
+，而工作人员在不考虑任何程序内部结构和特性的条件下，根据需求规格说明书设计
+测试实例，并检查程序的功能是否能够按照规范说明准确无误的运行。其主要是对软
+件界面和软件功能进行测试。
+白盒测试：其与黑盒测试不同，它主要是借助程序内部的逻辑和相关信息，通过检测
+内部动作是否按照设计规格说明书的设定进行，检查每一条通路能否正常工作。白盒
+测试是从程序结构方面出发对测试用例进行设计。其主要用于检查各个逻辑结构是否
+合理，对应的模块独立路径是否正常以及内部结构是否有效。
+
+
+=== 24 ===
+数据库及管理服务
+p MySQL 5.6
+p SQLServer 2012
+p MS SQLServer Managament Studio
+p ……
+
+
+=== 25 ===
+核心业务线模型工场
+p N-Tier 架构
+p 面向服务架构及设计模式： WCF、OSGI、RESTful、…….
+p Web Tier 技术： HTML/CSS/JAVASCRIPT/, Servlet/JSP，ASP/ASP.NET, …
+p BusinessLogic Tier 技术： EJB， Spring， …….. JNDI
+p Data Resource Tier: Database, Hadoop, JPA, Hibernate, DAO 
+p Design Pattern: Factory, AbstractFactory, Builder, Façade, Strategy, …….
+p 核心业务流程服务
+
+
+=== 26 ===
+标准核心业务模型服务
+n 多租户管理服务
+n 多组织管理服务
+n E-组织管理服务
+n E-流程管理服务
+n E-产品管理服务
+n ……
+
+
+=== 27 ===
+J2EE&中间件技术应用
+n 使用 J2EE 平台、J2EE架构、J2EE中间件技术
+Implementing Web-based Application using J2EE Platform, J2EE System Architecture, & 
+J2EE Middleware Technologies 
+ü用J2EE平台实施软件应用 Implementing Application Using J2EE Platform (Create Web Sites that 
+server as delivery channel)
+ü利用J2EE架构及设计模式 Leveraging J2EE N-Tier Framework & Design Patterns 
+A set of basic service support by middleware container for ……
+ü使用 J2EE APIs，Using J2EE APIs： J2SE, JDBC, Servlet/JSP, EJB, JNDI. 
+üWorking with components of J2EE : Java application, Applet, Servlet, JSP,EJB (JNDI, JTA, Jmail, )
+搭建掌握J2EE PaaS 中间件环境
+
+
+=== 28 ===
+1. 实验课程综述
+2. 搭建J2EE开发环境与平台
+3. 搭建AI编程环境
+
+=== 29 ===
+J2EE 开发环境与平台
+n J2EE开发环境平台
+p Java Development Kits （JDK  Java 开发包）：JDK 1.8 
+p J2EE 集成开发环境：Eclipse， MyEclipse，Jbuilder， NetBean， IBM WSAD （
+Websphere Studio Application Developer）， Oracle Jdeveloper
+p J2EE Container Servers：Websphere 7，Weblogic 11, Oc4j, Tomcat, Jboss  
+
+
+=== 30 ===
+JDK 1.8 环境安装及配置
+p Download  java_ee_sdk-6u2-jdk-windows.exe from SUN
+p Install java_ee_sdk-6u2-jdk-windows.exe
+        -- javac 
+        -- JVM (Java 虚拟机)
+        -- javaw
+        -- javadoc 
+        -- ……
+Configuration for  the Environment of JDK 1.8 
+   1 JAVA_HOME  c:\Program Files\Java\jdk1.8.0_341
+   2 CLASSPATH .;c:\Program Files\Java\jdk1.8.0_341\lib\dt.jar; c:\Program 
+          Files\Java\jdk1.8.0_341\lib\tools.jar;
+   3 PATH: %JAVA_HOME%\bin
+
+
+=== 31 ===
+MyEclipse 集成开发环境
+n MyEclipse IDE Environment
+1 Java Editor             (Java  程序编辑器) 
+2 Project Wizard      （项目生成器）
+3 Build Environment （集成的编译/解释环境）
+4 Run Environment  （集成调试和配置环境）
+5 Resources & Toolsets：（工具和资源集成环境）
+6 Container Server Configuration：服务器配置环境
+
+
+=== 32 ===
+Tomcat 配置
+n Web Container Server ：Tomcat Configuration
+p Download Tomcat apache-tomcat-7.0.26-windows-x86.zip 
+p Unzip apache-tomcat-7.0.26-windows-x86.zip into directory 
+D:\Programmer\Tomcat\apache-tomcat-9.0.24
+p Setup TOMCAT’s Home Directory 
+      TOMCAT_HOME: D:\env\apache-tomcat-9.0.24
+     Add Path 
+        path  D:\env\apache-tomcat-9.0.24\bin
+
+
+=== 33 ===
+MyEclipse Java企业版
+n MyEclipse Java Enterprise
+
+
+=== 34 ===
+Tomcat 配置
+n Test for TOMCAT Web Container
+
+
+=== 35 ===
+EJB Server 配置
+n EJB Container Server ：EJB Configuration
+p Download JBoss  jboss-as-distribution-6.1.0.Final.zip
+p Unzip jboss-as-distribution-6.1.0.Final.zip into directory 
+D:\Programmer\CloudComputing\wildfly-10.0.0.Final
+p Setup TOMCAT’s Home Directory 
+      JBOSS_HOME: D:\env\wildfly-10.0.0.Final
+     Add Path 
+        path  D:\env\wildfly-10.0.0.Final\bin
+
+
+=== 36 ===
+EJB Server 配置
+n Test for Jboss EJB Container
+搭建掌握J2EE PaaS 集成开发环境与平台
+
+
+=== 37 ===
+J2EE环境配置
+n Configure J2EE Environment on MyEclipse
+1 After installing and configuring the TOMCAT Container Server and Jboss 
+      Container Server 
+2 Start and run MyEclipse 2017
+
+
+=== 38 ===
+J2EE环境配置
+n Configure J2EE Environment on MyEclipse
+
+
+=== 39 ===
+安装服务器运行时环境
+n Installed Server Run-Time Environment
+Ø MyEclipse – Window – Show View -- Servers
+
+
+=== 40 ===
+MyEclipse上安装J2EE服务器
+n Installed J2EE Server Environment on MyEclipse
+SaaS 服务器上部署软件方法
+
+
+=== 41 ===
+1. 实验课程综述
+2. 搭建J2EE开发环境与平台
+3. 搭建AI编程环境
+
+=== 42 ===
+AI辅助编程环境接入模式
+n VS Code / IDE开发环境  ←→  AI能力接入层  ←→  大模型服务
+AI编程智能体
+• Codex、Claude Code
+• IDE插件或客户端接入
+• 支持代码理解、生成与修改
+• 模型通常运行于云端
+API调用模式
+• Continue等开发插件
+• 连接DeepSeek、千问等API
+• 支持多模型灵活切换
+• 按需调用模型服务
+模型部署模式
+• Ollama本地模型运行
+• 个人电脑或服务器部署
+• 支持局域网共享服务
+• 数据可控、适合私有环境
+n 实验运行环境：JDK 8、Tomcat 9.0.24 和原 Cloud 工程负责实际编译与部署。
+
+=== 43 ===
+小结
+n 主题：云计算平台（SaaS、PaaS、IaaS）和环境的搭建、配置与部署机制
+p 实验课程综述：目标、任务、架构
+p 搭建基于物理/虚拟机集群IaaS 层环境与配置
+ü用PowerDesigner16.5设计并展现IaaS层环境
+p 搭建J2EE集成开发环境与平台
+üJDK1.8，PowerDesigner16.5，MyEclipse2017
+p 搭建掌握J2EE PaaS中间件环境
+üTomcat9.0，WildFly10.0，MySQL
+p SaaS服务器上部署软件方法
+ü在MyEclipse上部署运行JRE、Tomcat9.0、WildFly10.0
+p 可选：AI编程环境搭建与配置
+ü搭建AI编程工具环境，并配置与上述开发环境集成适配的参数
+
+
+=== 44 ===
+问题与研讨
+Q & A
+林绍福
+软件楼313D， linshaofu@bjut.edu.cn
+2026年9月24日
+School of Software Engineering (BJUT-SSE) 云服务工程（Cloud Service Engineering） 
+
+
+=== 45 ===
+2. 搭建掌握J2EE PaaS 中间件环境
+1. 搭建基于物理/虚拟机集群IaaS 层环境与配置
+3. 搭建掌握J2EE PaaS 集成开发环境与平台
+4. SaaS 服务器上部署软件方法
+5. 搭建掌握AI编程环境及部署实现
+
+=== 46 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 47 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 48 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 49 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 50 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 51 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 52 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 53 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 54 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 55 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 56 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 57 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 58 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 59 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 60 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 61 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 62 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 63 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 64 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 65 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 66 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+
+
+=== 67 ===
+使用PowerDesigner进行IaaS服务器集群建模
+1. 绘制“智慧医疗云服务工程应用场景图”
+示例图
+
+
+=== 68 ===
+使用PowerDesigner进行IaaS服务器集群建模
+2. 绘制IaaS服务器集群图
+
+
+=== 69 ===
+使用PowerDesigner进行IaaS服务器集群建模
+2. 绘制IaaS服务器集群图，示例图：
+IaaS 服务器-N计算资源 
+（N=1， 2， …. 70）
+服务器-N 防病毒、防火墙安全机制 
+服务器-N IPV4 网络通讯能力 
+
+
+=== 70 ===
+使用PowerDesigner进行IaaS服务器集群建模
+2. 绘制IaaS服务器集群图，示例图：
+IaaS 服务器集群的服务模式 
+
+
+=== 71 ===
+2. 搭建掌握J2EE PaaS 中间件环境
+1. 搭建基于物理/虚拟机集群IaaS 层环境与配置
+3. 搭建掌握J2EE PaaS 集成开发环境与平台
+4. SaaS 服务器上部署软件方法
+5. 搭建掌握AI编程环境及部署实现
+
+=== 72 ===
+搭建掌握J2EE PaaS中间件环境
+1. 基于PaaS 模式 使用 PowerDesigner 基础软件的软件服务分析和设计环境，示例图：
+
+
+=== 73 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于 PaaS 模式 MyEclipse 2017 面向服务开发环境
+
+
+=== 74 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于 PaaS 模式 MyEclipse 2017 面向服务开发环境
+
+
+=== 75 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于 PaaS 模式 MyEclipse 2017 面向服务开发环境
+
+
+=== 76 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于 PaaS 模式 MyEclipse 2017 面向服务开发环境
+
+
+=== 77 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于 PaaS 模式 MyEclipse 2017 面向服务开发环境
+
+
+=== 78 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于 PaaS 模式 MyEclipse 2017 面向服务开发环境
+
+
+=== 79 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于 PaaS 模式 MyEclipse 2017 面向服务开发环境
+
+
+=== 80 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于 PaaS 模式 MyEclipse 2017 面向服务开发环境
+
+
+=== 81 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于 PaaS 模式 MyEclipse 2017 面向服务开发环境
+
+
+=== 82 ===
+搭建掌握J2EE PaaS中间件环境
+3. 基于 PaaS 模式 MySQL数据库存储环境
+下载MySQL数据库和SQLyog数据库客户端工具
+MySQL安装可参考https://www.runoob.com/mysql/mysql-install.html
+SQLyog安装
+链接：https://pan.baidu.com/s/1mgxxq6Svt8_vzcM1jQ2HhQ       提取码：bjut
+
+
+=== 83 ===
+搭建掌握J2EE PaaS中间件环境
+3. 基于 PaaS 模式 MySQL数据库存储环境
+
+
+=== 84 ===
+搭建掌握J2EE PaaS中间件环境
+3. 基于 PaaS 模式 MySQL数据库存储环境
+
+
+=== 85 ===
+搭建掌握J2EE PaaS中间件环境
+3. 基于 PaaS 模式 MySQL数据库存储环境
+
+
+=== 86 ===
+2. 搭建掌握J2EE PaaS 中间件环境
+1. 搭建基于物理/虚拟机集群IaaS 层环境与配置
+3. 搭建掌握J2EE PaaS 集成开发环境与平台
+4. SaaS 服务器上部署软件方法
+5. 搭建掌握AI编程环境及部署实现
+
+=== 87 ===
+搭建掌握J2EE PaaS 中间件环境
+1. 基于PaaS 模式SaaS 门户开发环境与平台
+
+
+=== 88 ===
+搭建掌握J2EE PaaS中间件环境
+1. 基于PaaS 模式SaaS 门户开发环境与平台
+
+
+=== 89 ===
+搭建掌握J2EE PaaS中间件环境
+1. 基于PaaS 模式SaaS 门户开发环境与平台
+进入bin文件夹，双击“startup.bat”文件，打
+开浏览器，地址栏输入“127.0.0.1:8080”或
+“127.0.0.1:8088”，出现Tomcat欢迎界面后，
+截图作为结果放入实验报告中。随后双击
+bin文件夹中的“shutdown.bat”文件，停止
+Tomcat服务。
+注：若想修改Tomcat端口，打开安装文件
+夹 下 的 conf/server.xml 文 件 ， 将 其 中 的
+<Connector port="8080" 字 段 修 改 为
+<Connector port="8088"即可。
+
+
+=== 90 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于PaaS 模式智慧医疗核心业务内核开发环境与平台
+
+
+=== 91 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于PaaS 模式智慧医疗核心业务内核开发环境与平台
+
+
+=== 92 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于PaaS 模式智慧医疗核心业务内核开发环境与平台
+
+
+=== 93 ===
+搭建掌握J2EE PaaS中间件环境
+2. 基于PaaS 模式智慧医疗核心业务内核开发环境与平台
+
+
+=== 94 ===
+2. 搭建掌握J2EE PaaS 中间件环境
+1. 搭建基于物理/虚拟机集群IaaS 层环境与配置
+3. 搭建掌握J2EE PaaS 集成开发环境与平台
+4. SaaS 服务器上部署软件方法
+5. 搭建掌握AI编程环境及部署实现
+
+=== 95 ===
+搭建掌握J2EE PaaS中间件环境
+1.基于 SaaS 模式 TOMCAT 中间件服务器A
+
+
+=== 96 ===
+搭建掌握J2EE PaaS中间件环境
+1.基于 SaaS 模式 TOMCAT 中间件服务器A
+
+
+=== 97 ===
+搭建掌握J2EE PaaS中间件环境
+1.基于 SaaS 模式 TOMCAT 中间件服务器A
+
+
+=== 98 ===
+搭建掌握J2EE PaaS中间件环境
+1.基于 SaaS 模式 TOMCAT 中间件服务器A
+
+
+=== 99 ===
+搭建掌握J2EE PaaS中间件环境
+1.基于 SaaS 模式 TOMCAT 中间件服务器A
+
+
+=== 100 ===
+搭建掌握J2EE PaaS中间件环境
+1.基于 SaaS 模式 TOMCAT 中间件服务器A
+
+
+=== 101 ===
+搭建掌握J2EE PaaS中间件环境
+1.基于 SaaS 模式 TOMCAT 中间件服务器A
+
+
+=== 102 ===
+搭建掌握J2EE PaaS中间件环境
+1.基于 SaaS 模式 TOMCAT 中间件服务器A
+
+
+=== 103 ===
+搭建掌握J2EE PaaS中间件环境
+1.基于 SaaS 模式 TOMCAT 中间件服务器A
+
+
+=== 104 ===
+搭建掌握J2EE PaaS中间件环境
+2.基于 SaaS 模式 WildFly 10（JBOSS）中间件服务器
+
+
+=== 105 ===
+搭建掌握J2EE PaaS中间件环境
+2.基于 SaaS 模式 WildFly 10（JBOSS）中间件服务器
+
+
+=== 106 ===
+搭建掌握J2EE PaaS 中间件环境
+2.基于 SaaS 模式 WildFly 10（JBOSS）中间件服务器
+
+
+=== 107 ===
+搭建掌握J2EE PaaS中间件环境
+2.基于 SaaS 模式 WildFly 10（JBOSS）中间件服务器
+
+
+=== 108 ===
+搭建掌握J2EE PaaS中间件环境
+2.基于 SaaS 模式 WildFly 10（JBOSS）中间件服务器
+
+
+=== 109 ===
+搭建掌握J2EE PaaS中间件环境
+2.基于 SaaS 模式 WildFly 10（JBOSS）中间件服务器
+
+
+=== 110 ===
+搭建掌握J2EE PaaS中间件环境
+2.基于 SaaS 模式 WildFly 10（JBOSS）中间件服务器
+
+
+=== 111 ===
+2. 搭建掌握J2EE PaaS 中间件环境
+1. 搭建基于物理/虚拟机集群IaaS 层环境与配置
+3. 搭建掌握J2EE PaaS 集成开发环境与平台
+4. SaaS 服务器上部署软件方法
+5. 搭建掌握AI编程环境及部署实现
+
+=== 112 ===
+在线路线 A：在 VS Code 中使用 Codex
+截图来源：OpenAI 官方 Codex IDE 文档。登录后先分析，再授权修改。
+1  在扩展商店安装官方 Codex。
+2  打开实验工程根目录，再打开 
+Codex 侧边栏。
+3  使用 ChatGPT 登录，或在登
+录界面选择 API Key。
+4  第一次提示只要求分析工程，
+不允许修改。
+5  学生检查计划和差异后，再接
+受局部修改。
+
+=== 113 ===
+在线路线 B：在 VS Code 中使用 Claude Code
+截图来源：Anthropic 官方 VS Code 文档。免费 Claude 网页账户不保证包含 Claude Code。
+1  在扩展商店搜索 Claude Code 并
+安装。
+2  登录 Claude 订阅账号或 
+Console/API 账户。
+3  课堂中使用 Plan 或 Manual 权
+限模式。
+4  命令行扩展练习可安装 Claude 
+Code CLI。
+5  可用 claude --version 和 
+claude doctor 检查环境。
+
+=== 114 ===
+API 路线：Continue 调用 DeepSeek 或其他模型
+截图来源：Continue 官方 DeepSeek 配置文档。任何截图和实验报告都不得显示真实密钥。
+1  在 VS Code 中安装 Continue。
+2  在 config.yaml 中填写 provider 
+和 model。
+3  API Key 使用环境变量或 Secret 
+引用。
+4  千问等接口按当学期官方文档填写
+供应商和模型 ID。
+5  API 调用次数和 Token 用量分别
+记录。
+
+=== 115 ===
+本地路线：Ollama + Continue
+截图来源：Continue 官方 Ollama 指南。教师机无法运行时，可在实验室服务器完成演示。
+1  安装 Ollama。建议内存 16 GB 以上
+2  执行 ollama --version 检查安装
+3  示例模型：ollama pull qwen2.5-
+coder:1.5b
+4  Continue 的 apiBase 填写 
+http://127.0.0.1:11434
+5  小模型适合补全和简单修改，不把 
+Agent 能力作为必做验收
+
+=== 116 ===
+统一验收：环境、AI 与部署闭环
+实验报告须包含环境、AI分析、差异审查和部署结果。
+基础环境
+java 与 javac 均显示 1.8。Tomcat 在 
+8088 启动。
+AI 接入
+工具能读取工程目录，并先给出不修改
+文件的实施计划。
+人工控制
+实验报告包含一次差异审查和一次人工
+修正。
+最终结果
+代码通过原工具链编译，部署后入口可
+访问。
+
+=== 117 ===
+问题与研讨
+Q & A
+林绍福
+软件楼313D， linshaofu@bjut.edu.cn
+2026年9月24日
+School of Software Engineering (BJUT-SSE) 云服务工程（Cloud Service Engineering） 

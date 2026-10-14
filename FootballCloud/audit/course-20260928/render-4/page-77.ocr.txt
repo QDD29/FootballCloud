@@ -1,0 +1,25 @@
+服 务 端 点 (EndPoint)
+。 服 务 端 点 ABC
+VA(Address) ： 物 理 地 址 ， 逻 辑 地 址
+/ B(Binding)
+VC(Contract)
+传 输
+地 址 (Address)
+绑 定 (Binding)
+信 赖
+契 约 (Contract)
+事 务
+编 码
+绑 定
+安 全
+FauIt
+Contract
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+Service
+Contract
+Data
+Contract
+Message
+Contract

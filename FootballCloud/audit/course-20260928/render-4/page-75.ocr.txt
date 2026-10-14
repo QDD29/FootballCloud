@@ -1,0 +1,30 @@
+WCF 与 SOA 体 系 结 构
+。 WCF 与 SOA 的 关 系
+WCF 与 SOA
+客 户 层
+服 务 层
+业 务 逻 辑 层
+数 据 访 问 层
+Agency Management System
+Ce1tificate
+lssuance
+Ce1t1ficate
+lssuance
+Data Access
+General
+Ledger
+General
+Ledger
+Data Access
+CRM
+CRM
+Data Access
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+您 的 潜 力 ． 我 们 的 动 力
+微 软 《 中 国 ） 有 公 司
+Re 凶 山
+Reportlng
+Data Access
+* 图 片 引 自 互 联 网

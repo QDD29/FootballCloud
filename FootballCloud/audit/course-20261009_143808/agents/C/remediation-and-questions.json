@@ -1,0 +1,93 @@
+{
+  "observed_at": "2026-10-09T17:55:50.791514+08:00",
+  "actual_remediation_executed": false,
+  "items": [
+    {
+      "id": "C-REM-01",
+      "requirement_ids": [
+        "REQ-STACK-005"
+      ],
+      "priority": "重要项",
+      "action": "确认MySQL5.7.44可替代5.6后记录正式基线；若必须5.6只在隔离环境迁移验证",
+      "dependencies": "老师验收口径",
+      "order": 1,
+      "verify": "版本/驱动/DS池连通/业务查询",
+      "teacher_confirmation": true
+    },
+    {
+      "id": "C-REM-02",
+      "requirement_ids": [
+        "REQ-LAB-020"
+      ],
+      "priority": "一般项",
+      "action": "确认项目进程级Java8环境可替代p30全局变量操作；不把业务Java8写成默认PATH Java25",
+      "dependencies": "老师口径；可复现终端",
+      "order": 1,
+      "verify": "显式JAVA_HOME/java/javac/构建与进程路径",
+      "teacher_confirmation": true
+    },
+    {
+      "id": "C-REM-03",
+      "requirement_ids": [
+        "REQ-LAB-023",
+        "REQ-LAB-026"
+      ],
+      "priority": "重要项",
+      "action": "如选择AI选做指定原工程路线，补当前工程在MyEclipse真实导入/构建/隔离服务器发布证据",
+      "dependencies": "确认原Cloud工程来源及替代许可；隔离端口和库",
+      "order": 2,
+      "verify": "IDE工程/配置/构建日志和部署执行，不能仅增加IDE名称",
+      "teacher_confirmation": true
+    },
+    {
+      "id": "C-REM-04",
+      "requirement_ids": [],
+      "priority": "重要项",
+      "action": "确认本次最终提交范围后重制当前版本交付ZIP，保留旧包",
+      "dependencies": "主Agent最终版本与B源码/部署比较",
+      "order": 3,
+      "verify": "ZIP条目hash/可重现构建/产物对部署/敏感配置排除",
+      "teacher_confirmation": "最终提交范围和格式需材料或老师确认"
+    },
+    {
+      "id": "C-REM-05",
+      "requirement_ids": [
+        "REQ-MODEL-008"
+      ],
+      "priority": "重要项",
+      "action": "仅提出70节点验收是逻辑规划还是实际部署的范围问题；不查实际模型内容",
+      "dependencies": "老师解释与用户范围",
+      "order": 1,
+      "verify": "用户重新授权后才能审模型；目前D排除",
+      "teacher_confirmation": true
+    }
+  ],
+  "teacher_questions": [
+    {
+      "ids": [
+        "REQ-STACK-005"
+      ],
+      "question": "MySQL5.6是强制验收版本，还是允许当前5.7.44兼容替代？"
+    },
+    {
+      "ids": [
+        "REQ-LAB-020"
+      ],
+      "question": "p30 JAVA_HOME/CLASSPATH/PATH操作是否必须全局设置，或允许构建/服务进程显式Java8？安装器示例与标题不同如何验收？"
+    },
+    {
+      "ids": [
+        "REQ-LAB-023",
+        "REQ-LAB-026"
+      ],
+      "question": "可选AI路线中的原Cloud工程未附五文件，是否接受足球云Maven多模块适配？MyEclipse负责构建部署的指定操作是否适用当前选做路线？"
+    },
+    {
+      "ids": [
+        "REQ-MODEL-008",
+        "REQ-MODEL-016"
+      ],
+      "question": "实验一70台节点要求逻辑建模/仿真还是必须70个实际物理/虚拟实例？"
+    }
+  ]
+}

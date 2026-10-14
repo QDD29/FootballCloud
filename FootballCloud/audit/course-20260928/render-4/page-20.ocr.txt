@@ -1,0 +1,60 @@
+业 务 体 系 架 构
+Business Architecture
+。 业 务 架 构 ：
+061 ） secuntY
+648
+ldentification and
+Authentication
+649 ： Access Con 0 丨
+650 ： CryptograPhY
+651 ： Digital
+Management
+652 ： lntrusion Prever&n
+653 ： lntrusion Detection
+654 、 lncdent Responæ
+655 ： 、 Audit Trail and Capture
+Analysis
+656 ： Certification and
+Accreditatbn
+657 ： FISMA Management
+and Reportng
+658 ： Virus Protection
+第 少 彳 上 计 算 机 字 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNIVERSITY OF TECHNOLOGY
+Support Services
+（ 762 ） Co № rat n
+659 ． Emæl
+660 Threaded Discussons
+661 ： Document Library
+662 ： Shared Calendamg
+663 ． Task Management
+064 ） Communjcatjon
+66 于 Real Time / Chat
+669 ： lnstant Messaging
+670 ： A 飞 尾 Conferencing
+671 ： Video Conferencing
+672 · Event / News
+Management
+673 ： Cornmunity
+Management
+674 ： Computer / TeEphony
+lntegrat•on
+675 ： Voice Communicatbns
+学
+（ 3 ） Search
+664 Query
+665 、 Precision / RecalI Ranking
+666 Classtication
+667 ： Pattem Matc:hi1g
+065 ） Systems
+Management
+676 ： License Management
+677 ： Remote SyStems Control
+678 ： System Resource
+M 创 1 詭 or g
+679 ： Software
+680 ： 《 s 汜 Trackhg
+066 ） Forms
+681 ： Forms Creation
+682 ： Forms Modificaton

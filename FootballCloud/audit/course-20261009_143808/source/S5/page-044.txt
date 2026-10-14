@@ -1,0 +1,3 @@
+   UDDI信息模型
+
+nUDDI基本数据结构                     n UDDI信息模型

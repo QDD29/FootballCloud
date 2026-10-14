@@ -1,0 +1,29 @@
+{
+  "archive": "FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip",
+  "archiveEntries": 1798,
+  "indexedRows": 900,
+  "exportedPngs": 886,
+  "uniqueFilesWritten": 886,
+  "byKind": {
+    "player": 578,
+    "kit": 138,
+    "league": 10,
+    "team": 160
+  },
+  "dimensions": {
+    "16x16": 40,
+    "32x32": 40,
+    "50x50": 40,
+    "180x180": 578,
+    "200x64": 2,
+    "256x256": 180,
+    "512x128": 2,
+    "512x512": 2,
+    "1024x1024": 2
+  },
+  "sourceFilesExecuted": false,
+  "luaExtractedOrExecuted": false,
+  "mediaIndex": "football-portal/src/main/webapp/assets/media-index.js",
+  "manifest": "audit/media/extraction_manifest.csv",
+  "realIdentityMapping": "none; optional candidate report is unconfirmed"
+}

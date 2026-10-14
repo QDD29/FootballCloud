@@ -1,0 +1,49 @@
+saas 服 务 器 集 群 及 中 间 件
+SaaS Server C1uster (saas 月 跽 ． 髫 孬 二 #
+CS
+SaaS ． 应 用 月 跽 务 氵 也
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+到 服 务 器
+集 群 及 中 间
+件 技 术
+SaaS Ma 飞
+咿
+工 I S
+． 报 三 每 ± 帑 口 堙
+月 戔 务 容 器 /
+． 务 髫 孬 堙
+IIS
+SaaS 过 王 里 月 三 巪 ． 应 《 用
+SaaS 基 石 出 月 一
+5 飞 C 一 匚
+SaaS
+Runt 1 me
+一 茜 丿 日 志 月 三
+5 erv 飞 C e Content
+SaaS 物 王 里 月 三 ． 髫 孬 （ SaaS Phys icaI Servers 〕
+5 0 一 Y
+Network
+J2EE WebServer
+<1_Tndefined>
+咿
+J2EE EJB Server
+支 扌 扌 刎 : （ Supporting TechnoIogies
+月 务 口
+月 三 垦 立 占 堙
+动 亠 管 王 里
+WebSphere
+咿
+尸 工 ． 发 二 布
+讦 · 口
+NET Framework
+《 20
+API
+Open Computing
+BJCT
+Resources
+1
+L 1 nk
+E2
+匚 Ioud

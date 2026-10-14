@@ -1,0 +1,147 @@
+{
+  "observedUtc": "2026-10-09T03:18:23.903751+00:00",
+  "manifestSha256": "dd0cd7ccc483776edf4bb2f0dcb7ddfaaffd0a8e13c397714265510d46396e03",
+  "count": 4,
+  "items": [
+    {
+      "index": 1,
+      "system_id": "REAL:PL:PLAYER:590040",
+      "name": "Jimmy Sinclair",
+      "profileUrl": "https://www.nottinghamforest.co.uk/teams/b-team/jimmy-sinclair",
+      "imageUrl": "https://images.gc.nffcservices.co.uk/fit-in/2400x1350/73100af0-a84f-11f1-8735-f5659f329ad4.webp",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p590040-4782c177b6.webp",
+      "actualSha256": "4782c177b6ae8d92771935238500c217744e37997e8b2055aac39324adce4d89",
+      "manifestSha256": "4782c177b6ae8d92771935238500c217744e37997e8b2055aac39324adce4d89",
+      "hashMatches": true,
+      "rawSize": [
+        1350,
+        1350
+      ],
+      "manifestSize": [
+        1350,
+        1350
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-64-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\590040-wiki.html",
+          "sha256": "237cdb35724c8af3671dae4a57f5f97e356a3e34e3e6d2dd26954e0e434ae11b",
+          "title": "Jimmy Sinclair (footballer, born 2006) - Wikipedia",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Jimmy",
+            "Sinclair"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "system_id": "REAL:PL:PLAYER:623095",
+      "name": "Yang Min-hyeok",
+      "profileUrl": "https://commons.wikimedia.org/wiki/File:240626_FC_%EC%84%9C%EC%9A%B8_vs_%EA%B0%95%EC%9B%90_(%EC%96%91%EB%AF%BC%ED%98%81).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/240626_FC_%EC%84%9C%EC%9A%B8_vs_%EA%B0%95%EC%9B%90_%28%EC%96%91%EB%AF%BC%ED%98%81%29.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p623095-077e49988e.jpg",
+      "actualSha256": "077e49988ef03c001ee58744a8134fe49c840e7593e95016b19b6df77597f5e0",
+      "manifestSha256": "077e49988ef03c001ee58744a8134fe49c840e7593e95016b19b6df77597f5e0",
+      "hashMatches": true,
+      "rawSize": [
+        1600,
+        2000
+      ],
+      "manifestSize": [
+        1600,
+        2000
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-64-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\623095-pl.html",
+          "sha256": "4b03223fee543b99503c8d816ddb78ced80bf915dddfe1cca56fd1aaf2cc9278",
+          "title": "Yang Min-Hyeok Tottenham Hotspur Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Yang",
+            "hyeok"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "system_id": "REAL:PL:PLAYER:630668",
+      "name": "Malik Olayiwola",
+      "profileUrl": "https://www.evertonfc.com/news/2026/january/14/olayiwola-signs-first-professional-contract/",
+      "imageUrl": "https://images.gc.evertonfcservices.co.uk/fit-in/3200x3200/8c1f87d0-f136-11f0-8365-6311baa98692.webp",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p630668-4b52908110.webp",
+      "actualSha256": "4b52908110837d8e57d4b28efa299c048d6e3962ada4922a0b1a570070bfa5ae",
+      "manifestSha256": "4b52908110837d8e57d4b28efa299c048d6e3962ada4922a0b1a570070bfa5ae",
+      "hashMatches": true,
+      "rawSize": [
+        3200,
+        2133
+      ],
+      "manifestSize": [
+        3200,
+        2133
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-64-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\630668-pl.html",
+          "sha256": "2ee42a977d6d2892771630fcd66d1c3b00e52a6acff3f12a311b06dc10cffd2e",
+          "title": "Malik Olayiwola Everton U21 Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Malik",
+            "Olayiwola"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "system_id": "REAL:PL:PLAYER:687076",
+      "name": "Lamin Sillah",
+      "profileUrl": "https://www.nottinghamforest.co.uk/teams",
+      "imageUrl": "https://images.gc.nffcservices.co.uk/fit-in/2400x2400/be1db690-768d-11f0-b6cf-2ddef2f871f1.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p687076-6acd857baa.webp",
+      "actualSha256": "6acd857baa656ec4b6dde58beb48aba482cbf41bfd298094038f8ece12bbed93",
+      "manifestSha256": "6acd857baa656ec4b6dde58beb48aba482cbf41bfd298094038f8ece12bbed93",
+      "hashMatches": true,
+      "rawSize": [
+        2400,
+        2400
+      ],
+      "manifestSize": [
+        2400,
+        2400
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-64-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\687076-pl.html",
+          "sha256": "e06201acb8a08a801aee3b058fb3637e5031c0fa366d7a73d0fdd1b739fdcd17",
+          "title": "Lamin Sillah Nottingham Forest U21 Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Lamin",
+            "Sillah"
+          ]
+        }
+      ]
+    }
+  ]
+}

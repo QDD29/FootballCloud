@@ -1,0 +1,3296 @@
+{
+  "observedUtc": "2026-10-09T06:23:48.513985+00:00",
+  "readOnly": true,
+  "ledgerPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\media-integration\\integrated.json",
+  "ledgerSha256": "08b636d0a3c122330a636ec903ada988cbb01ef2738d4cdfe6d8cc63e6b58668",
+  "entries": 136,
+  "photographicRecords": 134,
+  "aiDerivedRecords": 2,
+  "reviewFiles": [
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json",
+      "sha256": "6d21945e346602784370236be1b5c6d1f1ee602717edc9ed62972e554deace18"
+    },
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json",
+      "sha256": "9142784b6f903962a67aa9d3cbed2d66c735f00e47499acf7287753e669a74c0"
+    },
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\generated-review.json",
+      "sha256": "c41f9f5f9f2ff403ff722726f4eda47792c60f703695e142f6eaec36c13747e0"
+    }
+  ],
+  "errors": [],
+  "items": [
+    {
+      "system_id": "GAME:FC26:PLAYER:276718",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "dea3f8058c0d62760fcc537e3460c2a27c40c49cb414031e6bdf1723056b1f56",
+      "displaySha256": "ce88d102a7bc006f8f1413fa2a88125424fd87c81c7248c591bfbdb7154f9d2b",
+      "crop": {
+        "size": [
+          626,
+          929
+        ],
+        "rect": [
+          106,
+          0,
+          413,
+          353
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "dea3f8058c0d62760fcc537e3460c2a27c40c49cb414031e6bdf1723056b1f56",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:75770",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "03415857f6aa6f9f5d1c7bf747e554758a909286dd123126c1359e37cd9a32f9",
+      "displaySha256": "7f76bb56779871c43606f07ae1d12db1e9e3d84ca9f53e6b12aff92812ab7566",
+      "crop": {
+        "size": [
+          450,
+          570
+        ],
+        "rect": [
+          54,
+          0,
+          342,
+          245
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "03415857f6aa6f9f5d1c7bf747e554758a909286dd123126c1359e37cd9a32f9",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:77540",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "6b4bd7ff14cc2a35552412ddcbd1858881157c2443176178e947c25f2235c678",
+      "displaySha256": "9b1d959d549bee0f45786efcc168925afcaa363a7bf0a990eb0d1031533b8627",
+      "crop": {
+        "size": [
+          1067,
+          1600
+        ],
+        "rect": [
+          192,
+          16,
+          683,
+          640
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "6b4bd7ff14cc2a35552412ddcbd1858881157c2443176178e947c25f2235c678",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:78227",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "4d066ee0deb1922b5d39f1bc20c8eeac85f801e35893dbdb86456c37d6e3f388",
+      "displaySha256": "da2a4fb5cf6e626c977688ae5290febbc169369788de553fd67aede63eaac551",
+      "crop": {
+        "size": [
+          1152,
+          1500
+        ],
+        "rect": [
+          196,
+          0,
+          553,
+          360
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "4d066ee0deb1922b5d39f1bc20c8eeac85f801e35893dbdb86456c37d6e3f388",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:80711",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "df4721c18ffaab405f5e7e4e80e6e64da73f046fa2153d00492bc8744576205b",
+      "displaySha256": "56b1d86d81d6e95f77991496bdb41275483024cbc0119d0e8718633771e07331",
+      "crop": {
+        "size": [
+          626,
+          929
+        ],
+        "rect": [
+          100,
+          0,
+          426,
+          372
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "df4721c18ffaab405f5e7e4e80e6e64da73f046fa2153d00492bc8744576205b",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:81895",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "60a51a8c6ea08d4c25c724d1eca1cdc3a5bc5f8fec81f097b7815b1c1ade391c",
+      "displaySha256": "dd14917e443651fd535f37d1f525154d0d3eb59e7cde20173b1148d45e3bc6bd",
+      "crop": {
+        "size": [
+          1600,
+          984
+        ],
+        "rect": [
+          688,
+          246,
+          464,
+          482
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "60a51a8c6ea08d4c25c724d1eca1cdc3a5bc5f8fec81f097b7815b1c1ade391c",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:82187",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "48460a079f52600657dd8e3f4927ef4a7475d16c397566ea5f2b460db3f3755f",
+      "displaySha256": "ca8b5436a2d00aa16c5dd4f4fb98ede180f842c461581eb12c864844d6e9f40c",
+      "crop": {
+        "size": [
+          450,
+          570
+        ],
+        "rect": [
+          54,
+          0,
+          342,
+          251
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "48460a079f52600657dd8e3f4927ef4a7475d16c397566ea5f2b460db3f3755f",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:82350",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "6dbbcdfd24e98006cc7a861c8f3a4de315716a9da2bca1299ef64e7eb7c5df13",
+      "displaySha256": "1676e407357c3f1096b2a6d163bb92b6d0cc4a8eabb7e911f7b15f048db01533",
+      "crop": {
+        "size": [
+          1600,
+          917
+        ],
+        "rect": [
+          528,
+          18,
+          544,
+          449
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "6dbbcdfd24e98006cc7a861c8f3a4de315716a9da2bca1299ef64e7eb7c5df13",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:82853",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "c73d33cb1c598c61e369bf0ad037936f0364775345c5d944d39af685fc8970e2",
+      "displaySha256": "4b6eab45b90ce77e5f129ba8510247315afe19594daa47f218bd86a3748ddf34",
+      "crop": {
+        "size": [
+          720,
+          981
+        ],
+        "rect": [
+          86,
+          10,
+          547,
+          657
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "c73d33cb1c598c61e369bf0ad037936f0364775345c5d944d39af685fc8970e2",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:83381",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "ca1d7452c43a61ebf88fff38e59f1a7a2e218141888e12bd5a857691368d3eba",
+      "displaySha256": "9d76a4ec3b63b887a7037b280f118a89cc89710c3e54a22141ad08c2305b5809",
+      "crop": {
+        "size": [
+          450,
+          570
+        ],
+        "rect": [
+          45,
+          0,
+          360,
+          262
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "ca1d7452c43a61ebf88fff38e59f1a7a2e218141888e12bd5a857691368d3eba",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:85333",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "037f2b8275d638092cdc8a1463cb872d7ea12c51a9235bf0f770e88e18bdcec6",
+      "displaySha256": "6850265563287356b86ebe74a66b331994714ec2b218312f394e4f0890ec75a4",
+      "crop": {
+        "size": [
+          1066,
+          1600
+        ],
+        "rect": [
+          171,
+          0,
+          725,
+          624
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "037f2b8275d638092cdc8a1463cb872d7ea12c51a9235bf0f770e88e18bdcec6",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:153127",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "0f5dc955456ed90f50d5dab6bcc2f2449559e7d002803a30815421a3a2236fb5",
+      "displaySha256": "15127ebfc92b300933b8a58bb27ca1173b823a9c7b22dc1248365001746d8e9c",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          1040,
+          9,
+          352,
+          342
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "0f5dc955456ed90f50d5dab6bcc2f2449559e7d002803a30815421a3a2236fb5",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:250735",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "782e66cd216641412ec6ea47a158f67e08245572182d0535ee8adde3c389cd17",
+      "displaySha256": "a9b5cdc3524e23e92abd57075d62f0330e546dc8909bcf8afd90c9d362601e93",
+      "crop": {
+        "size": [
+          1440,
+          810
+        ],
+        "rect": [
+          619,
+          97,
+          302,
+          389
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "782e66cd216641412ec6ea47a158f67e08245572182d0535ee8adde3c389cd17",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:494556",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "a99952273ca65bbc386aab14b99c05766cb0c2a2dae8b63355349c03da73d7e5",
+      "displaySha256": "6d168d5a9cd565519115397e2e91aa33ce0cce5cbd4cbbe15cd808895b299d18",
+      "crop": {
+        "size": [
+          1200,
+          1200
+        ],
+        "rect": [
+          360,
+          192,
+          480,
+          576
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "a99952273ca65bbc386aab14b99c05766cb0c2a2dae8b63355349c03da73d7e5",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:499167",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "5160b79f5e4a558841adee4f25bdfea7d3ed6b9346deddc9c11ae61af2be2634",
+      "displaySha256": "fead1451f66ba69015b15a1ab24eafb5739c0e1c84c6efaff0ef537538110994",
+      "crop": {
+        "size": [
+          1600,
+          1067
+        ],
+        "rect": [
+          784,
+          0,
+          448,
+          459
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "5160b79f5e4a558841adee4f25bdfea7d3ed6b9346deddc9c11ae61af2be2634",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:499716",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "48460a079f52600657dd8e3f4927ef4a7475d16c397566ea5f2b460db3f3755f",
+      "displaySha256": "ca8b5436a2d00aa16c5dd4f4fb98ede180f842c461581eb12c864844d6e9f40c",
+      "crop": {
+        "size": [
+          450,
+          570
+        ],
+        "rect": [
+          54,
+          0,
+          342,
+          251
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "48460a079f52600657dd8e3f4927ef4a7475d16c397566ea5f2b460db3f3755f",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:499731",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "035c75a53de90e0a6089715cd2f5ec92b9cebe00563e8aa5f0597a4ce13e1c9a",
+      "displaySha256": "fa47bdec10693f1055d5e5ec8721b42c1c786389282d162e2418b3e04e9a5994",
+      "crop": {
+        "size": [
+          1600,
+          1067
+        ],
+        "rect": [
+          425,
+          0,
+          650,
+          680
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "035c75a53de90e0a6089715cd2f5ec92b9cebe00563e8aa5f0597a4ce13e1c9a",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:500058",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "94bf5915141933e4afd8f63188dfa4c2081edf7e47df3a37ae674e26f216db02",
+      "displaySha256": "520f813066a98b2a0ff51847493f96bbf68d6fd75549851c28326429a4b16e94",
+      "crop": {
+        "size": [
+          1440,
+          810
+        ],
+        "rect": [
+          461,
+          36,
+          490,
+          437
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "94bf5915141933e4afd8f63188dfa4c2081edf7e47df3a37ae674e26f216db02",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:502988",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "7f5099370a28c51ca2b17ea43560ca9eb80394fd0016ec355f743a902f6c6931",
+      "displaySha256": "da169ca224a421e14c0bcd47ffa780a6546df60db237538f2a22c8c4fa1e0335",
+      "crop": {
+        "size": [
+          626,
+          929
+        ],
+        "rect": [
+          88,
+          0,
+          451,
+          390
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "7f5099370a28c51ca2b17ea43560ca9eb80394fd0016ec355f743a902f6c6931",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:505079",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "167a382d58b624a806c411e4d96b7f99ce9354140938b2f5b91b21e1a12b1495",
+      "displaySha256": "3014e06740b1a479d5c72709b54421f68334a5298e09b8473ac955839c6e0d51",
+      "crop": {
+        "size": [
+          600,
+          600
+        ],
+        "rect": [
+          0,
+          0,
+          600,
+          600
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "167a382d58b624a806c411e4d96b7f99ce9354140938b2f5b91b21e1a12b1495",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:514362",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "fc4d5d889b6ba1ef93ba172bd48a71acdab07dac28b91f1390f4ae3a87372907",
+      "displaySha256": "845ae622ef1055e3f12d99aa36cd9591f59d0243944d02f8583ad5b6ecd0902b",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          848,
+          18,
+          544,
+          477
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "fc4d5d889b6ba1ef93ba172bd48a71acdab07dac28b91f1390f4ae3a87372907",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:514515",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "3e0836b9117a67ee22b03e3bc936bd66ea2c2aae8d6bbb365c554d1c4ca7a4aa",
+      "displaySha256": "7101a7eb3a6822651c36cfff275ca5c76d9007a1934274ceeb7cbe03bca41d0c",
+      "crop": {
+        "size": [
+          1024,
+          715
+        ],
+        "rect": [
+          323,
+          18,
+          164,
+          214
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "3e0836b9117a67ee22b03e3bc936bd66ea2c2aae8d6bbb365c554d1c4ca7a4aa",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:516234",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "807d55227523f408d9393493a53dd9f889a26d333a66d705d75e50bd53da1cf9",
+      "displaySha256": "1a175c5e052b252ab3e9806a1ddc65520070c10750eace22a61768dfa9b86b66",
+      "crop": {
+        "size": [
+          1600,
+          899
+        ],
+        "rect": [
+          384,
+          9,
+          688,
+          647
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "807d55227523f408d9393493a53dd9f889a26d333a66d705d75e50bd53da1cf9",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:519909",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "cdb88a6222483b975bb6beb15082a786f04580a128b23e061933b3cc29d4645d",
+      "displaySha256": "2270205fbfdc24261b45ce4081a83c416c233b5702d124eb1e4769489f12a355",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          416,
+          0,
+          720,
+          657
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "cdb88a6222483b975bb6beb15082a786f04580a128b23e061933b3cc29d4645d",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:520280",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "f9774dc677a1afae52100efb9aa4f92f49ecffe2a3140f2404fb58495938954c",
+      "displaySha256": "b7b2c0b345c7d0afaf69c200ddde25bfd1fd1240507b68745366fe070085341a",
+      "crop": {
+        "size": [
+          1600,
+          812
+        ],
+        "rect": [
+          480,
+          0,
+          560,
+          487
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "f9774dc677a1afae52100efb9aa4f92f49ecffe2a3140f2404fb58495938954c",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:530331",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "5e43e87d50d64f0be0f19d87bc5686d16160dcda567a8e2224eaf011686638f0",
+      "displaySha256": "eb4a9c00744df031aed91f5240365e39dca288b549f26fd28df59a8447582fdd",
+      "crop": {
+        "size": [
+          1440,
+          810
+        ],
+        "rect": [
+          504,
+          0,
+          504,
+          454
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "5e43e87d50d64f0be0f19d87bc5686d16160dcda567a8e2224eaf011686638f0",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:546865",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "b6512682ceab9b6985ed034c1f283b2cd92a38d96abe74d74780704589388c5d",
+      "displaySha256": "51b1a7896582476962c26d0252fbc49b73eb96baede26f9afae98c5a235cdbbe",
+      "crop": {
+        "size": [
+          626,
+          929
+        ],
+        "rect": [
+          94,
+          0,
+          438,
+          409
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "b6512682ceab9b6985ed034c1f283b2cd92a38d96abe74d74780704589388c5d",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:547671",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "4c9719817f252c6dc88f8ccdf4c8fccfeb78de3b7a6d1cebfbadf0997f4eafff",
+      "displaySha256": "efed653b0de38850c1a685a850c49738784ab8f97e2daf1f85345aed0ee30ecb",
+      "crop": {
+        "size": [
+          1200,
+          1200
+        ],
+        "rect": [
+          336,
+          180,
+          528,
+          600
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "4c9719817f252c6dc88f8ccdf4c8fccfeb78de3b7a6d1cebfbadf0997f4eafff",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:547720",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "792d9ab6fe50f66c9dcffe99e9e34f193e491dfc33d264ca765fa8b8602ea545",
+      "displaySha256": "1ff5711b11787bd641de56c11d87c89706b06a6d7f7bce77b3bdb6def3252351",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          480,
+          0,
+          384,
+          315
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "792d9ab6fe50f66c9dcffe99e9e34f193e491dfc33d264ca765fa8b8602ea545",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:554054",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "b50aeb19696b97f012c58fbe11a7a7431ff633a0f54d52a7475c767d55a462d8",
+      "displaySha256": "1720170f7f24d5fa260f30aae043cdd04dbd795ab4d7ad670901a4b4814a119b",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          688,
+          63,
+          320,
+          252
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "b50aeb19696b97f012c58fbe11a7a7431ff633a0f54d52a7475c767d55a462d8",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:556637",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "60a51a8c6ea08d4c25c724d1eca1cdc3a5bc5f8fec81f097b7815b1c1ade391c",
+      "displaySha256": "dd14917e443651fd535f37d1f525154d0d3eb59e7cde20173b1148d45e3bc6bd",
+      "crop": {
+        "size": [
+          1600,
+          984
+        ],
+        "rect": [
+          688,
+          246,
+          464,
+          482
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "60a51a8c6ea08d4c25c724d1eca1cdc3a5bc5f8fec81f097b7815b1c1ade391c",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:559610",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "bf2cce3627b5c41edb73b3b21aab6ac25e4e90f37b2f5d278df5425894dfa7d7",
+      "displaySha256": "5a6ccb3a40a75909757a0b090083d9b98b14cfc26798bf2839fcb14bddc125f2",
+      "crop": {
+        "size": [
+          1200,
+          1200
+        ],
+        "rect": [
+          360,
+          168,
+          480,
+          588
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "bf2cce3627b5c41edb73b3b21aab6ac25e4e90f37b2f5d278df5425894dfa7d7",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:566213",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "14c04568fd45e5b48ff97d3024ef1d159affd85c7740d5c6050bd577b9d7209e",
+      "displaySha256": "7bccdc904fcd11d91e209c9b0936998c2fc78ccdc60c93329a89dd9d650a2602",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          816,
+          0,
+          320,
+          288
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "14c04568fd45e5b48ff97d3024ef1d159affd85c7740d5c6050bd577b9d7209e",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:570929",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "d26b6e1bb33c76a78921a87bf88799457c44cf128e1e593839513764023c8775",
+      "displaySha256": "9855b689e77a6c53e25da22f0dd2336800e1a02c03dbd1c0698524943b5047af",
+      "crop": {
+        "size": [
+          1600,
+          1066
+        ],
+        "rect": [
+          512,
+          53,
+          480,
+          512
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "d26b6e1bb33c76a78921a87bf88799457c44cf128e1e593839513764023c8775",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:576323",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "d7321e47a6d2db60df359e45d146b4123dde12c9cba178217e2694878715656e",
+      "displaySha256": "c4966779142b8a267491c51ee26a01d2298f7be9516c25abb181dacdefa14846",
+      "crop": {
+        "size": [
+          1600,
+          1067
+        ],
+        "rect": [
+          720,
+          0,
+          576,
+          694
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "d7321e47a6d2db60df359e45d146b4123dde12c9cba178217e2694878715656e",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:576980",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "4bfb9142a41e19efd880cad9f883f1d59e1e6a228d916ac62c748dd086c4d1be",
+      "displaySha256": "99431dbbe8ed0f16ca9b9ef156e4e5c7406ece8a3387f498a7f30486c6caa8b5",
+      "crop": {
+        "size": [
+          1200,
+          675
+        ],
+        "rect": [
+          456,
+          20,
+          324,
+          310
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "4bfb9142a41e19efd880cad9f883f1d59e1e6a228d916ac62c748dd086c4d1be",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:577722",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "d85b98922a2f50675604c6fb7adc9608c4942a8ec2cb1d4030078ea52afe2074",
+      "displaySha256": "cacd2916fcadca179da3d79919676d1da1d0bdc0ed466605a6f55bc9dbc8e6a3",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          560,
+          40,
+          480,
+          720
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "d85b98922a2f50675604c6fb7adc9608c4942a8ec2cb1d4030078ea52afe2074",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:578512",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "76c49ed3134e0ebd8b1b7688863150eaf790666b17d4c04d2343eac40acd9fd0",
+      "displaySha256": "a93f1b63f977e0f44a1b7ae8e3eee9501d0aab96b88c3d7e5dede2aff39ad65d",
+      "crop": {
+        "size": [
+          1200,
+          630
+        ],
+        "rect": [
+          336,
+          0,
+          528,
+          630
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "76c49ed3134e0ebd8b1b7688863150eaf790666b17d4c04d2343eac40acd9fd0",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:587178",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "b7fbe5e6e6ecef3dc5efa9548a61c4491701ff4f0e50ba815f5b3791ec205fcd",
+      "displaySha256": "dad129221b94d0b70ff35099816d65dff4498cd49bf1e5b89724584896660e56",
+      "crop": {
+        "size": [
+          428,
+          708
+        ],
+        "rect": [
+          133,
+          57,
+          227,
+          262
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "b7fbe5e6e6ecef3dc5efa9548a61c4491701ff4f0e50ba815f5b3791ec205fcd",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:587433",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "fa3878070c48abe824a7eff64d6a54e20d9409b01e5eb8f39350f1b5d14196a3",
+      "displaySha256": "4105d31b59856725ed543198feb1581c408145acf2a4af0cf4cd4f5929548419",
+      "crop": {
+        "size": [
+          1600,
+          1067
+        ],
+        "rect": [
+          448,
+          0,
+          640,
+          662
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "fa3878070c48abe824a7eff64d6a54e20d9409b01e5eb8f39350f1b5d14196a3",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:588793",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "1a9889c0c532629cdb9bc93a7add4a870b605e0c24ef94a33723cefa574667dc",
+      "displaySha256": "b41ed87203569fc4a9bd3ed37d190803a8ed26789d93f08fa4e1c26ec80981a3",
+      "crop": {
+        "size": [
+          1080,
+          1080
+        ],
+        "rect": [
+          238,
+          0,
+          626,
+          594
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "1a9889c0c532629cdb9bc93a7add4a870b605e0c24ef94a33723cefa574667dc",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:589100",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "488cc944995bf419656f193896a245985918cb2858c9528c9aea0352e082af4d",
+      "displaySha256": "dee4cc4ffe885c3cb0b744da06859d0dfbc22147a177d29205f88cc965177857",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          608,
+          0,
+          528,
+          531
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "488cc944995bf419656f193896a245985918cb2858c9528c9aea0352e082af4d",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:590014",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "df4721c18ffaab405f5e7e4e80e6e64da73f046fa2153d00492bc8744576205b",
+      "displaySha256": "56b1d86d81d6e95f77991496bdb41275483024cbc0119d0e8718633771e07331",
+      "crop": {
+        "size": [
+          626,
+          929
+        ],
+        "rect": [
+          100,
+          0,
+          426,
+          372
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "df4721c18ffaab405f5e7e4e80e6e64da73f046fa2153d00492bc8744576205b",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:591384",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "acc368a1da585967f986f3677d6a5711a389273c5e6ca8d63a16bb6e367614a1",
+      "displaySha256": "65eb8bfa6dd2fa56f76d420b18c728c9a7149684c5a36e1fb51ca8d0e8d5367e",
+      "crop": {
+        "size": [
+          626,
+          929
+        ],
+        "rect": [
+          100,
+          0,
+          426,
+          372
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "acc368a1da585967f986f3677d6a5711a389273c5e6ca8d63a16bb6e367614a1",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:604988",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "14f2895010f44aa5c928f98fa7452a6859114a7d1ed9013ad48a3d81878da782",
+      "displaySha256": "0f77a924b037d7cda41909bc71c0fc1173659b83b60c51fe8b1c86968bc448be",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          448,
+          0,
+          560,
+          585
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "14f2895010f44aa5c928f98fa7452a6859114a7d1ed9013ad48a3d81878da782",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:605319",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "a6ccadd7a15a3f9f8832a11ba84af5532af488561fb6bb12821bffacd7b864d2",
+      "displaySha256": "525e6884095d05150fbc735ccde9ba4f4cd0977a577c7972a9e8727bb0fc586e",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          560,
+          0,
+          560,
+          549
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "a6ccadd7a15a3f9f8832a11ba84af5532af488561fb6bb12821bffacd7b864d2",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:619536",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "4d8b6d8e5171275f2a90d17e3e3992bff332069c6373cb27da255475d2cfb885",
+      "displaySha256": "907338ff1bf0d0ab5483ab69422ab5fe493c7552be4a84bc55fa7df642ece051",
+      "crop": {
+        "size": [
+          1200,
+          1200
+        ],
+        "rect": [
+          216,
+          72,
+          768,
+          996
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "4d8b6d8e5171275f2a90d17e3e3992bff332069c6373cb27da255475d2cfb885",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:627550",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "60a74a0fc721c65e1098dba27badf62ca1176fa9e567433319e58e6d2238acaf",
+      "displaySha256": "cdd620334f4b30e4d8d522adf0b69a8cfed6f548452a11925d7e7048823fab66",
+      "crop": {
+        "size": [
+          1600,
+          1067
+        ],
+        "rect": [
+          480,
+          0,
+          720,
+          662
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "60a74a0fc721c65e1098dba27badf62ca1176fa9e567433319e58e6d2238acaf",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:631106",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "c6cc57e5f947ef9c0485ec239c54ecef7aff18f5f67320b225d212ce611304a4",
+      "displaySha256": "8e7653fe5845a1134b39e21689a743ea80d923049d05a69189b18686e6fe07d0",
+      "crop": {
+        "size": [
+          626,
+          929
+        ],
+        "rect": [
+          81,
+          0,
+          470,
+          390
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "c6cc57e5f947ef9c0485ec239c54ecef7aff18f5f67320b225d212ce611304a4",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:666607",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "259576be797a3ba263a045850030cc5eb8c4f0175b5dd8974ed30aca93e4036c",
+      "displaySha256": "d18f117c99d0e39be8404fcdac3ebb6d1c622fb2e24b7c645f892ecf80a97150",
+      "crop": {
+        "size": [
+          1200,
+          630
+        ],
+        "rect": [
+          504,
+          126,
+          300,
+          265
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "259576be797a3ba263a045850030cc5eb8c4f0175b5dd8974ed30aca93e4036c",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:672492",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "cdec08ab2fd9de57fbb8ec0a6a37388eb6c269104f4ad21c0d54b4bc0bc2395d",
+      "displaySha256": "858a0722fd751b0dc9378420cf68af15367165bf45e6d82ca54ae067289f0e24",
+      "crop": {
+        "size": [
+          626,
+          929
+        ],
+        "rect": [
+          63,
+          0,
+          501,
+          427
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "cdec08ab2fd9de57fbb8ec0a6a37388eb6c269104f4ad21c0d54b4bc0bc2395d",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:685628",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "1bf2cd8ad97b19c8169c14f14b5ffe3a8198aed3f27e3bb9817105a1011035e9",
+      "displaySha256": "ab49491022f3512eb4e92ab7952e81de59a8a133bea7181abd6fb1cbf82b6cb2",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          640,
+          0,
+          544,
+          684
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "1bf2cd8ad97b19c8169c14f14b5ffe3a8198aed3f27e3bb9817105a1011035e9",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:75772",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "972adf25bd1e9a44c0de6be22fc64b91d396ad33963373e0ff1eaa0189448047",
+      "displaySha256": "7d36907c99e3b9755a44afbc42c2aed4a0172f44d424cace2c5eaaf57ef5f330",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          848,
+          18,
+          512,
+          630
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "972adf25bd1e9a44c0de6be22fc64b91d396ad33963373e0ff1eaa0189448047",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:80816",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "d9d939458025750b832838208da96296de097ba36f3cd0ec2feb35bd8f77f2e8",
+      "displaySha256": "ea7d8ad1ac87520de4248ef4b7ef3ff8fff2a3f1b1076bf2a69469452e44c2da",
+      "crop": {
+        "size": [
+          1600,
+          1598
+        ],
+        "rect": [
+          496,
+          0,
+          624,
+          863
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "d9d939458025750b832838208da96296de097ba36f3cd0ec2feb35bd8f77f2e8",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "GAME:FC26:PLAYER:82968",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "25cbafb5c838f9a996483ec35acb09e81eada6afaa1ae0be79600594ff4eeb92",
+      "displaySha256": "8b1e0d9d446e463f8037da36b67ce41f66dd03f28fbb7cddbe2efbeed3d44eff",
+      "crop": {
+        "size": [
+          500,
+          500
+        ],
+        "rect": [
+          135,
+          0,
+          240,
+          290
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "25cbafb5c838f9a996483ec35acb09e81eada6afaa1ae0be79600594ff4eeb92",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:474907",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "474dfc1a7498280ea8a2273e7743768d5fec0cf077bc51a9b91d8c3cfd2dc66c",
+      "displaySha256": "be24487e1217f4ad9071dd822ca23e559681ec5275af26cc27c30cab77d91384",
+      "crop": {
+        "size": [
+          1470,
+          981
+        ],
+        "rect": [
+          470,
+          0,
+          529,
+          500
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "474dfc1a7498280ea8a2273e7743768d5fec0cf077bc51a9b91d8c3cfd2dc66c",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:476502",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "364ace079d673fc40fa0b02cb10e82cdb6f4a7c1aed84f3d64ca19f4eb715912",
+      "displaySha256": "651c45f983573f3c5e93327dcaa19c0bd99739526af226101f5ee33a45d48654",
+      "crop": {
+        "size": [
+          1000,
+          564
+        ],
+        "rect": [
+          340,
+          0,
+          320,
+          344
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "364ace079d673fc40fa0b02cb10e82cdb6f4a7c1aed84f3d64ca19f4eb715912",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:496279",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "bd91db4df3147890139fe580fcac05400a413b1398f5f89ef4ebe2eea140c460",
+      "displaySha256": "55f9a0c666211d86e5e8da010c94ea4ee4a525027387d5c7e08b0ab59769152b",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          672,
+          72,
+          320,
+          360
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "bd91db4df3147890139fe580fcac05400a413b1398f5f89ef4ebe2eea140c460",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:516875",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "01dcb0230b81d7426cca1f7e9eb77956540ddddccd7f06b16c07836ae3a0ed34",
+      "displaySha256": "94cd1a8c565649fe5e6ece9e3c2ca06ef1e3303250a66506603835894978fc6c",
+      "crop": {
+        "size": [
+          1400,
+          787
+        ],
+        "rect": [
+          714,
+          31,
+          196,
+          212
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "01dcb0230b81d7426cca1f7e9eb77956540ddddccd7f06b16c07836ae3a0ed34",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:536687",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "2d305945a2f894030c5c2f65c5b56e7a6b623e6f597e49080d4d9f0768080f42",
+      "displaySha256": "1dc6dbcb663b6991dc67b56ccccef2871179ba1880ed7c3dd38d96302b38ed23",
+      "crop": {
+        "size": [
+          1600,
+          1067
+        ],
+        "rect": [
+          704,
+          53,
+          448,
+          448
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "2d305945a2f894030c5c2f65c5b56e7a6b623e6f597e49080d4d9f0768080f42",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:560248",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "4bc303877764cc2c3b6bbe2d8329e99bd91357eec7578d4f2e2e264b867c2ee9",
+      "displaySha256": "601b31d11306f1874fbe8a91f74d3f3d605a128e3bfff5a7db62ad432b4a07c2",
+      "crop": {
+        "size": [
+          1000,
+          564
+        ],
+        "rect": [
+          230,
+          23,
+          350,
+          372
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "4bc303877764cc2c3b6bbe2d8329e99bd91357eec7578d4f2e2e264b867c2ee9",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:564505",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "89438a42fc06cc22b2b137d35f203f7da6a98213ebcc4ef83d6829a9aa4be7ba",
+      "displaySha256": "f1a6328f1b2aa6406e003a0552d45f3141b4f06c7697fbc4a1024c90efd11c63",
+      "crop": {
+        "size": [
+          1600,
+          1065
+        ],
+        "rect": [
+          368,
+          181,
+          224,
+          266
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "89438a42fc06cc22b2b137d35f203f7da6a98213ebcc4ef83d6829a9aa4be7ba",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:566214",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "f572f19f57980ca7fe76aab414dbe282e23973da0092566459b9d90ab4fbe215",
+      "displaySha256": "19481f003054c3c88abd765b56a17232e61d6064b6ff72e8883c5584f5222b6e",
+      "crop": {
+        "size": [
+          889,
+          500
+        ],
+        "rect": [
+          382,
+          5,
+          302,
+          390
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "f572f19f57980ca7fe76aab414dbe282e23973da0092566459b9d90ab4fbe215",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:569577",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "5405798c6755e6cc7ba89bacd97b67c96685fc727786c254ef8e6940db7f2802",
+      "displaySha256": "ebeaa969735d28d543a9a2e131881854073593b2329ce647f61803b537871e0c",
+      "crop": {
+        "size": [
+          1600,
+          766
+        ],
+        "rect": [
+          624,
+          92,
+          352,
+          352
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "5405798c6755e6cc7ba89bacd97b67c96685fc727786c254ef8e6940db7f2802",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:576756",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "6b4bc9bfbd138826c8b96ea689c667b4e5b66733c38ce7d4cb2252279aefbff4",
+      "displaySha256": "79c97db1985b2c08bfd109f792ae783483ba08f98fac27bad86d71068065e35d",
+      "crop": {
+        "size": [
+          1197,
+          1600
+        ],
+        "rect": [
+          287,
+          48,
+          634,
+          704
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "6b4bc9bfbd138826c8b96ea689c667b4e5b66733c38ce7d4cb2252279aefbff4",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:579075",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "ecd533a456e0912489413b863cffe01a13dbe41a7c5f8d30d1f849c1ed21af5f",
+      "displaySha256": "0071ba66b37f6929d8f546f858c34d0d076a19e4101845450af1c7156dfcbeab",
+      "crop": {
+        "size": [
+          1600,
+          1067
+        ],
+        "rect": [
+          912,
+          277,
+          304,
+          320
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "ecd533a456e0912489413b863cffe01a13dbe41a7c5f8d30d1f849c1ed21af5f",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:580921",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "2fbc9b1dd3341d416d71466bcd3a450e845868e33a45a5e381eea24df023f05f",
+      "displaySha256": "f789229cdc896b0558654f3e4c90af67f82084344664584420e51195e4a028a8",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          608,
+          18,
+          320,
+          459
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "2fbc9b1dd3341d416d71466bcd3a450e845868e33a45a5e381eea24df023f05f",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:588796",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "403892e334f9fa2e190b5c00cab1d65fc8e2220b29e3bf77517f024e3ccb3be0",
+      "displaySha256": "63d3a7077fa4886fccabb17a50236f2e0ed35d3c841a5abebd033a0b86d61302",
+      "crop": {
+        "size": [
+          900,
+          1600
+        ],
+        "rect": [
+          81,
+          32,
+          738,
+          880
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "403892e334f9fa2e190b5c00cab1d65fc8e2220b29e3bf77517f024e3ccb3be0",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:589121",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "5cd6b305a8b59b623706374e646c14b804216509138470199530546fa6dd9f09",
+      "displaySha256": "8a9426ddcc4cb13192cdd1d076af833f14f939088f5dc7d394f8c792a0cb50d3",
+      "crop": {
+        "size": [
+          1600,
+          1425
+        ],
+        "rect": [
+          768,
+          14,
+          432,
+          613
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "5cd6b305a8b59b623706374e646c14b804216509138470199530546fa6dd9f09",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:590035",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "7846ac289c4b4dfb7c2f9b36b737fb1ea935f7f73ccf3ed740a43787cdfb7473",
+      "displaySha256": "585a96514dff49fb78791720e6ebd393f5ddf83d9268f3afa3582dafa433f1a5",
+      "crop": {
+        "size": [
+          1177,
+          1600
+        ],
+        "rect": [
+          12,
+          0,
+          671,
+          912
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "7846ac289c4b4dfb7c2f9b36b737fb1ea935f7f73ccf3ed740a43787cdfb7473",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:590760",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "93561e6514d0eb7efac78e76d1a78487bc511fe30691474417a06db8b6173a25",
+      "displaySha256": "81dc8b19312a8039127f3b4974f7b1dfec0bccfad1f3796f3ce2f71fa77c11a1",
+      "crop": {
+        "size": [
+          1600,
+          800
+        ],
+        "rect": [
+          624,
+          0,
+          400,
+          416
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "93561e6514d0eb7efac78e76d1a78487bc511fe30691474417a06db8b6173a25",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:591385",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "171360a38889e26ad5da2270a2d81f76d6d6f28d30a402f49ee17e90b4b7759a",
+      "displaySha256": "e197f4ce28b2e29237d22acf0cb0e03b16ae87ed13cc5b17d71359947a5960b6",
+      "crop": {
+        "size": [
+          1200,
+          1200
+        ],
+        "rect": [
+          288,
+          120,
+          624,
+          948
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "171360a38889e26ad5da2270a2d81f76d6d6f28d30a402f49ee17e90b4b7759a",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:595480",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "6e835d6a7f4b4601f680cff35a096b45abe779baa07f368afa349e29b5a3959a",
+      "displaySha256": "c0dcfedde0b9663034ca5a69702d4eaa231c7a31fe5d2d58dc1e429abfd9574d",
+      "crop": {
+        "size": [
+          976,
+          549
+        ],
+        "rect": [
+          410,
+          5,
+          224,
+          242
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "6e835d6a7f4b4601f680cff35a096b45abe779baa07f368afa349e29b5a3959a",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:596054",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "972adf25bd1e9a44c0de6be22fc64b91d396ad33963373e0ff1eaa0189448047",
+      "displaySha256": "7d36907c99e3b9755a44afbc42c2aed4a0172f44d424cace2c5eaaf57ef5f330",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          848,
+          18,
+          512,
+          630
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "972adf25bd1e9a44c0de6be22fc64b91d396ad33963373e0ff1eaa0189448047",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:613232",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "c6df409c5cda300493cedbc8af5ac47afc76a92d767b3a1df7afb0e8add26d34",
+      "displaySha256": "330dc0673ab1fb4b2b6d0eabef7f0ff4ab0fe7d10e9a6b474844b8f713b75dea",
+      "crop": {
+        "size": [
+          1600,
+          1074
+        ],
+        "rect": [
+          608,
+          86,
+          384,
+          516
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "c6df409c5cda300493cedbc8af5ac47afc76a92d767b3a1df7afb0e8add26d34",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:616059",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "3338f6e1de92af72e1eed6dab46cbd789934b8b838ad5124fa21442e2d26dd4e",
+      "displaySha256": "0b7327c2547471acfe7cadfd81dce60ec9c3a3a50321f5c73ed134d5a9358e8c",
+      "crop": {
+        "size": [
+          900,
+          1600
+        ],
+        "rect": [
+          81,
+          32,
+          738,
+          880
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "3338f6e1de92af72e1eed6dab46cbd789934b8b838ad5124fa21442e2d26dd4e",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:616068",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "a0f2af24824335bd97a069ef25a5a8aa7f54df7b27d3b9daed61122884eb97ba",
+      "displaySha256": "16a989d8359374c1e5f5ce409e64b557e76c6be046e7cedfc0f6c231f24d326a",
+      "crop": {
+        "size": [
+          900,
+          1600
+        ],
+        "rect": [
+          81,
+          32,
+          738,
+          880
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "a0f2af24824335bd97a069ef25a5a8aa7f54df7b27d3b9daed61122884eb97ba",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:616074",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "a3469c20fe160b2164654ed9626f9e0ac7e0f5233e882b5755f160316260d04d",
+      "displaySha256": "972cf6760f76ff3a21c1bdc881c7b5cf56e4be2bfd40b35bedd051f61384c035",
+      "crop": {
+        "size": [
+          900,
+          1600
+        ],
+        "rect": [
+          81,
+          32,
+          738,
+          880
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "a3469c20fe160b2164654ed9626f9e0ac7e0f5233e882b5755f160316260d04d",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:617719",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "87c588d1440d05dc13d210702ee8992e0e27604e013620dece1321f185ccfaff",
+      "displaySha256": "4e0c527e00bd614052503184149c681d50e5f1742535c642549a8cc3c49cd855",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          624,
+          72,
+          352,
+          468
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "87c588d1440d05dc13d210702ee8992e0e27604e013620dece1321f185ccfaff",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:643473",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "0791bb9f407e62674d7876884243cf3ecaa410936bda3c787ba0ebbefcc37d8c",
+      "displaySha256": "a4f223fbddb96af272d610f964df2543f140b43a1cca6b11d713a87ee7f7a3de",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          560,
+          0,
+          400,
+          441
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "0791bb9f407e62674d7876884243cf3ecaa410936bda3c787ba0ebbefcc37d8c",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:645618",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "d9d939458025750b832838208da96296de097ba36f3cd0ec2feb35bd8f77f2e8",
+      "displaySha256": "ea7d8ad1ac87520de4248ef4b7ef3ff8fff2a3f1b1076bf2a69469452e44c2da",
+      "crop": {
+        "size": [
+          1600,
+          1598
+        ],
+        "rect": [
+          496,
+          0,
+          624,
+          863
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "d9d939458025750b832838208da96296de097ba36f3cd0ec2feb35bd8f77f2e8",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:677945",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "abe29df460bd4bcf7f9ae7452f2cfc58a544eff0d24ecd13392daba94dda0e44",
+      "displaySha256": "3b052be44df4ca5fe5b4f2c4f2517dfc79ec44c6854b568d3842a87180568096",
+      "crop": {
+        "size": [
+          1600,
+          812
+        ],
+        "rect": [
+          544,
+          0,
+          576,
+          601
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "abe29df460bd4bcf7f9ae7452f2cfc58a544eff0d24ecd13392daba94dda0e44",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:718875",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "330dcb60dc214fb0e0a10588f12930c74e4ab3455833edd90329664713bcdd75",
+      "displaySha256": "71776436e0a9b4892724a2515c4a2582dd81d5a71bfce6f2c931e516f4b5dcef",
+      "crop": {
+        "size": [
+          1600,
+          812
+        ],
+        "rect": [
+          544,
+          0,
+          400,
+          593
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "330dcb60dc214fb0e0a10588f12930c74e4ab3455833edd90329664713bcdd75",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:514315",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "9f591d24a6dcec98ac3099300a24d7551148e02920127c97c9e3eaf48d5f55aa",
+      "displaySha256": "e25cb69b61a1f71fd208ec11de56585db4084ce6592aa01a06a917b7bed82926",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          672,
+          90,
+          256,
+          351
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "9f591d24a6dcec98ac3099300a24d7551148e02920127c97c9e3eaf48d5f55aa",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:537403",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "4ef477a6faacd06a8e80c8095968b094c98f14ae42d82aa4bdef6e4ea315d69f",
+      "displaySha256": "0212f2983c700892b63798798aa661429960ae3dc87bd3e638ffa31de8d35ebd",
+      "crop": {
+        "size": [
+          1600,
+          1600
+        ],
+        "rect": [
+          528,
+          0,
+          544,
+          864
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "4ef477a6faacd06a8e80c8095968b094c98f14ae42d82aa4bdef6e4ea315d69f",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:553747",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "f656f7b52d565fc951e36bcd730f703e1a1953a48cf419519b45845f4504f572",
+      "displaySha256": "6d5f7c5432f853511b212ba70c57627b9dfe12150d0dabc0ef69eb856e5bcc67",
+      "crop": {
+        "size": [
+          653,
+          653
+        ],
+        "rect": [
+          222,
+          0,
+          196,
+          287
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "f656f7b52d565fc951e36bcd730f703e1a1953a48cf419519b45845f4504f572",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:563324",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "8ed646c5f0540b83569fbd4d2bf740c32ef7e1264d26c3884b2131426b75ed54",
+      "displaySha256": "1da995c62d668de56c5fae064af810108850720be0782ec0df4621b545da882c",
+      "crop": {
+        "size": [
+          1024,
+          576
+        ],
+        "rect": [
+          430,
+          14,
+          195,
+          248
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "8ed646c5f0540b83569fbd4d2bf740c32ef7e1264d26c3884b2131426b75ed54",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:564510",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "d893d132f0358103bb257c01caae8be090f59713cb6e736ab555abbec5c0f20e",
+      "displaySha256": "6ba1b3e07de971db2066531a09a53171afb98a3e8ee41f104a43946d2c8d4d42",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          480,
+          0,
+          320,
+          477
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "d893d132f0358103bb257c01caae8be090f59713cb6e736ab555abbec5c0f20e",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:580919",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "5f3e2d1c9ec3f6c44bbde386c94258ae02db6f236df38f2b97b4ec8974a5c9cf",
+      "displaySha256": "540a4272251c532a3f383dcef493963d0a53511b66622bc65f720cfd3191a789",
+      "crop": {
+        "size": [
+          976,
+          651
+        ],
+        "rect": [
+          420,
+          104,
+          185,
+          260
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "5f3e2d1c9ec3f6c44bbde386c94258ae02db6f236df38f2b97b4ec8974a5c9cf",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:589507",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "23d64ec7b9c575039d1ffa342dd66271758177645964994a5617f6b205a663f6",
+      "displaySha256": "e45b6ffe205315f5d038a81a1fc8bef0b5b3e3c8075503fe0ce83d39a7a57ec9",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          704,
+          117,
+          288,
+          378
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "23d64ec7b9c575039d1ffa342dd66271758177645964994a5617f6b205a663f6",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:606796",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "0671d7ef45f5f4e413fa2460c8e2579ff396f9b6838b14ac7ee0c5e8e2de4a85",
+      "displaySha256": "b346571a3e891ae696fe9a79f75982eca212c1645e0a0dde953dc30e51a77ae3",
+      "crop": {
+        "size": [
+          1600,
+          1200
+        ],
+        "rect": [
+          704,
+          0,
+          256,
+          300
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "0671d7ef45f5f4e413fa2460c8e2579ff396f9b6838b14ac7ee0c5e8e2de4a85",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:608028",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "b30aea353601af26d5077abbc120a9fd337db99a8ebd297c974efdbda3eea72d",
+      "displaySha256": "99b5fc4ae0cb55729bd1fb5fdf165d42ffb3cf691b4aea9fff487ad86e00e30c",
+      "crop": {
+        "size": [
+          900,
+          1600
+        ],
+        "rect": [
+          162,
+          24,
+          594,
+          768
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "b30aea353601af26d5077abbc120a9fd337db99a8ebd297c974efdbda3eea72d",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:611926",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "50c93a9fce14d910b2c88c886711408ce30a10adc3ab68ce72e640200bcad3c5",
+      "displaySha256": "bca5e50bb6012665542e1013ce77544c647e01956349850954f5e010622cb364",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          416,
+          0,
+          432,
+          468
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "50c93a9fce14d910b2c88c886711408ce30a10adc3ab68ce72e640200bcad3c5",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:616957",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "69f26f506501ebef8f3d9bf89988ab8adee5bbd57100fe9599cd59d0e35caff3",
+      "displaySha256": "13fc6ce9959b088df043aabdcbba7d2b82de96f3583060f177add7c3eb23ebb0",
+      "crop": {
+        "size": [
+          1274,
+          1274
+        ],
+        "rect": [
+          433,
+          0,
+          408,
+          522
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "69f26f506501ebef8f3d9bf89988ab8adee5bbd57100fe9599cd59d0e35caff3",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:627888",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "72392dcda8b0af6f07f29b69cff9f1d58a4127a5eebdb92a37cb03f8c8d32039",
+      "displaySha256": "cb6119dc8f8f0ea14fe0ec4414c4bc7fdcb5024d21385b02ce9b5df5d5424342",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          688,
+          0,
+          408,
+          504
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "72392dcda8b0af6f07f29b69cff9f1d58a4127a5eebdb92a37cb03f8c8d32039",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:629068",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "f0a48eaba0c0cf0bed84b554fe2a6ed5f6183346f76c7ff24ae8cae2d68dcfa3",
+      "displaySha256": "14d7cf9d738c2391386898b63ad356d08e11da0e4d8379256d017043827a2862",
+      "crop": {
+        "size": [
+          1000,
+          562
+        ],
+        "rect": [
+          400,
+          11,
+          210,
+          270
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "f0a48eaba0c0cf0bed84b554fe2a6ed5f6183346f76c7ff24ae8cae2d68dcfa3",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:640108",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "7ef70782731e7095815011b53791cc8ac6984a38d117d006809feacdc53874b4",
+      "displaySha256": "78de9eedf4be3b9bba8930743f924317c4458e7649b51e26eae8316eaef79da9",
+      "crop": {
+        "size": [
+          1200,
+          800
+        ],
+        "rect": [
+          528,
+          72,
+          240,
+          392
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "7ef70782731e7095815011b53791cc8ac6984a38d117d006809feacdc53874b4",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:645551",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "b7d6ba03add6a199c1b5e8d7c3c0fb9e1bbcf36ceec5aaa8f28c13b3fd098329",
+      "displaySha256": "7d8b01027ec2e3de7c93e7f2798fe4313a6dbb3685d3d2c4586e8eb108bcff4a",
+      "crop": {
+        "size": [
+          900,
+          1600
+        ],
+        "rect": [
+          144,
+          32,
+          630,
+          896
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "b7d6ba03add6a199c1b5e8d7c3c0fb9e1bbcf36ceec5aaa8f28c13b3fd098329",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:647960",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "116eb32eb423d83bc38ca55835976c142d4576305a8941e67ee1a54e010f4115",
+      "displaySha256": "eadbe471a606d3d783fc2ed42322dbb5cfcb62e3af773975d947056ffa51ccc0",
+      "crop": {
+        "size": [
+          1600,
+          1067
+        ],
+        "rect": [
+          640,
+          53,
+          336,
+          395
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "116eb32eb423d83bc38ca55835976c142d4576305a8941e67ee1a54e010f4115",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:664015",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "a63441cce457852667e0a94e8027a3db553a7d953da35df2535b4caa081a763f",
+      "displaySha256": "25b51b0c004c80d36887155568c70ef33506f928dc1327df2d17438a178f1f79",
+      "crop": {
+        "size": [
+          1350,
+          1350
+        ],
+        "rect": [
+          432,
+          0,
+          486,
+          756
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "a63441cce457852667e0a94e8027a3db553a7d953da35df2535b4caa081a763f",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:680832",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "1d3b7131b889208f80f0e6be60255b52cc963c506bcfd14d773965a0510b806f",
+      "displaySha256": "fa3d9faa775a6bc8ffa5508fed39dcbde7db31f181d74aeab805e89c5eaec300",
+      "crop": {
+        "size": [
+          1600,
+          775
+        ],
+        "rect": [
+          1040,
+          0,
+          192,
+          256
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "1d3b7131b889208f80f0e6be60255b52cc963c506bcfd14d773965a0510b806f",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:704232",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "d6b471ca36f6de55104320e924712bdaa6c699d832536f703b24a84b5ce50f00",
+      "displaySha256": "e2b7641a5517cb29fe749b2b20cc9b0e6663ec8acbf358aa666165784f52c94d",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          528,
+          0,
+          432,
+          585
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "d6b471ca36f6de55104320e924712bdaa6c699d832536f703b24a84b5ce50f00",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:704962",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "4f4dec305abf8fba0ba3632fb2b93ebba99855f1c7b01720533fa1217db09349",
+      "displaySha256": "324f1f1e2f7273ba233f912539eecaf08751c97d5d9268a21d7cc329dcb25695",
+      "crop": {
+        "size": [
+          889,
+          500
+        ],
+        "rect": [
+          267,
+          10,
+          133,
+          225
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "4f4dec305abf8fba0ba3632fb2b93ebba99855f1c7b01720533fa1217db09349",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:574398",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "6839c9fe955e2d38e9722ce78de21d64af4de1500911b977714c4648ed76c7a6",
+      "displaySha256": "b29ba1dcfa6468e4c165db62fd665aad16848bf9a79880c5f3f96f26cf000a66",
+      "crop": {
+        "size": [
+          1600,
+          1060
+        ],
+        "rect": [
+          608,
+          53,
+          224,
+          254
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "6839c9fe955e2d38e9722ce78de21d64af4de1500911b977714c4648ed76c7a6",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:577731",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "3d888983d9d2eb854e1351a3c0bbc05cc48cfcf19687625e1501510977abff62",
+      "displaySha256": "5d843456a48f48143b1c2521a9a318c0297e2364b4085c2dabb85942d20593b6",
+      "crop": {
+        "size": [
+          1600,
+          1600
+        ],
+        "rect": [
+          480,
+          0,
+          672,
+          912
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "3d888983d9d2eb854e1351a3c0bbc05cc48cfcf19687625e1501510977abff62",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:590040",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "4782c177b6ae8d92771935238500c217744e37997e8b2055aac39324adce4d89",
+      "displaySha256": "95c0ca86849eca80510c5dce2e30e681da0d055c7333f4cc256004ec9e4b74d7",
+      "crop": {
+        "size": [
+          1350,
+          1350
+        ],
+        "rect": [
+          324,
+          27,
+          472,
+          675
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "4782c177b6ae8d92771935238500c217744e37997e8b2055aac39324adce4d89",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:601956",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "d7711024a4565e7e62388993e4a2fb1e6f070e910b56f6e4920ba1e8f3e788fd",
+      "displaySha256": "c90a6fd4fcba6e8598c0ed956e58368ba2551e6e469b1827272617900868abbb",
+      "crop": {
+        "size": [
+          1600,
+          1067
+        ],
+        "rect": [
+          736,
+          107,
+          160,
+          245
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "d7711024a4565e7e62388993e4a2fb1e6f070e910b56f6e4920ba1e8f3e788fd",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:618027",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "a3e5ec41411b1d8efcefe19b6fea2a36b23fc979ff3b7a93ed45b66bdd9e80b8",
+      "displaySha256": "094c52d70efa6de06018d8a224d9a93346178f253111e075778484308cd49101",
+      "crop": {
+        "size": [
+          1350,
+          1350
+        ],
+        "rect": [
+          405,
+          0,
+          526,
+          743
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "a3e5ec41411b1d8efcefe19b6fea2a36b23fc979ff3b7a93ed45b66bdd9e80b8",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:623095",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "077e49988ef03c001ee58744a8134fe49c840e7593e95016b19b6df77597f5e0",
+      "displaySha256": "4576203521c90b68599429a0e217fe83680df8cbeab0e47e382d428df6f26dab",
+      "crop": {
+        "size": [
+          1280,
+          1600
+        ],
+        "rect": [
+          538,
+          0,
+          256,
+          432
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "077e49988ef03c001ee58744a8134fe49c840e7593e95016b19b6df77597f5e0",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:630668",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "4b52908110837d8e57d4b28efa299c048d6e3962ada4922a0b1a570070bfa5ae",
+      "displaySha256": "85669237e617e2d5361353dec987da4e667a1103b6ee0b2f2add91f5dbcfff1d",
+      "crop": {
+        "size": [
+          1600,
+          1067
+        ],
+        "rect": [
+          784,
+          192,
+          368,
+          491
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "4b52908110837d8e57d4b28efa299c048d6e3962ada4922a0b1a570070bfa5ae",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:643000",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "23744f1858f0262c33701bdf5cfb88b6c7a73d6895494a0c3406358122d86ca0",
+      "displaySha256": "7622921feecaf9d45da037d7d9cd2b897e2d716b0bd23abad947253c9d50d7be",
+      "crop": {
+        "size": [
+          1350,
+          1350
+        ],
+        "rect": [
+          432,
+          0,
+          472,
+          743
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "23744f1858f0262c33701bdf5cfb88b6c7a73d6895494a0c3406358122d86ca0",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:644593",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "20297d710e355104c71952a08e8114ca789250e3803fece41a48a470ecee1a49",
+      "displaySha256": "993f8dd6f55eaf3f6b0e0fe5af650360b9c4ac2e8d2e9df91fe18528fa8c87fd",
+      "crop": {
+        "size": [
+          750,
+          500
+        ],
+        "rect": [
+          285,
+          0,
+          120,
+          195
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "20297d710e355104c71952a08e8114ca789250e3803fece41a48a470ecee1a49",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:658013",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "c4f5fa1f88463e01a142290c7408e015097cd9b5eed9310fe1e2325a06ecd1d3",
+      "displaySha256": "cdeb8ebed4e3431386274e3b4269a14ed5497c8abc44fcdca443fec71a62418b",
+      "crop": {
+        "size": [
+          1274,
+          1600
+        ],
+        "rect": [
+          573,
+          192,
+          280,
+          368
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "c4f5fa1f88463e01a142290c7408e015097cd9b5eed9310fe1e2325a06ecd1d3",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:659290",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "292389d3488912be40eee3dfcf63efc59b65ec369292e8e510d4f9256095e84a",
+      "displaySha256": "5bb30633f4d2c02c8a6c406c6d040f0f9a1c96a825bff401418ee74a23a84c47",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          592,
+          144,
+          400,
+          414
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "292389d3488912be40eee3dfcf63efc59b65ec369292e8e510d4f9256095e84a",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:687076",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "6acd857baa656ec4b6dde58beb48aba482cbf41bfd298094038f8ece12bbed93",
+      "displaySha256": "65a54329bc174998399a4230e2cb6c97aaa07635d5c77e8cb24b2aa2dfe7042c",
+      "crop": {
+        "size": [
+          1600,
+          1600
+        ],
+        "rect": [
+          512,
+          80,
+          608,
+          800
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "6acd857baa656ec4b6dde58beb48aba482cbf41bfd298094038f8ece12bbed93",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:534836",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "ed4375fedb73f57fb3f7bc287685e17f0134b8de683dd3e1f62a427c3d0331ba",
+      "displaySha256": "b38d4f53ab8aee60e814eee43e9de1644f4588b33beb09d37be932e98a6b7fb8",
+      "crop": {
+        "size": [
+          600,
+          600
+        ],
+        "rect": [
+          180,
+          0,
+          234,
+          330
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "ed4375fedb73f57fb3f7bc287685e17f0134b8de683dd3e1f62a427c3d0331ba",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:536682",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "3659939bbbea277e85b9b14058d9c053cb75cae90d80d7c2ad449f930d96ad02",
+      "displaySha256": "9e91934d2e9fe93974478a3ceb9323dc72b9fbf7b8b208a1882bd4c32fab11a7",
+      "crop": {
+        "size": [
+          1350,
+          1350
+        ],
+        "rect": [
+          378,
+          14,
+          634,
+          904
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "3659939bbbea277e85b9b14058d9c053cb75cae90d80d7c2ad449f930d96ad02",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:550596",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "289e5e5e18a031d3266beba5494f77786853c29b64991de5075a317c507e80bf",
+      "displaySha256": "09f9b6b937958a8aa471deadca05fd9027c0f7030f6cc9330c1fd5377f294836",
+      "crop": {
+        "size": [
+          1350,
+          800
+        ],
+        "rect": [
+          513,
+          0,
+          378,
+          512
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "289e5e5e18a031d3266beba5494f77786853c29b64991de5075a317c507e80bf",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:560441",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "7da7c8f1a01b16fc80a5e8f5aa5782d3bb6b28943998bbd40def4c29d50a3602",
+      "displaySha256": "2f1bfb793c6ef9376dfb4bd9f813dc2d6057a8276fcdfa6d5a1ba35ece0b54a6",
+      "crop": {
+        "size": [
+          1280,
+          1600
+        ],
+        "rect": [
+          512,
+          88,
+          461,
+          704
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "7da7c8f1a01b16fc80a5e8f5aa5782d3bb6b28943998bbd40def4c29d50a3602",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:568159",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "1c405e9aa1aa56403b571c8aa7aa1009c953cd757f6e2a240941d6054b5a1f2a",
+      "displaySha256": "e9d6f940f0c69b3557936852e642f35e66fd39225ff31bf21aef452afb393294",
+      "crop": {
+        "size": [
+          1350,
+          1350
+        ],
+        "rect": [
+          135,
+          47,
+          526,
+          580
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "1c405e9aa1aa56403b571c8aa7aa1009c953cd757f6e2a240941d6054b5a1f2a",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:571449",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "4be211acdbb448c793e5921fef134bef2aca5f1e671b4290de76f51c8cb19791",
+      "displaySha256": "f0eb43d10e04e7d98f74b1d44880b2332ab09664eda02ef4f1d212fa958f0fb7",
+      "crop": {
+        "size": [
+          1350,
+          1350
+        ],
+        "rect": [
+          459,
+          14,
+          486,
+          688
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "4be211acdbb448c793e5921fef134bef2aca5f1e671b4290de76f51c8cb19791",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:517179",
+      "mediaKind": "AI_DERIVED",
+      "originalSha256": "4a29a275ed0f650f191e350f011dd3c8173f80918a2309619bafd40c137f55fc",
+      "displaySha256": "4a29a275ed0f650f191e350f011dd3c8173f80918a2309619bafd40c137f55fc",
+      "crop": {
+        "size": [
+          1254,
+          1254
+        ],
+        "rect": [
+          180,
+          60,
+          900,
+          1194
+        ],
+        "mediaKind": "AI_DERIVED"
+      },
+      "approvedEvidence": {
+        "sha256": "4a29a275ed0f650f191e350f011dd3c8173f80918a2309619bafd40c137f55fc",
+        "mediaKind": "AI_DERIVED",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\generated-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:610818",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "3e9728f78264efbc79bcd1bcf650a62d21b1a9bb64455d5fad3f347146f89387",
+      "displaySha256": "8af34fa856e8dfb443b16ae9fb5a8a75f0d7979fd2280d7e35edaa46dddb42cc",
+      "crop": {
+        "size": [
+          1600,
+          1067
+        ],
+        "rect": [
+          568,
+          101,
+          224,
+          325
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "3e9728f78264efbc79bcd1bcf650a62d21b1a9bb64455d5fad3f347146f89387",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:232356",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "b45e23d011b79557c42a80b1acff7543e8b9fc4029d18ae698483f35a4cc4b2f",
+      "displaySha256": "c0968783a6eefe7e79e09d723cdbc7565ff70cfaf52ccc7c3e10dc0c2a6d6d24",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          664,
+          248,
+          240,
+          324
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "b45e23d011b79557c42a80b1acff7543e8b9fc4029d18ae698483f35a4cc4b2f",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:499173",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "0dd953643d0e91b7c162c8001c393f95d9123093fe3ef96cec245c5b12b13da5",
+      "displaySha256": "02bb67309e932e2b9dcaceacee5320f444ed2b0086dcfdd9bbe70f71b369ba01",
+      "crop": {
+        "size": [
+          1024,
+          880
+        ],
+        "rect": [
+          307,
+          0,
+          410,
+          572
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "0dd953643d0e91b7c162c8001c393f95d9123093fe3ef96cec245c5b12b13da5",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:504296",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "db898066be206f541a303f3cd04de2c323313e83b9b3b38ded23553775407368",
+      "displaySha256": "32894467bce855d88768a70353836b55951a7a61a8db64b71f5e0f0593190dc7",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          648,
+          72,
+          320,
+          432
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "db898066be206f541a303f3cd04de2c323313e83b9b3b38ded23553775407368",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:530121",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "a413a99f81c1f07bda68023b0e58a208d18f92d5c2b418ed4989e9dc00d34c88",
+      "displaySha256": "0757112b52e940ccf305975c8e7cdabea8888afacf21f869d514ee64cfff0cc4",
+      "crop": {
+        "size": [
+          1600,
+          1035
+        ],
+        "rect": [
+          640,
+          72,
+          288,
+          486
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "a413a99f81c1f07bda68023b0e58a208d18f92d5c2b418ed4989e9dc00d34c88",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:547801",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "a45da2f7fb1489369e617d65f2706baeab4bc41a7898149925cde5e0048a2fea",
+      "displaySha256": "3cb0d312a091ad87d3316138f174cf93357e43623f426843320f754df11a724e",
+      "crop": {
+        "size": [
+          1600,
+          900
+        ],
+        "rect": [
+          680,
+          81,
+          240,
+          387
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "a45da2f7fb1489369e617d65f2706baeab4bc41a7898149925cde5e0048a2fea",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:571087",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "944d76156ec5f3c54127e12f3848223f5c1efaa949693fdb9f991f408ca75085",
+      "displaySha256": "71c71d63b69d484cba021efcbe59fd951d013a6a54831003e8887e0cd5d9f9a1",
+      "crop": {
+        "size": [
+          500,
+          500
+        ],
+        "rect": [
+          145,
+          5,
+          220,
+          360
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "944d76156ec5f3c54127e12f3848223f5c1efaa949693fdb9f991f408ca75085",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:589117",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "352f3b588c6cfbf71bf86b88741434661ce8a2eb5bec648935d45fcb5c5620c5",
+      "displaySha256": "48965cdb5c5c67dd2c6d3f6fa87d6a679d7e162ea4a7da0e784b7b546a1c7202",
+      "crop": {
+        "size": [
+          1280,
+          720
+        ],
+        "rect": [
+          698,
+          36,
+          166,
+          187
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "352f3b588c6cfbf71bf86b88741434661ce8a2eb5bec648935d45fcb5c5620c5",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:591894",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "d11a8b4d56836d226ec2224f279812c65b277778e61f87e7a7df947808aec8a1",
+      "displaySha256": "6c0c63b553a912f075432eba0fa9a9f7f561349eac8183d3035a7fe4fb178c70",
+      "crop": {
+        "size": [
+          600,
+          600
+        ],
+        "rect": [
+          72,
+          12,
+          288,
+          384
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "d11a8b4d56836d226ec2224f279812c65b277778e61f87e7a7df947808aec8a1",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:567121",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "4f16dc92cd7b4356ddf876be808c15e359cb04e623b0e2bde36572d6d5279081",
+      "displaySha256": "3198ba383804535a974fee214e9ac1a6807c67f0b7add406ca652e41b50c187a",
+      "crop": {
+        "size": [
+          240,
+          300
+        ],
+        "rect": [
+          60,
+          4,
+          96,
+          147
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "4f16dc92cd7b4356ddf876be808c15e359cb04e623b0e2bde36572d6d5279081",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:568791",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "476c2f53c965df361fa61c1f22049f46b93f0e09de027e2b2a0b7db676088624",
+      "displaySha256": "f43a4d6f441f51b433fc47a5a9c900c1e0286008982e780b0beaa514b4a70e39",
+      "crop": {
+        "size": [
+          810,
+          539
+        ],
+        "rect": [
+          320,
+          22,
+          162,
+          221
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "476c2f53c965df361fa61c1f22049f46b93f0e09de027e2b2a0b7db676088624",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:678552",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "250e3c370accef1b8ce874e12cea3482390873ae56347b3433e95715fd52fc4a",
+      "displaySha256": "0a36141a6fc2450f9cdcadb03c0a68be62ff7ea8a26e0bb65fac2de62c43b1b6",
+      "crop": {
+        "size": [
+          1200,
+          1200
+        ],
+        "rect": [
+          462,
+          72,
+          240,
+          300
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "250e3c370accef1b8ce874e12cea3482390873ae56347b3433e95715fd52fc4a",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-b-cross-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:491460",
+      "mediaKind": "AI_DERIVED",
+      "originalSha256": "97806b8e4f131a1e3072131d76364fbc744448c6c536901f78c84ad3cc36cf33",
+      "displaySha256": "97806b8e4f131a1e3072131d76364fbc744448c6c536901f78c84ad3cc36cf33",
+      "crop": {
+        "size": [
+          1254,
+          1254
+        ],
+        "rect": [
+          210,
+          0,
+          830,
+          1254
+        ],
+        "mediaKind": "AI_DERIVED"
+      },
+      "approvedEvidence": {
+        "sha256": "97806b8e4f131a1e3072131d76364fbc744448c6c536901f78c84ad3cc36cf33",
+        "mediaKind": "AI_DERIVED",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\generated-review.json"
+      },
+      "issues": []
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:536241",
+      "mediaKind": "PHOTOGRAPHY",
+      "originalSha256": "8554d667c516a5d959654de53478189b14cbe79c87fb8ba1ee2f5fda2aee8520",
+      "displaySha256": "72cb63f45190fdcdd5435836dacd4e7c1c3179fc8784ee10addbd2de5bc4ffb1",
+      "crop": {
+        "size": [
+          1600,
+          800
+        ],
+        "rect": [
+          464,
+          0,
+          432,
+          776
+        ]
+      },
+      "approvedEvidence": {
+        "sha256": "8554d667c516a5d959654de53478189b14cbe79c87fb8ba1ee2f5fda2aee8520",
+        "mediaKind": "PHOTOGRAPHY",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\data\\portraits-a-cross-review.json"
+      },
+      "issues": []
+    }
+  ],
+  "limitations": [
+    "Local source/display bytes, identity evidence and crop bounds are independently checked. HTTP and live portal rendering are verified by parent, not claimed by this script.",
+    "Repeated source photography may be separately attached to REAL/GAME display identities without merging business identities."
+  ]
+}

@@ -1,0 +1,57 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+3 基 于 PaaS 模 式 MySQL 数 据 库 存 储 环 境
+下 载 MySQL 数 据 库 和 SQLyog 数 据 库 客 户 端 工 具
+MySQL 安 装 可 参 考
+https://www.runoob ℃ om/mysql/mvsql-install.html
+SQLyog 安 装
+链 接 ． https //pan baidu com/s/1mgxxq6Svt8 vzcMIjQ2HhQ 提 取 码 ．
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+bjut
+RU 00 以 ℃ ()M
+首 页 HTML CSS JAVASCRIPT .nlFRY Vl_F2
+pythonstring
+VlJF3
+BOOTSTRAP
+P 、 TH 〔 3
+P 、 到 0N2
+JAVA
+[ 本 地 书 籤
+MySQL
+3bWSQL 教 &
+MySQL 教 程
+、 MySQL 芸
+MySQL = 悻
+MySQL P 》 0 法
+MySOL 0
+MySQL 创 0 致 0
+MySQL
+MySQL 孬 致 0
+MySQL 蟲
+MySQL 刨 逞 数 表
+MySQL 濰 0 满
+MYSQL 入
+MySQL
+MySQL WHERE 子 匈
+M ， QL IJPOATE 生 新
+MySQL DELETE 过
+MySQL 教 程
+MySQL
+所 半 台 的 MySOL 下 载 地 址 为 幌 500 卜 ． 选 的 UySGL S 、 r 版 下 对 的 半 ．
+注 ． 一 0 》 熠 瑟 0 0 孬 00g 的 0 黑 ， 否 干 0 下 0 过 諾 0
+凵 nuX/UNlX 上 安 装 MySQL
+山 “ 干 台 上 荐 使 RPM 包 来 安 櫃 0 引 MySOL A8 过 了 以 下 RP 0 下 我 地 址 ·
+MySQL M 师 aLF 嵇 箬 你 = 葚 泛 顶 ， 你 只 悭 座 00 行 在 爿 一 台 机 器 上 的 My LÅ 嵇 0 器 。
+MySQL-client- MySQL 0 监 0 。 用 于 还 的 # 作 M 另 器
+MySQL-devel ． 0 和 包 件 ， 0 里 0 00 巪 苞 M CL 厂 ， 如 P 囈 块 ， # 要 过 RP 包 。
+MySQL•ghared 讼较#包包」昱些0叾和0生监序'*芸动．亠蓑轨的熹毕片(li@彗、q℃尾nt ， J, 厦 生 M 师 QL 。
+MySQL•bench - 義 SQL 数 聳 辗 箬 的 基 灕 和 性 詣 涩 讠 0 工 0 。
+， 我 们 0 以 就 是 甴 帮 安 M/SQL
+如 里 0 条 菹 萑 0 是 可 以 择 进 行 到
+分 类 号 航
+X 、 生 阼
+。 Google 提 供 的
+化 吡 厂 眚

@@ -1,0 +1,1922 @@
+{
+  "observedUtc": "2026-10-09T02:40:13.747261+00:00",
+  "manifestSha256": "c536297d94d237600cdaa752d9a58a51a4e0abbd2bbeead840932b9cefeca621",
+  "count": 37,
+  "items": [
+    {
+      "index": 1,
+      "system_id": "REAL:PL:PLAYER:576323",
+      "name": "Oluwaseun Adewumi",
+      "profileUrl": "https://www.burnleyfootballclub.com/media-article/adewumi-heads-on-loan-to-hertha-berlin",
+      "imageUrl": "https://contentful-assets.yinzcam.com/images/pxdskn6sumdq/5N8zrBPOepm97Y4M6m7QOL/66dd55b02e59888dccf29a44a72f58b9/Adewumi.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p576323-d7321e47a6.jpg",
+      "actualSha256": "d7321e47a6d2db60df359e45d146b4123dde12c9cba178217e2694878715656e",
+      "manifestSha256": "d7321e47a6d2db60df359e45d146b4123dde12c9cba178217e2694878715656e",
+      "hashMatches": true,
+      "rawSize": [
+        6000,
+        4000
+      ],
+      "manifestSize": [
+        6000,
+        4000
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\576323-club.html",
+          "sha256": "ddbdf1af69e2551ae52cccb12d684dd8a427539e348bebc1d89e89c5234e270b",
+          "title": "ADEWUMI HEADS ON LOAN TO HERTHA BERLIN",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "perty=\"og:image\" content=\"https://contentful-assets.yinzcam.com/images/pxdskn6sumdq/5N8zrBPOepm97Y4M6m7QOL/66dd55b02e59888dccf29a44a72f58b9/Adewumi.jpg\"> <meta property=\"og:image:width\" content=\"300\"> <meta property=\"og:image:height\" content=\"300\"><!--]--> <meta property=\"twitter:card\" content=\"summary_large_image\"> <meta propert",
+            "=\"twitter:image\" content=\"https://contentful-assets.yinzcam.com/images/pxdskn6sumdq/5N8zrBPOepm97Y4M6m7QOL/66dd55b02e59888dccf29a44a72f58b9/Adewumi.jpg\"><!--]--> <link rel=\"alternate\" type=\"application/rss+xml\" title=\"Burnley FC RSS Feed\" href=\"/rss\"> <!--[!--><!--]--><!--]--><!--]--><!--[--><!--[!--><!--]--><!--]--><!--[--><!--["
+          ],
+          "nameTokensFound": [
+            "Oluwaseun",
+            "Adewumi"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\576323-pl.html",
+          "sha256": "6448e20ee35659e92d6767a4d2d9bc5bcc87ec9bb97a6fc058637fed870800ae",
+          "title": "Oluwaseun Adewumi Burnley Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Oluwaseun",
+            "Adewumi"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "system_id": "REAL:PL:PLAYER:576756",
+      "name": "Zépiqueno Redmond",
+      "profileUrl": "https://en.wikipedia.org/wiki/Z%C3%A9piqueno_Redmond",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Zepiqueno_Redmond_%28cropped%29.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p576756-6b4bc9bfbd.jpg",
+      "actualSha256": "6b4bc9bfbd138826c8b96ea689c667b4e5b66733c38ce7d4cb2252279aefbff4",
+      "manifestSha256": "6b4bc9bfbd138826c8b96ea689c667b4e5b66733c38ce7d4cb2252279aefbff4",
+      "hashMatches": true,
+      "rawSize": [
+        3712,
+        2778
+      ],
+      "manifestSize": [
+        3712,
+        2778
+      ],
+      "exifOrientation": 6,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\576756-pl.html",
+          "sha256": "b6098509e6b8b5e5d22aab3bc552bba4b46821a36743f26d66c3da7be985bf1c",
+          "title": "Zépiqueno Redmond Aston Villa U21 Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Zépiqueno",
+            "Redmond"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\576756-wiki.html",
+          "sha256": "2f478a381d82f01b1f91001380338a0a7a959b2f5ca4b71d66a2ab9b151c9d13",
+          "title": "Zépiqueno Redmond - Wikipedia",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "<td colspan=\"4\" class=\"infobox-image\">\n<span class=\"mw-default-size\" typeof=\"mw:File/Frameless\"><a href=\"https://en.wikipedia.org/wiki/File:Zepiqueno_Redmond_(cropped).jpg\" class=\"mw-file-description\"><img resource=\"https://en.wikipedia.org/wiki/File:Zepiqueno_Redmond_(cropped).jpg\" src=\"//thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Zepiqueno_R",
+            "//en.wikipedia.org/wiki/File:Zepiqueno_Redmond_(cropped).jpg\" class=\"mw-file-description\"><img resource=\"https://en.wikipedia.org/wiki/File:Zepiqueno_Redmond_(cropped).jpg\" src=\"//thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Zepiqueno_Redmond_%28cropped%29.jpg/250px-Zepiqueno_Redmond_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=par"
+          ],
+          "nameTokensFound": [
+            "Zépiqueno",
+            "Redmond"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "system_id": "REAL:PL:PLAYER:576980",
+      "name": "Zach Marsh",
+      "profileUrl": "https://www.cpfc.co.uk/news/announcement/zach-marsh-signs-professional-contract-with-crystal-palace/",
+      "imageUrl": "https://media-cdn.incrowdsports.com/0ec8ebaa-0489-4423-bda3-3b57cc2d64a0.jpg?crop=6000%3A3375%3Anowe%3A0%3A483&width=1200",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p576980-4bfb9142a4.jpg",
+      "actualSha256": "4bfb9142a41e19efd880cad9f883f1d59e1e6a228d916ac62c748dd086c4d1be",
+      "manifestSha256": "4bfb9142a41e19efd880cad9f883f1d59e1e6a228d916ac62c748dd086c4d1be",
+      "hashMatches": true,
+      "rawSize": [
+        1200,
+        675
+      ],
+      "manifestSize": [
+        1200,
+        675
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\576980-club.html",
+          "sha256": "61b9a19432f56060831f95103dd06742ace6a6d12b1f2a60bbfd52853bf9296c",
+          "title": "Zach Marsh signs professional contract with Crystal Palace",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "\\\":\\\"og:locale\\\",\\\"content\\\":\\\"en_GB\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"8\\\",{\\\"property\\\":\\\"og:image\\\",\\\"content\\\":\\\"https://media-cdn.incrowdsports.com/0ec8ebaa-0489-4423-bda3-3b57cc2d64a0.jpg?crop=6000%3A3375%3Anowe%3A0%3A483\\u0026width=1200\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"9\\\",{\\\"property\\\":\\\"og:image:width\\\",\\\"content\\\":\\\"1200\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"10\\\",{\\\"property\\\":\\\"og:image",
+            "ofessional contract with the club.\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"18\\\",{\\\"name\\\":\\\"twitter:image\\\",\\\"content\\\":\\\"https://media-cdn.incrowdsports.com/0ec8ebaa-0489-4423-bda3-3b57cc2d64a0.jpg?crop=6000%3A3375%3Anowe%3A0%3A483\\u0026width=1200\\\"}],[\\\"$\\\",\\\"link\\\",\\\"19\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/favicon.ico?favicon.04va2q5q9smh1.ico\\\",\\\"sizes\\\":\\\"48x48\\\",\\\"type\\\":\\\"i"
+          ],
+          "nameTokensFound": [
+            "Zach",
+            "Marsh"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\576980-pl.html",
+          "sha256": "2baeeda09ae9cc02383b42629ba55c243ce4fda1a97e4b92f71d98e4405bebeb",
+          "title": "Zach Marsh Derby County U21 Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Zach",
+            "Marsh"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-afcb.html",
+          "sha256": "7fd902efc5e226868bd81d9a02c5802740bc891265f3604c873f9d08e250c80f",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Marsh"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-forest.html",
+          "sha256": "a8876b007c14057c11e2b99b08b8dbbb57ffc581cf0061ba4cd98ff99aaa81e4",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Marsh"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-villa.html",
+          "sha256": "021d439ff71ca0757f1f97eeb159c4383976e21df008379ff6d420845923a74d",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Marsh"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "system_id": "REAL:PL:PLAYER:577722",
+      "name": "Carter Pinnington",
+      "profileUrl": "https://www.liverpoolfc.com/news/meet-academy-mature-driven-and-talented-carter-pinnington",
+      "imageUrl": "https://images.ctfassets.net/rm6ms1yxue4m/645GDt40FinmWljW0up4E0/16fdee95465f73b84323c4c340d5e586/carter-pinnington-liverpool-fc-271025__284_29_40c2fd115b924b5834b4c936f8e26474.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p577722-ae56ddb6dc.jpg",
+      "actualSha256": "ae56ddb6dc590e16df70cb8cc6d8b8915db3237353587671e39298d6e3baed17",
+      "manifestSha256": "ae56ddb6dc590e16df70cb8cc6d8b8915db3237353587671e39298d6e3baed17",
+      "hashMatches": true,
+      "rawSize": [
+        1200,
+        900
+      ],
+      "manifestSize": [
+        1200,
+        900
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\577722-pl.html",
+          "sha256": "6a05e8c8921a9abf192a579404e7e86cd2539c3e0f817da8b10847fce3adce06",
+          "title": "Carter Pinnington West Bromwich Albion U21 Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Carter",
+            "Pinnington"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "system_id": "REAL:PL:PLAYER:578512",
+      "name": "Miodrag Pivaš",
+      "profileUrl": "https://www.newcastleunited.com/en/teams/U21/miodrag-pivas-profile",
+      "imageUrl": "https://images.ctfassets.net/9ec6988xevcz/NqUGVs2kR3UMtoLr0gaBu/70135aff70bff08a5456206f88f9fdac/Miodrag_Pivas536-removebg-preview-2.png?w=1200&h=630&fit=fill&f=face",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p578512.png",
+      "actualSha256": "76c49ed3134e0ebd8b1b7688863150eaf790666b17d4c04d2343eac40acd9fd0",
+      "manifestSha256": "76c49ed3134e0ebd8b1b7688863150eaf790666b17d4c04d2343eac40acd9fd0",
+      "hashMatches": true,
+      "rawSize": [
+        1200,
+        630
+      ],
+      "manifestSize": [
+        1200,
+        630
+      ],
+      "exifOrientation": null,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\578512-club.html",
+          "sha256": "4e03dcf98b4a1763d96747d33dcfa33a973b771cfdd424862b561b787b8d500b",
+          "title": "Miodrag Pivaš - U21 | NUFC",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "land.\"/><meta property=\"og:image\" content=\"https://images.ctfassets.net/9ec6988xevcz/NqUGVs2kR3UMtoLr0gaBu/70135aff70bff08a5456206f88f9fdac/Miodrag_Pivas536-removebg-preview-2.png?w=1200&h=630&fit=fill&f=face\"/><meta property=\"og:image:width\" content=\"1200\"/><meta property=\"og:image:height\" content=\"630\"/><meta property=\"og:type\" content=\"website\"/><meta na",
+            "and.\"/><meta name=\"twitter:image\" content=\"https://images.ctfassets.net/9ec6988xevcz/NqUGVs2kR3UMtoLr0gaBu/70135aff70bff08a5456206f88f9fdac/Miodrag_Pivas536-removebg-preview-2.png?w=1200&h=630\"/><meta name=\"twitter:image:width\" content=\"1200\"/><meta name=\"twitter:image:height\" content=\"630\"/><link rel=\"icon\" href=\"/favicon.ico\" type=\"image/x-icon\" sizes=\"16"
+          ],
+          "nameTokensFound": [
+            "Miodrag",
+            "Pivaš"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\578512-pl.html",
+          "sha256": "62ea5039af60fd29ac6070f9ecb36e85e9367ffd475835ca0b25ae1b5c49d5c0",
+          "title": "Miodrag Pivas Newcastle United U21 Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Miodrag"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "system_id": "REAL:PL:PLAYER:579075",
+      "name": "Asher Agbinone",
+      "profileUrl": "https://www.cpfc.co.uk/news/features/watch-now-crystal-palace-tv-documentary-asher-agbinone-my-story/",
+      "imageUrl": "https://media-cdn.incrowdsports.com/47aba0ed-43f5-42f8-b042-50bef0c58bfa.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\alternate-579075-ecd533a456.jpg",
+      "actualSha256": "ecd533a456e0912489413b863cffe01a13dbe41a7c5f8d30d1f849c1ed21af5f",
+      "manifestSha256": "ecd533a456e0912489413b863cffe01a13dbe41a7c5f8d30d1f849c1ed21af5f",
+      "hashMatches": true,
+      "rawSize": [
+        2400,
+        1600
+      ],
+      "manifestSize": [
+        2400,
+        1600
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\579075-club.html",
+          "sha256": "16d398df1a92d35ff5a0afa990079586832b3fb8b99af89187e0ed25179d0c87",
+          "title": "Crystal Palace F.C.",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Asher",
+            "Agbinone"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\579075-pl.html",
+          "sha256": "d9305a9ac35840b1d3596b3e0cd011153170f553a832c8cf2ec8b24bc86f5f8a",
+          "title": "Asher Agbinone Crystal Palace U21 Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Asher",
+            "Agbinone"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "system_id": "REAL:PL:PLAYER:580921",
+      "name": "Reigan Heskey",
+      "profileUrl": "https://www.mancity.com/news/mens/who-is-reigan-heskey-63894342",
+      "imageUrl": "https://www.mancity.com/meta/media/bc1hrnf5/reigan-heskey-united.jpg?width=1620",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p580921-2fbc9b1dd3.jpg",
+      "actualSha256": "2fbc9b1dd3341d416d71466bcd3a450e845868e33a45a5e381eea24df023f05f",
+      "manifestSha256": "2fbc9b1dd3341d416d71466bcd3a450e845868e33a45a5e381eea24df023f05f",
+      "hashMatches": true,
+      "rawSize": [
+        1620,
+        911
+      ],
+      "manifestSize": [
+        1620,
+        911
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-2.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\580921-pl.html",
+          "sha256": "3db6258647460f0b1edba156525fd755733d6a19089e0c676e03bf55e695fbf4",
+          "title": "Reigan Heskey Manchester City Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Reigan",
+            "Heskey"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\580921-wiki.html",
+          "sha256": "8bfb268460531b19b9a68d0fd5c7c85238901a320753bcc82eb3c70fd4c49a49",
+          "title": "Reigan Heskey - Wikipedia",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Reigan",
+            "Heskey"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "system_id": "REAL:PL:PLAYER:587178",
+      "name": "Yasin Özcan",
+      "profileUrl": "https://en.wikipedia.org/wiki/Yasin_%C3%96zcan",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Yasin_%C3%96zcan_RSC_Anderlecht_2025.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p587178-b7fbe5e6e6.jpg",
+      "actualSha256": "b7fbe5e6e6ecef3dc5efa9548a61c4491701ff4f0e50ba815f5b3791ec205fcd",
+      "manifestSha256": "b7fbe5e6e6ecef3dc5efa9548a61c4491701ff4f0e50ba815f5b3791ec205fcd",
+      "hashMatches": true,
+      "rawSize": [
+        428,
+        708
+      ],
+      "manifestSize": [
+        428,
+        708
+      ],
+      "exifOrientation": 0,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-2.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\587178-pl.html",
+          "sha256": "c7c53e15cce189ca2a24f04d30d47c3f87b0165c1e69cface9ef1a181e5bb885",
+          "title": "Yasin Özcan Beşiktaş Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Yasin",
+            "Özcan"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\587178-wiki.html",
+          "sha256": "3142cec9734210bc26496a999d9cafd10d412dcd3c6cc4e77717bf15b61eb130",
+          "title": "Yasin Özcan - Wikipedia",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "<td colspan=\"4\" class=\"infobox-image\">\n<span class=\"mw-default-size\" typeof=\"mw:File/Frameless\"><a href=\"https://en.wikipedia.org/wiki/File:Yasin_Özcan_RSC_Anderlecht_2025.jpg\" class=\"mw-file-description\"><img resource=\"https://en.wikipedia.org/wiki/File:Yasin_Özcan_RSC_Anderlecht_2025.jpg\" src=\"//thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Yasin_%",
+            ".wikipedia.org/wiki/File:Yasin_Özcan_RSC_Anderlecht_2025.jpg\" class=\"mw-file-description\"><img resource=\"https://en.wikipedia.org/wiki/File:Yasin_Özcan_RSC_Anderlecht_2025.jpg\" src=\"//thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Yasin_%C3%96zcan_RSC_Anderlecht_2025.jpg/250px-Yasin_%C3%96zcan_RSC_Anderlecht_2025.jpg?utm_source=en.wikipedia.org&utm_ca"
+          ],
+          "nameTokensFound": [
+            "Yasin",
+            "Özcan"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "system_id": "REAL:PL:PLAYER:587433",
+      "name": "Conor McManus",
+      "profileUrl": "https://www.brentfordfc.com/en/news/article/conor-mcmanus-joins-brentford-b",
+      "imageUrl": "https://res.cloudinary.com/brentford-fc/image/upload/c_limit,w_3840,f_auto,q_auto/Production/2_px9qrj",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p587433-fa3878070c.jpg",
+      "actualSha256": "fa3878070c48abe824a7eff64d6a54e20d9409b01e5eb8f39350f1b5d14196a3",
+      "manifestSha256": "fa3878070c48abe824a7eff64d6a54e20d9409b01e5eb8f39350f1b5d14196a3",
+      "hashMatches": true,
+      "rawSize": [
+        3840,
+        2560
+      ],
+      "manifestSize": [
+        3840,
+        2560
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-2.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\587433-club.html",
+          "sha256": "5042ee7851151c0f8ac1f1474c11a39efb5470a0db919525ecca841d65f84bfb",
+          "title": "Conor McManus joins Brentford B - Brentford FC",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "y=\"high\"/><link rel=\"preload\" as=\"image\" href=\"https://res.cloudinary.com/brentford-fc/image/upload/c_limit,w_3840,f_auto,q_auto/Production/2_px9qrj\" fetchPriority=\"high\"/><link rel=\"preload\" as=\"image\" href=\"/images/brentford-fc-crest.png\"/><link rel=\"stylesheet\" href=\"/_next/static/css/8d934f0bd4ab6af8.css\" data-precedence=\"",
+            "from January 2023\"/><meta property=\"og:image\" content=\"https://res.cloudinary.com/brentford-fc/image/upload/g_auto,f_auto,q_auto/Production/2_px9qrj?w=1200&h=630&fit=crop&f=face\"/><meta property=\"og:image:width\" content=\"1200\"/><meta property=\"og:image:height\" content=\"630\"/><meta property=\"og:type\" content=\"website\"/><meta na"
+          ],
+          "nameTokensFound": [
+            "Conor",
+            "McManus"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\587433-pl.html",
+          "sha256": "06231d0ffe9c64758a5d15f3b21ec4536d6c7315066d2c809e26713617361dd9",
+          "title": "Conor McManus Brentford Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Conor",
+            "McManus"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "system_id": "REAL:PL:PLAYER:588793",
+      "name": "Maldini Kacurri",
+      "profileUrl": "https://gtfc.co.uk/first-team/defender/2-maldini-kacurri/",
+      "imageUrl": "https://gtfc.co.uk/wp-content/uploads/2025/07/MAL.webp",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p588793.webp",
+      "actualSha256": "1a9889c0c532629cdb9bc93a7add4a870b605e0c24ef94a33723cefa574667dc",
+      "manifestSha256": "1a9889c0c532629cdb9bc93a7add4a870b605e0c24ef94a33723cefa574667dc",
+      "hashMatches": true,
+      "rawSize": [
+        1080,
+        1080
+      ],
+      "manifestSize": [
+        1080,
+        1080
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-2.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\588793-club.html",
+          "sha256": "3e331b6c621b5856d55083110b47f21735ae6cae6f604e5879a138f5091779dc",
+          "title": "2. Maldini Kacurri - Grimsby Town Football Club",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "y=\"og:updated_time\" content=\"2026-08-04T11:54:52+01:00\" />\n<meta property=\"og:image\" content=\"https://gtfc.co.uk/wp-content/uploads/2025/07/MAL.webp\" />\n<meta property=\"og:image:secure_url\" content=\"https://gtfc.co.uk/wp-content/uploads/2025/07/MAL.webp\" />\n<meta property=\"og:image:width\" content=\"1080\" />\n<meta property=\"og:i",
+            "c.co.uk/wp-content/uploads/2025/07/MAL.webp\" />\n<meta property=\"og:image:secure_url\" content=\"https://gtfc.co.uk/wp-content/uploads/2025/07/MAL.webp\" />\n<meta property=\"og:image:width\" content=\"1080\" />\n<meta property=\"og:image:height\" content=\"1080\" />\n<meta property=\"og:image:alt\" content=\"2. Maldini Kacurri\" />\n<meta proper"
+          ],
+          "nameTokensFound": [
+            "Maldini",
+            "Kacurri"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\588793-pl.html",
+          "sha256": "7a539f08952a2cf6ba4e287653f5efeec560abfe548a2129252dc237c2e641d7",
+          "title": "Maldini Kacurri Grimsby Town Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Maldini",
+            "Kacurri"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "system_id": "REAL:PL:PLAYER:588796",
+      "name": "Ismeal Kabia",
+      "profileUrl": "https://www.arsenal.com/fixtures/academy/players/ismeal-kabia-aixsF5H5DYUD",
+      "imageUrl": "https://assets.arsenal.com/prod/images/portrait_1080_1920/019616cdffee-ismeal-kabia.webp",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p588796-403892e334.png",
+      "actualSha256": "403892e334f9fa2e190b5c00cab1d65fc8e2220b29e3bf77517f024e3ccb3be0",
+      "manifestSha256": "403892e334f9fa2e190b5c00cab1d65fc8e2220b29e3bf77517f024e3ccb3be0",
+      "hashMatches": true,
+      "rawSize": [
+        1080,
+        1920
+      ],
+      "manifestSize": [
+        1080,
+        1920
+      ],
+      "exifOrientation": null,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-2.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\588796-club.html",
+          "sha256": "e4ca988ae57d313239598f5d87d6cc62a7245f8739190542a1cdb03c975aaf5c",
+          "title": "Ismeal Kabia | Arsenal FC Official Website | Arsenal.com",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "ixtures/academy/players/ismeal-kabia-aixsF5H5DYUD\"},\"headline\":\"Ismeal Kabia\",\"image\":[\"https://assets.arsenal.com/prod/images/xl_landscape/019616cdffee-ismeal-kabia.webp\"],\"datePublished\":\"2024-11-05T13:19:00.000Z\",\"dateModified\":\"2024-11-05T13:19:00.000Z\",\"author\":{\"@type\":\"Organization\",\"name\":\"Arsenal FC\"},\"publisher\":{\"@type\":\"Organization\",\"n",
+            "eal Kabia\",\"minifiedTitle\":null,\"articleType\":\"Player\",\"articleTypeId\":36,\"promoImage\":\"https://assets.arsenal.com/prod/images/xl_landscape/019616cdffee-ismeal-kabia.webp\",\"mobileImage\":\"\",\"path\":\"/fixtures/academy/players/ismeal-kabia-aixsF5H5DYUD\",\"genericContentRules\":{\"__typename\":\"GenericContentRules\",\"hideMetadata\":false,\"overrideCtaLink\":\"\","
+          ],
+          "nameTokensFound": [
+            "Ismeal",
+            "Kabia"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\588796-pl.html",
+          "sha256": "18809e19d77e825cf020f6be62cc0d05297fe36d942d3f9bc132ec3804a71179",
+          "title": "Ismeal Kabia Arsenal Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Ismeal",
+            "Kabia"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "system_id": "REAL:PL:PLAYER:589100",
+      "name": "Jacob Slater",
+      "profileUrl": "https://www.brightonandhovealbion.com/media-article/Jacob-Slater-signs-for-Albion-from-Preston-North-End",
+      "imageUrl": "https://contentful-assets.yinzcam.com/images/rrpvignygaa1/42POAGrpBCwsnMJwR9tM1H/c56a857ab05528048caabf770bbd95a5/28JUL23-Jacob-Slater-JB-0037.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p589100.jpg",
+      "actualSha256": "488cc944995bf419656f193896a245985918cb2858c9528c9aea0352e082af4d",
+      "manifestSha256": "488cc944995bf419656f193896a245985918cb2858c9528c9aea0352e082af4d",
+      "hashMatches": true,
+      "rawSize": [
+        6000,
+        3375
+      ],
+      "manifestSize": [
+        6000,
+        3375
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-2.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589100-club.html",
+          "sha256": "c32fad653e55c366ae80978b81fd644ed653e6da0c31490eb3caac4fdafca529",
+          "title": "Jacob Slater signs for Albion from Preston North End",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "perty=\"og:image\" content=\"https://contentful-assets.yinzcam.com/images/rrpvignygaa1/42POAGrpBCwsnMJwR9tM1H/c56a857ab05528048caabf770bbd95a5/28JUL23-Jacob-Slater-JB-0037.jpg\"> <meta property=\"og:image:width\" content=\"300\"> <meta property=\"og:image:height\" content=\"300\"><!--]--> <meta property=\"twitter:card\" content=\"summary_large_image\"> <meta propert",
+            "=\"twitter:image\" content=\"https://contentful-assets.yinzcam.com/images/rrpvignygaa1/42POAGrpBCwsnMJwR9tM1H/c56a857ab05528048caabf770bbd95a5/28JUL23-Jacob-Slater-JB-0037.jpg\"><!--]--> <link rel=\"alternate\" type=\"application/rss+xml\" title=\"Brighton & Hove Albion RSS Feed\" href=\"/rss\"> <!--[--><link href=\"https://fonts.googleapis.com/css2?family=Inter:"
+          ],
+          "nameTokensFound": [
+            "Jacob",
+            "Slater"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589100-pl.html",
+          "sha256": "65ca8db098652bfda6d719bdeac6bc33b77b3e79be606622d899f7605c6171f1",
+          "title": "Jacob Slater Tranmere Rovers Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Jacob",
+            "Slater"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "system_id": "REAL:PL:PLAYER:589121",
+      "name": "Ethan Sutherland",
+      "profileUrl": "https://www.alloaathletic.co.uk/2024/02/01/sutherland-from-saints/",
+      "imageUrl": "https://www.alloaathletic.co.uk/wp-content/uploads/2024/02/DGX_5557-scaled-e1706816922840.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p589121-5cd6b305a8.jpg",
+      "actualSha256": "5cd6b305a8b59b623706374e646c14b804216509138470199530546fa6dd9f09",
+      "manifestSha256": "5cd6b305a8b59b623706374e646c14b804216509138470199530546fa6dd9f09",
+      "hashMatches": true,
+      "rawSize": [
+        1829,
+        1629
+      ],
+      "manifestSize": [
+        1829,
+        1629
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-3.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589121-club.html",
+          "sha256": "e55718258a1197b0a630073c88de1e0dbf79cc408444515f469971fe729f959c",
+          "title": "Sutherland signs from Saints - Alloa Athletic FC",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "time\" content=\"2024-02-01T19:51:36+00:00\" />\n\t<meta property=\"og:image\" content=\"https://www.alloaathletic.co.uk/wp-content/uploads/2024/02/DGX_5557-scaled-e1706816922840.jpg\" />\n\t<meta property=\"og:image:width\" content=\"1829\" />\n\t<meta property=\"og:image:height\" content=\"1629\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n\t<meta name=\"aut",
+            "uk\\/2024\\/02\\/01\\/sutherland-from-saints\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/www.alloaathletic.co.uk\\/wp-content\\/uploads\\/2024\\/02\\/DGX_5557-scaled-e1706816922840.jpg\",\"articleSection\":[\"News\"],\"inLanguage\":\"en-GB\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/www.alloaathletic.co.uk\\/2024\\/02\\/01\\/sutherland-from-saints\\/\",\"url\":\"https:\\/\\/www.alloaath"
+          ],
+          "nameTokensFound": [
+            "Ethan",
+            "Sutherland"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589121-pl.html",
+          "sha256": "0b7dcd132c5c4e443f6c70add817ed2609f41ff01917cd98fab73e46b9c16a37",
+          "title": "Ethan Sutherland Wolverhampton Wanderers U21 Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Ethan",
+            "Sutherland"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589121-wiki.html",
+          "sha256": "bfac80f5aa147c15d70a8e4e8085000e16c5db9c1683db4554919ba1332a8cbc",
+          "title": "Ethan Sutherland - Wikipedia",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Ethan",
+            "Sutherland"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "system_id": "REAL:PL:PLAYER:590014",
+      "name": "Rio Cardines",
+      "profileUrl": "https://www.cpfc.co.uk/teams/under-21/rio-cardines/",
+      "imageUrl": "https://media-cdn.incrowdsports.com/860fa954-879a-4bff-a0e9-059a7c115d36.png",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p590014.png",
+      "actualSha256": "df4721c18ffaab405f5e7e4e80e6e64da73f046fa2153d00492bc8744576205b",
+      "manifestSha256": "df4721c18ffaab405f5e7e4e80e6e64da73f046fa2153d00492bc8744576205b",
+      "hashMatches": true,
+      "rawSize": [
+        626,
+        929
+      ],
+      "manifestSize": [
+        626,
+        929
+      ],
+      "exifOrientation": 1,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-3.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\590014-pl.html",
+          "sha256": "3ee5d492957463ab667b110aa68312d0eb35a02cd374bb3e1180a4316a0257e0",
+          "title": "Rio Cardines Crystal Palace U21 Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Cardines"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "system_id": "REAL:PL:PLAYER:590035",
+      "name": "Yusuf Akhamrich",
+      "profileUrl": "https://en.wikipedia.org/wiki/Yusuf_Akhamrich",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Yusuf_Akhamrich_02082026_%283%29.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p590035-7846ac289c.jpg",
+      "actualSha256": "7846ac289c4b4dfb7c2f9b36b737fb1ea935f7f73ccf3ed740a43787cdfb7473",
+      "manifestSha256": "7846ac289c4b4dfb7c2f9b36b737fb1ea935f7f73ccf3ed740a43787cdfb7473",
+      "hashMatches": true,
+      "rawSize": [
+        1579,
+        2146
+      ],
+      "manifestSize": [
+        1579,
+        2146
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-3.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\590035-pl.html",
+          "sha256": "2acbe435f7956b844270f573ab6b3084eeba5ee977eb7c0e9dd64c0c24e2cd3e",
+          "title": "Yusuf Akhamrich Leyton Orient Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Yusuf",
+            "Akhamrich"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\590035-wiki.html",
+          "sha256": "5af4ec8104c9e230818b606e9a3ba837e7af03e372d9b7fb93b39cc5ea9fdd01",
+          "title": "Yusuf Akhamrich - Wikipedia",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "<td colspan=\"4\" class=\"infobox-image\">\n<span class=\"mw-default-size\" typeof=\"mw:File/Frameless\"><a href=\"https://en.wikipedia.org/wiki/File:Yusuf_Akhamrich_02082026_(3).jpg\" class=\"mw-file-description\"><img resource=\"https://en.wikipedia.org/wiki/File:Yusuf_Akhamrich_02082026_(3).jpg\" src=\"//thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Yusuf_Akha",
+            "/en.wikipedia.org/wiki/File:Yusuf_Akhamrich_02082026_(3).jpg\" class=\"mw-file-description\"><img resource=\"https://en.wikipedia.org/wiki/File:Yusuf_Akhamrich_02082026_(3).jpg\" src=\"//thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Yusuf_Akhamrich_02082026_%283%29.jpg/250px-Yusuf_Akhamrich_02082026_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=p"
+          ],
+          "nameTokensFound": [
+            "Yusuf",
+            "Akhamrich"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "system_id": "REAL:PL:PLAYER:590760",
+      "name": "Daniel Adu-Adjei",
+      "profileUrl": "https://nk-rijeka.hr/daniel-adu-adjei-novi-igrac-hnk-rijeka/",
+      "imageUrl": "https://nk-rijeka.hr/wp-content/uploads/2025/08/DSC6381-scaled.jpeg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p590760-93561e6514.jpg",
+      "actualSha256": "93561e6514d0eb7efac78e76d1a78487bc511fe30691474417a06db8b6173a25",
+      "manifestSha256": "93561e6514d0eb7efac78e76d1a78487bc511fe30691474417a06db8b6173a25",
+      "hashMatches": true,
+      "rawSize": [
+        2560,
+        1280
+      ],
+      "manifestSize": [
+        2560,
+        1280
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-3.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\590760-club.html",
+          "sha256": "f19a798fd42db2600cba5255c09b7d980d9dd8454072e1d822b9242315af21e3",
+          "title": "Daniel Adu-Adjei novi igrač HNK Rijeka - HNK RIJEKA",
+          "imageAssetFound": true,
+          "imageContexts": [
+            ":published_time\" content=\"2025-08-26T08:00:29+00:00\" />\n\t<meta property=\"og:image\" content=\"https://nk-rijeka.hr/wp-content/uploads/2025/08/DSC6381-scaled.jpeg\" />\n\t<meta property=\"og:image:width\" content=\"2560\" />\n\t<meta property=\"og:image:height\" content=\"1280\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n\t<meta name=\"aut",
+            "k-rijeka.hr\\/daniel-adu-adjei-novi-igrac-hnk-rijeka\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/nk-rijeka.hr\\/wp-content\\/uploads\\/2025\\/08\\/DSC6381-scaled.jpeg\",\"keywords\":[\"daniel adu-adjei\"],\"articleSection\":[\"Momčad\"],\"inLanguage\":\"hr\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/nk-rijeka.hr\\/daniel-adu-adjei-novi-igrac-hnk-rijeka\\/\",\"url\":\""
+          ],
+          "nameTokensFound": [
+            "Daniel",
+            "Adjei"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\590760-pl.html",
+          "sha256": "12cb3ec55a734235a1a88199d587d7668818cd8a91547c3c14e54084cf198707",
+          "title": "Daniel Adu-Adjei Bournemouth Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Daniel",
+            "Adjei"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\590760-wiki.html",
+          "sha256": "1975d0637249e75fc88bd71cf41d63db30c396da614cdc78e4597ad62441ec7b",
+          "title": "Daniel Adu-Adjei - Wikipedia",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Daniel",
+            "Adjei"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-fulham.html",
+          "sha256": "cc60f1f51e58b95a556918b3fd61b5fd01d4bf208962c45572684a5902edf93b",
+          "title": "Fulham FC - UNDER 21s",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Daniel"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "system_id": "REAL:PL:PLAYER:591384",
+      "name": "George King",
+      "profileUrl": "https://www.cpfc.co.uk/teams/under-21/george-king/",
+      "imageUrl": "https://media-cdn.cortextech.io/6tC8rLfgRb1/1BSdBWIjCjnOS8/f04ae938-32ac-433d-9b7d-0dad7e93cfad.png",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p591384.png",
+      "actualSha256": "acc368a1da585967f986f3677d6a5711a389273c5e6ca8d63a16bb6e367614a1",
+      "manifestSha256": "acc368a1da585967f986f3677d6a5711a389273c5e6ca8d63a16bb6e367614a1",
+      "hashMatches": true,
+      "rawSize": [
+        626,
+        929
+      ],
+      "manifestSize": [
+        626,
+        929
+      ],
+      "exifOrientation": null,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-3.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\591384-pl.html",
+          "sha256": "391c7053bdb18715e1e4538038b31a045499f1b0415f6a366c0ed5d86042a13e",
+          "title": "George King Crystal Palace U21 Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "George",
+            "King"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-afcb.html",
+          "sha256": "7fd902efc5e226868bd81d9a02c5802740bc891265f3604c873f9d08e250c80f",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "King"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-burnley.html",
+          "sha256": "81ccb6bde3c593140024e4831c7ad55e40b42cca1be5a5fec34977690ed1406a",
+          "title": "Burnley FC | Official Website",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "King"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-forest.html",
+          "sha256": "a8876b007c14057c11e2b99b08b8dbbb57ffc581cf0061ba4cd98ff99aaa81e4",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "King"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-fulham.html",
+          "sha256": "cc60f1f51e58b95a556918b3fd61b5fd01d4bf208962c45572684a5902edf93b",
+          "title": "Fulham FC - UNDER 21s",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "King"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-villa.html",
+          "sha256": "021d439ff71ca0757f1f97eeb159c4383976e21df008379ff6d420845923a74d",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "King"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "system_id": "REAL:PL:PLAYER:591385",
+      "name": "Samuel Amissah",
+      "profileUrl": "https://www.fulhamfc.com/players/under-21s/samuel-amissah/",
+      "imageUrl": "https://images.webapi.fulhamfc.com/fit-in/1200x1200/4e94dcd0-97cb-11f1-b8aa-c9e6af2d15e3.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p591385-171360a388.jpg",
+      "actualSha256": "171360a38889e26ad5da2270a2d81f76d6d6f28d30a402f49ee17e90b4b7759a",
+      "manifestSha256": "171360a38889e26ad5da2270a2d81f76d6d6f28d30a402f49ee17e90b4b7759a",
+      "hashMatches": true,
+      "rawSize": [
+        1200,
+        1200
+      ],
+      "manifestSize": [
+        1200,
+        1200
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-3.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\591385-club.html",
+          "sha256": "b59784700fa6073a94effae8074b49c81c060327405dbeb5121e586b4c4be32a",
+          "title": "Fulham FC - Samuel Amissah",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "-5756cbe4><!----> <div class=\"player-hero__headshot--mobile\" data-v-5756cbe4><img srcset=\"https://images.webapi.fulhamfc.com/fit-in/600x600/4e94dcd0-97cb-11f1-b8aa-c9e6af2d15e3.jpg\" alt class=\"player-hero__headshot-image\" data-v-5756cbe4></div> <div class=\"player-hero__bio-wrapper\" data-v-5756cbe4><div class=\"player-hero__main\" data-v-5756cbe4><div class=\"pl",
+            " data-v-5756cbe4><div class=\"player-hero__headshot--desktop\" data-v-5756cbe4><img srcset=\"https://images.webapi.fulhamfc.com/fit-in/600x600/4e94dcd0-97cb-11f1-b8aa-c9e6af2d15e3.jpg\" alt class=\"player-hero__headshot-image\" data-v-5756cbe4></div> <!----> <div class=\"player-hero__name\" data-v-5756cbe4><div class=\"player-hero__first-name\" data-v-5756cbe4>\n      "
+          ],
+          "nameTokensFound": [
+            "Samuel",
+            "Amissah"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\591385-pl.html",
+          "sha256": "9d9e61878b61f95b4616bb4b841c534bdd543cad968b7b40b9372862fb693b2f",
+          "title": "Sam Amissah Fulham U21 Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Samuel",
+            "Amissah"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "system_id": "REAL:PL:PLAYER:595480",
+      "name": "Floyd Samba",
+      "profileUrl": "https://www.mancity.com/news/eds-academy/man-city-academy-players-sign-scholarships-202526-63890179",
+      "imageUrl": "https://www.mancity.com/meta/media/mvvhdhge/floyd-samba-scholar.jpg?width=976",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p595480-6e835d6a7f.jpg",
+      "actualSha256": "6e835d6a7f4b4601f680cff35a096b45abe779baa07f368afa349e29b5a3959a",
+      "manifestSha256": "6e835d6a7f4b4601f680cff35a096b45abe779baa07f368afa349e29b5a3959a",
+      "hashMatches": true,
+      "rawSize": [
+        976,
+        549
+      ],
+      "manifestSize": [
+        976,
+        549
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-4.jpg",
+      "localPages": []
+    },
+    {
+      "index": 20,
+      "system_id": "REAL:PL:PLAYER:596054",
+      "name": "Tom Edozie",
+      "profileUrl": "https://www.wolves.co.uk/news/academy/20240814-edozie-pens-first-professional-contract/",
+      "imageUrl": "https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p596054-972adf25bd.jpg",
+      "actualSha256": "972adf25bd1e9a44c0de6be22fc64b91d396ad33963373e0ff1eaa0189448047",
+      "manifestSha256": "972adf25bd1e9a44c0de6be22fc64b91d396ad33963373e0ff1eaa0189448047",
+      "hashMatches": true,
+      "rawSize": [
+        1920,
+        1080
+      ],
+      "manifestSize": [
+        1920,
+        1080
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-4.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\596054-club.html",
+          "sha256": "20c1d830dab14fd85d0bebade65cda9511bbbfebccabc930326dad443b73d1ef",
+          "title": "Edozie pens first professional contract | Academy | Latest News | Wolverhampton Wanderers FC",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "zie pens first professional contract\">\n\n    <meta name=\"twitter:image\" property=\"og:image\" content=\"https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg\">\n\n    <meta name=\"twitter:description\" property=\"og:description\" content=\"Tom Edozie has put pen-to-paper on his first professional contract with Wolves.\">\n\n    <meta name=\"twitt",
+            "hero--image\"\n\n                 data-background-image\n\n                 data-background-image-small=\"https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg?width=600&height=400&rxy=0.684%2c0.5302491103202847\"\n\n                 data-background-image-medium=\"https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x108"
+          ],
+          "nameTokensFound": [
+            "Edozie"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\596054-pl.html",
+          "sha256": "64adae2160e8fa1910e496abbc1fef1a3619fc69ccb4dc204d228f569579e675",
+          "title": "Tom Edozie Wolverhampton Wanderers U21 Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Edozie"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "system_id": "REAL:PL:PLAYER:604988",
+      "name": "Freddie Simmonds",
+      "profileUrl": "https://www.brightonandhovealbion.com/media-article/mft-mu21-transfer-news-contract-news-freddie-simmonds-wimbledon-september-2026",
+      "imageUrl": "https://contentful-assets.yinzcam.com/images/rrpvignygaa1/4AxMgbB9P7gMhK7yHNXbTI/cef418e12f5ce12de38517f1d9efe82a/Brighton___Hove_Albion_v_Tromso_Europa_Conference_League_Play-off_2nd_Leg_27AUG26_.061.JPG",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p604988-14f2895010.jpg",
+      "actualSha256": "14f2895010f44aa5c928f98fa7452a6859114a7d1ed9013ad48a3d81878da782",
+      "manifestSha256": "14f2895010f44aa5c928f98fa7452a6859114a7d1ed9013ad48a3d81878da782",
+      "hashMatches": true,
+      "rawSize": [
+        2400,
+        1350
+      ],
+      "manifestSize": [
+        2400,
+        1350
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-4.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\604988-club.html",
+          "sha256": "9784f647c7f5f9725a7b82e587558f604beb9d0d4c4a28191e397030c58eb359",
+          "title": "Freddie Simmonds signs new contract and joins AFC Wimbledon on loan",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "perty=\"og:image\" content=\"https://contentful-assets.yinzcam.com/images/rrpvignygaa1/4AxMgbB9P7gMhK7yHNXbTI/cef418e12f5ce12de38517f1d9efe82a/Brighton___Hove_Albion_v_Tromso_Europa_Conference_League_Play-off_2nd_Leg_27AUG26_.061.JPG\"> <meta property=\"og:image:width\" content=\"300\"> <meta property=\"og:image:height\" content=\"300\"><!--]--> <meta property=\"twitter:card\" content=\"summary_large_image\"> <meta propert",
+            "=\"twitter:image\" content=\"https://contentful-assets.yinzcam.com/images/rrpvignygaa1/4AxMgbB9P7gMhK7yHNXbTI/cef418e12f5ce12de38517f1d9efe82a/Brighton___Hove_Albion_v_Tromso_Europa_Conference_League_Play-off_2nd_Leg_27AUG26_.061.JPG\"><!--]--> <link rel=\"alternate\" type=\"application/rss+xml\" title=\"Brighton & Hove Albion RSS Feed\" href=\"/rss\"> <!--[--><link href=\"https://fonts.googleapis.com/css2?family=Inter:"
+          ],
+          "nameTokensFound": [
+            "Freddie",
+            "Simmonds"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\604988-pl.html",
+          "sha256": "43028c87531730243c765d854703445112d900a4ea5a9f269e3eaa9b2cffddca",
+          "title": "Freddie Simmonds Brighton and Hove Albion U21 Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Freddie",
+            "Simmonds"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "system_id": "REAL:PL:PLAYER:605319",
+      "name": "Luke Rawlings",
+      "profileUrl": "https://www.wolves.co.uk/news/academy/20240710-202425-wolves-academy-scholars-inducted/",
+      "imageUrl": "https://www.wolves.co.uk/media/q5qjsigt/luke-rawlings-1.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p605319-a6ccadd7a1.jpg",
+      "actualSha256": "a6ccadd7a15a3f9f8832a11ba84af5532af488561fb6bb12821bffacd7b864d2",
+      "manifestSha256": "a6ccadd7a15a3f9f8832a11ba84af5532af488561fb6bb12821bffacd7b864d2",
+      "hashMatches": true,
+      "rawSize": [
+        2400,
+        1350
+      ],
+      "manifestSize": [
+        2400,
+        1350
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-4.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\605319-pl.html",
+          "sha256": "5e5fd09e465920de8beb2c63c0dc3b7ef8b88f04ac20af9b5c9e3bc8770ff635",
+          "title": "Luke Rawlings Wolverhampton Wanderers U21 Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Luke",
+            "Rawlings"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "system_id": "REAL:PL:PLAYER:613232",
+      "name": "James Wilson",
+      "profileUrl": "https://www.scottishfa.co.uk/en/teams/mens-team/james-wilson",
+      "imageUrl": "https://images.ctfassets.net/qu0slcxvbwp6/6wX5OAktU2sobzD8r7ELP3/2f80908063e0df38f9d72d291f80e10a/21698604-2.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\alternate-613232-c6df409c5c.jpg",
+      "actualSha256": "c6df409c5cda300493cedbc8af5ac47afc76a92d767b3a1df7afb0e8add26d34",
+      "manifestSha256": "c6df409c5cda300493cedbc8af5ac47afc76a92d767b3a1df7afb0e8add26d34",
+      "hashMatches": true,
+      "rawSize": [
+        5506,
+        3695
+      ],
+      "manifestSize": [
+        5506,
+        3695
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-4.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\613232-club.html",
+          "sha256": "6271a469f7d67a4358be9ddcfc4d953fe80920469b2070a943b3fa87f68e8186",
+          "title": "James Wilson - Men's A Squad - Scottish FA",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "l=\"preload\" as=\"image\" imageSrcSet=\"https://contentfulproxy.stadion.io/qu0slcxvbwp6/6wX5OAktU2sobzD8r7ELP3/2f80908063e0df38f9d72d291f80e10a/21698604-2.jpg?fm=webp&fit=fill&f=center&w=360&h=242&q=75 360w, https://contentfulproxy.stadion.io/qu0slcxvbwp6/6wX5OAktU2sobzD8r7ELP3/2f80908063e0df38f9d72d291f80e10a/21698604-2.jpg?fm=webp&fit",
+            "ill&f=center&w=360&h=242&q=75 360w, https://contentfulproxy.stadion.io/qu0slcxvbwp6/6wX5OAktU2sobzD8r7ELP3/2f80908063e0df38f9d72d291f80e10a/21698604-2.jpg?fm=webp&fit=fill&f=center&w=768&h=516&q=75 768w, https://contentfulproxy.stadion.io/qu0slcxvbwp6/6wX5OAktU2sobzD8r7ELP3/2f80908063e0df38f9d72d291f80e10a/21698604-2.jpg?fm=webp&fit"
+          ],
+          "nameTokensFound": [
+            "James",
+            "Wilson"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\613232-wiki.html",
+          "sha256": "a810cef9cce8235b9d982b9b281035f46d424b11140e827e29e75e0313cde8bf",
+          "title": "James Wilson (footballer, born 2007) - Wikipedia",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "James",
+            "Wilson"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "system_id": "REAL:PL:PLAYER:616059",
+      "name": "Jack Porter",
+      "profileUrl": "https://www.arsenal.com/academy/players/jack-porter",
+      "imageUrl": "https://assets.arsenal.com/prod/images/portrait_1080_1920/aec2b0939634-jack-porter.webp",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p616059-3338f6e1de.png",
+      "actualSha256": "3338f6e1de92af72e1eed6dab46cbd789934b8b838ad5124fa21442e2d26dd4e",
+      "manifestSha256": "3338f6e1de92af72e1eed6dab46cbd789934b8b838ad5124fa21442e2d26dd4e",
+      "hashMatches": true,
+      "rawSize": [
+        1080,
+        1920
+      ],
+      "manifestSize": [
+        1080,
+        1920
+      ],
+      "exifOrientation": null,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-4.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\616059-club.html",
+          "sha256": "99f711e9b559762322cf27288f1d42d850e81a6c2567092b246d853f7d3c84d5",
+          "title": "Jack Porter | Arsenal FC Official Website | Arsenal.com",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "/fixtures/academy/players/jack-porter-aOavQ2j5IvjW\"},\"headline\":\"Jack Porter\",\"image\":[\"https://assets.arsenal.com/prod/images/xl_landscape/aec2b0939634-jack-porter.webp\"],\"datePublished\":\"2020-01-01T20:00:00.000Z\",\"dateModified\":\"2020-01-01T20:00:00.000Z\",\"author\":{\"@type\":\"Organization\",\"name\":\"Arsenal FC\"},\"publisher\":{\"@type\":\"Organization\",\"n",
+            "ck Porter\",\"minifiedTitle\":null,\"articleType\":\"Player\",\"articleTypeId\":36,\"promoImage\":\"https://assets.arsenal.com/prod/images/xl_landscape/aec2b0939634-jack-porter.webp\",\"mobileImage\":\"\",\"path\":\"/fixtures/academy/players/jack-porter-aOavQ2j5IvjW\",\"genericContentRules\":{\"__typename\":\"GenericContentRules\",\"hideMetadata\":false,\"overrideCtaLink\":\"\",\""
+          ],
+          "nameTokensFound": [
+            "Jack",
+            "Porter"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\616059-pl.html",
+          "sha256": "fecad871b55e7efcab17063315f2155f9795c37798b2cee20d2ea6bb3b52163a",
+          "title": "Jack Porter Arsenal U21 Goalkeeper, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Jack",
+            "Porter"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\616059-wiki.html",
+          "sha256": "a779e3fa3bef4c3760f3d7a430c5da0bc709fecb9c54905879c129ecb4b53ca4",
+          "title": "Jack Porter (footballer) - Wikipedia",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Jack",
+            "Porter"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-afcb.html",
+          "sha256": "7fd902efc5e226868bd81d9a02c5802740bc891265f3604c873f9d08e250c80f",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Porter"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-burnley.html",
+          "sha256": "81ccb6bde3c593140024e4831c7ad55e40b42cca1be5a5fec34977690ed1406a",
+          "title": "Burnley FC | Official Website",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Porter"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-forest.html",
+          "sha256": "a8876b007c14057c11e2b99b08b8dbbb57ffc581cf0061ba4cd98ff99aaa81e4",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Porter"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-fulham.html",
+          "sha256": "cc60f1f51e58b95a556918b3fd61b5fd01d4bf208962c45572684a5902edf93b",
+          "title": "Fulham FC - UNDER 21s",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Porter"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-villa.html",
+          "sha256": "021d439ff71ca0757f1f97eeb159c4383976e21df008379ff6d420845923a74d",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Porter"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "system_id": "REAL:PL:PLAYER:616068",
+      "name": "Ife Ibrahim",
+      "profileUrl": "https://www.arsenal.com/academy/players/ife-ibrahim",
+      "imageUrl": "https://assets.arsenal.com/prod/images/portrait_1080_1920/a91271243d2e-ife-ibrahim.webp",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p616068-a0f2af2482.png",
+      "actualSha256": "a0f2af24824335bd97a069ef25a5a8aa7f54df7b27d3b9daed61122884eb97ba",
+      "manifestSha256": "a0f2af24824335bd97a069ef25a5a8aa7f54df7b27d3b9daed61122884eb97ba",
+      "hashMatches": true,
+      "rawSize": [
+        1080,
+        1920
+      ],
+      "manifestSize": [
+        1080,
+        1920
+      ],
+      "exifOrientation": null,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-5.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\616068-club.html",
+          "sha256": "7fb924a373c784689bcc74b6b171c4136ee2193a9ac0a12bea2544ee40130973",
+          "title": "Ife Ibrahim | Arsenal FC Official Website | Arsenal.com",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "/fixtures/academy/players/ife-ibrahim-a4WXk8n1PEa5\"},\"headline\":\"Ife Ibrahim\",\"image\":[\"https://assets.arsenal.com/prod/images/xl_landscape/a91271243d2e-ife-ibrahim.webp\"],\"datePublished\":\"2020-01-01T20:00:00.000Z\",\"dateModified\":\"2020-01-01T20:00:00.000Z\",\"author\":{\"@type\":\"Organization\",\"name\":\"Arsenal FC\"},\"publisher\":{\"@type\":\"Organization\",\"n",
+            "e Ibrahim\",\"minifiedTitle\":null,\"articleType\":\"Player\",\"articleTypeId\":36,\"promoImage\":\"https://assets.arsenal.com/prod/images/xl_landscape/a91271243d2e-ife-ibrahim.webp\",\"mobileImage\":\"\",\"path\":\"/fixtures/academy/players/ife-ibrahim-a4WXk8n1PEa5\",\"genericContentRules\":{\"__typename\":\"GenericContentRules\",\"hideMetadata\":false,\"overrideCtaLink\":\"\",\""
+          ],
+          "nameTokensFound": [
+            "Ibrahim"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\616068-pl.html",
+          "sha256": "0fd79cc747e28e8133b7d0cf4fb8aee4b2c5e9b90f29cf4808c140d334ed0c25",
+          "title": "Ife Ibrahim Arsenal U21 Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Ibrahim"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "system_id": "REAL:PL:PLAYER:616074",
+      "name": "Brando Bailey-Joseph",
+      "profileUrl": "https://www.arsenal.com/academy/players/brando-bailey-joseph",
+      "imageUrl": "https://assets.arsenal.com/prod/images/portrait_1080_1920/a31f16c3bc79-brando-bailey-joseph.webp",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p616074-a3469c20fe.png",
+      "actualSha256": "a3469c20fe160b2164654ed9626f9e0ac7e0f5233e882b5755f160316260d04d",
+      "manifestSha256": "a3469c20fe160b2164654ed9626f9e0ac7e0f5233e882b5755f160316260d04d",
+      "hashMatches": true,
+      "rawSize": [
+        1080,
+        1920
+      ],
+      "manifestSize": [
+        1080,
+        1920
+      ],
+      "exifOrientation": null,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-5.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\616074-club.html",
+          "sha256": "270c2567768e46c0b184f0ff98173308abddd0c9bf22c2904b8ad8b7e827bcd3",
+          "title": "Brando Bailey-Joseph | Arsenal FC Official Website | Arsenal.com",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "players/brando-bailey-joseph-aY5be7v2eFlc\"},\"headline\":\"Brando Bailey-Joseph\",\"image\":[\"https://assets.arsenal.com/prod/images/xl_landscape/a31f16c3bc79-brando-bailey-joseph.webp\"],\"datePublished\":\"2020-01-01T20:00:00.000Z\",\"dateModified\":\"2020-01-01T20:00:00.000Z\",\"author\":{\"@type\":\"Organization\",\"name\":\"Arsenal FC\"},\"publisher\":{\"@type\":\"Organization\",\"n",
+            "ey-Joseph\",\"minifiedTitle\":null,\"articleType\":\"Player\",\"articleTypeId\":36,\"promoImage\":\"https://assets.arsenal.com/prod/images/xl_landscape/a31f16c3bc79-brando-bailey-joseph.webp\",\"mobileImage\":\"\",\"path\":\"/fixtures/academy/players/brando-bailey-joseph-aY5be7v2eFlc\",\"genericContentRules\":{\"__typename\":\"GenericContentRules\",\"hideMetadata\":false,\"overrideCtaL"
+          ],
+          "nameTokensFound": [
+            "Brando",
+            "Bailey",
+            "Joseph"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\616074-pl.html",
+          "sha256": "24fd16b32107cc8b62049434e5733808e717e370e6d538933e493e5250cbc388",
+          "title": "Brando Bailey-Joseph Arsenal U21 Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Brando",
+            "Bailey",
+            "Joseph"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\616074-wiki.html",
+          "sha256": "67ad5304cc8e8a153bcf2d097e50b84eb1f8c19c3b7e6f366b4e8d4c436758e4",
+          "title": "Brando Bailey-Joseph - Wikipedia",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Brando",
+            "Bailey",
+            "Joseph"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "system_id": "REAL:PL:PLAYER:617719",
+      "name": "Kornel Misciur",
+      "profileUrl": "https://www.liverpoolfc.com/news/kornel-misciur-signs-first-professional-contract-lfc",
+      "imageUrl": "https://images.ctfassets.net/rm6ms1yxue4m/b5na25VFsGZssaiWA8EY1/0a731ff426a6d967f3cdf9b23cfaeb04/kornel-misciur-contract-22102024.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p617719-87c588d144.jpg",
+      "actualSha256": "87c588d1440d05dc13d210702ee8992e0e27604e013620dece1321f185ccfaff",
+      "manifestSha256": "87c588d1440d05dc13d210702ee8992e0e27604e013620dece1321f185ccfaff",
+      "hashMatches": true,
+      "rawSize": [
+        1920,
+        1080
+      ],
+      "manifestSize": [
+        1920,
+        1080
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-5.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\617719-club.html",
+          "sha256": "06693100a86749cdf101656c3974dd51a9f03855f0941fb05d250463680738ae",
+          "title": "Kornel Misciur signs first professional contract with LFC - Liverpool FC",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "el=\"preload\" as=\"image\" imageSrcSet=\"https://contentfulproxy.stadion.io/rm6ms1yxue4m/b5na25VFsGZssaiWA8EY1/0a731ff426a6d967f3cdf9b23cfaeb04/kornel-misciur-contract-22102024.jpg?fm=webp&fit=fill&f=face&w=360&h=203&q=75 360w, https://contentfulproxy.stadion.io/rm6ms1yxue4m/b5na25VFsGZssaiWA8EY1/0a731ff426a6d967f3cdf9b23cfaeb04/kornel-misciur-contract-22102",
+            "t=fill&f=face&w=360&h=203&q=75 360w, https://contentfulproxy.stadion.io/rm6ms1yxue4m/b5na25VFsGZssaiWA8EY1/0a731ff426a6d967f3cdf9b23cfaeb04/kornel-misciur-contract-22102024.jpg?fm=webp&fit=fill&f=face&w=768&h=432&q=75 768w, https://contentfulproxy.stadion.io/rm6ms1yxue4m/b5na25VFsGZssaiWA8EY1/0a731ff426a6d967f3cdf9b23cfaeb04/kornel-misciur-contract-22102"
+          ],
+          "nameTokensFound": [
+            "Kornel",
+            "Misciur"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\617719-pl.html",
+          "sha256": "e495c942e2940fa61554ce835013c8b29f2545c051b75ba228654816c758cc92",
+          "title": "Kornel Misciur Liverpool U21 Goalkeeper, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Kornel",
+            "Misciur"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "system_id": "REAL:PL:PLAYER:619536",
+      "name": "Seth Ridgeon",
+      "profileUrl": "https://www.fulhamfc.com/players/under-18s/seth-ridgeon/",
+      "imageUrl": "https://images.webapi.fulhamfc.com/fit-in/1200x1200/a70ca9a0-97d1-11f1-bb32-4db5fb6061e0.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p619536.jpg",
+      "actualSha256": "4d8b6d8e5171275f2a90d17e3e3992bff332069c6373cb27da255475d2cfb885",
+      "manifestSha256": "4d8b6d8e5171275f2a90d17e3e3992bff332069c6373cb27da255475d2cfb885",
+      "hashMatches": true,
+      "rawSize": [
+        1200,
+        1200
+      ],
+      "manifestSize": [
+        1200,
+        1200
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-5.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\619536-club.html",
+          "sha256": "b54acf269103896034a0b3b87b80f882a517a717ad825fd512dda0175593dafc",
+          "title": "Fulham FC - Seth Ridgeon",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "-5756cbe4><!----> <div class=\"player-hero__headshot--mobile\" data-v-5756cbe4><img srcset=\"https://images.webapi.fulhamfc.com/fit-in/600x600/a70ca9a0-97d1-11f1-bb32-4db5fb6061e0.jpg\" alt class=\"player-hero__headshot-image\" data-v-5756cbe4></div> <div class=\"player-hero__bio-wrapper\" data-v-5756cbe4><div class=\"player-hero__main\" data-v-5756cbe4><div class=\"pl",
+            " data-v-5756cbe4><div class=\"player-hero__headshot--desktop\" data-v-5756cbe4><img srcset=\"https://images.webapi.fulhamfc.com/fit-in/600x600/a70ca9a0-97d1-11f1-bb32-4db5fb6061e0.jpg\" alt class=\"player-hero__headshot-image\" data-v-5756cbe4></div> <!----> <div class=\"player-hero__name\" data-v-5756cbe4><div class=\"player-hero__first-name\" data-v-5756cbe4>\n      "
+          ],
+          "nameTokensFound": [
+            "Seth",
+            "Ridgeon"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\619536-pl.html",
+          "sha256": "f636d76c24ffd55963809db635684b521c4fda7dd000613e28f8cfd5fba407d7",
+          "title": "Seth Ridgeon Fulham U21 Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Seth",
+            "Ridgeon"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-fulham.html",
+          "sha256": "cc60f1f51e58b95a556918b3fd61b5fd01d4bf208962c45572684a5902edf93b",
+          "title": "Fulham FC - UNDER 21s",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Seth"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "system_id": "REAL:PL:PLAYER:627550",
+      "name": "Nils Ramming",
+      "profileUrl": "https://www.brightonandhovealbion.com/media-article/mu21-transfer-news-nils-ramming-eintracht-frankfurt-june-2025",
+      "imageUrl": "https://contentful-assets.yinzcam.com/images/rrpvignygaa1/20YS1xOSctaEil3z7FZQLh/45fb2337ec5120f933e7313c558acce5/Nils_Ramming_Jeff_Mood.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p627550-60a74a0fc7.jpg",
+      "actualSha256": "60a74a0fc721c65e1098dba27badf62ca1176fa9e567433319e58e6d2238acaf",
+      "manifestSha256": "60a74a0fc721c65e1098dba27badf62ca1176fa9e567433319e58e6d2238acaf",
+      "hashMatches": true,
+      "rawSize": [
+        5508,
+        3672
+      ],
+      "manifestSize": [
+        5508,
+        3672
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-5.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\627550-club.html",
+          "sha256": "a0f7089e26d7e1373df72681952eea29bb31e9ce02dee20e69b04590c2668717",
+          "title": "Nils Ramming joins Albion Under-21s from Eintracht Frankfurt",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "perty=\"og:image\" content=\"https://contentful-assets.yinzcam.com/images/rrpvignygaa1/20YS1xOSctaEil3z7FZQLh/45fb2337ec5120f933e7313c558acce5/Nils_Ramming_Jeff_Mood.jpg\"> <meta property=\"og:image:width\" content=\"300\"> <meta property=\"og:image:height\" content=\"300\"><!--]--> <meta property=\"twitter:card\" content=\"summary_large_image\"> <meta propert",
+            "=\"twitter:image\" content=\"https://contentful-assets.yinzcam.com/images/rrpvignygaa1/20YS1xOSctaEil3z7FZQLh/45fb2337ec5120f933e7313c558acce5/Nils_Ramming_Jeff_Mood.jpg\"><!--]--> <link rel=\"alternate\" type=\"application/rss+xml\" title=\"Brighton & Hove Albion RSS Feed\" href=\"/rss\"> <!--[--><link href=\"https://fonts.googleapis.com/css2?family=Inter:"
+          ],
+          "nameTokensFound": [
+            "Nils",
+            "Ramming"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\627550-pl.html",
+          "sha256": "00c784d76b593d4eb85c7f5d8d465d3cda2dd11d8cee41d9ce7c46582ca5c229",
+          "title": "Nils Ramming Brighton and Hove Albion Goalkeeper, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Nils",
+            "Ramming"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\627550-wiki.html",
+          "sha256": "b200ae910bb9e8aeea8ce4274c858ee5944b31d1beefd305c2a2211933fca390",
+          "title": "Nils Ramming - Wikipedia",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Nils",
+            "Ramming"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "system_id": "REAL:PL:PLAYER:631106",
+      "name": "Ben Casey",
+      "profileUrl": "https://www.cpfc.co.uk/teams/under-21/ben-casey/",
+      "imageUrl": "https://media-cdn.cortextech.io/60fbf9a4-3c4e-47e9-b12d-55858882aad5.png",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p631106.png",
+      "actualSha256": "c6cc57e5f947ef9c0485ec239c54ecef7aff18f5f67320b225d212ce611304a4",
+      "manifestSha256": "c6cc57e5f947ef9c0485ec239c54ecef7aff18f5f67320b225d212ce611304a4",
+      "hashMatches": true,
+      "rawSize": [
+        626,
+        929
+      ],
+      "manifestSize": [
+        626,
+        929
+      ],
+      "exifOrientation": null,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-5.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\631106-pl.html",
+          "sha256": "615d48c925d1363b24a0ef930969d3dc918909cdf4d00013f64ce0570a3c252e",
+          "title": "Ben Casey Crystal Palace U21 Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Casey"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-fulham.html",
+          "sha256": "cc60f1f51e58b95a556918b3fd61b5fd01d4bf208962c45572684a5902edf93b",
+          "title": "Fulham FC - UNDER 21s",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Casey"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "system_id": "REAL:PL:PLAYER:643473",
+      "name": "Airidas Golambeckis",
+      "profileUrl": "https://www.whufc.com/en/news/ill-never-forget-or-airidas-golambeckis",
+      "imageUrl": "https://images.ctfassets.net/zl2jjr3puakk/756XDNr4jLs310ImkdFNlo/e5ef35aa08be26a0de12917d3659e948/IZ2_0747__1_.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p643473-0791bb9f40.jpg",
+      "actualSha256": "0791bb9f407e62674d7876884243cf3ecaa410936bda3c787ba0ebbefcc37d8c",
+      "manifestSha256": "0791bb9f407e62674d7876884243cf3ecaa410936bda3c787ba0ebbefcc37d8c",
+      "hashMatches": true,
+      "rawSize": [
+        3594,
+        2021
+      ],
+      "manifestSize": [
+        3594,
+        2021
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-6.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\643473-club.html",
+          "sha256": "14683102d55c8777ef5dde99523ae854214eeefcaae4df7d24730185ce1362d5",
+          "title": "I’ll Never Forget… | Airidas Golambeckis - West Ham United FC",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "ate…\"/><meta property=\"og:image\" content=\"https://images.ctfassets.net/zl2jjr3puakk/756XDNr4jLs310ImkdFNlo/e5ef35aa08be26a0de12917d3659e948/IZ2_0747__1_.jpg?w=1200&h=630&fit=crop&f=face\"/><meta property=\"og:image:width\" content=\"1200\"/><meta property=\"og:image:height\" content=\"630\"/><meta property=\"og:type\" content=\"website\"/><meta na",
+            "te…\"/><meta name=\"twitter:image\" content=\"https://images.ctfassets.net/zl2jjr3puakk/756XDNr4jLs310ImkdFNlo/e5ef35aa08be26a0de12917d3659e948/IZ2_0747__1_.jpg?w=1200&h=630&fit=crop&f=face\"/><meta name=\"twitter:image:width\" content=\"1200\"/><meta name=\"twitter:image:height\" content=\"630\"/><link rel=\"icon\" href=\"/favicon.ico\" type=\"image/x"
+          ],
+          "nameTokensFound": [
+            "Airidas",
+            "Golambeckis"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\643473-pl.html",
+          "sha256": "9f8470f3427e576b390bc024ccf1bb772a7b00823f3478886c4a16454bdea64a",
+          "title": "Airidas Golambeckis West Ham United U21 Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Airidas",
+            "Golambeckis"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "system_id": "REAL:PL:PLAYER:645618",
+      "name": "Bradley Burrowes",
+      "profileUrl": "https://commons.wikimedia.org/wiki/File:Bradley_Burrowes_28012025_(1).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Bradley_Burrowes_28012025_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p645618-189ff95bee.jpg",
+      "actualSha256": "189ff95bee47fc6912127f437d2217cada64f9e0b3dade40747c1ae0367f6261",
+      "manifestSha256": "189ff95bee47fc6912127f437d2217cada64f9e0b3dade40747c1ae0367f6261",
+      "hashMatches": true,
+      "rawSize": [
+        936,
+        2047
+      ],
+      "manifestSize": [
+        936,
+        2047
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-6.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\645618-pl.html",
+          "sha256": "0d307441957325eff7a8e25c3738edcb904113fd68c72d57af07725d8fd14ec4",
+          "title": "Bradley Burrowes Aston Villa U21 Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Bradley",
+            "Burrowes"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\645618-wiki.html",
+          "sha256": "b91c0a8563485cfb68128c476aecc545067c5dfaf174bbf9fb5c843678b58979",
+          "title": "Bradley Burrowes - Wikipedia",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Bradley",
+            "Burrowes"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-fulham.html",
+          "sha256": "cc60f1f51e58b95a556918b3fd61b5fd01d4bf208962c45572684a5902edf93b",
+          "title": "Fulham FC - UNDER 21s",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Bradley"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "system_id": "REAL:PL:PLAYER:666607",
+      "name": "Sam Alabi",
+      "profileUrl": "https://www.newcastleunited.com/en/news/sam-alabi-signs-first-professional-contract-with-newcastle-united",
+      "imageUrl": "https://images.ctfassets.net/9ec6988xevcz/7ANvHNa2WnwKkRZ2BvPcQb/e4ac2c20e96f385b30066844997653b9/Sam_Alabi_pro_contract_.jpg?w=1200&h=630&fit=fill&f=face",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p666607.jpg",
+      "actualSha256": "259576be797a3ba263a045850030cc5eb8c4f0175b5dd8974ed30aca93e4036c",
+      "manifestSha256": "259576be797a3ba263a045850030cc5eb8c4f0175b5dd8974ed30aca93e4036c",
+      "hashMatches": true,
+      "rawSize": [
+        1200,
+        630
+      ],
+      "manifestSize": [
+        1200,
+        630
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-6.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\666607-club.html",
+          "sha256": "9ebda6494a02842724bb267177f1b117611e940707695265167512eed355a609",
+          "title": "Sam Alabi signs first professional contract with Newcas... | NUFC",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "l=\"preload\" as=\"image\" imageSrcSet=\"https://contentfulproxy.stadion.io/9ec6988xevcz/7ANvHNa2WnwKkRZ2BvPcQb/e4ac2c20e96f385b30066844997653b9/Sam_Alabi_pro_contract_.jpg?fm=webp&fit=fill&f=top&w=360&h=271&q=75 360w, https://contentfulproxy.stadion.io/9ec6988xevcz/7ANvHNa2WnwKkRZ2BvPcQb/e4ac2c20e96f385b30066844997653b9/Sam_Alabi_pro_contract_.jpg?f",
+            "t=fill&f=top&w=360&h=271&q=75 360w, https://contentfulproxy.stadion.io/9ec6988xevcz/7ANvHNa2WnwKkRZ2BvPcQb/e4ac2c20e96f385b30066844997653b9/Sam_Alabi_pro_contract_.jpg?fm=webp&fit=fill&f=top&w=768&h=577&q=75 768w, https://contentfulproxy.stadion.io/9ec6988xevcz/7ANvHNa2WnwKkRZ2BvPcQb/e4ac2c20e96f385b30066844997653b9/Sam_Alabi_pro_contract_.jpg?f"
+          ],
+          "nameTokensFound": [
+            "Alabi"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\666607-pl.html",
+          "sha256": "232b568f6953220e5e24d0e3715915934180b7665166069fe187dd78accb0ed2",
+          "title": "Sam Alabi Newcastle United U21 Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Alabi"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "system_id": "REAL:PL:PLAYER:672492",
+      "name": "Joél Drakes-Thomas",
+      "profileUrl": "https://www.cpfc.co.uk/teams/under-21/jo-l-drakes-thomas/",
+      "imageUrl": "https://media-cdn.cortextech.io/59d7b6af-92a5-4d57-8448-fcbc0672b879.png",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p672492.png",
+      "actualSha256": "cdec08ab2fd9de57fbb8ec0a6a37388eb6c269104f4ad21c0d54b4bc0bc2395d",
+      "manifestSha256": "cdec08ab2fd9de57fbb8ec0a6a37388eb6c269104f4ad21c0d54b4bc0bc2395d",
+      "hashMatches": true,
+      "rawSize": [
+        626,
+        929
+      ],
+      "manifestSize": [
+        626,
+        929
+      ],
+      "exifOrientation": null,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-6.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\672492-pl.html",
+          "sha256": "889a5a81305b84701a574c3578c54955debbbacb525daabf57218245338804a5",
+          "title": "Joél Drakes-Thomas Crystal Palace U21 Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Joél",
+            "Drakes",
+            "Thomas"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-fulham.html",
+          "sha256": "cc60f1f51e58b95a556918b3fd61b5fd01d4bf208962c45572684a5902edf93b",
+          "title": "Fulham FC - UNDER 21s",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Thomas"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "system_id": "REAL:PL:PLAYER:677945",
+      "name": "Will Wright",
+      "profileUrl": "https://www.liverpoolfc.com/teams/academy/will-wright",
+      "imageUrl": "https://images.ctfassets.net/rm6ms1yxue4m/7aqFQo56QMvYecNAGlPzMT/c219d31c2c7a35653f50667616474f3d/will-wright-hero-image.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p677945.jpg",
+      "actualSha256": "abe29df460bd4bcf7f9ae7452f2cfc58a544eff0d24ecd13392daba94dda0e44",
+      "manifestSha256": "abe29df460bd4bcf7f9ae7452f2cfc58a544eff0d24ecd13392daba94dda0e44",
+      "hashMatches": true,
+      "rawSize": [
+        2000,
+        1015
+      ],
+      "manifestSize": [
+        2000,
+        1015
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-6.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-afcb.html",
+          "sha256": "7fd902efc5e226868bd81d9a02c5802740bc891265f3604c873f9d08e250c80f",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Will"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-forest.html",
+          "sha256": "a8876b007c14057c11e2b99b08b8dbbb57ffc581cf0061ba4cd98ff99aaa81e4",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Will"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-villa.html",
+          "sha256": "021d439ff71ca0757f1f97eeb159c4383976e21df008379ff6d420845923a74d",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Will"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "system_id": "REAL:PL:PLAYER:685628",
+      "name": "Jerome Abbey",
+      "profileUrl": "https://www.wolves.co.uk/news/academy/20260922-abbey-signs-first-professional-contract/",
+      "imageUrl": "https://www.wolves.co.uk/media/t0rjq3up/jerome-abbey-2.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p685628-1bf2cd8ad9.jpg",
+      "actualSha256": "1bf2cd8ad97b19c8169c14f14b5ffe3a8198aed3f27e3bb9817105a1011035e9",
+      "manifestSha256": "1bf2cd8ad97b19c8169c14f14b5ffe3a8198aed3f27e3bb9817105a1011035e9",
+      "hashMatches": true,
+      "rawSize": [
+        1920,
+        1080
+      ],
+      "manifestSize": [
+        1920,
+        1080
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-6.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\685628-pl.html",
+          "sha256": "6283d31d924851de80c65c2ba9c37c33a9b68345bc20da8256639ab7092656f0",
+          "title": "Jerome Abbey Wolverhampton Wanderers U21 Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Jerome",
+            "Abbey"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "system_id": "REAL:PL:PLAYER:718875",
+      "name": "Talla Ndiaye",
+      "profileUrl": "https://www.liverpoolfc.com/teams/academy/mor-talla-ndiaye",
+      "imageUrl": "https://images.ctfassets.net/rm6ms1yxue4m/4uQTuqEWdmr1e1V7zB3504/b5f1069b9f7537cc20eebe0db7603e84/mor-talla-ndiaye-hero-image.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p718875-330dcb60dc.jpg",
+      "actualSha256": "330dcb60dc214fb0e0a10588f12930c74e4ab3455833edd90329664713bcdd75",
+      "manifestSha256": "330dcb60dc214fb0e0a10588f12930c74e4ab3455833edd90329664713bcdd75",
+      "hashMatches": true,
+      "rawSize": [
+        2000,
+        1015
+      ],
+      "manifestSize": [
+        2000,
+        1015
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-7.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\718875-club.html",
+          "sha256": "0e91e417bb112384b713b48f6a8b9dfac21bc2ca065ac55e76c9b94c091ef692",
+          "title": "Mor Talla Ndiaye - Academy - Liverpool FC",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "Club\"/><meta property=\"og:image\" content=\"https://images.ctfassets.net/rm6ms1yxue4m/4uQTuqEWdmr1e1V7zB3504/b5f1069b9f7537cc20eebe0db7603e84/mor-talla-ndiaye-hero-image.jpg?w=1200&h=630&fit=crop&f=face\"/><meta property=\"og:image:width\" content=\"1200\"/><meta property=\"og:image:height\" content=\"630\"/><meta property=\"og:type\" content=\"website\"/><meta na",
+            "lub\"/><meta name=\"twitter:image\" content=\"https://images.ctfassets.net/rm6ms1yxue4m/4uQTuqEWdmr1e1V7zB3504/b5f1069b9f7537cc20eebe0db7603e84/mor-talla-ndiaye-hero-image.jpg?w=1200&h=630&fit=crop&f=face\"/><meta name=\"twitter:image:width\" content=\"1200\"/><meta name=\"twitter:image:height\" content=\"630\"/><link rel=\"icon\" href=\"/favicon.ico\" type=\"image/x"
+          ],
+          "nameTokensFound": [
+            "Talla",
+            "Ndiaye"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\718875-pl.html",
+          "sha256": "d2b8bd0775e63422ad2696651f06500d140cf6f75e06d1891d28d9740c73700f",
+          "title": "Talla Ndiaye Liverpool U21 Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Talla",
+            "Ndiaye"
+          ]
+        }
+      ]
+    }
+  ]
+}

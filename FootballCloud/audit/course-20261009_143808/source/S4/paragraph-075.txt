@@ -1,0 +1,7 @@
+什么是WCF？
+Windows Communication Foundation WCF 是 Microsoft 为构建面向服务的应用程序而提供的统一编程模型。借助这一模型，开发人员可以构建既能跨平台与现有投资集成又能与现有投资交互的安全、可靠和事务处理的解决方案。
+WCF就是微软对于分布式处理的编程技术的集大成者，它将 Enterprise Services、Remoting、Web Service、WSE、MSMQ集成在一起，从而降低了分布式系统开发者的学习曲线，并统一了开发标准。
+
+WCF与以往的分布式技术的区别和联系
+*图片引自互联网
+NOTES:

@@ -1,0 +1,19 @@
+教学目标
+Learning Objectives
+描述软件体系架构的基本技术
+    Describe the Fundamental Technique Framework of SA
+研讨业务建模的方法和过程
+    Discuss the Approaches & Procedures to Business Modeling
+技术参考架构和业务参考架构的需求分析和设计实践 
+    Practices on Requirement Acquisition, Design of TRA and PRA 
+描述软件体系架构的表示原则
+    Describe the Representation  Principle of Software Architecture 
+描述多层机制下不同类型的软件体系架构
+    Describe the Different Types of SA at Multi-Level Mechanism
+软件体系架构建模的方法论
+    Methodology, Approaches on Modeling SA 
+描述软件体系架构的CRC方法
+     Describe the CRC Approach for SA
+
+NOTES:
+

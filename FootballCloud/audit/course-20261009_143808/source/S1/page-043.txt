@@ -1,0 +1,15 @@
+   小结
+
+
+n 主题：云计算平台（SaaS、PaaS、IaaS）和环境的搭建、配置与部署机制
+p 实验课程综述：目标、任务、架构
+p 搭建基于物理/虚拟机集群IaaS 层环境与配置
+  ü 用PowerDesigner16.5设计并展现IaaS层环境
+p 搭建J2EE集成开发环境与平台
+  ü JDK1.8，PowerDesigner16.5，MyEclipse2017
+p 搭建掌握J2EE PaaS中间件环境
+  ü Tomcat9.0，WildFly10.0，MySQL
+p SaaS服务器上部署软件方法
+  ü 在MyEclipse上部署运行JRE、Tomcat9.0、WildFly10.0
+p 可选：AI编程环境搭建与配置
+  ü 搭建AI编程工具环境，并配置与上述开发环境集成适配的参数

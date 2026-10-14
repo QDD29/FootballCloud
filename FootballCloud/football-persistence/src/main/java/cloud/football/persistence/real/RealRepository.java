@@ -1,0 +1,84 @@
+package cloud.football.persistence.real;
+
+import java.util.List;
+import javax.ejb.Stateless;
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+import javax.persistence.TypedQuery;
+
+@Stateless
+public class RealRepository {
+    @PersistenceContext(unitName="FootballPU") private EntityManager em;
+    public void add(RealMatch value) { em.persist(value); }
+    public void add(RealTeamMatch value) { em.persist(value); }
+    public void add(RealPlayerMatch value) { em.persist(value); }
+    public void add(RealPlayerSeason value) { em.persist(value); }
+    public void flushClear() { em.flush(); em.clear(); }
+    public long count(String publicationId) {
+        return em.createQuery("select count(m) from RealMatch m where m.publicationId=:p",Long.class)
+            .setParameter("p", publicationId).getSingleResult();
+    }
+    public RealMatch match(String publicationId,String publicId) {
+        List<RealMatch> rows = em.createQuery("select m from RealMatch m where m.publicationId=:p and m.publicId=:id",RealMatch.class)
+            .setParameter("p",publicationId).setParameter("id",publicId).setMaxResults(1).getResultList();
+        return rows.isEmpty()?null:rows.get(0);
+    }
+    public List<RealMatch> matches(String publicationId,String seasonId,String stageId,String teamId,String date,String gameweek,int offset,int limit) {
+        String filter="m.publicationId=:p";
+        if(seasonId!=null)filter+=" and m.seasonId=:season";
+        if(stageId!=null)filter+=" and m.stageId=:stage";
+        if(teamId!=null)filter+=" and (m.homeTeamId=:team or m.awayTeamId=:team)";
+        if(date!=null)filter+=" and m.kickoffUtc like :date";
+        if(gameweek!=null)filter+=" and m.gameweek=:gw";
+        TypedQuery<RealMatch> q=em.createQuery("select m from RealMatch m where "+filter+" order by m.kickoffUtc,m.publicId",RealMatch.class);
+        bind(q,publicationId,seasonId,stageId,teamId,date,gameweek);
+        return q.setFirstResult(offset).setMaxResults(limit).getResultList();
+    }
+    public long countMatches(String publicationId,String seasonId,String stageId,String teamId,String date,String gameweek) {
+        String filter="m.publicationId=:p";
+        if(seasonId!=null)filter+=" and m.seasonId=:season";
+        if(stageId!=null)filter+=" and m.stageId=:stage";
+        if(teamId!=null)filter+=" and (m.homeTeamId=:team or m.awayTeamId=:team)";
+        if(date!=null)filter+=" and m.kickoffUtc like :date";
+        if(gameweek!=null)filter+=" and m.gameweek=:gw";
+        TypedQuery<Long> q=em.createQuery("select count(m) from RealMatch m where "+filter,Long.class);
+        bind(q,publicationId,seasonId,stageId,teamId,date,gameweek);
+        return q.getSingleResult();
+    }
+    private void bind(javax.persistence.Query q,String pub,String season,String stage,String team,String date,String gameweek) {
+        q.setParameter("p",pub);
+        if(season!=null)q.setParameter("season",season);
+        if(stage!=null)q.setParameter("stage",stage);
+        if(team!=null)q.setParameter("team",team);
+        if(date!=null)q.setParameter("date",date+"%");
+        if(gameweek!=null)q.setParameter("gw",Integer.parseInt(gameweek));
+    }
+    public List<RealMatch> allMatches(String publicationId,String seasonId,String stageId) {
+        return em.createQuery("select m from RealMatch m where m.publicationId=:p and m.seasonId=:s and m.stageId=:t",RealMatch.class)
+            .setParameter("p",publicationId).setParameter("s",seasonId).setParameter("t",stageId).getResultList();
+    }
+    public List<RealTeamMatch> teamStats(String publicationId,String matchId) {
+        return em.createQuery("select s from RealTeamMatch s where s.publicationId=:p and s.matchId=:m",RealTeamMatch.class)
+            .setParameter("p",publicationId).setParameter("m",matchId).getResultList();
+    }
+    public List<RealPlayerMatch> matchPlayers(String publicationId,String matchId) {
+        return em.createQuery("select s from RealPlayerMatch s where s.publicationId=:p and s.matchId=:m",RealPlayerMatch.class)
+            .setParameter("p",publicationId).setParameter("m",matchId).getResultList();
+    }
+    public List<RealPlayerMatch> playerMatches(String publicationId,String playerId) {
+        return em.createQuery("select s from RealPlayerMatch s where s.publicationId=:p and s.playerId=:id order by s.matchId",RealPlayerMatch.class)
+            .setParameter("p",publicationId).setParameter("id",playerId).getResultList();
+    }
+    public List<RealPlayerSeason> playerSeasons(String publicationId,String playerId) {
+        return em.createQuery("select s from RealPlayerSeason s where s.publicationId=:p and s.playerId=:id",RealPlayerSeason.class)
+            .setParameter("p",publicationId).setParameter("id",playerId).getResultList();
+    }
+    public List<RealPlayerSeason> allPlayerSeasons(String publicationId,String seasonId) {
+        return em.createQuery("select s from RealPlayerSeason s where s.publicationId=:p and s.seasonId=:s",RealPlayerSeason.class)
+            .setParameter("p",publicationId).setParameter("s",seasonId).getResultList();
+    }
+    public List<RealPlayerMatch> allPlayerMatches(String publicationId) {
+        return em.createQuery("select s from RealPlayerMatch s where s.publicationId=:p",RealPlayerMatch.class)
+            .setParameter("p",publicationId).getResultList();
+    }
+}

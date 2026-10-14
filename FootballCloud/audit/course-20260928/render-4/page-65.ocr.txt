@@ -1,0 +1,64 @@
+J2EE 技 术 体 系
+J2EE Technologica 丨 Speci ficat ions
+。 」 2EE 技 术 体 系
+We b Client
+AppIication Server
+Servlet 2
+EJBs
+Servlets
+2
+JSPs
+3
+Transactions
+4
+JDBC
+5
+6 J2EE Con nector
+XML
+7
+JNDI
+8
+J MS
+9
+10 CORBA
+11 。 ECPerf
+J2EE AppI
+performance
+Testing/Tuning
+JSP
+3
+8
+1 EJB Server
+Sessbn
+4
+EJB
+4
+Message
+Driven EJB
+1
+RMLIIOP
+5
+6
+7
+9
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+Tier 3
+DB2
+C ℃ S
+Encina
+MQSeries
+IMS
+SAP
+COR3A
+4GL
+Domlno
+PeopleSOft
+JD Edwards
+Orac;e ERP
+Web SeIVi
+PdItner
+Systems
+CO RBA Client
+* 图 片 引 自 互 联 网

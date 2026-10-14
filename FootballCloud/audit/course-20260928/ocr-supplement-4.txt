@@ -1,0 +1,1016 @@
+=== slide 1 (render page 1) ===
+了 、 少彳上计算机字院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+
+=== slide 2 (render page 2) ===
+《 彐丿
+- 上计算机字院
+“ CS
+COLLEGE OF COMPUTER SCIENCE
+0 BEIJING UNIVERSITY OF TECHNOLOGY
+@．大学计全举
+云月艮务工彳呈 SOA 讠殳讠十基石出
+Core Techn010gy for SOA-Based Design
+云讠十算开发 ， 不境与平台
+00 北到 0 0 到
+
+=== slide 3 (render page 3) ===
+到请各组 （ 副 ） 组长分别简介组队和选题情况 。 请各组 （ 副 ） 组长报告本次课考勤情况
+王子日希
+赵墨氵函
+
+=== slide 4 (render page 4) ===
+/ 业务模型 、 业务价值链 （ 组织和业务处理模型 ） 、 丨 T 解决方案 （ 信息基础设施和数据资源构建 ） 、 业
+0 SCA 设讠卜示例 Design 0f SCA
+/ 集成礻日装酉己模式设计 Design Of lntegration & Composition Patte r n
+
+=== slide 5 (render page 5) ===
+《 头 、 讠
+访问 UML 呈 w3cschool 网站 htt s ： WWW.W3CSCh001.cn uml tutorial uml tutoriaI-19ew28 7.html
+、 相关知识 、 学习 。
+/ 按照 “ powerDesigner16 ． 7 中文教程一数据库模型操作教程 ” 进行学习
+安装和配置 」 DKI · 8
+/ 」 ava 学习网站 https://www.runoob.com/java/java-tutorial.html"o 按照网页中的教程完成 」 ava 开发
+。 学习 」 AVA 编程
+王 htt S ： www.w3school.com/cn
+到 AI 呈子习彡
+coding ： AI 时代的高效程范式 ， https://app.ai-
+
+=== slide 6 (render page 6) ===
+到主题 ： 云计算平台 (saas 、 Paas 、 laas) 和环境的搭建 、 配置与部署机制
+囗搭建基于物理 / 虚拟机集群 | aas 层环境与配置
+/ 」 DKI ． 8 ， PowerDesigner16.5 ， MyEcIipse2017
+VTomcat9.0 ， Wi 尾 F | y10 ． 0 ， MySQL
+囗可选 ： A | 编程环境搭建与配置
+
+=== slide 7 (render page 7) ===
+MyEcIipse
+VS Code+Cline
+负责 A 丨对话 、 代码
+
+=== slide 8 (render page 8) ===
+Multi-DimensionaI Modeling tO r Sottware Design Engineering
+
+=== slide 9 (render page 9) ===
+Learrmng C)DJeCtIVes
+· 描述软亻牛体系架构的基本技术
+· 描述软亻牛体系架构的表示原贝刂
+Describe the Representation PrincipIe Of Softwa re Architecture
+
+=== slide 10 (render page 10) ===
+WindowsiÄ 信基础 WCF
+
+=== slide 11 (render page 11) ===
+《 a 5 K a n Q 00d 《 TO r bOTtwa re LESIgn
+lnput Points for Softwa re Design (Statement Of Design ProbIems and Objectives in Documents) ：
+》 限制条件 constraints （ 资源 、 资金 、 技术 、 一 ）
+》 逻辑依据 Ra № na |
+
+=== slide 12 (render page 12) ===
+IdSK d 日 u 00d 《 《 0 丨 ） 0 《 LWdI ueSIgII
+》 数据 / 信息层体系架构模型 Data/lnformation-LeveI Architectural Model
+》 项目计划 （ 实施 ） Plan of Project (lmplementation)
+· 项目管理 project management （ 操作 operation, 头现 implementation, 成果 achievment, 业务价值 business value ， 知
+
+=== slide 13 (render page 13) ===
+业务改进和信息化计划
+业务改进和信息化建设流程
+信息化鳘控制
+EA 的开发
+EA 方法论
+
+=== slide 15 (render page 14) ===
+种单元 (CeIIs) ， 并清楚地定
+横向维度采用 5WIH (what 、
+why) 进行组织
+· 纵向维度反映了丨 T 架构层次 ，
+从上到下 (Top-Down) ， 分别
+动机 ，
+回回回国回回
+规划者
+所有者
+设计者
+构造者
+集成者
+务事项
+语义模型
+逻辑数据
+物理数据
+业务过程
+过程楔型
+应用契构
+系统设让
+业务地点
+逻辑系统
+系统架构
+技术架桷
+网络架构
+作流模型
+接口架构
+安全契构
+重要事件
+主进度
+处理结构
+控制结构
+时间定义
+目标战略
+业务 i | 划
+业务划
+划设许
+则实現
+
+=== slide 16 (render page 15) ===
+美国联邦企业架构 (FEA)
+。 美国白宫管理与预算办公室 （ OM B ） 2002 年 6 月成立了下属 " 联邦组织架构管理办公室 " (FEA-PMO),
+主要负责建立联邦政府统一的电子政府结构体系一 “ 联邦组织架构 " （ 简称 FEA) 。
+/ 控制 | T 拨款 ， 发现并制山 T 投资的冗余
+/ 《 T 预算与政务绩效和 T 绩效紧密挂钩
+政府 、 地方政府 ） 《 T 资源和信息资源的
+· 政府机构 ， 客户和合作伙伴
+· 服务领域 ， 服务类型
+· 服务组件接嬲互操作性
+· 技术 ， 标准 ， 产品选型
+
+=== slide 17 (render page 16) ===
+CO re TechnicaI Foundation for ModeIing Of SA
+
+=== slide 18 (render page 17) ===
+TechnoIogy ResuIts
+第三级 ： 评测指标 (Measurement lndicator)
+
+=== slide 19 (render page 18) ===
+Strategi
+•Su
+•Management of
+Government Resources
+一客户受益一响应程度
+cal
+一覆盖范围一质量
+nSWeneS-S
+rvice
+． 生产力及效率一安全及隐私
+- 领域工作以的评灕
+the
+mer
+perspective.
+O IJ
+he direct effects Of day-to-
+day activities and broader process es
+measured aS driven by desired
+BRM
+•Cycle and Resource Tirne
+资产 ， V
+INPLJTS- Key enablers
+measured through their
+contrlbution tO outputs and 》 by
+their extension OLltCOmeS.
+
+=== slide 20 (render page 19) ===
+153 顶服务
+Purpo
+GOVe
+Mechan
+e nt
+Enviro 经济发展
+i ess （ 39 ）
+nmel
+ati 。 《 规划和资源分配
+UPPO
+Cti 0h0
+lopment
+Ä,urce Allocatior
+Management
+source Management
+rlIld[lCIdI lvlanagement
+lnternal Risk Management&
+MItigation
+ne nt
+
+=== slide 21 (render page 20) ===
+061 ） secuntY
+648
+ldentification and
+Authentication
+649 ： Access Con 0 丨
+650 ： CryptograPhY
+651 ： Digital
+652 ： lntrusion Prever&n
+653 ： lntrusion Detection
+654 、 lncdent Responæ
+655 ： 、 Audit Trail and Capture
+Analysis
+656 ： Certification and
+Accreditatbn
+657 ： FISMA Management
+and Reportng
+658 ： Virus Protection
+第少彳上计算机字院
+BEIJING UNIVERSITY OF TECHNOLOGY
+Support Services
+（ 762 ） Co № rat n
+659 ． Emæl
+660 Threaded Discussons
+661 ： Document Library
+662 ： Shared Calendamg
+663 ． Task Management
+064 ） Communjcatjon
+66 于 Real Time / Chat
+669 ： lnstant Messaging
+670 ： A 飞尾 Conferencing
+671 ： Video Conferencing
+672 · Event / News
+673 ： Cornmunity
+674 ： Computer / TeEphony
+lntegrat•on
+675 ： Voice Communicatbns
+（ 3 ） Search
+664 Query
+665 、 Precision / RecalI Ranking
+666 Classtication
+667 ： Pattem Matc:hi1g
+065 ） Systems
+676 ： License Management
+677 ： Remote SyStems Control
+678 ： System Resource
+M 创 1 詭 or g
+679 ： Software
+680 ： 《 s 汜 Trackhg
+066 ） Forms
+681 ： Forms Creation
+682 ： Forms Modificaton
+
+=== slide 22 (render page 21) ===
+178 顶组件
+Customer Services
+Process Automation
+Business Management
+DigitaI Asset ～ es
+Business A na 1 yti cal
+Back Offi ce Services
+S rv ℃ 0 Types
+RelationsNp № nage 仟 《 以
+Customer lnitiate::::l - i 毆 a 「 贮 e
+Trocking a 「 到
+Routing a 「 到 Sche:* 」 ling
+Management Of Process
+CXganizaticnaI Mana•emerrt
+lrwestment Management
+」 pply Chain Ma 「 ． n ． 社
+Content Man&F-nent
+Document rvtanaganent
+Records Man
+AnalYEis and StatiStics
+、 visualiæ on
+巳 」 sinees lntell• @「疒 e
+Oata Managernent
+Human 」 rx -
+Finau:id Management
+Asset · Materials Man
+ColIaboration
+． 一 rch
+COmn¯• 」
+R@po i 「
+Oe•••eIoprnent and lntegration
+Hurnan Capit 」 / 、 Vcrkfccce
+Manager-na1t
+SFterns Manogernent
+Forms Management
+
+=== slide 23 (render page 22) ===
+Customer
+Custom« l'itiated A 《 《 tance
+Customer Re 《 0 五 on 飞 p anagement （ C ， ^ ）
+Process Automafion Services
+Tracking and
+Routing 0 》 Autornation
+Supply Chain Managen 、 en 會
+Managen 、 en 忄 000 《 《
+Orga 補 za 五 0n0 《 nagen 、 ent
+Content Managemenf
+Knowiedge Management
+创 g 计 0 Asæt ServiceS
+Business Analyfical Services
+Back Offce Services
+lnvesfment Managen 、 en
+Docu ment Management
+Rec«ds Management
+Reporfing
+Ana 《 and Sta 五 C 过
+Buainess lnteUigence
+Data Management
+Hurnan Resources
+financial
+Seeurity Management
+Systems Managemenf
+Forms
+DeveIopment and lntegration
+Hurnan Capitd / W«kf«ce Managemenf
+Communication
+Cdlaborafion
+Seareh
+
+=== slide 24 (render page 23) ===
+Servlce ACCesS and DeIivery
+务访 1 和交付
+intraoet
+EXti
+用户认证
+Service Transport
+就 00r ， 5 “ 巫 ～ 0
+Hardware 2 lnfrastructure
+000 匚 00 ， 0n0n9
+Oata Management
+lnterfa ce
+协作及时巛平台
+服务平台
+平台盈 、 7 鴿 02EE 》
+平台务 《 ． ET ，
+全体率
+融 1 ， 莶名
+， 支安到务
+衲息吨唁以 t
+能开 1 小喧
+、 还胥瞠
+Access
+， r 过 0 生 POA
+CO 》 ab 虻 n / C《@nmur`0該地，苤
+SuPPOIt Platforms
+00 0 ． nt
+Softe••re Ervineering
+Security
+lntegration
+En 斷 ； ' ' A 阵 《 aton 歹 0 《 00
+Celivery
+E 040 《
+Service Requirements
+L 40 、 ComV 《 ～
+粼慮 、 nt 為 ： 0t0 ， / 3 忡产 00n 地 n
+Service PIatform and ln frastructure
+Oelivery Servers
+禹 p 的 0 吓过 《 过 0v00
+Oatat ， ase ， Storage
+00 恤上嘲 00
+C omponent Framework
+Presentation lnterface Logic
+b 暇务 0
+脚 ． 用暇务器
+务 ． 平台与尽砒设
+嵌入鼎 、 禾设备
+外设备
+一 ^ · LAN
+： 议投
+诅 iA 讠
+系胥呷
+平台鞭 、 7
+平台儐
+等焯 P2P 》
+c00 到 00n0
+Oata lnterchange
+Service lntertace and 《 ntegration
+lnteroperability
+0 副 0 阝心 0 Vø ． dato 邝
+00 ， tr• ， 0rm0000
+猶息一 ETL EiI
+& 泌數 ． ： EAI B20i
+对象 i 中介
+、 暇鴿以飞
+· 务槿啶义 ．
+
+=== slide 25 (render page 24) ===
+13 · S 0
+Layer 3 with Transformation lmpact
+C 醚 0 № 锸
+R 卸 ti
+、 第少彳上计算机字院
+
+=== slide 26 (render page 25) ===
+核 0 丽元素
+
+=== slide 27 (render page 26) ===
+d ata according tO taxonomies. AdditionaIIy, enables the deifinition Of authoritative data
+transactions between parties. EnabIed by capabilities provided by bOth the Data Context
+
+=== slide 28 (render page 27) ===
+（ BRM ）
+绩效参考模型 （ PRM ）
+（ SRM ）
+支塑和服夯
+分类明细 ， 分类 ， XML, 共享
+（ TRM ）
+及寿和标准
+
+=== slide 29 (render page 28) ===
+
+
+=== slide 30 (render page 29) ===
+。 软件开发模型 (Software Development M 。 del) 是指软件开发全部过程 、 活动和任务的结构框架 。
+/ 需求分析 （ 开始阶段 ） 兮概要设计 （ 静态结构 ） 详细设计 （ 动态结构 ） 兮编码兮测试兮维护
+1 ． 边做边改模型 (BuiId-and-Fix Mode
+修改直到
+因尸要求
+分桁告
+系设汁
+r 吮设计心
+A 糸分桁员
+M 顶目理员
+P 裎序员
+T 高级帛员
+6 ． 演化模型 （ evo | u № n model)
+8 ． 智能模型 （ 四代技术 （ 4GL ） ）
+单元到试
+需家分析
+过识取和承
+推理机制
+软仁垡型系統
+仁系谩
+运行状态
+更改要求
+评分斫
+与嗌证计
+组 《 化 ]
+实现体 ： 试 1
+需蕊瑟明
+引定汁划
+分析设计河
+甾車分斩一亻一 、 教到这汾汁
+棹还西求
+图改进的噴泉型
+地量 2 分析设计諞 0 凿谑
+堆过 3 分析计凿试
+地量 4 分析设计 《 冯测试
+
+=== slide 31 (render page 30) ===
+/ B · 数据流图
+vc. 功能模块图
+/ 00 方法 ： 00A 、 OOD 、 00P
+/ 基本步骤 ： 标识和定义对象及类 ； 组织类间的关系 ， 在类层中构造框架 ； 建立可重用的类库和应
+/ 常用的建模工具 ： PlayCase, RationaI ROSE, CA BPWin/ERWin, Oracle Designer/2000, Sybase
+
+=== slide 32 (render page 31) ===
+/ 分析思考兮框架设计兮概要设计 （ 信
+息组织 ） 兮详细设计兮集成验证原
+型构造与测试兮评估与改进
+知识 ． 经輪 ， 地
+揣達等的慟入
+原型陶造和
+应模的步 0
+相互交流
+在工具里将获
+取的信息织 ，
+产生图
+更多考图的
+- 细 ， 将佴雪
+得更仔细
+将爭或与
+- 項目中其他图
+型集成 ， 确保他们
+之的一皱性
+构透原型
+不符合要求 ， 返
+回修改
+一兮 OOD
+一兮 OOP
+通过客户的需求述
+用例 （ 芒讠去
+顺 “ 一边界一实现
+业务流惺
+4 ℃ lass Diagram 7 ． DeIpoyment Diagram
+
+=== slide 33 (render page 32) ===
+巒艹一 @ 亠
+。 UML(Unified Modeling Language ） 是面向对象开发中一种通用的图形化建模语 。
+由视图 view 、 图 diagram 、 模型元素 m 。 de 丨 element 和通用机制 general mechanism 等部分组成 。
+M essge
+Dependency
+StudentApp1ication 4—Name
+． - -•ASSOClatjon—
+Generalization
+V 攵 s 攵 1 攵 ty
+山 1 攵 c
+Proteeted
+Ptivate
+Realization
+Ciass
+Student
++ name · Stnng
+# roll ！ lnteger
+“ secbon 《 Stnng
+· Display 0
+． A 0
+· Edit 0
+# lete 0
+Responsib11ities
+一 Manage 5 nt in a c
+Attributes
+Extra corponent
+{ Th1S not mandator
+Stv4ent
++ name ： String
+# roll ： lnteger
+- section ： Stri ng
++ Display 0
+- Add 0
+# Delete 0
+
+=== slide 34 (render page 33) ===
+C011aboration
+Group Of responsibilities<—
+AdditionaI c
+nentS Can
+be used for clarification
+Register Student
+Additiona1
+be used for
+№ 茈 y fra 盍
+： 皿匕 state
+0 the ±ject
+lnsett
+： n t 瞠 d
+ts can
+Active C1ass
++ address: Stnng
++ add Department 0
+| n 楠
+exit
+此 al S
+(Failure)
+transaction
+覽 a 匕
+厩 t from menu
+C 開上
+NOte is added here for additional i nformation
+be added
+lnit.lal
+?inal
+§ ta 愧
+
+=== slide 35 (render page 34) ===
+/ 4 ． 轮廓图 prof 刂 e Diagram
+/ 6 ． 部署图 DepIoyment Diagram
+ML 类型
+组台结构图
+《 目的
+描述了系统中对象的类型以及它们之间存在的各种静态关系 。
+描绘了系统中组件提供的 ` 需要的囗 、 端囗等 ， 以及它们之间的关系 。
+对象图是类图的一个实例 ， 是系纷在某个时间点的详细状态的帙照 。
+轮廓图提供了一种通用的扩展机制 ， 用于为特定域和平台定制 UML 模型 。
+描述了一个 " 组合结构啲内部结构 ， 以及他们之间的关系 ，
+描述了系统内部的软件如何分布在不同的节点上 ，
+描绘了系纽在包层面上的结构设计 。
+指由参与者 、 用例 ， 边界以及它们之间的关系构成的用于描迹系统功能的视图 ，
+描述了具倻业务用例的实现流程 。
+描述了对象在它的整个生命周期里 ， 响应不同事件寸执行相关事件的顺序 ．
+描述了在例的特定场景中 ， 对象如亻可与其他对象交互 。
+时序图被厍来显示随时间变化 ， 一个或多个元素的值或状态的更改 。
+交互溉览图与活动图类似 ， 但是它的节点是交互图 。
+描述了收发消息的对象的组织关系 ， 强调对象之间的合作关系而不是时间顺序 。
+UML 1 凶 UML20 重新定义了
+UML 1 ． 迎协作图 ， UML 2 ． c 改名了
+后卜陽律闺
+
+=== slide 36 (render page 35) ===
+/ 实现模型 ： 资深开发人员 （ 设计人员 ） 为主 ， 架构师提供总体指导 。
+双向关以
+犟向美联
+多 0 性关联
+， 泛化关糹
+， 冂与实关糸
+用户 { 毖心 〕
+髦沟 { 态行加
+行为 { 动奇行加
+实就 { 生元
+生凵 ， 对 。 包玺 ， 台玺一一勾过
+忑 · 迲动到 。 序 ． 化生 。 定时圖 ， 交 § 呶览一一行方视
+機豈元素
+
+=== slide 38 (render page 36) ===
+。 数据库建模工具兮面向对象建模兮业务逻辑建模及需求分析建模兮一体化分析建模
+模型组织层级 ： 工作空间模型类型具体语言 / 数据库的模型兮包兮文件夹兮 Diagram» 设计元素 。
+/ 支持开放的软件环境 ： 在单个工具和框架内支持 )(ML 、 数据库和过程语言 ， 支持超过 80 种 RDBMS
+
+=== slide 39 (render page 37) ===
+/ 信息流模型 lnformation Liquidity M0del （ 含数据流动模型 Data Movement Model)
+/ 逻辑数据模型 Logica 《 Data Model
+ebXML
+ep ℃ a lOn
+Definition ，
+ETL ， EII
+< < ODBC > >
+DDL
+JDBC ADO.NET
+Java J2EE
+PowerBuilder
+DTD
+Schema
+
+=== slide 41 (render page 38) ===
+到 CIoud
+/ 数字化服务生态环境曲 p 地址与端口号识别 ， 通过甲地址与端口号 ， 适于支撑异构 、 异质 、 异地
+、 异域的组织机构向 E 一组织机构或称云端组织机构的战略转型 ，
+。 CloudServiceFactory. 是产生领域云服务 ， 至少包括企业云 、 教育云 、 医疗云 、 政
+
+=== slide 42 (render page 39) ===
+
+
+=== slide 43 (render page 40) ===
+服务程序 ， 形成一个具体领域的 E 一组织 ， 或称具体领域云端一组织 ；
+/ E 一核心流程 ， 作用在于针对具体领域的一个 E 一单位 ， 通过定制 、 授权 、 个性化机制 ， 为其业
+主管通过多租户服务门户 ， 进行业务任务信息化处理 ， E 一核心流程 ， 实现 E 一单位核心业务的
+/ E 一产品 / E 一资源 ， 作用在于针对一个具体领域 ， 实现 E 一单位通过云端提供产品 、 资源和服务的
+
+=== slide 44 (render page 41) ===
+多企业组织 E 一组织模型
+
+=== slide 45 (render page 42) ===
+到多组织机制 · 使用 “ 云服务系统 " 来构建多个组织的组织数据目录 ， 利用大数
+据 、 知识能力 、 信息技术能力满足任何组织向 E 一组织机构的转化 。
+
+=== slide 46 (render page 43) ===
+Position, ROIes, Responsibility
+
+=== slide 47 (render page 44) ===
+•Header, Footer, ServicePortfoIio, ContentNav, WorkpIace,
+到门户构建者 PortaIBuiIder:
+
+=== slide 48 (render page 45) ===
+/ E-Product 电子商务服务 （ 查找 / 搜寻 / 过滤 、 查询 、 选择 、 订单 、 配送 、
+/ Header, Footer, ServicePortfoIio, ContentNav, WorkpIace, ·
+的电子商务门户构建者 p 。 rta | Bui 尾 er ：
+
+=== slide 49 (render page 46) ===
+的 ） 云服务 ()P ： Port -
+Pro i e |
+Fa sca e 、 Porta Bui e r
+
+=== slide 50 (render page 47) ===
+
+
+=== slide 51 (render page 48) ===
+到底层资源共享 · 整合计算资源成为硬件资源池 ， 实现资源的 0n-Demand 配置
+OverIay 技术 ：
+
+=== slide 52 (render page 49) ===
+
+
+=== slide 53 (render page 50) ===
+* 开发环境与平台月务 ： MyEcIipse 2017 / VisuaI Studio 2013 / 2015 / 2017 / 2019
+
+=== slide 54 (render page 51) ===
+0 We b Tier 技术 ： HTML/CSS/JAVASCRIPT/, ServIet/JSP ， ASP/ASP. N ET, ·
+BusinessLogic Tier 扌支爿 ： EJ B ， Spring ，
+
+=== slide 55 (render page 52) ===
+/ E- 口
+产口口吕理服务
+
+=== slide 56 (render page 53) ===
+
+
+=== slide 57 (render page 54) ===
+Portal 扌支爿 ： lBM/Microsoft/OracIe/BEA PortaI Server, PortIet
+
+=== slide 58 (render page 55) ===
+| nteractive BOdy Guide Portal 、 HeaIthyLiving e-newsletter Porta 丨 ， Self-Healthcare Portal 、 ． 定
+
+=== slide 59 (render page 56) ===
+
+
+=== slide 60 (render page 57) ===
+Ne T„work
+0 ] · 工
+Link
+礻上刁丆
+PC C 1 i “ nt ，
+PC 巨逆 《 汇亻立占
+HTML 5
+Wi n dow s
+冢 ， 用丆 。
+XML/
+10 1 0 上置
+PDA
+GLT 1 S
+讠刊妾凵 。 《 酾
+JQuery/JSon
+Phone
+WPF/SIiver1ight
+W 《 二 」 01
+0 口已置
+扌叾 0 乏 」 00 妾口
+WSDL/UDDI
+ASP. NET
+
+=== slide 61 (render page 58) ===
+J2EE WebSe
+] 有一了芒过
+We bSphe
+昼 s 引告 / 曰以際斗 ．
+/ U 口 100d0
+00 》 斗里月驾 · 亡 SæS PhY5
+_J2EE E_JH S e
+月匮巴滢岩 《 口
+AP 1 刁百
+。 NET
+
+=== slide 62 (render page 59) ===
+PnaS MZ1inFrame Serv$•Qftware Developn ℃
+Clus ter Server
+Operat i ng Syste[ll
+Comput ing Device Adaptor/Interface
+Server Cl us Ler
+PaaS Mai nFra1ne
+& Middd1eware
+Server
+PaaS 可视化编程环境
+PaaS 数字服务工场服务平台
+核心中间件服务
+lnLegration Service
+Servmce Content/Art i fact 自动分发服务
+
+=== slide 63 (render page 60) ===
+， 凵是狸口 ： I
+庶 00110
+0y0
+4 以两过三 0 · 中以 0 身凵
+Cyb 过厂一 1 牛到奋孑戔里
+书诣里5@丙旦芦q苤吝i:之@「旃=#
+<undefined>
+0 卜飞 ； 灯老丿俨 ， 殛讼 ， 1 满讠
+
+=== slide 64 (render page 61) ===
+№ “ 或 ． 2
+防火墻
+Wi ndows 7
+〈 0 刁 0 《 1 d >
+巛网还
+虚巫勞器 · 2
+〈 适以 d 》
+“ 网诲擯 ”
+（ .X = 70 ）
+0 拟巫謐 0
+lntel
+i5 3 ． 2GHz
+Memory
+100G Storge
+Ipv4 Ipv6
+网笮貞
+瞠巫認 ． 2
+物屠謐 ． 3
+<Undetin•d>
+Arch 》 tecture Area •laaS
+物希器
+<thdetin.d>
+
+=== slide 65 (render page 62) ===
+/ 客户端层 · 负责与用户直接交互 ，
+WEB 浏览器 、 专用的 」 ava 客户端等 。
+务 ， 利用 」 2EE 中的 」 sp 与 」 ava Servlet 技
+Jav• №
+桌面系統
+Jave 应用
+其他系统
+WE 服务器
+臼 B 层一商务逻辑
+日 B 容器
+
+=== slide 66 (render page 63) ===
+
+
+=== slide 67 (render page 64) ===
+Client Tier
+Java
+Client
+Web
+CI ient
+Firewall
+Middle Tier
+EJ B
+Container
+(EJBs)
+(ServIets
+JSPs
+HTML)
+Services
+(JNDI, JMS ，
+JavaMaiI)
+Enterprise
+lnformation
+Systems
+Legacy
+AppIications
+Relational
+Databases
+Planning
+
+=== slide 68 (render page 65) ===
+J2EE Technologica 丨 Speci ficat ions
+We b Client
+AppIication Server
+Servlet 2
+EJBs
+Servlets
+Transactions
+JDBC
+6 J2EE Con nector
+XML
+JNDI
+J MS
+10 CORBA
+11 。 ECPerf
+J2EE AppI
+performance
+Testing/Tuning
+1 EJB Server
+Sessbn
+Message
+Driven EJB
+RMLIIOP
+Tier 3
+DB2
+C ℃ S
+Encina
+MQSeries
+IMS
+SAP
+COR3A
+4GL
+Domlno
+PeopleSOft
+JD Edwards
+Orac;e ERP
+Web SeIVi
+PdItner
+CO RBA Client
+
+=== slide 69 (render page 66) ===
+APPlet contalner
+Applet
+J2SE
+Appl ℃ atlOn Cllent
+ApplicatIon
+Web Container
+《 Momt
+。 JMX
+EJB Contalner
+•SSL
+· HTTP “
+RPC
+JAF
+SAA.I
+Mgmt
+.JMX
+Jav
+Mail
+.IAF
+JAX-
+J2SF
+Momt
+JMX
+New ln J2EE 1 ． 4
+S@卩曹e
+Database
+
+=== slide 70 (render page 67) ===
+VRMI/IIOP （ Remote Method lnvocation/lnternet lnter-ORB ProtocoI 互联网内部对象请求代理协议 ）
+VJTA/JTS （ 」 ava Transaction Architecture, 」 ava 务构架 / 」 ava Transaction Service ， 」 ava 务月反务 ）
+VJNDI (Java Name and D i re ctO ry 丨 nterface ）
+/ )( M L (ExtensibIe Markup Language)
+7Ji
+WebG 器
+（ E 〕 B 容器 ）
+实体 E 《
+会 E ． 旧
+
+=== slide 71 (render page 68) ===
+Web 浏览器
+〕 2EE 应用服务器
+表示层
+〕 SP
+Servlet
+〕 彐 V 彐巳 ean
+业务逻辑层
+实体 EJB
+会话曰 8
+消息驱动 B an
+业信息系纟
+数据库
+ERP
+他遗留系纟
+
+=== slide 72 (render page 69) ===
+lnternet
+Bwer
+XML/Hh
+Suppller
+eMarket
+CO 耐 ner
+Wombat.com
+Co 耐 5
+「 i ne 「
+J2EE based
+B2 B server
+ERP System
+Mai 耐 「 彐 me TP
+Sy•åem
+
+=== slide 73 (render page 70) ===
+
+
+=== slide 74 (render page 71) ===
+
+
+=== slide 75 (render page 72) ===
+Xml Web
+.Net
+WSE MSMQ WCF
+Service Remoting
+与 .NetiM
+安全可靠
+清息队列
+WCF 的作用
+懟 WCF 使应用程序功能成为一个通过网络可以访
+问的服务 。
+用户通过网络直接使用
+WCF 服务
+有线或无线网络
+计算机上的应用程序向
+外界提供 WCF 服务
+
+=== slide 76 (render page 73) ===
+您的汩力 ． 我们的动力
+微软 《 中国 } 有公司
+什么是 WCF?
+Windows Communication Foundation
+Microsoft@ .NET F ra m ework v3 ． 0 的组成部多
+_ Windows Vista@ 扌巢作系 3C 和 Windows Server@ 2008 扌作系
+统的一部分
+_ Windows@ XP Service Pack 2 (SP2) 与 Windows Server@
+2003 也支持
+1 Windows@ Presentation
+Foundation (WPF)
+2 Windowsa Workf10vv
+Foundation (WF)
+3 Windows@ CardSpaceTM
+WPFI
+、V《n山 〕 ws Vista
+CardSpacea
+Frame•.•. ℃ rk 2 0
+WindOWS Server WindOWS Server
+Windows XP SP2
+2003
+2D08
+
+=== slide 77 (render page 74) ===
+
+
+=== slide 78 (render page 75) ===
+客户层
+服务层
+数据访问层
+Agency Management System
+Ce1tificate
+lssuance
+Ce1t1ficate
+Data Access
+General
+Ledger
+CRM
+您的潜力 ． 我们的动力
+微软 《 中国 ） 有公司
+Re 凶山
+Reportlng
+
+=== slide 79 (render page 76) ===
+Clien
+Proxy
+ndpoint
+客户进程
+软还中国 》 有公司
+Serv ℃ e
+Endpoint
+Service 1
+主机进程
+
+=== slide 80 (render page 77) ===
+服务端点 (EndPoint)
+FauIt
+Service
+Data
+
+=== slide 82 (render page 78) ===
+刁 \ 纟吉
+》 EnterpriseCloudService 、 EducationCloudService 、 HeaIthcareCloudService 、 GovermentCIoudService
+。 」 2EE 框架 ： 」 2EE 架构 、 多层模型 、 技术体系 （ 服务器端和客户端 ） 、 」 2EE 标准服务
+
+=== slide 83 (render page 79) ===
+· 访 IÅJUML 呈 w3cschool 网站 htt s ： www.w3csch001.cn uml tutorial uml tutorial-
+日识 、 子习 。
+到继续学习 」 AVA 编程
+VJava 学习网站 "htt s://www.runoob.com/java/pva-tutorial.html"o 按照网页中的教程完成 」 ava 开
+发环境的配置和础语法的学习 。
+呈 htt S ： www.w3school.com/cn
+的程学习彡考
+官网 ： https://dblab.xmu.edu/cn/post/ai-programming-agent/
+
+=== slide 84 (render page 80) ===
+丿司题与石开讠寸

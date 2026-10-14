@@ -1,0 +1,14 @@
+• 课堂讲授：每周2学时，10单元*2 = 20学时
+    ü Lectures [2  hours per week  10 units*2 hours = 20 hours]
+• 实验：5次 * 2学时 = 10学时
+    ü Labs [5 labs * 2 hours = 10 hours]:
+    ü 每2-3章安排有1次实验训练Each 2-3 chapter of the course has one course’s lab session.
+• 案例综合研究设计与总结：2 * 1学时 = 2学时
+    ü Case study & review report [2 * 1 hours = 2 hours]:
+• 团队设计和实施项目Team’s Programming Project:
+    ü 每个任务组在机器上完成设计和编程作业 There are design and programming assignments that require tasks
+      to be done at a computer for each Team
+• 建立微信群“2026云服务工程课程群”，日常研讨交流
+• 应急：线上/线下授课结合，
+    ü 线上：日新学堂/学习通
+    ü 腾讯会议室：《云服务工程》线上教室，#腾讯会议：xxxxxx

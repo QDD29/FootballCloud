@@ -1,0 +1,32 @@
+{
+  "phase": "checked",
+  "batchId": "batch-qa-restart-9890df7c-0070-4d1f-a00e-1b929f7ceec0",
+  "dataVersion": "real-qa-restart-9890df7c-0070-4d1f-a00e-1b929f7ceec0",
+  "originalReleaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232",
+  "checks": [
+    {
+      "name": "isolated_qa_row_inserted",
+      "pass": true
+    },
+    {
+      "name": "interrupted_marked_failed",
+      "pass": true
+    },
+    {
+      "name": "recovery_message",
+      "pass": true
+    },
+    {
+      "name": "recovery_finished_and_versioned",
+      "pass": true
+    },
+    {
+      "name": "active_release_unchanged",
+      "pass": true
+    },
+    {
+      "name": "unpublished_version_rejected",
+      "pass": true
+    }
+  ]
+}

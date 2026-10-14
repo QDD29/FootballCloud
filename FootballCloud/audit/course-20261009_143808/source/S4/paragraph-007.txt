@@ -1,0 +1,35 @@
+AI辅助编程工具链
+层次
+示例
+编辑器
+VS Code
+AI编程插件
+Cline
+模型运行服务
+Ollama、ModelScope
+模型
+千问、DeepSeek
+原项目部署工具
+MyEclipse、Tomcat、WildFly
+
+MyEclipse
+
+负责原项目构建和部署
+
+VS Code＋Cline
+
+负责AI对话、代码修改和差异审查
+
+Ollama本地模型
+千问/DeepSeek
+
+无平台调用额度
+
+ModelScope免费API
+千问/DeepSeek
+
+每人独立免费额度
+
+Git基线、差异、回滚和实验证据
+二选一
+NOTES:

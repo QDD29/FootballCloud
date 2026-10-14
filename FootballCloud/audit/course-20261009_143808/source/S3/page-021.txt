@@ -1,0 +1,14 @@
+•领域云服务体系结构及设计
+   ü IaaS 层体系结构分析、设计、以及设计模式
+
+   ü PaaS 层体系结构分析、设计、以及设计模式
+   •E-Organization E组织管理服务模型
+   •E-BusinessLine E企业管理服务模型                      ü SaaS 层体系结构分析、设计、以及设计模式
+      -- 研发业务线R&D BusinessLine                    •云工程Cloud Project
+      -- 生产业务线Manufacting BusinessLine            •云服务环境工厂模式
+      -- 营销业务线Marketing BusinessLine                Cloud Service Environment Factory Pattern
+      -- ....                                     •抽象云服务环境模式
+   •E-Product/Service E产品/服务管理服务模型                  Abstract Cloud Service Environment Pattern
+   •Multi-Tenant多租户管理服务与模型                        •门户模式Portal Pattern
+   •Multi-Organization 多组织管理服务模型                  •门户构建者模式Portal Builder Pattern
+                                                  •用户门户外观设计模式User Portal Facade Pattern

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "mapping-boundary-http-v1",
+  "checkedAt": "2026-09-25T10:06:06.148554+00:00",
+  "apiBase": "http://127.0.0.1:8098/football-portal/api/v1",
+  "database": "football_cloud_acceptance_20260925",
+  "checks": [
+    {
+      "name": "anonymous_uses_active_published_mapping",
+      "pass": true,
+      "httpStatus": 200,
+      "errorCode": null
+    },
+    {
+      "name": "anonymous_historical_release_readable",
+      "pass": true,
+      "httpStatus": 200,
+      "errorCode": null
+    },
+    {
+      "name": "anonymous_draft_mappingVersion_rejected",
+      "pass": true,
+      "httpStatus": 422,
+      "errorCode": "DATASET_INVALID"
+    },
+    {
+      "name": "anonymous_draft_identityMappingVersion_rejected",
+      "pass": true,
+      "httpStatus": 422,
+      "errorCode": "DATASET_INVALID"
+    },
+    {
+      "name": "anonymous_game_status_draft_rejected",
+      "pass": true,
+      "httpStatus": 422,
+      "errorCode": "DATASET_INVALID"
+    },
+    {
+      "name": "conflicting_aliases_rejected",
+      "pass": true,
+      "httpStatus": 400,
+      "errorCode": "INVALID_INPUT"
+    },
+    {
+      "name": "maintainer_draft_preview_allowed",
+      "pass": true,
+      "httpStatus": 200,
+      "errorCode": null
+    },
+    {
+      "name": "scenario_creation_rejects_draft_even_for_admin",
+      "pass": true,
+      "httpStatus": 422,
+      "errorCode": "DATASET_INVALID"
+    },
+    {
+      "name": "active_release_unchanged",
+      "pass": true,
+      "releaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232"
+    }
+  ],
+  "command": "python tools/verify_mapping_boundary.py --base-url http://127.0.0.1:8098/football-portal/api/v1",
+  "activeReleaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232",
+  "historicalReleaseId": "release-33a125b6-a7f8-4166-894f-6810cbcda11e",
+  "draftProbeVersion": "qa-boundary-890422c938fb423b8370ec9ae94059dd",
+  "exitCode": 0
+}

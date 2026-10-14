@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Aaron Bott",
+    "profile_url": "https://www.nottinghamforest.co.uk/teams/b-team/aaron-bott",
+    "published_src": "https://images.gc.nffcservices.co.uk/fit-in/2400x1350/6c4c67c0-a851-11f1-8735-f5659f329ad4.webp",
+    "download_src": "https://images.gc.nffcservices.co.uk/fit-in/2400x1350/6c4c67c0-a851-11f1-8735-f5659f329ad4.webp",
+    "identity_evidence": "CUA browser official Forest /teams tab B TEAM explicitly names Aaron Bott with same img alt and profile link /teams/b-team/aaron-bott; exact published image UUID bound to that named card."
+  },
+  {
+    "name": "Luis Eduardo Soares da Silva",
+    "profile_url": "https://www.nottinghamforest.co.uk/teams",
+    "published_src": "https://images.gc.nffcservices.co.uk/fit-in/160x160/4aba0320-ca34-11f0-9cb3-b1dad19c38c6.png",
+    "download_src": "https://images.gc.nffcservices.co.uk/fit-in/2400x2400/4aba0320-ca34-11f0-9cb3-b1dad19c38c6.png",
+    "identity_evidence": "CUA browser official Forest /teams mens Loaned Out explicitly names Cuiabano Defender loaned Vasco de Gama until31/12/2026; image next to name same UUID. Full-name alias Luis Eduardo Soares da Silva verified CBF source613238 and Botafogo signing announcement, stable REAL PL560441 separately retained."
+  },
+  {
+    "name": "Archie Whitehall",
+    "profile_url": "https://www.nottinghamforest.co.uk/teams/b-team/archie-whitehall",
+    "published_src": "https://images.gc.nffcservices.co.uk/fit-in/2400x1350/19393ba0-a84f-11f1-8735-f5659f329ad4.webp",
+    "download_src": "https://images.gc.nffcservices.co.uk/fit-in/2400x1350/19393ba0-a84f-11f1-8735-f5659f329ad4.webp",
+    "identity_evidence": "CUA browser official Forest /teams tab B TEAM explicitly names Archie Whitehall with same img alt and profile link /teams/b-team/archie-whitehall; exact published image UUID bound to that named card."
+  },
+  {
+    "name": "Keehan Willows",
+    "profile_url": "https://www.nottinghamforest.co.uk/teams/b-team/keehan-willows",
+    "published_src": "https://images.gc.nffcservices.co.uk/fit-in/2400x1350/f1686e90-a84c-11f1-8735-f5659f329ad4.webp",
+    "download_src": "https://images.gc.nffcservices.co.uk/fit-in/2400x1350/f1686e90-a84c-11f1-8735-f5659f329ad4.webp",
+    "identity_evidence": "CUA browser official Forest /teams tab B TEAM explicitly names Keehan Willows with same img alt and profile link /teams/b-team/keehan-willows; exact published image UUID bound to that named card."
+  },
+  {
+    "name": "Jimmy Sinclair",
+    "page_url": "https://www.nottinghamforest.co.uk/teams",
+    "selected_tab": "Tab B TEAM",
+    "profile_url": "https://www.nottinghamforest.co.uk/teams/b-team/jimmy-sinclair",
+    "img_alt": "Jimmy Sinclair",
+    "published_src": "https://images.gc.nffcservices.co.uk/fit-in/2400x1350/73100af0-a84f-11f1-8735-f5659f329ad4.webp",
+    "method": "CUA browser DOM named card and img attributes actually read"
+  },
+  {
+    "name": "Lamin Sillah",
+    "page_url": "https://www.nottinghamforest.co.uk/teams",
+    "selected_tab": "Tab B TEAM",
+    "section": "Loaned Out",
+    "position": "Forward",
+    "loan_club": "Gillingham",
+    "loan_until": "30/06/2027",
+    "published_src": "https://images.gc.nffcservices.co.uk/fit-in/160x160/be1db690-768d-11f0-b6cf-2ddef2f871f1.jpg",
+    "method": "CUA DOM names Lamin Sillah next to image; direct readonly img parent text LaminSillahForward"
+  }
+]

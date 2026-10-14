@@ -1,0 +1,14 @@
+n学习的方法 (How to get the goals? )
+nCDIO工程教育模式：
+•C：构思Conceive，产品的概念和思想 (Product Concept  and Market Screening)
+   ü 服务计算如何改变世界
+   ü 服务计算解决人类面临的挑战性问题
+   ü IP 和软件著作权
+•D：设计Design，学会面向对象的软件体系结构分析和设计思维方法 (Think)
+   ü Think in service objects, think in service components
+   ü 人类智慧的可计算模式设计：业务实体，业务过程、算法
+•I：实现Implement，实践、实践、再实践 (and Practice)
+   ü Do as many coding as possible and make them running
+   ü 在知识不完备、开发式环境进行开发的实施
+•O：运作Operate，创新和知识的再发现 (Ask questions)
+   ü Write down the questions on a piece of paper and hand it in

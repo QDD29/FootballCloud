@@ -1,0 +1,12 @@
+0
+软 件 架 构 建 模 核 心 技 术 基 础
+CO re TechnicaI Foundation for ModeIing Of SA
+到 企 业 架 构 (Enterpri se Architecture) 设 计 标 准
+绩 效 参 考 模 型 performance Reference ModeI
+）也 务 参 考 模 型 Business Reference ModeI
+组 亻 牛 / 月 艮 务 参 考 模 型 Component/Service Reference ModeI
+技 术 参 考 模 型 Technical Reference ModeI
+数 据 / 信 息 参 考 模 型 Data/Information Reference ModeI
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY

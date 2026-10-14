@@ -1,0 +1,33 @@
+SCA 设 计 域 ： 业 务 服 务 案 例
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+到 设 计 方 法 概 述
+Compose
+C t tO 山 '
+Check
+咖 曲 塒
+BO travel
+C № 醵 availability
+Manage travel
+Manage
+customers
+Transact
+尹 nt
+CCT
+厢 t
+(INT)
+引 创 n Tours
+Planning
+a agency
+(TRA)
+rurchasing
+(PUR)
+Call Center
+(CCE)
+Booking
+ment
+3ervice
+()R 坳

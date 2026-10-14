@@ -1,0 +1,56 @@
+软 件 建 模 流 程
+。 软 件 建 模 基 本 步 骤
+/ 分 析 思 考 兮 框 架 设 计 9 概 要 设 计 （ 信
+息 组 织 ） 9 详 细 设 计 兮 集 成 验 证 兮 原
+型 构 造 与 测 试 兮 评 估 与 改 进
+知 环 经 狲 阿 懸
+等 入
+CS
+0 UML??
+到 00 / UML 建 模 流 程
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+/ 客 户 描 述 需 求 ， 分 析 人 员 从 用 户 描 述 中 获 取 用 例 。
+/ 分 析 人 员 从 用 例 图 中 得 出 概 念 模 型 ， 并 分 析 出 活 动
+图 、 顺 序 图 、 状 态 图
+/ 设 计 人 员 从 顺 序 图 中 设 计 出 类 图 ， 以 及 边 界 。
+有 效 性 验 证
+原 爳 构 和
+孓 的 步 辑
+相 互 交 流
+在 具 里 将 获
+取 的 信 息 粗 织 ，
+产 生 图
+更 多 考 图 的
+细 节 ， 将 图 0
+得 仔 细
+将 或 与
+- 目 中 其 他 图
+型 集 荪 确 保 他 们
+之 阖 的 一 致 性
+构 透 原 型
+并 茁 试
+评 估 结 如 果
+不 符 合 要 求 ， 返
+回 修 改
+/ 程 序 人 员 编 程 实 现 。
+0 OA
+分 析
+一 兮 00D
+类 玺
+一 兮 00P
+活 动 图
+通 过 客 户 的 需 苗 述 用 例 （ 名 词 法
+1 .Use-Case Diagram
+2 ， sequence diagram
+3 ， Collaboration/
+Communication diagram
+边 界 一 “ 现
+图
+业 务 瀟 呈
+状 态 图
+4 ℃ lass Diagram 7.Delpoyment Diagram
+5 .Package Diagram
+6.State Diagrams
+* 图 片 引 自 互 联 网

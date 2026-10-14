@@ -1,0 +1,1014 @@
+{
+  "schema_version": 1,
+  "agent": "B",
+  "report": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\B_SOURCE_AUDIT.md",
+  "model_settings": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "source": "parent assignment; no independent runtime introspection"
+  },
+  "root": "D:\\云服务工程项目\\FootballCloud",
+  "generated_at": "2026-10-09T18:02:45.844606+08:00",
+  "classification_semantics": "Recommendations for parent A/B/C/D/E/F course matrix; originals and current runtime determine final grades. B=functional/implementation partial; D=not demonstrated in stated runtime scope; A=verified within stated boundary.",
+  "excluded": "Actual experiment reports and PowerDesigner native model content; never read or evaluated.",
+  "findings": [
+    {
+      "id": "B-F01",
+      "title": "已有 MEMBER 的前端添加/恢复请求缺 expectedVersion",
+      "kind": "confirmed_functional_defect",
+      "proposed_course_classification": "B",
+      "requirements": [],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\webapp\\assets\\personal.js",
+          "line_start": 352,
+          "line_end": 356,
+          "claim": "POST member body lacks expectedVersion",
+          "quoted_lines": [
+            "  els.memberForm.addEventListener('submit', async event => {",
+            "    event.preventDefault(); const fields = new FormData(els.memberForm);",
+            "    try { await app.request(`/workspaces/${encodeURIComponent(fields.get('workspaceId'))}/members`, { method: 'POST', body: JSON.stringify({ userId: String(fields.get('userId')).trim(), active: true }) }); $('#member-status').textContent = '工作空间成员权限已更新。'; await app.refreshSession(); }",
+            "    catch (error) { $('#member-status').textContent = app.failureMessage(error); }",
+            "  });"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\identity\\IdentityServiceBean.java",
+          "line_start": 20,
+          "line_end": 20,
+          "claim": "Existing non-OWNER membership update invokes Requests.version",
+          "quoted_lines": [
+            "  if(r.path.startsWith(\"/workspaces/\")&&r.path.endsWith(\"/members\")){Requests.method(r,\"POST\");String ws=r.path.split(\"/\")[2];requireWorkspaceOwner(actor,ws);String uid=Requests.text(b,\"userId\");if(repo.find(uid)==null)throw new DomainException(\"NOT_FOUND\",\"用户不存在\");WorkspaceMember m=repo.member(ws,uid);if(m==null){m=new WorkspaceMember();m.id=ws+\"|\"+uid;m.workspaceId=ws;m.userId=uid;m.role=\"MEMBER\";repo.save(m);}else if(!m.role.equals(\"OWNER\")){if(Requests.version(b)!=m.version)throw new DomainException(\"VERSION_CONFLICT\",\"成员版本变化\");m.active=b.path(\"active\").asBoolean(true);}repo.audit(actor.id,\"WORKSPACE_MEMBER\",m.id,r.requestId);return Json.ok(r,m);}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\support\\Requests.java",
+          "line_start": 6,
+          "line_end": 6,
+          "claim": "Missing version raises INVALID_INPUT",
+          "quoted_lines": [
+            " public static long version(JsonNode n){if(!n.has(\"expectedVersion\")||!n.get(\"expectedVersion\").canConvertToLong())throw new DomainException(\"INVALID_INPUT\",\"expectedVersion必填\");return n.get(\"expectedVersion\").asLong();}"
+          ]
+        }
+      ],
+      "verified_scope": "Unchanged compiled business method with MemoryIdentity; inactive existing MEMBER version 3 rejects frontend payload; version=3 control returns 200 active=true.",
+      "verification_limits": "No production write, HTTP/session/CSRF/UI runtime or EJB/JPA container exercise; first-time member insertion is unaffected. expectedVersion is a project contract, not a separate teacher-prescribed field.",
+      "minimum_remediation": "Expose authorized member/version read DTO; frontend send actual version for update/reactivation; define same-state idempotent semantics. Validate new/repeated/inactive/stale/unauthorized in isolation.",
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\WorkspaceMemberContractProbe.java",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\run_contract_probe.ps1",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\contract-probe.log"
+      ]
+    },
+    {
+      "id": "B-F10",
+      "title": "CloudServiceFactory 实际执行，但课程 Cloud/produce 抽象缺失",
+      "kind": "partial_course_pattern",
+      "proposed_course_classification": "B",
+      "requirements": [
+        "REQ-PATTERN-001",
+        "REQ-PATTERN-003",
+        "REQ-PATTERN-004",
+        "REQ-PATTERN-005"
+      ],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\java\\cloud\\football\\portal\\ApiServlet.java",
+          "line_start": 6,
+          "line_end": 7,
+          "claim": "Factory initialized",
+          "quoted_lines": [
+            " private final ObjectMapper json=new ObjectMapper();private CloudServiceFactory factory;",
+            " @Override public void init(){factory=new CloudServiceFactory();}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\java\\cloud\\football\\portal\\ApiServlet.java",
+          "line_start": 14,
+          "line_end": 15,
+          "claim": "Factory used by navigation and normal remote requests",
+          "quoted_lines": [
+            "  if(path.equals(\"/navigation\")){ApiRequest me=new ApiRequest();me.method=\"GET\";me.path=\"/me\";me.requestId=requestId;me.sessionToken=r.sessionToken;ApiResponse info=factory.service().execute(me);JsonNode user=json.readTree(info.json).path(\"data\");ObjectNode envelope=json.createObjectNode();envelope.set(\"data\",json.valueToTree(factory.navigation(info.status==200,user.path(\"role\").asText().equals(\"ADMIN\")||user.path(\"role\").asText().equals(\"MAINTAINER\"),user.path(\"role\").asText().equals(\"ADMIN\"))));out.getWriter().write(envelope.toString());return;}",
+            "  ApiResponse response=factory.service().execute(r);JsonNode envelope=json.readTree(response.json);"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\java\\cloud\\football\\portal\\CloudServiceFactory.java",
+          "line_start": 3,
+          "line_end": 10,
+          "claim": "JNDI proxy cache and role menus, not Cloud context domain production",
+          "quoted_lines": [
+            "/** Adapter boundary for the course's factory pattern. No teacher source was available. */",
+            "public final class CloudServiceFactory {",
+            " private final Properties configuration=new Properties();private volatile FootballRemote remote;",
+            " public CloudServiceFactory(){String path=System.getProperty(\"football.client.config\");if(path==null)throw new IllegalStateException(\"Portal client configuration required\");try(InputStream in=Files.newInputStream(Paths.get(path))){configuration.load(in);}catch(IOException e){throw new IllegalStateException(\"Cannot load portal client configuration\",e);}}",
+            " public synchronized FootballRemote service() throws NamingException {if(remote==null){Properties env=new Properties();env.put(Context.INITIAL_CONTEXT_FACTORY,\"org.jboss.naming.remote.client.InitialContextFactory\");env.put(Context.PROVIDER_URL,configuration.getProperty(\"provider.url\",\"http-remoting://127.0.0.1:8080\"));env.put(Context.SECURITY_PRINCIPAL,configuration.getProperty(\"username\"));env.put(Context.SECURITY_CREDENTIALS,configuration.getProperty(\"password\"));env.put(\"jboss.naming.client.ejb.context\",true);env.put(\"jboss.naming.client.connect.options.org.xnio.Options.SASL_POLICY_NOANONYMOUS\",\"true\");env.put(\"jboss.naming.client.connect.options.org.xnio.Options.SASL_POLICY_NOPLAINTEXT\",\"false\");env.put(\"remote.connectionprovider.create.options.org.xnio.Options.SSL_ENABLED\",\"false\");remote=(FootballRemote)new InitialContext(env).lookup(\"football-paas/football-services/FootballFacade!cloud.football.contracts.FootballRemote\");}return remote;}",
+            " public void invalidate(){remote=null;}",
+            " public String uploadDirectory(){return configuration.getProperty(\"uploads\");}",
+            " public List<Map<String,String>> navigation(boolean signedIn,boolean maintainer,boolean administrator){List<Map<String,String>> items=new ArrayList<Map<String,String>>();add(items,\"real\",\"英超赛事\",\"REAL\");add(items,\"game\",\"FC 26 能力中心\",\"GAME\");if(signedIn){add(items,\"personal\",\"我的空间\",\"PERSONAL\");add(items,\"simulation\",\"模拟转会\",\"SIMULATION\");}if(maintainer)add(items,\"admin\",\"数据管理\",\"PLATFORM\");if(administrator)add(items,\"users\",\"账号管理\",\"PLATFORM\");return items;}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-contracts\\src\\main\\java\\cloud\\football\\contracts\\FootballRemote.java",
+          "line_start": 3,
+          "line_end": 3,
+          "claim": "Single generic execute interface",
+          "quoted_lines": [
+            "@Remote public interface FootballRemote { ApiResponse execute(ApiRequest request); }"
+          ]
+        }
+      ],
+      "verified_scope": "Eight production source trees scanned: no Cloud/ICloudService type or produce method; same-name factory is real service locator used in portal.",
+      "verification_limits": "S1 p9 experiment 3 expressly requires factory usage; S4 s41 exact context/produce mechanism is course pattern evidence. A must determine mandatory depth and alternative forms. Four illustrated teacher business domains are not all mandatory for football.",
+      "minimum_remediation": "Document football Cloud context and service selection responsibilities; implement or explicitly justify equivalent typed abstraction while keeping factory in actual request chain.",
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\static-results.json",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\source-numbered.txt"
+      ]
+    },
+    {
+      "id": "B-F03",
+      "title": "PortalBuilder/UserFacade 门户组合未实现，导航端点未被前端使用",
+      "kind": "partial_course_pattern",
+      "proposed_course_classification": "B",
+      "requirements": [
+        "REQ-PATTERN-002",
+        "REQ-PATTERN-006"
+      ],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\java\\cloud\\football\\portal\\CloudServiceFactory.java",
+          "line_start": 10,
+          "line_end": 11,
+          "claim": "Hard-coded navigation construction",
+          "quoted_lines": [
+            " public List<Map<String,String>> navigation(boolean signedIn,boolean maintainer,boolean administrator){List<Map<String,String>> items=new ArrayList<Map<String,String>>();add(items,\"real\",\"英超赛事\",\"REAL\");add(items,\"game\",\"FC 26 能力中心\",\"GAME\");if(signedIn){add(items,\"personal\",\"我的空间\",\"PERSONAL\");add(items,\"simulation\",\"模拟转会\",\"SIMULATION\");}if(maintainer)add(items,\"admin\",\"数据管理\",\"PLATFORM\");if(administrator)add(items,\"users\",\"账号管理\",\"PLATFORM\");return items;}",
+            " private void add(List<Map<String,String>> list,String id,String title,String context){Map<String,String> item=new LinkedHashMap<String,String>();item.put(\"id\",id);item.put(\"title\",title);item.put(\"context\",context);list.add(item);}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\java\\cloud\\football\\portal\\ApiServlet.java",
+          "line_start": 14,
+          "line_end": 14,
+          "claim": "Local /navigation branch",
+          "quoted_lines": [
+            "  if(path.equals(\"/navigation\")){ApiRequest me=new ApiRequest();me.method=\"GET\";me.path=\"/me\";me.requestId=requestId;me.sessionToken=r.sessionToken;ApiResponse info=factory.service().execute(me);JsonNode user=json.readTree(info.json).path(\"data\");ObjectNode envelope=json.createObjectNode();envelope.set(\"data\",json.valueToTree(factory.navigation(info.status==200,user.path(\"role\").asText().equals(\"ADMIN\")||user.path(\"role\").asText().equals(\"MAINTAINER\"),user.path(\"role\").asText().equals(\"ADMIN\"))));out.getWriter().write(envelope.toString());return;}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\webapp\\index.html",
+          "line_start": 30,
+          "line_end": 44,
+          "claim": "Hard-coded visible navigation",
+          "quoted_lines": [
+            "      <nav class=\"main-nav\" aria-label=\"足球数据\">",
+            "        <a href=\"#home\" data-view-target=\"real\" data-real-tab=\"home\" data-nav=\"home\">概览</a>",
+            "        <a href=\"#schedule\" data-view-target=\"real\" data-real-tab=\"matches\" data-nav=\"schedule\">比赛</a>",
+            "        <a href=\"#teams\" data-view-target=\"real\" data-real-tab=\"teams\" data-nav=\"teams\">球队</a>",
+            "        <a href=\"#players\" data-view-target=\"real\" data-real-tab=\"players\" data-nav=\"players\">球员</a>",
+            "        <a href=\"#leaderboards\" data-view-target=\"real\" data-real-tab=\"leaderboards\" data-nav=\"leaderboards\">榜单</a>",
+            "        <a href=\"#game\" data-view-target=\"game\" data-nav=\"game\">能力</a>",
+            "      </nav>",
+            "      <div class=\"header-actions\">",
+            "        <a href=\"#market\" data-view-target=\"simulation\" data-nav=\"market\" class=\"market-link\"><span aria-hidden=\"true\">↗</span> 模拟市场</a>",
+            "        <a href=\"#workspace\" data-view-target=\"personal\" data-nav=\"workspace\" class=\"workspace-link\">我的空间</a>",
+            "        <button class=\"user-chip\" type=\"button\" title=\"账户状态\"><span class=\"user-avatar\" aria-hidden=\"true\">FC</span><span id=\"user-label\">访客</span><span class=\"chevron\" aria-hidden=\"true\">⌄</span></button>",
+            "        <button id=\"logout-button\" class=\"quiet-button\" type=\"button\" hidden>退出</button>",
+            "      </div>",
+            "    </header>"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\webapp\\assets\\app.js",
+          "line_start": 928,
+          "line_end": 931,
+          "claim": "Role-based hiding",
+          "quoted_lines": [
+            "      const role = user && user.role;",
+            "      const maintainer = role === 'ADMIN' || role === 'MAINTAINER';",
+            "      $('[data-nav=\"admin\"]').hidden = !maintainer;",
+            "      $('[data-nav=\"users\"]').hidden = role !== 'ADMIN';"
+          ]
+        }
+      ],
+      "verified_scope": "No PortalBuilder/UserFacade production type; no frontend /navigation consumer; page has visual components but no proven course builder/facade assembly.",
+      "verification_limits": "Does not assert exact class names are compulsory: S3 p21-22/S4 s47-49 behavior equivalence must be evaluated from originals. Identity service/user profile alone is not builder proof.",
+      "minimum_remediation": "Make a real user/workspace portal context and component assembly path, or demonstrate an equivalent implemented architecture against each course behavior.",
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\static-results.json",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\ARCHITECTURE_CANDIDATES.md"
+      ]
+    },
+    {
+      "id": "B-F04",
+      "title": "工作区成员/模拟范围隔离存在，完整组织业务线模型缺失",
+      "kind": "partial_architecture",
+      "proposed_course_classification": "B",
+      "requirements": [
+        "REQ-ARCH-005",
+        "REQ-ARCH-006"
+      ],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\identity\\IdentityServiceBean.java",
+          "line_start": 7,
+          "line_end": 11,
+          "claim": "Active membership, owner checks, personal workspace creation",
+          "quoted_lines": [
+            " public void requireWorkspace(Actor a,String workspace){Requests.authenticated(a);WorkspaceMember m=repo.member(workspace,a.id);if(m==null||!m.active)throw new DomainException(\"FORBIDDEN\",\"无此空间权限\");}",
+            " public void requireWorkspaceOwner(Actor a,String workspace){requireWorkspace(a,workspace);if(!\"OWNER\".equals(repo.member(workspace,a.id).role))throw new DomainException(\"FORBIDDEN\",\"需要空间所有者权限\");}",
+            " public void bootstrap(String password){if(repo.count()!=0)return;create(\"admin\",password,\"ADMIN\",false);}",
+            " private UserAccount create(String name,String password,String role,boolean mustChange){if(!name.matches(\"[A-Za-z0-9_.-]{3,64}\"))throw new DomainException(\"INVALID_INPUT\",\"账号须为3至64位字母、数字或_.-\");if(repo.byName(name)!=null)throw new DomainException(\"VERSION_CONFLICT\",\"账号已存在\");if(!Arrays.asList(\"ADMIN\",\"MAINTAINER\",\"USER\").contains(role))throw new DomainException(\"INVALID_INPUT\",\"无效角色\");UserAccount u=new UserAccount();u.id=\"usr-\"+UUID.randomUUID();u.username=name;u.passwordHash=Passwords.hash(password);u.role=role;u.mustChangePassword=mustChange;repo.save(u);WorkspaceMember m=new WorkspaceMember();m.workspaceId=\"ws-\"+u.id;m.userId=u.id;m.id=m.workspaceId+\"|\"+u.id;m.role=\"OWNER\";repo.save(m);return u;}",
+            " private Map<String,Object> view(UserAccount u){return Json.map(\"id\",u.id,\"username\",u.username,\"role\",u.role,\"active\",u.active,\"mustChangePassword\",u.mustChangePassword,\"version\",u.version,\"workspaceId\",\"ws-\"+u.id);}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\src\\main\\java\\cloud\\football\\persistence\\identity\\WorkspaceMember.java",
+          "line_start": 3,
+          "line_end": 8,
+          "claim": "String workspace membership with version",
+          "quoted_lines": [
+            "@Entity @Table(name=\"usr_workspace_member\") public class WorkspaceMember {",
+            " @Id @Column(length=180) public String id;",
+            " @Column(nullable=false,length=80) public String workspaceId;",
+            " @Column(nullable=false,length=80) public String userId;",
+            " @Column(nullable=false,length=20) public String role;",
+            " public boolean active=true; @Version public long version;"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\SimulationAccess.java",
+          "line_start": 6,
+          "line_end": 11,
+          "claim": "Workspace/scenario/club/player/manager checks",
+          "quoted_lines": [
+            " public Scenario scenario(String id,Actor a,boolean lock){Requests.authenticated(a);Scenario s=repo.scenario(id,lock);if(s==null)throw new DomainException(\"NOT_FOUND\",\"场景不存在\");identity.requireWorkspace(a,s.workspaceId);return s;}",
+            " public SimulationClub club(Scenario s,String id){SimulationClub c=repo.club(id);if(c==null||!s.id.equals(c.scenarioId))throw new DomainException(\"INVALID_INPUT\",\"球队不属于当前场景\");return c;}",
+            " public SimulationPlayer player(Scenario s,String id){SimulationPlayer p=repo.player(id);if(p==null||!s.id.equals(p.scenarioId))throw new DomainException(\"INVALID_INPUT\",\"球员不属于当前场景\");return p;}",
+            " public void manager(Scenario s,String club,Actor a){club(s,club);ClubManager m=repo.manager(club,a.id);if(m==null||!m.active)throw new DomainException(\"FORBIDDEN\",\"未授权代表此球队操作\");}",
+            " public boolean manages(String club,Actor a){ClubManager m=repo.manager(club,a.id);return m!=null&&m.active;}",
+            " public void owner(Scenario s,Actor a){if(!s.ownerId.equals(a.id))throw new DomainException(\"FORBIDDEN\",\"需要场景所有者权限\");}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\src\\main\\java\\cloud\\football\\persistence\\simulation\\SimulationRepository.java",
+          "line_start": 11,
+          "line_end": 19,
+          "claim": "Scope-filtered queries",
+          "quoted_lines": [
+            " public List<Scenario> scenarios(List<String> workspaces){if(workspaces.isEmpty())return Collections.emptyList();return em.createQuery(\"select s from Scenario s where s.workspaceId in :w order by s.name\",Scenario.class).setParameter(\"w\",workspaces).getResultList();}",
+            " public List<SimulationClub> clubs(String s){return em.createQuery(\"select c from SimulationClub c where c.scenarioId=:s order by c.name\",SimulationClub.class).setParameter(\"s\",s).getResultList();}",
+            " public List<SimulationPlayer> players(String s){return em.createQuery(\"select p from SimulationPlayer p where p.scenarioId=:s order by p.displayName\",SimulationPlayer.class).setParameter(\"s\",s).getResultList();}",
+            " public List<TransferOffer> offers(String s){return em.createQuery(\"select o from TransferOffer o where o.scenarioId=:s order by o.id\",TransferOffer.class).setParameter(\"s\",s).getResultList();}",
+            " public List<Transfer> transfers(String s){return em.createQuery(\"select t from Transfer t where t.scenarioId=:s order by t.completedAt desc\",Transfer.class).setParameter(\"s\",s).getResultList();}",
+            " public List<TransferEvent> events(String s){return em.createQuery(\"select e from TransferEvent e where e.scenarioId=:s order by e.recordedAt\",TransferEvent.class).setParameter(\"s\",s).getResultList();}",
+            " public List<LoanAgreement> loans(String s){return em.createQuery(\"select l from LoanAgreement l where l.scenarioId=:s and l.status='ACTIVE'\",LoanAgreement.class).setParameter(\"s\",s).getResultList();}",
+            " public List<ShortlistEntry> shortlists(String s,String c){return em.createQuery(\"select l from ShortlistEntry l where l.scenarioId=:s and l.actingClub=:c\",ShortlistEntry.class).setParameter(\"s\",s).setParameter(\"c\",c).getResultList();}",
+            " public List<MembershipHistory> history(String s,String p){return em.createQuery(\"select h from MembershipHistory h where h.scenarioId=:s and h.playerId=:p order by h.validFrom\",MembershipHistory.class).setParameter(\"s\",s).setParameter(\"p\",p).getResultList();}"
+          ]
+        }
+      ],
+      "verified_scope": "Production source implements logical workspace isolation, scenario owner and club managers; no Organization/Workspace entity or complete organizational directory/lifecycle/business-line product resource model.",
+      "verification_limits": "Current production cross-tenant write tests not run; no claim of independent database/schema tenants. A should confirm which org semantics apply to chosen football topic.",
+      "minimum_remediation": "Define real organization/workspace lifecycle and resource ownership scope if required; validate cross-workspace reads/writes and member revocation in isolated container/database.",
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\static-results.json"
+      ]
+    },
+    {
+      "id": "B-F05",
+      "title": "远程 EJB/JNDI 与 JPA/JTA 分层及门户实体隔离可追溯",
+      "kind": "implemented_architecture",
+      "proposed_course_classification": "A",
+      "requirements": [
+        "REQ-ARCH-001",
+        "REQ-ARCH-002",
+        "REQ-ARCH-003",
+        "REQ-ARCH-004",
+        "REQ-API-004",
+        "REQ-API-005"
+      ],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\pom.xml",
+          "line_start": 1,
+          "line_end": 1,
+          "claim": "WAR dependencies",
+          "quoted_lines": [
+            "<project xmlns=\"http://maven.apache.org/POM/4.0.0\"><modelVersion>4.0.0</modelVersion><parent><groupId>cloud.football</groupId><artifactId>football-cloud</artifactId><version>1.0.0-SNAPSHOT</version></parent><artifactId>football-portal</artifactId><packaging>war</packaging><dependencies><dependency><groupId>cloud.football</groupId><artifactId>football-contracts</artifactId><version>${project.version}</version></dependency><dependency><groupId>javax</groupId><artifactId>javaee-api</artifactId></dependency><dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency><dependency><groupId>org.wildfly</groupId><artifactId>wildfly-ejb-client-bom</artifactId><version>10.0.0.Final</version><type>pom</type></dependency><dependency><groupId>junit</groupId><artifactId>junit</artifactId></dependency></dependencies><build><finalName>football-portal</finalName></build></project>"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-paas\\pom.xml",
+          "line_start": 1,
+          "line_end": 1,
+          "claim": "Two EJB modules in EAR",
+          "quoted_lines": [
+            "<project xmlns=\"http://maven.apache.org/POM/4.0.0\"><modelVersion>4.0.0</modelVersion><parent><groupId>cloud.football</groupId><artifactId>football-cloud</artifactId><version>1.0.0-SNAPSHOT</version></parent><artifactId>football-paas</artifactId><packaging>ear</packaging><dependencies><dependency><groupId>cloud.football</groupId><artifactId>football-services</artifactId><version>${project.version}</version><type>ejb</type></dependency><dependency><groupId>cloud.football</groupId><artifactId>football-contracts</artifactId><version>${project.version}</version></dependency><dependency><groupId>cloud.football</groupId><artifactId>football-domain</artifactId><version>${project.version}</version></dependency><dependency><groupId>cloud.football</groupId><artifactId>football-ingestion</artifactId><version>${project.version}</version></dependency><dependency><groupId>cloud.football</groupId><artifactId>football-persistence</artifactId><version>${project.version}</version><type>ejb</type></dependency><dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency><dependency><groupId>junit</groupId><artifactId>junit</artifactId></dependency></dependencies><build><finalName>football-paas</finalName><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-ear-plugin</artifactId><configuration><version>7</version><defaultLibBundleDir>lib</defaultLibBundleDir><modules><ejbModule><groupId>cloud.football</groupId><artifactId>football-services</artifactId><bundleFileName>football-services.jar</bundleFileName></ejbModule><ejbModule><groupId>cloud.football</groupId><artifactId>football-persistence</artifactId><bundleFileName>football-persistence.jar</bundleFileName></ejbModule></modules></configuration></plugin></plugins></build></project>"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\java\\cloud\\football\\portal\\CloudServiceFactory.java",
+          "line_start": 7,
+          "line_end": 7,
+          "claim": "Remote naming lookup",
+          "quoted_lines": [
+            " public synchronized FootballRemote service() throws NamingException {if(remote==null){Properties env=new Properties();env.put(Context.INITIAL_CONTEXT_FACTORY,\"org.jboss.naming.remote.client.InitialContextFactory\");env.put(Context.PROVIDER_URL,configuration.getProperty(\"provider.url\",\"http-remoting://127.0.0.1:8080\"));env.put(Context.SECURITY_PRINCIPAL,configuration.getProperty(\"username\"));env.put(Context.SECURITY_CREDENTIALS,configuration.getProperty(\"password\"));env.put(\"jboss.naming.client.ejb.context\",true);env.put(\"jboss.naming.client.connect.options.org.xnio.Options.SASL_POLICY_NOANONYMOUS\",\"true\");env.put(\"jboss.naming.client.connect.options.org.xnio.Options.SASL_POLICY_NOPLAINTEXT\",\"false\");env.put(\"remote.connectionprovider.create.options.org.xnio.Options.SSL_ENABLED\",\"false\");remote=(FootballRemote)new InitialContext(env).lookup(\"football-paas/football-services/FootballFacade!cloud.football.contracts.FootballRemote\");}return remote;}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\FootballFacade.java",
+          "line_start": 4,
+          "line_end": 6,
+          "claim": "Remote stateless EJB dispatch facade",
+          "quoted_lines": [
+            "@Stateless(name=\"FootballFacade\") @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED)",
+            "public class FootballFacade implements FootballRemote {",
+            " @EJB private IdentityServiceBean identity;@EJB private CatalogServiceBean catalog;@EJB private RealServiceBean real;@EJB private GameServiceBean game;@EJB private PersonalServiceBean personal;@EJB private ScenarioServiceBean scenarios;@EJB private TransferServiceBean transfers;@EJB private PublicationServiceBean publication;"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\src\\main\\resources\\META-INF\\persistence.xml",
+          "line_start": 2,
+          "line_end": 2,
+          "claim": "JTA managed datasource and 40 entities",
+          "quoted_lines": [
+            "<persistence xmlns=\"http://xmlns.jcp.org/xml/ns/persistence\" version=\"2.1\"><persistence-unit name=\"FootballPU\" transaction-type=\"JTA\"><jta-data-source>java:/jdbc/FootballDS</jta-data-source><class>cloud.football.persistence.catalog.CatalogEntry</class><class>cloud.football.persistence.catalog.CatalogMembership</class><class>cloud.football.persistence.catalog.CatalogSource</class><class>cloud.football.persistence.game.GameAttributeDefinition</class><class>cloud.football.persistence.game.GameAttributeValue</class><class>cloud.football.persistence.game.GamePlayer</class><class>cloud.football.persistence.game.GamePlayerSnapshot</class><class>cloud.football.persistence.game.GameRosterSnapshot</class><class>cloud.football.persistence.game.GameSnapshot</class><class>cloud.football.persistence.game.GameTeam</class><class>cloud.football.persistence.game.GameTeamSnapshot</class><class>cloud.football.persistence.game.PlayerIdentityMatch</class><class>cloud.football.persistence.identity.AuditEvent</class><class>cloud.football.persistence.identity.UserAccount</class><class>cloud.football.persistence.identity.UserSession</class><class>cloud.football.persistence.identity.WorkspaceMember</class><class>cloud.football.persistence.personal.Favorite</class><class>cloud.football.persistence.personal.LineupPlan</class><class>cloud.football.persistence.provenance.ActiveRelease</class><class>cloud.football.persistence.provenance.ImportBatch</class><class>cloud.football.persistence.provenance.ReleaseManifest</class><class>cloud.football.persistence.provenance.ReleaseReceipt</class><class>cloud.football.persistence.provenance.SourceArtifact</class><class>cloud.football.persistence.provenance.ValidationIssue</class><class>cloud.football.persistence.real.RealMatch</class><class>cloud.football.persistence.real.RealPlayerMatch</class><class>cloud.football.persistence.real.RealPlayerSeason</class><class>cloud.football.persistence.real.RealTeamMatch</class><class>cloud.football.persistence.simulation.ClubManager</class><class>cloud.football.persistence.simulation.CommandReceipt</class><class>cloud.football.persistence.simulation.LoanAgreement</class><class>cloud.football.persistence.simulation.MembershipHistory</class><class>cloud.football.persistence.simulation.Registration</class><class>cloud.football.persistence.simulation.Scenario</class><class>cloud.football.persistence.simulation.ShortlistEntry</class><class>cloud.football.persistence.simulation.SimulationClub</class><class>cloud.football.persistence.simulation.SimulationPlayer</class><class>cloud.football.persistence.simulation.Transfer</class><class>cloud.football.persistence.simulation.TransferEvent</class><class>cloud.football.persistence.simulation.TransferOffer</class><exclude-unlisted-classes>true</exclude-unlisted-classes><validation-mode>NONE</validation-mode><properties><property name=\"hibernate.dialect\" value=\"org.hibernate.dialect.MySQL5InnoDBDialect\"/><property name=\"hibernate.hbm2ddl.auto\" value=\"validate\"/><property name=\"hibernate.jdbc.batch_size\" value=\"100\"/><property name=\"hibernate.order_inserts\" value=\"true\"/><property name=\"hibernate.show_sql\" value=\"false\"/></properties></persistence-unit></persistence>"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\src\\main\\java\\cloud\\football\\persistence\\identity\\IdentityRepository.java",
+          "line_start": 3,
+          "line_end": 4,
+          "claim": "Stateless JPA repository",
+          "quoted_lines": [
+            "@Stateless public class IdentityRepository {",
+            " @PersistenceContext(unitName=\"FootballPU\") private EntityManager em;"
+          ]
+        }
+      ],
+      "verified_scope": "Static module graph acyclic, zero portal persistence/domain/service/JDBC/EntityManager imports; fresh build project classes match deployed WAR/EAR; explicit RealApiIT read passed this round.",
+      "verification_limits": "Grade A recommendation covers layer/remote/data access behaviors evidenced here, not all write transactions, all APIs or multi-machine/cloud platform operation. Current 14 GET server evidence is owned by parent.",
+      "minimum_remediation": null,
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\static-results.json",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\artifact-comparison.json",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\real-it.log",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\real-it-result.json"
+      ]
+    },
+    {
+      "id": "B-F06",
+      "title": "Java8 本轮隔离构建通过，与部署项目 class 全量一致",
+      "kind": "verified_build",
+      "proposed_course_classification": "A",
+      "requirements": [
+        "REQ-STACK-001"
+      ],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\pom.xml",
+          "line_start": 3,
+          "line_end": 4,
+          "claim": "Java8 and eight modules",
+          "quoted_lines": [
+            "<properties><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding><maven.compiler.source>1.8</maven.compiler.source><maven.compiler.target>1.8</maven.compiler.target><jackson.version>2.17.3</jackson.version></properties>",
+            "<modules><module>football-contracts</module><module>football-domain</module><module>football-ingestion</module><module>football-persistence</module><module>football-services</module><module>football-portal</module><module>football-paas</module><module>football-integration-tests</module></modules>"
+          ]
+        }
+      ],
+      "verified_scope": "Temurin 1.8.0_504/Maven 3.9.16 offline verify exit0. WAR all2460/project7 and EAR all1175/project97 class bytes match deployed archives; all project major52. 1416 source inputs unchanged.",
+      "verification_limits": "Whole archives differ in build metadata and should not be described as whole-hash equal. IDE use not verified here. Build is isolated, does not deploy or connect to DB.",
+      "minimum_remediation": null,
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\maven-version.log",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\maven-verify.log",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\build-result.json",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\artifact-comparison.json"
+      ]
+    },
+    {
+      "id": "B-F07",
+      "title": "49 项 verify 包含 1 skip；目录 fixture 原项独立补验通过",
+      "kind": "verification_accounting",
+      "proposed_course_classification": "A",
+      "requirements": [],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\test\\java\\cloud\\football\\service\\catalog\\CatalogImportServiceTest.java",
+          "line_start": 20,
+          "line_end": 25,
+          "claim": "Assume skip if relative catalog fixture absent",
+          "quoted_lines": [
+            "        Path packageRoot=Paths.get(\"data\",\"catalog-supplement-v1\");",
+            "        if(!Files.isRegularFile(packageRoot.resolve(\"manifest.json\")))",
+            "            packageRoot=Paths.get(\"FootballCloud\",\"data\",\"catalog-supplement-v1\");",
+            "        if(!Files.isRegularFile(packageRoot.resolve(\"manifest.json\")))",
+            "            packageRoot=Paths.get(\"..\",\"data\",\"catalog-supplement-v1\");",
+            "        Assume.assumeTrue(\"NOT_RUN: catalog package absent\",Files.isRegularFile(packageRoot.resolve(\"manifest.json\")));"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\pom.xml",
+          "line_start": 12,
+          "line_end": 12,
+          "claim": "Surefire configuration",
+          "quoted_lines": [
+            "<plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version></plugin>"
+          ]
+        }
+      ],
+      "verified_scope": "Default 49 tests = 48 executed+1skipped, zero failures/errors. Isolation originally omitted fixture outside src. Seven fixture inputs copied into owned isolation; direct unchanged method completed with memory repository, no Assume skip.",
+      "verification_limits": "Independent supplement 1pass is not a rewritten Maven verify 49/0skip. Explicit RealApiIT 1pass and Node three scripts separate. Default verify does not run *IT.",
+      "minimum_remediation": null,
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\maven-verify.log",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\catalog-fixture-inputs.json",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\catalog-fixture-probe.log",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\catalog-fixture-probe-result.json",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\CatalogFixtureProbe.java",
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\node-test-results.json"
+      ]
+    },
+    {
+      "id": "B-F08",
+      "title": "后端身份/权限及门户 CSRF 有真实实施；全面越权验证未覆盖",
+      "kind": "implemented_security_with_runtime_boundary",
+      "proposed_course_classification": "D",
+      "requirements": [
+        "REQ-API-006"
+      ],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\java\\cloud\\football\\portal\\ApiServlet.java",
+          "line_start": 8,
+          "line_end": 11,
+          "claim": "Origin, CSRF, session-token conversion and two exceptions",
+          "quoted_lines": [
+            " @Override protected void service(HttpServletRequest http,HttpServletResponse out)throws IOException{out.setContentType(\"application/json;charset=UTF-8\");out.setHeader(\"Cache-Control\",\"no-store\");out.setHeader(\"X-Content-Type-Options\",\"nosniff\");String requestId=UUID.randomUUID().toString();out.setHeader(\"X-Request-ID\",requestId);String path=http.getPathInfo();if(path==null)path=\"/\";try{HttpSession session=http.getSession(false);boolean write=!http.getMethod().equals(\"GET\")&&!http.getMethod().equals(\"HEAD\");boolean login=path.equals(\"/session\")&&http.getMethod().equals(\"POST\");boolean comparison=path.equals(\"/game/player-comparisons\")&&http.getMethod().equals(\"POST\");",
+            "  String origin=http.getHeader(\"Origin\");if(write&&origin!=null&&!origin.equals(http.getScheme()+\"://\"+http.getServerName()+(http.getServerPort()==80||http.getServerPort()==443?\"\":\":\"+http.getServerPort()))){error(out,403,\"FORBIDDEN\",\"请求来源不匹配\",requestId);return;}",
+            "  if(write&&!login&&!comparison&&(session==null||session.getAttribute(\"csrf\")==null||!MessageDigest.isEqual(String.valueOf(session.getAttribute(\"csrf\")).getBytes(StandardCharsets.UTF_8),String.valueOf(http.getHeader(\"X-CSRF-Token\")).getBytes(StandardCharsets.UTF_8)))){error(out,403,\"FORBIDDEN\",\"CSRF校验失败，请刷新后重试\",requestId);return;}",
+            "  ApiRequest r=new ApiRequest();r.method=http.getMethod();r.path=path;r.requestId=requestId;if(session!=null)r.sessionToken=(String)session.getAttribute(\"token\");for(Map.Entry<String,String[]> e:http.getParameterMap().entrySet()){if(e.getValue().length!=1){error(out,400,\"INVALID_INPUT\",\"重复查询参数\",requestId);return;}r.query.put(e.getKey(),e.getValue()[0]);}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\java\\cloud\\football\\portal\\ApiServlet.java",
+          "line_start": 16,
+          "line_end": 18,
+          "claim": "Session rotate and invalidate",
+          "quoted_lines": [
+            "  if(login&&response.status==200){if(session!=null)session.invalidate();session=http.getSession(true);String token=envelope.path(\"data\").path(\"sessionToken\").asText();session.setAttribute(\"token\",token);byte[] bytes=new byte[32];new SecureRandom().nextBytes(bytes);String csrf=Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);session.setAttribute(\"csrf\",csrf);ObjectNode data=(ObjectNode)envelope.get(\"data\");data.remove(\"sessionToken\");data.put(\"csrfToken\",csrf);}",
+            "  if(path.equals(\"/me\")&&response.status==200&&session!=null)((ObjectNode)envelope.get(\"data\")).put(\"csrfToken\",(String)session.getAttribute(\"csrf\"));",
+            "  if(response.status==200&&(path.equals(\"/session\")&&http.getMethod().equals(\"DELETE\")||path.equals(\"/me/password\"))&&session!=null)session.invalidate();"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\identity\\IdentityServiceBean.java",
+          "line_start": 6,
+          "line_end": 6,
+          "claim": "Token digest/expiry/revoke/active checks",
+          "quoted_lines": [
+            " public Actor resolve(String token){if(token==null)return null;UserSession s=repo.session(Passwords.digest(token));if(s==null||s.revoked||s.expiresAt<=System.currentTimeMillis())return null;UserAccount u=repo.find(s.userId);if(u==null||!u.active)return null;return new Actor(u.id,u.username,u.role,u.mustChangePassword);}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\identity\\IdentityServiceBean.java",
+          "line_start": 23,
+          "line_end": 23,
+          "claim": "Login lock and 32-byte random token",
+          "quoted_lines": [
+            " private ApiResponse login(ApiRequest r,JsonNode b){String name=Requests.text(b,\"username\"),password=Requests.text(b,\"password\");UserAccount u=repo.byName(name);if(u==null)return Json.error(r,401,\"UNAUTHENTICATED\",\"账号或密码错误\");repo.lock(u);long now=System.currentTimeMillis();if(!u.active||u.lockedUntil>now)return Json.error(r,401,\"UNAUTHENTICATED\",\"账号或密码错误，或暂时锁定\");if(!Passwords.verify(password,u.passwordHash)){u.failedAttempts++;if(u.failedAttempts>=5){u.lockedUntil=now+300000;u.failedAttempts=0;}return Json.error(r,401,\"UNAUTHENTICATED\",\"账号或密码错误\");}u.failedAttempts=0;u.lockedUntil=0;String token=Passwords.token();UserSession s=new UserSession();s.tokenHash=Passwords.digest(token);s.userId=u.id;s.expiresAt=now+8*3600000L;repo.save(s);repo.audit(u.id,\"LOGIN\",u.id,r.requestId);return Json.ok(r,Json.map(\"user\",view(u),\"sessionToken\",token));}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-domain\\src\\main\\java\\cloud\\football\\domain\\identity\\Passwords.java",
+          "line_start": 4,
+          "line_end": 10,
+          "claim": "PBKDF2 and token hashing",
+          "quoted_lines": [
+            " private static final SecureRandom RANDOM=new SecureRandom();private static final int ITERATIONS=210000;",
+            " private Passwords(){}",
+            " public static String token(){byte[] b=new byte[32];RANDOM.nextBytes(b);return Base64.getUrlEncoder().withoutPadding().encodeToString(b);}",
+            " public static String digest(String value){try{byte[] d=MessageDigest.getInstance(\"SHA-256\").digest(value.getBytes(\"UTF-8\"));StringBuilder s=new StringBuilder();for(byte b:d)s.append(String.format(\"%02x\",b&255));return s.toString();}catch(Exception e){throw new IllegalStateException(e);}}",
+            " public static String hash(String password){if(password==null||password.length()<12||password.length()>128)throw new DomainException(\"INVALID_INPUT\",\"密码长度须为12至128个字符\");byte[] salt=new byte[16];RANDOM.nextBytes(salt);return \"pbkdf2-sha256$\"+ITERATIONS+\"$\"+Base64.getEncoder().encodeToString(salt)+\"$\"+Base64.getEncoder().encodeToString(derive(password,salt,ITERATIONS));}",
+            " public static boolean verify(String password,String encoded){if(password==null||password.length()>128)return false;try{String[] p=encoded.split(\"\\\\$\");if(p.length!=4||!p[0].equals(\"pbkdf2-sha256\"))return false;int rounds=Integer.parseInt(p[1]);if(rounds<100000||rounds>1000000)return false;return MessageDigest.isEqual(Base64.getDecoder().decode(p[3]),derive(password,Base64.getDecoder().decode(p[2]),rounds));}catch(IllegalArgumentException e){return false;}}",
+            " private static byte[] derive(String password,byte[] salt,int rounds){PBEKeySpec spec=new PBEKeySpec(password.toCharArray(),salt,rounds,256);try{return SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\").generateSecret(spec).getEncoded();}catch(GeneralSecurityException e){throw new IllegalStateException(e);}finally{spec.clearPassword();}}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\support\\Requests.java",
+          "line_start": 9,
+          "line_end": 11,
+          "claim": "Backend auth/maintainer/admin guards",
+          "quoted_lines": [
+            " public static Actor authenticated(Actor a){if(a==null)throw new DomainException(\"UNAUTHENTICATED\",\"请先登录\");return a;}",
+            " public static void maintainer(Actor a){if(!authenticated(a).maintainer())throw new DomainException(\"FORBIDDEN\",\"需要数据维护权限\");}",
+            " public static void admin(Actor a){if(!authenticated(a).admin())throw new DomainException(\"FORBIDDEN\",\"需要管理员权限\");}"
+          ]
+        }
+      ],
+      "verified_scope": "Static implementation inspected, backend authorization separate from UI. Login and public comparisons POST are explicit CSRF exceptions.",
+      "verification_limits": "Not all permission combinations, revocation races, cross-tenant writes or browser cookies were exercised this round; local http-remoting is not proof of public TLS.",
+      "minimum_remediation": "Complete isolated role/workspace/CSRF negative tests against deployed container if security behavior must be experimentally demonstrated.",
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\source-numbered.txt"
+      ]
+    },
+    {
+      "id": "B-F09",
+      "title": "领域写操作有事务/锁/版本/回执设计，容器并发与回滚待验",
+      "kind": "unverified_runtime_quality",
+      "proposed_course_classification": "D",
+      "requirements": [
+        "REQ-API-006"
+      ],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\FootballFacade.java",
+          "line_start": 4,
+          "line_end": 4,
+          "claim": "Outer NOT_SUPPORTED",
+          "quoted_lines": [
+            "@Stateless(name=\"FootballFacade\") @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED)"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\TransferServiceBean.java",
+          "line_start": 13,
+          "line_end": 13,
+          "claim": "Scenario lock for writes",
+          "quoted_lines": [
+            "  String scenarioId=parts[2];boolean write=!\"GET\".equals(r.method);Scenario s=access.scenario(scenarioId,actor,write);"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\TransferServiceBean.java",
+          "line_start": 21,
+          "line_end": 27,
+          "claim": "Offer lock, permissions, receipt-before-version",
+          "quoted_lines": [
+            " private ApiResponse offerCommand(ApiRequest r,Actor actor,JsonNode b){String[] p=r.path.split(\"/\");if(p.length<3||p.length>4)throw new DomainException(\"INVALID_INPUT\",\"报价路由无效\");TransferOffer probe=repo.offer(p[2]);if(probe==null)throw new DomainException(\"NOT_FOUND\",\"报价不存在\");Scenario s=access.scenario(probe.scenarioId,actor,!\"GET\".equals(r.method));TransferOffer o=\"GET\".equals(r.method)?repo.offer(probe.id):repo.lockedOffer(probe.id);String action=p.length>3?p[3]:r.method;boolean from=access.manages(o.fromClub,actor),to=access.manages(o.toClub,actor);if(\"GET\".equals(r.method)){if(!from&&!to)throw new DomainException(\"FORBIDDEN\",\"无权查看报价\");return Json.ok(r,offerView(o,from,to));}",
+            "  String acting=Requests.text(b,\"actingClub\");access.manager(s,acting,actor);boolean isFrom=acting.equals(o.fromClub),isTo=acting.equals(o.toClub);",
+            "  boolean sourceAction=action.equals(\"accept\")||action.equals(\"reject\");if(sourceAction&&!isFrom||!sourceAction&&!action.equals(\"cancel\")&&!isTo||action.equals(\"cancel\")&&!isFrom&&!isTo)throw new DomainException(\"FORBIDDEN\",\"代表球队不允许执行此报价操作\");",
+            "  if(action.equals(\"PUT\")){Requests.method(r,\"PUT\");TransferRules.version(o.version,Requests.version(b));TransferRules.state(o.status,\"DRAFT\");terms(o,b);repo.flush();return Json.ok(r,offerView(o,from,to));}",
+            "  if(action.equals(\"DELETE\")){Requests.method(r,\"DELETE\");TransferRules.version(o.version,Requests.version(b));TransferRules.state(o.status,\"DRAFT\");repo.delete(o);return Json.ok(r,Json.map(\"deleted\",true));}",
+            "  Requests.method(r,\"POST\");String command=\"offer:\"+action;CommandReceipt cached=existing(r,s,actor,b,command);if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);",
+            "  TransferRules.version(o.version,Requests.version(b));Registration reg=repo.registration(o.playerId);String old=o.status;"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\TransferServiceBean.java",
+          "line_start": 36,
+          "line_end": 42,
+          "claim": "Flush/result/receipt and ownership transition",
+          "quoted_lines": [
+            "  event(s,o,actor,acting,old,o.status,action,b.path(\"reason\").asText(null),null,r.requestId);repo.flush();ApiResponse result=Json.ok(r,Json.map(\"offer\",offerView(o,from,to),\"registration\",reg,\"context\",\"SIMULATION\"));saveReceipt(r,s,actor,b,command,result);return result;",
+            " }",
+            " private void terms(TransferOffer o,JsonNode b){o.type=Requests.text(b,\"type\");if(!Arrays.asList(\"PERMANENT\",\"LOAN\").contains(o.type))throw new DomainException(\"INVALID_INPUT\",\"交易类型无效\");if(b.hasNonNull(\"fee\")){if(!b.get(\"fee\").isTextual())throw new DomainException(\"INVALID_INPUT\",\"金额须为十进制文本\");o.fee=TransferRules.fee(b.get(\"fee\").asText());}else o.fee=null;if(b.has(\"currency\")&&!\"GBP\".equals(b.get(\"currency\").asText()))throw new DomainException(\"INVALID_INPUT\",\"仅支持GBP模拟费用\");o.expiresAt=TransferRules.instant(Requests.text(b,\"expiresAt\"));o.loanEndAt=b.hasNonNull(\"loanEndAt\")?TransferRules.instant(Requests.text(b,\"loanEndAt\")):null;}",
+            " private void complete(Scenario s,TransferOffer o,Registration reg,Actor actor,ApiRequest r){Transfer t=new Transfer();t.id=id(\"transfer-\");t.offerId=o.id;t.scenarioId=s.id;t.playerId=o.playerId;t.fromClub=o.fromClub;t.toClub=o.toClub;t.fromLeague=access.club(s,o.fromClub).leagueId;t.toLeague=access.club(s,o.toClub).leagueId;t.type=o.type;t.fee=o.fee;t.completedAt=s.simulationClock;t.recordedAt=System.currentTimeMillis();repo.save(t);",
+            "  repo.closeHistory(s.id,o.playerId,s.simulationClock);if(o.type.equals(\"PERMANENT\")){reg.owningClub=o.toClub;reg.playingClub=o.toClub;}else{LoanAgreement loan=new LoanAgreement();loan.id=id(\"loan-\");loan.scenarioId=s.id;loan.playerId=o.playerId;loan.transferId=t.id;loan.ownerClub=o.fromClub;loan.borrowerClub=o.toClub;loan.startsAt=s.simulationClock;loan.endsAt=o.loanEndAt;loan.status=\"ACTIVE\";repo.save(loan);reg.playingClub=o.toClub;reg.activeLoanId=loan.id;}",
+            "  history(s,reg,o.type,t.id);release(reg,o);o.status=\"COMPLETED\";",
+            "  for(TransferOffer other:repo.offers(s.id))if(!other.id.equals(o.id)&&other.playerId.equals(o.playerId)&&Arrays.asList(\"DRAFT\",\"SUBMITTED\",\"ACCEPTED\").contains(other.status)){String prev=other.status;other.status=\"INVALIDATED\";event(s,other,actor,o.toClub,prev,\"INVALIDATED\",\"OWNERSHIP_CHANGED\",\"其他报价成交，原归属已失效\",t.id,r.requestId);}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\TransferServiceBean.java",
+          "line_start": 53,
+          "line_end": 56,
+          "claim": "Idempotency canonical request hash and receipt",
+          "quoted_lines": [
+            " private String receiptId(String actor,String scenario,String command,String key){return Passwords.digest(actor+\"|\"+scenario+\"|\"+command+\"|\"+key);}",
+            " private String hash(ApiRequest r){return Passwords.digest(r.method+\"|\"+r.path+\"|\"+Json.canonical(Json.body(r)));}",
+            " private CommandReceipt existing(ApiRequest r,Scenario s,Actor a,JsonNode b,String command){String key=Requests.text(b,\"idempotencyKey\");if(key.length()>80)throw new DomainException(\"INVALID_INPUT\",\"幂等键过长\");CommandReceipt c=repo.receipt(receiptId(a.id,s.id,command,key));if(c!=null&&!c.requestHash.equals(hash(r)))throw new DomainException(\"IDEMPOTENCY_CONFLICT\",\"相同幂等键对应不同请求\");return c;}",
+            " private void saveReceipt(ApiRequest r,Scenario s,Actor a,JsonNode b,String command,ApiResponse result){CommandReceipt c=new CommandReceipt();c.actorId=a.id;c.scenarioId=s.id;c.commandType=command;c.idempotencyKey=Requests.text(b,\"idempotencyKey\");c.id=receiptId(a.id,s.id,command,c.idempotencyKey);c.requestHash=hash(r);c.responseJson=result.json;c.responseStatus=result.status;c.recordedAt=System.currentTimeMillis();repo.save(c);}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\src\\main\\java\\cloud\\football\\persistence\\simulation\\SimulationRepository.java",
+          "line_start": 5,
+          "line_end": 8,
+          "claim": "Pessimistic locks",
+          "quoted_lines": [
+            " public Scenario scenario(String id,boolean lock){return lock?em.find(Scenario.class,id,LockModeType.PESSIMISTIC_WRITE):em.find(Scenario.class,id);}",
+            " public SimulationClub club(String id){return em.find(SimulationClub.class,id);}public SimulationPlayer player(String id){return em.find(SimulationPlayer.class,id);}",
+            " public Registration registration(String id){return em.find(Registration.class,id);}public TransferOffer offer(String id){return em.find(TransferOffer.class,id);}",
+            " public TransferOffer lockedOffer(String id){TransferOffer offer=em.find(TransferOffer.class,id);if(offer!=null)em.refresh(offer,LockModeType.PESSIMISTIC_WRITE);return offer;}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\src\\main\\java\\cloud\\football\\persistence\\simulation\\CommandReceipt.java",
+          "line_start": 4,
+          "line_end": 9,
+          "claim": "Receipt persistence schema",
+          "quoted_lines": [
+            " @Id @Column(length=64) public String id;",
+            " @Column(nullable=false,length=80) public String actorId,scenarioId;",
+            " @Column(nullable=false,length=80) public String commandType,idempotencyKey;",
+            " @Column(nullable=false,length=64) public String requestHash;",
+            " @Lob @Column(columnDefinition=\"LONGTEXT\") public String responseJson;",
+            " public int responseStatus; public long recordedAt;"
+          ]
+        }
+      ],
+      "verified_scope": "Source defaults REQUIRED for domain EJB/repository; write-state/events/receipt share business invocation. Pessimistic locks plus version checks prevent many conflicts.",
+      "verification_limits": "Memory tests/probe cannot prove JTA rollback/deadlock/competing commits/exactly-once behavior in WildFly/MySQL. Outer remote facade is not one long transaction.",
+      "minimum_remediation": "Use isolated container/database for two-client races, rollback injection, duplicate key and same key/different payload checks.",
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\source-numbered.txt"
+      ]
+    },
+    {
+      "id": "B-F02",
+      "title": "浏览器没有保留命令 key 或读取命令回执以恢复未知结果",
+      "kind": "static_contract_gap",
+      "proposed_course_classification": "B",
+      "requirements": [],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\webapp\\assets\\simulation.js",
+          "line_start": 339,
+          "line_end": 343,
+          "claim": "Action generates new randomKey",
+          "quoted_lines": [
+            "    const body = { actingClub: selectedClubId(), expectedVersion: offer.version, idempotencyKey: randomKey(), ...(reason ? { reason } : {}) };",
+            "    showStatus(els.offersStatus, `正在${actionLabels[action] || action}…`);",
+            "    try {",
+            "      if (action === 'delete') await api(`/offers/${encodeURIComponent(offer.id)}`, { method: 'DELETE', body: JSON.stringify(body) });",
+            "      else await api(`/offers/${encodeURIComponent(offer.id)}/${action}`, { method: 'POST', body: JSON.stringify(body) });"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\webapp\\assets\\simulation.js",
+          "line_start": 370,
+          "line_end": 382,
+          "claim": "Clock action uses new randomKey",
+          "quoted_lines": [
+            "    const body = { newTime, expectedVersion: state.scenario.version, idempotencyKey: randomKey() };",
+            "    showStatus(els.clockStatus, '先检查到期报价与归还租借…');",
+            "    try {",
+            "      const previewResponse = await api(`/scenarios/${encodeURIComponent(state.scenario.id)}/clock`);",
+            "      const preview = previewResponse.data || {}; const targetMs = new Date(newTime).getTime();",
+            "      const activeOffers = Array.isArray(preview.openOffers) ? preview.openOffers : [];",
+            "      const activeLoans = Array.isArray(preview.activeLoans) ? preview.activeLoans : [];",
+            "      const expires = activeOffers.filter(item => Number(item.expiresAt) <= targetMs);",
+            "      const returns = activeLoans.filter(item => item.status === 'ACTIVE' && Number(item.endsAt) <= targetMs);",
+            "      els.clockPreview.textContent = `当前模拟时间 ${display(preview.simulationClock, state.scenario.simulationClock)} → ${new Date(targetMs).toLocaleString()}；预计过期报价 ${expires.length} 笔，租借归还 ${returns.length} 笔。`;",
+            "      if (!(await app.confirm(`推进后预计会处理 ${expires.length} 笔到期报价、${returns.length} 笔租借归还。只影响当前模拟场景，继续吗？`))) { showStatus(els.clockStatus, '已取消推进。'); return; }",
+            "      showStatus(els.clockStatus, '正在推进模拟时钟并处理预览中的项目…');",
+            "      const response = await api(`/scenarios/${encodeURIComponent(state.scenario.id)}/clock/advance`, { method: 'POST', body: JSON.stringify(body) });"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\TransferServiceBean.java",
+          "line_start": 18,
+          "line_end": 18,
+          "claim": "Commands receipt endpoint requires commandType",
+          "quoted_lines": [
+            "  if(parts[3].equals(\"commands\")&&parts.length==5){Requests.method(r,\"GET\");String command=r.parameter(\"commandType\");if(command==null)throw new DomainException(\"INVALID_INPUT\",\"commandType必填\");CommandReceipt receipt=repo.receipt(receiptId(actor.id,s.id,command,parts[4]));if(receipt==null)throw new DomainException(\"NOT_FOUND\",\"命令回执不存在\");return new ApiResponse(receipt.responseStatus,receipt.responseJson);}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\TransferServiceBean.java",
+          "line_start": 53,
+          "line_end": 56,
+          "claim": "Server receipt hash and idempotency",
+          "quoted_lines": [
+            " private String receiptId(String actor,String scenario,String command,String key){return Passwords.digest(actor+\"|\"+scenario+\"|\"+command+\"|\"+key);}",
+            " private String hash(ApiRequest r){return Passwords.digest(r.method+\"|\"+r.path+\"|\"+Json.canonical(Json.body(r)));}",
+            " private CommandReceipt existing(ApiRequest r,Scenario s,Actor a,JsonNode b,String command){String key=Requests.text(b,\"idempotencyKey\");if(key.length()>80)throw new DomainException(\"INVALID_INPUT\",\"幂等键过长\");CommandReceipt c=repo.receipt(receiptId(a.id,s.id,command,key));if(c!=null&&!c.requestHash.equals(hash(r)))throw new DomainException(\"IDEMPOTENCY_CONFLICT\",\"相同幂等键对应不同请求\");return c;}",
+            " private void saveReceipt(ApiRequest r,Scenario s,Actor a,JsonNode b,String command,ApiResponse result){CommandReceipt c=new CommandReceipt();c.actorId=a.id;c.scenarioId=s.id;c.commandType=command;c.idempotencyKey=Requests.text(b,\"idempotencyKey\");c.id=receiptId(a.id,s.id,command,c.idempotencyKey);c.requestHash=hash(r);c.responseJson=result.json;c.responseStatus=result.status;c.recordedAt=System.currentTimeMillis();repo.save(c);}"
+          ]
+        }
+      ],
+      "verified_scope": "No frontend /commands consumer; retries after ambiguous timeout cannot consult original receipt using a preserved key.",
+      "verification_limits": "No production write or induced timeout; this is not proof of duplicate financial/registration mutation because state/version guards also apply. Teacher did not separately mandate this endpoint.",
+      "minimum_remediation": "Retain command key across uncertain completion; query receipt with commandType; render definitive result before creating a new command.",
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\static-results.json"
+      ]
+    },
+    {
+      "id": "B-F11",
+      "title": "导入恢复为标失败而非续跑，发布与异步边界需准确陈述",
+      "kind": "implemented_pipeline_with_runtime_boundary",
+      "proposed_course_classification": "D",
+      "requirements": [
+        "REQ-ARCH-004"
+      ],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\PublicationServiceBean.java",
+          "line_start": 23,
+          "line_end": 30,
+          "claim": "Dedup/READY and locked active publication receipt",
+          "quoted_lines": [
+            "  if(r.path.equals(\"/admin/imports\")){if(r.method.equals(\"GET\"))return Json.ok(r,repo.batches());Requests.method(r,\"POST\");SourceArtifact a=repo.artifact(Requests.text(b,\"artifactId\"));if(a==null)throw new DomainException(\"NOT_FOUND\",\"资料包不存在\");String key=Passwords.digest(a.type+\"|\"+a.packageHash+\"|PARSER_V1|RULE_V1\"+(b.path(\"reprocess\").asBoolean(false)?\"|\"+UUID.randomUUID():\"\"));ImportBatch existing=repo.byKey(key);if(existing!=null)return Json.ok(r,existing);ImportBatch batch=new ImportBatch();batch.id=\"batch-\"+UUID.randomUUID();batch.importKey=key;batch.artifactId=a.id;batch.type=a.type;batch.status=\"VALIDATING\";batch.parserVersion=\"PARSER_V1\";batch.ruleVersion=\"RULE_V1\";batch.dataVersion=a.type.toLowerCase(Locale.ROOT)+\"-\"+UUID.randomUUID();batch.createdAt=System.currentTimeMillis();repo.save(batch);repo.flush();return Json.ok(r,batch);}",
+            "  if(r.path.matches(\"/admin/imports/[^/]+/start\")){Requests.method(r,\"POST\");ImportBatch batch=repo.batch(r.path.split(\"/\")[3]);if(batch==null)throw new DomainException(\"NOT_FOUND\",\"批次不存在\");if(!batch.status.equals(\"VALIDATING\"))return Json.ok(r,batch);batch.status=\"IMPORTING\";repo.flush();return Json.ok(r,batch);}",
+            "  if(r.path.startsWith(\"/admin/imports/\")){Requests.method(r,\"GET\");ImportBatch batch=repo.batch(r.path.substring(15));if(batch==null)throw new DomainException(\"NOT_FOUND\",\"批次不存在\");return Json.ok(r,batch);}",
+            "  if(r.path.equals(\"/admin/conflicts\")){Requests.method(r,\"GET\");return Json.ok(r,repo.issues(r.parameter(\"batchId\")));}",
+            "  if(r.path.matches(\"/admin/conflicts/[^/]+/resolve\")){Requests.method(r,\"POST\");ValidationIssue i=repo.issue(r.path.split(\"/\")[3]);if(i==null)throw new DomainException(\"NOT_FOUND\",\"审查项不存在\");ImportBatch reviewBatch=repo.batch(i.batchId);if(!\"REVIEW_REQUIRED\".equals(reviewBatch.status)||!\"OPEN\".equals(i.status))throw new DomainException(\"VERSION_CONFLICT\",\"此批次或审查项已不在待审查状态\");TransferRules.version(i.version,Requests.version(b));i.decision=Requests.text(b,\"reason\");i.reviewer=actor.id;i.status=\"RESOLVED\";ImportBatch batch=repo.batch(i.batchId);boolean all=true;for(ValidationIssue item:repo.issues(batch.id))if(!item.status.equals(\"RESOLVED\"))all=false;if(all)batch.status=\"READY\";audit.audit(actor.id,\"REVIEW_IMPORT\",i.id,r.requestId);repo.flush();return Json.ok(r,i);}",
+            "  if(r.path.equals(\"/admin/publications\")){Requests.method(r,\"POST\");ImportBatch batch=repo.batch(Requests.text(b,\"batchId\"));if(batch==null)throw new DomainException(\"NOT_FOUND\",\"批次不存在\");if(!Arrays.asList(\"READY\",\"PUBLISHED\").contains(batch.status))throw new DomainException(\"DATASET_INVALID\",\"仅完成审查的批次可发布\");batch.status=\"PUBLISHED\";audit.audit(actor.id,\"PUBLISH_DATA_VERSION\",batch.dataVersion,r.requestId);return Json.ok(r,Json.map(\"publicationId\",batch.dataVersion,\"type\",batch.type));}",
+            "  if(r.path.equals(\"/admin/releases\")){if(r.method.equals(\"GET\")){List<Object> releases=new ArrayList<Object>();for(ReleaseManifest item:repo.releases())releases.add(view(item,0));return Json.ok(r,releases);}Requests.method(r,\"POST\");lockMappingRegistry();ReleaseManifest m=new ReleaseManifest();m.id=\"release-\"+UUID.randomUUID();m.realPublicationId=optional(b,\"realPublicationId\");m.catalogPublicationId=optional(b,\"catalogPublicationId\");m.gameSnapshotId=optional(b,\"gameSnapshotId\");m.identityMappingVersion=b.path(\"identityMappingVersion\").asText(\"UNMATCHED_V1\");if(m.realPublicationId==null&&m.gameSnapshotId==null)throw new DomainException(\"INVALID_INPUT\",\"发布清单至少包含一种数据版本\");checkPublished(m.realPublicationId,\"REAL\");checkPublished(m.catalogPublicationId,\"REAL\",\"CATALOG\");checkPublished(m.gameSnapshotId,\"GAME\");m.createdBy=actor.id;m.createdAt=System.currentTimeMillis();repo.save(m);return Json.ok(r,view(m,0));}",
+            "  if(r.path.matches(\"/admin/releases/[^/]+/activate\")){Requests.method(r,\"POST\");ReleaseManifest m=repo.release(r.path.split(\"/\")[3]);if(m==null)throw new DomainException(\"NOT_FOUND\",\"发布清单不存在\");ActiveRelease active=repo.active(true);String key=Passwords.digest(actor.id+\"|activate|\"+Requests.text(b,\"idempotencyKey\")),hash=Passwords.digest(r.path+Json.canonical(b));ReleaseReceipt previous=repo.receipt(key);if(previous!=null){if(!previous.requestHash.equals(hash))throw new DomainException(\"IDEMPOTENCY_CONFLICT\",\"发布幂等键冲突\");return new ApiResponse(200,previous.resultJson);}TransferRules.version(active.version,Requests.version(b));active.releaseId=m.id;repo.flush();ApiResponse response=Json.ok(r,view(m,active.version));ReleaseReceipt receipt=new ReleaseReceipt();receipt.id=key;receipt.requestHash=hash;receipt.resultJson=response.json;repo.save(receipt);audit.audit(actor.id,\"ACTIVATE_RELEASE\",m.id,r.requestId);return response;}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\PublicationServiceBean.java",
+          "line_start": 33,
+          "line_end": 33,
+          "claim": "Nontransactional asynchronous dispatch",
+          "quoted_lines": [
+            " @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED) public void dispatchImport(String id){worker.execute(id);}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\ImportWorker.java",
+          "line_start": 6,
+          "line_end": 6,
+          "claim": "Asynchronous NOT_SUPPORTED worker",
+          "quoted_lines": [
+            " @Asynchronous @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED) public void execute(String batchId){ImportBatch b=repo.batch(batchId);SourceArtifact a=repo.artifact(b.artifactId);try{Map<?,?> counts;if(!SafeArchives.hash(Paths.get(a.localPath)).equals(a.packageHash))throw new IllegalStateException(\"Artifact changed after registration\");if(a.type.equals(\"GAME\"))counts=game.importZip(Paths.get(a.localPath),b.dataVersion,a.packageHash);else{Path root=SafeArchives.extract(Paths.get(a.localPath),Paths.get(System.getProperty(\"football.staging\")).resolve(b.id));if(a.type.equals(\"REAL\"))counts=real.importDirectory(SafeArchives.locateReal(root),b.dataVersion,a.packageHash);else counts=catalog.importDirectory(root,b.dataVersion,a.packageHash);}Object anomalies=counts.get(\"pendingAttribution\");String status=anomalies instanceof Number&&((Number)anomalies).intValue()>0?\"REVIEW_REQUIRED\":\"READY\";repo.finish(b.id,status,Json.stringify(counts),null);}catch(Exception e){Logger.getLogger(getClass().getName()).log(Level.SEVERE,\"Import failed batch=\"+batchId,e);repo.finish(b.id,\"FAILED\",null,\"导入校验或持久化失败；批次未发布，请按批次号查看服务日志\");}}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\src\\main\\java\\cloud\\football\\persistence\\provenance\\PublicationRepository.java",
+          "line_start": 21,
+          "line_end": 26,
+          "claim": "Independent recovery/finish transactions",
+          "quoted_lines": [
+            " @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW) public int recoverInterrupted(){",
+            "  return em.createQuery(\"update ImportBatch b set b.status='FAILED', b.errorMessage=:reason, b.finishedAt=:now, b.version=b.version+1 where b.status in ('VALIDATING','IMPORTING')\")",
+            "   .setParameter(\"reason\",\"部署重启中断导入；旧版本隔离且不可发布，请使用reprocess=true创建新批次\")",
+            "   .setParameter(\"now\",System.currentTimeMillis()).executeUpdate();",
+            " }",
+            " @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW) public void finish(String id,String status,String counts,String error){"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\ImportRecovery.java",
+          "line_start": 16,
+          "line_end": 18,
+          "claim": "Startup marks interrupted import failed",
+          "quoted_lines": [
+            "    @PostConstruct",
+            "    public void markInterruptedFailed() {",
+            "        int recovered=repository.recoverInterrupted();"
+          ]
+        }
+      ],
+      "verified_scope": "Hash/version guards, READY publish and failed-interrupted batch bookkeeping are real source; asynchronous import and final accounting not one cross-thread long transaction.",
+      "verification_limits": "No current crash/restart write tests; no claim of automatic resumable import. Existing restart/import scripts were inspected, not executed against formal DB.",
+      "minimum_remediation": "When runtime proof required, isolate DB/server and test failure at each import/bookkeeping boundary.",
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\source-numbered.txt"
+      ]
+    },
+    {
+      "id": "B-F12",
+      "title": "泛型 DTO/错误合同存在，独立强类型领域合同缺少",
+      "kind": "partial_contract_design",
+      "proposed_course_classification": "B",
+      "requirements": [
+        "REQ-API-006"
+      ],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-contracts\\src\\main\\java\\cloud\\football\\contracts\\ApiRequest.java",
+          "line_start": 3,
+          "line_end": 7,
+          "claim": "Serializable generic request",
+          "quoted_lines": [
+            "public final class ApiRequest implements Serializable {",
+            " private static final long serialVersionUID=1L;",
+            " public String method,path,body,sessionToken,requestId;",
+            " public Map<String,String> query=new LinkedHashMap<String,String>();",
+            " public String parameter(String key){return query.get(key);}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-contracts\\src\\main\\java\\cloud\\football\\contracts\\ApiResponse.java",
+          "line_start": 3,
+          "line_end": 6,
+          "claim": "Generic status/json response",
+          "quoted_lines": [
+            "public final class ApiResponse implements Serializable {",
+            " private static final long serialVersionUID=1L;",
+            " public int status; public String json;",
+            " public ApiResponse(){} public ApiResponse(int status,String json){this.status=status;this.json=json;}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\support\\Json.java",
+          "line_start": 5,
+          "line_end": 13,
+          "claim": "Strict body, canonical JSON, response envelope",
+          "quoted_lines": [
+            " public static final ObjectMapper MAPPER=new ObjectMapper().enable(com.fasterxml.jackson.core.JsonParser.Feature.STRICT_DUPLICATE_DETECTION);",
+            " private Json(){}",
+            " public static String canonical(JsonNode n){if(n.isObject()){Map<String,Object> sorted=new TreeMap<String,Object>();Iterator<String> keys=n.fieldNames();while(keys.hasNext()){String k=keys.next();sorted.put(k,MAPPER.convertValue(n.get(k),Object.class));}try{return new ObjectMapper().configure(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS,true).writeValueAsString(sorted);}catch(Exception e){throw new IllegalStateException(e);}}return n.toString();}",
+            " public static Map<String,Object> map(Object... pairs){Map<String,Object> m=new LinkedHashMap<String,Object>();for(int i=0;i<pairs.length;i+=2)m.put((String)pairs[i],pairs[i+1]);return m;}",
+            " public static JsonNode body(ApiRequest r){try{JsonNode node=MAPPER.readTree(r.body==null||r.body.trim().isEmpty()?\"{}\":r.body);if(node==null||!node.isObject())throw new IllegalArgumentException(\"object required\");return node;}catch(Exception e){throw new DomainException(\"INVALID_INPUT\",\"JSON格式无效\");}}",
+            " public static String stringify(Object o){try{return MAPPER.writeValueAsString(o);}catch(Exception e){throw new IllegalStateException(\"JSON serialization failed\",e);}}",
+            " public static ApiResponse ok(ApiRequest r,Object data){return ok(r,data,Collections.<String,Object>emptyMap(),Collections.emptyList());}",
+            " public static ApiResponse ok(ApiRequest r,Object data,Map<String,Object> meta,List<?> warnings){Map<String,Object> md=new LinkedHashMap<String,Object>(meta);md.put(\"requestId\",r.requestId);return new ApiResponse(200,stringify(map(\"data\",data,\"meta\",md,\"warnings\",warnings)));}",
+            " public static ApiResponse error(ApiRequest r,int status,String code,String msg){return new ApiResponse(status,stringify(map(\"error\",map(\"code\",code,\"message\",msg),\"meta\",map(\"requestId\",r.requestId))));}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\FootballFacade.java",
+          "line_start": 20,
+          "line_end": 21,
+          "claim": "Error cause unwrap and HTTP mapping",
+          "quoted_lines": [
+            " }catch(Exception failure){Throwable cause=failure;for(int i=0;i<15&&cause!=null;i++,cause=cause.getCause()){if(cause instanceof DomainException){DomainException e=(DomainException)cause;return Json.error(r,status(e.code),e.code,e.getMessage());}}LOG.log(Level.SEVERE,\"requestId=\"+r.requestId+\" failed\",failure);return Json.error(r,503,\"SERVICE_UNAVAILABLE\",\"业务服务暂不可用，请凭请求号检查服务日志\");}}",
+            " private int status(String code){if(code.equals(\"UNAUTHENTICATED\"))return 401;if(code.equals(\"FORBIDDEN\"))return 403;if(code.equals(\"NOT_FOUND\"))return 404;if(code.equals(\"INVALID_INPUT\"))return 400;if(code.contains(\"CONFLICT\")||code.equals(\"OWNERSHIP_CHANGED\")||code.equals(\"PLAYER_RESERVED\")||code.equals(\"ACTIVE_LOAN\"))return 409;return 422;}"
+          ]
+        }
+      ],
+      "verified_scope": "Explicit request metadata/v1 routing, serialization UID, envelopes and error mapping; remote API is generic method/path/body/query DTO, domain payload uses Map/JSON.",
+      "verification_limits": "S5 service contract/binding/assembly diagrams are theory/design examples unless A establishes explicit deliverable. Does not claim SCA runtime or per-domain type safety.",
+      "minimum_remediation": "Document domain schema/version/error/transaction semantics and reflect actual payloads; use typed domain DTOs where required by course pattern.",
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\source-numbered.txt"
+      ]
+    },
+    {
+      "id": "B-F13",
+      "title": "模拟来源与归属规则由后端执行，未混写现实/游戏域",
+      "kind": "implemented_domain_boundary",
+      "proposed_course_classification": "A",
+      "requirements": [],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\ScenarioServiceBean.java",
+          "line_start": 18,
+          "line_end": 20,
+          "claim": "Fixed published snapshots copied into simulation",
+          "quoted_lines": [
+            " private ApiResponse create(ApiRequest r,Actor a,JsonNode b){publicationService.lockMappingRegistry();String sourceType=b.path(\"initializationSource\").asText(\"REAL\");if(!Arrays.asList(\"REAL\",\"GAME\").contains(sourceType))throw new DomainException(\"INVALID_INPUT\",\"初始化来源须为REAL或GAME\");String workspace=Requests.text(b,\"workspaceId\");identity.requireWorkspace(a,workspace);if(!b.path(\"confirmInitialMembership\").asBoolean(false))throw new DomainException(\"INVALID_INPUT\",\"须确认赛季资料仅用于设定模拟初始归属\");String publication=r.parameter(\"catalogPublicationId\");if(publication==null)throw new DomainException(\"DATASET_INVALID\",\"尚无已发布目录\");List<Map<String,Object>> teams=sourceType.equals(\"GAME\")?game.simulationTeams(r.parameter(\"gameSnapshotId\")):catalog.simulationTeams(publication);if(teams.isEmpty())throw new DomainException(\"DATASET_INVALID\",\"目录无球队\");Scenario s=new Scenario();s.id=id(\"scenario-\");s.workspaceId=workspace;s.ownerId=a.id;s.name=Requests.text(b,\"name\");if(s.name.length()>150)throw new DomainException(\"INVALID_INPUT\",\"名称过长\");s.catalogPublicationId=publication;s.gameSnapshotId=r.parameter(\"gameSnapshotId\");if(s.gameSnapshotId!=null){ApiRequest check=new ApiRequest();check.method=\"GET\";check.path=\"/game/attribute-definitions\";check.query.put(\"snapshotId\",s.gameSnapshotId);check.requestId=r.requestId;game.handle(check,a);}s.identityMappingVersion=r.parameter(\"identityMappingVersion\")==null?\"UNMATCHED_V1\":r.parameter(\"identityMappingVersion\");s.simulationClock=TransferRules.instant(Requests.text(b,\"initialTime\"));repo.save(s);Map<String,String> clubMap=new HashMap<String,String>();",
+            "  for(Map<String,Object> t:teams){SimulationClub c=new SimulationClub();c.id=id(\"club-\");c.scenarioId=s.id;c.sourceTeamId=(String)t.get(\"id\");c.name=(String)t.get(\"name\");c.leagueId=(String)t.get(\"leagueId\");c.seasonId=(String)t.get(\"seasonId\");repo.save(c);clubMap.put(c.sourceTeamId,c.id);if(b.path(\"manageAllClubs\").asBoolean(false)){ClubManager m=new ClubManager();m.id=c.id+\"|\"+a.id;m.scenarioId=s.id;m.clubId=c.id;m.userId=a.id;repo.save(m);}}",
+            "  for(Map<String,Object> source:sourceType.equals(\"GAME\")?game.simulationPlayers(s.gameSnapshotId):catalog.simulationPlayers(publication)){SimulationPlayer p=new SimulationPlayer();p.id=id(\"sim-player-\");p.scenarioId=s.id;p.subjectRef=(String)source.get(\"id\");p.identityKey=p.subjectRef;p.displayName=(String)source.get(\"displayName\");p.originType=sourceType;p.evidenceRef=sourceType.equals(\"GAME\")?s.gameSnapshotId:(String)source.get(\"evidenceRef\");repo.save(p);Registration reg=new Registration();reg.playerId=p.id;reg.scenarioId=s.id;reg.owningClub=clubMap.get(source.get(\"teamId\"));reg.playingClub=reg.owningClub;repo.save(reg);MembershipHistory h=new MembershipHistory();h.id=id(\"membership-\");h.scenarioId=s.id;h.playerId=p.id;h.owningClub=reg.owningClub;h.playingClub=reg.playingClub;h.validFrom=s.simulationClock;h.reason=\"INITIAL_SETTING\";repo.save(h);}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\TransferServiceBean.java",
+          "line_start": 30,
+          "line_end": 42,
+          "claim": "Reserve on accept, change simulated ownership on completion",
+          "quoted_lines": [
+            "  else if(action.equals(\"accept\")){TransferRules.state(o.status,\"SUBMITTED\");reg.reservedOfferId=o.id;o.status=\"ACCEPTED\";}",
+            "  else if(action.equals(\"reject\")){TransferRules.state(o.status,\"SUBMITTED\");o.status=\"REJECTED\";Requests.text(b,\"reason\");}",
+            "  else if(action.equals(\"withdraw\")){TransferRules.state(o.status,\"SUBMITTED\");o.status=\"WITHDRAWN\";}",
+            "  else if(action.equals(\"cancel\")){TransferRules.state(o.status,\"ACCEPTED\");o.status=\"CANCELLED\";Requests.text(b,\"reason\");release(reg,o);}",
+            "  else if(action.equals(\"complete\")){TransferRules.state(o.status,\"ACCEPTED\");complete(s,o,reg,actor,r);}",
+            "  else throw new DomainException(\"INVALID_INPUT\",\"未知报价操作\");",
+            "  event(s,o,actor,acting,old,o.status,action,b.path(\"reason\").asText(null),null,r.requestId);repo.flush();ApiResponse result=Json.ok(r,Json.map(\"offer\",offerView(o,from,to),\"registration\",reg,\"context\",\"SIMULATION\"));saveReceipt(r,s,actor,b,command,result);return result;",
+            " }",
+            " private void terms(TransferOffer o,JsonNode b){o.type=Requests.text(b,\"type\");if(!Arrays.asList(\"PERMANENT\",\"LOAN\").contains(o.type))throw new DomainException(\"INVALID_INPUT\",\"交易类型无效\");if(b.hasNonNull(\"fee\")){if(!b.get(\"fee\").isTextual())throw new DomainException(\"INVALID_INPUT\",\"金额须为十进制文本\");o.fee=TransferRules.fee(b.get(\"fee\").asText());}else o.fee=null;if(b.has(\"currency\")&&!\"GBP\".equals(b.get(\"currency\").asText()))throw new DomainException(\"INVALID_INPUT\",\"仅支持GBP模拟费用\");o.expiresAt=TransferRules.instant(Requests.text(b,\"expiresAt\"));o.loanEndAt=b.hasNonNull(\"loanEndAt\")?TransferRules.instant(Requests.text(b,\"loanEndAt\")):null;}",
+            " private void complete(Scenario s,TransferOffer o,Registration reg,Actor actor,ApiRequest r){Transfer t=new Transfer();t.id=id(\"transfer-\");t.offerId=o.id;t.scenarioId=s.id;t.playerId=o.playerId;t.fromClub=o.fromClub;t.toClub=o.toClub;t.fromLeague=access.club(s,o.fromClub).leagueId;t.toLeague=access.club(s,o.toClub).leagueId;t.type=o.type;t.fee=o.fee;t.completedAt=s.simulationClock;t.recordedAt=System.currentTimeMillis();repo.save(t);",
+            "  repo.closeHistory(s.id,o.playerId,s.simulationClock);if(o.type.equals(\"PERMANENT\")){reg.owningClub=o.toClub;reg.playingClub=o.toClub;}else{LoanAgreement loan=new LoanAgreement();loan.id=id(\"loan-\");loan.scenarioId=s.id;loan.playerId=o.playerId;loan.transferId=t.id;loan.ownerClub=o.fromClub;loan.borrowerClub=o.toClub;loan.startsAt=s.simulationClock;loan.endsAt=o.loanEndAt;loan.status=\"ACTIVE\";repo.save(loan);reg.playingClub=o.toClub;reg.activeLoanId=loan.id;}",
+            "  history(s,reg,o.type,t.id);release(reg,o);o.status=\"COMPLETED\";",
+            "  for(TransferOffer other:repo.offers(s.id))if(!other.id.equals(o.id)&&other.playerId.equals(o.playerId)&&Arrays.asList(\"DRAFT\",\"SUBMITTED\",\"ACCEPTED\").contains(other.status)){String prev=other.status;other.status=\"INVALIDATED\";event(s,other,actor,o.toClub,prev,\"INVALIDATED\",\"OWNERSHIP_CHANGED\",\"其他报价成交，原归属已失效\",t.id,r.requestId);}"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\real\\RealServiceBean.java",
+          "line_start": 63,
+          "line_end": 83,
+          "claim": "Statistics and standings backend computation",
+          "quoted_lines": [
+            "        RealMatch m=real.match(pub,id);",
+            "        if(m==null)throw new DomainException(\"NOT_FOUND\",\"比赛不存在\");",
+            "        Map<String,Object> out=matchMap(m);",
+            "        List<Map<String,Object>> teams=new ArrayList<Map<String,Object>>();",
+            "        for(RealTeamMatch s:real.teamStats(pub,id))teams.add(Json.map(\"teamId\",s.teamId,\"venue\",s.venue,",
+            "            \"metrics\",teamMetrics(s),\"rawFields\",parseRaw(s.rawJson),\"sourcePath\",s.sourcePath,\"logicalRow\",s.logicalRow));",
+            "        List<Map<String,Object>> players=new ArrayList<Map<String,Object>>();",
+            "        for(RealPlayerMatch s:real.matchPlayers(pub,id))players.add(playerMatchMap(s));",
+            "        out.put(\"teamStatistics\",teams);out.put(\"playerStatistics\",players);",
+            "        return Json.ok(r,out);",
+            "    }",
+            "    private ApiResponse standings(ApiRequest r,String pub) {",
+            "        String season=required(r,\"seasonId\"),stage=r.parameter(\"stageId\");",
+            "        if(stage==null)stage=\"REAL:PL:STAGE:LEAGUE\";",
+            "        if(!\"REAL:PL:STAGE:LEAGUE\".equals(stage))",
+            "            return Json.ok(r,Json.map(\"availability\",\"NOT_APPLICABLE\",\"entries\",Collections.emptyList()));",
+            "        List<StandingsCalculator.MatchResult> fixtures=new ArrayList<StandingsCalculator.MatchResult>();",
+            "        for(RealMatch m:real.allMatches(pub,season,stage))fixtures.add(new StandingsCalculator.MatchResult(m.publicId,m.homeTeamId,m.awayTeamId,m.homeGoals,m.awayGoals,m.finished));",
+            "        return Json.ok(r,Json.map(\"availability\",fixtures.isEmpty()?\"NOT_PROVIDED\":\"AVAILABLE\",",
+            "            \"ruleVersion\",\"pl-3-1-0-goal-difference-goals-v1\",\"entries\",new StandingsCalculator().calculate(fixtures),",
+            "            \"source\",\"R1 fixture results\"));"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\game\\GameServiceBean.java",
+          "line_start": 237,
+          "line_end": 250,
+          "claim": "Server comparison scope/attribute checks",
+          "quoted_lines": [
+            "  JsonNode body=Json.body(r);String snapshotId=Requests.text(body,\"snapshotId\");GameSnapshot s=requiredSnapshot(snapshotId);",
+            "  JsonNode ids=body.get(\"gamePlayerIds\");if(ids==null||!ids.isArray()||ids.size()<2||ids.size()>3)throw new DomainException(\"INVALID_INPUT\",\"比较须选2至3名球员\");",
+            "  List<String> playerIds=new ArrayList<String>();Set<String> unique=new HashSet<String>();List<Object> players=new ArrayList<Object>();",
+            "  for(JsonNode id:ids){if(!id.isTextual()||!unique.add(id.asText()))throw new DomainException(\"INVALID_INPUT\",\"比较球员ID重复或无效\");String pid=id.asText();GamePlayerSnapshot raw=repo.playerSnapshot(s.snapshotId,pid);if(raw==null)throw new DomainException(\"NOT_FOUND\",\"游戏球员不在同一快照\");playerIds.add(pid);GameRosterSnapshot roster=repo.roster(s.snapshotId,pid);players.add(Json.map(\"gamePlayerId\",pid,\"name\",raw(raw).get(\"player_name\"),\"gameTeamId\",roster==null?null:roster.gameTeamId));}",
+            "  JsonNode requested=body.get(\"attributeCodes\");List<String> codes=new ArrayList<String>();",
+            "  if(requested==null||requested.isNull())codes.addAll(RADAR);",
+            "  else {if(!requested.isArray()||requested.size()==0||requested.size()>40)throw new DomainException(\"INVALID_INPUT\",\"属性代码数量无效\");for(JsonNode n:requested){if(!n.isTextual()||codes.contains(n.asText()))throw new DomainException(\"INVALID_INPUT\",\"属性代码重复或无效\");codes.add(n.asText());}}",
+            "  List<Object> series=new ArrayList<Object>();for(String code:codes){",
+            "   GameAttributeDefinition d=repo.definition(DEF_PREFIX+code);",
+            "   if(d==null||!\"APPROVED\".equals(d.interpretationStatus))throw new DomainException(\"ATTRIBUTE_UNINTERPRETED\",\"属性尚未解释: \"+code);",
+            "   List<Object> aligned=new ArrayList<Object>();for(String id:playerIds){GameAttributeValue v=repo.value(s.snapshotId,id,d.definitionId);aligned.add(Json.map(\"gamePlayerId\",id,\"rawValue\",v==null?null:v.rawValue,\"numericValue\",v==null?null:v.numericValue,\"quality\",v==null?\"MISSING\":v.quality));}",
+            "   series.add(Json.map(\"rawCode\",code,\"label\",d.displayName,\"group\",d.attributeGroup,\"values\",aligned));",
+            "  }",
+            "  return Json.ok(r,Json.map(\"snapshotId\",s.snapshotId,\"dictionaryVersion\",s.dictionaryVersion,\"players\",players,\"series\",series),Json.map(\"snapshotId\",s.snapshotId),Collections.emptyList());"
+          ]
+        },
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\real\\HistoricalAttribution.java",
+          "line_start": 17,
+          "line_end": 25,
+          "claim": "Hash/identity/precondition guarded history correction",
+          "quoted_lines": [
+            "        String[] rule=RULES.get(stat.packageHash+\"|\"+stat.playerId+\"|\"+stat.matchId);",
+            "        if(rule==null)return false;",
+            "        String prior=emptyNull(rule[4]),target=emptyNull(rule[6]);",
+            "        if(!Objects.equals(stat.sourceGroupingTeamId,rule[3])||!Objects.equals(stat.matchTeamId,prior)||!Objects.equals(stat.attributionQuality,rule[5]))",
+            "            throw new IllegalStateException(\"Historical attribution source guard failed: \"+stat.playerId+\"/\"+stat.matchId);",
+            "        if(target!=null&&!participantCodes.contains(target.substring(target.lastIndexOf(':')+1)))",
+            "            throw new IllegalStateException(\"Historical attribution is not a fixture participant\");",
+            "        stat.matchTeamId=target;stat.attributionQuality=rule[7];return true;",
+            "    }"
+          ]
+        }
+      ],
+      "verified_scope": "Backend read composition, comparisons, simulated membership and guarded historical attribution inspected; frontend cannot decide rules merely by changing display.",
+      "verification_limits": "This is current implementation strength, not an invented teacher requirement for specific football features. Full production write/provenance tests not rerun.",
+      "minimum_remediation": null,
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\source-numbered.txt"
+      ]
+    },
+    {
+      "id": "B-F14",
+      "title": "用户及会员更新返回的新版本是否可见待容器验证",
+      "kind": "static_uncertainty",
+      "proposed_course_classification": "D",
+      "requirements": [],
+      "evidence": [
+        {
+          "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\identity\\IdentityServiceBean.java",
+          "line_start": 19,
+          "line_end": 20,
+          "claim": "Update returns view without explicit flush",
+          "quoted_lines": [
+            "  if(r.path.startsWith(\"/admin/users/\")){Requests.admin(actor);Requests.method(r,\"PUT\");UserAccount u=repo.find(r.path.substring(13));if(u==null)throw new DomainException(\"NOT_FOUND\",\"账号不存在\");repo.lock(u);if(Requests.version(b)!=u.version)throw new DomainException(\"VERSION_CONFLICT\",\"账号版本已变化\");if(u.id.equals(actor.id))throw new DomainException(\"FORBIDDEN\",\"不能通过此接口修改自己的管理员权限\");if(b.has(\"active\")){u.active=b.get(\"active\").asBoolean();if(!u.active)repo.revokeAll(u.id);}if(b.has(\"role\")){String role=Requests.text(b,\"role\");if(!Arrays.asList(\"ADMIN\",\"MAINTAINER\",\"USER\").contains(role))throw new DomainException(\"INVALID_INPUT\",\"角色无效\");u.role=role;repo.revokeAll(u.id);}repo.audit(actor.id,\"UPDATE_USER\",u.id,r.requestId);return Json.ok(r,view(u));}",
+            "  if(r.path.startsWith(\"/workspaces/\")&&r.path.endsWith(\"/members\")){Requests.method(r,\"POST\");String ws=r.path.split(\"/\")[2];requireWorkspaceOwner(actor,ws);String uid=Requests.text(b,\"userId\");if(repo.find(uid)==null)throw new DomainException(\"NOT_FOUND\",\"用户不存在\");WorkspaceMember m=repo.member(ws,uid);if(m==null){m=new WorkspaceMember();m.id=ws+\"|\"+uid;m.workspaceId=ws;m.userId=uid;m.role=\"MEMBER\";repo.save(m);}else if(!m.role.equals(\"OWNER\")){if(Requests.version(b)!=m.version)throw new DomainException(\"VERSION_CONFLICT\",\"成员版本变化\");m.active=b.path(\"active\").asBoolean(true);}repo.audit(actor.id,\"WORKSPACE_MEMBER\",m.id,r.requestId);return Json.ok(r,m);}"
+          ]
+        }
+      ],
+      "verified_scope": "@Version entity modified and view constructed without explicit flush in these branches.",
+      "verification_limits": "Do not report stale version as confirmed defect: provider/container timing not exercised by current memory probe.",
+      "minimum_remediation": "Isolated HTTP/container update then compare returned version with subsequent GET; flush before constructing version-bearing DTO if needed.",
+      "artifacts": [
+        "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\source-numbered.txt"
+      ]
+    }
+  ],
+  "verification": {
+    "maven_default": {
+      "tests": 49,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "executed": 48,
+      "exit_code": 0
+    },
+    "catalog_separate_supplement": {
+      "original_method_passed": 1,
+      "exit_code": 0,
+      "original_verify_skip_preserved": true
+    },
+    "real_it_separate": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "read_only": true,
+      "current_after_server_restart": false
+    },
+    "node": {
+      "scripts_passed": 3,
+      "mock_vm_not_browser": true
+    },
+    "artifact_comparison": {
+      "war_classes": 2460,
+      "ear_classes": 1175,
+      "project_war": 7,
+      "project_ear": 97,
+      "all_equal": true,
+      "source_inputs": 1416,
+      "changed_source_inputs": 0,
+      "whole_archive_equality_claimed": false
+    },
+    "sandbox": "First EAR build ZipFileSystem.checkWritable sandbox failure raw preserved; approved isolated reruns succeeded. First IT Permission denied: connect observed but raw log overwritten by passing rerun; do not claim preserved first-IT raw log."
+  }
+}

@@ -1,0 +1,5 @@
+  企业架构框架（2/4）
+
+
+n 需求与实现分离
+Separating requirements from implementation

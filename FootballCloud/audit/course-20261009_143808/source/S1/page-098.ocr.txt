@@ -1,0 +1,25 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+1 基 于 SaaS 模 式 TOMCAT 中 间 件 服 务 器 A
+～ N Server Runtime Environment
+Tomcat Server
+specify the installation directory
+Apache Tomcat 四
+Tomcat installation directory•.
+D ： \Programmer\CloudComputingV2EE\apache-tomcat-9.O.24
+JRE ：
+Workbench default JRE
+6 、 选 择 tomcat 9 的 安 装 路 径
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+Browse..
+0 n 《 Oad and 《 nstall.
+lnstalled JREs …
+7 、 Finish,
+0
+完 成 配 置
+心 Back
+Finish
+Cancel

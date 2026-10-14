@@ -1,0 +1,32 @@
+丨 服 务 器 集 群
+： 冫 积 计 算 机 学 院
+CS
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+到 | aas 服 务 器 集 群 ， 通 过 虚 拟 化 组 织 技 术 ， 建 立 声 音 、 图 像 、 视 频 、 多 模 式 文 档 、
+2 维 、 3 维 等 素 材 的 虚 拟 化 组 织 、 存 储 机 制 ， 实 现 对 计 算 资 源 、 模 型 资 源 、 素 材
+资 源 的 储 存
+lntel i5 3 ， 2GHz
+IaaS （ \ = 70 ）
+t " 也 2
+防 火 墻
+laash&% 器 一\
+Windows 7
+虔 巫 2
+Ipv4 Ipv6
+〈 thdefined>
+忄
+〈 伽 d 〉
+0 屠 3
+以 № ed >
+网 爷 貞
+Metnory 4G
+0
+100G Storge
+挛
+物 巫 勞 2
+挛
+寫 泽 老 ． 3
+h\rchltectl' re Area 'laaS
+巛 网 连 〉
+双 d >

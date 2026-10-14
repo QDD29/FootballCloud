@@ -1,0 +1,38 @@
+业 务 服 务 案 例
+。 步 骤 3 之 后 的 结 果 域
+Resulting domains after Step # 3
+0
+0
+PIanning
+(PLA)
+Travel agency
+(TRA)
+Purchasing
+(PUR)
+Resource
+Management
+RSM
+lnternet
+(INT)
+Production
+Custom Tours
+PCT)
+Production
+Package Tours
+(PPT)
+Customer
+Management
+(CUM
+Call Center
+(CCE)
+B00king
+「 er
+Management
+ORM
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+Service
+(SRV)

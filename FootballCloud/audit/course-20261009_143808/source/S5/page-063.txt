@@ -1,0 +1,26 @@
+    基于SOA架构的IT解决方案
+
+n  SOA架构的IT解决方案IT Solution: Service Oriented Architecture
+Build Applications Effectively
+n  两个基本概念
+    p服务Services: 可认为是组件components、业务功能business functions,或者Web服务web services
+    ü 例如： Create Invoice
+    ü                Delete Account
+    p编排Orchestration:将服务组合到业务流程中the combining of services into business processes
+    ü 优点：快速构建和集成-无需软件编码/开发                                                                 Flexible
+                      Build and integrate quickly - without software coding/development    Architecture
+                                                                                                   PROCESS
+    ü 轻松优雅地处理错误                                 Application Stove Piping
+
+                                                                                                     receive
+        Handle errors easily and elegantly                                                    SCOPE  getSSN
+
+                                                                                                     getRating
+
+                                                                                               FLOW
+                                                                                 SOA
+                                                                                                 invoke invoke
+                                                                      < >S %                    receivereceive
+                                                                      = |+ -
+                                                                                                     select
+                                                                                                     review

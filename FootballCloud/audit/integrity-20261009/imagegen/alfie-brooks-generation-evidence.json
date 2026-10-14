@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-09",
+  "system_id": "REAL:PL:PLAYER:491460",
+  "tool": "image_gen.imagegen",
+  "media_kind": "AI_DERIVED",
+  "authorization": "User authorized realistic generated head portraits based on verified real references when suitable originals unavailable",
+  "reference_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_491460.png",
+  "reference_sha256": "5d4162881180c4848c7661745153e8a19bad3d9ad8c9a6155f392b0655c4320f",
+  "generated_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\imagegen\\alfie-brooks-generated-final.png",
+  "generated_sha256": "97806b8e4f131a1e3072131d76364fbc744448c6c536901f78c84ad3cc36cf33",
+  "prompt": "Create a realistic head-and-neck football player portrait from the supplied reference. The subject is Alfie Brooks, ONLY the curly brown-haired goalkeeper wearing GREEN on the RIGHT half of this two-player photograph. Do not use or blend the face of the white-shirt player on the left. Faithfully preserve the right goalkeeper's facial proportions, hairline, curly brown hair, skin tone, eyes, nose, jaw and young adult appearance. Natural photographic texture, no beautification. Head in the same slight three-quarter angle as the reference, full hair silhouette, both ears where visible, complete neck and green goalkeeper collar. Center on square transparent canvas, 12 percent empty margin above hair and ample side margins. Shoulders only at bottom. No text, logos, watermark, invented accessories. This will be explicitly labeled an AI-assisted portrait based on a real reference, not an original photograph.",
+  "transparent_background": true,
+  "root_visual_review": "Full hair and neck visible; right green goalkeeper reference only; AI-derived likeness, not original photography"
+}

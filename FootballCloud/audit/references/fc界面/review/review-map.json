@@ -1,0 +1,58 @@
+[
+  {
+    "source": "D:\\云服务工程项目\\FootballCloud\\audit\\references\\fc界面\\previews\\fc界面\\01_主页面_01_联赛赛程与待办.png",
+    "height": 1440,
+    "thumbnail": "FootballCloud\\audit\\references\\fc界面\\review\\01.jpg",
+    "key": "01_主页面_01",
+    "status": "OK",
+    "width": 2560
+  },
+  {
+    "source": "D:\\云服务工程项目\\FootballCloud\\audit\\references\\fc界面\\previews\\fc界面\\03_球队阵容管理页面_01_首发阵容与球员资料.png",
+    "height": 1440,
+    "thumbnail": "FootballCloud\\audit\\references\\fc界面\\review\\02.jpg",
+    "key": "03_球队阵容管理页面_01",
+    "status": "OK",
+    "width": 2560
+  },
+  {
+    "source": "D:\\云服务工程项目\\FootballCloud\\audit\\references\\fc界面\\previews\\fc界面\\07_转会页面_04_搜索球员与筛选条件.png",
+    "height": 1440,
+    "thumbnail": "FootballCloud\\audit\\references\\fc界面\\review\\03.jpg",
+    "key": "07_转会页面_04",
+    "status": "OK",
+    "width": 2560
+  },
+  {
+    "source": "D:\\云服务工程项目\\FootballCloud\\audit\\references\\fc界面\\previews\\fc界面\\07_转会页面_03_我的报价.png",
+    "height": 1440,
+    "thumbnail": "FootballCloud\\audit\\references\\fc界面\\review\\04.jpg",
+    "key": "07_转会页面_03",
+    "status": "OK",
+    "width": 2560
+  },
+  {
+    "source": "D:\\云服务工程项目\\FootballCloud\\audit\\references\\fc界面\\previews\\fc界面\\07_转会页面_05_转会历史记录_所有俱乐部.png",
+    "height": 1440,
+    "thumbnail": "FootballCloud\\audit\\references\\fc界面\\review\\05.jpg",
+    "key": "07_转会页面_05",
+    "status": "OK",
+    "width": 2560
+  },
+  {
+    "key": "08_联赛和赛事页面_04",
+    "status": "NO_MATCH"
+  },
+  {
+    "key": "10_日历表页面_01",
+    "status": "NO_MATCH"
+  },
+  {
+    "key": "13_球员对比页面_01",
+    "status": "NO_MATCH"
+  },
+  {
+    "key": "18_球员能力概览页面_01",
+    "status": "NO_MATCH"
+  }
+]

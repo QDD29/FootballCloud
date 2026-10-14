@@ -1,0 +1,19 @@
+    软件开发知识和技能
+
+Ø  先修课程                                                            Ø   熟悉/用过的浏览器端开发
+   n   高级语言程序设计                      人，其中：                             n   HTML/XHTML/HTML5            人
+       Java     人，C     人，C++     人，Python     人                       n   CSS/CSS3/ Bootstrap              人
+    n   面向对象程序设计(C++)             人
+    n  软件设计与体系结构                  人                                    n   XML/JSON                                 人
+   n   Web 中间件技术                           人                           n   JavaScript/ jQuery/E4X          人
+Ø   熟悉/用过的软件开发环境与工具                                                    n   HTML/XML DOM                     人
+    n  PowerBuilder          人        n  JDK                       人   n   AJAX                                           人
+   n   Visual Studio           人      n  MyEclipse           人         n   DHTML                                       人
+                                                                       n   Java Applet                                人
+   n   其他________________          人
+Ø  熟悉/用过的中间件                                                       Ø   熟悉/用过的服务器端开发
+   n   TomCat                      人 n   IIS                         人 n   ASP/VBScript                            人
+   n   WildFly/JBOSS          人      n   WebLogic等       人             n   Java Servlet/Bean                    人
+Ø  熟悉/用过的数据库                                                           n   PHP                                             人
+   n   SQL Server                人   n   MySQL                 人       n   SQL                                             人
+   n   ORACLE                     人  n   其他_____          人            n   ADO                                            人

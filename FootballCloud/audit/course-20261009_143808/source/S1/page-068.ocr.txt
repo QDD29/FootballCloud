@@ -1,0 +1,82 @@
+吏 用 PowerDesigner 进 行 laas 服 务 器 集 群 建 模
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+2 绘 制 | aaS 服 务 器 集 群 图
+PowerDesiqner (EAM 急 沟 盈 智 医 疖 云 务 T 用 场 图 一 D.*-
+file Edit View Model Symbol Report Reposit01Y 100 、 ，
+1 、 右 键
+Object Browser
+ram 1
+垤 叾 瞓
+」 .Archite
+囗 生 护
+一 囗 獼 夯
+龟
+tw 劊
+智 疔 云 服 务 工 程 应 用 景 图
+2 、 新 建
+Save
+Save As-
+Save As New
+Close
+Detdch from Workspace
+ove 忆 Project Directory
+Find Objects,.
+lmpdCt dnd Linedge Ar1dlysis.„
+Check ModeI..
+Merge MOdel...
+Model Options,..
+Listof
+Check ln„
+Upddte from RepositorY„
+Compare with Repository„
+Spell Check„
+Edit
+Propertles
+Ctrl+S
+Ctrl+Alt+F4
+Ctrl+F
+Ctrl+F11
+F4
+ShifttF6
+Ctrl+Alt+l
+F2
+Alt+Enter
+Application Architecture Diagram
+Business Communication Didg1dm
+City Planning Diagram
+Organizdtion Chart
+Process Map
+Service Oriented Diagram
+Technology lnfrastructure Diagram
+Dependency Matrix
+Application
+Application Link
+Application Service
+Architecture Area
+rt
+Artifact Folder
+Business FID
+Eusiness Function
+Business Rule
+Component
+Contract
+Data
+Database
+Deployment lnstance
+Document
+File
+Form
+Hardware Server
+lnfrastructure 凵 n
+LiSt Report
+云 贈 务 工 解 决 方 案 \ 息 体 结 构 eam ]
+TechnoIogy lnfrastructur Diagram
+3 、 technology lnffåstructure Di gram
+0
+护 T 祚 人
+不 书 0 屏 R5
+Local 戛 Repositorv

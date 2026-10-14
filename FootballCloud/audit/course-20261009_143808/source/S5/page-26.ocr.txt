@@ -1,0 +1,24 @@
+云 服 务 环 境
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+基 于 云 开 放 数 字 服 务 计 算 环 境 平 台 CI 。 ud ． based Open cyber-lnfrastructure
+0
+0
+具 体 领 域 客 户 用 ， 户 异 构 异 质 异 域 实 体 单 位 业 务 人 员
+一 种 开 放 共 享 具 体 领 域 数 字 化 服 务 生 态 环 境
+IT 人 员
+E 一 一 且 一 只 旺 一 一 且 。 只
+丿 、 石 冂 口 IP
+珩 口 万
+E- 业 一 ． 和 E 一 氵 比 干 服
+基 于 云 开 放 共 享 协 同 多 领 域 软 件 服 务 系 统
+一 种 多 领 域 （ 教 育 、 医 疗 、 企 业 、 “ ． · 一 ） 云 计 算 装 置 与 平 台
+s aas 里 用 服 器
+PaaS 里
+I aaS 服 器
+虚 拟 化 技 术 (OpenStack ， VMWare ， Hypervisors 等 ）
+高 性 能 集 群 服 务 器
+高 速 通 讯 网 络 设 各
+人 悍 仔 储 设 备 其 他 计 算 传 感 设 各

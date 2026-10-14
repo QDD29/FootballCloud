@@ -1,0 +1,539 @@
+[
+  {
+    "system_id": "REAL:PL:PLAYER:232356",
+    "name": "Jenson Jones",
+    "sourceIDs": {
+      "source_namespace": "REAL",
+      "source_id": "232356"
+    },
+    "source_team_names": [
+      "Sunderland"
+    ],
+    "date": "2026-10-09",
+    "profile_url": "https://www.safc.com/news/2026/july/01/jenson-jones-signs-new-contract/",
+    "image_url": "https://images.gc.safcservices.com/fit-in/2400x2400/4f6af220-7548-11f1-9535-1bcb74e7019f.webp",
+    "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_232356.webp",
+    "format": "WEBP",
+    "size": [
+      2400,
+      1350
+    ],
+    "sha256": "b45e23d011b79557c42a80b1acff7543e8b9fc4029d18ae698483f35a4cc4b2f",
+    "identity_evidence": [
+      "Parent actualofficialSunderland DOM root-sources/jenson-new-contract-dom.json headingJensonnewcontract1July2026, namedfull-backU21->firstteam PL232356, exactimageALT/currentSrcbinding."
+    ],
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "search_log": [
+      {
+        "url": "https://www.premierleague.com/en/players/232356/jenson-jones/overview",
+        "result": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/232356/jenson-jones/overview",
+        "result": "Exact data-player-id verified",
+        "published_image_urls": [
+          "https://resources.premierleague.com/premierleague25/photos/players/110x140/232356.png"
+        ]
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/232356.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/232356.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.uefa.com/uefaeuropaleague/clubs/players/250226100--jenson-jones/",
+        "result": "The read operation timed out"
+      },
+      {
+        "url": "https://www.uefa.com/uefaeuropaleague/clubs/players/250226100--jenson-jones/",
+        "result": "The read operation timed out"
+      },
+      {
+        "url": "https://www.uefa.com/uefaeuropaleague/clubs/players/250226100--jenson-jones/",
+        "result": "Remote end closed connection without response"
+      },
+      {
+        "url": "https://www.uefa.com/uefaeuropaleague/clubs/players/250226100--jenson-jones/",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      },
+      {
+        "url": "https://www.uefa.com/uefaeuropaleague/clubs/players/250226100--jenson-jones/",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      }
+    ],
+    "status": "visually_verified_candidate",
+    "next_path": "Club academy/historical profile or captioned official news",
+    "visual_review": "A actual view_image individual original2026-10-09: single corresponding named person, complete top hair and neck, clear face. Laffeynew alternative replaces clippedhero; JensonofficialJuly2026 replacesstandardprovider. No AIused.",
+    "bytes": 134368,
+    "crop_recommendation": "Single central player head+neck; Laffey face native approx150px, keep complete head at x330-440 y25-190."
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:499173",
+    "name": "Harrison Dudziak",
+    "sourceIDs": {
+      "source_namespace": "REAL",
+      "source_id": "499173"
+    },
+    "source_team_names": [
+      "Arsenal"
+    ],
+    "date": "2026-10-09",
+    "profile_url": "https://arsenalyouth.wordpress.com/2025/12/21/confirmed-arsenal-midfielder-harrison-dudziak-joins-braintree-town-on-one-month-loan-deal/",
+    "image_url": "https://arsenalyouth.wordpress.com/wp-content/uploads/2025/12/img_6350.jpg?w=1024",
+    "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_499173.jpg",
+    "format": "JPEG",
+    "size": [
+      1024,
+      880
+    ],
+    "sha256": "0dd953643d0e91b7c162c8001c393f95d9123093fe3ef96cec245c5b12b13da5",
+    "identity_evidence": [
+      "JeorgeBird namedloanreport21December2025 ArsenalU21HarrisonDudziak19toBraintree, exactarticlemainimg; linkedofficialArsenal /news/harrison-dudziak-joins-braintree-town-loan forconfirmation. LocalPL499173namesArsenalHarrison distinctproviderIDs."
+    ],
+    "attribution": "Getty Images / David Price via Jeorge Bird Arsenal Youth; original watermark retained; no reuse license asserted.",
+    "search_log": [
+      {
+        "url": "https://www.premierleague.com/en/players/499173/harrison-dudziak/overview",
+        "result": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/499173/harrison-dudziak/overview",
+        "result": "Exact data-player-id verified",
+        "published_image_urls": [
+          "https://resources.premierleague.com/premierleague25/photos/players/110x140/499173.png"
+        ]
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/499173.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/499173.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.arsenal.com/academy/players/harrison-dudziak",
+        "result": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.arsenal.com/academy/players/harrison-dudziak",
+        "result": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.arsenal.com/fixture/under-18/2024-Feb-17/southampton-u18-2-2-under-18-match-report",
+        "result": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.arsenal.com/fixture/under-18/2024-Feb-17/southampton-u18-2-2-under-18-match-report",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      },
+      {
+        "url": "https://www.arsenal.com/fixture/under-18/2024-Feb-17/southampton-u18-2-2-under-18-match-report",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      },
+      {
+        "url": "https://www.arsenal.com/academy/players/harrison-dudziak",
+        "result": "404 Client Error: Not Found for url: https://www.arsenal.com/academy/players/harrison-dudziak"
+      },
+      {
+        "url": "https://www.arsenal.com/academy/players/harrison-dudziak",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      }
+    ],
+    "status": "visually_verified_candidate",
+    "next_path": "Club academy/historical profile or captioned official news",
+    "visual_review": "A actualview_image1024x880original: single clearlynamedHarrison underArsenalcrest, completefullhairtop+neck, veryclearface; watermarkretainedunaltered inoriginal creditGettyImages/DavidPrice.",
+    "bytes": 118075,
+    "crop_recommendation": "Singleplayer completehead+neck, nativeclear. OriginalretainsGettywatermark."
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:504296",
+    "name": "Coby Ebere",
+    "sourceIDs": {
+      "source_namespace": "REAL",
+      "source_id": "504296"
+    },
+    "source_team_names": [
+      "Everton"
+    ],
+    "date": "2026-10-09",
+    "profile_url": "https://www.evertonfc.com/news/2025/july/08/young-winger-signs-new-two-year-deal-with-everton/",
+    "image_url": "https://images.gc.evertonfcservices.co.uk/fit-in/3200x3200/879ed5d0-5b45-11f0-b8f8-f78656522baf.webp",
+    "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_504296.webp",
+    "format": "WEBP",
+    "size": [
+      3200,
+      1800
+    ],
+    "sha256": "db898066be206f541a303f3cd04de2c323313e83b9b3b38ded23553775407368",
+    "identity_evidence": [
+      "Parent actual official Everton DOM evidence root-sources/ebere-dom.json names Coby Ebere, aged19 bornGermany, two yearcontract8July2025, exact published image UUID same."
+    ],
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "search_log": [
+      {
+        "url": "https://www.premierleague.com/en/players/504296/coby-ebere/overview",
+        "result": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/504296/coby-ebere/overview",
+        "result": "Exact data-player-id verified",
+        "published_image_urls": [
+          "https://resources.premierleague.com/premierleague25/photos/players/110x140/504296.png"
+        ]
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/504296.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/504296.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.evertonfc.com/players/under-21/cobyebere",
+        "result": "No requested player name in page"
+      },
+      {
+        "url": "https://www.evertonfc.com/players/under-21/cobyebere",
+        "result": "No requested player name in page"
+      },
+      {
+        "url": "https://www.evertonfc.com/players/under-21/cobyebere",
+        "result": "No requested player name in page"
+      },
+      {
+        "url": "https://www.evertonfc.com/players/under-21/cobyebere",
+        "result": "No requested player name in page"
+      },
+      {
+        "url": "https://players.football.web.gc.evertonfcservices.co.uk/v1/opta/getsingle?playerSlug=cobyebere",
+        "result": "404 Client Error: Not Found for url: https://players.football.web.gc.evertonfcservices.co.uk/v1/opta/getsingle?playerSlug=cobyebere"
+      },
+      {
+        "url": "https://pages.cms.web.gc.evertonfcservices.co.uk/v2/?fullPath=/players/under-21/cobyebere/",
+        "result": "404 Client Error: Not Found for url: https://pages.cms.web.gc.evertonfcservices.co.uk/v2/?fullPath=/players/under-21/cobyebere/"
+      },
+      {
+        "url": "https://www.evertonfc.com/players/under-21/cobyebere",
+        "result": "No requested player name in page"
+      },
+      {
+        "url": "https://www.bbc.co.uk/sport/articles/cyxnqweg3p6o",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      },
+      {
+        "url": "https://www.bbc.co.uk/sport/articles/cyxnqweg3p6o",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      }
+    ],
+    "status": "visually_verified_candidate",
+    "next_path": "Club academy/historical profile or captioned official news",
+    "visual_review": "A actual view_image full original 2026-10-09: single named player, full top hair and neck, clear native face, no other person; source binding official actual DOM parent snapshot.",
+    "bytes": 304110,
+    "crop_recommendation": "Central single seated player; retain full top hair and neck."
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:514515",
+    "name": "Michael Laffey",
+    "sourceIDs": {
+      "source_namespace": "REAL",
+      "source_id": "514515"
+    },
+    "source_team_names": [
+      "Liverpool"
+    ],
+    "date": "2026-10-09",
+    "profile_url": "https://www.liverpoolfc.com/teams/academy/michael-laffey",
+    "image_url": "https://images.ctfassets.net/rm6ms1yxue4m/2JNY0TgOtqcUIyq20cE4u1/cb1f7933629f5ea01ac6eb6348574c7b/michael-laffey-liverpool-fc-131025.jpg",
+    "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_514515.jpg",
+    "format": "JPEG",
+    "size": [
+      1024,
+      715
+    ],
+    "sha256": "3e0836b9117a67ee22b03e3bc936bd66ea2c2aae8d6bbb365c554d1c4ca7a4aa",
+    "identity_evidence": [
+      "Official individuallynamedAcademyMichaelLaffeypage published alternative namedphoto exactfilename131025.jpg. PL514515 current source; croppedhero retained."
+    ],
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "search_log": [
+      {
+        "url": "https://www.premierleague.com/en/players/514515/michael-laffey/overview",
+        "result": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/514515/michael-laffey/overview",
+        "result": "Exact data-player-id verified",
+        "published_image_urls": [
+          "https://resources.premierleague.com/premierleague25/photos/players/110x140/514515.png"
+        ]
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/514515.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/514515.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.liverpoolfc.com/teams/academy/michael-laffey",
+        "result": "Name present on official page",
+        "title": "Michael Laffey  - Academy - Liverpool FC",
+        "candidate_urls": [
+          "https://contentfulproxy.stadion.io/rm6ms1yxue4m/1t6PE5Xal8Xatpwv3L56wv/a169c28a957e14e70b500bfae4e4ee6a/michael-laffey-hero-image.jpg?fm=webp&fit=fill&f=face&w=2000&h=1015",
+          "https://images.ctfassets.net/rm6ms1yxue4m/1t6PE5Xal8Xatpwv3L56wv/a169c28a957e14e70b500bfae4e4ee6a/michael-laffey-hero-image.jpg?w=1200&h=630&fit=crop&f=face",
+          "https://contentfulproxy.stadion.io/rm6ms1yxue4m/1t6PE5Xal8Xatpwv3L56wv/a169c28a957e14e70b500bfae4e4ee6a/michael-laffey-hero-image.jpg?fm=webp&fit=fill&f=face&w=360&h=183&q=75",
+          "https://contentfulproxy.stadion.io/rm6ms1yxue4m/1t6PE5Xal8Xatpwv3L56wv/a169c28a957e14e70b500bfae4e4ee6a/michael-laffey-hero-image.jpg?fm=webp&fit=fill&f=face&w=768&h=390&q=75",
+          "https://contentfulproxy.stadion.io/rm6ms1yxue4m/1t6PE5Xal8Xatpwv3L56wv/a169c28a957e14e70b500bfae4e4ee6a/michael-laffey-hero-image.jpg?fm=webp&fit=fill&f=face&w=1024&h=520&q=75",
+          "https://contentfulproxy.stadion.io/rm6ms1yxue4m/1t6PE5Xal8Xatpwv3L56wv/a169c28a957e14e70b500bfae4e4ee6a/michael-laffey-hero-image.jpg?fm=webp&fit=fill&f=face&w=1440&h=731&q=75",
+          "https://contentfulproxy.stadion.io/rm6ms1yxue4m/1t6PE5Xal8Xatpwv3L56wv/a169c28a957e14e70b500bfae4e4ee6a/michael-laffey-hero-image.jpg?fm=webp&fit=fill&f=face&w=1920&h=975&q=75",
+          "https://images.ctfassets.net/rm6ms1yxue4m/4tC1wg3LD2VQRU5OSs47Eq/f47bbee729b1024082717c8856b238a4/michael-laffey-app.png",
+          "https://images.ctfassets.net/rm6ms1yxue4m/1t6PE5Xal8Xatpwv3L56wv/a169c28a957e14e70b500bfae4e4ee6a/michael-laffey-hero-image.jpg",
+          "https://images.ctfassets.net/rm6ms1yxue4m/1t6PE5Xal8Xatpwv3L56wv/a169c28a957e14e70b500bfae4e4ee6a/michael-laffey-hero-image.jpg?w=1200",
+          "https://images.ctfassets.net/rm6ms1yxue4m/2JNY0TgOtqcUIyq20cE4u1/cb1f7933629f5ea01ac6eb6348574c7b/michael-laffey-liverpool-fc-131025.jpg"
+        ]
+      },
+      {
+        "url": "https://images.ctfassets.net/rm6ms1yxue4m/1t6PE5Xal8Xatpwv3L56wv/a169c28a957e14e70b500bfae4e4ee6a/michael-laffey-hero-image.jpg",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      },
+      {
+        "url": "https://images.ctfassets.net/rm6ms1yxue4m/2JNY0TgOtqcUIyq20cE4u1/cb1f7933629f5ea01ac6eb6348574c7b/michael-laffey-liverpool-fc-131025.jpg",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      }
+    ],
+    "status": "visually_verified_candidate",
+    "next_path": "Liverpool official full original or alternative image.",
+    "visual_review": "A actual view_image individual original2026-10-09: single corresponding named person, complete top hair and neck, clear face. Laffeynew alternative replaces clippedhero; JensonofficialJuly2026 replacesstandardprovider. No AIused.",
+    "bytes": 110121,
+    "crop_suggestion": "Crop main sole player face and neck from retained original; avoid enlargement if face detail insufficient",
+    "crop_recommendation": "Single central player head+neck; Laffey face native approx150px, keep complete head at x330-440 y25-190."
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:530121",
+    "name": "Zain Silcott-Duberry",
+    "sourceIDs": {
+      "source_namespace": "REAL",
+      "source_id": "530121"
+    },
+    "source_team_names": [
+      "Bournemouth"
+    ],
+    "date": "2026-10-09",
+    "profile_url": "https://www.olympiacos.org/2025/09/10/o-zein-silkot-ntioumperi-ston-olympiako/",
+    "image_url": "https://www.olympiacos.org/wp-content/uploads/2025/09/10/BK5I6681.jpg",
+    "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_530121.jpg",
+    "format": "JPEG",
+    "size": [
+      2048,
+      1325
+    ],
+    "sha256": "a413a99f81c1f07bda68023b0e58a208d18f92d5c2b418ed4989e9dc00d34c88",
+    "identity_evidence": [
+      "Official Olympiacos10September2025 signing individually namesZain, Englishattacker born9July2005 fromBournemouth January2025Chelsea, exactimgalt Greek namedheadline and bodyDOB match PL530121. Saved A/pages/zain-olympiacos.html."
+    ],
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "search_log": [
+      {
+        "url": "https://www.premierleague.com/en/players/530121/zain-silcott-duberry/overview",
+        "result": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/530121/zain-silcott-duberry/overview",
+        "result": "Exact data-player-id verified",
+        "published_image_urls": [
+          "https://resources.premierleague.com/premierleague25/photos/players/110x140/530121.png"
+        ]
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/530121.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/530121.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://rochdaleafc.co.uk/zain-silcott-duberry/",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://rochdaleafc.co.uk/zain-silcott-duberry/",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://rochdaleafc.co.uk/zain-silcott-duberry/",
+        "result": "403 Client Error: Forbidden for url: https://rochdaleafc.co.uk/zain-silcott-duberry/"
+      },
+      {
+        "url": "https://rochdaleafc.co.uk/zain-silcott-duberry/",
+        "result": "403 Client Error: Forbidden for url: https://rochdaleafc.co.uk/zain-silcott-duberry/"
+      },
+      {
+        "url": "https://rochdaleafc.co.uk/zain-silcott-duberry/",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      },
+      {
+        "url": "https://rochdaleafc.co.uk/zain-silcott-duberry/",
+        "result": "403 Client Error: Forbidden for url: https://rochdaleafc.co.uk/zain-silcott-duberry/"
+      },
+      {
+        "url": "https://www.fansnetwork.co.uk/images/news/46765.jpg",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      }
+    ],
+    "status": "visually_verified_candidate",
+    "next_path": "Club academy/historical profile or captioned official news",
+    "visual_review": "A actual view_image individual original2026-10-09: single corresponding named person, complete top hair and neck, clear face. Laffeynew alternative replaces clippedhero; JensonofficialJuly2026 replacesstandardprovider. No AIused.",
+    "bytes": 206882,
+    "crop_recommendation": "Single central player head+neck; Laffey face native approx150px, keep complete head at x330-440 y25-190."
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:547801",
+    "name": "Callum Bates",
+    "sourceIDs": {
+      "source_namespace": "REAL",
+      "source_id": "547801"
+    },
+    "source_team_names": [
+      "Everton"
+    ],
+    "date": "2026-10-09",
+    "profile_url": "https://www.evertonfc.com/news/2025/july/14/new-two-year-contract-for-midfielder/",
+    "image_url": "https://images.gc.evertonfcservices.co.uk/fit-in/2400x2400/924dde60-60b1-11f0-b80d-8f2214280d22.webp",
+    "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_547801.webp",
+    "format": "WEBP",
+    "size": [
+      2400,
+      1350
+    ],
+    "sha256": "a45da2f7fb1489369e617d65f2706baeab4bc41a7898149925cde5e0048a2fea",
+    "identity_evidence": [
+      "Parent actual Everton DOM root-sources/bates-dom.json names Callum Bates, 19 year old Everton U21 midfielder signing2 yearcontract14July2025, published imageUUID."
+    ],
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "search_log": [
+      {
+        "url": "https://www.premierleague.com/en/players/547801/callum-bates/overview",
+        "result": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/547801/callum-bates/overview",
+        "result": "Exact data-player-id verified",
+        "published_image_urls": [
+          "https://resources.premierleague.com/premierleague25/photos/players/110x140/547801.png"
+        ]
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/547801.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/547801.png",
+        "result": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.evertonfc.com/players/under-21/callumbates",
+        "result": "No requested player name in page"
+      },
+      {
+        "url": "https://www.evertonfc.com/players/under-21/callumbates",
+        "result": "No requested player name in page"
+      },
+      {
+        "url": "https://www.evertonfc.com/players/under-21/callumbates",
+        "result": "No requested player name in page"
+      },
+      {
+        "url": "https://players.football.web.gc.evertonfcservices.co.uk/v1/opta/getsingle?playerSlug=callumbates",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      },
+      {
+        "url": "https://pages.cms.web.gc.evertonfcservices.co.uk/v2/?fullPath=/players/under-21/callumbates/",
+        "result": "404 Client Error: Not Found for url: https://pages.cms.web.gc.evertonfcservices.co.uk/v2/?fullPath=/players/under-21/callumbates/"
+      },
+      {
+        "url": "https://www.evertonfc.com/players/under-21/callumbates",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      },
+      {
+        "url": "https://www.premierleague.com/ar/news/4358923",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      }
+    ],
+    "status": "visually_verified_candidate",
+    "next_path": "Club academy/historical profile or captioned official news",
+    "visual_review": "A actual view_image full original 2026-10-09: single named player, full top hair and neck, clear native face, no other person; source binding official actual DOM parent snapshot.",
+    "bytes": 206614,
+    "crop_recommendation": "Central single seated player; retain full top hair and neck."
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:571087",
+    "name": "Jaydon Jones",
+    "sourceIDs": {
+      "source_namespace": "REAL",
+      "source_id": "571087"
+    },
+    "source_team_names": [
+      "Sunderland"
+    ],
+    "date": "2026-10-09",
+    "profile_url": "https://www.playmakerstats.com/player/jaydon-jones/1070937",
+    "image_url": "https://cdn-img.zerozero.pt/img/jogadores/new/09/37/1070937_jaydon_jones_20251121161205.png",
+    "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_571087.png",
+    "format": "PNG",
+    "size": [
+      500,
+      500
+    ],
+    "sha256": "944d76156ec5f3c54127e12f3848223f5c1efaa949693fdb9f991f408ca75085",
+    "identity_evidence": [
+      "Parent exact namedPlaymakerStats1070937 Sunderland index; official7July2025 Jaydonfirstprofessionalcontract; PL571087 separate from providerID; distinguishHarrisonJonesbrother and JensonJones, DOBconfirmation pending.",
+      "Actualweb PlaymakerStats1070937?edicao_id=222000 explicitly JaydonJones DOB2006-11-03 England, Sunderlandmidfielder; localPL571087 officialcachedpage namesJaydon; 7July2025firstprocontract, notHarrison/Jenson."
+    ],
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "search_log": [
+      {
+        "url": "https://www.premierleague.com/en/players/571087/jaydon-jones/overview",
+        "result": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/571087/jaydon-jones/overview",
+        "result": "Exact data-player-id verified",
+        "published_image_urls": [
+          "https://resources.premierleague.com/premierleague25/photos/players/110x140/571087.png"
+        ]
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/571087.png",
+        "result": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/571087.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.uefa.com/uefaeuropaleague/clubs/players/250226102--jaydon-jones/",
+        "result": "Remote end closed connection without response"
+      },
+      {
+        "url": "https://www.uefa.com/uefaeuropaleague/clubs/players/250226102--jaydon-jones/",
+        "result": "HTTPSConnectionPool(host='www.uefa.com', port=443): Read timed out. (read timeout=24)"
+      },
+      {
+        "url": "https://www.uefa.com/uefaeuropaleague/clubs/players/250226102--jaydon-jones/",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      }
+    ],
+    "status": "visually_verified_candidate",
+    "next_path": "Club academy/historical profile or captioned official news",
+    "visual_review": "A actual view_image individual original2026-10-09: single corresponding named person, complete top hair and neck, clear face. Laffeynew alternative replaces clippedhero; JensonofficialJuly2026 replacesstandardprovider. No AIused.",
+    "bytes": 206346,
+    "crop_recommendation": "Single central player head+neck; Laffey face native approx150px, keep complete head at x330-440 y25-190."
+  }
+]

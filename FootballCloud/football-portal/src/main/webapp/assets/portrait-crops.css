@@ -1,0 +1,29 @@
+/* The existing page class owns the portrait's dimensions and decoration.
+   Only the inner original image is translated / uniformly scaled. */
+.fc-media.fc-portrait-window {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+  contain: layout paint;
+}
+.fc-media.fc-portrait-window > .fc-portrait-frame {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.fc-media.fc-portrait-window .fc-portrait-image {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: center bottom;
+}

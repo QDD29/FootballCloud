@@ -1,0 +1,18 @@
+     SOA的概念
+     What is SOA？
+
+
+n  简单地说，就是可以相互通信的服务集合。
+    Simply, a collection of services which can communicate with each other.
+n  服务Services
+    ü 你把什么联系在一起What you connect together
+    ü 服务提供者提供的连接的端点Endpoints of connections provided by service providers
+    ü 一般所指是Web服务By default: web services
+n  通讯Communication
+    ü 接口协议Interface agreements
+    ü 互联网协议Internet protocols
+n  从概念上讲，SOA并不是一个新概念 Conceptually, SOA is not a new idea
+    ü 远程过程调用RPC (Remote Procedure Call) to invoke a procedure anywhere as if on the same machine
+        • RMI (Remote Method Invocation),
+        • CORBA (Common Object Request Broker Architecture)
+        • DCOM (Distributed-Component Object Model)

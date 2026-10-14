@@ -1,0 +1,23 @@
+Course Description
+丸 1 彳 上 /
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+· Cloud Service Engineering is one Of the discipline elective courses fO r undergraduate
+students majoring in softwre engineer.
+The main target Of this course is t0 clarify the knowledge and skills required fO r developing service
+computing s oftwa re on cloud computing platforms.
+This course is focus on the basic concepts Of cloud ser\/lce engineering, S OA design patterns and
+methods, programming language basics, basic technical specifications, engineering design methods
+and implementation techniques, as well as the fu II lifecycle development and implementation fO r cloud
+servlce enyneerlng.
+The teaching contents a re mainly covered by the following aspects: lntroduce the concepts, design
+methods, and strategies related tO SaaS, PaaS, laaS, as well as the relevant technologies for S OA design
+and implementation; Guide the configuration and establishment Of a development environment and
+platform fO r cloud service engmeering based on mainstream software architecture, and design,
+develop, code, compile, configure, and deploy SaaS and PaaS service components.
+The difficulties Of teaching contents a re described as followings: SOA software implementation
+methodology, S OA servlce component design, cloud service engineering technical specifications, and
+the design and implementation Of distributed software architecture fO r cloud service platforms (SaaS,
+PaaS, laaS).

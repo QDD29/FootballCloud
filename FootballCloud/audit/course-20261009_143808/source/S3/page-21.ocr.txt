@@ -1,0 +1,27 @@
+体 系 结 构 及 设 计
+丸 1 彳 上 /
+· 领 域 云 服 务 体 系 结 构 及 设 计
+VlaaS 层 体 系 结 构 分 析 、 设 计 、 以 及 设 计 模 式
+VPaaS 层 体 系 结 构 分 析 、 设 计 、 以 及 设 计 模 式
+•E-Organization E 组 织 管 理 服 务 模 型
+•E-BusinessLine E 企 业 管 理 服 务 模 型
+一 研 发 业 务 线 R & D BusinessLine
+一 生 j谠）业《 务 线 Manufacting BusinessLine
+'“ 销 ）业《 务 线 Marketing BusinessLine
+•E-Product/Service E 产 品 / 服 务 管 理 服 务 模 型
+•Multi-Tenant 多 租 户 管 理 服 务 与 模 型
+•Multi-Organization 多 组 织 管 理 服 务 模 型
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+VSaaS 层 体 系 结 构 分 析 、 设 计 、 以 及 设 计 模 式
+· 云 工 程 CIoud Project
+· 云 服 务 环 境 工 厂 模 式
+Cloud Service Environment Fa ctO ry Patte r n
+· 抽 象 云 服 务 环 境 模 式
+Abstract Cloud Service Environment Patte r n
+· 门 户 模 式 portal Patte r n
+· 门 户 构 建 者 模 式 porta | BuiIder Patte rn
+· 用 户 门 户 外 观 设 计 模 式 User Po rta 《 Facade Patte r n

@@ -1,0 +1,3 @@
+   使用PowerDesigner进行IaaS服务器集群建模
+
+2. 绘制IaaS服务器集群图，示例图：IaaS 服务器集群的服务模式

@@ -1,0 +1,18 @@
+   应用领域示例
+
+n 电子商务E-Commerce
+
+                   购买Buy                支付授权Authorize
+                   收取Get       商店                             银行Bank
+                               store        支付确认Ok
+
+
+                               订单   收据
+                                      receipt1    Payment1
+                                order1         支付
+                                                        Bbill1
+                                                     账单
+
+
+                                     供应商
+                                    Supplier1

@@ -1,0 +1,26 @@
+0 云 计 算 是 分 布 式 计 算 （ Distributed Computing) 、 并 行 计 算 (parallel Computing) 、 效 用 计
+算 （ UtiIity Computing) 、 网 络 存 储 （ Network Storage Technologies) 、 虚 拟 化 （
+Virtualization) 、 负 载 均 衡 (Load Balance) 等 计 算 机 与 网 络 技 术 发 展 融 合 的 产 物 ， 它 为 云
+环 境 构 建 可 灵 活 配 置 、 管 理 的 ， 包 括 服 务 器 、 网 络 、 存 储 设 备 、 应 用 软 件 、 服 务 等 在 内 的
+资 源 共 享 池 ， 提 供 按 使 用 量 付 费 的 服 务 模 式 。
+。 边 缘 计 算 ， 是 指 在 靠 近 物 或 数 据 源 头 的 一 侧 ， 采 用 网 络 、 计 算 、 存 储 、 应 用 核 心 能 力 为 一
+体 的 开 放 平 台 ， 就 近 提 供 最 近 端 服 务 。 其 应 用 程 序 在 边 缘 侧 发 起 ， 产 生 更 快 的 网 络 服 务 响
+应 ， 满 足 行 业 在 实 时 业 务 、 应 用 智 能 、 安 全 与 隐 私 保 护 等 方 面 的 基 本 需 求 。 边 缘 计 算 处 于
+物 理 实 体 和 工 业 连 接 之 间 ， 或 处 于 物 理 实 体 的 顶 端 。
+云 计 算 的 特 点
+核 心 网 络
+虚 拟 化
+云 计 算 与 边 缘 计 算
+Cloud-Computing
+按 需 服 务
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+通 用 性
+Cloud%
+高 可 靠 性
+高 可 扩 展 性
+极 其 廉 价
+* 图 片 引 自 网 络

@@ -1,0 +1,67 @@
+IJML 建 模 技 术
+CS
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+到 UML(Unified Language ） 是 面 向 对 象 开 发 中 一 种 通 用 的 图 形 化 建 模 语 言 。
+/ 指 用 模 型 元 素 来 组 建 整 个 系 统 的 模 型 ， 模 型 元 素 包 括 系 统 中 的 类 、 类 和 类 之 间 的 关 联 、 类 的 实 例 相
+互 配 合 实 现 系 统 的 动 态 行 为 等 。
+由 视 图 view 、 图 diagram 、 模 型 元 素 丨 和 通 用 机 制 mechanism 等 部 分 组 成 。
+/ 视 图 是 表 达 系 统 的 某 一 方 面 特 征 的 UML 建 模 元 素 的 子 集 ， 由 多 个 图 构 成 ， 是 在 某 一 个 抽 象 层 上 对 系
+统 的 抽 象 表 示
+/ 图 是 模 型 元 素 集 的 图 形 表 示 ， 通 常 为 弧 （ 关 系 ） 和 顶 点 （ 其 他 模 型 元 素 ） 相 互 连 接 构 成 的
+/ 模 型 元 素 代 表 面 向 对 象 中 的 类 、 对 象 、 消 息 和 关 系 等 概 念 ， 是 构 成 图 的 最 基 本 的 常 用 概 念
+/ 通 用 机 制 用 于 表 示 其 它 信 息 ， 比 如 注 释 、 模 型 元 素 的 语 义 等
+/ 它 还 提 供 扩 展 机 制 ， 使 UML 语 言 能 够 适 应 一 个 特 殊 的 方 法 （ 或 过 程 ） ， 或 扩 充 至 一 个 组 织 或 用 户
+。 UML 构 模 块
+Clas
+ßttrib.des
+/ 事 物
+0perdms
+fa 国
+Usecase
+Collaboration
+。 结 构
+0
+。 分 组
+注 释
+0
+/ 关 系
+M essge
+mponent
+VisibiIity
+Pub1ic
+0 ct
+Private
+Nde
+Ciass
+Student
++name:Stnng
+# 黿 山 釕
+． ct String
++ Display 0
+． A 0
+． E 血 0
+#Delete()
+ResponsibiIities
+—ManagestJdentinacIass
+lnterface
+StudentApplication 4—Name
+state
+“ As 励 on -
+Generahzation
+note
+Realization
+* 图 片 引 自 互 联 网
+Attributes
+Opetations
+coponent
+（ T 飞 n or
+tuden
++ name ： String
+# roll ： lnteger
+· section ： String
++ DispIay 0
+· Add 0
+． Edit()
+# Delete 0

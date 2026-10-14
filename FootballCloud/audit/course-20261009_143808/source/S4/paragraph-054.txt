@@ -1,0 +1,18 @@
+PaaS层技术
+N-Tier架构
+服务架构及设计模式： WCF、OSGI、RESTful、…….
+Web Tier 技术： HTML/CSS/JAVASCRIPT/, Servlet/JSP，ASP/ASP.NET, …
+BusinessLogic Tier 技术： EJB， Spring， …….. JNDI
+Data Resource Tier: Database, Hadoop, JPA, Hibernate, DAO 
+Design Pattern: Factory, AbstractFactory, Builder, Façade, Strategy, …….
+核心业务流程服务
+
+
+
+
+
+
+
+
+
+NOTES:

@@ -1,0 +1,30 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+1 基 于 SaaS 模 式 TOMCAT 中 间 件 服 务 器 A
+Apache Tomcat/9.O.24
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+0
+0 0
+12 、 打 开 浏 览 器 ， 输 入 甲 ．
+Port 访 问 to mcat 中 间 件
+主 页 。
+a. 若 使 用 官 网 下 载 的
+tf you 、 0 的 00 g you 、 0 噁 ucce 的 ul ， 的 《 以 Tomcat. C0t 》 g ' 0 № t ' ，
+Rocommonded R•ading:
+tomcat
+Po rt
+127 ． 0 ． 0 ． 1 ： 8080
+b. 若 为 实 验 提 供 的
+为
+为
+Dev• 幻 pe ' 以 k 5 rt
+Managing Tomcat
+000m 旧 nta 心 on
+G•tting HøIp
+EAQ •nd 的 世 、 0 炀
+tomcat
+127n0 ． 1 ： 8088
+Po rt

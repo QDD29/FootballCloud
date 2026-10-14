@@ -1,0 +1,72 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 基 于 PaaS 模 式 MyEclipse 2017 面 向 服 务 开 发 环 境
+12
+GeneraI->Startup
+and Shutdown 。
+'@ preferences
+： type filter text
+General
+Appearance
+Capabilities
+Compare/PatCh
+Content Types
+） Editors
+GIobalization
+Network Connections
+Notifications
+rspecuves
+S ch
+Sec ty
+） Startup and Shutdown
+Tractng
+IJI R 印 0 iv 以 S Mon
+user Storage Service
+Web Brovser
+） workspace
+， Ant
+Database
+》 Files and Editors
+， Frameworks
+GradIe
+Help
+， Java
+、 JavaScriot
+0
+Startup and Shutdown
+囗 Refresh wOrkspace on Startup
+囝 Confirm exit when closing last window
+Plug•ins activated on startup:
+[ 二 ] Fires clean after software installation
+MyEclipse Dashboard
+[ 」 MyEclipse JavaScript lntegratton
+[ ] Enhanced Explorer
+[ ] MyEclipse Memory Monitor
+[ 」 MyEclipse Migration Support UI
+[ ] Angular Support IJI
+[ 二 丨 Webclipse's Theming Contributions
+[ ] TypeScript
+[ 二 Slack
+[ 〕 MyEclipse File Creation Wizards
+[ ] MyEclipse Backward CompatibiIity
+[ 二 1 lCEfaces lntegration for MyEclipse
+[ ] MyEcIipse Perspective Plug-in
+[ 」 Delivery Runtime JRE
+[ ] Delivery Package Runtime UI
+[ 二 丨 Delivery Package Runtime 引
+[ 二 Delivery Package Runtime UI for E42
+[ ] P2 Update Protection
+[ ] Skyway Composite Editor Framework
+〔 一 1 Skvwav MvEcliDse For Sprina
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+囗 ×
+13 、 所 有 勾 选 的 项
+目 全 部 去 掉 ， 不 勾
+选 任 何 项 目 。 防 止
+启 动 和 终 止 时 有 其
+他 活 动 影 响 ， 进 而
+延 长 启 动 和 结 束 的
+等 待 时 间 。

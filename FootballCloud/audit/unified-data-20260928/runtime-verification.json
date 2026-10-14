@@ -1,0 +1,127 @@
+{
+  "health": "UP",
+  "releaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232",
+  "teamScorers": [
+    {
+      "team": "Man Utd",
+      "playerId": "REAL:PL:PLAYER:446008",
+      "goals": 11,
+      "matchesAudit": true
+    },
+    {
+      "team": "Leeds",
+      "playerId": "REAL:PL:PLAYER:177815",
+      "goals": 14,
+      "matchesAudit": true
+    },
+    {
+      "team": "Arsenal",
+      "playerId": "REAL:PL:PLAYER:224117",
+      "goals": 14,
+      "matchesAudit": true
+    },
+    {
+      "team": "Newcastle",
+      "playerId": "REAL:PL:PLAYER:208706",
+      "goals": 9,
+      "matchesAudit": true
+    },
+    {
+      "team": "Spurs",
+      "playerId": "REAL:PL:PLAYER:212319",
+      "goals": 11,
+      "matchesAudit": true
+    },
+    {
+      "team": "Aston Villa",
+      "playerId": "REAL:PL:PLAYER:178301",
+      "goals": 16,
+      "matchesAudit": true
+    },
+    {
+      "team": "Chelsea",
+      "playerId": "REAL:PL:PLAYER:475168",
+      "goals": 15,
+      "matchesAudit": true
+    },
+    {
+      "team": "Everton",
+      "playerId": "REAL:PL:PLAYER:486385",
+      "goals": 9,
+      "matchesAudit": true
+    },
+    {
+      "team": "Liverpool",
+      "playerId": "REAL:PL:PLAYER:510663",
+      "goals": 11,
+      "matchesAudit": true
+    },
+    {
+      "team": "Nott'm Forest",
+      "playerId": "REAL:PL:PLAYER:222531",
+      "goals": 15,
+      "matchesAudit": true
+    },
+    {
+      "team": "West Ham",
+      "playerId": "REAL:PL:PLAYER:178186",
+      "goals": 9,
+      "matchesAudit": true
+    },
+    {
+      "team": "Crystal Palace",
+      "playerId": "REAL:PL:PLAYER:231747",
+      "goals": 12,
+      "matchesAudit": true
+    },
+    {
+      "team": "Brighton",
+      "playerId": "REAL:PL:PLAYER:50175",
+      "goals": 13,
+      "matchesAudit": true
+    },
+    {
+      "team": "Wolves",
+      "playerId": "REAL:PL:PLAYER:231480",
+      "goals": 3,
+      "matchesAudit": true
+    },
+    {
+      "team": "Man City",
+      "playerId": "REAL:PL:PLAYER:223094",
+      "goals": 27,
+      "matchesAudit": true
+    },
+    {
+      "team": "Fulham",
+      "playerId": "REAL:PL:PLAYER:153682",
+      "goals": 10,
+      "matchesAudit": true
+    },
+    {
+      "team": "Sunderland",
+      "playerId": "REAL:PL:PLAYER:441264",
+      "goals": 7,
+      "matchesAudit": true
+    },
+    {
+      "team": "Burnley",
+      "playerId": "REAL:PL:PLAYER:431639",
+      "goals": 11,
+      "matchesAudit": true
+    },
+    {
+      "team": "Bournemouth",
+      "playerId": "REAL:PL:PLAYER:560262",
+      "goals": 13,
+      "matchesAudit": true
+    },
+    {
+      "team": "Brentford",
+      "playerId": "REAL:PL:PLAYER:502500",
+      "goals": 22,
+      "matchesAudit": true
+    }
+  ],
+  "failureCount": 0
+}

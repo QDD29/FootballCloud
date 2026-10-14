@@ -1,0 +1,65 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 基 于 paaS 模 式 智 慧 医 疗 核 心 业 务 内 核 开 发 环 境 与 平 台
+双 击 进 入 bin 目 录
+2
+双
+击
+standalone.bat
+囗 名 称
+凵 0 、 、 " 叫 099m9 ． Pt 0
+0 》 jconsole.bat
+厶 jconsole.psl
+Jconsole
+西 jdr.bat
+」 jdr.psl
+jdr.sh
+卤 lau
+ar
+， 动 productcon
+0 〕 standalone.bat
+standalone.conf
+01 standalone.conf. bat
+standalone.conf.psl
+standalone.psl
+囗 standalone.sh
+01 vault.bat
+vault.psl
+修 改 日 期
+Zu 0 / 《 / 乙 ， 《 0 湖 Z
+2016 / 1 / 29 16 ： 12
+2016 / 1 / 29 16 ： 12
+2016 ／ 1 / 29 16 ： 12
+2016 / 1 / 29 16 ： 12
+2016 ／ 1 / 29 16 ： 12
+2016 / 1 ／ 29 16 ： 12
+2016 ／ 1 / 29 16 ： 12
+2016 / 1 / 29 16 ： 12
+2016 / 1 / 29 16 ： 12
+2016 / 1 / 29 16 ： 12
+2016 / 1 / 29 16 ： 12
+2016 / 1 / 29 16 ： 12
+2016 / 1 / 29 16 ： 12
+2016 / 1 / 29 16 ： 12
+2016 / 1 / 29 16 ： 12
+2016 / 1 / 29 ． 16 ： 12
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+Windows 批 处 理 文 件
+Windows PowerShell “
+SH 文 件
+Windows 扌 比 处 理 文 件
+Windows PowerShell ·
+SH 文 件
+Executable Jar File
+CONF 文 件
+Windows 批 处 理 文 件
+CONF24#-
+wndows 批 处 理 文 件
+Windows PowerShell ，
+Windows PowerShell “
+SH 文 件
+Windows 批 处 理 文 件
+Windows PowerShell 。

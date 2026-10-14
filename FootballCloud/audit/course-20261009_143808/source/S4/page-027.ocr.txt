@@ -1,0 +1,21 @@
+数 据 / 信 息 体 系 架 构
+Data/Information Architecture
+CS
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+到 数 据 描 述 ： 提 供 一 种 统 一 描 述 数 据 的 方 法 ， 从 而 支 持 数 据 的 发 现 和 共 享 。
+Data Description: Provides a means tO uniformly describe data ,thereby supporting its
+discovery and sharing.
+到 数 据 上 下 文 ： 通 过 一 种 根 据 分 类 法 对 数 据 进 行 分 类 的 方 法 来 促 进 数 据 的 发 现 。 此 外 ，
+还 支 持 在 co 丨 中 取 消 对 权 威 数 据 资 产 的 定 义 。
+Data context: Facilitates discovery Of data through an approach tO the categorization Of
+data according tO taxonomies. Additionally, enables the deifinition Of authoritative data
+assets within a COI.
+到 数 据 共 享 ： 支 持 数 据 的 访 问 和 交 换 ， 其 中 访 问 由 临 时 请 求 （ 如 数 据 资 产 的 查 询 ） 组 成
+， 交 换 由 各 方 之 间 固 定 的 、 重 复 发 生 的 事 务 组 成 。 由 数 据 上 下 文 和 数 据 描 述 标 准 化 区
+域 提 供 的 功 能 启 用 。
+Data Sharing: Supports the access and exchange Of data where access consists Of ad-hoc
+requests (such as a query Of a data asset), and exchange consists Of fixed, re-occurring
+transactions between parties. EnabIed by capabilities provided by both the Data Context
+and Data Description standardization areas.

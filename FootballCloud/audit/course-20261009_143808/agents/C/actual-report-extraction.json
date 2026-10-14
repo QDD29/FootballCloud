@@ -1,0 +1,1153 @@
+[
+  {
+    "path": "C:\\Users\\19148\\Desktop\\云服务器\\检查_20261007_文字信息复核\\report.docx",
+    "sha256": "d7a6840ec93c3eab686f09da994369bbfaf628ed73bfc2abcd5a1d73369df792",
+    "modified": 1791385247.4973845,
+    "blocks": [
+      {
+        "part": "word/document.xml",
+        "paragraph": 1,
+        "text": "北京工业大学"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 2,
+        "text": "2026-2027学年第一学期"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 3,
+        "text": "计算机学院"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 6,
+        "text": "课程名称："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 7,
+        "text": "云服务工程（Cloud Service Engineering） "
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 8,
+        "text": "报告性质："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 9,
+        "text": "□作业报告        ■实验报告"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 10,
+        "text": "学号："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 11,
+        "text": "24080219"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 12,
+        "text": "姓名："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 13,
+        "text": "钱雨童"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 14,
+        "text": "任课教师："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 15,
+        "text": "林绍福"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 16,
+        "text": "课程性质："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 17,
+        "text": "专业选修课"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 18,
+        "text": "学分："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 19,
+        "text": "2"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 20,
+        "text": "学时："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 21,
+        "text": "32"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 22,
+        "text": "班级："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 23,
+        "text": "240802"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 24,
+        "text": "成绩："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 25,
+        "text": "Lab #1 : pass"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 26,
+        "text": "Lab #2 : pass"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 27,
+        "text": "Lab #3 : pass"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 28,
+        "text": "Lab #4 : pass"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 29,
+        "text": "Lab #5 : pass"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 30,
+        "text": "Lab #6 : pass"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 31,
+        "text": "小组成员："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 32,
+        "text": "吴雨泽 钱雨童 田鹏 胡梦飞 弓泽冉 王子晞 许世达 孙凌云 王朝阳 张洪午"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 33,
+        "text": "教师评语："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 34,
+        "text": "1 Lab performance : far above in the requirement: excellent   : "
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 35,
+        "text": "2 Lab performance : above in the requirement: good         : "
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 36,
+        "text": "3 Lab performance : average in the requirement: satisfactory  : "
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 37,
+        "text": "4 Lab performance : below in the requirement: pass         :       "
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 38,
+        "text": "5 Lab performance : far below in the requirement: poor & fail  : "
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 39,
+        "text": "Overrate Score:"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 41,
+        "text": "2026年 10 月 5 日"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 44,
+        "text": "Lab-1(报告题目): "
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 45,
+        "text": "云计算平台（SaaS、PaaS、IaaS）和环境的"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 46,
+        "text": "搭建、配置与部署机制"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 48,
+        "text": "一、Lab Requirement (实验要求)"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 49,
+        "text": "本实验目的：实验和掌握云计算平台（SaaS、PaaS、IaaS）和环境的搭建、配置、与部署机制：能够利用物理/虚拟机作为IaaS服务器，进行PaaS中间件的安装、配置与部署，进一步部署SaaS服务器，要求学生能按理论教学要求，实现云服务工程开发与运行平台与环境；具体任务包括"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 51,
+        "text": "搭建基于物理/虚拟机集群IaaS 层环境与配置；"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 52,
+        "text": "搭建掌握J2EE PaaS 中间件环境；"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 53,
+        "text": "搭建掌握J2EE PaaS 集成开发环境与平台；"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 54,
+        "text": "SaaS 服务器上部署软件方法。"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 57,
+        "text": "评分标准： "
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 58,
+        "text": "按实验 PPT_1 和老师在课堂上的演示，学生在完成每个实验项，成绩： 通过"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 59,
+        "text": "每个实验项目的每一项，按老师要求，完成实验结果，并把实验结果的截图进行拷贝，成绩： 优（90--99）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 60,
+        "text": "     良 (80-89)"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 61,
+        "text": "     中 (70-79)"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 62,
+        "text": "     合格 (60-69)"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 63,
+        "text": "     未通过 (0-59)"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 64,
+        "text": "老师根据学生在实验中的表现，包括实验态度、团队协作、实验环节的表现，写出实验评语，根据每一个实验的具体内容，进行打分。  "
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 66,
+        "text": "二、Lab Requirement Details (实验项目)"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 67,
+        "text": "1．搭建基于物理/虚拟机集群IaaS 层环境与配置；"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 68,
+        "text": "1.1 安装并打开PowerDesigner。"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 71,
+        "text": "双击打开PowerDesigner.exe文件，进行PowerDesigner的安装"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 73,
+        "text": "安装结束时，点击Finish"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 75,
+        "text": "打开PowerDesigner工具，进入到初始界面"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 76,
+        "text": "1.2 使用PowerDesigner 进行 IaaS 服务器集群建模，绘制智慧XX云服务工程应用场景图。"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 77,
+        "text": "要求："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 78,
+        "text": "基础设层（高性能服务器+高速通讯网络+大规模的存储设备+动态分配技术）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 79,
+        "text": "虚拟化技术层"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 80,
+        "text": "云计算平台层（IaaS+PaaS+SaaS）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 81,
+        "text": "XXX云服务环境层（云服务组件集合+云服务接口）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 82,
+        "text": "因特网"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 83,
+        "text": "用户（服务对象/客户+服务提供者/业务人员+服务监管者/管理机构人员+服务接口开发人员）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 84,
+        "text": "以上为基本要求，同学可根据课上的学习和网络查找资料的方式继续细化完善SaaS、PaaS、IaaS层的结构。"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 89,
+        "text": "智慧体育云（足球云）服务工程应用场景图"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 90,
+        "text": "1.3 产生 IaaS 服务器集群:"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 91,
+        "text": "要求："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 92,
+        "text": "按需提供 70 台 IaaS 服务器，每台服务器配置如下："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 93,
+        "text": "Intel i5 3.2GHz (3.2*2^10*2^10 次运算)"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 94,
+        "text": "Memory 4G"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 95,
+        "text": "100G Storage"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 96,
+        "text": "Ipv4 Ipv6 网络"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 97,
+        "text": "Window OS"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 98,
+        "text": "防火墙（反入侵+防病毒）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 99,
+        "text": "安全机房  "
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 100,
+        "text": "70台服务器通过网络节点进行互联互通。"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 101,
+        "text": "以上为基本要求，同学可根据课上的学习和网络查找资料的方式绘制服务器集群的分布式计算和存储逻辑。"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 102,
+        "text": "运行结果"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 105,
+        "text": "IaaS 服务器-N计算资源 （N=1， 2， …. 70）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 108,
+        "text": "IaaS 服务器-N 防病毒、防火墙安全机制"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 111,
+        "text": "IaaS 服务器-N IPV4 网络通讯能力"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 114,
+        "text": "IaaS 服务器集群（70台实体/虚拟服务器）的服务模式"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 116,
+        "text": "2．搭建掌握J2EE PaaS 中间件环境（可选Visual Studio 2012 WCF开发环境）;"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 117,
+        "text": "2.1 基于PaaS 模式 使用 PowerDesigner 基础软件的软件服务分析和设计环境"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 118,
+        "text": "要求："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 119,
+        "text": "PaaS服务模式环境要求如下："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 120,
+        "text": "基础设施（硬件+操作系统+网络配置等）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 121,
+        "text": "运行时环境（.Net Frameword 或 J2EE Middleare）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 122,
+        "text": "软件开发平台（MyEclipse 或 Visual Studio）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 123,
+        "text": "中间件（IIS+J2EE Web Middleware等）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 124,
+        "text": "以上为基本要求，同学可根据课上的学习和网络查找资料的方式细化运行时环境和中间件部分。"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 127,
+        "text": "基于PaaS 模式分析设计环境"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 129,
+        "text": "2.2 基于 Visual Studio WCF 面向服务开发环境（与2.3小节二选一）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 130,
+        "text": "基于PaaS 模式 Visual Studio WCF 开发环境"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 131,
+        "text": "2.3 基于 PaaS 模式 MyEclipse面向服务开发环境（与2.2小节二选一）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 135,
+        "text": "MyEclipse安装成功界面截图"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 139,
+        "text": "Maven 界面截图"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 141,
+        "text": "Startup and Shutdown 页面配置截图"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 142,
+        "text": "2.4 基于 PaaS 模式MySQL数据库存储环境"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 144,
+        "text": "数据库连接页面配置图"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 147,
+        "text": "数据库详情页面图"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 149,
+        "text": "3．搭建掌握J2EE PaaS 集成开发环境与平台（可选Visual Studio WCF开发环境）;"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 150,
+        "text": "要求："
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 151,
+        "text": "展示Tomcat和WildFly中间件的运行时主界面"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 152,
+        "text": "以上为基本要求，同学可根据课上的学习和网络查找资料的方式配置安装Visual Studio的集成开发环境。"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 153,
+        "text": "3．1 基于PaaS 模式SaaS 门户开发环境与平台"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 156,
+        "text": "Tomcat 界面（127.0.0.1:8080 或 127.0.0.1:8088）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 157,
+        "text": "3.2 基于PaaS 模式智慧医疗核心业务内核开发环境与平台"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 159,
+        "text": "WildFly界面（127.0.0.1:8080）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 160,
+        "text": "3.3 基于PaaS模式 Visual Studio SaaS 门户开发环境（可选）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 162,
+        "text": "3.4 基于 PaaS 智慧XXX核心业务内核开发环境与平台（可选）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 164,
+        "text": "4. SaaS 服务器上部署软件方法"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 166,
+        "text": "4.1 基于 SaaS 模式 TOMCAT 中间件服务器"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 170,
+        "text": "MyEclipse的Server Runtime Environments配置Tomcat界面"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 175,
+        "text": "使用MyEclipse打开Tomcat，Console 控制台截图"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 177,
+        "text": "Tomcat 界面（127.0.0.1:8080 或 127.0.0.1:8088）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 178,
+        "text": "4.2 基于 SaaS 模式 JBOSS  中间件服务器"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 182,
+        "text": "MyEclipse的Server Runtime Environments配置WildFly界面"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 186,
+        "text": "使用MyEclipse打开WildFly，Console 控制台截图"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 188,
+        "text": "WildFly界面（127.0.0.1:8080）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 189,
+        "text": "5. AI辅助编程的环境配置（Claude Code实现了要求的云服务环境检测Java 编译和Tomcat部署项目开发，Codex实现了云服务简单示例网站的实现）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 190,
+        "text": "5.1 在vscode中配置Codex ai辅助编程"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 192,
+        "text": "在vscode的扩展中安装codex插件"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 193,
+        "text": "5.2 在vscode中使用Codex辅助编程进行项目设计，差异审查，人工修正，迭代，以及最终的编译实现"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 197,
+        "text": "在vscode中与codex对话，并让codex进行项目设计，给出不修改文件的实施计划"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 199,
+        "text": "在codex设计完成并对计划完成初步审查后，让codex进行实现"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 201,
+        "text": "Codex实现的初版结果"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 204,
+        "text": "通过与Codex进行人机对话，进行项目迭代"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 207,
+        "text": "对Codex生成的代码进行差异审查，审查发现第68行代码不够严谨，除了“停止”和“异常”，任何状态都会显示为绿色。以后增加“维护中”等状态时，也会被显示成正常状态。"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 209,
+        "text": "对Codex生成的代码（原第68行）进行人工修正，这样已知状态的显示不变，未知状态使用现有的灰色样式，判断也更容易阅读。"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 211,
+        "text": "Codex迭代以及差异审查，人工修改后的最终结果，代码编译通过"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 212,
+        "text": "5.3 在vscode中配置 Claude Code ai辅助编程"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 215,
+        "text": "在vscode中安装Claude Code插件（调用DeepSeek模型的API）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 219,
+        "text": "按照DeepSeek开放平台的教程，在Claude Code中配置使用DeepSeek的API"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 220,
+        "text": "5.4 在vscode中使用Claude Code辅助进行项目设计，差异审查，人工修正，迭代，以及最终的编译实现"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 225,
+        "text": "在vscode中与Claude Code对话，并让Claude Code进行项目设计与沟通，给出不修改文件的实施计划"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 227,
+        "text": "Claude Code完成计划设计并人工审查后，进行的第一版实现"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 229,
+        "text": "对Claude Code生成的内容进行差异审查"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 232,
+        "text": "审查后发现代码有一个缺点，通过人工修改增加了通用读取入口，以后要新增一项检测，页面可以直接读任意System属性（第51-54行）"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 235,
+        "text": "Claude Code的实现结果"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 237,
+        "text": "对Claude Code的实现提出修改意见"
+      },
+      {
+        "part": "word/document.xml",
+        "paragraph": 240,
+        "text": "Claude Code的最终实现结果，java与javac均显示1.8。Tomcat在8088启动。"
+      }
+    ],
+    "images": [
+      {
+        "entry": "word/media/image65.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image65.png",
+        "sha256": "66f9c3945081cbc98df4a491c72a6cd5f82d90d74e6b4a2c208151e717af8b8f",
+        "bytes": 663761
+      },
+      {
+        "entry": "word/media/image1.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image1.png",
+        "sha256": "90ea8cfffe744a29e37ef288576a60cf42945809d2d71924f9ebf6b0f8887e9e",
+        "bytes": 163047
+      },
+      {
+        "entry": "word/media/image2.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image2.png",
+        "sha256": "2869a3e638385fc841fa4871ae11d6e7f828befa8507ce197850df2e29a912cb",
+        "bytes": 507139
+      },
+      {
+        "entry": "word/media/image3.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image3.png",
+        "sha256": "cfb67a46a646a46c8b621121bea181f3ebf0da419a1e30fd3c5203e9125b2fac",
+        "bytes": 482883
+      },
+      {
+        "entry": "word/media/image4.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image4.png",
+        "sha256": "3f7aba680124a1fbd8fa0b6b6394f4500783f8859dea733fe74db3ba9700857c",
+        "bytes": 496805
+      },
+      {
+        "entry": "word/media/image5.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image5.png",
+        "sha256": "1aaea9897c54daca9c20400f78d4f236ea530e17e8bc1a5d86a7b12fd3dbbcd3",
+        "bytes": 886889
+      },
+      {
+        "entry": "word/media/image6.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image6.png",
+        "sha256": "6e328479b890657e5596af59dfceebf814c85b4011416ad4aa955cf5ecfc5642",
+        "bytes": 706121
+      },
+      {
+        "entry": "word/media/image7.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image7.png",
+        "sha256": "9b2db45972ba9d48f9909d50d87d3acdfb675da7f58aeab3f679301c81bac6ef",
+        "bytes": 74113
+      },
+      {
+        "entry": "word/media/image8.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image8.png",
+        "sha256": "a313276455bce27ce7833f842ff31e27b01e23a96b858a501978e9cae9be12f4",
+        "bytes": 560361
+      },
+      {
+        "entry": "word/media/image9.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image9.png",
+        "sha256": "b5ca8dd0067f35440ea061c9ca0cf142ac90e4cb8cfe9e63510805d701754d05",
+        "bytes": 96138
+      },
+      {
+        "entry": "word/media/image10.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image10.png",
+        "sha256": "bf1110d34119b0000ceca532cf4c24ae5f3f27fef3c736af571329088a32caac",
+        "bytes": 569708
+      },
+      {
+        "entry": "word/media/image11.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image11.png",
+        "sha256": "6c8f0c31a978af82150e643c4c7e049ab328898a42841c4dbb09f71d0cdfca6c",
+        "bytes": 77660
+      },
+      {
+        "entry": "word/media/image12.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image12.png",
+        "sha256": "ec3e9997a79de592b01de83ac68643a315a915e1da9579e49b7e81fb84b8ad10",
+        "bytes": 545975
+      },
+      {
+        "entry": "word/media/image13.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image13.png",
+        "sha256": "0a25282dff698f9500cd9bf589080509ffe2cca310d28ddcd962dd91a2c9d5f2",
+        "bytes": 321763
+      },
+      {
+        "entry": "word/media/image14.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image14.png",
+        "sha256": "1a0f1d5d3698290c82af31538e7d73303722b48d4834a994ddd669c11e3ecc50",
+        "bytes": 615537
+      },
+      {
+        "entry": "word/media/image15.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image15.png",
+        "sha256": "d3641f547d4e75f5819d6e574848955e0e6ce604277830e09904a67939b069a1",
+        "bytes": 275917
+      },
+      {
+        "entry": "word/media/image16.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image16.png",
+        "sha256": "a867bd390ce0b9d049dcaa7e121242f11aef693de35c9697ccc06a6e176afd8f",
+        "bytes": 659302
+      },
+      {
+        "entry": "word/media/image17.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image17.png",
+        "sha256": "d39797e6d6a7436c03c20cff42eb890e2dd6e11f55b01a6e478d200589aad034",
+        "bytes": 658130
+      },
+      {
+        "entry": "word/media/image18.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image18.png",
+        "sha256": "6220744fa265bc3011b402aca2e789c3d1caebbde31c79e9ce66f70a0b2237fb",
+        "bytes": 582380
+      },
+      {
+        "entry": "word/media/image19.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image19.png",
+        "sha256": "e07d009746df08f4c402776241b78cd3ed33bb0e284eb30dbb6a85a26bdf3fee",
+        "bytes": 654194
+      },
+      {
+        "entry": "word/media/image20.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image20.png",
+        "sha256": "05482e2126e2b20b4c9ea330c7134b4ac2b937293c3ca2bc238c416cffc564c3",
+        "bytes": 573265
+      },
+      {
+        "entry": "word/media/image21.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image21.png",
+        "sha256": "9dfe147a3dfc7c52a9289a9e574f14a48e5839f3c2774973263d89cf5fef1908",
+        "bytes": 371014
+      },
+      {
+        "entry": "word/media/image22.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image22.png",
+        "sha256": "944ab341fb8b5dc5669d4ccfd0168c0445241f37a477cb492bc2c6392fc205ba",
+        "bytes": 444049
+      },
+      {
+        "entry": "word/media/image23.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image23.png",
+        "sha256": "0889bfd409fad18c37030092b580d093663ec6333ae321661de4beeb77b80c1a",
+        "bytes": 469068
+      },
+      {
+        "entry": "word/media/image24.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image24.png",
+        "sha256": "b27c8f5479752f6447a29ad407a71ce770eb04c6c4322ecbc9819043fee5e212",
+        "bytes": 539835
+      },
+      {
+        "entry": "word/media/image25.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image25.png",
+        "sha256": "44749f330f6a2c010be3370147c0bd0be6ec1f00cb192301bca9792aea3b7c4c",
+        "bytes": 456125
+      },
+      {
+        "entry": "word/media/image26.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image26.png",
+        "sha256": "c6cef6a86a29e9da4a24042e79a854b9ae99493341aaee9713d1886ef3dfe6e4",
+        "bytes": 732898
+      },
+      {
+        "entry": "word/media/image27.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image27.png",
+        "sha256": "a3df4a13b595c85c36517b42d1135b9926dd62096af2a046be2b78abf4151c14",
+        "bytes": 823889
+      },
+      {
+        "entry": "word/media/image28.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image28.png",
+        "sha256": "188b6dc7706870992f98d7d844cf778df6e5dafe557dae0de9a8ad900a22d534",
+        "bytes": 403640
+      },
+      {
+        "entry": "word/media/image29.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image29.png",
+        "sha256": "d67dd0823b5c36ab80fab221cdaf870a8d30d77b4bea3043ef8ffc9e340bcef8",
+        "bytes": 471226
+      },
+      {
+        "entry": "word/media/image30.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image30.png",
+        "sha256": "19eaf728dbe53a56493b23f271b746df1652977eb7fd967e7f6afe6c45b4cdf9",
+        "bytes": 316265
+      },
+      {
+        "entry": "word/media/image31.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image31.png",
+        "sha256": "30cebcc8646d24ad095725228a1cea014ca6342b9fc1d0f051bbd6121d31dc7a",
+        "bytes": 524022
+      },
+      {
+        "entry": "word/media/image32.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image32.png",
+        "sha256": "43f6bc3cae5e268552c8d399e96c81b9bdb67e46d90f71502cc70f272a454046",
+        "bytes": 480311
+      },
+      {
+        "entry": "word/media/image33.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image33.png",
+        "sha256": "0dcf84052eae0ec105d4337c21333fbb49c0ffa8942174871627a7f261b458f1",
+        "bytes": 497809
+      },
+      {
+        "entry": "word/media/image34.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image34.png",
+        "sha256": "7653b29aada335b2c0f93b6a98f96df29fec8e44e02151e23daa632ff5090ea6",
+        "bytes": 590579
+      },
+      {
+        "entry": "word/media/image35.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image35.png",
+        "sha256": "fd8c05ea586a7b7e61ea0255c68b8dfdd2e0bab2a405810b421a78eb433d3588",
+        "bytes": 474616
+      },
+      {
+        "entry": "word/media/image36.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image36.png",
+        "sha256": "84bc278be1a6e5efee10bff1b704074c4546e0c22f0f70424192bd72b6ddedea",
+        "bytes": 405817
+      },
+      {
+        "entry": "word/media/image37.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image37.png",
+        "sha256": "b012caaad11c6f0c50d37a4736b26292a7d2c5bbf29d1f7d07fe569ffcb1ec48",
+        "bytes": 322071
+      },
+      {
+        "entry": "word/media/image38.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image38.png",
+        "sha256": "b73208e88e9ce5c755781e8dca4fcce6964e3552a6c0f08b849a32abbd29a9ed",
+        "bytes": 519856
+      },
+      {
+        "entry": "word/media/image39.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image39.png",
+        "sha256": "525794543dc11c5495c629dd788ea46933a064c7a59899e1519b37b068088b98",
+        "bytes": 491514
+      },
+      {
+        "entry": "word/media/image40.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image40.png",
+        "sha256": "92c2599291acbfc03ae64fd26e065d576a6551e8b56a0a31b7328ba7b4f9b1d7",
+        "bytes": 534337
+      },
+      {
+        "entry": "word/media/image41.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image41.png",
+        "sha256": "9539abf518a4f07df53cafde68c184e721994dbc5c3046e5411ac355424114dd",
+        "bytes": 827146
+      },
+      {
+        "entry": "word/media/image42.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image42.png",
+        "sha256": "fa25288bb0fe7e80e824810e3d384c9849e32fc4c2bc86a1277099199ce65618",
+        "bytes": 794788
+      },
+      {
+        "entry": "word/media/image43.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image43.png",
+        "sha256": "7ae775762008bac03c44d12923754a235ea9e5af6384b7e627f816b74a0574a1",
+        "bytes": 774298
+      },
+      {
+        "entry": "word/media/image44.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image44.png",
+        "sha256": "00e8251d8e515130281a139cac14be0dc08bafaadc2b7b3a06c0e5ef27831cb4",
+        "bytes": 896180
+      },
+      {
+        "entry": "word/media/image45.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image45.png",
+        "sha256": "dd7a59cb83b65a8cd0665c23ef8e744099ba00100394851672d3f11e4b00a03f",
+        "bytes": 779043
+      },
+      {
+        "entry": "word/media/image46.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image46.png",
+        "sha256": "bb9f60b33ce7096ff11efe5edf95b7bb46774f2af4053cd7fa1838b6be6d11d1",
+        "bytes": 505588
+      },
+      {
+        "entry": "word/media/image47.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image47.png",
+        "sha256": "476eb6a034b88d812f334f9bec43d45617d0ccd7927cc2ff2745b78276a5a750",
+        "bytes": 636252
+      },
+      {
+        "entry": "word/media/image48.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image48.png",
+        "sha256": "d5b02b20579496bfcecb280979c74b571994e6130226f3ec4fb31f7b1b65e666",
+        "bytes": 613971
+      },
+      {
+        "entry": "word/media/image49.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image49.png",
+        "sha256": "84e8710bc21195c699576e11de5993a5fe22657e906d8e5301c49bb03e9b81aa",
+        "bytes": 343312
+      },
+      {
+        "entry": "word/media/image50.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image50.png",
+        "sha256": "643def9eab7194542080af20e523fd4e60e8cd9d7a9c0b6aa7be2c97faa589c4",
+        "bytes": 333255
+      },
+      {
+        "entry": "word/media/image51.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image51.png",
+        "sha256": "bcb9338529b665545424bd86c553a96849d77d8cc4b1a9467e03b51639abf711",
+        "bytes": 165206
+      },
+      {
+        "entry": "word/media/image52.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image52.png",
+        "sha256": "e0a936d27c6cbcf38fba2c4c72dfc1ed1032181fdd79e2d70b3c7a9d948ad513",
+        "bytes": 940553
+      },
+      {
+        "entry": "word/media/image53.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image53.png",
+        "sha256": "ad6b7bbe1ed086770cbdf95f7263f586d1f7db0ba100aec5fe43f3ce5029986b",
+        "bytes": 843842
+      },
+      {
+        "entry": "word/media/image54.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image54.png",
+        "sha256": "92ee9d21a01cfbd4eb34a11c7d21dc53c93042e54c3c169911fda090dbf74e42",
+        "bytes": 590234
+      },
+      {
+        "entry": "word/media/image56.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image56.png",
+        "sha256": "2365c21e8943f2bdce4398789d5857c94096fc3a76700b25a60f604fac103af9",
+        "bytes": 33865
+      },
+      {
+        "entry": "word/media/image57.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image57.png",
+        "sha256": "f98fe6c476ca235f0676916ae7935187cea296062078a6079facc35ae5f6738b",
+        "bytes": 427740
+      },
+      {
+        "entry": "word/media/image58.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image58.png",
+        "sha256": "b1079fe826e928ac70081ec3768d5963efadadbe6dd81dd34158c9a8d678cf63",
+        "bytes": 608320
+      },
+      {
+        "entry": "word/media/image59.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image59.png",
+        "sha256": "215de51214f30c435ad7eda22e6477ba2ad0aab5a3097eb337e0ac92cdf4e2b1",
+        "bytes": 663724
+      },
+      {
+        "entry": "word/media/image60.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image60.png",
+        "sha256": "de850020341a2ee9ebda7137b16b75bb9d886f8720424351389401bc7cb12f51",
+        "bytes": 691279
+      },
+      {
+        "entry": "word/media/image61.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image61.png",
+        "sha256": "44f41a212a154bf6d3053ff1dffb3477595cec5bde0960fc6df04d8d8bb78c2c",
+        "bytes": 446728
+      },
+      {
+        "entry": "word/media/image62.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image62.png",
+        "sha256": "92c25e2f9aa0cf016d3cc88a1f409bf2ff5bcaa99fb0789aa5135dba1cfe99b7",
+        "bytes": 751229
+      },
+      {
+        "entry": "word/media/image63.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image63.png",
+        "sha256": "5aeb255b9853b6da8b5419ea0029d9103c39a2a0153c2f7c6fd478b1013ec3d7",
+        "bytes": 508342
+      },
+      {
+        "entry": "word/media/image64.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image64.png",
+        "sha256": "35b0b655bd3bde21c284c3fc66a83d85be4f204cfc319006b44b8b661b37ac82",
+        "bytes": 483225
+      },
+      {
+        "entry": "word/media/image55.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image55.png",
+        "sha256": "b668bef324e4695007d93f08e799b91309aa6ef03d309014b3d15b5c1dff9a43",
+        "bytes": 667696
+      },
+      {
+        "entry": "word/media/image66.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image66.png",
+        "sha256": "903b6bc54604f01979e1daf4be4e5d15176db16401892f05c4bc45309e18f4a8",
+        "bytes": 570060
+      },
+      {
+        "entry": "word/media/image67.png",
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\report-media\\image67.png",
+        "sha256": "d70023f136867d797b020581474e6d12616d8e4a9314a4cd8cd2f9f037f747ac",
+        "bytes": 546798
+      }
+    ]
+  }
+]

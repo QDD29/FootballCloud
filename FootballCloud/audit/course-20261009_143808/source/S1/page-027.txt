@@ -1,0 +1,20 @@
+  J2EE&中间件技术应用
+
+
+
+
+n  使用 J2EE 平台、J2EE架构、J2EE中间件技术
+Implementing Web-based Application using J2EE Platform, J2EE System Architecture, &
+J2EE Middleware Technologies
+    ü 用J2EE平台实施软件应用 Implementing Application Using J2EE Platform (Create Web Sites that
+      server as delivery channel)
+    ü 利用J2EE架构及设计模式 Leveraging J2EE N-Tier Framework & Design Patterns
+    A set of basic service support by middleware container for ……
+    ü 使用 J2EE APIs，Using J2EE APIs： J2SE, JDBC, Servlet/JSP, EJB, JNDI.
+    ü Working with components of J2EE : Java application, Applet, Servlet, JSP,EJB (JNDI, JTA, Jmail, )
+
+
+
+
+
+                           搭建掌握J2EE PaaS 中间件环境

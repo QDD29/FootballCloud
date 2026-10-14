@@ -1,0 +1,679 @@
+=== page 1 ===
+《 彐丿
+coMPUTE&
+“ 上计算机字院
+“ CS
+COLLEGE OF COMPUTER SCIENCE
+\ ， ，@ BEIJING UNIVERSITY OF TECHNOLOGY
+0 北 《 过 0
+
+=== page 2 ===
+丸 1 彳上 /
+飞彳计算机学院
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+群聊 ： 2026 云服务工程课程群
+000 0 0 0 0 0 0 0 000 0 0
+苤 0 # 00 ： 到 0 的 0 0 的
+0 的 0 00 ：
+0 0 0 0 0000 《 00 ： 0
+0 0 到 # 0 0000 0 # 《 的 0 0 的 0 的 00
+00000 0 0 0 0 0000 00000 0 00 到 0 00 00
+地 0 《 000 00 《 0 0000000000000 《 0 《 00
+该二维码 7 ± 内四 ． 吓日前 〕 有效
+
+=== page 3 ===
+。 张洪午 。 闫贺翔到张励涛 。 钱雨童
+。 杨羲和到阎思宇
+。 杨喻凯 。 霍泓予到魏汝青 。 弓泽冉
+。 韦祥毅 。 吴方雨
+现在开始点名 ．
+。 马茹明 。 胡伯到吴雨泽
+。 李卓霖 。 李子墨到胡梦飞
+。 马睿泽到田鹏
+。 王子日希
+到李袁隆煜 。 赵达济
+！ 聿 ： 忄亘
+。 白恩驰 。 孙博
+互动父流
+王思博到文浩人到丁梓涵
+。 杨皓宇 。 龚德庆到陈睿
+． 袁 · 氵单昙
+
+=== page 4 ===
+到阅读过有关 “ 云服务 / 云计算 " 的新闻信息或相关文章
+到使用和体验过 “ 云服务 / 云计算 " 的具体应用和服务
+到参加过有关 “ 云服务 / 云计算 " 的会议 、 活动 、 课题等
+
+=== page 5 ===
+具体学习和了解过 “ 大语言模型 " 的概念和相关知识
+
+=== page 6 ===
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+到面向对象程序设计 （ c + + ）
+0 PowerBuiIder ， 人
+的 WiIdFIy/JBOSS 人
+Java ServIet/Bean
+
+=== page 7 ===
+内容纲要
+
+=== page 8 ===
+云计算本质上是一种仃架构
+政府 、 · · · · · · ） 的云服务环境
+、 企业 、 政府 、 · · · · · · 等数字化转型 ， 实现
+/ E 一教育 、 E 一医疗 、 E 一企业 、 E 一政府 、
+应用层
+(SaaS)
+云计算平台
+（ PaaS)
+虚似化层
+〔 IaaS)
+数据消息 ． 0 ， 交互监控
+构件构件到 《 构件构件
+， 0 构件构件
+应用服务平台
+0000000
+PowerVM
+Virtual API
+构件化
+平台化
+虚姒化
+异构化
+云计算架沟的本质特征 ： 应用与仃瓷源之间的宛全解耦 ！
+K 貊 g e 釒癖间件
+
+=== page 9 ===
+'ZOpen （ 开放 ） 、
+'ZShared （ 共享 ） 、
+Terminals
+Cloud
+（ Termina 5 ）
+SaaS
+平台即服务 （ PaaS ）
+应用平台即服务 （ aPaaS ）
+即 aaS)
+软件平台 （ Software PIatform for PaaS ）
+基础设施即服务
+（ laa S ）
+的理即服务
+
+=== page 10 ===
+云服务工程体系架构
+领域终端客户产品 （ / 服务 / 资源 ） 组政府监管与服务云服务环境平台开发
+（ 消费者 ） 织提供者 （ 业务人员 ） （ 业务人员 ） 与维护 ()T 人员 ）
+、 QE-
+人厶 | 师口
+SaaS App lcatlon
+aa pp lcatlon
+
+=== page 11 ===
+领域云服务 ： 教育云
+设计理忿以学生个化成长为桢心
+家长到子
+[ on;s 》 血祀
+0 人 f 上 ．
+肓 10 门
+苤 u 到 0
+戮肖源其孿丰台
+0 理员
+互动教育云平台
+平台层
+云丰台
+即时交蠹
+互 0 网卫星网安全
+
+=== page 12 ===
+领域云服务 ： 体育 / 媒体云
+纪念中国人民吭日争冖 00 《 。
+。 暨世界反法西斯战争胜利 0 周 ' 守大会
+
+=== page 13 ===
+领域云服务 ： 医疗云 / 抗疫云
+行程查询助手 # 一
+蕊 III 劐过以
+憊 00 厩 、 疑难
+0 生荪 0
+0 联网
+PKS
+． EMR ·
+上级疗机构
+（ R+APP ） 三
+双向转 0 管理
+上下联动
+医疗云平台
+基层医疗榌构
+在线购买在线支付资质申核在线启用
+三幞区首谕
+幞区 0 复
+： 区卫生服务中心
+三 (PC•APP)
+见購 ． 多及生性 0
+“ EMR
+双向澮
+， H 仃 § 家囿
+
+=== page 14 ===
+领域云服务 ： 企业云
+企业需求分析
+／ 誚部下泫个订单要
+些原到 ． 辅 0 、 0 材
+台入了 ？
+' 0 格 、 质暈 。 交
+到典型案例 ： 2021 年郑州 7 · 20 水灾时网上协同编辑的共享文档 ：
+0 2023 年 7 · 29 ． 8 · 2 京津冀暴雨救援需求文档
+生产部里什么时裎 ？
+丿 0 〗 《 过了 ？ 正常了 ？
+/ 不月苡个甚户 0 多 0 单 ？
+00 加何 ？ 年 0 桁咸多少 ？
+客户客人 ^ 0 ， 扌机号 。
+尉 0 号 ， 生日等 ？
+管理户订了 ， 是有 ] 品下 ？
+没 0 争力 ？ 争对半介入 ？
+' 梢 ， 部鬍下的订悱单下車 ， 正交的什
+台需亟工 ， 苤急汀单昔还单 7
+/ 逢月订丰 0 10 现有产满叫 ？
+华为企业云服务 Portf io
+s50 《 《 《 0 到 1 y
+匚以t@《09耻0 六 1 0
+u 口 i 0 e vices 巳凵凵 0 凵 , ， 0 “ li u “ r
+Brldge tO
+lNfPSTN, IMS/LBSSIP Engine Media Server
+Security
+Messagin
+Engin
+Engine
+烏烏 0 国动
+Enterprise App
+Rules
+MaP/
+Elastic Object Elastlc
+Elastic
+Service Bus 、 Database—Stow 、 compute—,storaw—,.—
+。 结产品
+（ NE 系 0 、 S 系列 〕
+系列化 EGW
+(EudemonSVN
+瘦客户端
+0 午 !VIS 缶虱列 }
+PC 服务
+RH 系列
+过信级刀片
+系统 (ATAE)
+“ 务银行戽 ， 现全 i 己
+/ 严 〔 领用 。 雏和 }
+／ 进料 00 〔 I 身划 0 0P0 彐
+/ 员工首睡 》 0 就 、 无声湖市
+成粽 OQO 分 · 統汁 ，
+安防爸 ： 门剽引理
+' 沮同一产品伺 0 期的还信
+冫管厚 ！ 生 、 生詁气
+/ 各种角宦的不良汁
+台簽韙 〔 分供吝 。 以目 ，
+采汇采 ； 。 发票等
+*IPPhonef
+企业信息终端
+Reportin
+g Engine
+nglne
+企业级刀片系
+统 （ E6 0 ）
+HLJAWEI
+HUAWEI TECHNOLOGIES CO ” LTD
+Huawei Confidential
+
+=== page 15 ===
+领域云服务 ： 政务云
+一式 。 镒生
+一网一门一次
+补否埠瓣寸随地办
+湖北敷身服隽眵
+社会多元公共危机环境资源
+政务协同
+化管理管理利用
+政府及社会组织 （ 准政府组织 、 行业组织 、 社区组织等 ）
+天涯区
+12 事项 " 码 " 上办
+巫出私一归在家就競事
+。 西产 § 牖吴丰心
+政务外网
+政府各层级
+业务部门
+政府各级
+政务政务
+系统系统
+政府信息
+眢类弟三乃
+服务枳构
+政府各
+信息化
+互操作
+各类弟三万
+服务机构
+企业企业
+糸统是系统糸统
+云服务平台
+软件即服
+平台即服务
+基础设即
+玟府 / 社会组织服务流程重组 ． 服务资源整台的平
+海 0 数据管理及其智能化处理技术
+一 ． ． ． ： - ； 存储与云计算基础设施
+身份认证管理
+访问控劐
+数据存储
+服务总线
+! 报表 、 数据挖
+计服务负我管垤
+脘事通万事一点通
+刊地办洼咩弋小事
+生活服务
+公共服务
+政务服务
+半阻 0 一 0 这匍独舞的口 0 烊 0 独缸舞 0 ．
+0 巫 0 飞 00 人嘰公厩
+其他硬件
+
+=== page 16 ===
+领域云服务 ： A 《 大模型云
+斯对诂
+0 近 ， 年
+我是通义 ， 你的超级个人助理
+在跨域数眶管术方向 。 [
+在的域数眶管术方向 ，
+情给出忮创新基诎拖倉
+情根艍下面所列的和忮
+口下载电客尸端
+Qwen3 Plus
+遇事不决通义
+溧黑考分
+> 一代码 0 式
+回 P 创作
+讯亓宝
+你的问题随时有妙
+0 祖星火
+
+=== page 17 ===
+
+
+=== page 18 ===
+云服务工程概述
+/ E-Organization E 一组织服务与管理
+/ E-BusinessLine E 一业务线服务与管理
+传统架构
+西用服
+行时间
+运行间
+中彐件
+虚拟化
+运行对间
+河 7 时
+运行时间
+运行时
+运行司
+后行引
+
+=== page 19 ===
+/ E-BusinessLine 服务与管理 ： R&D, E 一组织上线 / 下线 ， E-Marketing, E 一客户关系管理 ，
+网络摄像机
+视频及索引文件存储
+对象存储 OSS
+视频转码
+媒体处理
+Relay 、 管理 ． 视频分析
+云服务器 [ CS
+临时鉴权服务
+内容分发
+内容分发网络 （ DN
+「 就 io
+E 〔 到 rte 《 加 》
+3 蔗 「 》 巧 e 围 “
+@甲《1
+卩 crt
+〔 0 的 borätion
+5 旺 0 》
+MOble
+卜吆 h 对 Sa Dig1tal ' ert
+在闥肛 0 《 飚还 《 0
+归 01
+Heroku rn “ 0
+1 引庶 PIO ] & 是乍
+0 @ 0 0
+00ud8 utom Ccrnms
+
+=== page 20 ===
+客户端 CIient
+ervlce
+ervlce 0
+ntlty
+企娃用
+览企信息
+管哩产品
+笪哩员
+添加卉品信息
+皚改产品信息
+下架声品
+
+=== page 21 ===
+· 云工程 CIoud Project
+· 门户构建者模式 porta | BuiIder Patte rn
+· 用户门户外观设计模式 User Po rta 《 Facade Patte r n
+
+=== page 22 ===
+门户模式实施 porta | Patte r n
+门户构建模式实施 porta | BuiIder Patte r n
+
+=== page 23 ===
+0 内容纲要
+
+=== page 24 ===
+选课对象 Ta rg eted Audiences
+
+=== page 25 ===
+操作系统
+
+=== page 26 ===
+
+
+=== page 27 ===
+大型软件系统 Large-ScaIe Software System
+》 大型任务关键型系统特点 Key Aspects 0f Large-scale Mission-critical Systems
+· 可持续工程化 / 进化 Susta1mng Engmeermg/Evolution
+
+=== page 28 ===
+软件系统 / 仃服务系统的思考和认识
+气候变化 ） 、 工业企业管理平台等的构建 ， 早己超出纯技术范畴的内容 ， 而
+
+=== page 29 ===
+软件程序及开发方式
+· 程序开发方式的演变 ： 手工编码一 DE 辅助一乛 A 《 编程
+· 程序开发语言的演变 ： 机器语言一汇编语一言幺讠五一一自然语亡
+D ata lnput
+ModeI for ProgrammabIe Data
+汇编语 ． 兰
+咼级语一
+
+=== page 30 ===
+/ 编程语音依次迭代演进 ： 机器语言 、 汇编语 、 咼级语言 (C 、 Java 、 python$
+
+=== page 31 ===
+/ 系统底层开发 、 高 ' 生能核心模块开发 、 涉密安全代码编写 ， 典型应用包括 Linu × 内核 、 数据库引
+
+=== page 32 ===
+/ 中期 EcIipse
+
+=== page 33 ===
+流畅 。 许多研宄和实践经验都表明 ， 合理使用旧 E 可以明显缩短编码和排错时间
+
+=== page 34 ===
+· A | 编程 ()I Programming) 是指利用人工智能技术辅助或参与软件开发全流程的编程实践 。
+程协作的核心参与者 ， 通过自然语言或结构化指令与 A 咬互 ， 由 A 院成代码生成 、 调试 、 优化等
+/ 从技术演进的角度看 ， A 丨编程是软件开发自动化进程中的一个重要阶段
+2021 年 copilot 问世 ， 推动 A 丨编程从技术探索走向大规模落地应用 ， 整体呈现模型扩容 、
+
+=== page 35 ===
+/ 机器学习与大模型驱动 （ 2018 ． 2024 年 ） ： 2021 年 GitHub copi | ot 的推出标志着生成式编程进入
+新阶段 。 随着大语言模型 （ LLM ） 的爆发 ， A 丨具备了项目级代码理解和自然语言交互能力 ， 准
+/ 智能体 (Agent ） 自主时代 （ 2025 年至今 ） ： A 丨编程进入 “ 第三时代 ” 。 以 Claude code 、 cursor
+
+=== page 36 ===
+/ 补全时代 （ 2021 一 2024 年 ） ： 以 GitHub copilot 为代表 ， A 丨作为 “ 高级自动补全 ” 工具 ， 主要根
+/ 对话时代 （ 2024 一 2025 年 ） ： 以 cursor 、 Claude code 为代表 ， A 丨开始理解项目级上下文 ， 开发者
+通过自然语言描述需求 ， A 丨进行跨文件协同与代码生成 ， 交互模式转变为 “ 提示一响应 ” 的同步
+/ 自治时代 （ 2025 年至今 ） ： 以云端 Agent （ 如 OpenAl Codex 、 Cursor Cloud Agent ） 为代表 ， AI 具
+/ A 黼助编程 · A | 执行 ， 人类决策
+/ A 胁同编程 · 人机协作 ， 共同决策
+/ A 咱主编程 · A 咱主 ， 人类监督
+
+=== page 37 ===
+/ 在遗留系统维护方面 ， A | 可以帮助团队理解和迁移长期积累的旧代码
+/ 在快速原型开发方面 ， A | 尤其具有优势
+
+=== page 38 ===
+长主夯系统
+
+=== page 39 ===
+· AI 编程是软件开发范式的重要变革 ， 软件己改变各行业运行模式 ，
+提出意图 / 需求
+A 疰成代方案
+修正意图
+结果不符剖
+运行 / 快速验证
+结果符合预期
+集叼提交
+渭试不通过
+发现间题
+部署与运行维护
+
+=== page 40 ===
+
+
+=== page 41 ===
+/ 软件业务收入 154831 亿元 ， 同比增长 13 ． 2 ％ 。 我国软件业利润总额 18848 亿元 ， 同比增长 7 ． 3 ％ 。
+》 其中 ， 云计算 、 大数据服务共实现收入 16230 亿元 ， 同比增长 13 · 6 ％ ； 集成电路设计收入 4421 亿元 ， 同比
+》 信息安全产品和服务收入 2235 亿元 ， 同比增长 6 ． 7 ％ ； 嵌入式系统软件收入 13869 亿元 ， 同比增长 9 ． 3 ％ ；
+
+=== page 42 ===
+0 八大机遇一一为产业高质量发展
+0 五大挑战一一制约产业进阶的
+0 五大行动一一产业发展行动指南
+
+=== page 43 ===
+是指基于互联网的超级计算模式一即把存储于个人电脑 、 移动电话和其他设备上的大量信
+
+=== page 44 ===
+的 《 2023 · 2029 年中
+吧所有的计算资源聚集起来利用多用户模式为多个用户服务 。 物理上分散的
+共享资源是存在的但在逻辑上最终是以一 ， 个单一整体的形式呈现给用户 。
+人们能够依啹自己的实际雯要利用网络的计算能力分配及调用 ， 应用方便
+服务提供商也能够按时分配和回收资源 。
+服务提供商可以迅速和弹性的提供计算功能 。 服务提供商可以根据访问用户
+的多少来增加或减少相应的 | T 资源 (CPU, 存储带宽和软亻牛应用程序 ） ， 阡资源
+的大小为了满足应用和用户规模随时变化的零求 ， 能够动态扩展 。
+复杂的软硬亻牛基础设施不熏要用户安排 ， 要想获取云中的资源可以 j 甬过利用互
+联网或企业内网来获取 。
+云服务系统可以根据不同的服务提供相应的测是方式如根啹用户消耗资源的
+多少和时间的长短进行些用的收取 。
+制图 ： 智研咨询 (vmw chpo(.com/
+
+=== page 45 ===
+
+
+=== page 46 ===
+课程内容概要
+/ 面向服务 (SOA) 设计模式与方法 ，
+/ 云服务工程开发编程语言基础 (Java/C# ）
+/ 云服务工程开发基础的规范与标准 (specification ）
+享数据资源 、 一等问题 ） ，
+
+=== page 47 ===
+Course Description
+This course is focus on the basic concepts Of cloud ser\/lce engineering, S OA design patterns and
+and implementation techniques, as well as the fu II lifecycle development and implementation fO r cloud
+servlce enyneerlng.
+methods, and strategies related tO SaaS, PaaS, laaS, as well as the relevant technologies for S OA design
+PaaS, laaS).
+
+=== page 48 ===
+推荐参考书目
+Technologies,Pretice HaII PubIishing,2014
+． MichaeI 上 Kavis, Architecting The CIoud-Design Decision For CIoud Computing Service
+Models(SaaS,PaaS,laaS), JOhn Wiley & Sons, lnc, Hoboken, New Jersey, 2014
+． Pethuru R aj CheIiah, Torsten Winterberg, etc.,Next Generation SOA - ReaI-WorId Guide
+
+=== page 49 ===
+课程定位
+/ 通过以云计算平台 (saas 、 Paas 、 laas) 作为新一代软件开发的支撑环境与平台 ， 全面 、 系统 、
+概括而清晰地介绍以面向服务 (SOA) 为基础的现代软件系统的设计概念 、 原理 、 方法和工具 ；
+
+=== page 50 ===
+课程教学目标
+· 使学生能够了解和掌握以云计算 (SaaS 、 PaaS 、 laaS) 、 面向服务架构 (SOA) 与模式
+、 大数据存储为核心的新删弋信息技术的基本概念
+上 ， 掌握进行 SOA 复杂软件系统软件体系纟吉构的设计的方氵去和过程
+· 掌握以客户层 、 SaaS 层 、 PaaS 层 、 《 aaS 层为基础云计算环境的 SOA 软件体系结构模式及
+· 掌握运用主流开发环境与平台 (Java/J2EE 、 C#/.Net Framework/WCF) ， 以及 S OA 开
+发环境所提供的基础内库 OGS 《 / WCF 进行面向服务软件体系结构的工程实现和工程实践
+
+=== page 51 ===
+课程育人目标
+· 引导学生坚定对我国突破 “ 卡脖子 " 、 实现技术和产业创新超越的信念 、 意志和信心 ， 增强
+
+=== page 52 ===
+课程知识点 （ 1 ）
+· 掌握以云计算 ， 包括 SaaS 、 PaaS 、 《 aaS 为服务平台的新一代计算环境和平台 ， 理解以云
+组件服务组件程序等组成 ） ， 以及服务网络 0 nternet of Services) 概念
+
+=== page 53 ===
+课程知识点 （ 2 ）
+
+=== page 54 ===
+课程内容安排 （ 1 ）
+概念 、 云服务架构及 saas 、 Paas 、 | aas 设计规范和模型 。
+· 云计算开发环境与平台 ： 搭建 | 平台环境与环境设置 （ 物理与虚拟服务器集群平台搭建
+Framework/Visual 云计算环境 ， 搭建平台环境与环境设置 。
+
+=== page 55 ===
+课程内容安排 （ 2 ）
+变量类型与赋值 / 运算 / 顺序结构 / 选择结构 / 循环结构刀 ava / c # 基础类库 、 Java/C# 面向对象
+术与规范 ， WCF 与 SOA 服务组件设计技术与规范 ， J2EE/0SGl/Servlet/EJB SOA 组件设计与方
+
+=== page 56 ===
+课程内容安排 （ 3 ）
+· saas 技术与方法 ： saas Porta 丨技术 ， saas 服务器基本概念和知识 ， IIS/TOMCAT/JBOSS 等服务
+暑工亻乍原王里 ， Header 、 Footer 、 Service PortifoIio 、 Service NavBar 、 Service Workplace 、
+理与编程方法 ， saas 层 № Tier 、 MVC 设计及设施 。
+· paas 技术及方法 ： paas 中间件服务器 (IIS/TOMCAT/JBOSS 等 ） 概念 、 技术与方法 ， web 中
+MyEclipse/Visual Studi0) ， PaaS 设计模式 (MAVEN 、 ANT 、 」 2EE 模式 、 .Net Framework 模式
+） ， Paas 工场 ， Paas 组装线 ℃ c 方法 ， paas 数据库资源池及配置 。
+· 云服务工程应用项目案例研宄 ： 云计算环境 (saas 、 Paas 、 laas) 、 基于 SOA 体系结构及
+
+=== page 57 ===
+案例分析
+· 智慧企业 (Cyber-Product) 云服务理论与模式 、 云服务架构设计 、 以及云服务系统工程实
+General HO 、 p 《 t 引
+Health
+lnsurance
+Research
+Center
+Government
+Ageocy
+Smart Health
+Network
+SpectaItzed HO 、 p
+Pharmaceut•cal
+Health 4 ． 0 AppIications
+SOM Specific Health 4 ． 0 AppIications Related Services
+SOM Val ue-Added Services
+SOM Core Services
+国回回回囗囗
+
+=== page 58 ===
+· 智慧企业 (Cyber-Product) 云服务理论与模式 、 云服务架构设计 、 以及云服务系统工
+/ 架构的方式是基于云计算的三层体系结构丨 aas 、 Paas 、 SaaSo 在这三层结构上分别采用不同
+的技术架构设计 。 主要的实施方案是基于丨 aas 层搭建 paas 层所需要的软件中间件 ， 再在 paas
+
+=== page 59 ===
+实战项目 ： " 物联网与智慧城市关钅建技术及示范 " 2020 年度重点专项项目 " 面向城市宜居的认知计
+算与一体化服务平台及其应用示范 " 课题 2 " 宜居城市全域联动认知计算关键技术研究与系统研发 "
+欢谱入医疗云
+． ） 0 ht@丿40醚《 hO 8081 / Cloud 0 尾 t/l- 这 M nageS 酊 TO 引誦 on 到 og & u rname 西张三 & 些 0 冠 = 123455 鼕
+] 0 ] ho 守 8 1 稀示
+迎进入医疗云
+首页说明就 /i]
+诊断记录
+2022 £ & 14
+2022 £ 16
+早否嵇
+工 0 的
+
+=== page 60 ===
+实战项目 ： 数智北京创新场景揭榜挂帅项目一一北京市域光伏资源分级评估
+谄 ， ； ， 与旧 ； 萨生适是
+· 0 0 这緬计
+的 0 （ ， 0 霖吓
+52360
+1 760 ， 148 ． 14
+5 7 1
+
+=== page 61 ===
+一 + 卜 ` 厶匕
+卫目匕 ． 厶 ．
+0 0 100r00 巛
+欢迎进入节能云
+云芒到 § 圣佐们
+的对光@的雄醖
+云芒到 § 圣们
+的对光@的地醖
+
+=== page 62 ===
+欢迎进入企业云
+
+=== page 63 ===
+欢迎进入防疫云
+0 看人员信息
+直看人员信息
+
+=== page 64 ===
+实验环节
+· 实验 1 ： 云计算平台 (saas 、 Paas 、 laas) 和环境的搭建 、 配置 、 与部署机制
+· 实验 3 ： saas p 。 rta 丨编程与 saas 服务中间件技术
+
+=== page 65 ===
+考核与成绩评定
+/ 云计算平台 (saas 、 Paas 、 laas) 和环境的搭建 、 配置 、 与部署机制 20 分
+/ saas p 。 rta 丨编程与 saas 服务中间件技术 20 分
+
+=== page 66 ===
+
+
+=== page 67 ===
+课程进度安排
+绪论 ： 课程概述
+云服务工程编程基础 」 ava / c #
+考试复习 （ 大作业 ）
+9 ． 10
+9 ． 17
+9 ． 24
+10 ． 1
+10 ． 8
+10 ． 15
+10 ． 22
+10 ． 29
+11 ． 5
+11 ． 12
+11 ． 19
+11 ． 26
+12 ． 3
+12 ． 10
+12 ． 17
+12 ． 24
+
+=== page 68 ===
+授课形式
+· 实验 ： 5 次 * 2 学时 ： 10 学时
+/ 每 2 一 3 章安扫卜有 1 次实验训练 Each 2 一 3 chapter of the course has one course's lab session.
+· 团队设计和实施项目 Team's Programming Project:
+
+=== page 69 ===
+． 选课人数 61 人 ， 分为 6 个团队 ， 每个团队 10 一 11 人 ， 每个团队确定一个选题
+/ Team Members: 10 ． 11 PeopIe
+团队下设 5 ． 6 个小组 ， 每小组 1 一 2 人 。
+/ 大作业 ：
+E 一教育
+． E 一企业 / 商务
+
+=== page 70 ===
+0 学习的方法 (HOW t0 get the goals? ）
+•cD ℃ 工程教育模式 ：
+· | ： 实现 lmplement, 实践 、 实践 、 再实践 (and Practice)
+· O ： 运作 Operate, 创新和知识的再发现 (Ask questions)
+
+=== page 71 ===
+U M L 教程 w3cschool 网站 https://www.w3cschool.cn/uml tutorial/uml tutorial-19ew28y7.htmI 。
+' PowerDesigner16 ． 7 中文教程一数据库模型操作教程 ”
+到安装和配置 」 DKI · 8 参考及 」 AVA 编程学习参考
+官网 ： https://dblab.xmu.edu/cn/post/ai-programming-agent/
+VVibe Coding ： AI 时代的咼效编程范式 ， https://app.ai-shifu.cn/c/652bdd163f4a4564aIda5e291b9c3a84
+
+=== page 72 ===

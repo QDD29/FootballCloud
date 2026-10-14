@@ -1,0 +1,51 @@
+使 用 PowerDesigner 进 行 laas 服 务 器 集 群 建 模
+2 绘 制 | aaS 服 务 器 集 群 图 ， 示 例 图 ： laas 服 务 器 集 群 的 服 务 模 式
+PowerDesigner [EAM 体 结 鱼 服 务 器 集 群 型 - D \ proj 咀 Fi ] \ cl “ d mput 巳 № “ 巳 rD 然 ig 皿 r 、 面 苘 云 服 务 工 程 解 决 方 忘 体 结 构 “ 回
+File Edit View Model Symbol Report Repository T00 卜 Window Help
+laaS 服 务 器 集 群 模 型 laaS 服 务 器 的 智 蒜 医 厅 云 服 务 工 幄 场 柰 生
+CS
+0
+飞 彳 计 算 机 学 院
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+W ks
+自 面 向 云 务 工 决 方
+Dlagram
+、 《 翮 S 脂 务 器 筚 群 型
+， 智 肀 云 甲 务 工 悍 甲
+A ℃ h № 0 山 吧 Areas
+王 0 《 S 脂 ． N
+33S 〔 N = 7 〗
+Wlnd 7
+干 在 云 计 干 旨 层
+王 0 企 云 旧 务 好 媲
+0 蔭 护 工 作 人 员
+0 卫 生 监 菅 官 过 局
+0 因 祷
+00 莖 于 《 的 硬 件 草 础 设
+Sub4reas
+0 务 # 囗 开 0 人 仄
+匚 虚 拟 化 技 卞 层
+0 方
+Target MOdels
+L 發 Reposit01Y
+拟 土 分 过
+络 接 囗
+《 《 明 二 草 一
+牡 《 务 器 1
+还 拟 号 器 一 2
+网 缮 接 匚
+10 下 0 器 2
+TaaS 000 〕
+还 拟 务 3
+路 掹 囗
+络 节 卢
+扛 务 器
+络 接 囗
+型 务 器 《
+刈 络 囗
+二 冫 冫
+一 巛 网 打 囗 ） ）
+上 务 器 蕻
+网 络 囗

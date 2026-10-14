@@ -1,0 +1,33 @@
+服 务 组 合 全 局 模 型 及
+月 反 务 流 引 擎 简 化 买 现
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+到 全 局 模 型 ： 当 流 程 被 执 行 时 ， 用 来 指 定 web 服 务 之 间 的 消 息 在 流 程 模 型 中 如 何 传 递 的 一 系 列
+必 需 链 接 。
+的 栓 连 接 ： 一 个 请 求 操 作 对 一 个 服 务 操 作 的 调 用 ， 将 两 个 不 同 端 口 类 型 的 双 向 操 作 连 接 起 来 。
+gIObalModel
+name
+serviceProviderType
+serviceProvider
+plugLink
+WSFL 服 务 流 引 擎 简 化 实 现 方 案 ：
+到
+/ 中 的 流 程 模 型 和 全 局 模 型 合 并 为 一 个 服 务 流 模 型 ，
+即 只 使
+用 fIowModeI ， 不 使 用 刨 oba 丨 Mode | 。
+/ 对 wM 。 de 冲 的 元 素 进 行 取 舍 ， 只 采 用 元 素 集 的 子 集 ， 不 使 用
+全 局 模 型 中 的 p | ugLink 兀 素 ， 但 要 使 用 厩 ator 兀 素 。
+/ 只 使 用 本 地 和 UDD 啶 位 器 ， 不 使 用 静 态 定 位 和 动 态 定 位 方 式 。
+/ 通 过 使 用 UDD 《 查 找 服 务 的 模 式 ， 将 SOAP 、 WSDL 、 UDDI 、 ws F L 元
+整 集 成 。
+plugLink
+Source
+target
+serviceprovider
+name
+type
+export
+locator

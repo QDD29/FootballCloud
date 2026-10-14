@@ -1,0 +1,96 @@
+{
+  "startedAt": "2026-09-25T17:57:05",
+  "checks": [
+    {
+      "name": "initial password enforcement and session revocation",
+      "result": "PASS"
+    },
+    {
+      "name": "workspace isolation including admin",
+      "result": "PASS"
+    },
+    {
+      "name": "favorite duplicate is idempotent",
+      "result": "PASS"
+    },
+    {
+      "name": "lineup copy and private ownership",
+      "result": "PASS"
+    },
+    {
+      "name": "accept reserves without moving ownership",
+      "result": "PASS"
+    },
+    {
+      "name": "permanent transfer and exact retry receipt",
+      "result": "PASS"
+    },
+    {
+      "name": "idempotency key payload conflict",
+      "result": "PASS"
+    },
+    {
+      "name": "membership history closes old row",
+      "result": "PASS"
+    },
+    {
+      "name": "loan keeps owning club and changes playing club",
+      "result": "PASS"
+    },
+    {
+      "name": "clock retry exact receipt",
+      "result": "PASS"
+    },
+    {
+      "name": "loan returns at due date",
+      "result": "PASS"
+    },
+    {
+      "name": "concurrent same-key completion returns same receipt",
+      "result": "PASS"
+    },
+    {
+      "name": "one transfer per offer under concurrent completion",
+      "result": "PASS"
+    },
+    {
+      "name": "missing CSRF blocks writes",
+      "result": "PASS"
+    },
+    {
+      "name": "simulation clock cannot repeat or move backwards",
+      "result": "PASS"
+    },
+    {
+      "name": "unmatched FC initializes independent simulation",
+      "result": "PASS"
+    },
+    {
+      "name": "FC market uses approved source attributes",
+      "result": "PASS"
+    },
+    {
+      "name": "missing confirmed REAL attributes never satisfy FC filter",
+      "result": "PASS"
+    },
+    {
+      "name": "uninterpreted attributes cannot be numeric filters",
+      "result": "PASS"
+    },
+    {
+      "name": "REAL and GAME immutable through simulation writes",
+      "result": "PASS"
+    }
+  ],
+  "scenarioId": "scenario-6cd20bed-62fe-479c-af8e-de1a581f6573",
+  "owner": "usr-a28e00c7-6840-47d9-b2e7-2f91c4cdb04c",
+  "source": "usr-3b14dfc2-6718-424c-ae6f-de117d2affa4",
+  "releaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232",
+  "result": "PASS",
+  "transferCount": 3,
+  "playerId": "sim-player-bef82f32-a822-4c4c-8fc9-aaaaa8c12c78",
+  "favoriteId": "favorite-c5fae840a876aa1698ef903d6ac8e08952cb73c2422d2bcb8acb8ae32361f267",
+  "lineupId": "lineup-6521e350-7f0c-4be2-b293-83cebc0e0a21",
+  "username": "qa_owner_1790330225",
+  "finishedAt": "2026-09-25T17:57:13"
+}

@@ -1,0 +1,55 @@
+PowerDes i gner 模 型 架 构
+Power Designer 十 类 模 型
+/ 企 业 架 构 模 型 Enterprise Architectu re ModeI
+/ 需 求 模 型 Requirements ModeI
+/ 业 务 流 程 模 型 Business Process Model
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+/ 信 息 流 模 型 lnformation Liquidity M0del （ 含 数 据 流 动 模 型 Data Movement Model)
+/ 概 念 数 据 模 型 Conceptual Data Model
+/ 逻 辑 数 据 模 型 Logica 《 Data Model
+/ 物 理 数 据 模 型 Physical Data Model
+/ 面 向 对 象 模 型 Object-Oriented Model
+ebXML
+V)(ML 模 型 XML ModeI
+/ 自 由 模 型 Free Model
+的 输 入 输 出 功 能
+/ 反 向 工 程
+/ 文 档 导 出
+/ 代 码 导 出
+/ 生 成 测 试 数 据
+Business
+Process
+Model
+Requirements
+Model
+Enterprise Architecture
+Model
+PhYsical
+Data
+Model
+Object
+Oriented
+Model
+0
+ep ℃ a lOn
+Definition ，
+ETL ， EII
+Conceptual
+Data
+Model
+Logical
+Data
+Model
+Data
+Model
+XML
+< < ODBC > >
+DDL
+JDBC ADO.NET
+Java J2EE
+PowerBuilder
+DTD
+Schema
+* 图 片 引 自 互 联 网

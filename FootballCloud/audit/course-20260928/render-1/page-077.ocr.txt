@@ -1,0 +1,24 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 基 于 PaaS 模 式 MyEclipse 2017 面 向 服 务 开 发 环 境
+（ h00 e
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+MyEclipse 17 CI is avallable for multiple archltectures and your machine
+supports more than one. SeIect one of the items | ow to install that version
+9 、 根 据 系
+统 位 数 选
+择 适 合 的
+安 装 版 本
+10 、 点 击
+Next
+Destination
+lnstallation
+0
+32 Bit
+Genuitec
+64 ．
+Back
+Cancel

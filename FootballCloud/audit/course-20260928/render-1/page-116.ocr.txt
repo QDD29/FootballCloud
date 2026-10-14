@@ -1,0 +1,30 @@
+统 一 验 收 ： 环 境 、 AI 与 部 署 闭 环
+基 础 运 行 环 境 已 過 过 育
+小 实 使 用 在 线 川 生 成 代 码 ， 小 机 只 承 袒 J a 编 、 Tor at 部 叾 和 到 麾 謡 “
+Apache Toncat/g ． 0 ． 24
+1.8.0 · ． 轔 1
+卜 i 卜 哣
+127 ． 0 ． 0 ． 1 ： 8088
+UTF ． 8
+IAVA 卜 丿 iava.hn••no
+（ 点 丨 川 INA
+（ ： \Program Fi les\Java\jdk1 ． 8 ． 的 341 巧 叩
+「 ： 阜 lser 不 \ 31984 \ 〔 loud [ 訃 、 apa 「 he ． tc “ c 酣 ． 9 ． ø ． 冫
+可 以 廾 蛤 实 3 ： 生 成 厶 入 日 5 贞 血 骨 完 成 后 在 实 5 中 集 成 到 统 一 portal.
+。 实 验 报 告 须 包 含 环 境 、 A 丨 分 折 、 差 异 审 查 和 部 署 结 果 。
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+java 与 javac 均 显 示 1 · 8 。 Tomcat 在
+8088 启 动 。
+AI 接 入
+工 具 能 读 取 工 程 目 录 ， 并 先 给 出 不 修 改
+文 件 的 实 施 计 划 。
+人 工 控 制
+实 验 报 告 包 含 一 次 差 异 审 查 和 一 次 人 工
+修 正 。
+最 终 结 果
+代 码 通 过 原 工 具 链 编 译 ， 部 署 后 入 口 可
+访 问 。

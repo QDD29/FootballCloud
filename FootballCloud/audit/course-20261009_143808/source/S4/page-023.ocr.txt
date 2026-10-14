@@ -1,0 +1,78 @@
+服 务 组 件 体 系 架 构
+Service Component Architecture
+到 服 务 组 件 架 构 ：
+Customer Services
+Cusfomer enc
+Customer Rela on 《 p Management (CRM)
+Custom« lritiated Asistance
+Process Automafion Services
+Tracking and
+Routing and Automation
+Management Of 《
+Orga 痄 z 0n0 ] %nagement
+Managemenf services
+Supply Chain Management
+lnvestmenf Management
+DigitaI Assef Services
+Contenf Managemenf
+Knowledge Managemenf
+Business Analyfical Services
+Docu 補 Managemenf
+Rec«ds Managemenf
+駙 訁 u za on
+Reporfing
+客 户 喜 好
+客 户 关 系 管
+追 踪 和 工 作 流 程
+流 程 管 理
+内 容 管 理
+识 理
+分 析 和 统 计
+业 智 能
+数 据 管 理
+人 力 资 源 管 理
+财 务 管 理
+安 全 管 理
+系 统 管
+表 格 管 理
+CS
+客 户 服 务
+流 程 自 动 化 服 务
+业 务 管 理 服 务
+数 字 资 产 服 务
+业 务 分 析 服 务
+后 台 服 务
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+客 户 帮 助
+自 动 化 日 程
+供 应 链 管 理
+咨 竺 理
+文 档 管 理
+丷 安 理
+可 视 化
+分 表
+Analyis and Sta 到 c 《
+Business lnteligence
+Da Management
+Human Re ： 0 c
+financid Management
+Security Managemenf
+Sy:tem: Management
+Form:
+Back Office Services
+Assets / Maferids
+Development and lntegrafion
+Human Capitd / W«kf«ce Management
+资 产 / 物 资 管 理
+开 发 和 集 成
+人 力 资 本 / 就 业 管 理
+Support Services
+COm munication
+Cd | ab 0 on
+Search
+支 持 服 务
+交 流
+协 同
+搜 索

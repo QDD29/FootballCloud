@@ -1,0 +1,45 @@
+服 务 理 论 与 模 式
+丸 1 彳 上 /
+一 种 云 服 务 环 境 （ 领 域 数 字 生 态 环 境 ） 服 务 理 论 与 模 式
+· Case: 智 慧 企 业 云 服 务 环 境 服 务 理 论 与 模 式
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+/ E-0rga nization 服 务 与 管 理 ： 加 盟 、 信 息 采 集 、 认 证 、 授 权 ， 产 生 E 一 组 织 及 组 织 机 制 ， 业 务 工 人
+角 色 ，
+/ E-BusinessLine 服 务 与 管 理 ： R&D, E 一 组 织 上 线 / 下 线 ， E-Marketing, E 一 客 户 关 系 管 理 ，
+/ E-Product/Service/Resource 服 务 与 管 理 ：
+E-Product/Service/Resource 服 务 与 管 理
+网 络 摄 像 机
+视 频 及 索 引 文 件 存 储
+对 象 存 储 OSS
+视 频 转 码
+媒 体 处 理
+Relay 、 管 理 ． 视 频 分 析
+云 服 务 器 [ CS
+临 时 鉴 权 服 务
+客 户 端
+内 容 分 发
+内 容 分 发 网 络 （ DN
+的 到
+「 就 io
+E 〔 到 rte 《 加 》
+3 蔗 「 》 巧 e 围 “
+@甲《1
+卩 crt
+〔 0 的 borätion
+5 旺 0 》
+0
+MOble
+卜 吆 h 对 Sa Dig1tal ' ert
+在 闥 肛 0 《 飚 还 《 0
+阿 里 云 对 象 存 储 服 务 （ oss ） 应 用 场 景
+Salesforce 产 品 矩 阵
+归 01
+Heroku rn “ 0
+1 引 庶 PIO ] & 是 乍
+0 @ 0 0
+00ud8 utom Ccrnms
+* 图 片 引 自 网 络

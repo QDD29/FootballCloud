@@ -1,0 +1,42 @@
+PowerDesigner
+模型架构
+Power Designer
+十类模型
+企业架构模型
+Enterprise Architecture Model
+需求模型
+Requirements Model
+业务流程模型
+Business Process Model
+信息流模型
+Information Liquidity Model 
+（含数据
+流动模型
+Data Movement 
+Model
+）
+概念
+数据模型
+Conceptual Data Model
+逻辑数据模型
+Logical Data Model
+物理数据模型
+Physical Data Model
+面向对象模型
+Object-Oriented Model
+XML
+模型
+XML Model
+自由
+模型
+Free Model
+输入输出功能
+反向工程
+文档导出
+代码导出
+生成测试数据
+*
+图片引自
+互联
+网
+[NOTES]

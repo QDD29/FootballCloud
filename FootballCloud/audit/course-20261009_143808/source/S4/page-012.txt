@@ -1,0 +1,68 @@
+软件设计的目标和任务
+Task Set and Goal for Software Design
+软件设计的输出点（
+用于实现目标软件系统
+/
+应用程序的人工制品的
+符号
+表达
+）
+      Software Design Output Points
+： 
+symbolic representation of an artefact for implementation of a targeted software system/application
+.
+系统层体系架构模型
+System-Level 
+Architectural Model
+包或命名空间
+Package 
+or namespace
+子系统
+Subsystem
+……
+组件层体系架构模型
+Component-Level 
+Architectural Model
+展现
+Presentation  
+-- 
+业务逻辑
+Business 
+Logic  -- 
+数据访问
+Data 
+Access  -- 
+接口
+Interface 
+-- ……
+ 
+数据
+/
+信息层体系架构模型
+Data/Information-Level 
+Architectural Model 
+项目计划（实施）
+Plan 
+of Project (Implementation)
+设计维度
+Design 
+dimension
+质量
+quality
+安全
+security
+项目管理
+project management
+（操作
+operation
+，实现
+implementation
+，成果
+a
+chievment
+，业务价值
+business value
+，知识空间
+knowledge 
+spaces 
+[NOTES]

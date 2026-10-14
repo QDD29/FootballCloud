@@ -1,0 +1,21 @@
+0
+SOA 系 统 设 计 总 结
+。 分 布 式 计 算 环 境 和 基 础 设 施
+。 web 服 务 互 操 作 与 集 成
+/ 服 务 概 念 、 服 务 描 述 发 现 绑 定 集 成 协 议 栈 、 服 务 互 操 作 、 服 务 编 制 / 编 排
+。 面 向 服 务 的 计 算 基 础 知 识
+/ SOA 概 念 、 模 式 、 协 议 栈 、 体 系 架 构 、 分 析 设 计 方 法
+。 SOA 系 统 分 析 设 计 示 例
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+/ 业 务 模 型 、 业 务 价 值 链 （ 组 织 和 业 务 处 理 模 型 ） 、 丨 T 解 决 方 案 （ 信 息 基 础 设 施 和 数 据 资 源 构 建 ） 、 业 务
+域 体 系 结 构 设 计
+。 SCA 分 析 设 计 示 例 Design of
+/ 月 反 务 合 约 接 口 设 计 Design Of Service Contract 丨 nterface
+/ 安 全 模 式 设 计 Design Of Security Patte r n
+/ 绑 定 模 式 设 计 Design of Binding Patte r n
+/ 例 外 设 计 Design Of Exceptions
+/ 集 成 日 装 配 模 式 设 计 Design Of lntegration & Composition Patte rn

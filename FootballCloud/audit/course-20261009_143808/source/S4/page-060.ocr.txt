@@ -1,0 +1,52 @@
+saas 智 能 客 户 服 务 终 端
+CS
+到 saas 智 能 客 户
+社 区 用 户
+服 务 终 端 技 术
+Netwo k Link
+Network Link
+家 、 过 用 户
+SaaS
+PC C1ients
+院 用 户
+C 1 i ent—S ide for Patients
+Mobi1e C1ients
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+其 《 它 用 户
+． 手 才 几 纟 康 嵛
+PC 之 二 作 立 占
+到 瑞 用 户 一 0
+HTML 5
+Act iveX
+Windows
+System
+囗
+Mobi1eDevice
+PDA SoftwareServer
+Operating System
+Content Adaptor
+NetWOk ing Communication Adaptor
+GUIs Adaptor
+囗
+Support 1 ng
+， 应 用 用 户 挢 ． 1
+Techn010gies 〔 智 能 纟 吝 康 嵛 支 扌 过 术 〕
+凵
+Phone 设 ． 各
+设 ． 扌 妾 口
+． 端 纟 老 护 界 0
+三 易 用 户 挢 ． 1
+JQuery/JSon
+AJax
+囗
+凵
+WPF,/Sliverlight
+WCF C1ients
+Android
+Operat ng SYS tem
+囗
+娄 据 酣 奂 接 口
+WSDL/CDDI
+ASP. NET

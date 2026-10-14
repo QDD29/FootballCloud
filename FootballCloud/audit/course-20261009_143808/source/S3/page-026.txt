@@ -1,0 +1,20 @@
+   软件：产品、工具
+
+
+Ø软件作为产品 (Software is a product)
+    • 提供计算潜力
+        Delivers computing potential
+    • 产生、管理、获取、修改、显示或传输信息
+        Produces, manages, acquires, modifies, displays, or transmits
+    information
+Ø软件作为工具 (Software is a vehicle for delivering a product)
+    • 支持或直接提供系统功能
+        Supports or directly provides system functionality
+    • 控制其他程序（如操作系统）
+        Controls other programs (e.g., an operating system)
+    • 效果通信（如网络软件）
+        Effects communications (e.g., networking software)
+    • 协助构建其他软件（如软件工具）
+        Helps build other software (e.g., software tools)
+
+   26

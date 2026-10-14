@@ -1,0 +1,27 @@
+服务组件体系架构 
+Service Component  Architecture
+服务组件架构：
+第一级
+：
+7
+大服务
+域
+(
+Service Domains
+)
+第二
+级
+：
+26
+大服务类型
+（
+Service Types
+）
+第三级
+：
+178 
+项组件（
+Components
+）
+ 
+[NOTES]

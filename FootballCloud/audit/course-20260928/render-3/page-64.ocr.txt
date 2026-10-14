@@ -1,0 +1,34 @@
+SOA/BPM 业 务 与 丨 T 协 作
+。 SOA / BPM 实 现 业 务 和 | T 的 协 作
+SOA/BPM _ Enabling Collaboration Between Business and IT
+信 息 化
+业 务 芬 断
+Business\
+AnaIyst
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+· 社 ． 会 环 境 socia 丨 environment
+人 组 织 Organization
+人 雇 员 EmpIoyees
+· 不 断 变 化 的 外 部 影 响
+ConstantIy changing external influence
+· 需 随 日 / 周 调 整 流 程
+Need tO change processes daily/weekly
+· 高 度 动 态 变 化 的 环 境
+Highly dynamic environment
+· 衡 量 标 准 ： 盈 利 能 力
+Measure ： ProfitabiIity
+· 系 统 结 构 Systematic structure
+人 硬 件 Hardware
+人 软 件 Software
+· 期 望 最 小 化 变 化 频 率
+Desire tO minimize frequency Of change
+· 能 够 在 数 月 内 实 施 流 程 变 更
+AbIe tO implement process change in months
+· 稳 定 和 测 试 过 的 系 统
+StabIe and tested systems
+· 衡 量 标 准 ： 服 务 等 级
+Measure: Service Leve 丨

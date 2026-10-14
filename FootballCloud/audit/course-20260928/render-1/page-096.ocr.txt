@@ -1,0 +1,45 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+1 基 于 SaaS 模 式 TOMCAT 中 间 件 服 务 器 A
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+0 № preferences
+lwpe filter text
+JDT Weaving
+） JET Transformations
+） JSON
+Maven
+MyEcIipse
+Mylyn
+） PDE-Tools
+PIug-in Development
+Report Design
+Run/Debug
+••• Servers
+Audio
+Launching
+Overlays
+Profilers
+Runtime Environments
+Terminal
+0
+Server Runtime Environments
+Add, remove, or edit server runtime environments.
+environments:
+Name
+MyEcIipse Tomcat v8.5
+Type
+MyEcIipse Tomcat v8..
+2 、
+3 、 Add••
+Service->Runtime
+OK
+0
+Add...
+Edit...
+RemOVe
+Search..
+Columns...
+Cancel

@@ -1,0 +1,53 @@
+J2EE 体 系 架 构 RM 丨
+到 J2EE Architecture RMI
+CS
+APPIet Contalner
+J2SE
+AppIIcatIon Cllent
+Container
+AppIicat ℃ n
+Client
+JAX-
+RPC
+= 0 Momt
+SAAJ
+JMX
+J2SF
+0
+0
+0
+到
+0
+0
+0
+0
+， HTTP
+SSL
+0
+0
+JAX-
+RPC
+SAAJ
+wet) contaner
+Momt
+JMX
+J2SE
+0
+JAF
+JAX-
+RPC
+SAAJ
+匕 J contaner
+EJB
+9 Jav
+Mgmt
+0
+JMX
+J2SE
+思 0 的 00 0 到 0 00 的 到 0 0 的 0 思 0 的 0 到 思 0 的 的 0 00 0 00 的 0 0 0 的 到 到 0 苤 到 到 到 0 苤 到 到 到 苤 苤 0 到 到 0 0 到 00 到 0 到 到 到 到 0 0 思 到 苤
+Database
+New 旧 J2EE 1 ． 4
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+* 图 片 引 自 互 联 网

@@ -1,0 +1,524 @@
+[
+  {
+    "id": "REAL:PL:PLAYER:159533",
+    "alias": "Adama Traoré",
+    "url": "https://www.premierleague.com/en/players/159533/adama-traore/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:493105",
+    "alias": "Alejandro Garnacho",
+    "url": "https://www.premierleague.com/en/players/493105/alejandro-garnacho/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:551483",
+    "alias": "Álex Jiménez",
+    "url": "https://www.premierleague.com/en/players/551483/alex-jimenez/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:509291",
+    "alias": "André",
+    "url": "https://www.premierleague.com/en/players/509291/andre/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:532605",
+    "alias": "Andrey Santos",
+    "url": "https://www.premierleague.com/en/players/532605/andrey-santos/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:242880",
+    "alias": "Benoît Badiashile",
+    "url": "https://www.premierleague.com/en/players/242880/benoit-badiashile/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:141746",
+    "alias": "Bruno Fernandes",
+    "url": "https://www.premierleague.com/en/players/141746/bruno-fernandes/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:208706",
+    "alias": "Bruno Guimarães",
+    "url": "https://www.premierleague.com/en/players/208706/bruno-guimaraes/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:61256",
+    "alias": "Casemiro",
+    "url": "https://www.premierleague.com/en/players/61256/casemiro/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:515621",
+    "alias": "Chadi Riad",
+    "url": "https://www.premierleague.com/en/players/515621/chadi-riad/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:154561",
+    "alias": "David Raya",
+    "url": "https://www.premierleague.com/en/players/154561/david-raya/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:514254",
+    "alias": "Diego Gómez",
+    "url": "https://www.premierleague.com/en/players/514254/diego-gomez/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:661712",
+    "alias": "Diego León",
+    "url": "https://www.premierleague.com/en/players/661712/diego-leon/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:216051",
+    "alias": "Diogo Dalot",
+    "url": "https://www.premierleague.com/en/players/216051/diogo-dalot/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:564406",
+    "alias": "Eliezer Mayenda",
+    "url": "https://www.premierleague.com/en/players/564406/eliezer-mayenda/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:98980",
+    "alias": "Emiliano Martínez",
+    "url": "https://www.premierleague.com/en/players/98980/emiliano-martinez/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:158983",
+    "alias": "Wataru Endo",
+    "url": "https://www.premierleague.com/en/players/158983/wataru-endo/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:593001",
+    "alias": "Enso González",
+    "url": "https://www.premierleague.com/en/players/593001/enso-gonzalez/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:624773",
+    "alias": "Estêvão",
+    "url": "https://www.premierleague.com/en/players/624773/estevao/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:199798",
+    "alias": "Ezri Konsa",
+    "url": "https://www.premierleague.com/en/players/199798/ezri-konsa/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:485047",
+    "alias": "Morato",
+    "url": "https://www.premierleague.com/en/players/485047/morato/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:216055",
+    "alias": "Florentino",
+    "url": "https://www.premierleague.com/en/players/216055/florentino/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:444102",
+    "alias": "Evanilson",
+    "url": "https://www.premierleague.com/en/players/444102/evanilson/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:444145",
+    "alias": "Gabriel Martinelli",
+    "url": "https://www.premierleague.com/en/players/444145/gabriel-martinelli/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:507433",
+    "alias": "Hákon Valdimarsson",
+    "url": "https://www.premierleague.com/en/players/507433/hakon-valdimarsson/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:490721",
+    "alias": "Hugo Bueno",
+    "url": "https://www.premierleague.com/en/players/490721/hugo-bueno/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:80801",
+    "alias": "Idrissa Gueye",
+    "url": "https://www.premierleague.com/en/players/80801/idrissa-gueye/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:223434",
+    "alias": "Igor Julio",
+    "url": "https://www.premierleague.com/en/players/223434/igor-julio/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:502500",
+    "alias": "Igor Thiago",
+    "url": "https://www.premierleague.com/en/players/502500/igor-thiago/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:575458",
+    "alias": "Jair Cunha",
+    "url": "https://www.premierleague.com/en/players/575458/jair-cunha/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:463936",
+    "alias": "Jamie Gittens",
+    "url": "https://www.premierleague.com/en/players/463936/jamie-gittens/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:152551",
+    "alias": "Jefferson Lerma",
+    "url": "https://www.premierleague.com/en/players/152551/jefferson-lerma/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:475168",
+    "alias": "João Pedro",
+    "url": "https://www.premierleague.com/en/players/475168/joao-pedro/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:448089",
+    "alias": "João Gomes",
+    "url": "https://www.premierleague.com/en/players/448089/joao-gomes/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:180974",
+    "alias": "Joelinton",
+    "url": "https://www.premierleague.com/en/players/180974/joelinton/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:246301",
+    "alias": "Jorge Cuenca",
+    "url": "https://www.premierleague.com/en/players/246301/jorge-cuenca/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:149065",
+    "alias": "José Sá",
+    "url": "https://www.premierleague.com/en/players/149065/jose-sa/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:575901",
+    "alias": "Julio Soler",
+    "url": "https://www.premierleague.com/en/players/575901/julio-soler/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:109745",
+    "alias": "Kepa",
+    "url": "https://www.premierleague.com/en/players/109745/kepa/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:560552",
+    "alias": "Kevin",
+    "url": "https://www.premierleague.com/en/players/560552/kevin/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:460028",
+    "alias": "Levi Colwill",
+    "url": "https://www.premierleague.com/en/players/460028/levi-colwill/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:201595",
+    "alias": "Lucas Perri",
+    "url": "https://www.premierleague.com/en/players/201595/lucas-perri/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:232112",
+    "alias": "Manuel Ugarte",
+    "url": "https://www.premierleague.com/en/players/232112/manuel-ugarte/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:179268",
+    "alias": "Marc Cucurella",
+    "url": "https://www.premierleague.com/en/players/179268/marc-cucurella/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:499309",
+    "alias": "Marc Guiu",
+    "url": "https://www.premierleague.com/en/players/499309/marc-guiu/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:221466",
+    "alias": "Marcos Senesi",
+    "url": "https://www.premierleague.com/en/players/221466/marcos-senesi/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:430871",
+    "alias": "Matheus Cunha",
+    "url": "https://www.premierleague.com/en/players/430871/matheus-cunha/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:195384",
+    "alias": "Mikel Merino",
+    "url": "https://www.premierleague.com/en/players/195384/mikel-merino/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:451340",
+    "alias": "Kaoru Mitoma",
+    "url": "https://www.premierleague.com/en/players/451340/kaoru-mitoma/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:465694",
+    "alias": "Nico González",
+    "url": "https://www.premierleague.com/en/players/465694/nico-gonzalez/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:486385",
+    "alias": "Beto",
+    "url": "https://www.premierleague.com/en/players/486385/beto/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:530335",
+    "alias": "Pablo",
+    "url": "https://www.premierleague.com/en/players/530335/pablo/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:641221",
+    "alias": "Pedro Lima",
+    "url": "https://www.premierleague.com/en/players/641221/pedro-lima/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:441164",
+    "alias": "Pedro Porro",
+    "url": "https://www.premierleague.com/en/players/441164/pedro-porro/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:102057",
+    "alias": "Raúl Jiménez",
+    "url": "https://www.premierleague.com/en/players/102057/raul-jimenez/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:499604",
+    "alias": "Rayan",
+    "url": "https://www.premierleague.com/en/players/499604/rayan/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:212319",
+    "alias": "Richarlison",
+    "url": "https://www.premierleague.com/en/players/212319/richarlison/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:215059",
+    "alias": "Robert Sánchez",
+    "url": "https://www.premierleague.com/en/players/215059/robert-sanchez/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:220566",
+    "alias": "Rodri",
+    "url": "https://www.premierleague.com/en/players/220566/rodri/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:483081",
+    "alias": "Rodrigo Gomes",
+    "url": "https://www.premierleague.com/en/players/483081/rodrigo-gomes/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:244042",
+    "alias": "Rodrigo Muniz",
+    "url": "https://www.premierleague.com/en/players/244042/rodrigo-muniz/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:171314",
+    "alias": "Rúben Dias",
+    "url": "https://www.premierleague.com/en/players/171314/ruben-dias/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:231480",
+    "alias": "Santiago Bueno",
+    "url": "https://www.premierleague.com/en/players/231480/santiago-bueno/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:535928",
+    "alias": "Stefan Bajcetic",
+    "url": "https://www.premierleague.com/en/players/535928/stefan-bajcetic/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:88248",
+    "alias": "Stefan Ortega",
+    "url": "https://www.premierleague.com/en/players/88248/stefan-ortega/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:248056",
+    "alias": "Ao Tanaka",
+    "url": "https://www.premierleague.com/en/players/248056/ao-tanaka/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:488024",
+    "alias": "Yeremy Pino",
+    "url": "https://www.premierleague.com/en/players/488024/yeremy-pino/overview",
+    "evidence": "Exact PL source ID in profile markup and FC display name in official page title"
+  },
+  {
+    "id": "REAL:PL:PLAYER:165809",
+    "alias": "Bernardo Silva",
+    "url": "https://www.premierleague.com/en/players/165809/bernardo-silva/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:247348",
+    "alias": "Daniel Muñoz",
+    "url": "https://www.premierleague.com/en/players/247348/daniel-munoz/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:491007",
+    "alias": "Dário Essugo",
+    "url": "https://www.premierleague.com/en/players/491007/dario-essugo/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:154566",
+    "alias": "Dominic Solanke",
+    "url": "https://www.premierleague.com/en/players/154566/dominic-solanke/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:230046",
+    "alias": "Douglas Luiz",
+    "url": "https://www.premierleague.com/en/players/230046/douglas-luiz/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:195546",
+    "alias": "Emiliano Buendía",
+    "url": "https://www.premierleague.com/en/players/195546/emiliano-buendia/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:244858",
+    "alias": "Fábio Carvalho",
+    "url": "https://www.premierleague.com/en/players/244858/fabio-carvalho/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:205651",
+    "alias": "Gabriel Jesus",
+    "url": "https://www.premierleague.com/en/players/205651/gabriel-jesus/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:482973",
+    "alias": "Igor Jesus",
+    "url": "https://www.premierleague.com/en/players/482973/igor-jesus/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:221389",
+    "alias": "John Victor",
+    "url": "https://www.premierleague.com/en/players/221389/john-victor/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:560262",
+    "alias": "Eli Junior Kroupi",
+    "url": "https://www.premierleague.com/en/players/560262/eli-junior-kroupi/overview",
+    "evidence": "FC Lorient official player profile uses Eli Junior Kroupi and Junior Kroupi on the same page, and distinguishes his father Eli. The exact REAL-code PL profile uses Junior Kroupi. This supports a display/search alias only."
+  },
+  {
+    "id": "REAL:PL:PLAYER:549329",
+    "alias": "Lucas Pires",
+    "url": "https://www.premierleague.com/en/players/549329/lucas-pires/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:551226",
+    "alias": "Mateus Fernandes",
+    "url": "https://www.premierleague.com/en/players/551226/mateus-fernandes/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:437748",
+    "alias": "Mike Trésor",
+    "url": "https://www.premierleague.com/en/players/437748/mike-tresor/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:486672",
+    "alias": "Moisés Caicedo",
+    "url": "https://www.premierleague.com/en/players/486672/moises-caicedo/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:575476",
+    "alias": "Murillo",
+    "url": "https://www.premierleague.com/en/players/575476/murillo/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:247632",
+    "alias": "Pedro Neto",
+    "url": "https://www.premierleague.com/en/players/247632/pedro-neto/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:510281",
+    "alias": "Savinho",
+    "url": "https://www.premierleague.com/en/players/510281/savinho/overview",
+    "evidence": "Manchester City signing announcement explicitly identifies Savinho by the full name Savio Moreira de Oliveira and also uses Savio as a short form."
+  },
+  {
+    "id": "REAL:PL:PLAYER:501837",
+    "alias": "Yerson Mosquera",
+    "url": "https://www.premierleague.com/en/players/501837/yerson-mosquera/overview",
+    "evidence": "Official Premier League profile canonical URL uses this REAL source code; official title begins with requested common name. Full source name remains unchanged."
+  },
+  {
+    "id": "REAL:PL:PLAYER:510281",
+    "alias": "Savinho|Savio",
+    "url": "https://www.mancity.com/news/mens/savinho-joins-manchester-city-63856915",
+    "evidence": "Official signing announcement explicitly gives full name Savio Moreira de Oliveira, matching PL source identity."
+  }
+]

@@ -1,0 +1,34 @@
+什 么 是 WCF ？
+： 冫 积 计 算 机 学 院
+CS
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+到 Windows Communication Foundation WCF 是 Microsoft 为 构 建 面 向 服 务 的
+应 用 程 序 而 提 供 的 统 一 编 程 模 型 。 借 助 这 一 模 型 ， 开 发 人 员 可 以 构 建 既 能 跨 平 台
+与 现 有 投 资 集 成 又 能 与 现 有 投 资 交 互 的 安 全 、 可 靠 和 事 务 处 理 的 解 决 方 案 。
+到 WC F 就 是 微 软 对 于 分 布 式 处 理 的 编 程 技 术 的 集 大 成 者 ， 它 将 、
+Remoting 、 We b Service 、 WSE 、 M S M Q 集 成 在 一 起 ， 从 而 降 低 了 分 布 式 系 统
+开 发 者 的 学 习 曲 线 ， 并 统 一 了 开 发 标 准 。
+WCF 与 以 往 的 分 布 式 技 术 的 区 别 和 联 系
+Xml Web
+Enterprice
+.Net
+WSE MSMQ WCF
+Service Remoting
+Service
+跨 平 台
+.Net
+与 .Net)M
+分 布 式 事
+安 全 可 靠
+清 息 队 列
+WCF 的 作 用
+WCF 使 应 用 程 序 功 能 成 为 一 个 通 过 网 络 可 以 访
+问 的 服 务 。
+有 线 或 无 线 网 络
+0
+计 算 机 上 的 应 用 程 序 向
+用 户 通 过 网 络 直 接 使 用
+外 界 提 供 WCF 服 务
+WCF 服 务
+* 图 片 引 自 互 联 网

@@ -1,0 +1,44 @@
+{
+  "status": "D 未验证：用户排除本轮实际内容审查",
+  "scope": "实际学生报告嵌图和其截图内容排除；不复用之前查看内容作判定",
+  "required_slots": [
+    {
+      "source": "S2 §1.1",
+      "content": "PowerDesigner安装/Finish/初始界面"
+    },
+    {
+      "source": "S2 §1.2",
+      "content": "智慧XXX应用场景图"
+    },
+    {
+      "source": "S2 §1.3",
+      "content": "计算资源、安全、IPv4网络、70节点服务模式结果图"
+    },
+    {
+      "source": "S2 §2.1",
+      "content": "PaaS软件分析设计环境图"
+    },
+    {
+      "source": "S2 §2.3",
+      "content": "MyEclipse安装/Maven/Startup and Shutdown"
+    },
+    {
+      "source": "S2 §2.4",
+      "content": "数据库连接/数据库详情"
+    },
+    {
+      "source": "S2 §3.1,3.2",
+      "content": "Tomcat/WildFly运行主界面"
+    },
+    {
+      "source": "S2 §4.1",
+      "content": "MyEclipse TomcatRuntime/Console/页面"
+    },
+    {
+      "source": "S2 §4.2",
+      "content": "MyEclipse WildFlyRuntime/Console/页面"
+    }
+  ],
+  "actual_findings": [],
+  "runtime_browser_evidence": "主Agent新浏览器截图仅证明当前运行，和实际学生报告图分别记录"
+}

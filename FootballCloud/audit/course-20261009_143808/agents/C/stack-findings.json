@@ -1,0 +1,391 @@
+[
+  {
+    "observation_id": "C-STACK-01",
+    "topic": "JDK版本",
+    "source": "S1 p20,p29,p43",
+    "quote": "JDK 1.8",
+    "status": "A 符合",
+    "severity": "一般项",
+    "current": "java/javac1.8.0_504；实际Tomcat/WildFly两个进程均来自该JDK；项目class52",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\versions-command-output.txt",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\process-snapshot.json",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\packaging-inspection.json",
+      "D:\\云服务工程项目\\FootballCloud\\tools\\build.ps1:4"
+    ],
+    "gap": "",
+    "minimum_remediation": "",
+    "verification": "",
+    "teacher_question": "",
+    "requirement_ids": [
+      "REQ-STACK-001"
+    ],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-001",
+      "C-EV-022",
+      "C-EV-023",
+      "C-EV-033"
+    ]
+  },
+  {
+    "observation_id": "C-STACK-02",
+    "topic": "JDK环境变量",
+    "source": "S1 p30",
+    "quote": "JAVA_HOME / CLASSPATH / PATH",
+    "status": "B 部分符合",
+    "severity": "一般项",
+    "current": "User/Machine JAVA_HOME与CLASSPATH为空；脚本显式JAVA_HOME8u504；默认javapath文件25.0.2",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\java-environment.json",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\versions-command-output.txt",
+      "D:\\云服务工程项目\\FootballCloud\\tools\\build.ps1:4"
+    ],
+    "gap": "全局指定操作未按示例设置，项目进程环境等价使用Java8",
+    "minimum_remediation": "老师确认后记录进程级环境替代或在隔离终端设置指定变量",
+    "verification": "检查编译与服务实际Java路径，保留可追溯环境输出",
+    "teacher_question": "脚本显式Java8可否替代全局JAVA_HOME/CLASSPATH操作？p30SDK文件名与JDK1.8标题不一致，须确认安装器要求",
+    "requirement_ids": [
+      "REQ-LAB-020"
+    ],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-029"
+    ]
+  },
+  {
+    "observation_id": "C-STACK-03",
+    "topic": "Maven CLI安装版本子项",
+    "source": "S1 p20,p43；S2 §2.3",
+    "quote": "MAVEN；Maven 界面截图",
+    "status": "A 符合",
+    "severity": "一般项",
+    "current": "CLI3.9.16 Java8u504；MyEclipse默认EMBEDDED Maven",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\versions-command-output.txt",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\ide-maven.prefs"
+    ],
+    "gap": "IDE实操/报告截图另列D，不因用户排除判缺项",
+    "minimum_remediation": "",
+    "verification": "版本证据完成；当前源码构建由B",
+    "teacher_question": "",
+    "requirement_ids": [
+      "REQ-STACK-007"
+    ],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-021",
+      "C-EV-022"
+    ]
+  },
+  {
+    "observation_id": "C-STACK-04",
+    "topic": "Tomcat版本和运行",
+    "source": "S1 p20,p43；S2 §3.1,4.1",
+    "quote": "TOMCAT9.0",
+    "status": "A 符合",
+    "severity": "一般项",
+    "current": "真实9.0.24，PID22996，127.0.0.1:8088，当前project base",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\versions-command-output.txt",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\process-snapshot.json",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\listening-ports.json",
+      "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\conf\\server.xml:2"
+    ],
+    "gap": "",
+    "minimum_remediation": "",
+    "verification": "",
+    "teacher_question": "",
+    "requirement_ids": [
+      "REQ-STACK-002"
+    ],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-023",
+      "C-EV-033"
+    ]
+  },
+  {
+    "observation_id": "C-STACK-05",
+    "topic": "WildFly版本和加载",
+    "source": "S1 p20,p43；S2 §3.2,4.2",
+    "quote": "Wildfly10.0(JBOSS)",
+    "status": "A 符合",
+    "severity": "一般项",
+    "current": "PID11908，8080/9990；日志10.0.0.Final加载FootballPU/FootballDS/远程EJB",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\process-snapshot.json",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\listening-ports.json",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\wildfly-current-relevant-log.txt"
+    ],
+    "gap": "仅本轮读取既存启动日志，业务执行另由主Agent验证",
+    "minimum_remediation": "",
+    "verification": "",
+    "teacher_question": "",
+    "requirement_ids": [
+      "REQ-STACK-003"
+    ],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-023",
+      "C-EV-033",
+      "C-EV-035"
+    ]
+  },
+  {
+    "observation_id": "C-STACK-06",
+    "topic": "MySQL版本替代",
+    "source": "S1 p19,p24,p43；S2 §2.4",
+    "quote": "MySQL 5.6；小结只写MySQL",
+    "status": "E 待老师确认",
+    "severity": "重要项",
+    "current": "真实进程与服务器SELECT均5.7.44，40表InnoDB",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\process-snapshot.json",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\database-metadata.json"
+    ],
+    "gap": "与5.6示例/配置基线不同；S2数据库要求无版本号",
+    "minimum_remediation": "取得5.7替代认可并注明具体版本，不擅自降级/重建",
+    "verification": "按老师允许版本在隔离环境查询版本、数据源与业务调用",
+    "teacher_question": "5.6是否明确指定验收版本，或同意5.7.44替代？",
+    "requirement_ids": [
+      "REQ-STACK-005"
+    ],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-027",
+      "C-EV-033"
+    ]
+  },
+  {
+    "observation_id": "C-STACK-07",
+    "topic": "MyEclipse安装与Runtime配置",
+    "source": "S1 p43；S2 §2.3,4.1,4.2",
+    "quote": "MyEclipse2017；Server Runtime Environments",
+    "status": "A 符合",
+    "severity": "一般项",
+    "current": "实际安装2017features；最近workspace配置Tomcat9和WildFly10；IDE默认VM8u112",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\ide-servers.xml:5",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\ide-servers.xml:6",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\ide-runtime.prefs",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\ide-jdk.prefs",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\active-artifact-metadata.csv"
+    ],
+    "gap": "",
+    "minimum_remediation": "",
+    "verification": "",
+    "teacher_question": "",
+    "requirement_ids": [
+      "REQ-STACK-004",
+      "REQ-LAB-011",
+      "REQ-LAB-014"
+    ],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-018",
+      "C-EV-019",
+      "C-EV-020"
+    ]
+  },
+  {
+    "observation_id": "C-STACK-08",
+    "topic": "FootballCloud IDE工程导入与部署",
+    "source": "S1 p43,p42/116；S4 原s7；S2 §4.1,4.2",
+    "quote": "在MyEclipse上部署运行JRE、Tomcat9.0、WildFly10.0",
+    "status": "D 未验证",
+    "severity": "重要项",
+    "current": "最近MyEclipse workspace项目metadata仅Servers；实际服务由project脚本/runtime启动",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\ide-project-list.json",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\process-snapshot.json"
+    ],
+    "gap": "未找到当前FootballCloud的IDE导入、构建、发布证据；不推断所有其他工作区没有；原工程/AI选做指定操作与通用大作业要求适用范围需区分",
+    "minimum_remediation": "若验收要求当前工程经IDE构建发布，隔离环境补真实操作",
+    "verification": "核对IDE项目module、JDK、Maven、server发布和实际调用",
+    "teacher_question": "实验一仅要求服务器IDE配置/启动，还是当前大作业须完整IDE导入发布？",
+    "requirement_ids": [
+      "REQ-LAB-023",
+      "REQ-LAB-026"
+    ],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-018",
+      "C-EV-019"
+    ]
+  },
+  {
+    "observation_id": "C-STACK-09",
+    "topic": "PowerDesigner安装版本子项",
+    "source": "S1 p43；S2 §1.1",
+    "quote": "PowerDesigner16.5；安装并打开",
+    "status": "A 符合",
+    "severity": "一般项",
+    "current": "卸载注册表16.5.3982；D:/PowerDisgner/PdShell16.exe版本16.5.0.3982",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\software-registry.json"
+    ],
+    "gap": "打开/模型/截图另列D用户排除，不因排除判部分符合",
+    "minimum_remediation": "",
+    "verification": "安装文件和注册表证据完成",
+    "teacher_question": "",
+    "requirement_ids": [
+      "REQ-STACK-008"
+    ],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-028"
+    ]
+  },
+  {
+    "observation_id": "C-STACK-10",
+    "topic": "JDBC/数据源配置与既存加载子项",
+    "source": "S1课程数据链；固定版本是否强制由A确认",
+    "quote": "JNDI连接数据库 / JPA操作数据库",
+    "status": "A 符合",
+    "severity": "一般项",
+    "current": "配置与最新绑定子项已证：驱动5.1.49/JDBC4.2、FootballDS/JPA/JTA，最新enabled true/test-connection true",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\packaging-inspection.json",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\wildfly-current-relevant-log.txt",
+      "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\configuration\\standalone.xml:144"
+    ],
+    "gap": "A只限驱动和DS配置/池连通子项，完整JNDI/JPA业务执行采用主Agent/B链路验证；不从池测试代替全业务",
+    "minimum_remediation": "",
+    "verification": "",
+    "teacher_question": "",
+    "requirement_ids": [
+      "REQ-ARCH-002",
+      "REQ-ARCH-003"
+    ],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-010",
+      "C-EV-015",
+      "C-EV-016",
+      "C-EV-017",
+      "C-EV-031",
+      "C-EV-034",
+      "C-EV-035"
+    ]
+  },
+  {
+    "observation_id": "C-DEPLOY-01",
+    "topic": "当前target与部署包",
+    "source": "用户审计要求§13",
+    "quote": "区分当前已部署产物、本轮源码构建、历史测试",
+    "status": "A 符合",
+    "severity": "一般项",
+    "current": "既存target WAR/EAR与正式部署对应包SHA256相等，门户index/app/media源码=WAR=exploded",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\deployment-hashes.json",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\packaging-inspection.json",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\active-artifact-metadata.csv"
+    ],
+    "gap": "C未新构建，不能把既存产物相等写成本轮源码构建通过",
+    "minimum_remediation": "",
+    "verification": "",
+    "teacher_question": "",
+    "requirement_ids": [],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-024",
+      "C-EV-025"
+    ]
+  },
+  {
+    "observation_id": "C-DELIVERY-01",
+    "topic": "旧交付ZIP过时",
+    "source": "用户审计要求§12、§13",
+    "quote": "实际提交文件；三者版本不同时记录差异",
+    "status": "B 部分符合",
+    "severity": "重要项",
+    "current": "ZIP本轮hash等于伴随sha256；index/app/media/架构文档与当前hash不同；根POM/FootballFacade相同",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\delivery-zip-inspection.json",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\delivery-zip-entries.txt"
+    ],
+    "gap": "旧ZIP不能作为当前版本交付证明",
+    "minimum_remediation": "确认提交版本后重新制作包含当前源码/产物的交付包并保留旧包",
+    "verification": "包内条目hash与所提交源码/正式部署对比；新包hash及清单",
+    "teacher_question": "老师最终提交格式/日期需从实际通知确认，不凭包文件名推断",
+    "requirement_ids": [],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-026"
+    ]
+  },
+  {
+    "observation_id": "C-DATABASE-01",
+    "topic": "数据库物理元数据",
+    "source": "用户审计要求§11,§13",
+    "quote": "数据库元数据查询",
+    "status": "D 未验证",
+    "severity": "一般项",
+    "current": "40表全InnoDB utf8mb4；schema REFERENTIAL_CONSTRAINTS空；新CLI连接默认REPEATABLE-READ",
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\database-metadata.json"
+    ],
+    "gap": "无外键是当前事实，是否课程不符合暂无明确原文；业务DS配置READ_COMMITTED须与CLI默认区分",
+    "minimum_remediation": "交B结合关系约束和事务业务需求评估，不自动改正式库",
+    "verification": "隔离环境验证业务事务和孤儿记录保护",
+    "teacher_question": "",
+    "requirement_ids": [],
+    "observed_period": "2026-10-09 14:xx +08:00 (before stop)",
+    "evidence_ids": [
+      "C-EV-027"
+    ]
+  },
+  {
+    "observation_id": "C-RUN-RESUMED-01",
+    "requirement_ids": [
+      "REQ-STACK-002",
+      "REQ-STACK-003"
+    ],
+    "topic": "恢复后的当前服务可用性",
+    "source": "本轮只读运行验证",
+    "quote": "明确区分本轮时点和历史运行",
+    "status": "D 未验证",
+    "severity": "一般项",
+    "observed_period": "2026-10-09T17:36:52.9331288+08:00",
+    "current": "指定进程筛选为空，3306/8080/8088/9990无监听；主Agent17:34–17:35 GET ConnectionRefused10061",
+    "evidence_ids": [
+      "C-EV-030"
+    ],
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\resumed-process-ports-20261009_173651.json"
+    ],
+    "gap": "用户确认当时忘记启动，非项目缺陷；17:51启动后新快照有全部服务，旧记录仅留作时点追溯",
+    "minimum_remediation": "无需针对忘记启动时点整改项目",
+    "verification": "启动后进程/端口已复查见C-RUN-RESTARTED-01",
+    "teacher_question": ""
+  },
+  {
+    "observation_id": "C-RUN-RESTARTED-01",
+    "requirement_ids": [
+      "REQ-STACK-002",
+      "REQ-STACK-003",
+      "REQ-STACK-001"
+    ],
+    "topic": "用户启动后的最新服务时点",
+    "source": "本轮只读运行验证",
+    "quote": "当前进程真正使用的运行时",
+    "status": "A 符合",
+    "severity": "一般项",
+    "observed_period": "2026-10-09T17:51:53.5371215+08:00",
+    "current": "Tomcat9628 localhost8088、WildFly27644 localhost8080/9990、MySQL28088 localhost3306；Java真正JDK8u504；DS启用及连接池测试success",
+    "evidence_ids": [
+      "C-EV-033",
+      "C-EV-034",
+      "C-EV-035"
+    ],
+    "evidence": [
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\restarted-process-ports-20261009_175152.json",
+      "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\restarted-datasource-test.txt"
+    ],
+    "gap": "仅时点进程/端口/DS，业务GET由主Agent记录",
+    "minimum_remediation": "",
+    "verification": "已完成只读快照/管理连通测试",
+    "teacher_question": ""
+  }
+]

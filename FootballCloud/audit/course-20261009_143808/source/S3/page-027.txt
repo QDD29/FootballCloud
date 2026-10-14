@@ -1,0 +1,17 @@
+   大型软件系统  Large-Scale Software System
+
+Ø大型软件系统Large-Scale Software System
+       • 100万以上的代码行数number of lines of code (> million)
+       • 100人以上的用户number of people involved (> 100)
+       • 存储、处理和操作的数据量大 amount of data stored, processed and manipulated
+       • 硬件组成数量多number of hardware components
+       • 异构的平台  heterogeneous platforms
+       • 分布式（非集中式）环境  distributed (decentralized) environment
+Ø大型任务关键型系统特点Key Aspects of Large-scale Mission-critical Systems
+       • 分散式/解构式 Decentralization/Decomposition
+       • 重要性 Importability
+       • 可扩展性  Scalability
+       • 可管理性  Manageability
+       • 安全性  Security
+       • 可持续工程化/进化  Sustaining Engineering/Evolution
+   27

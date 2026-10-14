@@ -1,0 +1,12 @@
+WCF 的 特 性
+。 WCF 的 主 要 特 性
+任 何 宿 主 程 序
+属 性 化 编 程
+兼 容 性
+高 度 可 扩 展 性
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+安 全 可 靠
+互 操 作 性
+可 配 置 性

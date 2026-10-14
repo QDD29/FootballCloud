@@ -1,0 +1,31 @@
+SaaS
+层技术
+Portal 
+技术： 
+IBM/Microsoft/Oracle/BEA Portal Server, Portlet, ……
+Web 
+Tier 
+技术
+：
+TomCat
+, IIS, 
+ 
+Java Servlet/Bean, ASP/VBScript, PHP, ……
+Client 
+Tier 
+技术： 
+HTML/XHTML/HTML5, 
+CSS/CSS3/ 
+Bootstrap, XML/JSON, 
+JavaScript/ 
+jQuery/E4X, 
+HTML/XML 
+DOM, AJAX, DHTML, Java Applet, ……
+软件
+组装线技术： 
+MAVEN
+， 
+GIT
+， 
+…….
+[NOTES]

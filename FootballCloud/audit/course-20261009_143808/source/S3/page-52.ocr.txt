@@ -1,0 +1,19 @@
+课 程 知 识 点 （ 1 ）
+丸 1 彳 上 /
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+· 掌 握 以 云 计 算 ， 包 括 SaaS 、 PaaS 、 《 aaS 为 服 务 平 台 的 新 一 代 计 算 环 境 和 平 台 ， 理 解 以 云
+计 算 支 撑 环 境 与 平 台 为 基 础 进 行 企 业 级 软 件 应 用 开 发 的 核 心 概 念 和 模 式 （ 即 一 个 企 业 级 应
+用 由 客 户 层 组 件 程 序 、 SaaS 层 服 务 组 件 程 序 、 PaaS 层 服 务 组 件 程 序 、 laaS 资 源 服 务 层
+组 件 服 务 组 件 程 序 等 组 成 ） ， 以 及 服 务 网 络 0 nternet of Services) 概 念
+掌 握 以 」 ava 刀 2 E E 开 发 环 境 与 平 台 、 C#/.Net Framework 开 发 环 境 与 平 台 、 MySQL/MS
+SQLServer 作 为 数 据 库 ， 进 行 云 计 算 开 发 环 境 与 平 台 搭 建 、 配 置 方 法 ， 以 及 对 云 服 务 软
+件 开 发 环 境 的 知 识 ， 掌 握 Java/J2EE 开 发 环 境 与 语 言 、 C#/.Net Fra mewo rk 开 发 环 境 与
+IIS/TOMCAT/JBOSS/Weblogic 中 间 件 服 务 器 技 术 。
+1 口 、
+· 掌 握 面 向 服 务 模 式 (SOA) 为 核 心 软 件 设 计 的 方 法 论 ： 掌 握 以 分 布 式 、 SaaS 层 、 PaaS 层
+、 laaS 层 、 S OAÉA 件 、 连 接 件 、 接 口 、 契 约 、 绑 定 、 输 入 / 输 出 模 块 、 边 界 模 块 、 约 束 条
+件 等 中 间 件 容 器 架 构 为 软 件 设 计 规 范 和 方 法 的 设 计 工 程 基 础 理 论 ， 和 认 识 世 界 的 方 法 。

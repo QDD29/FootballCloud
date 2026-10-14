@@ -1,0 +1,228 @@
+{
+  "observedUtc": "2026-10-09T02:49:36.943517+00:00",
+  "input": "after-second-batch",
+  "real": 884,
+  "ability": 546,
+  "missingReal": 53,
+  "missingAbility": 0,
+  "uniqueAssets": 860,
+  "newPortraitRecords": 83,
+  "failedAssets": 0,
+  "sameNamespaceDuplicateHashes": [],
+  "failures": [
+    {
+      "id": "REAL:PL:PLAYER:536682",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:606796",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:553747",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:491460",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:517179",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:611926",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:640108",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:568159",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:577731",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:629068",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:563324",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:568791",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:547801",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:645551",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:658013",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:504296",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:550596",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:704962",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:610818",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:574398",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:564510",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:704232",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:499173",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:571087",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:232356",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:590040",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:567121",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:627888",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:616957",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:537403",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:571449",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:608028",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:644593",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:687076",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:589507",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:664015",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:514315",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:560441",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:678552",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:630668",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:536241",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:659290",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:589117",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:647960",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:643000",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:601956",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:618027",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:534836",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:680832",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:580919",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:623095",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:530121",
+      "kind": "missing_portrait"
+    },
+    {
+      "id": "REAL:PL:PLAYER:591894",
+      "kind": "missing_portrait"
+    }
+  ],
+  "contactsGenerated": true,
+  "contactsVisualReview": "pending"
+}

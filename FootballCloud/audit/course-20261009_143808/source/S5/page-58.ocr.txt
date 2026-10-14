@@ -1,0 +1,14 @@
+SOA 的 定 义
+Defining S OA
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+到 SOA 是 一 种 遵 循 面 向 服 务 原 则 的 技 术 体 系 结 构 。 当 通 过 web 服 务 技 术 平 台 实 现 时 ，
+SOA 就 可 以 在 企 业 的 整 个 业 务 流 程 和 自 动 化 领 域 中 支 持 和 促 进 这 些 原 则 。
+囗 50 0 厂 m 可 technology architecture 饷 0 dh eres the 厂 忉 c 驷 / es 可 service-
+0 万 e 冂 0 冂 · When realized through the Web services technology 0 酽 0 厂 m ， 50
+establishes the e 冂 0 / su 0 硭 0 冂 d promote these 厂 忉 c 驷 / es throughout the
+business process 0 冂 d automa 0 冂 domains 0 丆 0 冂 e 冂 te 厂 万 S 巳
+--By Thomas ErI

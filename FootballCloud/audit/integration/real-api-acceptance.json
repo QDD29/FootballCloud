@@ -1,0 +1,341 @@
+{
+  "schemaVersion": "real-http-verification-v1",
+  "baseUrl": "http://127.0.0.1:8098/football-portal/api/v1",
+  "database": "football_cloud_acceptance_20260925",
+  "activeRelease": {
+    "releaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232",
+    "realPublicationId": "real-e0d4c7fb-bb97-4fa0-ae82-5ee9d03975e8",
+    "catalogPublicationId": "real-e0d4c7fb-bb97-4fa0-ae82-5ee9d03975e8",
+    "gameSnapshotId": "game-649871d5-4906-46ba-a47b-40b6a0cabbca",
+    "identityMappingVersion": "UNMATCHED_V1",
+    "version": 1
+  },
+  "checks": [
+    {
+      "name": "matches_page_1_http",
+      "passed": true,
+      "status": 200,
+      "requestId": "97c067a3-8e6f-4002-b302-8d3156f70cf5"
+    },
+    {
+      "name": "matches_total_380",
+      "passed": true,
+      "expected": 380,
+      "actual": 380
+    },
+    {
+      "name": "matches_page_2_http",
+      "passed": true,
+      "status": 200,
+      "requestId": "0ebda364-cd32-485b-882e-3c643f127188"
+    },
+    {
+      "name": "matches_page_3_http",
+      "passed": true,
+      "status": 200,
+      "requestId": "85e3a3a7-0989-4b30-bd6a-ae0fa9e24818"
+    },
+    {
+      "name": "matches_page_4_http",
+      "passed": true,
+      "status": 200,
+      "requestId": "a9c36f80-c8f0-4588-88ff-5b3437109e52"
+    },
+    {
+      "name": "matches_four_pages_complete_unique",
+      "passed": true,
+      "actual": 380
+    },
+    {
+      "name": "all_match_facts_equal_r1_and_team_mapping",
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "name": "standings_20_teams_equal_independent_r1_calculation",
+      "passed": true,
+      "status": 200,
+      "teams": 20,
+      "differences": {},
+      "requestId": "fb2b4451-b43a-467c-a772-199b1cb8582e"
+    },
+    {
+      "name": "match_detail_two_team_rows",
+      "passed": true,
+      "matchId": "REAL:PL:MATCH:2561895",
+      "teamRows": 2
+    },
+    {
+      "name": "team_metrics_and_raw_columns_match_r3",
+      "passed": true,
+      "matchId": "REAL:PL:MATCH:2561895",
+      "differences": []
+    },
+    {
+      "name": "anomalous_player_row_retained_without_false_match_team",
+      "passed": true,
+      "matchId": "REAL:PL:MATCH:2561902",
+      "playerId": "REAL:PL:PLAYER:232413",
+      "logicalRow": 1104,
+      "observed": [
+        {
+          "playerId": "REAL:PL:PLAYER:232413",
+          "matchId": "REAL:PL:MATCH:2561902",
+          "sourceGroupingTeamId": "REAL:PL:TEAM:3",
+          "matchTeamId": null,
+          "attributionQuality": "PENDING_REVIEW",
+          "minutes": 83,
+          "starts": 1,
+          "goals": 0,
+          "fplAssists": 0,
+          "ownGoals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "saves": 0,
+          "fplCleanSheets": 1,
+          "fplElement": "266",
+          "rawFields": {
+            "element": "266",
+            "position": "MID",
+            "player_code": "232413",
+            "first_name": "Eberechi",
+            "second_name": "Eze",
+            "fixture_code": "2561902",
+            "total_points": "3",
+            "modified": "False",
+            "minutes": "83",
+            "goals_scored": "0",
+            "assists": "0",
+            "clean_sheets": "1",
+            "goals_conceded": "0",
+            "own_goals": "0",
+            "penalties_saved": "0",
+            "penalties_missed": "0",
+            "yellow_cards": "0",
+            "red_cards": "0",
+            "saves": "0",
+            "bonus": "0",
+            "bps": "10",
+            "influence": "7.2",
+            "creativity": "2.6",
+            "threat": "26.0",
+            "ict_index": "3.6",
+            "clearances_blocks_interceptions": "1",
+            "recoveries": "5",
+            "tackles": "1",
+            "defensive_contribution": "7",
+            "starts": "1",
+            "expected_goals": "0.24",
+            "expected_assists": "0.00",
+            "expected_goal_involvements": "0.24",
+            "expected_goals_conceded": "1.22",
+            "value": "75",
+            "transfers_balance": "0",
+            "selected": "992634",
+            "transfers_in": "0",
+            "transfers_out": "0",
+            "team_code": "3"
+          },
+          "sourcePath": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+          "logicalRow": 1104
+        }
+      ]
+    },
+    {
+      "name": "zero_minute_card_record_retained",
+      "passed": true,
+      "matchId": "REAL:PL:MATCH:2562109",
+      "playerId": "REAL:PL:PLAYER:44699",
+      "observed": [
+        {
+          "playerId": "REAL:PL:PLAYER:44699",
+          "matchId": "REAL:PL:MATCH:2562109",
+          "sourceGroupingTeamId": "REAL:PL:TEAM:90",
+          "matchTeamId": "REAL:PL:TEAM:90",
+          "attributionQuality": "CONFIRMED_PARTICIPANT",
+          "minutes": 0,
+          "starts": 0,
+          "goals": 0,
+          "fplAssists": 0,
+          "ownGoals": 0,
+          "yellowCards": 1,
+          "redCards": 0,
+          "saves": 0,
+          "fplCleanSheets": 0,
+          "fplElement": "218",
+          "rawFields": {
+            "element": "218",
+            "position": "FWD",
+            "player_code": "44699",
+            "first_name": "Ashley",
+            "second_name": "Barnes",
+            "fixture_code": "2562109",
+            "total_points": "-1",
+            "modified": "False",
+            "minutes": "0",
+            "goals_scored": "0",
+            "assists": "0",
+            "clean_sheets": "0",
+            "goals_conceded": "0",
+            "own_goals": "0",
+            "penalties_saved": "0",
+            "penalties_missed": "0",
+            "yellow_cards": "1",
+            "red_cards": "0",
+            "saves": "0",
+            "bonus": "0",
+            "bps": "-3",
+            "influence": "0.0",
+            "creativity": "0.0",
+            "threat": "0.0",
+            "ict_index": "0.0",
+            "clearances_blocks_interceptions": "0",
+            "recoveries": "0",
+            "tackles": "0",
+            "defensive_contribution": "0",
+            "starts": "0",
+            "expected_goals": "0.00",
+            "expected_assists": "0.00",
+            "expected_goal_involvements": "0.00",
+            "expected_goals_conceded": "0.00",
+            "value": "42",
+            "transfers_balance": "852",
+            "selected": "168492",
+            "transfers_in": "9593",
+            "transfers_out": "8741",
+            "team_code": "90"
+          },
+          "sourcePath": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+          "logicalRow": 9220
+        }
+      ]
+    },
+    {
+      "name": "catalog_20_teams",
+      "passed": true,
+      "actual": 20
+    },
+    {
+      "name": "catalog_884_players",
+      "passed": true,
+      "actual": 884
+    },
+    {
+      "name": "team_match_filter_38",
+      "passed": true,
+      "actual": 38
+    },
+    {
+      "name": "gameweek_filter_10",
+      "passed": true,
+      "actual": 10
+    },
+    {
+      "name": "match_date_filter_matches_r1",
+      "passed": true,
+      "date": "2025-08-15",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "player_pagination_disjoint",
+      "passed": true,
+      "first": "REAL:PL:PLAYER:622758",
+      "second": "REAL:PL:PLAYER:536682"
+    },
+    {
+      "name": "team_keyword_season_filter",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "competition_scope_capability_filter",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "player_competition_filter_884",
+      "passed": true,
+      "actual": 884
+    },
+    {
+      "name": "player_team_filter_matches_r2_r4_union",
+      "passed": true,
+      "expected": 44,
+      "actual": 44,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "name": "fpl_and_pl_assists_remain_distinct",
+      "passed": true,
+      "playerId": "REAL:PL:PLAYER:490721",
+      "expectedFpl": 3,
+      "expectedPl": 2,
+      "actualFpl": 3,
+      "actualPl": 2
+    },
+    {
+      "name": "fpl_and_pl_assist_leaderboards_keep_source_totals",
+      "passed": true,
+      "observed": {
+        "FPL_ASSISTS": {
+          "status": 200,
+          "rows": 841,
+          "declaredRows": 841,
+          "sum": 942
+        },
+        "PL_GOAL_ASSISTS": {
+          "status": 200,
+          "rows": 277,
+          "declaredRows": 277,
+          "sum": 685
+        }
+      }
+    },
+    {
+      "name": "fpl_bps_not_exposed_as_match_rating",
+      "passed": true,
+      "status": 422,
+      "errorCode": "UNSUPPORTED_METRIC"
+    },
+    {
+      "name": "direct_unpublished_publication_override_rejected",
+      "passed": true,
+      "realStatus": 422,
+      "catalogStatus": 422,
+      "note": "HTTP 200 on arbitrary publication ID indicates request parameter bypass; no unpublished data was read by this probe"
+    },
+    {
+      "name": "unknown_release_rejected",
+      "passed": true,
+      "status": 404,
+      "errorCode": "NOT_FOUND"
+    }
+  ],
+  "requestEvidence": {
+    "publicationOverride": {
+      "real": {
+        "path": "/matches?pageSize=1&realPublicationId=unpublished-probe",
+        "status": 422,
+        "total": null,
+        "requestId": "38197fb2-a753-40c9-ad14-e1aa07f90490"
+      },
+      "catalog": {
+        "path": "/players?pageSize=1&catalogPublicationId=unpublished-probe",
+        "status": 422,
+        "total": null,
+        "requestId": "2354052f-3fac-479d-9774-cdaad0fbd1d6"
+      },
+      "unknownRelease": {
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "requestId": "2891d044-717a-41a6-9d6e-65e89cd67ccf"
+      }
+    },
+    "transientRetries": []
+  },
+  "passed": 27,
+  "failed": 0,
+  "result": "PASS"
+}

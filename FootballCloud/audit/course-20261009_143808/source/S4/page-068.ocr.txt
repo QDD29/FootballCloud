@@ -1,0 +1,57 @@
+J2EE 技 术 体 系
+J2EE TechnoIogicaI Specifi ions
+到 」 2EE 技 术 体 系
+We b CIient Application Server
+CS
+Tier 3
+DB2
+CICS
+Encina
+MQSeries
+IMS
+SAP
+COR3A
+4GL
+D 佣 1 no
+PeopleSoft
+JD Edwards
+Oracé ERP
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+1 EJBs
+2 Servlets
+3 JSPs
+Transactlons
+4
+5 JDBC
+6 J2EE Con nector
+7 XML
+8 JNDI
+9 JMS
+10 CORBA
+11 EC PeIf
+J2EE Appl
+pefformance
+Testing/Tuning
+* 图 片 引 自 互 联 网
+Servlet 2
+JSP
+3
+1
+1 EJ B Server
+S 的 s 1
+EJB
+4
+EJB
+4
+《 v 钔 EJB
+RMI-IIOP
+5
+6
+7
+9
+Web Semces
+partrer
+Systems
+CORBA Client

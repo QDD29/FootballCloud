@@ -1,0 +1,18 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+3 基 于 PaaS 模 式 MySQL 数 据 库 存 储 环 境
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+3 、 点 击 连 接
+2 、 填 写 连 接 配 置
+MySQL 主 机 地 址
+localhost
+用 户 名 ． 安 装
+MySQL 时 的 用 户
+名
+密 码 ： 安 装 MySQL
+时 的 密 码
+端 口 ， 3306
+MgSQl-,

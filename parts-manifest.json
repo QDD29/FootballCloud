@@ -1,0 +1,17 @@
+{
+  "output": "FootballCloud_\u5b8c\u6574\u9879\u76ee\u4e0e\u4ea4\u63a5_20261013.zip",
+  "bytes": 2312632770,
+  "sha256": "15c7d27cead38509805d1f7db086a855f30175dc51da375ae00b959cd8171c15",
+  "parts": [
+    {
+      "name": "FootballCloud-complete-20261013.zip.part001",
+      "bytes": 1258291200,
+      "sha256": "119dc89e30baebaba770ba9feea160fde9dcd02bb72b988a690ca5add3a4e701"
+    },
+    {
+      "name": "FootballCloud-complete-20261013.zip.part002",
+      "bytes": 1054341570,
+      "sha256": "050b8ec5d5ba8da48079cd9b0629e96ad861e67746a22118c161727984298330"
+    }
+  ]
+}

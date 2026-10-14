@@ -1,0 +1,18 @@
+选 课 对 象 Ta rg eted Audiences
+丸 1 彳 上 /
+· 英 文 名 称 ： CIoud Service Engineering
+· 学 时 ： 32 （ 讲 授 20 学 时 ， 实 验 + 大 作 业 1 2 学 时 ）
+· 学 分 ： 32
+· 北 工 大 软 件 工 程 大 数 据 方 向 本 科 生
+Senior Students in Softwa re Engineering, BJUT
+· 专 业 限 选 课 之 一
+As One Of Core SeIective Courses in Softwa re Engineering
+· 先 修 课 程 ：
+VObject-Oriented Design & Programming,
+C + +/Java/C# Programming,
+VHands-on Design/Development Experiences
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY

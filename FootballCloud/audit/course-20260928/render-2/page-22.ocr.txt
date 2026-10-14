@@ -1,0 +1,27 @@
+工 程 实 施
+丸 1 彳 上 /
+· 领 域 云 服 务 环 境 的 工 程 实 施
+· laaS 层 体 系 结 构 工 程 实 施 和 实 现
+· PaaS 层 体 系 结 构 工 程 实 施
+/ E-Organization E 组 织 管 理 服 务 模 型 实 施
+/ E-BusinessLine E 企 业 管 理 服 务 模 型 实 施
+/ E-Product/Service E 产 品 / 服 务 管 理 服 务
+模 型 实 施
+/ Mu 丨 ti 一 Tenant 多 租 户 管 理 服 务 与 模 型 实 施
+/ Multi-Organization 多 组 织 管 理 服 务 模 型
+实 施
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+/ SaaS 层 体 系 结 构 工 程 实 施 和 实 现
+云 工 程 实 施 Cloud Project
+云 服 务 环 境 工 厂 模 式 实 施
+Cloud Service Environment Fa ctO ry Patte r n
+抽 象 云 服 务 环 境 模 式 实 施
+Abstract Cloud Service Environment Patte rn
+门 户 模 式 实 施 porta | Patte r n
+门 户 构 建 模 式 实 施 porta | BuiIder Patte r n
+用 户 门 户 外 观 设 计 模 式 实 施
+User Portal Facade Pattern

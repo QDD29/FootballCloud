@@ -1,0 +1,40 @@
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+1
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+基 于 paaS 模 式 使 用 PowerDesigner 基 础 软 件 的 软 件 服 务 分 析 和 设 计 环 境 ， 示 例 图
+PcwerDesigner [EAM 总 体 纭 构 图 基 TPaaS 服 模 式 的 琢 境 设 计 与 分 忻 - D № roje （ tFi \ cloudCom 些 te № owerDe 的 n 虽 面 向 云 报 工 程 解 决 乃 体 箔 图 “ m ]
+File Edit View Model ， m № 1 Report Repository Tools Window Help
+%PaaS 服 务 膜 的 环 境 设 计 与 分 沂 《 aaS 服 务 器 模 型 laaS 服 务 器 刁 智 医 疗 云 服 务 工 程 应 用 场 景 窒
+身 工 齷 决 方 案 '
+laaS 务 器 ． 1
+基 TPaaS 模 式 的 环 境 设 十 与 分 析
+鼕 医 疗 云 务 工 程 应 的 场 景 图
+c 恤 A
+《 s 务 群 N
+laaS ： N “ 70
+PaaS 服 务 模 式 环
+Wlndows7
+云 计 笪 平 台 屏
+企 业 三 务 环 境 芒
+护 二 作 人 员
+卫 生 监 替
+因 持
+基 云 的 硬 # 基 础 设 瓶 层
+。 」 Sub-Areas
+服 务 囗 开 扎 辶 员
+虐 拟 化 术 层
+软 件 行 发 干 MyEC1ipse,
+Hardware e 下
+Network N
+æget d
+过 Loca 」
+VßuaI ：
+paas 服 务 模 式 耳
+中 间 件 ： IIS, J2EE Web Midd1eware ， N 0 lipge ， Visual Studo
+软 什 开 发 平 台 ： MyEcl ipse ， Visual Studi0,
+运 仃 时 坏 境 ： Net Framework' J2EE Middleare ，
+硬 件 、 作 系 统 、 网 络 配 置 等 舉 设 施

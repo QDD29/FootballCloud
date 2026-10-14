@@ -1,0 +1,40 @@
+{
+  "REAL:PL:PLAYER:517179": {
+    "source_sha256": "4a29a275ed0f650f191e350f011dd3c8173f80918a2309619bafd40c137f55fc",
+    "crop": {
+      "size": [
+        1254,
+        1254
+      ],
+      "rect": [
+        180,
+        60,
+        900,
+        1194
+      ],
+      "mediaKind": "AI_DERIVED"
+    },
+    "reviewer": "root",
+    "date": "2026-10-09",
+    "result": "Reference and generated full image viewed; complete head, upper margin, neck; AI derivative explicitly labelled; final page review pending"
+  },
+  "REAL:PL:PLAYER:491460": {
+    "source_sha256": "97806b8e4f131a1e3072131d76364fbc744448c6c536901f78c84ad3cc36cf33",
+    "crop": {
+      "size": [
+        1254,
+        1254
+      ],
+      "rect": [
+        210,
+        0,
+        830,
+        1254
+      ],
+      "mediaKind": "AI_DERIVED"
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "last-crops.png visually inspected full head and neck; original source separately viewed"
+  }
+}

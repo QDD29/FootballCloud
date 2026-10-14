@@ -1,0 +1,5 @@
+  SOA标准协议栈
+
+
+n 基于Web服务的SOA 标准协议栈
+SOA with Web Services - standards stack

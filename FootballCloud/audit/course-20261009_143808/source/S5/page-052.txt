@@ -1,0 +1,16 @@
+     服务流程执行语言及流程编排
+
+
+n 业务流程执行语言（BPEL 或 BPEL4WS）：一种使用 Web 服务定义和执行业务流程的语言。
+  ü BPEL可以通过组合、编排和协调 Web 服务自上而下地实现面向服务的体系结构 (SOA)。
+  ü BPEL 提供了一种相对简单易懂的方法，可将多个 Web 服务组合到一个新的复合服务(业务流程)中。
+  ü BPEL 基于 XML 和 Web 服务构建；支持 web 服务技术系列，包括 SOAP、WSDL、UDDI、Web 服务可
+    靠性消息、Web 服务寻址、Web 服务协调以及 Web 服务事务。
+  ü BPEL 是两种早期工作流语言 – IBM的Web 服务流语言 (WSFL) 和 微软的XLANG相结合的产物。
+n BPEL产生的动机源于三方面的需求：
+  ü 面向业务的整合，包括：企业内部的应用集成（Enterprise Application Integration），合作伙伴间的
+    集成（Business-to-Business Integration），企业间跨行业整合（Syndication）
+  ü Web Services到面向服务的计算（Service-Oriented Computing）的演进：应用被看作服务（Service）
+    ，松耦合（Loosely Coupled），动态交互，异构平台（Heterogeneous Platforms）
+  ü 服务组合：域中的服务组合
+n 两种方式组合Web服务：编制，编排

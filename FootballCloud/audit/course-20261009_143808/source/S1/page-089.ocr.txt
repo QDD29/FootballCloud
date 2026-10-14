@@ -1,0 +1,51 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+1 基 于 paaS 模 式 SaaS 门 户 开 发 环 境 与 平 台
+解 压 已 下 载 的 压 缩 包 ， 得 到 如 下 文 件 列 表
+囗 名 称
+飞
+1
+1
+bin
+conf
+logs
+temp
+webapps
+BUlLDlNG.txt
+． 动 CONTRlBUTlNG.md
+LICENSE
+囗
+NOTICE
+动 README.md
+囗
+RELEASE-NOTES
+RU NNI NG.txt
+修 改 日 期
+2021 ／ 27 16 ： 32
+2021 ／ 27 16 ： 32
+2021 ／ 27 16 ： 32
+2021 / 27 16 ： 32
+2021 / 7 ／ 27 16 ： 32
+2021 / 27 16 ： 32
+2021 / 7 / 27 16 ： 32
+2019 / 8 / 14 22 ： 17
+2019 / 8 / 14 22 ： 17
+2019 / 8 / 1422 ： 17
+2019 / 8 / 1422 ： 17
+2019 / 8 / 14 22 ： 17
+2019 / 8 / 14 22 ： 17
+2019 / 8 / 14 22 ： 17
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+进 入 bin 文 件 夹 ， 双 击 "startup.bat" 文 件 ， 打
+开 浏 览 器 ， 地 址 栏 输 入 “ 127 ℃ ． 0 ． 1 ： 8080 " 或
+“ 127 ． 0 ． 0 ． 1 ： 8088 " ， 出 现 Tomcat 欢 迎 界 面 后 ，
+截 图 作 为 结 果 放 入 实 验 报 告 中 。 随 后 双 击
+bin 文 件 夹 中 的 "shutdown.bat" 文 件 ， 停 止
+Tomcat 服 务 。
+注 ： 若 想 修 改 Tomcat 端 口 ， 打 开 安 装 文 件
+夹 下 的 conf/server.xml 文 件 ， 将 其 中 的
+<Connector port="8080" 字 段 修 改 为
+<Connector port = " 8088 " 即 可 。

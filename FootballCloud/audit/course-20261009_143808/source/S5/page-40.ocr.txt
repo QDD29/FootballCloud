@@ -1,0 +1,45 @@
+web 服 务 协 议 栈
+到 web 服 务 协 议 栈
+BPEL Service Flow
+WSFL 服 务 流
+Work Flow
+工 作 流
+Static*UDDl
+Direct+UDDl
+WSDL
+SOAP
+HTTP, FTP,
+SMTP, POP,
+| ℃ 巳 MQ,etc.
+0
+匚
+女
+全
+Service Discovery
+服 务 发 现
+Service Publication
+服 务 发 布
+Service Description
+服 务 描 述
+XML-Based Messaging
+基 于 × ML 的 消 息 机 制
+Network
+网 络
+0
+0
+目
+理
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+0
+0
+0
+0
+服
+务
+质
+互 操 作 基
+本 协 议 栈

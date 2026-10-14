@@ -1,0 +1,492 @@
+{
+  "p101148.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed Newcastle half-body: short hair, chin and neck retained; cut below striped collar.",
+    "sha256": "59f4714f18cdf0da41f9170d3f2d59023ed63797505a7e44095322ae8f77a48f"
+  },
+  "p106617.png": {
+    "rect": [
+      40,
+      0,
+      145,
+      140
+    ],
+    "reason": "Reviewed Leeds half-body: swept hair and long neck retained; little white jersey below collar.",
+    "sha256": "d9055598faecf4e8462b03ab8134c72dada936adca0aa73bedd0d4e4fe1e1fc8"
+  },
+  "p109533.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed West Ham half-body: retain short hair, face and neck; omit shirt sponsor.",
+    "sha256": "22732b2f65830054bf4b1e0507f77ef30a35038c214baad20099ae80aa02cfcf"
+  },
+  "p116535.png": {
+    "rect": [
+      35,
+      0,
+      155,
+      145
+    ],
+    "reason": "Reviewed Liverpool goalkeeper: wider window retains tied-back long hair and beard, neck and collar.",
+    "sha256": "921ffed2ecc7d6db94e58342acfaa642a56d988cd787095a9577408e3315304e"
+  },
+  "p204214.png": {
+    "rect": [
+      40,
+      0,
+      145,
+      135
+    ],
+    "reason": "Reviewed Brighton half-body: retain full cropped hair and neck; only top of blue-white collar.",
+    "sha256": "356cfe64b364e0f15086730aaae2553fea39e4d5014b88ea0672bcacc77750ad"
+  },
+  "p204822.png": {
+    "rect": [
+      100,
+      0,
+      300,
+      300
+    ],
+    "reason": "Reviewed Sunderland 500px bust: long locks extend to shoulders; retain all locks, neck and red collar.",
+    "sha256": "f4c1d815443f1bf04bb1191be15ced635259344865764e946e0228b145d6c257"
+  },
+  "p213198.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed Chelsea half-body: full short hair, beard and neck; small blue neckline.",
+    "sha256": "8eb040449bbec3cb2d2e0c4e10948bdf4abb8b0b5bf21af811b5b567a1087f52"
+  },
+  "p220598.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed Burnley half-body: retain locks at both sides of face and neck, end below pale-blue collar.",
+    "sha256": "44dc0151081d16e81cf66fa088c94f0adb6698b42fd922152e39efca9b47df8b"
+  },
+  "p221399.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed Leeds half-body: complete short hair and long neck, small white shirt below neckline.",
+    "sha256": "03d90b608a5d04221f72b0b604afa5f36ddeea7882e8844ea80799249b7c3eac"
+  },
+  "p224024.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      135
+    ],
+    "reason": "Reviewed West Ham half-body: swept hair, beard and neck retained, small claret shoulder tops.",
+    "sha256": "8205d2e08c4dffde9812640ba902e26a20ea93f8428357421908b706633c6fa0"
+  },
+  "p248937.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed Leeds half-body: retain curled hair, beard and neck; stop below black-edged collar.",
+    "sha256": "9dfa1cdc70d4aee5744ef27a7a7a0797caa0476f13b10bdbc299d443c3e00675"
+  },
+  "p428580.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      125
+    ],
+    "reason": "Reviewed Coventry half-body: short hair, face and neck retained; little striped jersey.",
+    "sha256": "db29e25f1f6892f5cd3350267a5f3a55084eb9ecb34bc3eee6582704bf6d6f77"
+  },
+  "p433312.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      140
+    ],
+    "reason": "Reviewed Wolves half-body: retain high curly hair and full long neck, yellow shirt collar.",
+    "sha256": "25828e04416b0e4cb0e0bcb7180e28f3fef48ef62821806316a4c5859419bfd8"
+  },
+  "p441240.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed Bournemouth half-body: full spiked hair and neck retained, small black collar.",
+    "sha256": "2207a5945d9586677108db2257b93db431132ded352f0827b7ffde2275ae1bb1"
+  },
+  "p447203.png": {
+    "rect": [
+      35,
+      0,
+      145,
+      140
+    ],
+    "reason": "Reviewed Liverpool half-body: retain short hair and tall neck with top of red shirt.",
+    "sha256": "7d7495be4c4f4edbcb30d80b1dcfa03228bebbbdac956cd2218d6ee7d8bf02e1"
+  },
+  "p461421.png": {
+    "rect": [
+      35,
+      0,
+      135,
+      130
+    ],
+    "reason": "Reviewed Villa three-quarter pose: face sits left of image centre; retain full hair and neck, omit hands and sponsor.",
+    "sha256": "f9607e3da3b61b7cb58899eafc46e0251431f3564747b41d09e8f18857a02429"
+  },
+  "p461537.png": {
+    "rect": [
+      10,
+      10,
+      700,
+      700
+    ],
+    "reason": "Reviewed opaque MU black goalkeeper bust: hair begins near y20 and neck ends near y665; include slight black collar, omit chest badge.",
+    "sha256": "63fc8ccb74ad14c63597c4ffdf036a81f637f3fa32ca312f16d02d80c2621bb1"
+  },
+  "p461567.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed Burnley half-body: full short hair and neck, small pale-blue collar.",
+    "sha256": "ded8f4c7fe85d304bf99c33339e5aaa8396d3192a811b29095366a0447f2208e"
+  },
+  "p462381.png": {
+    "rect": [
+      60,
+      0,
+      135,
+      135
+    ],
+    "reason": "Reviewed Villa goalkeeper side-facing pose: shift crop right to preserve blond fringe and nose, include neck and black collar, omit gloves.",
+    "sha256": "09005d3516c1abf70542b6c4afd611989562b3504f492956d2ea355246a604c2"
+  },
+  "p462492.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed Villa goalkeeper half-body: short hair and neck retained, only upper black jersey.",
+    "sha256": "d0fbcf92ddb11c7265b205bde4b885fe8ed48ebbe7fb34d63d59b3ddc55bf601"
+  },
+  "p477547.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      135
+    ],
+    "reason": "Reviewed Leeds half-body: swept hair and long neck retained, little white jersey below collar.",
+    "sha256": "a64030b549c34a5aac5347b2f02b2547a4f70a7c6997d15e2fc905fa083a3009"
+  },
+  "p490145.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed Spurs half-body: preserve tall flat-top hair and neck, small white neckline.",
+    "sha256": "94e17b8361cccaba337e0c82355d33222aecb22b0e7c8c57bfac35e8e5cc4f6e"
+  },
+  "p492368.png": {
+    "rect": [
+      80,
+      0,
+      340,
+      320
+    ],
+    "reason": "Reviewed Leeds 500px bust: long wide locks extend to collar level; wider crop retains all locks and neck, small white shoulder tops.",
+    "sha256": "f785068600692d7f0a744be9a49da1adfb0b990d645b211eee9942f1d9f58dd9"
+  },
+  "p493837.png": {
+    "rect": [
+      45,
+      0,
+      135,
+      130
+    ],
+    "reason": "Reviewed Sunderland half-body: full short hair and neck retained, stop below striped collar.",
+    "sha256": "e70147861dc9645b68fc6dcce390860c06607d34cc6f3a8c8afedfcea6f52a7a"
+  },
+  "p499721.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      135
+    ],
+    "reason": "Reviewed Spurs half-body: swept hair and long neck retained, little navy-edged white shirt.",
+    "sha256": "cd64c6126cb69f578ab9aa8da011ea26fed49bc7e344675c5306606325d1afab"
+  },
+  "p518335.png": {
+    "rect": [
+      110,
+      0,
+      380,
+      380
+    ],
+    "reason": "Reviewed Chelsea 600x900 full torso: curly hair at y20, chin near y240 and neck ends y345; crop ends just below black collar.",
+    "sha256": "2b815acbd38b66875c4cc8b9a16ff5e8c9dc3403cf0a8bf90763dfabbc3c07b3"
+  },
+  "p530318.png": {
+    "rect": [
+      135,
+      10,
+      380,
+      380
+    ],
+    "reason": "Reviewed Palace 626x929 crossed-arm image: locks start y25, neck ends near y345; retain locks and striped collar, omit crossed arms.",
+    "sha256": "b193d6603c8178e0f8b996058b3f8ba396d9e8cdd71d5e2e944f482cf774bee3"
+  },
+  "p533710.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed Brentford half-body: complete short hair, face and neck; little striped collar.",
+    "sha256": "a0eba8a63368529e18eba534528530d96c80e1a1c956575837f6a65aeb1ffb32"
+  },
+  "p536108.png": {
+    "rect": [
+      95,
+      0,
+      260,
+      260
+    ],
+    "reason": "Reviewed Spurs 450x570 goalkeeper half-body: retain full curly hair, chin and neck, small blue collar; omit chest sponsor.",
+    "sha256": "f3d5049e4ce9211a1b83f45c2178f203b35fa590c54bab06a55c22a0803ee4b0"
+  },
+  "p536694.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      125
+    ],
+    "reason": "Reviewed QPR half-body: full short hair and neck retained; slight white-blue-red collar.",
+    "sha256": "d208768cf589ca15d265d77baf4c0235b36bbc55b32e49fd24028f221de374c5"
+  },
+  "p548308.png": {
+    "rect": [
+      35,
+      0,
+      150,
+      140
+    ],
+    "reason": "Reviewed Spurs half-body: wider window retains locks hanging beside face and full neck, white neckline.",
+    "sha256": "3c8e10839e5f5fab1d3ecfcf1eba5ecf1fc74ff9a904ce9640e6cc19856e27e0"
+  },
+  "p550141.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      140
+    ],
+    "reason": "Reviewed Brighton half-body: swept hair and tall neck retained; little blue-white collar.",
+    "sha256": "ab6e7a1ce077b56dbb52655a1e7006163768fd25cf5d86f89dd6f6d498491e7f"
+  },
+  "p556639.png": {
+    "rect": [
+      5,
+      20,
+      710,
+      710
+    ],
+    "reason": "Reviewed opaque MU red bust: full broad swept hair begins y30, long neck and folded collar end near y720; cut before chest logos.",
+    "sha256": "07277da75c669ed9f59621b82fbc4a7b5df9077840285d8c4da18c0c09a4ad93"
+  },
+  "p559684.png": {
+    "rect": [
+      40,
+      30,
+      650,
+      650
+    ],
+    "reason": "Reviewed opaque MU red bust: hair begins y45, chin near y505, neck and collar end near y660; crop keeps hair and a little shirt.",
+    "sha256": "639ce6d8de186c4dcdbc038dee2c230bdd184a278cd0b18051c9bd83ffa4ca80"
+  },
+  "p565297.png": {
+    "rect": [
+      35,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed Leeds three-quarter action pose: hair and face sit left of torso centre; preserve curls, nose and neck, omit chest and arm.",
+    "sha256": "4f33e94fa77186af2db99f41ba49908a66a11161012b99d205f56db4d76a4e43"
+  },
+  "p567119.png": {
+    "rect": [
+      115,
+      10,
+      410,
+      410
+    ],
+    "reason": "Reviewed Chelsea 600x900 full torso: all locks begin y30 and end beside jaw; neck and folded blue collar end near y400; omit chest crests.",
+    "sha256": "a3d0174d89af0e58179d463b7ba8f9f12f7419b6de622af819fc14fa406b6774"
+  },
+  "p576620.png": {
+    "rect": [
+      20,
+      40,
+      680,
+      700
+    ],
+    "reason": "Reviewed opaque MU red bust: retain full dark hair starting y60, face and neck through folded collar near y720; omit chest crests.",
+    "sha256": "14bbe29cacf06c244707ea7703eaab95eda993315ca22e085e1171483d620603"
+  },
+  "p576634.png": {
+    "rect": [
+      20,
+      20,
+      680,
+      710
+    ],
+    "reason": "Reviewed opaque MU red bust: swept hair begins y45, neck extends to y690 and collar to y715; retain complete hair and neck.",
+    "sha256": "ad99df01356a6d56333cbd2f30b62ebfa8646f15a5a6a0b281edd8d1ac6ceeb4"
+  },
+  "p576637.png": {
+    "rect": [
+      35,
+      45,
+      650,
+      650
+    ],
+    "reason": "Reviewed opaque MU red bust: wide locks start y65 and end beside shoulders; retain complete locks, neck and collar near y680.",
+    "sha256": "d29533f8571118640f5a019f1b5127f4fea86eb094578e8622048e005b596ba3"
+  },
+  "p577114.png": {
+    "rect": [
+      40,
+      0,
+      145,
+      140
+    ],
+    "reason": "Reviewed West Ham half-body: high curls and long neck retained; little claret shirt below collar.",
+    "sha256": "56d874eec7f39fed54a40a2b042079029e51b2e65998aad83fad6c5bca9dc9cc"
+  },
+  "p588555.png": {
+    "rect": [
+      180,
+      20,
+      640,
+      640
+    ],
+    "reason": "Reviewed opaque 1000x940 MU goalkeeper bust: hair begins near y45 and neck ends near y610; centre on face, retain small black collar, omit sponsor.",
+    "sha256": "7cddcc3b274dd6eff0578749950e329c48e88f8335db1d4df86855fa00342027"
+  },
+  "p597983.png": {
+    "rect": [
+      620,
+      45,
+      2100,
+      2100
+    ],
+    "reason": "Reviewed Chelsea 3333x5002 full torso: viewed at 1280x1920; complete hair starts about y90 original, neck ends about y1960; crop ends just below white neckline, omit torso.",
+    "sha256": "cafb664d0a358562670e4fb5ade1996129f9470c6e9e96629c6265096441db94"
+  },
+  "p611134.png": {
+    "rect": [
+      105,
+      0,
+      400,
+      400
+    ],
+    "reason": "Reviewed Chelsea 600x900 full torso: close hair starts y15, chin near y290 and neck ends y380; stop just below white collar.",
+    "sha256": "7159614717f0bbe0a34226d5cbf4e1bda511ccc756994be3af5790cce5edf166"
+  },
+  "p611912.png": {
+    "rect": [
+      45,
+      0,
+      500,
+      500
+    ],
+    "reason": "Reviewed Chelsea 600x900 full torso: broad blond locks span x135-465 and start y15, long neck ends y450; wide crop retains every lock and small folded collar.",
+    "sha256": "0f771d7938457405b3434c84eca8375a69f4144e0ff220caacaeb919c5d45a41"
+  },
+  "p616252.png": {
+    "rect": [
+      110,
+      0,
+      370,
+      370
+    ],
+    "reason": "Reviewed Chelsea 600x900 full torso: curly hair starts y15, chin near y245, neck ends y345; small white neckline retained.",
+    "sha256": "c5b0f979fc525e2c0d73c62b63203093a219905a7b8ecee93f8fa818405756a6"
+  },
+  "p616286.png": {
+    "rect": [
+      65,
+      0,
+      460,
+      460
+    ],
+    "reason": "Reviewed Chelsea 600x900 full torso: large afro begins y10, chin near y310 and neck ends y440; retain complete afro and small blue collar.",
+    "sha256": "cfad82199b5cbd3473653b375e11a85d52222ea61ebec1bc7a0147bdd60e56f9"
+  },
+  "p618873.png": {
+    "rect": [
+      10,
+      20,
+      700,
+      720
+    ],
+    "reason": "Reviewed opaque MU red bust: locks start y35 and frame the face, long neck ends y690 and collar y730; preserve all locks and collar.",
+    "sha256": "a41fb7b2517a354621f05313bc0eb875a0bb17d1865f25d5e06b79e0fbd6b779"
+  },
+  "p649240.png": {
+    "rect": [
+      40,
+      0,
+      140,
+      130
+    ],
+    "reason": "Reviewed Brentford half-body: short hair, face and neck retained; small black-edged striped collar.",
+    "sha256": "4a0f5c081bb6ac64618a9e28ffbe805c372d98189b7b295724786fc6187752fc"
+  },
+  "p671606.png": {
+    "rect": [
+      525,
+      0,
+      2350,
+      2350
+    ],
+    "reason": "Reviewed Chelsea 3333x5000 full torso: viewed at 1280x1920; broad afro starts about y35 original and spans x1010-2440, neck and folded collar end near y2320; preserve all hair and small collar.",
+    "sha256": "9170e0a233a7b3cc4be6064a2937a64f4eb433df7e5c2a634ec5f7cef8b064c8"
+  }
+}

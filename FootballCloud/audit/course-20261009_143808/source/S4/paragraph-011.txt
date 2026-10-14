@@ -1,0 +1,18 @@
+软件设计的目标和任务Task Set and Goal for Software Design
+软件设计的输入点（文档中设计问题和目标的表述）
+      Input Points for Software Design (Statement of Design Problems and Objectives in Documents)：
+产品概念模型 Product Concept Conceived (Description of Products)
+业务模型Business Model
+需求规范Requirement Specification 
+限制条件Constraints (资源、资金、技术、...)
+逻辑依据Rational 
+用途描述Description of Usage
+思路（技术筛选、市场筛选、客户筛选）
+     Ideas (Technical Screening, Marketing Screening, Customer Screening)
+生产计划Plan of Production
+
+学过《软件工程》课吗？是否了解软件分析设计的目标、任务、方法、产出物？
+了解企业架构的概念、方法吗？
+
+
+NOTES:

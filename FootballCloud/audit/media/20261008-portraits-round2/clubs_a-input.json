@@ -1,0 +1,314 @@
+[
+  {
+    "id": "232356",
+    "name": "Jenson Jones",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "250735",
+    "name": "Darko Churlinov",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "491460",
+    "name": "Alfie Brooks",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "499731",
+    "name": "Jaden Dixon",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "516875",
+    "name": "Ronnie Hollingshead",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "519440",
+    "name": "Wellity Lucky",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "530121",
+    "name": "Zain Silcott-Duberry",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "530318",
+    "name": "Kaden Rodney",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "534836",
+    "name": "Travis Patterson",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "536241",
+    "name": "Martin Sherif",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "537403",
+    "name": "Kadan Young",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "546865",
+    "name": "Jackson Izquierdo",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Palace_31\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "547720",
+    "name": "Charlie Tasker",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "547801",
+    "name": "Callum Bates",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "550596",
+    "name": "Dominic Sadi",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "554054",
+    "name": "Kaden Braithwaite",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Man_City_43\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "560441",
+    "name": "Luis Eduardo Soares da Silva",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "564510",
+    "name": "Garang Kuol",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "566213",
+    "name": "Stephen Mfuni",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "566214",
+    "name": "Brandon Pouani",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Burnley_90\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "567121",
+    "name": "Joe Knight",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "568159",
+    "name": "Archie Whitehall",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "570929",
+    "name": "Jack Whittaker",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "571087",
+    "name": "Jaydon Jones",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "578512",
+    "name": "Miodrag Pivaš",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  },
+  {
+    "id": "580919",
+    "name": "Tyrone Samba",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Man_City_43\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "official_endpoint_unavailable"
+  }
+]

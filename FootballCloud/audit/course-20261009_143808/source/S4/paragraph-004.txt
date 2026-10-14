@@ -1,0 +1,21 @@
+前次课内容回顾
+主题：云服务工程概述与基础
+分布式计算环境和基础设施
+Web服务互操作与集成
+服务概念、服务描述发现绑定集成协议栈、服务互操作、服务编制/编排
+面向服务的计算基础知识
+SOA概念、模式、协议栈、体系架构、分析设计方法
+SOA系统分析设计示例
+业务模型、业务价值链(组织和业务处理模型)、IT解决方案(信息基础设施和数据资源构建)、业务域体系结构设计
+SCA设计示例Design of SCA
+服务合约接口设计Design of Service Contract Interface
+安全模式设计Design of Security Pattern 
+绑定模式设计Design of Binding Pattern
+例外设计Design of Exceptions 
+集成和装配模式设计Design of Integration & Composition Pattern 
+
+
+
+
+NOTES:
+CDIO代表构思（Conceive）、设计（Design）、实现（Implement）和运作（Operate） ，它以产品研发到产品运行的生命周期为载体 ,让学生以主动的、 实践的、 课程之间有机联系的方式学习工程。CDIO培养大纲将工程毕业生的能力分为工程基础知识、 个人能力、 人际团队能力和工程系统能力四个层面，大纲要求以综合的培养方式使学生在这四个层面达到预定目标。

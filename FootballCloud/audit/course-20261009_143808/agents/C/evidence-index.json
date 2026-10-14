@@ -1,0 +1,379 @@
+{
+  "observed_at": "2026-10-09T17:39:39.065764+08:00",
+  "excluded": "USER_SCOPE_EXCLUSIONS.json; no excluded content listed here",
+  "evidence": [
+    {
+      "evidence_id": "C-EV-001",
+      "path": "D:\\云服务工程项目\\FootballCloud\\pom.xml",
+      "line_numbers": [
+        3
+      ],
+      "locator": "<maven.compiler.source>",
+      "claim": "Java source/target1.8",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-002",
+      "path": "D:\\云服务工程项目\\FootballCloud\\pom.xml",
+      "line_numbers": [
+        6
+      ],
+      "locator": "<artifactId>javaee-api",
+      "claim": "Java EE API7.0 provided",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-003",
+      "path": "D:\\云服务工程项目\\FootballCloud\\pom.xml",
+      "line_numbers": [
+        15
+      ],
+      "locator": "<ejbVersion>",
+      "claim": "EJB plugin target3.2",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-004",
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\pom.xml",
+      "line_numbers": [
+        1
+      ],
+      "locator": "<packaging>war",
+      "claim": "portal WAR, contracts + javax API + WildFly10 EJB client",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-005",
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\pom.xml",
+      "line_numbers": [
+        1
+      ],
+      "locator": "<packaging>ejb",
+      "claim": "persistence EJB module",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-006",
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\pom.xml",
+      "line_numbers": [
+        1
+      ],
+      "locator": "<packaging>ejb",
+      "claim": "business EJB module",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-007",
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-paas\\pom.xml",
+      "line_numbers": [
+        1
+      ],
+      "locator": "<version>7</version>",
+      "claim": "EAR schema7 and two EJB modules",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-008",
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\webapp\\WEB-INF\\web.xml",
+      "line_numbers": [
+        2
+      ],
+      "locator": "<web-app",
+      "claim": "web descriptor3.1; index.html welcome",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-009",
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\java\\cloud\\football\\portal\\ApiServlet.java",
+      "line_numbers": [
+        4
+      ],
+      "locator": "@WebServlet",
+      "claim": "real Servlet mapping/api/v1/*",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-010",
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\src\\main\\resources\\META-INF\\persistence.xml",
+      "line_numbers": [
+        2
+      ],
+      "locator": "transaction-type=\"JTA\"",
+      "claim": "JPA descriptor2.1; JTA FootballPU; JNDI datasource; validate only",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-011",
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\src\\main\\java\\cloud\\football\\persistence\\real\\RealRepository.java",
+      "line_numbers": [
+        11
+      ],
+      "locator": "@PersistenceContext",
+      "claim": "FootballPU entity manager injection",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-012",
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\FootballFacade.java",
+      "line_numbers": [
+        4
+      ],
+      "locator": "@TransactionAttribute",
+      "claim": "Facade NOT_SUPPORTED; do not claim facade wraps entire transaction",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-013",
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\TransferServiceBean.java",
+      "line_numbers": [
+        6
+      ],
+      "locator": "@Stateless",
+      "claim": "business EJB container managed default; behavioral coverage assigned B",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-014",
+      "path": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\src\\main\\java\\cloud\\football\\persistence\\provenance\\PublicationRepository.java",
+      "line_numbers": [
+        21,
+        26
+      ],
+      "locator": "TransactionAttributeType.REQUIRES_NEW",
+      "claim": "publication/recovery explicit transaction boundaries",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-015",
+      "path": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\configuration\\standalone.xml",
+      "line_numbers": [
+        144
+      ],
+      "locator": "<datasource jndi-name=\"java:/jdbc/FootballDS\"",
+      "claim": "datasource enabled JNDI binding; credential block intentionally excluded",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-016",
+      "path": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\configuration\\standalone.xml",
+      "line_numbers": [
+        146
+      ],
+      "locator": "<driver>mysql-connector-java",
+      "claim": "driver configuration5.1.49",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-017",
+      "path": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\configuration\\standalone.xml",
+      "line_numbers": [
+        147
+      ],
+      "locator": "<transaction-isolation>",
+      "claim": "configured READ_COMMITTED; not live query",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-018",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\ide-servers.xml",
+      "line_numbers": [
+        5
+      ],
+      "locator": "id=\"Tomcat v9.0 Server at localhost\"",
+      "claim": "IDE Tomcat9 runtime configuration",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-019",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\ide-servers.xml",
+      "line_numbers": [
+        6
+      ],
+      "locator": "id=\"WildFly v10.x at localhost\"",
+      "claim": "IDE WildFly10 runtime configuration",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-020",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\ide-jdk.prefs",
+      "line_numbers": [
+        2
+      ],
+      "locator": "PREF_VM_XML",
+      "claim": "IDE default Java8u112",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-021",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\ide-maven.prefs",
+      "line_numbers": [
+        1
+      ],
+      "locator": "defaultRuntime",
+      "claim": "IDE embedded Maven",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-022",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\versions-command-output.txt",
+      "line_numbers": [
+        8
+      ],
+      "locator": "Apache Maven",
+      "claim": "14:xx installed version output; not build result",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-023",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\process-snapshot.json",
+      "line_numbers": [
+        3,
+        9,
+        15
+      ],
+      "locator": "\"Name\"",
+      "claim": "14:xx process snapshot only",
+      "boundary": "superseded by resumed current-state snapshot; retain historical date"
+    },
+    {
+      "evidence_id": "C-EV-024",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\deployment-hashes.json",
+      "line_numbers": [
+        9,
+        18
+      ],
+      "locator": "\"equal\": true",
+      "claim": "14:xx deployed package equals existing target",
+      "boundary": "new-source build hash comparison assigned B"
+    },
+    {
+      "evidence_id": "C-EV-025",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\packaging-inspection.json",
+      "line_numbers": [
+        1710
+      ],
+      "locator": "\"assets\"",
+      "claim": "14:xx source/WAR/exploded three-resource equality",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-026",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\delivery-zip-inspection.json",
+      "line_numbers": [
+        8
+      ],
+      "locator": "\"comparisons\"",
+      "claim": "old delivery ZIP hash content differences",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-027",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\database-metadata.json",
+      "line_numbers": [
+        9,
+        15,
+        21,
+        27
+      ],
+      "locator": "\"stdout\"",
+      "claim": "14:xx MySQL metadata SELECT results",
+      "boundary": "not current resumed database connection"
+    },
+    {
+      "evidence_id": "C-EV-028",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\software-registry.json",
+      "line_numbers": [
+        3
+      ],
+      "locator": "DisplayVersion",
+      "claim": "PowerDesigner installation16.5.3982; model excluded",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-029",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\java-environment.json",
+      "line_numbers": [
+        3
+      ],
+      "locator": "UserJavaHome",
+      "claim": "global Java variable metadata",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-030",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\resumed-process-ports-20261009_173651.json",
+      "line_numbers": [
+        2
+      ],
+      "locator": "\"observed_at\"",
+      "claim": "17:36:52+08 current matching processes/ports empty",
+      "boundary": "no service start performed"
+    },
+    {
+      "evidence_id": "C-EV-031",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\resumed-datasource-whitelist.json",
+      "line_numbers": [
+        4
+      ],
+      "locator": "\"datasources\"",
+      "claim": "resumed read-only datasource whitelist without secrets",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-032",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\runtime-api-manifests.json",
+      "line_numbers": [
+        4
+      ],
+      "locator": "\"artifacts\"",
+      "claim": "installed Servlet/JSP/JPA/JTA/EJB manifests",
+      "boundary": ""
+    },
+    {
+      "evidence_id": "C-EV-033",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\restarted-process-ports-20261009_175152.json",
+      "line_numbers": [
+        2
+      ],
+      "locator": "\"observed_at\"",
+      "claim": "17:51:53 current process/ports present after user started services",
+      "boundary": "no service changes; local read-only check"
+    },
+    {
+      "evidence_id": "C-EV-034",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\restarted-datasource-test.txt",
+      "line_numbers": [
+        3,
+        7
+      ],
+      "locator": "\"result\"",
+      "claim": "DS enabled true and pool test true; live readonly management check",
+      "boundary": "no service changes; local read-only check"
+    },
+    {
+      "evidence_id": "C-EV-035",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\restarted-wildfly-log.txt",
+      "line_numbers": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "locator": "17:40:",
+      "claim": "new startup and current DS/driver/EAR binding",
+      "boundary": "no service changes; local read-only check"
+    },
+    {
+      "evidence_id": "C-EV-036",
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C\\read-datasource.cli",
+      "line_numbers": [
+        1,
+        2
+      ],
+      "locator": "/subsystem",
+      "claim": "exact two read-only CLI operations; no sensitive full-resource query",
+      "boundary": "no service changes; local read-only check"
+    }
+  ]
+}

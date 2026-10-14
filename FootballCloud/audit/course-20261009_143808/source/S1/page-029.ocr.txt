@@ -1,0 +1,11 @@
+J2EE 开 发 环 境 与 平 台
+。 」 2EE 开 发 环 境 平 台
+囗 J ava DeveIopment Kits (JDK Java 开 发 包 ） ： JDK 1 · 8
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+囗 J2EE 集 成 开 发 环 境 ： Eclipse ， MyEclipse' Jbuilder, NetBean ， IBM WSAD （
+Websphere Studio Application Developer) ， Oracle Jdeveloper
+囗 J2EE Container Servers ： Websphere 7 ， Weblogic 11 / Oc4j, Tomcat, Jboss

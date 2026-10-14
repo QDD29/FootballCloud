@@ -1,0 +1,29 @@
+云 服 务 技 术 参 考 模 型
+企 业 客 户 终 端 业 务 人 员 / 主 管 终 端
+到 云 服 务 技 术
+参 考 模 型
+政 府 监 管 人 员 终 端
+动 终 端
+的 ） 云 服 务 ()P ： Port -
+-- Po rta I)
+用 户 门 户 User Portal
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+汗 人 员 终 端
+移 动 终 端
+移 动 终 端
+Secure
+Pro i e |
+移 动 终 端
+rne
+（ 企 业 、 教 育 、 健 康 、
+Myspace
+User 、
+E-
+Fa sca e 、 Porta Bui e r
+E-
+pa a s 应 用 服 务 集 群
+核 心 业 务 模 型 服 务
+以 订
+laaS

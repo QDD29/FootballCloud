@@ -1,0 +1,36 @@
+[
+  {
+    "system_id": "REAL:PL:PLAYER:618027",
+    "url": "https://www.avfc.co.uk/teams/u21/theodorecarroll",
+    "observedUtc": "2026-10-09T03:16:34.344915+00:00",
+    "finalUrl": "https://www.avfc.co.uk/teams/u21/theodorecarroll",
+    "pagePath": "portrait-b-cross-source-pages/618027.html.gz",
+    "sha256": "b234eb11c446e2e667d5cec34c81bfa93a54810f5ca78b675a17d786ab4d6c70",
+    "title": null,
+    "imageAssetFound": false,
+    "imageContexts": [],
+    "nameFound": false
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:645618",
+    "url": "https://www.avfc.co.uk/teams",
+    "observedUtc": "2026-10-09T03:16:34.345766+00:00",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:658013",
+    "url": "https://pooletownfc.co.uk/player/charlie-stevens/",
+    "observedUtc": "2026-10-09T03:16:40.137504+00:00",
+    "finalUrl": "https://pooletownfc.co.uk/player/charlie-stevens/",
+    "pagePath": "portrait-b-cross-source-pages/658013.html.gz",
+    "sha256": "55745e598e44c2eb07a66af58fc28f878c3c41c6f3d31ac9a17317c14f63d133",
+    "title": "Charlie Stevens – Poole Town FC",
+    "imageAssetFound": true,
+    "imageContexts": [
+      "rty=\"og:description\" content=\"Official Poole Town FC Website\" />\n\t<meta property=\"og:image\" content=\"https://media.touchlinefc.co.uk/pooletown/2025/04/07135041/929A0453-e1744906440740.jpg?class=large\" />\n\t<meta name=\"twitter:card\" content=\"summary\" />\n\t<meta name=\"twitter:site\" content=\"@PooleTownFC\" />\n\t<meta property=\"twitter:url\" content=\"https://pooletownfc.co.uk/player/charlie-stevens/\" />\n\t<meta na",
+      "witter:description\" content=\"Official Poole Town FC Website\" />\n\t<meta name=\"twitter:image\" content=\"https://media.touchlinefc.co.uk/pooletown/2025/04/07135041/929A0453-e1744906440740.jpg?class=large\" />\n<link rel=\"icon\" href=\"https://media.touchlinefc.co.uk/pooletown/2024/07/24125836/cropped-favicon.png?class=1x1xs\" sizes=\"32x32\" />\n<link rel=\"icon\" href=\"https://media.touchlinefc.co.uk/pooletown/2024/0",
+      "rofile-image\">\n\t\t\t\t<div class=\"image-container ratio-3x4\">\n\t\t\t\t\t<img width=\"1853\" height=\"2328\" src=\"https://media.touchlinefc.co.uk/pooletown/2025/04/07135041/929A0453-e1744906440740.jpg\" class=\"fill wp-post-image\" alt=\"Profile photo of Charlie Stevens\" decoding=\"async\" srcset=\"https://media.touchlinefc.co.uk/pooletown/2025/04/07135041/929A0453-e1744906440740.jpg 1853w, https://media.touchlinefc.co.uk/p"
+    ],
+    "nameFound": true
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-09",
+  "method": "B actual web.open article1254938 followed by click of observed image16; web imagefetch CacheMiss returned exacttargetURL; separate raworiginal download and manual view_image, not inferred from guessed ID",
+  "page_url": "https://armenpress.am/en/article/1254938",
+  "heading": "Armenia international Finn Geragusian signs first professional contract with Sunderland",
+  "published": "16:20, 7 July 2026",
+  "observed_body_facts": [
+    "Armenia internationalFinnGeragusian signedfirstprofessionalcontractwithSunderland, EnglishPremierLeagueclubannounced.",
+    "Striker13goals+3assistslastseason acrossSunderlandacademyteams;19goalcontributions2024/25.",
+    "QuotedSunderlandAcademyHeadJohnHewitson aboutFinnprogress overpastcoupleseasons."
+  ],
+  "image_link_number": 16,
+  "image_alt": "Armenia international Finn Geragusian signs first professional contract with Sunderland",
+  "observed_image_url": "https://armenpress.am/resized/480/storage/images/articles/2026/07/07/6Ph3PnrFqAiCCVqOCggUXIki43eGiZd4XcWREAPr.webp",
+  "original_image_url": "https://armenpress.am/storage/images/articles/2026/07/07/6Ph3PnrFqAiCCVqOCggUXIki43eGiZd4XcWREAPr.webp",
+  "original_sha256": "3e9728f782",
+  "visual": "Foreground single Sunderland redwhitekit, fullhair150+px margin, face/neckclear; backgroundnavyyellowplayernotcropped. Parentindependentlyviewed."
+}

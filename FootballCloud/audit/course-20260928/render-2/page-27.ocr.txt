@@ -1,0 +1,21 @@
+大 型 软 件 系 统 Large-ScaIe Software System
+丸 1 彳 上 /
+》 大 型 软 件 系 统 Large-Scale Software System
+· 100 万 以 上 的 代 码 行 数 number of lines of code 0 million)
+· 100 人 以 上 的 用 户 number ofpeople involved 0 100 ）
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+存 储 、 处 理 和 操 作 的 数 据 量 大 amount of data stored, processed and manipulated
+硬 件 组 成 数 量 多 number ofhardware components
+异 构 的 平 台 heterogeneous platforms
+分 布 式 （ 非 集 中 式 ） 环 境 dlstrlbuted (decentralized) environment
+》 大 型 任 务 关 键 型 系 统 特 点 Key Aspects 0f Large-scale Mission-critical Systems
+分 散 式 / 解 构 式 Decentralization/Decomposition
+重 要 性 lmportability
+· 可 扩 展 性 Scalability
+· 可 管 理 性 Manageability
+· 安 全 性 Security
+· 可 持 续 工 程 化 / 进 化 Susta1mng Engmeermg/Evolution

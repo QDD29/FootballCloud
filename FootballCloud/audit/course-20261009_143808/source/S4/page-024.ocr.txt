@@ -1,0 +1,94 @@
+技 术 体 系 架 构
+Technical Architecture
+到 技 术 参 考 架 构 核 心 服 务 域 ：
+Service Access and Delivery
+CS
+服 务 访 问 和 交 付
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+* 图 片 引 自 互 联 网
+交 付 渠
+net. 山 地 t
+对 等 烯
+用 户 认 证
+单 点 罾 录
+务 托 管
+Access Channels
+W ‰ / PO
+Co 《 0 》 / Canmu 《 0
+Support Platforms
+彆 0 而 0 nt
+SÖftware Emineering
+啸 “ ' Contguratm wnt
+Security
+lntegration
+En 以 A 咿 t00 歹 以 on
+Oelivery Chanmls
+0 n
+5e0 e Requirements
+g / Com*lanN
+铲 0 ， / 引
+HO 玳
+Service Transport
+Hardware ： lnfastructure
+3 / Camp 」 斷§
+W 0 t ℃ (WWJ
+匚 化 SE
+0 CO 酬 ndng
+Oata Management
+0 如 0 0 Canr•
+lnterface
+协 作 及 對 逾 stl 平 台
+只 处 电 了
+平 台 鞭 、 冫 絮 J2 》
+盈 字 签 名
+攴 樺 安 鯊 务
+洧 息 咽 t
+服 劣 平 台 与 基 础 设
+交 付 臌 务 器
+、 b 务 0
+流 务 器
+脚 川 暇 务 器
+崆 丑 ． 垡 础 ． 有
+Service Platform an d lnfrastructure
+Oelivery Servers
+O e ， Storage
+Component Framework
+Presentationt lnterface Business Logic
+务 PC
+嵌 人 辈 备
+外 设 备
+1 ． ^ LAN
+语 啬 道 讯 & 备
+葉 开 发 环 喧
+管 瞠
+网 管 嗶
+系 慢 管 嗶
+务 水 生 管 瞠
+net.
+对 等 焯 P2 门
+虚 专 喻 网 ()J 喇 ，
+业 务 逻 伍
+平 台
+平 台 依
+卜 a 0 耳 y
+Con 到 ng
+嗝 / M00 VO
+可 m 《 n ． t
+Data lnterchange
+0 0 以 酽
+Service lnterface and | ntegration
+h00 r 曲 ili 呼
+0 如 0 FO 如 / C " 0 n
+0 如 0 / VäIdaton
+00 訓 0 on
+服 务 接 口 和 能 戒
+务 互 脲 作
+融 巛 巛 式 类
+川 & 外 成 ： 82m
+对 象 请 中 介
+數 瓜 耸
+分 斬
+务 卩
+蟲 务 《 啶 义

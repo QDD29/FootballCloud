@@ -1,0 +1,18 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 基 于 paaS 模 式 智 慧 医 疗 核 心 业 务 内 核 开 发 环 境 与 平 台
+下 载 刂 吐 反 10 (JBOSS)
+访 问 https://www.wildfly.org/downloads/
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+1 、 向 下 滑 动 ， 找 到
+10.0.0Final ， 点 击 右
+侧 Java EE7 Full &
+Web Distribution
+的 zip
+10 ， 1 .O.Final
+10.O.O.Final
+O 冫 Fin
+佚 t 抟 咩 炖 1 ，

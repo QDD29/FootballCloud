@@ -1,0 +1,62 @@
+WSFL 服 务 组 合 元 模 型 及
+数 据 元 素 结 构
+。 服 务 组 合 元 模 型 ：
+流 模 型
+全 局 模 型
+。 WSFL 数 据 元 素 结 构
+globalModel
+name
+serviceProviderType
+serviceprovider
+plugLink
+fiowModel
+name
+serviceProviderType
+activity
+control Link
+dataLink
+fiowSource
+serv ceprovider
+name
+type
+export
+locator
+actl\/ity
+name
+performedBy
+implement
+cont 「 olLink
+SOl_lrCe
+target, result
+tra nsitionCondition
+dataLink
+source ， target
+map, converter
+plugLink
+Source
+target
+locator
+type
+bindTime
+selectionpolicy
+mplement
+export
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+SOurce
+serviceprovider
+portType
+operatlon
+target
+serviceprovider
+portType
+export
+SOu 「 CC
+target
+transitioncondition
+map
+SourceMessage
+tergetMessage

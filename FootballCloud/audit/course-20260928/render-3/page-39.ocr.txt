@@ -1,0 +1,25 @@
+服 务 互 操 作 与 服 务 交 互
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+到 互 操 作 是 满 足 用 户 在 很 少 或 没 有 了 解 各 种 功 能 单 元 的 特 点 的 情 况 下 在 这 些 功 能 单 元 （ 如 对 象 或 服 务 ）
+之 间 的 通 讯 、 执 行 程 序 、 转 换 数 据 的 能 力 。
+到 服 务 互 操 作 通 过 服 务 交 互 实 现 。
+服 务 (Service)
+： n
+接 口 (lnterface)
+： n
+交 互 (lnteraction)/fk
+消 息 (Message)
+1 ： 1
+服 务
+互 操 作
+URI
+连 接 器
+（ 数 据 或 服 务 ）
+绑 定 (Binding)
+、 议 (ProtocoI
+Address)
+服 务 交 互 模 型
+连 接 器 连 接 服 务 和 资 源

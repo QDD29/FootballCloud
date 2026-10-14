@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-09",
+  "scope": "Football Cloud player/team/media/data/match/statistics audit and repair",
+  "website": "http://127.0.0.1:8088/football-portal/#home",
+  "deployment": {
+    "backup": ".runtime/backups/20261009-142129-portal",
+    "build": "build-final-crop.log",
+    "deploy": "deploy-final-crop.log",
+    "sourceAndDeployedMediaScriptsMatch": true
+  },
+  "media": {
+    "observedUtc": "2026-10-09T06:23:12.132682+00:00",
+    "input": "final-release",
+    "real": 884,
+    "ability": 546,
+    "missingReal": 0,
+    "missingAbility": 0,
+    "uniqueAssets": 913,
+    "newPortraitRecords": 136,
+    "generatedPortraitRecords": 2,
+    "failedAssets": 0,
+    "sameNamespaceDuplicateHashes": [],
+    "failures": [],
+    "contactsGenerated": true,
+    "contactsVisualReview": "passed",
+    "reviewedTeamCount": 20,
+    "reviewedContactPages": 43,
+    "teamReviewReports": [
+      "portraits_a/final-team-review.json",
+      "portraits_b/final-team-review.json"
+    ]
+  },
+  "counts": {
+    "realPlayers": 884,
+    "gamePlayers": 546,
+    "teams": 20,
+    "matches": 380,
+    "sourcePlayerMatchRows": 29747,
+    "newPhotographicPortraitRecords": 134,
+    "newAiDerivedPortraitRecords": 2,
+    "photographicRecordCoverage": 1428,
+    "totalPortraitRecordCoverage": 1430
+  },
+  "aiDerived": [
+    {
+      "id": "REAL:PL:PLAYER:517179",
+      "name": "Alfie Pond",
+      "evidence": "audit/integrity-20261009/imagegen/alfie-pond-generation-evidence.json"
+    },
+    {
+      "id": "REAL:PL:PLAYER:491460",
+      "name": "Alfie Brooks",
+      "evidence": "audit/integrity-20261009/imagegen/alfie-brooks-generation-evidence.json"
+    }
+  ],
+  "repairs": {
+    "historicalAttributionRows": 319,
+    "positiveMinutePlayerTeamPairsAdded": 551,
+    "seasonRosterCoverage": 884,
+    "sourceRowsPreserved": true,
+    "rawSourcePackagesUnchanged": true,
+    "businessRealGameIdentityMerges": 0,
+    "searchAliasesAndAccentMatchingVerified": true
+  },
+  "verification": {
+    "mediaHttpAndDecodeFailures": 0,
+    "sameNamespaceDuplicates": [],
+    "dataIssues": 0,
+    "dataApiErrors": [],
+    "dataSameDefinitionFailures": 0,
+    "unitTests": 49,
+    "unitTestFailures": 0,
+    "unitTestSkipped": 0,
+    "nodeRegressions": [
+      "comparison race",
+      "player detail race",
+      "motion spring"
+    ],
+    "browserReport": "final-browser/review.json",
+    "teamContactReviews": [
+      "portraits_a/final-team-review.json",
+      "portraits_b/final-team-review.json"
+    ],
+    "publicLogoAndCodeChecks": "final-public-media-verification.json",
+    "teamContactPages": 43,
+    "teamContactBlockingFindings": 0,
+    "independentAssertions": 1817712,
+    "independentFinalReport": "data/FINAL_INDEPENDENT_REVIEW.md"
+  },
+  "limitations": [
+    "Two portraits are explicitly labelled AI-assisted derivatives based on verified real references, permitted by later user instruction; not counted as original photography.",
+    "Several youth-player action/photo sources have limited native resolution; retained without pretending to recover photographic detail.",
+    "Photograph uniforms reflect source publication dates and do not override season or current contract data."
+  ],
+  "evidence": {
+    "data": "data/summary.json",
+    "portraitLedger": "media-integration/integrated.json",
+    "newSourceCrossReviews": [
+      "data/portraits-a-cross-review.json",
+      "data/portraits-b-cross-review.json",
+      "data/generated-review.json"
+    ],
+    "media": "verification-final-release/summary.json",
+    "publicSources": "media-credits.html"
+  },
+  "status": "complete",
+  "agents": {
+    "portraits_a": "complete",
+    "portraits_b": "complete",
+    "data_audit": "complete"
+  }
+}

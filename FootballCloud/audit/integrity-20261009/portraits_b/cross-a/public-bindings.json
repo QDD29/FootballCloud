@@ -1,0 +1,134 @@
+[
+  {
+    "system_id": "GAME:FC26:PLAYER:75770",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\GAME_FC26_PLAYER_75770.html",
+    "sha256": "842edfdb55f0b24a1bb54cd8eef8a04dd0203df209c38df1617dc36a61cae9d2",
+    "name_present": true,
+    "asset_hits": [
+      "https://static-files.thfc.pulselive.com/players/450x570/499726.png"
+    ],
+    "bytes": 131071
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:75772",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\GAME_FC26_PLAYER_75772.html",
+    "sha256": "b69d49da1091273ba06ba7115c59994cc6b1a47733632454172349a0ea04c892",
+    "name_present": true,
+    "asset_hits": [
+      "https://www.wolves.co.uk/media/v3fhqqzh/tom-edozie-first-pro-contract-1920x1080.jpg"
+    ],
+    "bytes": 83170
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:82187",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\GAME_FC26_PLAYER_82187.html",
+    "sha256": "1ab29bf45ec2b7ec575de1d41aa385859fe7478875d372e6fa221f7e008b82f5",
+    "name_present": true,
+    "asset_hits": [
+      "https://static-files.thfc.pulselive.com/players/450x570/499716.png"
+    ],
+    "bytes": 125460
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:82350",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\GAME_FC26_PLAYER_82350.html",
+    "sha256": "b234eb11c446e2e667d5cec34c81bfa93a54810f5ca78b675a17d786ab4d6c70",
+    "name_present": false,
+    "asset_hits": [],
+    "bytes": 1600991
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:82968",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\GAME_FC26_PLAYER_82968.html",
+    "sha256": "b234eb11c446e2e667d5cec34c81bfa93a54810f5ca78b675a17d786ab4d6c70",
+    "name_present": false,
+    "asset_hits": [],
+    "bytes": 1600991
+  },
+  {
+    "system_id": "GAME:FC26:PLAYER:83381",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\GAME_FC26_PLAYER_83381.html",
+    "sha256": "5afac170156453918bce26ce6d7acf164ca979e933e53471a1b24fc84870e3a8",
+    "name_present": true,
+    "asset_hits": [
+      "https://static-files.thfc.pulselive.com/players/450x570/616221.png"
+    ],
+    "bytes": 130208
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:153127",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\REAL_PL_PLAYER_153127.html",
+    "sha256": "15e35621a972552dbf38ee12d390c5487ce628cd9d13c3978f35215c5c25b34d",
+    "name_present": true,
+    "asset_hits": [
+      "isaac-hayden-clapping-fans.jpg"
+    ],
+    "bytes": 480220
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:499716",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\REAL_PL_PLAYER_499716.html",
+    "sha256": "1ab29bf45ec2b7ec575de1d41aa385859fe7478875d372e6fa221f7e008b82f5",
+    "name_present": true,
+    "asset_hits": [
+      "https://static-files.thfc.pulselive.com/players/450x570/499716.png"
+    ],
+    "bytes": 125460
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:500058",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\REAL_PL_PLAYER_500058.html",
+    "sha256": "69603b3f0573e60583da9ab27062474c65aea1fcbbd0d0f6ddcb16d37e4921e6",
+    "name_present": true,
+    "asset_hits": [],
+    "bytes": 502470
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:514315",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\REAL_PL_PLAYER_514315.html",
+    "sha256": "25d579a97a4c1899083b8aeecce8fd37f8298790c7e7076437775a07e969fc9b",
+    "name_present": false,
+    "asset_hits": [
+      "https://cdn.bristolrovers.co.uk/sites/default/files/styles/cc_2000_scale/public/2024-08/Sousa2.jpg?itok=i_K2OohH"
+    ],
+    "bytes": 98306
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:516234",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:519909",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:530331",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:547720",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:553747",
+    "skip": "PDF already retained by A; actual page59 to be independently viewed"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:554054",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:564505",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\public-pages\\REAL_PL_PLAYER_564505.html",
+    "sha256": "83b0e0b74acd6b43f016550168a58e4a9e53cf370693e0222d0e6c4519c57127",
+    "name_present": true,
+    "asset_hits": [
+      "https://www.shrewsburytown.com/api/r2-upload?key=dXNlcnMvY21xZ2V1ZzNxMDAwMDAxczZmbDRrdmJudy8xNzg0MjE1NTczMjI0LURTQ18xOTcyLmpwZw"
+    ],
+    "bytes": 72875
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:566213",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

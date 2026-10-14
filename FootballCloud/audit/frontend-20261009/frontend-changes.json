@@ -1,0 +1,62 @@
+[
+  {
+    "Path": "index.html",
+    "Change": "modified",
+    "SHA256": "958E00A8EDC6122FEE1E7AF89E96BAB8083DAA355538C9284008000EA8EF0259"
+  },
+  {
+    "Path": "assets/admin.js",
+    "Change": "modified",
+    "SHA256": "63607AC606E4247ED4B73975BD8CBD190C8C34578F24691A7732E3A70CA4CB38"
+  },
+  {
+    "Path": "assets/app.js",
+    "Change": "modified",
+    "SHA256": "212A446478EF93AD6CAE99ED0B7A27CBBF569AC3B7183170DDE5144291FA1185"
+  },
+  {
+    "Path": "assets/brand-mark.svg",
+    "Change": "added",
+    "SHA256": "ED08C069DFAE28EA30468A46E52FC136D9FAE7B763C266DC17C622475F98D297"
+  },
+  {
+    "Path": "assets/design-system.css",
+    "Change": "added",
+    "SHA256": "0061DADAA45AB2388BB00D47B10A8585BC6F8BA85F529C2BD38A3C035EB6EB19"
+  },
+  {
+    "Path": "assets/game-glass.css",
+    "Change": "modified",
+    "SHA256": "B00591FEDAAFBC05F40B8E45BF40549FC34F52AE6C4FAE73937ABF073CBF113C"
+  },
+  {
+    "Path": "assets/personal.js",
+    "Change": "modified",
+    "SHA256": "9F48E99E56D494B528AE6628A9484FBCEA4BB2E6ABE2125637F8278D3BF9055A"
+  },
+  {
+    "Path": "assets/real-polish.css",
+    "Change": "added",
+    "SHA256": "214BC3DADB27BBC81F611C2E364E72BE0A1EECE34700B307D11E881FD2ABD75C"
+  },
+  {
+    "Path": "assets/real.js",
+    "Change": "modified",
+    "SHA256": "29867619213756863BD07D99D0F8786616507F62589E5C9DBE03AAE00105EC69"
+  },
+  {
+    "Path": "assets/simulation.js",
+    "Change": "modified",
+    "SHA256": "158E9AB1498434C4F482AF46E0CC5CC406CED4D3BC0E5CAE32C213160B5A038E"
+  },
+  {
+    "Path": "assets/theme.js",
+    "Change": "added",
+    "SHA256": "6D20F98C28CCC44C0EE31C27A7BF5BCCB7FBDE4D709DF7EA963E613B7EAF4850"
+  },
+  {
+    "Path": "assets/workspace-polish.css",
+    "Change": "added",
+    "SHA256": "1A4F537B09C415B88C80118C1AEB0EA8BD636332DBFCF6C7B65CE244D9F4584E"
+  }
+]

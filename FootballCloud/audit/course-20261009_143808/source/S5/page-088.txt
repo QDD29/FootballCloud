@@ -1,0 +1,13 @@
+                          实验一
+           1 云计算平台和环境的搭建、
+                  配置、与部署机制
+                       预操作讲解
+
+
+
+
+
+
+
+
+School of Software Engineering (BJUT-SSE)     云服务工程（Cloud Service Engineering）

@@ -1,0 +1,19 @@
+0
+技 术 基 础
+COCI: Cloud-based Open Cyber-Infrastructure
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+。 COCI ： 数 字 服 务 一 (cyber 服 务 ） 资 源 的 集 散 地 、 组 织 中 心 、 应 用 服 务 中 心 、 模 拟 及 数 字
+化 实 现 医 疗 服 务 产 业 链 的 组 织 间 进 行 协 调 交 互 、 与 服 务 虚 拟 化 的 接 入 环 境 和 平 台 。
+。 saas 智 能 服 务 终 端 、 软 件 体 系 结 构 及 应 用 ， 采 用 数 字 服 务 内 容 的 适 配 器 、 通 讯 活 动 适 配
+器 、 G UI s 适 配 器 的 结 构 ， 实 现 可 动 态 地 配 置 和 接 入 数 字 服 务 云 端 所 提 供 数 字 计 算 服 务 ；
+客 户 端 能 实 现 以 声 音 、 图 像 、 多 模 式 文 档 、 2 维 、 3 维 等 模 式 所 表 示 和 表 达 的 服 务 模 型 ，
+并 进 行 渲 染 ； 如 saas 智 能 服 务 终 端 作 服 务 作 为 E-Doctor Porta 丨 、 E-Clinic Portak E-
+| nteractive BOdy Guide Portal 、 HeaIthyLiving e-newsletter Porta 丨 ， Self-Healthcare Portal 、 ． 定
+位 器 、 支 付 系 统 、 患 者 社 交 中 心 、 患 者 论 坛 等
+。 paas 服 务 其 集 群 ， 通 过 数 字 工 场 （ Digital workplace) ， 提 供 针 对 数 字 服 务 和 数 字 实 体 的
+数 字 表 示 方 法 和 模 型 理 论 ， 提 供 将 声 音 、 图 像 、 视 频 、 多 模 式 文 档 、 2 维 、 3 维 等 素 材 生
+产 、 制 造 出 数 字 化 的 服 务 实 体 ， 如 数 字 化 医 生 、 数 字 诊 室 、 数 字 导 诊 、
+。 | aas 服 务 器 集 群 ， 通 过 虚 拟 化 组 织 技 术 ， 建 立 声 音 、 图 像 、 视 频 、 多 模 式 文 档 、 2 维 、 3
+维 等 素 材 的 虚 拟 化 组 织 、 存 储 机 制 ， 实 现 对 计 算 资 源 、 模 型 资 源 、 素 材 资 源 的 储 存

@@ -1,0 +1,16 @@
+    SOA系统设计总结
+
+n 分布式计算环境和基础设施
+n Web服务互操作与集成
+  ü 服务概念、服务描述发现绑定集成协议栈、服务互操作、服务编制/编排
+n 面向服务的计算基础知识
+  ü SOA概念、模式、协议栈、体系架构、分析设计方法
+n SOA系统分析设计示例
+  ü 业务模型、业务价值链(组织和业务处理模型)、IT解决方案(信息基础设施和数据资源构建)、业务
+    域体系结构设计
+n SCA分析设计示例Design of SCA
+  ü 服务合约接口设计Design of Service Contract Interface
+  ü 安全模式设计Design of Security Pattern
+  ü 绑定模式设计Design of Binding Pattern
+  ü 例外设计Design of Exceptions
+  ü 集成和装配模式设计Design of Integration & Composition Pattern

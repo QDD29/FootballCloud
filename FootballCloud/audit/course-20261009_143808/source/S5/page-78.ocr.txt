@@ -1,0 +1,35 @@
+业 务 服 务 案 例
+。 步 骤 3 ： 应 用 业 务 对 象
+Step # 3 ： Apply business objects
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+Customer
+Product
+Order
+Supplier
+Resource
+TraveI Agency, lnternet ，
+Call Center ， B00king
+Production Custom
+Tours ， Production
+Packa e Tours
+Booki ng ， Setvice
+Purchasing
+Purchasing ， B00king
+Customer
+Management
+CLJM
+Custom prodl 」 ct management 们
+Production Custom Tours,
+Package Product managenet in
+Production Package Tours
+Management
+ÖR
+Suppller Management in
+Purchasing
+esource
+Management
+RSM

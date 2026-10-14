@@ -1,0 +1,28 @@
+业 务 服 务 案 例
+。 步 骤 2 ： 根 据 业 务 维 度 拆 分 域 示 例
+Step # 2 ： SpIit domains according tO business dimensions
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+ExampIe: SaIes
+Sales
+(SAL)
+Travel
+agenoy
+lnternet
+Business dimenslon / value a
+(subservices)
+Con 叩 9
+travel
+TraveI agency
+(TRA)
+lnternet
+(INT)
+Call Center
+BOOk travel
+Booking
+（ BO 勺
+Call Centre
+(CCE)

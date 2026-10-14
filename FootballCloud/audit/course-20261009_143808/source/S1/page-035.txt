@@ -1,0 +1,17 @@
+    EJB Server 配置
+
+
+n  EJB Container Server ：EJB Configuration
+
+p  Download JBoss  jboss-as-distribution-6.1.0.Final.zip
+
+p  Unzip jboss-as-distribution-6.1.0.Final.zip into directory
+   D:\Programmer\CloudComputing\wildfly-10.0.0.Final
+
+
+p  Setup TOMCAT’s Home Directory
+
+      JBOSS_HOME: D:\env\wildfly-10.0.0.Final
+
+     Add Path
+        path  D:\env\wildfly-10.0.0.Final\bin

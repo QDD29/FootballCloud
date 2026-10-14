@@ -1,0 +1,17 @@
+   云计算和网格计算环境
+   Cloud- & Grid-Computing Environment
+
+                                        n  管理/维护/移动即服务
+                                           Management/Maintanence/Mobility As a Service (MaaS )
+                                        n  数据即服务Data As A Service  (DaaS )
+
+                                        n  区块链即服务Blockchain As A Service (BaaS )
+
+n 软件即服务Software As a Service (SaaS )
+n 平台即服务Platform As A Service  (PaaS )
+n 基础设施及服务Infrastructure As A Service (IaaS )
+
+   主机Mainframe         PC / Linux        Internet    虚拟组织Virtual Org.     Data Explode
+     超级计算机           集群并行计算            分布式计算               网格计算                云计算
+     Super             Cluster         Distributed           Grid             Cloud
+    Computer           Parallel        Computing         Computing          Computing

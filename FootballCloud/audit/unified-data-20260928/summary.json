@@ -1,0 +1,90 @@
+{
+  "realFiles": 42,
+  "fixtures": 380,
+  "fplRows": 29747,
+  "plTeamMatchRows": 760,
+  "plSeasonRows": 665,
+  "uniquePlayers": 884,
+  "fplPlayers": 841,
+  "plPlayers": 665,
+  "sharedPlayers": 622,
+  "duplicatePlayerFixtureRows": 0,
+  "unmatchedFixtures": 0,
+  "unresolvedMembershipRows": 303,
+  "plBlanks": {
+    "goals": 391,
+    "goalAssists": 388,
+    "appearances": 167,
+    "timePlayed": 167
+  },
+  "differencesByMetricAndKind": {
+    "goals:SOURCE_BLANK": 348,
+    "timePlayed:DEFINITION_OR_SOURCE_DIFFERENCE": 386,
+    "goalAssists:DEFINITION_OR_SOURCE_DIFFERENCE": 123,
+    "goalAssists:SOURCE_BLANK": 345,
+    "timePlayed:SOURCE_BLANK": 124
+  },
+  "fplTotals": {
+    "goals_scored": 1005,
+    "assists": 942,
+    "minutes": 748552,
+    "own_goals": 40
+  },
+  "fixtureGoals": 1045,
+  "plKnownTotals": {
+    "goals": 996.0,
+    "goalAssists": 685.0,
+    "timePlayed": 741374.0
+  },
+  "fcPackageTables": {
+    "data/offline/pl_league_from_save.csv": 1,
+    "data/offline/pl_players_full_from_save.csv": 546,
+    "data/offline/pl_roster_from_save.csv": 546,
+    "data/offline/pl_standings_from_save.csv": 20,
+    "data/offline/pl_teamplayerlinks_from_save.csv": 546,
+    "data/offline/pl_teams_full_from_save.csv": 20,
+    "data/runtime/pl_fixtures_20260925_082335.csv": 380,
+    "data/runtime/pl_roster_20260925_082335.csv": 546,
+    "data/runtime/pl_stats_20260925_082335.csv": 1967,
+    "fixed_asset_manifest.csv": 308,
+    "image_link_index.csv": 900,
+    "player_targets.csv": 592,
+    "roster_with_images.csv": 546,
+    "stats_with_images.csv": 1967,
+    "FILE_MANIFEST_SHA256.csv": 1797
+  },
+  "fcImagesByStatus": {
+    "exported": 886,
+    "missing": 14
+  },
+  "fcBrokenIndexedPaths": 0,
+  "existingPortraitLinks": 517,
+  "unmappedRealPlayers": 367,
+  "unmappedTopScorers": [],
+  "realZipVsDirectory": {
+    "missingInZip": [],
+    "different": [],
+    "extraInZip": []
+  },
+  "aaronHickey": {
+    "pl": {
+      "goals": "",
+      "goalAssists": "",
+      "appearances": "21.0",
+      "timePlayed": "685.0"
+    },
+    "fpl": {
+      "goals_scored": 0,
+      "assists": 0,
+      "minutes": 679,
+      "own_goals": 0
+    },
+    "positiveMinuteAppearances": 21
+  },
+  "boundaries": [
+    "Shared PL/FPL IDs are verified by source keys; FC IDs are separate.",
+    "Existing FC links select display assets only, not verified business identity.",
+    "FC fixtures/standings/statistics are game data, never fill real metrics.",
+    "No original scripts executed, no source files modified."
+  ]
+}

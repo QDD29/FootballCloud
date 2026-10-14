@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "checkedAtUtc": "2026-09-25T10:55:51.959449+00:00",
+  "scope": "Read-only refresh of 18:51 build artifacts, two runtime health checks, packaged app.js equality and Surefire XML; no API test rerun, build, service restart, database write or source edit",
+  "verdict": "PASS_WITH_EVIDENCE_LIMITATIONS",
+  "artifacts": {
+    "ear": {
+      "paths": {
+        "target": "football-paas/target/football-paas.ear",
+        "dev": ".runtime/wildfly/deployments/football-paas.ear",
+        "acceptance": ".runtime/wildfly-test/deployments/football-paas.ear"
+      },
+      "sha256": {
+        "target": "f66fe8d4ddace8889e4738d825db574c54ec26814735c40140ffc082fc0018ad",
+        "dev": "f66fe8d4ddace8889e4738d825db574c54ec26814735c40140ffc082fc0018ad",
+        "acceptance": "f66fe8d4ddace8889e4738d825db574c54ec26814735c40140ffc082fc0018ad"
+      },
+      "allThreeEqual": true
+    },
+    "war": {
+      "paths": {
+        "target": "football-portal/target/football-portal.war",
+        "dev": ".runtime/tomcat/webapps/football-portal.war",
+        "acceptance": ".runtime/tomcat-test/webapps/football-portal.war"
+      },
+      "sha256": {
+        "target": "bbe171072c166e5f2a5ac062fe4a0f80fd3cdb365e33e31b6f310536994bcd99",
+        "dev": "bbe171072c166e5f2a5ac062fe4a0f80fd3cdb365e33e31b6f310536994bcd99",
+        "acceptance": "bbe171072c166e5f2a5ac062fe4a0f80fd3cdb365e33e31b6f310536994bcd99"
+      },
+      "allThreeEqual": true
+    }
+  },
+  "health": {
+    "dev": {
+      "url": "http://127.0.0.1:8088/football-portal/api/v1/health",
+      "httpStatus": 200,
+      "serviceStatus": "UP",
+      "lastCheckedAtUtc": "2026-09-25T11:04:11.664572+00:00"
+    },
+    "acceptance": {
+      "url": "http://127.0.0.1:8098/football-portal/api/v1/health",
+      "httpStatus": 200,
+      "serviceStatus": "UP",
+      "lastCheckedAtUtc": "2026-09-25T11:04:11.664572+00:00"
+    }
+  },
+  "surefire": {
+    "xmlFiles": 14,
+    "tests": 41,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "byModule": {
+      "football-domain": {
+        "tests": 13,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "football-ingestion": {
+        "tests": 7,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "football-persistence": {
+        "tests": 1,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "football-services": {
+        "tests": 20,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      }
+    },
+    "latestXmlModifiedAtUtc": "2026-09-25T10:51:20.849699+00:00"
+  },
+  "gitCandidates": {
+    "countBeforeThisReport": 210,
+    "forbiddenRuntimeOrBuildPaths": [],
+    "imageOrPdfCandidates": [],
+    "filesOver10MiB": [],
+    "note": "Repository files are currently untracked; this is a candidate scan, not a commit.",
+    "countAtLatestRefresh": 214
+  },
+  "currentLocalCredentialExactMatchScan": {
+    "secretValuesCompared": 3,
+    "matchedCandidateFileNames": [],
+    "method": "Read current local password/secret/token values in memory and exact-match against text Git candidates; values were not emitted."
+  },
+  "implementationMarkerScan": {
+    "markerHits": [],
+    "interpretation": "No TODO/FIXME/XXX/STUB, not-implemented or UnsupportedOperationException markers in production Java/JS or tools. CloudServiceFactory is a working JNDI adapter boundary and is not counted as a stub. Reviewed null returns in CSV parsing, optional match/attribute lookup and stale UI request handling are intentional nullable branches."
+  },
+  "existingIntegrationReports": [
+    {
+      "file": "audit/integration/admin-ui-smoke.json",
+      "reportedResult": "PASS_WITHOUT_BROWSER_VISUAL_CHECK",
+      "caseCount": 4,
+      "caseStatusCounts": {
+        "PASS": 3,
+        "NOT_RUN": 1
+      },
+      "reportedTimestamps": {},
+      "fileModifiedAtUtc": "2026-09-25T10:07:14.735594+00:00"
+    },
+    {
+      "file": "audit/integration/architecture.json",
+      "reportedResult": "PASS",
+      "caseCount": 4,
+      "caseStatusCounts": {
+        "PASS": 4
+      },
+      "reportedTimestamps": {
+        "checkedAt": "2026-09-25T09:54:31Z"
+      },
+      "fileModifiedAtUtc": "2026-09-25T09:55:52.625215+00:00"
+    },
+    {
+      "file": "audit/integration/game-api.json",
+      "reportedResult": "PASS",
+      "caseCount": 25,
+      "caseStatusCounts": {
+        "PASS": 25
+      },
+      "reportedTimestamps": {
+        "checkedAt": "2026-09-25T10:17:25.605732+00:00"
+      },
+      "fileModifiedAtUtc": "2026-09-25T10:17:35.427152+00:00"
+    },
+    {
+      "file": "audit/integration/import-restart-qa.json",
+      "reportedResult": null,
+      "caseCount": 6,
+      "caseStatusCounts": {
+        "PASS": 6
+      },
+      "reportedTimestamps": {},
+      "fileModifiedAtUtc": "2026-09-25T10:06:07.061362+00:00"
+    },
+    {
+      "file": "audit/integration/mapping-boundary.json",
+      "reportedResult": null,
+      "caseCount": 9,
+      "caseStatusCounts": {
+        "PASS": 9
+      },
+      "reportedTimestamps": {
+        "checkedAt": "2026-09-25T10:06:06.148554+00:00"
+      },
+      "fileModifiedAtUtc": "2026-09-25T10:06:06.563803+00:00"
+    },
+    {
+      "file": "audit/integration/publication-api.json",
+      "reportedResult": null,
+      "caseCount": 7,
+      "caseStatusCounts": {
+        "PASS": 7
+      },
+      "reportedTimestamps": {
+        "timestampUtc": "2026-09-25T09:19:05.213668+00:00"
+      },
+      "fileModifiedAtUtc": "2026-09-25T09:43:23.638669+00:00"
+    },
+    {
+      "file": "audit/integration/publication-rollback.json",
+      "reportedResult": null,
+      "caseCount": 7,
+      "caseStatusCounts": {
+        "PASS": 7
+      },
+      "reportedTimestamps": {
+        "timestampUtc": "2026-09-25T09:31:24.583263+00:00"
+      },
+      "fileModifiedAtUtc": "2026-09-25T09:31:25.096672+00:00"
+    },
+    {
+      "file": "audit/integration/real-api-acceptance.json",
+      "reportedResult": "PASS",
+      "caseCount": 27,
+      "caseStatusCounts": {
+        "PASS": 27
+      },
+      "reportedTimestamps": {},
+      "fileModifiedAtUtc": "2026-09-25T10:06:05.778869+00:00"
+    },
+    {
+      "file": "audit/integration/real-api.json",
+      "reportedResult": "PASS",
+      "caseCount": 27,
+      "caseStatusCounts": {
+        "PASS": 27
+      },
+      "reportedTimestamps": {},
+      "fileModifiedAtUtc": "2026-09-25T09:22:10.066715+00:00"
+    },
+    {
+      "file": "audit/integration/security-api.json",
+      "reportedResult": "PASS",
+      "caseCount": 15,
+      "caseStatusCounts": {
+        "PASS": 15
+      },
+      "reportedTimestamps": {
+        "startedAt": "2026-09-25T09:53:43.766030+00:00",
+        "finishedAt": "2026-09-25T09:53:51.857055+00:00"
+      },
+      "fileModifiedAtUtc": "2026-09-25T09:53:51.857434+00:00"
+    },
+    {
+      "file": "audit/integration/service-restart.json",
+      "reportedResult": "PASS",
+      "caseCount": 4,
+      "caseStatusCounts": {
+        "PASS": 4
+      },
+      "reportedTimestamps": {
+        "finishedAt": "2026-09-25T17:27:08",
+        "preparedAt": "2026-09-25T17:26:48"
+      },
+      "fileModifiedAtUtc": "2026-09-25T09:27:08.399650+00:00"
+    },
+    {
+      "file": "audit/integration/simulation-api.json",
+      "reportedResult": "PASS",
+      "caseCount": 20,
+      "caseStatusCounts": {
+        "PASS": 20
+      },
+      "reportedTimestamps": {
+        "startedAt": "2026-09-25T17:57:05",
+        "finishedAt": "2026-09-25T17:57:13"
+      },
+      "fileModifiedAtUtc": "2026-09-25T09:57:13.484423+00:00"
+    },
+    {
+      "file": "audit/integration/transfer-edges.json",
+      "reportedResult": "PASS",
+      "caseCount": 7,
+      "caseStatusCounts": {
+        "PASS": 7
+      },
+      "reportedTimestamps": {
+        "finishedAt": "2026-09-25T17:30:18"
+      },
+      "fileModifiedAtUtc": "2026-09-25T09:30:18.415955+00:00"
+    }
+  ],
+  "evidenceLimitations": [
+    "GAME HTTP 25/25 PASS belongs to the earlier 18:16 build; security HTTP 15/15 PASS belongs to the earlier 17:49 build. Neither suite was rerun on the 18:51 build.",
+    "browser-e2e.json was being completed by the main agent at this audit cutoff; this audit does not claim its final result.",
+    "admin-ui-smoke.json at its own earlier cutoff reported PASS_WITHOUT_BROWSER_VISUAL_CHECK; browser visual verification is tracked separately.",
+    "Reports without embedded timestamps retain file mtime as filesystem metadata only, not a claimed execution time."
+  ],
+  "checks": {
+    "artifactHashesEqual": true,
+    "bothHealthUp": true,
+    "surefire41Passing": true,
+    "noForbiddenGitCandidates": true,
+    "noCurrentLocalSecretExactMatches": true,
+    "noObviousImplementationMarkers": true,
+    "packagedAppJsMatchesSource": true
+  },
+  "currentDeployment": {
+    "buildVerifiedAtLocal": "2026-09-25 18:51:22 Asia/Hong_Kong",
+    "devPid": {
+      "wildfly": 6532,
+      "tomcat": 27496
+    },
+    "acceptancePid": {
+      "wildfly": 26496,
+      "tomcat": 16644
+    },
+    "acceptanceBackup": ".runtime/backups/test-deploy-20260925-185222-29998f"
+  },
+  "reportInventoryCheckedAtUtc": "2026-09-25T10:46:54.195077+00:00",
+  "packagedSourceCheck": {
+    "pathInWar": "assets/app.js",
+    "sourcePath": "football-portal/src/main/webapp/assets/app.js",
+    "exactBytesEqual": true,
+    "sha256": "a8c229d1a5cbb21efda40ce650bb125595645f72040f5503f59716b98cec7460"
+  },
+  "staticAuditRefreshedAtUtc": "2026-09-25T10:56:52.534458+00:00",
+  "reportInventoryScope": "13 earlier completed check-bearing reports; in-progress browser-e2e.json excluded from aggregation at this cutoff.",
+  "finalBrowserAcceptance": {
+    "report": "audit/integration/browser-e2e.json",
+    "result": "PASS",
+    "cases": 16,
+    "scope": "Desktop Premier League web workflows; phone-width acceptance excluded by user",
+    "qaMaintainerDisabled": true,
+    "oldSessionStatus": 401,
+    "newLoginStatus": 401
+  },
+  "finalWebResourceEquality": [
+    {
+      "name": "admin.js",
+      "sourceEqualsWar": true
+    },
+    {
+      "name": "app.css",
+      "sourceEqualsWar": true
+    },
+    {
+      "name": "app.js",
+      "sourceEqualsWar": true
+    },
+    {
+      "name": "personal.js",
+      "sourceEqualsWar": true
+    },
+    {
+      "name": "real.js",
+      "sourceEqualsWar": true
+    },
+    {
+      "name": "simulation.js",
+      "sourceEqualsWar": true
+    }
+  ],
+  "finalRecheckedAtUtc": "2026-09-25T11:04:11.664572+00:00"
+}

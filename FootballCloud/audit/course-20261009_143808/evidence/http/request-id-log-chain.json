@@ -1,0 +1,127 @@
+[
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 34,
+    "text": "信息: requestId=43af7594-a0ca-494c-a2de-3883a9718fa5 method=GET path=/health status=200"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 36,
+    "text": "信息: requestId=3fd126bb-9cb4-44bc-a2f3-96ca595840f9 method=GET path=/me status=401"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 38,
+    "text": "信息: requestId=68ac5206-f88f-4b16-bf2b-b5300d40f995 method=GET path=/admin/users status=401"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 40,
+    "text": "信息: requestId=420d561e-f96f-42aa-ac09-4855a0156f22 method=GET path=/releases/active status=200"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 42,
+    "text": "信息: requestId=4982def4-3713-4702-91c9-a1a53344f5d1 method=GET path=/competitions status=200"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 44,
+    "text": "信息: requestId=1e5b900b-90b4-4e02-aa10-8be026888ed7 method=GET path=/players status=200"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 46,
+    "text": "信息: requestId=9b38c307-bde6-4d64-8fbe-5ab7277d2d34 method=GET path=/teams status=200"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 48,
+    "text": "信息: requestId=765e040b-7109-4769-a024-1fa16717ee46 method=GET path=/matches status=200"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 50,
+    "text": "信息: requestId=d85f1927-c032-417e-89b7-c2bd415c61bc method=GET path=/game/snapshots status=200"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 52,
+    "text": "信息: requestId=02f5ae07-761d-432e-ae71-c56ce6df9fee method=GET path=/scenarios status=401"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 114,
+    "text": "信息: requestId=642e77e4-dc0d-4b3b-8654-c83210e4abc4 method=GET path=/players/REAL:PL:PLAYER:622758 status=200"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 116,
+    "text": "信息: requestId=d3320123-b465-446d-87bd-660a5a2c3967 method=GET path=/matches/REAL:PL:MATCH:2561895 status=200"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 118,
+    "text": "信息: requestId=fc9304a5-4d74-4a90-b2be-6f01a1d0f4dc method=GET path=/players status=400"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 120,
+    "text": "信息: requestId=40a17a1c-3407-4da4-b33e-000a63e613ef method=GET path=/audit-nonexistent-route status=404"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\logs\\console.err",
+    "line": 122,
+    "text": "信息: requestId=23f7e81f-85d1-41fb-a791-d40529970264 method=GET path=/players status=200"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\log\\server.log",
+    "line": 15405,
+    "text": "2026-10-09 17:42:57,662 INFO  [cloud.football.service.FootballFacade] (default task-10) requestId=43af7594-a0ca-494c-a2de-3883a9718fa5 method=GET path=/health status=200 ms=0"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\log\\server.log",
+    "line": 15841,
+    "text": "2026-10-09 17:42:57,930 INFO  [cloud.football.service.FootballFacade] (default task-14) requestId=420d561e-f96f-42aa-ac09-4855a0156f22 method=GET path=/releases/active status=200 ms=9"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\log\\server.log",
+    "line": 15842,
+    "text": "2026-10-09 17:42:57,966 INFO  [cloud.football.service.FootballFacade] (default task-15) requestId=4982def4-3713-4702-91c9-a1a53344f5d1 method=GET path=/competitions status=200 ms=28"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\log\\server.log",
+    "line": 15843,
+    "text": "2026-10-09 17:42:58,024 INFO  [cloud.football.service.FootballFacade] (default task-16) requestId=1e5b900b-90b4-4e02-aa10-8be026888ed7 method=GET path=/players status=200 ms=33"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\log\\server.log",
+    "line": 15844,
+    "text": "2026-10-09 17:42:58,060 INFO  [cloud.football.service.FootballFacade] (default task-17) requestId=9b38c307-bde6-4d64-8fbe-5ab7277d2d34 method=GET path=/teams status=200 ms=12"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\log\\server.log",
+    "line": 15845,
+    "text": "2026-10-09 17:42:58,117 INFO  [cloud.football.service.FootballFacade] (default task-18) requestId=765e040b-7109-4769-a024-1fa16717ee46 method=GET path=/matches status=200 ms=38"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\log\\server.log",
+    "line": 15846,
+    "text": "2026-10-09 17:42:58,162 INFO  [cloud.football.service.FootballFacade] (default task-19) requestId=d85f1927-c032-417e-89b7-c2bd415c61bc method=GET path=/game/snapshots status=200 ms=24"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\log\\server.log",
+    "line": 16165,
+    "text": "2026-10-09 17:54:44,362 INFO  [cloud.football.service.FootballFacade] (default task-51) requestId=642e77e4-dc0d-4b3b-8654-c83210e4abc4 method=GET path=/players/REAL:PL:PLAYER:622758 status=200 ms=13"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\log\\server.log",
+    "line": 16166,
+    "text": "2026-10-09 17:54:44,404 INFO  [cloud.football.service.FootballFacade] (default task-52) requestId=d3320123-b465-446d-87bd-660a5a2c3967 method=GET path=/matches/REAL:PL:MATCH:2561895 status=200 ms=18"
+  },
+  {
+    "file": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\log\\server.log",
+    "line": 16451,
+    "text": "2026-10-09 17:54:44,491 INFO  [cloud.football.service.FootballFacade] (default task-55) requestId=23f7e81f-85d1-41fb-a791-d40529970264 method=GET path=/players status=200 ms=6"
+  }
+]

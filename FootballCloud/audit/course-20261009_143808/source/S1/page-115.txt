@@ -1,0 +1,22 @@
+  本地路线：Ollama + Continue
+
+
+
+
+
+                                                       1  安装 Ollama。建议内存 16 GB 以上
+                                                       2  执行 ollama --version 检查安装
+                                                       3  示例模型：ollama pull qwen2.5-
+                                                       coder:1.5b
+                                                       4  Continue 的 apiBase 填写
+                                                       http://127.0.0.1:11434
+                                                       5  小模型适合补全和简单修改，不把
+                                                       Agent 能力作为必做验收
+
+
+
+
+
+
+
+截图来源：Continue 官方 Ollama 指南。教师机无法运行时，可在实验室服务器完成演示。

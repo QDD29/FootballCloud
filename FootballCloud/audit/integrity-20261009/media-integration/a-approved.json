@@ -1,0 +1,1190 @@
+{
+  "GAME:FC26:PLAYER:276718": {
+    "source_sha256": "dea3f8058c0d62760fcc537e3460c2a27c40c49cb414031e6bdf1723056b1f56",
+    "crop": {
+      "size": [
+        626,
+        929
+      ],
+      "rect": [
+        106,
+        0,
+        413,
+        353
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:75770": {
+    "source_sha256": "03415857f6aa6f9f5d1c7bf747e554758a909286dd123126c1359e37cd9a32f9",
+    "crop": {
+      "size": [
+        450,
+        570
+      ],
+      "rect": [
+        54,
+        0,
+        342,
+        245
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:77540": {
+    "source_sha256": "6b4bd7ff14cc2a35552412ddcbd1858881157c2443176178e947c25f2235c678",
+    "crop": {
+      "size": [
+        1067,
+        1600
+      ],
+      "rect": [
+        192,
+        16,
+        683,
+        640
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:78227": {
+    "source_sha256": "4d066ee0deb1922b5d39f1bc20c8eeac85f801e35893dbdb86456c37d6e3f388",
+    "crop": {
+      "size": [
+        1152,
+        1500
+      ],
+      "rect": [
+        196,
+        0,
+        553,
+        360
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:80711": {
+    "source_sha256": "df4721c18ffaab405f5e7e4e80e6e64da73f046fa2153d00492bc8744576205b",
+    "crop": {
+      "size": [
+        626,
+        929
+      ],
+      "rect": [
+        100,
+        0,
+        426,
+        372
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:81895": {
+    "source_sha256": "60a51a8c6ea08d4c25c724d1eca1cdc3a5bc5f8fec81f097b7815b1c1ade391c",
+    "crop": {
+      "size": [
+        1600,
+        984
+      ],
+      "rect": [
+        688,
+        246,
+        464,
+        482
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:82187": {
+    "source_sha256": "48460a079f52600657dd8e3f4927ef4a7475d16c397566ea5f2b460db3f3755f",
+    "crop": {
+      "size": [
+        450,
+        570
+      ],
+      "rect": [
+        54,
+        0,
+        342,
+        251
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:82350": {
+    "source_sha256": "6dbbcdfd24e98006cc7a861c8f3a4de315716a9da2bca1299ef64e7eb7c5df13",
+    "crop": {
+      "size": [
+        1600,
+        917
+      ],
+      "rect": [
+        528,
+        18,
+        544,
+        449
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:82853": {
+    "source_sha256": "c73d33cb1c598c61e369bf0ad037936f0364775345c5d944d39af685fc8970e2",
+    "crop": {
+      "size": [
+        720,
+        981
+      ],
+      "rect": [
+        86,
+        10,
+        547,
+        657
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:83381": {
+    "source_sha256": "ca1d7452c43a61ebf88fff38e59f1a7a2e218141888e12bd5a857691368d3eba",
+    "crop": {
+      "size": [
+        450,
+        570
+      ],
+      "rect": [
+        45,
+        0,
+        360,
+        262
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:85333": {
+    "source_sha256": "037f2b8275d638092cdc8a1463cb872d7ea12c51a9235bf0f770e88e18bdcec6",
+    "crop": {
+      "size": [
+        1066,
+        1600
+      ],
+      "rect": [
+        171,
+        0,
+        725,
+        624
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:153127": {
+    "source_sha256": "0f5dc955456ed90f50d5dab6bcc2f2449559e7d002803a30815421a3a2236fb5",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        1040,
+        9,
+        352,
+        342
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:250735": {
+    "source_sha256": "782e66cd216641412ec6ea47a158f67e08245572182d0535ee8adde3c389cd17",
+    "crop": {
+      "size": [
+        1440,
+        810
+      ],
+      "rect": [
+        619,
+        97,
+        302,
+        389
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:494556": {
+    "source_sha256": "a99952273ca65bbc386aab14b99c05766cb0c2a2dae8b63355349c03da73d7e5",
+    "crop": {
+      "size": [
+        1200,
+        1200
+      ],
+      "rect": [
+        360,
+        192,
+        480,
+        576
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:499167": {
+    "source_sha256": "5160b79f5e4a558841adee4f25bdfea7d3ed6b9346deddc9c11ae61af2be2634",
+    "crop": {
+      "size": [
+        1600,
+        1067
+      ],
+      "rect": [
+        784,
+        0,
+        448,
+        459
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:499716": {
+    "source_sha256": "48460a079f52600657dd8e3f4927ef4a7475d16c397566ea5f2b460db3f3755f",
+    "crop": {
+      "size": [
+        450,
+        570
+      ],
+      "rect": [
+        54,
+        0,
+        342,
+        251
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:499731": {
+    "source_sha256": "035c75a53de90e0a6089715cd2f5ec92b9cebe00563e8aa5f0597a4ce13e1c9a",
+    "crop": {
+      "size": [
+        1600,
+        1067
+      ],
+      "rect": [
+        425,
+        0,
+        650,
+        680
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "dixon-fixed-crop.png original and revised crop viewed; left hair restored after portraits_a final team inspection"
+  },
+  "REAL:PL:PLAYER:500058": {
+    "source_sha256": "94bf5915141933e4afd8f63188dfa4c2081edf7e47df3a37ae674e26f216db02",
+    "crop": {
+      "size": [
+        1440,
+        810
+      ],
+      "rect": [
+        461,
+        36,
+        490,
+        437
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:502988": {
+    "source_sha256": "7f5099370a28c51ca2b17ea43560ca9eb80394fd0016ec355f743a902f6c6931",
+    "crop": {
+      "size": [
+        626,
+        929
+      ],
+      "rect": [
+        88,
+        0,
+        451,
+        390
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:505079": {
+    "source_sha256": "167a382d58b624a806c411e4d96b7f99ce9354140938b2f5b91b21e1a12b1495",
+    "crop": {
+      "size": [
+        600,
+        600
+      ],
+      "rect": [
+        0,
+        0,
+        600,
+        600
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:514362": {
+    "source_sha256": "fc4d5d889b6ba1ef93ba172bd48a71acdab07dac28b91f1390f4ae3a87372907",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        848,
+        18,
+        544,
+        477
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:514515": {
+    "source_sha256": "3e0836b9117a67ee22b03e3bc936bd66ea2c2aae8d6bbb365c554d1c4ca7a4aa",
+    "crop": {
+      "size": [
+        1024,
+        715
+      ],
+      "rect": [
+        323,
+        18,
+        164,
+        214
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:516234": {
+    "source_sha256": "807d55227523f408d9393493a53dd9f889a26d333a66d705d75e50bd53da1cf9",
+    "crop": {
+      "size": [
+        1600,
+        899
+      ],
+      "rect": [
+        384,
+        9,
+        688,
+        647
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:519909": {
+    "source_sha256": "cdb88a6222483b975bb6beb15082a786f04580a128b23e061933b3cc29d4645d",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        416,
+        0,
+        720,
+        657
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:520280": {
+    "source_sha256": "f9774dc677a1afae52100efb9aa4f92f49ecffe2a3140f2404fb58495938954c",
+    "crop": {
+      "size": [
+        1600,
+        812
+      ],
+      "rect": [
+        480,
+        0,
+        560,
+        487
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:530331": {
+    "source_sha256": "5e43e87d50d64f0be0f19d87bc5686d16160dcda567a8e2224eaf011686638f0",
+    "crop": {
+      "size": [
+        1440,
+        810
+      ],
+      "rect": [
+        504,
+        0,
+        504,
+        454
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:546865": {
+    "source_sha256": "b6512682ceab9b6985ed034c1f283b2cd92a38d96abe74d74780704589388c5d",
+    "crop": {
+      "size": [
+        626,
+        929
+      ],
+      "rect": [
+        94,
+        0,
+        438,
+        409
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:547671": {
+    "source_sha256": "4c9719817f252c6dc88f8ccdf4c8fccfeb78de3b7a6d1cebfbadf0997f4eafff",
+    "crop": {
+      "size": [
+        1200,
+        1200
+      ],
+      "rect": [
+        336,
+        180,
+        528,
+        600
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:547720": {
+    "source_sha256": "792d9ab6fe50f66c9dcffe99e9e34f193e491dfc33d264ca765fa8b8602ea545",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        480,
+        0,
+        384,
+        315
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:554054": {
+    "source_sha256": "b50aeb19696b97f012c58fbe11a7a7431ff633a0f54d52a7475c767d55a462d8",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        688,
+        63,
+        320,
+        252
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:556637": {
+    "source_sha256": "60a51a8c6ea08d4c25c724d1eca1cdc3a5bc5f8fec81f097b7815b1c1ade391c",
+    "crop": {
+      "size": [
+        1600,
+        984
+      ],
+      "rect": [
+        688,
+        246,
+        464,
+        482
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:559610": {
+    "source_sha256": "bf2cce3627b5c41edb73b3b21aab6ac25e4e90f37b2f5d278df5425894dfa7d7",
+    "crop": {
+      "size": [
+        1200,
+        1200
+      ],
+      "rect": [
+        360,
+        168,
+        480,
+        588
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:566213": {
+    "source_sha256": "14c04568fd45e5b48ff97d3024ef1d159affd85c7740d5c6050bd577b9d7209e",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        816,
+        0,
+        320,
+        288
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:570929": {
+    "source_sha256": "d26b6e1bb33c76a78921a87bf88799457c44cf128e1e593839513764023c8775",
+    "crop": {
+      "size": [
+        1600,
+        1066
+      ],
+      "rect": [
+        512,
+        53,
+        480,
+        512
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:75772": {
+    "source_sha256": "972adf25bd1e9a44c0de6be22fc64b91d396ad33963373e0ff1eaa0189448047",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        848,
+        18,
+        512,
+        630
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:80816": {
+    "source_sha256": "d9d939458025750b832838208da96296de097ba36f3cd0ec2feb35bd8f77f2e8",
+    "crop": {
+      "size": [
+        1600,
+        1598
+      ],
+      "rect": [
+        496,
+        0,
+        624,
+        863
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "GAME:FC26:PLAYER:82968": {
+    "source_sha256": "25cbafb5c838f9a996483ec35acb09e81eada6afaa1ae0be79600594ff4eeb92",
+    "crop": {
+      "size": [
+        500,
+        500
+      ],
+      "rect": [
+        135,
+        0,
+        240,
+        290
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:474907": {
+    "source_sha256": "474dfc1a7498280ea8a2273e7743768d5fec0cf077bc51a9b91d8c3cfd2dc66c",
+    "crop": {
+      "size": [
+        1470,
+        981
+      ],
+      "rect": [
+        470,
+        0,
+        529,
+        500
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:476502": {
+    "source_sha256": "364ace079d673fc40fa0b02cb10e82cdb6f4a7c1aed84f3d64ca19f4eb715912",
+    "crop": {
+      "size": [
+        1000,
+        564
+      ],
+      "rect": [
+        340,
+        0,
+        320,
+        344
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:496279": {
+    "source_sha256": "bd91db4df3147890139fe580fcac05400a413b1398f5f89ef4ebe2eea140c460",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        672,
+        72,
+        320,
+        360
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:516875": {
+    "source_sha256": "01dcb0230b81d7426cca1f7e9eb77956540ddddccd7f06b16c07836ae3a0ed34",
+    "crop": {
+      "size": [
+        1400,
+        787
+      ],
+      "rect": [
+        714,
+        31,
+        196,
+        212
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:536687": {
+    "source_sha256": "2d305945a2f894030c5c2f65c5b56e7a6b623e6f597e49080d4d9f0768080f42",
+    "crop": {
+      "size": [
+        1600,
+        1067
+      ],
+      "rect": [
+        704,
+        53,
+        448,
+        448
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:560248": {
+    "source_sha256": "4bc303877764cc2c3b6bbe2d8329e99bd91357eec7578d4f2e2e264b867c2ee9",
+    "crop": {
+      "size": [
+        1000,
+        564
+      ],
+      "rect": [
+        230,
+        23,
+        350,
+        372
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:564505": {
+    "source_sha256": "89438a42fc06cc22b2b137d35f203f7da6a98213ebcc4ef83d6829a9aa4be7ba",
+    "crop": {
+      "size": [
+        1600,
+        1065
+      ],
+      "rect": [
+        368,
+        181,
+        224,
+        266
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:566214": {
+    "source_sha256": "f572f19f57980ca7fe76aab414dbe282e23973da0092566459b9d90ab4fbe215",
+    "crop": {
+      "size": [
+        889,
+        500
+      ],
+      "rect": [
+        382,
+        5,
+        302,
+        390
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:569577": {
+    "source_sha256": "5405798c6755e6cc7ba89bacd97b67c96685fc727786c254ef8e6940db7f2802",
+    "crop": {
+      "size": [
+        1600,
+        766
+      ],
+      "rect": [
+        624,
+        92,
+        352,
+        352
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:514315": {
+    "source_sha256": "9f591d24a6dcec98ac3099300a24d7551148e02920127c97c9e3eaf48d5f55aa",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        672,
+        90,
+        256,
+        351
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:537403": {
+    "source_sha256": "4ef477a6faacd06a8e80c8095968b094c98f14ae42d82aa4bdef6e4ea315d69f",
+    "crop": {
+      "size": [
+        1600,
+        1600
+      ],
+      "rect": [
+        528,
+        0,
+        544,
+        864
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:553747": {
+    "source_sha256": "f656f7b52d565fc951e36bcd730f703e1a1953a48cf419519b45845f4504f572",
+    "crop": {
+      "size": [
+        653,
+        653
+      ],
+      "rect": [
+        222,
+        0,
+        196,
+        287
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:563324": {
+    "source_sha256": "8ed646c5f0540b83569fbd4d2bf740c32ef7e1264d26c3884b2131426b75ed54",
+    "crop": {
+      "size": [
+        1024,
+        576
+      ],
+      "rect": [
+        430,
+        14,
+        195,
+        248
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:564510": {
+    "source_sha256": "d893d132f0358103bb257c01caae8be090f59713cb6e736ab555abbec5c0f20e",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        480,
+        0,
+        320,
+        477
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:534836": {
+    "source_sha256": "ed4375fedb73f57fb3f7bc287685e17f0134b8de683dd3e1f62a427c3d0331ba",
+    "crop": {
+      "size": [
+        600,
+        600
+      ],
+      "rect": [
+        180,
+        0,
+        234,
+        330
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:536682": {
+    "source_sha256": "3659939bbbea277e85b9b14058d9c053cb75cae90d80d7c2ad449f930d96ad02",
+    "crop": {
+      "size": [
+        1350,
+        1350
+      ],
+      "rect": [
+        378,
+        14,
+        634,
+        904
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:550596": {
+    "source_sha256": "289e5e5e18a031d3266beba5494f77786853c29b64991de5075a317c507e80bf",
+    "crop": {
+      "size": [
+        1350,
+        800
+      ],
+      "rect": [
+        513,
+        0,
+        378,
+        512
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:560441": {
+    "source_sha256": "7da7c8f1a01b16fc80a5e8f5aa5782d3bb6b28943998bbd40def4c29d50a3602",
+    "crop": {
+      "size": [
+        1280,
+        1600
+      ],
+      "rect": [
+        512,
+        88,
+        461,
+        704
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:568159": {
+    "source_sha256": "1c405e9aa1aa56403b571c8aa7aa1009c953cd757f6e2a240941d6054b5a1f2a",
+    "crop": {
+      "size": [
+        1350,
+        1350
+      ],
+      "rect": [
+        135,
+        47,
+        526,
+        580
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:571449": {
+    "source_sha256": "4be211acdbb448c793e5921fef134bef2aca5f1e671b4290de76f51c8cb19791",
+    "crop": {
+      "size": [
+        1350,
+        1350
+      ],
+      "rect": [
+        459,
+        14,
+        486,
+        688
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:232356": {
+    "source_sha256": "b45e23d011b79557c42a80b1acff7543e8b9fc4029d18ae698483f35a4cc4b2f",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        664,
+        248,
+        240,
+        324
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:499173": {
+    "source_sha256": "0dd953643d0e91b7c162c8001c393f95d9123093fe3ef96cec245c5b12b13da5",
+    "crop": {
+      "size": [
+        1024,
+        880
+      ],
+      "rect": [
+        307,
+        0,
+        410,
+        572
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:504296": {
+    "source_sha256": "db898066be206f541a303f3cd04de2c323313e83b9b3b38ded23553775407368",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        648,
+        72,
+        320,
+        432
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:530121": {
+    "source_sha256": "a413a99f81c1f07bda68023b0e58a208d18f92d5c2b418ed4989e9dc00d34c88",
+    "crop": {
+      "size": [
+        1600,
+        1035
+      ],
+      "rect": [
+        640,
+        72,
+        288,
+        486
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:547801": {
+    "source_sha256": "a45da2f7fb1489369e617d65f2706baeab4bc41a7898149925cde5e0048a2fea",
+    "crop": {
+      "size": [
+        1600,
+        900
+      ],
+      "rect": [
+        680,
+        81,
+        240,
+        387
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:571087": {
+    "source_sha256": "944d76156ec5f3c54127e12f3848223f5c1efaa949693fdb9f991f408ca75085",
+    "crop": {
+      "size": [
+        500,
+        500
+      ],
+      "rect": [
+        145,
+        5,
+        220,
+        360
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "increment-crops.png final nine new/replaced crops visually inspected; previous approvals retained by matching source and crop"
+  },
+  "REAL:PL:PLAYER:567121": {
+    "source_sha256": "4f16dc92cd7b4356ddf876be808c15e359cb04e623b0e2bde36572d6d5279081",
+    "crop": {
+      "size": [
+        240,
+        300
+      ],
+      "rect": [
+        60,
+        4,
+        96,
+        147
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "last-crops.png visually inspected full head and neck; original source separately viewed"
+  },
+  "REAL:PL:PLAYER:568791": {
+    "source_sha256": "476c2f53c965df361fa61c1f22049f46b93f0e09de027e2b2a0b7db676088624",
+    "crop": {
+      "size": [
+        810,
+        539
+      ],
+      "rect": [
+        320,
+        22,
+        162,
+        221
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "last-crops.png visually inspected full head and neck; original source separately viewed"
+  },
+  "REAL:PL:PLAYER:536241": {
+    "source_sha256": "8554d667c516a5d959654de53478189b14cbe79c87fb8ba1ee2f5fda2aee8520",
+    "crop": {
+      "size": [
+        1600,
+        800
+      ],
+      "rect": [
+        464,
+        0,
+        432,
+        776
+      ]
+    },
+    "reviewer": "root",
+    "status": "approved",
+    "evidence": "sherif-final-crop.png and original WEBP visually inspected; official Rotherham named DOM source verified"
+  }
+}

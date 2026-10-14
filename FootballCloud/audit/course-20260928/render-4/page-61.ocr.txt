@@ -1,0 +1,38 @@
+丨 服 务 器 集 群
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+。 | aas 服 务 器 集 群 ， 通 过 虚 拟 化 组 织 技 术 ， 建 立 声 音 、 图 像 、 视 频 、 多 模 式 文 档 、
+2 维 、 3 维 等 素 材 的 虚 拟 化 组 织 、 存 储 机 制 ， 实 现 对 计 算 资 源 、 模 型 资 源 、 素 材
+资 源 的 储 存
+0
+№ “ 或 ． 2
+防 火 墻
+laas 服 务 器 .X
+Wi ndows 7
+0
+咿
+〈 0 刁 0 《 1 d >
+巛 网 还
+巛 网 还
+IaaS
+咿
+虚 巫 勞 器 · 2
+〈 适 以 d 》
+“ 网 诲 擯 ”
+（ .X = 70 ）
+0 拟 巫 謐 0
+0
+lntel
+i5 3 ． 2GHz
+Memory
+4G
+100G Storge
+Ipv4 Ipv6
+网 笮 貞
+瞠 巫 認 ． 2
+物 屠 謐 ． 3
+<Undetin•d>
+Arch 》 tecture Area •laaS
+物 希 器
+<thdetin.d>

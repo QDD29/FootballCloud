@@ -1,0 +1,122 @@
+@charset "UTF-8";
+/* Native workspace surfaces. Scoped to the shared Football Cloud design tokens. */
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) { min-width: 0; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) :is(.panel,.filter-field,.personal-entry > div) { min-width: 0; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .panel-heading { gap: 16px; align-items: center; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .section-kicker { display: none; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .panel-heading h2 { margin: 0; font-size: 22px; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) :is(.form-status,.directory-status) { min-height: 24px; line-height: 1.6; overflow-wrap: anywhere; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .form-status.error,
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .directory-status.error { color: var(--fc-danger); }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .form-status:not(:empty) { padding: 10px 12px; border-radius: 10px; background: var(--fc-surface-soft); }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) :is(input,select,textarea) { max-width: 100%; box-sizing: border-box; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .filter-field { gap: 7px; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .personal-content { min-height: 100px; padding: 8px 24px 24px; color: var(--fc-muted); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .personal-entry { gap: 14px; padding: 16px 0; border-color: var(--fc-line); flex-wrap: wrap; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .personal-entry > div:first-of-type { flex: 1 1 200px; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .personal-entry strong { color: var(--fc-text); font-size: 16px; font-weight: 650; overflow-wrap: anywhere; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .personal-entry small { color: var(--fc-muted); font-size: 13px; overflow-wrap: anywhere; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .personal-actions { gap: 8px; flex: 0 1 auto; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) :is(.delete-personal,.small-action.danger) { min-height: 36px; padding: 7px 12px; color: var(--fc-danger); border: 1px solid var(--fc-line); border-radius: 10px; background: var(--fc-surface); font-size: 13px; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) :is(.delete-personal,.small-action.danger):hover { color: var(--fc-danger); background: var(--fc-surface-soft); border-color: var(--fc-danger); }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .compact-form { padding: 20px 24px; gap: 14px; border-top: 1px solid var(--fc-line); display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: end; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .compact-form .form-status { grid-column: 1 / -1; }
+html.fc-design #personal-view .personal-grid { grid-template-columns: minmax(300px,.65fr) minmax(0,2fr); gap: 24px; align-items: start; }
+html.fc-design #personal-view .notice { color: var(--fc-text); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 20px 24px; margin-bottom: 24px; border-radius: 20px; }
+html.fc-design #personal-view .lineup-form { grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0 24px 24px; gap: 18px; }
+html.fc-design #personal-view .lineup-picker { margin-top: 6px; }
+html.fc-design #personal-view :is(.lineup-picker-heading,.lineup-bench-heading) { color: var(--fc-text); font-size: 16px; gap: 16px; margin-bottom: 14px; }
+html.fc-design #personal-view :is(.lineup-picker-heading,.lineup-bench-heading) span { color: var(--fc-muted); font-size: 13px; }
+html.fc-design #personal-view .lineup-picker-tools { width: min(360px,50%); gap: 8px; }
+html.fc-design #personal-view .lineup-pitch { padding: 18px; background: var(--fc-surface-soft); border: 1px solid var(--fc-line); border-radius: 20px; overflow: hidden; }
+html.fc-design #personal-view .pitch-markings,
+html.fc-design #personal-view .pitch-markings::before,
+html.fc-design #personal-view .pitch-markings::after { border-color: var(--fc-line); }
+html.fc-design #personal-view .lineup-slots { min-width: 0; min-height: 450px; grid-template-columns: repeat(5,minmax(0,1fr)); grid-template-rows: repeat(5,minmax(80px,auto)); gap: 12px 8px; }
+html.fc-design #personal-view .lineup-slot { padding: 8px; min-width: 0; background: var(--fc-surface); border: 1px solid var(--fc-line); border-radius: 10px; backdrop-filter: none; }
+html.fc-design #personal-view .lineup-slot > span { color: var(--fc-muted); font-size: 12px; }
+html.fc-design #personal-view .lineup-slot select { font-size: 13px; padding: 7px 5px; min-height: 38px; color: var(--fc-text); background: var(--fc-surface); }
+html.fc-design #personal-view .lineup-choice { flex-wrap: wrap; justify-content: center; }
+html.fc-design #personal-view .lineup-choice select { flex-basis: 100% !important; }
+html.fc-design #personal-view .lineup-selected-name { display: block; margin-top: 6px; color: var(--fc-text); font-size: 12px; text-align: center; line-height: 1.4; overflow-wrap: anywhere; }
+html.fc-design #personal-view .lineup-bench { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+html.fc-design #personal-view .lineup-bench-heading { margin-top: 22px; }
+html.fc-design #personal-view .lineup-directory-footer { color: var(--fc-muted); font-size: 13px; padding-top: 18px; }
+html.fc-design #simulation-view .auth-panel { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); padding: 32px; gap: 32px; margin-bottom: 24px; }
+html.fc-design #simulation-view .auth-panel h2 { font-size: 26px; margin: 8px 0; }
+html.fc-design #simulation-view .auth-panel p { font-size: 16px; color: var(--fc-muted); max-width: 38ch; }
+html.fc-design #simulation-view .login-form { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+html.fc-design #simulation-view .login-form .primary-button { justify-self: start; }
+html.fc-design #simulation-view .scenario-create-panel { margin-bottom: 24px; }
+html.fc-design #simulation-view :is(.scenario-form,.offer-form) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; padding: 0 24px 24px; }
+html.fc-design #simulation-view .scenario-form .confirm-line { grid-column: 1 / -1; min-height: 28px; color: var(--fc-muted); font-size: 14px; }
+html.fc-design #simulation-view .scenario-form .primary-button { grid-column: auto; grid-row: auto; justify-self: start; }
+html.fc-design #simulation-view .offer-form .primary-button { grid-column: auto; justify-self: start; }
+html.fc-design #simulation-view .offer-form input[name="fee"] { font-size: 20px; font-weight: 650; }
+html.fc-design #simulation-view .simulation-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin: 24px 0; }
+html.fc-design #simulation-view .scenario-select-field { margin: 0 24px; }
+html.fc-design #simulation-view .scenario-summary { font-size: 16px; color: var(--fc-text); padding: 18px 24px; line-height: 1.8; overflow-wrap: anywhere; }
+html.fc-design #simulation-view .scenario-summary strong { color: var(--fc-muted); font-size: 14px; }
+html.fc-design #simulation-view .clock-row { padding: 20px 24px; grid-template-columns: minmax(0,1fr); }
+html.fc-design #simulation-view .clock-row .quiet-button { justify-self: start; height: auto; }
+html.fc-design #simulation-view .clock-row + .form-status { margin-inline: 24px; }
+html.fc-design #simulation-view .club-list { padding: 0 24px 24px; gap: 12px; max-height: 330px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+html.fc-design #simulation-view .club-chip { padding: 12px; gap: 10px; color: var(--fc-text); background: var(--fc-surface-soft); border-color: var(--fc-line); border-radius: 10px; font-size: 14px; }
+html.fc-design #simulation-view .club-chip > span { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+html.fc-design #simulation-view .club-chip small { color: var(--fc-accent); font-size: 12px; }
+html.fc-design #simulation-view .simulation-tabs { width: fit-content; max-width: 100%; border-radius: 14px; border-color: var(--fc-line); background: var(--fc-surface); padding: 5px; margin: 28px 0 24px; gap: 4px; }
+html.fc-design #simulation-view .simulation-tabs button { color: var(--fc-muted); font-size: 15px; border-radius: 10px; min-height: 42px; box-shadow: none; }
+html.fc-design #simulation-view .simulation-tabs button.active,
+html.fc-design #simulation-view .simulation-tabs button:hover { background: var(--fc-accent-soft); border-color: transparent; color: var(--fc-accent); box-shadow: none; }
+html.fc-design #simulation-view :is(.market-panel,.shortlist-panel,.offers-panel,.offer-compose-panel,.transfer-history-panel) { margin-top: 24px; }
+html.fc-design #simulation-view .market-filters { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; padding: 0 24px 20px; }
+html.fc-design #simulation-view .transfer-filters { grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0 24px 20px; gap: 16px; }
+html.fc-design #simulation-view .offer-toolbar { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0 24px 20px; gap: 16px; }
+html.fc-design #simulation-view .offer-toolbar .filter-field { width: auto; }
+html.fc-design #simulation-view .directory-status { padding: 14px 24px; border-top: 1px solid var(--fc-line); background: var(--fc-surface-soft); }
+html.fc-design #simulation-view .data-table { min-width: 720px; table-layout: auto; }
+html.fc-design #simulation-view .data-table :is(td,th) { padding: 16px; white-space: normal; }
+html.fc-design #simulation-view .data-table td:first-child { min-width: 190px; max-width: 300px; }
+html.fc-design #simulation-view .data-link { color: var(--fc-text); font-size: 15px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+html.fc-design #simulation-view .data-link:hover { color: var(--fc-accent); }
+html.fc-design #simulation-view .data-table td:last-child { min-width: 160px; }
+html.fc-design #simulation-view #market-rows td:last-child .small-action { margin: 3px; }
+html.fc-design #simulation-view .state-tag { font-size: 12px; font-weight: 600; padding: 5px 9px; color: var(--fc-muted); border-color: var(--fc-line); background: var(--fc-surface-soft); border-radius: 8px; white-space: nowrap; }
+html.fc-design #simulation-view .state-tag.SUBMITTED { color: var(--fc-accent); background: var(--fc-accent-soft); }
+html.fc-design #simulation-view :is(.state-tag.ACCEPTED,.state-tag.COMPLETED) { color: var(--fc-success); border-color: var(--fc-success); }
+html.fc-design #simulation-view :is(.state-tag.REJECTED,.state-tag.EXPIRED,.state-tag.CANCELLED) { color: var(--fc-danger); border-color: var(--fc-line); }
+html.fc-design #simulation-view .fee-text { color: var(--fc-text); font-size: 15px; font-weight: 650; white-space: nowrap !important; }
+html.fc-design :is(#admin-view,#users-view) .admin-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin: 24px 0; }
+html.fc-design :is(#admin-view,#users-view) .admin-form { grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0 24px 24px; gap: 18px; }
+html.fc-design :is(#admin-view,#users-view) > .panel { margin-bottom: 24px; }
+html.fc-design :is(#admin-view,#users-view) .workspace-access-note { margin: 0 0 24px; padding: 14px 18px; color: var(--fc-muted); background: var(--fc-surface-soft); border: 1px solid var(--fc-line); border-radius: 10px; font-size: 14px; overflow-wrap: anywhere; }
+html.fc-design :is(#admin-view,#users-view) .personal-actions select { min-height: 38px; font-size: 14px; }
+html.fc-design :is(#admin-view,#users-view) .personal-actions { justify-content: flex-start; }
+html.fc-design :is(#admin-view,#users-view) .admin-form input[type="file"] { font-size: 14px; color: var(--fc-muted); }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) [hidden] { display: none !important; }
+@media (max-width:1439px) {
+  html.fc-design #personal-view .personal-grid { grid-template-columns: minmax(0,1fr); }
+  html.fc-design #personal-view #favorites-content { max-height: 440px; overflow: auto; }
+}
+@media (max-width:1279px) {
+  html.fc-design #simulation-view .market-filters { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  html.fc-design #simulation-view .club-list { grid-template-columns: minmax(0,1fr); }
+  html.fc-design #simulation-view .offer-compose-panel .panel-heading { align-items: flex-start; flex-direction: column; }
+  html.fc-design :is(#admin-view,#users-view) .admin-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width:767px) {
+  html.fc-design #simulation-view :is(.auth-panel,.simulation-grid) { grid-template-columns: minmax(0,1fr); }
+  html.fc-design #simulation-view :is(.scenario-form,.offer-form,.market-filters,.offer-toolbar,.transfer-filters),
+  html.fc-design :is(#personal-view,#admin-view,#users-view) :is(.lineup-form,.admin-form) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html.fc-design #personal-view .lineup-slots { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: none; min-height: 0; }
+  html.fc-design #personal-view .lineup-slots .lineup-slot:nth-child(n) { grid-area: auto; }
+  html.fc-design #personal-view .lineup-bench { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html.fc-design #personal-view .lineup-picker-heading { flex-direction: column; align-items: flex-start; }
+  html.fc-design #personal-view .lineup-picker-tools { width: 100%; }
+}
+@media (max-width:479px) {
+  html.fc-design #simulation-view :is(.login-form,.scenario-form,.offer-form,.market-filters,.offer-toolbar,.transfer-filters),
+  html.fc-design :is(#personal-view,#admin-view,#users-view) :is(.lineup-form,.admin-form),
+  html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .compact-form { grid-template-columns: minmax(0,1fr); }
+  html.fc-design #simulation-view .auth-panel { padding: 24px; }
+}

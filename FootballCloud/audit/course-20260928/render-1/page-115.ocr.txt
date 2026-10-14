@@ -1,0 +1,62 @@
+本 地 路 线 ： OIIama
++ Continue
+0 Continue
+IDE EKtensions
+STARTEO
+Cu 雪 ： 0 祚 2 〕 ： 邝 0 “ ℃ 嗶 ℃
+FZATLJR%
+0到在℃0m0@偃
+CuSTOVlZE
+*ompts
+M000 POIOC
+How to lnstall Ollama 一 Step-by-Step
+Step 1 ： lnstall Ollama
+Cnoose the installation method tor your oDerating svstem:
+， 0 逡 00s
+D [ Ir,gta11 011an 凵
+-f=SL ： / 0 ] 00 ． 1 / 10 11
+4 到
+卉 二 n10 d 011 旧 ， i
+Step 2 ： Start OlLama Servlce
+After i 閼 t 引 巛 ℃ n ， gtart 1 № Cllama s 訓 v ℃ 岜
+gh
+ChgCV
+0[1@引@
+囗 11 [ ] 0
+- @Is100
+湖 ， a 〔 冂 5
+ugr1Ty ， S 1 自 台 ] ] 」
+background)
+000s
+ON TH 《 3 P 二 0 匚
+What 緗 the 雪 山 引
+HOw tO lnstall 0n0 的 Step
+巧 № p
+Ste;2 艺 S 恂 戕 C 《 生 0 旧
+Stgg 00W0
+目 然 0 目 ma
+十 的 刂 9
+卧 们 ； 划 00
+巳 《 0 亡 00 0 士
+2 ： 正 0
+0 就 dO [ ：
+yeth± 3 ；
+CCtiTi•JuQi•zn
+VOdel Ca0000 山 舡 ℃ 《
+如 《 r00
+0 M00@ 00
+•NOt 3u0 《 坨 d 。
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+1 安 装 OlIamao 建 议 内 存 1 6 以 上
+2 执 行 --version 检 查 安 装
+3 示 例 模 型 ： ollama pull qwen2.5-
+coder:l .5b
+4 Continue 的 apiBase 填 写
+http://1 27 · 0 · 0 · 1 ： 1 1434
+5 小 模 型 适 合 补 全 和 简 单 修 改 ， 不 把
+Agent 能 力 作 为 必 做 验 收
+。 截 图 来 源 ： Continue 官 方 Ollama 指 南 。 教 师 机 无 法 运 行 时 ， 可 在 实 验 室 服 务 器 完 成 演 示 。

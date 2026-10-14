@@ -1,0 +1,37 @@
+服 务 链 与 服 务 集 成 模 型
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+。 服 务 链 定 义 为 一 个 服 务 序 列 ， 其 中 邻 接 的 每 对 服 务 ， 第 一 个 动 作 的 发 生 是 第 二 个 动 作 发 生
+的 必 要 条 件 0Sm9119 ） 。 当 服 务 被 链 接 后 ， 就 组 成 一 个 独 立 的 序 列 以 完 成 更 大 的 任 务 。
+一 个 服 务 的 输 入 依 赖 于 另 一 个 服 务 ， 使 得 服 务 链 可 以 看 成 是 有 向 图 。
+0
+。 三 种 体 系 结 构 模 式 ： 透 明 / 半 透 明 / 非 透 明
+交 互 1
+服 务 1
+交 互 2
+服 务 2
+交 互 3
+交 互 4
+服 务 3
+交 互 5
+服 务 4
+服 务 6
+交 互 6
+服 务 5
+Dependences
+SV Operation
+(from Service ModeI)
++dependsOn
++opera lOn ame.•
+arac e r rlng
+{o rd e red }
++dependsO
+Chaining( 链 接 ）
++chain
+SV OperationChain
++name: CharacterString
++description[O,1]: CharacterString
+服 务 链 UML 模 型 表 达

@@ -1,0 +1,303 @@
+[
+  {
+    "name": "tomcat-root",
+    "time": "2026-10-09T17:42:57.529532+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/",
+    "status": 404,
+    "headers": {
+      "Content-Type": "text/html;charset=utf-8",
+      "Content-Language": "zh-CN",
+      "Content-Length": "1072",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 1072,
+    "sha256": "5041b747d88346e862c3bf9e6d8da6bd7a05c5c5602c4e07103ef89dc620044b",
+    "body_file": "evidence\\http\\tomcat-root.html"
+  },
+  {
+    "name": "wildfly-root",
+    "time": "2026-10-09T17:42:57.571847+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/",
+    "status": 200,
+    "headers": {
+      "Connection": "close",
+      "Last-Modified": "Fri, 29 Jan 2016 08:12:32 GMT",
+      "X-Powered-By": "Undertow/1",
+      "Server": "WildFly/10",
+      "Content-Length": "2438",
+      "Content-Type": "text/html",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT"
+    },
+    "bytes": 2438,
+    "sha256": "815350bd881a813dd8ebeb9a8a269c5140ce94d2170ba818e25468442bb6fdaa",
+    "body_file": "evidence\\http\\wildfly-root.html"
+  },
+  {
+    "name": "portal",
+    "time": "2026-10-09T17:42:57.618895+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/",
+    "status": 200,
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Accept-Ranges": "bytes",
+      "ETag": "W/\"38860-1791526830000\"",
+      "Last-Modified": "Fri, 09 Oct 2026 06:20:30 GMT",
+      "Content-Type": "text/html",
+      "Content-Length": "38860",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 38860,
+    "sha256": "ca691e7e0c38f2033491fac7588b7d3dcec681d5d1dca134af0dfb86e84898a4",
+    "body_file": "evidence\\http\\portal.html"
+  },
+  {
+    "name": "health",
+    "time": "2026-10-09T17:42:57.640642+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/health",
+    "status": 200,
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Cache-Control": "no-store",
+      "X-Request-ID": "43af7594-a0ca-494c-a2de-3883a9718fa5",
+      "Content-Type": "application/json;charset=UTF-8",
+      "Content-Length": "449",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 449,
+    "sha256": "9505a4de8c4ce7b08c0eac49abdbd760323c1b719bb8712c5ea6df0f2ce91e54",
+    "body_file": "evidence\\http\\health.json"
+  },
+  {
+    "name": "navigation",
+    "time": "2026-10-09T17:42:57.681864+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/navigation",
+    "status": 200,
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Cache-Control": "no-store",
+      "X-Request-ID": "4251d9d6-8d46-43e9-9c00-31c0207b56a1",
+      "Content-Type": "application/json;charset=UTF-8",
+      "Content-Length": "124",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 124,
+    "sha256": "795bbd14f974c51ca933538adb4a37d7fe6cb095a08c8d9449abb602dffe7775",
+    "body_file": "evidence\\http\\navigation.json"
+  },
+  {
+    "name": "me-anonymous",
+    "time": "2026-10-09T17:42:57.754994+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/me",
+    "status": 401,
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Cache-Control": "no-store",
+      "X-Request-ID": "3fd126bb-9cb4-44bc-a2f3-96ca595840f9",
+      "Content-Type": "application/json;charset=UTF-8",
+      "Content-Length": "121",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 121,
+    "sha256": "137d66778e80f591688968fb03aec50909be5e3c2158c9913fff9e769ce15bda",
+    "body_file": "evidence\\http\\me-anonymous.json"
+  },
+  {
+    "name": "admin-anonymous",
+    "time": "2026-10-09T17:42:57.906663+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/admin/users",
+    "status": 401,
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Cache-Control": "no-store",
+      "X-Request-ID": "68ac5206-f88f-4b16-bf2b-b5300d40f995",
+      "Content-Type": "application/json;charset=UTF-8",
+      "Content-Length": "121",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 121,
+    "sha256": "7c2e8f428fe80c1ffe5d17e4776489a68b3a79f3071b32d7201622af74968b7c",
+    "body_file": "evidence\\http\\admin-anonymous.json"
+  },
+  {
+    "name": "release",
+    "time": "2026-10-09T17:42:57.913484+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/releases/active",
+    "status": 200,
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Cache-Control": "no-store",
+      "X-Request-ID": "420d561e-f96f-42aa-ac09-4855a0156f22",
+      "Content-Type": "application/json;charset=UTF-8",
+      "Content-Length": "387",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 387,
+    "sha256": "2895e5b476c8f65dfdb4dec3707437bf78c3a60ab9fb53ec9d083cafa0dfdc2d",
+    "body_file": "evidence\\http\\release.json"
+  },
+  {
+    "name": "competitions",
+    "time": "2026-10-09T17:42:57.930413+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/competitions",
+    "status": 200,
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Cache-Control": "no-store",
+      "X-Request-ID": "4982def4-3713-4702-91c9-a1a53344f5d1",
+      "Content-Type": "application/json;charset=UTF-8",
+      "Content-Length": "742",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 742,
+    "sha256": "ebbf92784050bbae761edd0ee9abb70f848bf4926e069a8b43b8461af89975d5",
+    "body_file": "evidence\\http\\competitions.json"
+  },
+  {
+    "name": "players",
+    "time": "2026-10-09T17:42:57.970709+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/players?limit=3",
+    "status": 200,
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Cache-Control": "no-store",
+      "X-Request-ID": "1e5b900b-90b4-4e02-aa10-8be026888ed7",
+      "Content-Type": "application/json;charset=UTF-8",
+      "Transfer-Encoding": "chunked",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 8675,
+    "sha256": "a664d3e7e310a6f074bb420fd455eb4a83dc49ba7e1e158a2c2e15d8415c8132",
+    "body_file": "evidence\\http\\players.json"
+  },
+  {
+    "name": "teams",
+    "time": "2026-10-09T17:42:58.032811+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/teams?limit=3",
+    "status": 200,
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Cache-Control": "no-store",
+      "X-Request-ID": "9b38c307-bde6-4d64-8fbe-5ab7277d2d34",
+      "Content-Type": "application/json;charset=UTF-8",
+      "Transfer-Encoding": "chunked",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 8530,
+    "sha256": "73267f428ba4c4c8adda1fef61f34bccc58686f35c92671c83268b203998c2c0",
+    "body_file": "evidence\\http\\teams.json"
+  },
+  {
+    "name": "matches",
+    "time": "2026-10-09T17:42:58.062893+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/matches?limit=3",
+    "status": 200,
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Cache-Control": "no-store",
+      "X-Request-ID": "765e040b-7109-4769-a024-1fa16717ee46",
+      "Content-Type": "application/json;charset=UTF-8",
+      "Transfer-Encoding": "chunked",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 15010,
+    "sha256": "acc277615d53b42d866c6483fe46283c136cbe795202d17b115291218096e6b2",
+    "body_file": "evidence\\http\\matches.json"
+  },
+  {
+    "name": "snapshots",
+    "time": "2026-10-09T17:42:58.121878+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/game/snapshots",
+    "status": 200,
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Cache-Control": "no-store",
+      "X-Request-ID": "d85f1927-c032-417e-89b7-c2bd415c61bc",
+      "Content-Type": "application/json;charset=UTF-8",
+      "Content-Length": "410",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 410,
+    "sha256": "b7e16bcca44ddb20a0aad317882209fabbec9b058c9e4b72dc251c38ddd78a02",
+    "body_file": "evidence\\http\\snapshots.json"
+  },
+  {
+    "name": "scenarios-anonymous",
+    "time": "2026-10-09T17:42:58.166731+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/scenarios",
+    "status": 401,
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "same-origin",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Cache-Control": "no-store",
+      "X-Request-ID": "02f5ae07-761d-432e-ae71-c56ce6df9fee",
+      "Content-Type": "application/json;charset=UTF-8",
+      "Content-Length": "121",
+      "Date": "Fri, 09 Oct 2026 09:42:57 GMT",
+      "Connection": "close"
+    },
+    "bytes": 121,
+    "sha256": "fb06889b18ee9ffbc3f6478af5b3cc23ab27c1d67847803e6df3cab427691ee1",
+    "body_file": "evidence\\http\\scenarios-anonymous.json"
+  }
+]

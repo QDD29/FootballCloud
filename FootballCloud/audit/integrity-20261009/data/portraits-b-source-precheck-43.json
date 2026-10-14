@@ -1,0 +1,274 @@
+{
+  "observedUtc": "2026-10-09T02:45:31.121367+00:00",
+  "manifestSha256": "30d6f2bd4358396e5ceab5a57c5ed5ff7cbc65ba95b13d13e5875004f92cd5eb",
+  "count": 6,
+  "items": [
+    {
+      "index": 1,
+      "system_id": "REAL:PL:PLAYER:580919",
+      "name": "Tyrone Samba",
+      "profileUrl": "https://live.mancity.com/news/eds-academy/tyrone-samba-dad-chris-inspiration-63896824",
+      "imageUrl": "https://www.mancity.com/meta/media/yamld1oc/dl408092-f.jpg?width=976",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p580919-5f3e2d1c9e.jpg",
+      "actualSha256": "5f3e2d1c9ec3f6c44bbde386c94258ae02db6f236df38f2b97b4ec8974a5c9cf",
+      "manifestSha256": "5f3e2d1c9ec3f6c44bbde386c94258ae02db6f236df38f2b97b4ec8974a5c9cf",
+      "hashMatches": true,
+      "rawSize": [
+        976,
+        651
+      ],
+      "manifestSize": [
+        976,
+        651
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-43-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\580919-pl.html",
+          "sha256": "40cbcf300f218b25646c058abe2ca692d7f65ed5c6aafc389e9e2f8b0873dff5",
+          "title": "Tyrone Samba Manchester City U21 Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Tyrone",
+            "Samba"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\580919-wiki.html",
+          "sha256": "deb83462ca2f1533c356a7b9a1ac673da8c31f5a45603a6edc1411d47c036462",
+          "title": "Tyrone Samba - Wikipedia",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Tyrone",
+            "Samba"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "system_id": "REAL:PL:PLAYER:589507",
+      "name": "Leon Chiwome",
+      "profileUrl": "https://www.wolves.co.uk/news/academy/20230210-chiwome-rewarded-with-professional-contract/",
+      "imageUrl": "https://www.wolves.co.uk/media/29383/0902-chiwome-website1.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p589507-23d64ec7b9.jpg",
+      "actualSha256": "23d64ec7b9c575039d1ffa342dd66271758177645964994a5617f6b205a663f6",
+      "manifestSha256": "23d64ec7b9c575039d1ffa342dd66271758177645964994a5617f6b205a663f6",
+      "hashMatches": true,
+      "rawSize": [
+        2400,
+        1350
+      ],
+      "manifestSize": [
+        2400,
+        1350
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-43-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589507-club.html",
+          "sha256": "32652d34c5ae2b5112498f23bf34586e8eba11586bc8ea74bcadb0bf503ce20c",
+          "title": "Chiwome rewarded with professional contract | Academy | Latest News | Wolverhampton Wanderers FC",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "ome rewarded with professional contract\">\n\n    <meta name=\"twitter:image\" property=\"og:image\" content=\"https://www.wolves.co.uk/media/29383/0902-chiwome-website1.jpg\">\n\n    <meta name=\"twitter:description\" property=\"og:description\" content=\"Leon Chiwome has penned his first professional contract with Wolves, capping off an impressive opening s",
+            "s=\"hero--image\"\n\n                 data-background-image\n\n                 data-background-image-small=\"https://www.wolves.co.uk/media/29383/0902-chiwome-website1.jpg?width=600&height=400\"\n\n                 data-background-image-medium=\"https://www.wolves.co.uk/media/29383/0902-chiwome-website1.jpg?width=1000&height=400\"\n\n                 data-"
+          ],
+          "nameTokensFound": [
+            "Leon",
+            "Chiwome"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589507-pl.html",
+          "sha256": "3941f27949c7a57a70c255bfd718701e6fbade2443cd96d2572b608c3fda40fe",
+          "title": "Leon Chiwome Colchester United Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Leon",
+            "Chiwome"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-afcb.html",
+          "sha256": "7fd902efc5e226868bd81d9a02c5802740bc891265f3604c873f9d08e250c80f",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Leon"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-forest.html",
+          "sha256": "a8876b007c14057c11e2b99b08b8dbbb57ffc581cf0061ba4cd98ff99aaa81e4",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Leon"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-villa.html",
+          "sha256": "021d439ff71ca0757f1f97eeb159c4383976e21df008379ff6d420845923a74d",
+          "title": null,
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Leon"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "system_id": "REAL:PL:PLAYER:608028",
+      "name": "Khari Ranson",
+      "profileUrl": "https://www.arsenal.com/academy/players/khari-ranson",
+      "imageUrl": "https://assets.arsenal.com/prod/images/portrait_1080_1920/9eca33e1e98f-khari-ranson.webp",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p608028-b30aea3536.png",
+      "actualSha256": "b30aea353601af26d5077abbc120a9fd337db99a8ebd297c974efdbda3eea72d",
+      "manifestSha256": "b30aea353601af26d5077abbc120a9fd337db99a8ebd297c974efdbda3eea72d",
+      "hashMatches": true,
+      "rawSize": [
+        1080,
+        1920
+      ],
+      "manifestSize": [
+        1080,
+        1920
+      ],
+      "exifOrientation": null,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-new-43-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\608028-club.html",
+          "sha256": "51a75df9bfc6d44babad467d7589642c510b2fc3c51ed288eae3861a87d78987",
+          "title": "Khari Ranson | Arsenal FC Official Website | Arsenal.com",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "ixtures/academy/players/khari-ranson-az00O4Q6nfJB\"},\"headline\":\"Khari Ranson\",\"image\":[\"https://assets.arsenal.com/prod/images/xl_landscape/9eca33e1e98f-khari-ranson.webp\"],\"datePublished\":\"2020-01-01T20:00:00.000Z\",\"dateModified\":\"2020-01-01T20:00:00.000Z\",\"author\":{\"@type\":\"Organization\",\"name\":\"Arsenal FC\"},\"publisher\":{\"@type\":\"Organization\",\"n",
+            "ri Ranson\",\"minifiedTitle\":null,\"articleType\":\"Player\",\"articleTypeId\":36,\"promoImage\":\"https://assets.arsenal.com/prod/images/xl_landscape/9eca33e1e98f-khari-ranson.webp\",\"mobileImage\":\"\",\"path\":\"/fixtures/academy/players/khari-ranson-az00O4Q6nfJB\",\"genericContentRules\":{\"__typename\":\"GenericContentRules\",\"hideMetadata\":false,\"overrideCtaLink\":\"\","
+          ],
+          "nameTokensFound": [
+            "Khari",
+            "Ranson"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "system_id": "REAL:PL:PLAYER:616957",
+      "name": "Joshua Ajala",
+      "profileUrl": "https://cdn.whufc.com/en/teams/mens-team/joshua-ajala",
+      "imageUrl": "https://contentfulproxy.stadion.io/zl2jjr3puakk/4qi7HmpRJKx9a9oCm9F1Cf/549749097c8e37eb54984a251552d9a5/66_Ajala_Profile.png?f=face&fit=fill&fm=webp&h=1274&w=1274",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p616957-69f26f5065.webp",
+      "actualSha256": "69f26f506501ebef8f3d9bf89988ab8adee5bbd57100fe9599cd59d0e35caff3",
+      "manifestSha256": "69f26f506501ebef8f3d9bf89988ab8adee5bbd57100fe9599cd59d0e35caff3",
+      "hashMatches": true,
+      "rawSize": [
+        1274,
+        1274
+      ],
+      "manifestSize": [
+        1274,
+        1274
+      ],
+      "exifOrientation": null,
+      "mode": "RGBA",
+      "contactSheet": "portraits-b-cross-contact-new-43-1.jpg",
+      "localPages": []
+    },
+    {
+      "index": 5,
+      "system_id": "REAL:PL:PLAYER:627888",
+      "name": "Josh Gracey",
+      "profileUrl": "https://www.wolves.co.uk/news/academy/20231122-gracey-signs-first-professional-contract/",
+      "imageUrl": "https://www.wolves.co.uk/media/s3xbmmbn/josh-gracey-1.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p627888-72392dcda8.jpg",
+      "actualSha256": "72392dcda8b0af6f07f29b69cff9f1d58a4127a5eebdb92a37cb03f8c8d32039",
+      "manifestSha256": "72392dcda8b0af6f07f29b69cff9f1d58a4127a5eebdb92a37cb03f8c8d32039",
+      "hashMatches": true,
+      "rawSize": [
+        2400,
+        1350
+      ],
+      "manifestSize": [
+        2400,
+        1350
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-43-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\627888-pl.html",
+          "sha256": "f38960f0774a16baa7b3df5a66c9e887b64396b3ced416a444046f698101110a",
+          "title": "Josh Gracey Wolverhampton Wanderers U21 Goalkeeper, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Josh",
+            "Gracey"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\roster-fulham.html",
+          "sha256": "cc60f1f51e58b95a556918b3fd61b5fd01d4bf208962c45572684a5902edf93b",
+          "title": "Fulham FC - UNDER 21s",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Josh"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "system_id": "REAL:PL:PLAYER:640108",
+      "name": "Antoñito Cordero Campillo",
+      "profileUrl": "https://www.newcastleunited.com/en/teams/mens-team/antonio-cordero",
+      "imageUrl": "https://images.ctfassets.net/9ec6988xevcz/1uhyC0cAHqk17cDYQKuu7m/be6e613e717c4ab51d57b9dc6e9b86e9/Antonio_Cordero__Cadiz_.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p640108-dba6bdf045.jpg",
+      "actualSha256": "dba6bdf0453205e8ef8b1c21bf8eadef730b0cc66143c4cac3c80091a437810b",
+      "manifestSha256": "dba6bdf0453205e8ef8b1c21bf8eadef730b0cc66143c4cac3c80091a437810b",
+      "hashMatches": true,
+      "rawSize": [
+        5960,
+        4470
+      ],
+      "manifestSize": [
+        5960,
+        4470
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-43-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\640108-pl.html",
+          "sha256": "d0ec51aaf84a365c6dd3917695514f80a13002bb1b82aec6da433a9795479e79",
+          "title": "Antoñito Cordero Newcastle United Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Antoñito",
+            "Cordero",
+            "Campillo"
+          ]
+        }
+      ]
+    }
+  ]
+}

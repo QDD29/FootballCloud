@@ -1,0 +1,20 @@
+绩 效 体 系 架 构
+第 一 级 ： 评 测 领 域 (Measurement Area)
+评 测 类 别 (Measurement Category)
+CS
+到 任 务 和 业 务 成 果
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+Mission & Business Results
+到 客 户 成 果
+Customers ResuIts
+。 业 务 流 程 和 活 动 成 果
+Business Process and Activities Results
+。 技 术 成 果
+TechnoIogy Results
+第 三 级 ： 评 测 指 标 (Measurement lndicator)
+通 用 评 测 指 标 (Generic
+Measurement lndicator)
+操 作 评 测 指 标 (0perationalized
+Measurement lndicator)

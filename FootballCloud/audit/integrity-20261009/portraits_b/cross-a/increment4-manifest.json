@@ -1,0 +1,40 @@
+[
+  {
+    "system_id": "REAL:PL:PLAYER:536241",
+    "name": "Martin Sherif",
+    "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_536241.webp",
+    "sha256": "8554d667c516a5d959654de53478189b14cbe79c87fb8ba1ee2f5fda2aee8520",
+    "manifest_sha_matches": true,
+    "source_bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\root-sources\\sherif-rotherham-dom.json",
+        "sha256": "707cb1e9b776e03bbab1961ea077c7663fa8a4ceaebd434566698f72604466d6",
+        "title": null,
+        "asset": "https://images.gc.rotherhamunitedfcservices.co.uk/fit-in/3200x3200/635a4c30-7c52-11f0-a9a8-ed074d0fc2d5.webp",
+        "snippet": "\",\n      \"src\": \"https://images.gc.rotherhamunitedfcservices.co.uk/fit-in/120x120/a846f7d0-5a9b-11f1-b810-e736f67e5360.png\"\n    },\n    {\n      \"alt\": \"Everton loanee Sherif is in town\",\n      \"src\": \"https://images.gc.rotherhamunitedfcservices.co.uk/fit-in/3200x3200/635a4c30-7c52-11f0-a9a8-ed074d0fc2d5.webp\"\n    },\n    {\n      \"alt\": \"\",\n      \"src\": \"https://images.gc.rotherhamunitedfcservices.co.uk/fit-in/600x600/f96ae6b0-59a3-11f1-bc0c-453c5e5",
+        "method": "B independently read actual saved source/DOM locally"
+      }
+    ],
+    "visual_review": {
+      "method": "B actual individual full original tools.view_image on2026-10-09",
+      "quality": "pass_original",
+      "notes": "Single Martin Sherif red Rotherham kit official named signing poster, short hair complete with about60 native pixels top margin and full neck; eyes look upward but face large and clear. Source3200x1600, photo itself names Martin Sherif; crop central head and neck, exclude surrounding typography."
+    },
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "source_evidence_from_collector": [
+      "Official Rotherham named article 18 August 2025: Martin Sherif, Everton Under-21 loan to Rotherham; actual named headline/body plus exact hero image UUID 635a4c30-7c52-11f0-a9a8-ed074d0fc2d5 observed in saved root-sources/sherif-rotherham-dom.json.",
+      "Local official PL exact source ID 536241 and Martin Sherif/Everton record; PL ID and Rotherham image UUID retained separately, no cross-source numeric inference."
+    ],
+    "source_status": "verified_source_photo_binding",
+    "final_status": "verified_original_candidate",
+    "independent_stable_source_identity": {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-536241.html",
+      "sha256": "6566f94f6d0a2c8d26c11d4f89976e9c5ff349bf90e692c1b3b58c0c680e29bf",
+      "title": "Martin Sherif Everton U21 Forward, Profile & Stats | Premier League",
+      "exact_data_player_id_present": true,
+      "source_namespace": "PremierLeague",
+      "source_id": "536241",
+      "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+    }
+  }
+]

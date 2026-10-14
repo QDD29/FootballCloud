@@ -1,0 +1,122 @@
+[
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\FootballFacade.java",
+    "SHA256": "3FEC53F4A00F983046C3518FE5AE596DF84D66B8DD9885C7B539E49CB5A3303D"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\catalog\\CatalogImportService.java",
+    "SHA256": "DC84153E36A4A7D563620EEDF324C975D676573D04BA94A1294FA14F6A1F2B01"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\catalog\\CatalogServiceBean.java",
+    "SHA256": "B131A1AE99851AEAD6BC162AAA6571CD3D47D3CE8C444C4A512B8B0F8A75543D"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\game\\GameServiceBean.java",
+    "SHA256": "ADBBDB29DC6EEEFEDEF21402BBF1A415C84EC8A8DA71EBFF8E512D765D609BDE"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\identity\\IdentityBootstrap.java",
+    "SHA256": "60991F79ABD5DE1A24D9F14E4B6B98C5F6754CF6F94C9D00DB55B6A430E400BA"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\identity\\IdentityServiceBean.java",
+    "SHA256": "C247DFBAF9F0541D703B2C01D70BC21AF89C8E7B3DA3F1E642B54393D1AD5D58"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\personal\\PersonalServiceBean.java",
+    "SHA256": "3C2B94096C21F9DC1FC078B03AE418FF4C76BD2AF53AEF7BEC4BC66E7C737E2D"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\ImportRecovery.java",
+    "SHA256": "3D1D12121D05FEBF2E3164436541D1F7C46D4B3DA570FBCD8BDE2A79386E7F9C"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\ImportWorker.java",
+    "SHA256": "6622D69B2047EE140C40D5B515057E00AE5433065485BF60F891E7F7162B6724"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\PublicationServiceBean.java",
+    "SHA256": "E1AC922B3B1BCC1F53DB881B350A2E21781DBAB2D8935373AF20B85655A66FCB"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\SafeArchives.java",
+    "SHA256": "0C383EE142170A25AC35E7DE5A2EDB974F744AC2656694729C9CE4A8B47F8056"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\real\\PlayerStatisticsView.java",
+    "SHA256": "CF1F922630ADC75FABEF657863DDBFC046EACD9283AD76EB1C76252CB2F97037"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\real\\RealImportService.java",
+    "SHA256": "2665036B48FB20B099038CC042FBB994D0EB88E00C559A33D845EB48213E699A"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\real\\RealServiceBean.java",
+    "SHA256": "46B1C076C0F4D3FDB92D9A38FB1539A9FC3250223CB1C47AC2D53E497055E81A"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\MarketFilters.java",
+    "SHA256": "AF89A76A537EF28166F8BF7D77725D18CE0BD985321CF16F3A3BA2C591B0130E"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\ScenarioServiceBean.java",
+    "SHA256": "190744D3690219A2FAC70D722E98353D031B4E6551EA1C7DD4C83642E354997B"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\SimulationAccess.java",
+    "SHA256": "48BF0B902111508436B020AA148A8AF0B628F9E9CCAC5ED9383C35C45FA54A39"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\SimulationViews.java",
+    "SHA256": "0964C2908220820E0C2AAAEC32CDD375E2BD08EE9F5280C8A0C68150D8A4FE83"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\TransferServiceBean.java",
+    "SHA256": "8297BF7689472B1FAF2456C703EE4D009FFE558D56CA8563C2C259E07F622AB6"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\support\\DomainEndpoint.java",
+    "SHA256": "FF787BABD79BA37A6692807E0A9E0B93B10352F3E3429C2842FC9A731EC7C3DA"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\support\\Json.java",
+    "SHA256": "24464B46F4D8D7358B9AA01DFA74D77FB75510F82FF6FAB63FC7371B2A4C81A9"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\main\\java\\cloud\\football\\service\\support\\Requests.java",
+    "SHA256": "7488F027CA1F760EC5EFF9BC180410C47EB80C659311C837F47D8AC9A28DFD5B"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\test\\java\\cloud\\football\\service\\JsonBoundaryTest.java",
+    "SHA256": "CF9DF50A69E439FA1B9ADAE5B41361A4FD75AEE1791EB2B841C24E868B318752"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\test\\java\\cloud\\football\\service\\catalog\\CatalogImportServiceTest.java",
+    "SHA256": "E04A9E664ECF8A7C37A4A976D1C7B1EC1177436B10EB31BB0B1B9A1073A6788A"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\test\\java\\cloud\\football\\service\\catalog\\CatalogServiceBeanTest.java",
+    "SHA256": "CE69647613337C31BE80FE3CBBAA1F53DCFBF3C067B5DB637DD746B5A8148036"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\test\\java\\cloud\\football\\service\\game\\GameActualPackageTest.java",
+    "SHA256": "2449CB3D39093FA9423A688482090A88A8CE3CCDBE96B742771F3041EFB5B0D0"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\test\\java\\cloud\\football\\service\\game\\GameServiceBeanTest.java",
+    "SHA256": "C6C287A240038C5D503A243BAF28871254B97C662720B5C0C6000DB8A5BD994E"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\test\\java\\cloud\\football\\service\\provenance\\SafeArchivesTest.java",
+    "SHA256": "A896CC2729832A4000B43935138E63A7D1D758FE8E402B1FAFCFF941BA9F34D6"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\test\\java\\cloud\\football\\service\\real\\PlayerStatisticsViewTest.java",
+    "SHA256": "4E81CB6D5A092481EB1143975E4E56D71B40C3DF785A9BA9798F327ABE4D0C1B"
+  },
+  {
+    "Path": "D:\\云服务工程项目\\FootballCloud\\football-services\\src\\test\\java\\cloud\\football\\service\\real\\RealImportServiceTest.java",
+    "SHA256": "C5E8B8A193AF1A06291DCC310F0322F3F02E8F63F7481A0005F7ECCF24CDD2CA"
+  }
+]

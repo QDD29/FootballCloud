@@ -1,0 +1,14 @@
+核 心 业 务 线 模 型 工 场
+囗 N-Tier 架 构
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+囗 面 向 服 务 架 构 及 设 计 模 式 ： WCF 、 OSGI 、 RESTfu … … 。
+囗 We b Tier 技 术 ： HTM L/CSS/JAVASCRI PT/, ServIet/JSP ， ASP/ASP.NET, 。
+囗 BusinessLogic Tier 技 术 ： EJB ， Spring ，
+艹 JNDI
+囗 Data Resource Tier: Database, Hadoop, JPA, Hibernate, DAO
+囗 Design Pattern: Factory, AbstractFactory, BuiIder, Facade, Strategy
+囗 核 心 业 务 流 程 服 务

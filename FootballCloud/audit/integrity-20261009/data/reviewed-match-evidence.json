@@ -1,0 +1,54 @@
+{
+  "reviewedUtc": "2026-10-09",
+  "scope": "Only the three zero-minute same-day transfer observations. Official match squad absence plus the dated completed departure supports NOT_APPLICABLE for this source observation; this does not assert intraday registration eligibility or create an appearance.",
+  "observations": [
+    {
+      "playerCode": "493105",
+      "fixtureCode": "2561920",
+      "date": "2025-08-30",
+      "match": "Manchester United v Burnley",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "inOfficialMatchSquad": false,
+      "status": "ZERO_MINUTE_OBSOLETE_FIXTURE_OBSERVATION",
+      "proposedMatchTeamId": null,
+      "proposedAttributionQuality": "NOT_APPLICABLE",
+      "url": "https://www.burnleyfootballclub.com/media-article/match-preview-burnley-v-manchester-united-2026",
+      "summary": "Burnley's official next-meeting preview recounts 30/08/2025 at Old Trafford under 'Last time we met', listing the starting sides, used substitutes and unused substitutes. Garnacho is absent. Chelsea's dated completed-signing announcement confirms departure to a club outside this fixture. Preserve this zero-minute FPL observation but assign neither match side.",
+      "supportUrl": "https://www.chelseafc.com/en/news/article/chelsea-complete-alejandro-garnacho-signing"
+    },
+    {
+      "playerCode": "88248",
+      "fixtureCode": "2562133",
+      "date": "2026-02-01",
+      "match": "Tottenham Hotspur v Manchester City",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "inOfficialMatchSquad": false,
+      "status": "ZERO_MINUTE_OBSOLETE_FIXTURE_OBSERVATION",
+      "proposedMatchTeamId": null,
+      "proposedAttributionQuality": "NOT_APPLICABLE",
+      "url": "https://www.tottenhamhotspur.com/news/1008954/confirmed-line-ups-spurs-vs-man-city",
+      "summary": "Spurs official confirmed lineup dated 1 February 2026 supplies both starting XIs and all nine substitutes per team. City goalkeepers are Donnarumma starting and Trafford on the bench; Ortega is absent from both clubs' squads. Combined with completed Forest transfer, the old City zero-minute observation is not a match-team appearance.",
+      "supportUrl": "https://live.mancity.com/news/mens/stefan-ortega-nottingham-forest-transfer-manchester-city-63905537"
+    },
+    {
+      "playerCode": "432714",
+      "fixtureCode": "2561901",
+      "date": "2025-08-16",
+      "match": "Wolverhampton Wanderers v Manchester City",
+      "minutes": 0,
+      "goals": 0,
+      "assists": 0,
+      "inOfficialMatchSquad": false,
+      "status": "ZERO_MINUTE_OBSOLETE_FIXTURE_OBSERVATION",
+      "proposedMatchTeamId": null,
+      "proposedAttributionQuality": "NOT_APPLICABLE",
+      "url": "https://www.mancity.com/news/mens/wolves-manchester-city-202526-team-news-63890950",
+      "summary": "City official team news gives both starting XIs and the complete nine-man benches at Wolves. McAtee is absent from both squads. Forest signing announcement dated 16 August and City's departure statement establish the move outside this fixture; the zero-minute row does not prove he remained registered for City and should not be assigned there.",
+      "supportUrl": "https://livepreview.nottinghamforest.co.uk/news/2025/august/16/forest-sign-james-mcatee/"
+    }
+  ]
+}

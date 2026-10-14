@@ -1,0 +1,25 @@
+课 后 自 学 安 排
+的 课 后 分 发 ： 讲 课 课 件
+的 继 续 学 习 UML 建 模 技 术
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+· 访 IÅJUML 呈 w3cschool 网 站 htt s ： www.w3csch001.cn uml tutorial uml tutorial-
+日 识 、 子 习 。
+U M L
+' 纟 卖 学 习 PowerDesigner
+/ 按 照 “ powerDesigner16 ． 7 中 文 教 程 一 数 据 库 模 型 操 作 教 程 ” 进 行 学 习
+/ 学 习 视 频 网 址 ：
+https://www.bilibili.com/video/BV17t411T7ju?from=search&seid=13368073192704032172
+到 继 续 学 习 」 AVA 编 程
+VJava 学 习 网 站 "htt s://www.runoob.com/java/pva-tutorial.html"o 按 照 网 页 中 的 教 程 完 成 」 ava 开
+发 环 境 的 配 置 和 础 语 法 的 学 习 。
+的 web 应 用 编 程 学 习 参 考 （ HTML, CSS, Javascript, jQuery, JSON, Bootstrap, Java Applet)
+w3school 上 纟
+呈 htt S ： www.w3school.com/cn
+呈 ． https://www.runoob.com/
+的 程 学 习 彡 考
+/ 《 A 丨 编 程 与 智 能 体 开 发 》 ， 林 子 雨 编 著 ， 人 民 邮 电 出 版 社 预 计 2026 年 11 月 上 市 销 售
+官 网 ： https://dblab.xmu.edu/cn/post/ai-programming-agent/
+Coding ： AI 时 代 的 高 效 编 程 范 式 ， https://app.ai-
+shifu.cn/c/652bdd163f4a4564aIda5e291b9c3a84

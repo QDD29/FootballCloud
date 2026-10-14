@@ -1,0 +1,22 @@
+云 服 务 的 类 型 及 层 次 关 系
+0 Cloud Service
+(Google, NSTL,
+CALIS, CSDL)
+私 有 云
+(Data Center)
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+混 合 云
+(Hybrid)
+社 区 云
+(Community)
+服 务 接 口
+SaaS 软 件 即 服 务
+各 类 应 用 软 件 ）
+PaaS 平 台 即 服 务
+（ 中 间 件 、 应 用 服 务 器 、 数 据 库 服 务 器 、 门 户 服 务 器 ）
+laaS 基 础 设 施 即 服 务
+（ 服 务 器 、 存 储 设 备 、 网 络 、 软 件 ）

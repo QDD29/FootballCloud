@@ -1,0 +1,14 @@
+**/target/
+.runtime/
+.local/
+.m2/
+audit/references/extracted/
+audit/references/png/
+audit/references/fc界面/originals/
+audit/references/fc界面/previews/fc界面/
+audit/references/fc界面/review/*.jpg
+audit/references/course/rendered_pages/
+*.log
+__pycache__/
+*.pyc
+data/staging/

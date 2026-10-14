@@ -1,0 +1,59 @@
+常 用 的 软 件 建 模 工 具
+： 冫 积 计 算 机 学 院
+CS
+COLLEGE OF COMPUTER SCIENCE
+常 用 的 软 件 建 模 工 具 ： RationaI Rose ， Power Designer ， Visi0 ， ERWin,
+ORACLE Designer/2000
+Rose
+Power
+Designer
+ViSiO
+2000
+建 模 工 具 产 品 公 司 适 用 范 围
+需 求 分 析 ， 详 细 设 计 ， 软
+IBM
+(RationaI) 件 框 架 生 成 0 + ， 忉
+SA P
+Sybase
+NS / 5Q0 0racle 丿
+总 体 设 计 ， 详 细 设 计 ， 软
+件 框 架 生 呶 c + + ， Java ， VB ， UML ， 功 能 建 模 方
+C# ， 的 / 5Q0 0racle,
+Syb 巳 SQL Anywhere)
+建 模 方 法 学
+一 体 化 建 模 语 言
+UML
+一 体 化 建 模 语 言
+法 ： 数 据 流 图 ， 信
+息 建 模 方 法 ： E-R 图
+建 模 内 容
+Object ciagram ，
+class diagram ，
+d / diagram ，
+state ram ，
+CO / / abora 冂 diagram ，
+ac diagram ， use-
+case diagram ，
+sequence diagram
+数 据 库 建 模 （ 数 据 流
+图 ） ， 面 向 对 象 建 模 ，
+业 务 逻 辑 建 模 及 需 求
+分 析 建 模
+Microsoft 总 体 设 计 ， 详 细 设 计 ， 软
+件 框 架 生 成 ， + ， C# ，
+MS SQL)
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+BPWin ，
+主 要 特 点
+源 于 支 持 UML 建
+模 ， 后 来 扩 展 支
+持 数 据 库 建 模 ，
+一 站 式 分 析 设 计
+源 于 支 持 数 据 库
+建 模 ， 后 来 扩 展
+支 持 UML 建 模 ；
+一 站 式 分 析 设 计
+源 于 画 图 工 具 ，
+后 来 扩 展 支 持 软
+件 分 析 设 计 到 代
+码 生 成

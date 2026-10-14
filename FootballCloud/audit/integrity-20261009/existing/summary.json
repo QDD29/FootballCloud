@@ -1,0 +1,1411 @@
+{
+  "records": 1430,
+  "resolved": 1294,
+  "decode_failures": [],
+  "same_namespace_duplicate_images": [],
+  "alias_reviews": [
+    {
+      "id": "REAL:PL:PLAYER:159533",
+      "name": "Adama Traoré Diarra",
+      "asset": "assets/media/heads/p213956.png",
+      "source_name": "Adama Traoré",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "West Ham",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "9a272310e95279e69debabe08ff8e26496cd2e61922c2c1d0b410d1cd3dff6c6",
+      "resource_id": "213956"
+    },
+    {
+      "id": "REAL:PL:PLAYER:493105",
+      "name": "Alejandro Garnacho Ferreyra",
+      "asset": "assets/media/heads/p268438.png",
+      "source_name": "Alejandro Garnacho",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "c3389286181cb7734843654b321446f6920a3cc4ef94f23841c32bd92da44429",
+      "resource_id": "268438"
+    },
+    {
+      "id": "REAL:PL:PLAYER:551483",
+      "name": "Álex Jiménez Sánchez",
+      "asset": "assets/media/heads/p278928.png",
+      "source_name": "Álex Jiménez",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Bournemouth",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "cca00dcb954cb07cc6bf39a08d3f294820eea9b41f85ce27e3b94ab514ca950f",
+      "resource_id": "278928"
+    },
+    {
+      "id": "REAL:PL:PLAYER:509291",
+      "name": "André Trindade da Costa Neto",
+      "asset": "assets/media/heads/p74866.png",
+      "source_name": "André",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Wolves",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "791efed0a5097a80f11713d35e320bb137e93497218859c3273aa5b4bd0644ef",
+      "resource_id": "74866"
+    },
+    {
+      "id": "REAL:PL:PLAYER:532605",
+      "name": "Andrey Nascimento dos Santos",
+      "asset": "assets/media/heads/p273018.png",
+      "source_name": "Andrey Santos",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "bed40d2df8100b48c2fe76f5f4a85d8fd199d2b144ab4027f16336249a47ec30",
+      "resource_id": "273018"
+    },
+    {
+      "id": "REAL:PL:PLAYER:242880",
+      "name": "Benoît Badiashile Mukinayi",
+      "asset": "assets/media/heads/p242578.png",
+      "source_name": "Benoît Badiashile",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "d69e1d9d3e9af4f3e5962caecadcd5b0d2868480f71a47bdb2b1894eef7bd4bd",
+      "resource_id": "242578"
+    },
+    {
+      "id": "REAL:PL:PLAYER:165809",
+      "name": "Bernardo Mota Veiga de Carvalho e Silva",
+      "asset": "assets/media/heads/p218667.png",
+      "source_name": "Bernardo Silva",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Man City",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "cf20df524c7dab2cecb260fd9a7b5e70f617f7003261e6c4c215791d378b17fc",
+      "resource_id": "218667"
+    },
+    {
+      "id": "REAL:PL:PLAYER:141746",
+      "name": "Bruno Borges Fernandes",
+      "asset": "assets/media/heads/p212198.png",
+      "source_name": "Bruno Fernandes",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Man Utd",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "f1dda530285340f313bdfe5334842c4cee5ef8ac580fcf84defdbabbdb38f9f5",
+      "resource_id": "212198"
+    },
+    {
+      "id": "REAL:PL:PLAYER:208706",
+      "name": "Bruno Guimarães Rodriguez Moura",
+      "asset": "assets/media/heads/p247851.png",
+      "source_name": "Bruno Guimarães",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Newcastle",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "afe77b91c91e134e6c008ad1e718c4945bf82914ae6f8668dfdb3513d9aa5e10",
+      "resource_id": "247851"
+    },
+    {
+      "id": "REAL:PL:PLAYER:61256",
+      "name": "Carlos Henrique Casimiro",
+      "asset": "assets/media/heads/p200145.png",
+      "source_name": "Casemiro",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Man Utd",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "ca3819b4b058ca6fccddd1ca0e47ea63ebabaa982b508ce2febb8e85a38edd08",
+      "resource_id": "200145"
+    },
+    {
+      "id": "REAL:PL:PLAYER:515621",
+      "name": "Chadi Riad Dnanou",
+      "asset": "assets/media/heads/p258490.png",
+      "source_name": "Chadi Riad",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Crystal Palace",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "9cc95d6049770322481c185e652b52a95e26be981d930f63c0b45e46607ec053",
+      "resource_id": "258490"
+    },
+    {
+      "id": "REAL:PL:PLAYER:247348",
+      "name": "Daniel Muñoz Mejía",
+      "asset": "assets/media/heads/p237646.png",
+      "source_name": "Daniel Muñoz",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Crystal Palace",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "4ac74c05674463881b629ad0756bf28d583c52a36e8b49f5f3580eee3f4cbbd0",
+      "resource_id": "237646"
+    },
+    {
+      "id": "REAL:PL:PLAYER:491007",
+      "name": "Dário Luís Essugo",
+      "asset": "assets/media/heads/p261530.png",
+      "source_name": "Dário Essugo",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "4ebde92d35e9ab39992d3dfdd9d6d57b692934fbe67507830b69737a928e7a7c",
+      "resource_id": "261530"
+    },
+    {
+      "id": "REAL:PL:PLAYER:154561",
+      "name": "David Raya Martín",
+      "asset": "assets/media/heads/p220901.png",
+      "source_name": "David Raya",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Arsenal",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "de6ab5ae794259bdde76369b1e509d821e5c7580fe0069bac1650e008533a469",
+      "resource_id": "220901"
+    },
+    {
+      "id": "REAL:PL:PLAYER:514254",
+      "name": "Diego Gómez Amarilla",
+      "asset": "assets/media/heads/p269278.png",
+      "source_name": "Diego Gómez",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Brighton",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "a6de537ea4f97b415d1ccce57f02299607a57014a051089f4fd9110f623fa9ae",
+      "resource_id": "269278"
+    },
+    {
+      "id": "REAL:PL:PLAYER:661712",
+      "name": "Diego León Blanco",
+      "asset": "assets/media/heads/p74142.png",
+      "source_name": "Diego León",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Man Utd",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "e01469377c3b3d6a22e500a3969286c908397858e667458d1ea94fe59a7daedf",
+      "resource_id": "74142"
+    },
+    {
+      "id": "REAL:PL:PLAYER:216051",
+      "name": "Diogo Dalot Teixeira",
+      "asset": "assets/media/heads/p234574.png",
+      "source_name": "Diogo Dalot",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Man Utd",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "eb184f0407e8bd37cc48ef03ae78b8e44ec22243b4f2f98be7f9ed57fc6e85ef",
+      "resource_id": "234574"
+    },
+    {
+      "id": "REAL:PL:PLAYER:154566",
+      "name": "Dominic Solanke-Mitchell",
+      "asset": "assets/media/heads/p225539.png",
+      "source_name": "Dominic Solanke",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Spurs",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "6215b13ef253e1bc759a6ee63827fadc25e82c94c1479a6ff9fde62520bf80d2",
+      "resource_id": "225539"
+    },
+    {
+      "id": "REAL:PL:PLAYER:230046",
+      "name": "Douglas Luiz Soares de Paulo",
+      "asset": "assets/media/heads/p236499.png",
+      "source_name": "Douglas Luiz",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Aston Villa",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "d8ff32ee6cd968783e1b5ce2828e92eb0baa3ffb7969f672896cbbf5b09be123",
+      "resource_id": "236499"
+    },
+    {
+      "id": "REAL:PL:PLAYER:564406",
+      "name": "Eliezer Mayenda Dossou",
+      "asset": "assets/media/heads/p271248.png",
+      "source_name": "Eliezer Mayenda",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Sunderland",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "8e20dde3019318b33d9200a6faf23ab51a1f4561f669dd83a9b9820b05345994",
+      "resource_id": "271248"
+    },
+    {
+      "id": "REAL:PL:PLAYER:195546",
+      "name": "Emiliano Buendía Stati",
+      "asset": "assets/media/heads/p226162.png",
+      "source_name": "Emiliano Buendía",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Aston Villa",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "92915051da38f530c48284bf367e1a66ec1911a1bc2a347440247e0afb080b60",
+      "resource_id": "226162"
+    },
+    {
+      "id": "REAL:PL:PLAYER:98980",
+      "name": "Emiliano Martínez Romero",
+      "asset": "assets/media/heads/p202811.png",
+      "source_name": "Emiliano Martínez",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Aston Villa",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "33cfadcbe17dcdbc6e240d210491420c65c92f434d206bcaee21fe04fb33b426",
+      "resource_id": "202811"
+    },
+    {
+      "id": "REAL:PL:PLAYER:158983",
+      "name": "Endo Wataru",
+      "asset": "assets/media/heads/p232487.png",
+      "source_name": "Wataru Endo",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Liverpool",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "0ed68d16599eff349541f073116a125c272a6822ac14fd307fffe68399019dcc",
+      "resource_id": "232487"
+    },
+    {
+      "id": "REAL:PL:PLAYER:593001",
+      "name": "Enso González Medina",
+      "asset": "assets/media/heads/p274377.png",
+      "source_name": "Enso González",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Wolves",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "303fef5d1dd023080c9d52c9859d36fe4fd89c5e2f19723b8e7e1362d48defe4",
+      "resource_id": "274377"
+    },
+    {
+      "id": "REAL:PL:PLAYER:624773",
+      "name": "Estêvão Almeida de Oliveira Gonçalves",
+      "asset": "assets/media/heads/p76687.png",
+      "source_name": "Estêvão",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "38f0ff150dd4bba0e5a9e01772dc2cb82b94e4983d24120342438bf7fe99309f",
+      "resource_id": "76687"
+    },
+    {
+      "id": "REAL:PL:PLAYER:199798",
+      "name": "Ezri Konsa Ngoyo",
+      "asset": "assets/media/heads/p227678.png",
+      "source_name": "Ezri Konsa",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Aston Villa",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "727817ae6ff5faa659b0481fcaf2655985dabf598e43071ec75938e289e41a70",
+      "resource_id": "227678"
+    },
+    {
+      "id": "REAL:PL:PLAYER:244858",
+      "name": "Fábio Freitas Gouveia Carvalho",
+      "asset": "assets/media/heads/p256725.png",
+      "source_name": "Fábio Carvalho",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Brentford",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "a43bc10298f3b20d952c4a26f6d69e1452d652d1a8f19a02ca11e92f82de48cc",
+      "resource_id": "256725"
+    },
+    {
+      "id": "REAL:PL:PLAYER:485047",
+      "name": "Felipe Rodrigues da Silva",
+      "asset": "assets/media/heads/p256008.png",
+      "source_name": "Morato",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Nott'm Forest",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "375ac14c6f83442e51bc105a6f0c671396ccb08dcebdd03fc146784d7d4aced5",
+      "resource_id": "256008"
+    },
+    {
+      "id": "REAL:PL:PLAYER:216055",
+      "name": "Florentino Ibrain Morris Luís",
+      "asset": "assets/media/heads/p234569.png",
+      "source_name": "Florentino",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Burnley",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "562b3e75c652d9bab941890310b4e8768c7226978e9cda72ea7f45b88959d2d3",
+      "resource_id": "234569"
+    },
+    {
+      "id": "REAL:PL:PLAYER:444102",
+      "name": "Francisco Evanilson de Lima Barbosa",
+      "asset": "assets/media/heads/p256612.png",
+      "source_name": "Evanilson",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Bournemouth",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "6865b79d34154d52ccd6ae6fce74da62156b8e79d3da5e276b09d5eedd91f3be",
+      "resource_id": "256612"
+    },
+    {
+      "id": "REAL:PL:PLAYER:205651",
+      "name": "Gabriel Fernando de Jesus",
+      "asset": "assets/media/heads/p230666.png",
+      "source_name": "Gabriel Jesus",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Arsenal",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "85cc4dadefb4adf5c833357cde32a42f5a678b6b65f983d760e92f111fccb74c",
+      "resource_id": "230666"
+    },
+    {
+      "id": "REAL:PL:PLAYER:444145",
+      "name": "Gabriel Martinelli Silva",
+      "asset": "assets/media/heads/p251566.png",
+      "source_name": "Gabriel Martinelli",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Arsenal",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "12ab60bf3eaac0cba92072db06e15b3a4b109ddb0e18c1f04d75504f5b9ec2e7",
+      "resource_id": "251566"
+    },
+    {
+      "id": "REAL:PL:PLAYER:507433",
+      "name": "Hákon Rafn Valdimarsson",
+      "asset": "assets/media/heads/p264133.png",
+      "source_name": "Hákon Valdimarsson",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Brentford",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "a1b52a1af5ec5d6cadcd6263174e7e8cf92f8d03a297ce28b4164a8b31edd7aa",
+      "resource_id": "264133"
+    },
+    {
+      "id": "REAL:PL:PLAYER:490721",
+      "name": "Hugo Bueno López",
+      "asset": "assets/media/heads/p261224.png",
+      "source_name": "Hugo Bueno",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Wolves",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "f7e78e3a36ea39622df7c0696a6bf67cc78b551f87ae9e36361754080a79fdb1",
+      "resource_id": "261224"
+    },
+    {
+      "id": "REAL:PL:PLAYER:80801",
+      "name": "Idrissa Gana Gueye",
+      "asset": "assets/media/heads/p193474.png",
+      "source_name": "Idrissa Gueye",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Everton",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "df5b30fdbf385ff4925960ecdeba663e76329a308fd87e74d36c77684d80044c",
+      "resource_id": "193474"
+    },
+    {
+      "id": "REAL:PL:PLAYER:482973",
+      "name": "Igor Jesus Maciel da Cruz",
+      "asset": "assets/media/heads/p79402.png",
+      "source_name": "Igor Jesus",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Nott'm Forest",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "d635c2792195ac620ef1d4250eb918a3445c74129d822a49e7c4a6b944374af0",
+      "resource_id": "79402"
+    },
+    {
+      "id": "REAL:PL:PLAYER:223434",
+      "name": "Igor Julio dos Santos de Paulo",
+      "asset": "assets/media/heads/p241585.png",
+      "source_name": "Igor Julio",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Brighton",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "55afb85a293077e3a01364ee2ff980486df5a3ddcd9b988a66eb97268217f41e",
+      "resource_id": "241585"
+    },
+    {
+      "id": "REAL:PL:PLAYER:502500",
+      "name": "Igor Thiago Nascimento Rodrigues",
+      "asset": "assets/media/heads/p275771.png",
+      "source_name": "Igor Thiago",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Brentford",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "501c81455b3aeb0ec5f774aafd4405135c72f35eceac0f868fc7c7ef0a2450b8",
+      "resource_id": "275771"
+    },
+    {
+      "id": "REAL:PL:PLAYER:575458",
+      "name": "Jair Paula da Cunha Filho",
+      "asset": "assets/media/heads/p79629.png",
+      "source_name": "Jair Cunha",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Nott'm Forest",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "3e28437262b0c02b1d633b66c8eaa37a01957b4cbf36463314fd47bd4d2fa850",
+      "resource_id": "79629"
+    },
+    {
+      "id": "REAL:PL:PLAYER:463936",
+      "name": "Jamie Bynoe-Gittens",
+      "asset": "assets/media/heads/p266032.png",
+      "source_name": "Jamie Gittens",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "a6d050d60f50e027880bfc0f5b8ac04cccf4c00aa18cc0921b74507a17cda184",
+      "resource_id": "266032"
+    },
+    {
+      "id": "REAL:PL:PLAYER:152551",
+      "name": "Jefferson Lerma Solís",
+      "asset": "assets/media/heads/p213991.png",
+      "source_name": "Jefferson Lerma",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Crystal Palace",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "8c27d97c837fbf0196cb2e3804728ef537b677a4455967f402d9c7ec17d393bc",
+      "resource_id": "213991"
+    },
+    {
+      "id": "REAL:PL:PLAYER:475168",
+      "name": "João Pedro Junqueira de Jesus",
+      "asset": "assets/media/heads/p252042.png",
+      "source_name": "João Pedro",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "efd43439ece1fe429e9261ff06ce03c38deae2c5b27920d54b3b490122da1faa",
+      "resource_id": "252042"
+    },
+    {
+      "id": "REAL:PL:PLAYER:448089",
+      "name": "João Victor Gomes da Silva",
+      "asset": "assets/media/heads/p273463.png",
+      "source_name": "João Gomes",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Wolves",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "3a3da9a59382c42d7d6b6abce52efbbee46d2c3360f6a84efdfe251222d97a18",
+      "resource_id": "273463"
+    },
+    {
+      "id": "REAL:PL:PLAYER:180974",
+      "name": "Joelinton Cássio Apolinário de Lira",
+      "asset": "assets/media/heads/p223334.png",
+      "source_name": "Joelinton",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Newcastle",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "629cd8d510f6128d6f8a7ad085e652fd51610d2fb90278dd5acdaf21aaf93b74",
+      "resource_id": "223334"
+    },
+    {
+      "id": "REAL:PL:PLAYER:221389",
+      "name": "John Victor Maciel Furtado",
+      "asset": "assets/media/heads/p234724.png",
+      "source_name": "John Victor",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Nott'm Forest",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "d88d09b9a9d3523d5a70d70f7c81986e14f1a0c63bd432e07fdfdfca5f53b9d3",
+      "resource_id": "234724"
+    },
+    {
+      "id": "REAL:PL:PLAYER:246301",
+      "name": "Jorge Cuenca Barreno",
+      "asset": "assets/media/heads/p237522.png",
+      "source_name": "Jorge Cuenca",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Fulham",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "180405d263c968af62ba34a9e37071479d47a02f1004e30db4c3dae5a30e66a2",
+      "resource_id": "237522"
+    },
+    {
+      "id": "REAL:PL:PLAYER:149065",
+      "name": "José Malheiro de Sá",
+      "asset": "assets/media/heads/p212442.png",
+      "source_name": "José Sá",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Wolves",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "a7a628dd79bb71f31424f8463b7b77fdb65d33f97b44249e7d322c230f94bbfa",
+      "resource_id": "212442"
+    },
+    {
+      "id": "REAL:PL:PLAYER:575901",
+      "name": "Julio Soler Barreto",
+      "asset": "assets/media/heads/p269796.png",
+      "source_name": "Julio Soler",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Bournemouth",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "b68a02af7fae87892cd355ea25d56cbab08cfaafc92f4f71ce355fd727cef64c",
+      "resource_id": "269796"
+    },
+    {
+      "id": "REAL:PL:PLAYER:560262",
+      "name": "Junior Kroupi",
+      "asset": "assets/media/heads/p277909.png",
+      "source_name": "Eli Junior Kroupi",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Bournemouth",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "9a57527fac33aa82f8541a98bf18950ce9de2a02b63851bb9dec6ba3f936c8b1",
+      "resource_id": "277909"
+    },
+    {
+      "id": "REAL:PL:PLAYER:109745",
+      "name": "Kepa Arrizabalaga Revuelta",
+      "asset": "assets/media/heads/p206585.png",
+      "source_name": "Kepa",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Arsenal",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "80765d66cb9d5fa4952fa9ed19904cfec3061cf4811320f090add160661688d0",
+      "resource_id": "206585"
+    },
+    {
+      "id": "REAL:PL:PLAYER:560552",
+      "name": "Kevin Santos Lopes de Macedo",
+      "asset": "assets/media/heads/p70571.png",
+      "source_name": "Kevin",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Fulham",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "79d835f508c8017780a0422f35b57bb83c6b9012fb73358347e692778bcabb0d",
+      "resource_id": "70571"
+    },
+    {
+      "id": "REAL:PL:PLAYER:460028",
+      "name": "Levi Samuels Colwill",
+      "asset": "assets/media/heads/p262859.png",
+      "source_name": "Levi Colwill",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "9971fb2aaad0b53655a79e0e310517d52fdeaee614bba815359cd4050421f9a8",
+      "resource_id": "262859"
+    },
+    {
+      "id": "REAL:PL:PLAYER:201595",
+      "name": "Lucas Estella Perri",
+      "asset": "assets/media/heads/p230670.png",
+      "source_name": "Lucas Perri",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Leeds",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "425ad332cd3ac176df30290610225a4b4c7cf2756e7dff5d37ae69cb027ffbb1",
+      "resource_id": "230670"
+    },
+    {
+      "id": "REAL:PL:PLAYER:549329",
+      "name": "Lucas Pires Silva",
+      "asset": "assets/media/heads/p277068.png",
+      "source_name": "Lucas Pires",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Burnley",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "01c511b91f41b8674d98d6ac017576c41929f0f04b360fb52e8b03158608e738",
+      "resource_id": "277068"
+    },
+    {
+      "id": "REAL:PL:PLAYER:232112",
+      "name": "Manuel Ugarte Ribeiro",
+      "asset": "assets/media/heads/p253306.png",
+      "source_name": "Manuel Ugarte",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Man Utd",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "819325f5be98b44e06a17f703dbe9e2150ac0218485d231f02d50ecbc73079a4",
+      "resource_id": "253306"
+    },
+    {
+      "id": "REAL:PL:PLAYER:179268",
+      "name": "Marc Cucurella Saseta",
+      "asset": "assets/media/heads/p239231.png",
+      "source_name": "Marc Cucurella",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "1c9494e029e595a0c5c4b2d5226b0ca40405578df2147331920d9ce3245f6dcb",
+      "resource_id": "239231"
+    },
+    {
+      "id": "REAL:PL:PLAYER:499309",
+      "name": "Marc Guiu Paz",
+      "asset": "assets/media/heads/p278813.png",
+      "source_name": "Marc Guiu",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "30ce69c282bf9d060e995934fd8dc021e44d049c8b25b04d5867ab3cef16ef9f",
+      "resource_id": "278813"
+    },
+    {
+      "id": "REAL:PL:PLAYER:221466",
+      "name": "Marcos Senesi Barón",
+      "asset": "assets/media/heads/p236506.png",
+      "source_name": "Marcos Senesi",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Bournemouth",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "f867ea7fef12dc92ea4e5b672fcba04609e3f6075dd8f7dbe6bdfec88c779693",
+      "resource_id": "236506"
+    },
+    {
+      "id": "REAL:PL:PLAYER:551226",
+      "name": "Mateus Gonçalo Espanha Fernandes",
+      "asset": "assets/media/heads/p270857.png",
+      "source_name": "Mateus Fernandes",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "West Ham",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "af74cdba830acf75cc186e17bddb8db9ac5b676f2b14e7bb1afbf0035da7b1b9",
+      "resource_id": "270857"
+    },
+    {
+      "id": "REAL:PL:PLAYER:430871",
+      "name": "Matheus Santos Carneiro da Cunha",
+      "asset": "assets/media/heads/p240243.png",
+      "source_name": "Matheus Cunha",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Man Utd",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "89d17dd38fef553ba201dab95775efaa06e20d79c863facff6214a2a53818c8f",
+      "resource_id": "240243"
+    },
+    {
+      "id": "REAL:PL:PLAYER:437748",
+      "name": "Mike Trésor Ndayishimiye",
+      "asset": "assets/media/heads/p253150.png",
+      "source_name": "Mike Trésor",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Burnley",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "b381a58dde4c8105a889976377200e3359e3939c59506c1ab23a84252bb256f6",
+      "resource_id": "253150"
+    },
+    {
+      "id": "REAL:PL:PLAYER:195384",
+      "name": "Mikel Merino Zazón",
+      "asset": "assets/media/heads/p225193.png",
+      "source_name": "Mikel Merino",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Arsenal",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "4d7491488bfc62d5a1ed21bb2182101a3ead2caefbc8bf00f71480a4a00ed8d1",
+      "resource_id": "225193"
+    },
+    {
+      "id": "REAL:PL:PLAYER:451340",
+      "name": "Mitoma Kaoru",
+      "asset": "assets/media/heads/p255565.png",
+      "source_name": "Kaoru Mitoma",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Brighton",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "43ecb81988ce6840efc8df00cf9a2539f25cab6cf986f0e5bef9d877f3b9786b",
+      "resource_id": "255565"
+    },
+    {
+      "id": "REAL:PL:PLAYER:486672",
+      "name": "Moisés Caicedo Corozo",
+      "asset": "assets/media/heads/p256079.png",
+      "source_name": "Moisés Caicedo",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "b925d0b7c26cb86b3bf984ae3b21f86d54184ca38a6074f311dfcdee2312fc89",
+      "resource_id": "256079"
+    },
+    {
+      "id": "REAL:PL:PLAYER:575476",
+      "name": "Murillo Costa dos Santos",
+      "asset": "assets/media/heads/p278016.png",
+      "source_name": "Murillo",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Nott'm Forest",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "9d213c1f793020f3e8ad1031de458a7d119891e6cc74012170a9d3ac6d047d3a",
+      "resource_id": "278016"
+    },
+    {
+      "id": "REAL:PL:PLAYER:465694",
+      "name": "Nico González Iglesias",
+      "asset": "assets/media/heads/p255069.png",
+      "source_name": "Nico González",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Man City",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "4418ca47f534f060b70588c40b3736e84cf4b37b5411145e48626175162a3777",
+      "resource_id": "255069"
+    },
+    {
+      "id": "REAL:PL:PLAYER:486385",
+      "name": "Norberto Bercique Gomes Betuncal",
+      "asset": "assets/media/heads/p251892.png",
+      "source_name": "Beto",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Everton",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "9dc3ce86b38c48e146795b70e1e8930b6b9c75410b329ff75df48519f5d65b3c",
+      "resource_id": "251892"
+    },
+    {
+      "id": "REAL:PL:PLAYER:530335",
+      "name": "Pablo Felipe Pereira de Jesus",
+      "asset": "assets/media/heads/p264290.png",
+      "source_name": "Pablo",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "West Ham",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "a79597a56b32bec54d188a4b54c047840686bdb11580b40b37780a23795bb1aa",
+      "resource_id": "264290"
+    },
+    {
+      "id": "REAL:PL:PLAYER:641221",
+      "name": "Pedro Cardoso de Lima",
+      "asset": "assets/media/heads/p73049.png",
+      "source_name": "Pedro Lima",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Wolves",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "82fc5e1174ce747e7d6b7a558f9ebbb1079a8764c7145416f68713c13b4ac0b7",
+      "resource_id": "73049"
+    },
+    {
+      "id": "REAL:PL:PLAYER:247632",
+      "name": "Pedro Lomba Neto",
+      "asset": "assets/media/heads/p238616.png",
+      "source_name": "Pedro Neto",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "f46f0b8240cee27a5d86793816ec0b4fa3b738e4b9bd2189b176688c0d8ce4f1",
+      "resource_id": "238616"
+    },
+    {
+      "id": "REAL:PL:PLAYER:441164",
+      "name": "Pedro Porro Sauceda",
+      "asset": "assets/media/heads/p243576.png",
+      "source_name": "Pedro Porro",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Spurs",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "d9a19eebfffc6a982305ebbe174204d794beffe9d135a550ecb744337100bcbc",
+      "resource_id": "243576"
+    },
+    {
+      "id": "REAL:PL:PLAYER:102057",
+      "name": "Raúl Jiménez Rodríguez",
+      "asset": "assets/media/heads/p204838.png",
+      "source_name": "Raúl Jiménez",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Fulham",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "c76ac82e15b3bd9dae702be5d9084b31ae34f3f086f43b8090168a6f1c93e61b",
+      "resource_id": "204838"
+    },
+    {
+      "id": "REAL:PL:PLAYER:499604",
+      "name": "Rayan Vitor Simplício Rocha",
+      "asset": "assets/media/heads/p83494.png",
+      "source_name": "Rayan",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Bournemouth",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "7a616973c356e57f0abb03fb9a2e738a6026e2ebc5abba7d895009f2d695c7c9",
+      "resource_id": "83494"
+    },
+    {
+      "id": "REAL:PL:PLAYER:212319",
+      "name": "Richarlison de Andrade",
+      "asset": "assets/media/heads/p231943.png",
+      "source_name": "Richarlison",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Spurs",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "1a409d86f4c8f13ce07ca31652a4bd5222792a7eb5a89f65eb58ede7ae8fdab5",
+      "resource_id": "231943"
+    },
+    {
+      "id": "REAL:PL:PLAYER:215059",
+      "name": "Robert Lynch Sánchez",
+      "asset": "assets/media/heads/p228789.png",
+      "source_name": "Robert Sánchez",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Chelsea",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "90b66812390598018de15736d9cff4ab8b6a48146163e663e24cd2e6e0e86f81",
+      "resource_id": "228789"
+    },
+    {
+      "id": "REAL:PL:PLAYER:220566",
+      "name": "Rodrigo 'Rodri' Hernandez Cascante",
+      "asset": "assets/media/heads/p231866.png",
+      "source_name": "Rodri",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Man City",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "c523a924ec8f84305a2bf3aaa1afc142924bf34d76ba67992f83639b4867fb4c",
+      "resource_id": "231866"
+    },
+    {
+      "id": "REAL:PL:PLAYER:483081",
+      "name": "Rodrigo Martins Gomes",
+      "asset": "assets/media/heads/p259170.png",
+      "source_name": "Rodrigo Gomes",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Wolves",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "6238c970ea2bce43d9212914dbc73920fb2ee5a36756a1b5499d4a81b6868b52",
+      "resource_id": "259170"
+    },
+    {
+      "id": "REAL:PL:PLAYER:244042",
+      "name": "Rodrigo Muniz Carvalho",
+      "asset": "assets/media/heads/p264337.png",
+      "source_name": "Rodrigo Muniz",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Fulham",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "678d77cf4691704d383a691f0d160201d65c863111c421a13474d19ea473f476",
+      "resource_id": "264337"
+    },
+    {
+      "id": "REAL:PL:PLAYER:171314",
+      "name": "Rúben dos Santos Gato Alves Dias",
+      "asset": "assets/media/heads/p239818.png",
+      "source_name": "Rúben Dias",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Man City",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "d122f0787f486b7c8c559a62285a8394ba6b9f6e5d8e9f02ca1df0fb8f5c8a6c",
+      "resource_id": "239818"
+    },
+    {
+      "id": "REAL:PL:PLAYER:231480",
+      "name": "Santiago Ignacio Bueno",
+      "asset": "assets/media/heads/p237658.png",
+      "source_name": "Santiago Bueno",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Wolves",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "435c125ffde57545bf1a1d2a39cfd9a40ec707477f1d2b79481bd66b7a2d1ed8",
+      "resource_id": "237658"
+    },
+    {
+      "id": "REAL:PL:PLAYER:510281",
+      "name": "Sávio Moreira de Oliveira",
+      "asset": "assets/media/heads/p270409.png",
+      "source_name": "Savinho",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Man City",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "5fd197a837d6408edb20315b2961e6bc60755ea0f8f574613c21dfe5c837e141",
+      "resource_id": "270409"
+    },
+    {
+      "id": "REAL:PL:PLAYER:535928",
+      "name": "Stefan Bajčetić Maquieira",
+      "asset": "assets/media/heads/p271975.png",
+      "source_name": "Stefan Bajcetic",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Liverpool",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "c11096f54766a01412666d569fafd1ef0c234df4824edc2aa21ed36d36b36c5b",
+      "resource_id": "271975"
+    },
+    {
+      "id": "REAL:PL:PLAYER:88248",
+      "name": "Stefan Ortega Moreno",
+      "asset": "assets/media/heads/p200159.png",
+      "source_name": "Stefan Ortega",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Nott'm Forest",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "7f6441de138761e945093be20ecb6f4efc407fca3aeb1491714c812f874c6c43",
+      "resource_id": "200159"
+    },
+    {
+      "id": "REAL:PL:PLAYER:248056",
+      "name": "Tanaka Ao",
+      "asset": "assets/media/heads/p236764.png",
+      "source_name": "Ao Tanaka",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Leeds",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "31298cf579b596bde5b7ba5e35aa6e424c2b2d727219a87846e0bc2b6a8de64b",
+      "resource_id": "236764"
+    },
+    {
+      "id": "REAL:PL:PLAYER:488024",
+      "name": "Yéremy Pino Santos",
+      "asset": "assets/media/heads/p259377.png",
+      "source_name": "Yeremy Pino",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Crystal Palace",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "9c044f84fc50a1fe0a9923a67441eba34f8c0f5db0e088d50a8f1d3a64dd674d",
+      "resource_id": "259377"
+    },
+    {
+      "id": "REAL:PL:PLAYER:501837",
+      "name": "Yerson Mosquera Valdelamar",
+      "asset": "assets/media/heads/p256666.png",
+      "source_name": "Yerson Mosquera",
+      "identity_check": "alias_review_required",
+      "decode": "ok",
+      "team": "Wolves",
+      "format": "PNG",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "a4203dc1bbfb931269783f58ade9e3d5d4815a87354b9aad75238a06f0b798b8",
+      "resource_id": "256666"
+    }
+  ],
+  "sheets": [
+    "existing-contact-01.jpg",
+    "existing-contact-02.jpg",
+    "existing-contact-03.jpg",
+    "existing-contact-04.jpg",
+    "existing-contact-05.jpg",
+    "existing-contact-06.jpg",
+    "existing-contact-07.jpg",
+    "existing-contact-08.jpg",
+    "existing-contact-09.jpg",
+    "existing-contact-10.jpg",
+    "existing-contact-11.jpg",
+    "existing-contact-12.jpg",
+    "existing-contact-13.jpg",
+    "existing-contact-14.jpg",
+    "existing-contact-15.jpg",
+    "existing-contact-16.jpg"
+  ],
+  "visual_review": {
+    "reviewer": "root",
+    "date": "2026-10-09",
+    "real_contact_sheets_viewed": 16,
+    "real_images_screened": 762,
+    "additional_game_images_screened": 15,
+    "obvious_wrong_person_or_broken_image": 0,
+    "method": "All contact sheets viewed, decode and stable source IDs audited; alias identity evidence separately tracked, visual screening alone is not formal identity confirmation"
+  }
+}

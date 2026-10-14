@@ -1,0 +1,262 @@
+- generic "Accessibility Menu":
+  - button "Accessibility Menu"
+- region "We value your privacy":
+  - heading "We value your privacy" [level=2]
+  - paragraph:
+    - text: We and
+    - button "our 1034 partners"
+    - text: use cookies and other tracking technologies to improve your experience on our website. We may store and/or access information on a device and process personal data, such as your IP address and browsing data, for personalised advertising and content, advertising and content measurement, audience research and services development. Additionally, we may utilize precise geolocation data and identification through device scanning.
+  - paragraph: Please note that your choices will apply only to this website. Once you give consent, a floating button will appear at the bottom of your screen, allowing you to change or withdraw your consent at any time. We respect your choices and are committed to providing you with a transparent and secure browsing experience.
+  - button "Customise"
+  - button "Reject All"
+  - button "Accept All"
+  - text: Powered by
+  - link "Visit CookieYes website":
+    - /url: https://www.cookieyes.com/product/cookie-consent/?ref=cypbcyb&utm_source=cookie-banner&utm_medium=fl-branding
+- banner:
+  - link "Everton FC Logo":
+    - /url: /
+    - img "Everton FC Logo"
+  - navigation:
+    - tab "CLUB SITE":
+      - paragraph: CLUB SITE
+    - tab "Tickets":
+      - paragraph: Tickets
+    - tab "Premium":
+      - paragraph: Premium
+    - tab "Stadium":
+      - paragraph: Stadium
+    - tab "EITC":
+      - paragraph: EITC
+    - tab "Store":
+      - paragraph: Store
+  - generic "Log In":
+    - button "Log in":
+      - tab:
+      - generic: Log in
+  - navigation:
+    - link "News":
+      - /url: /news
+      - generic: News
+    - link "Matches":
+      - /url: /matches
+      - generic: Matches
+    - link "Teams":
+      - /url: /teams
+      - generic: Teams
+    - link "Fans":
+      - /url: /fans
+      - generic: Fans
+    - link "Videos":
+      - /url: /videos
+      - generic: Videos
+    - link "Women":
+      - /url: /women
+      - generic: Women
+  - link "CMC":
+    - /url: https://www.cmcmarkets.com/en-gb
+    - img "CMC"
+  - generic "Search":
+    - tab:
+  - generic "Burger Menu":
+    - tab:
+- main:
+  - img "Olayiwola Signs First Professional Contract"
+  - heading "Olayiwola Signs First Professional Contract" [level=1]
+  - paragraph: Academy
+  - paragraph: 14 January 26
+  - paragraph: By Everton
+  - paragraph: Share
+  - link:
+    - /url: https://facebook.com/sharer.php?display=popup&u=https%3A%2F%2Fwww.evertonfc.com%2Fnews%2F2026%2Fjanuary%2F14%2Folayiwola-signs-first-professional-contract%2F
+    - tab:
+  - link:
+    - /url: https://twitter.com/intent/tweet?text=Olayiwola%20Signs%20First%20Professional%20Contract&url=https%3A%2F%2Fwww.evertonfc.com%2Fnews%2F2026%2Fjanuary%2F14%2Folayiwola-signs-first-professional-contract%2F
+    - tab:
+  - link:
+    - /url: mailto:?body=%0D%0A%0D%0A%0D%0AEverton FC%20%20-%20%20Olayiwola Signs First Professional Contract%0D%0A%0D%0Ahttps%3A%2F%2Fwww.evertonfc.com%2Fnews%2F2026%2Fjanuary%2F14%2Folayiwola-signs-first-professional-contract%2F
+    - tab:
+  - tab:
+  - tab:
+  - paragraph: Everton Academy midfielder Malik Olayiwola has signed his first professional contract with the Club, penning a deal until June 2028.
+  - paragraph:
+    - text: The teenager – who turned 17 last week – is enjoying his 12
+    - emphasis: th
+    - text: year with the Toffees, joining as a first-year scholar in the summer of 2025.
+  - paragraph:
+    - text: Just two days after his 17
+    - emphasis: th
+    - text: birthday, Olayiwola was named in a senior matchday squad for the first time at the weekend for Everton’s FA Cup third-round tie against Sunderland at Hill Dickinson Stadium.
+  - paragraph:
+    - text: Reacting to signing a first professional deal, he told
+    - strong: evertonfc.com
+    - text: ": “I’m very proud because I’ve worked a long time for this."
+  - paragraph: “This season’s been good because I’ve gone from the Under-18s to Under-21s and then on to the bench with the first team so quickly. It all happened so fast – I was just excited.”
+  - paragraph: "Describing the experience of being with David Moyes’ squad on Saturday, Olayiwola said: “That was surreal. Being around so many people you watch on TV, warming up and being in the same environment as them was crazy."
+  - button:
+    - tab:
+  - button:
+    - tab:
+  - region:
+    - group "1 of 4":
+  - paragraph: “I take a lot of confidence knowing I was called up to be with them, so I’ve gone into this week – with my own age group – to perform.”
+  - paragraph: The highly-rated Olayiwola – capped with England youth teams at Under-15, Under-16 and Under-17 level – continues to impress with Everton's Academy teams at Finch Farm.
+  - paragraph: For the Blues' Under-18s, the central midfielder has recorded four goals and three assists across eight league outings.
+  - blockquote:
+    - paragraph:
+      - text: "Thursday 8 January: Celebrates 17th birthday 🎂"
+      - text: "Saturday 10 January: Receives call-up for FA Cup squad 🔵"
+      - text: "Wednesday 14 January: Signs first pro deal ✍️"
+      - text: What a week it’s been for Malik Olayiwola! 👏
+      - link "pic.twitter.com/yBxFcHWFVF":
+        - /url: https://t.co/yBxFcHWFVF
+    - text: — Everton Academy (@EvertonAcademy)
+    - link "January 14, 2026":
+      - /url: https://twitter.com/EvertonAcademy/status/2011440666513928300?ref_src=twsrc%5Etfw
+  - paragraph: Olayiwola made his Under-21s debut in December, coming off the bench to score in a 3-2 victory over PSV Eindhoven in the Premier League International Cup.
+  - paragraph: A regular with the Under-18s last season, his debut arrived in the 2023/24 term when he was just 15 years old.
+  - paragraph: "Those experiences playing in the older age groups have helped his game, explained Olayiwola, who added: “I got used to the game speed which made me more comfortable on the ball, so I found it easier to express myself.”"
+  - paragraph: Looking ahead, the teenager is targeting more opportunities to showcase his abilities.
+  - paragraph: "He added: “I want to keep developing as a player, but also try to get some minutes with the first team, as well as keep putting in good performances for the Under-21s.”"
+  - generic "RELATED NEWS":
+    - heading "RELATED NEWS" [level=2]
+    - region:
+      - group "1 of 12":
+        - 'link "Highlights: Wolves U18s 0-4 Everton U18s Highlights: Wolves U18s 0-4 Everton U18s Academy | 14 September 26"':
+          - /url: /news/2026/september/14/Highlights--Wolves-U18s-0-4-Everton-U18s/
+          - 'img "Highlights: Wolves U18s 0-4 Everton U18s"'
+          - 'heading "Highlights: Wolves U18s 0-4 Everton U18s" [level=3]'
+          - paragraph: Academy |
+          - generic: 14 September 26
+      - group "2 of 12":
+        - link "Nsangou Nets Stunning Brace In Dominant U18 Victory Nsangou Nets Stunning Brace In Dominant U18 Victory Academy | 12 September 26":
+          - /url: /news/2026/september/12/nsangou-nets-stunning-brace-in-dominant-u18-victory/
+          - img "Nsangou Nets Stunning Brace In Dominant U18 Victory"
+          - heading "Nsangou Nets Stunning Brace In Dominant U18 Victory" [level=3]
+          - paragraph: Academy |
+          - generic: 12 September 26
+      - group "3 of 12":
+        - link "Midfielder Barratt Signs First Professional Everton Contract Midfielder Barratt Signs First Professional Everton Contract Academy | 9 September 26":
+          - /url: /news/2026/september/09/midfielder-barratt-signs-first-professional-everton-contract/
+          - img "Midfielder Barratt Signs First Professional Everton Contract"
+          - heading "Midfielder Barratt Signs First Professional Everton Contract" [level=3]
+          - paragraph: Academy |
+          - generic: 9 September 26
+      - link:
+        - /url: /news/2026/september/06/Young-Blues-Narrowly-Beaten-At-Blackburn/
+        - heading [level=3]: Young Blues Narrowly Beaten At Blackburn
+        - paragraph: Academy |
+        - generic: 6 September 26
+      - link:
+        - /url: /news/2026/august/29/under-18s-defeated-by-manchester-united/
+        - heading [level=3]: Under-18s Defeated By Manchester United
+        - paragraph: Academy |
+        - generic: 29 August 26
+      - link:
+        - /url: /news/2026/august/27/highlights--reading-u18s-0-5-everton-u18s/
+        - heading [level=3]: "Highlights: Reading U18s 0-5 Everton U18s"
+        - paragraph: Academy |
+        - generic: 28 August 26
+      - link:
+        - /url: /news/2026/august/26/under-18s-keep-first-clean-sheet-in-dominant-5-0-win-at-reading/
+        - heading [level=3]: Nsangou Hits Hat-Trick In Dominant Under-18s Win
+        - paragraph: Academy |
+        - generic: 27 August 26
+      - link:
+        - /url: /news/2026/august/17/Highlights--Everton-U18s-6-1-Leeds-U18s/
+        - heading [level=3]: "Highlights: Everton U18s 6-1 Leeds U18s"
+        - paragraph: Academy |
+        - generic: 17 August 26
+      - link:
+        - /url: /news/2026/august/14/midfielder-matos-signs-everton-pro-deal/
+        - heading [level=3]: Midfielder Matos Signs Everton Pro Deal
+        - paragraph: Academy |
+        - generic: 14 August 26
+      - link:
+        - /url: /news/2026/july/17/-i-ve-got-no-regrets--i-gave-everything-when-i-was-at-everton-/
+        - heading [level=3]: "'I’ve Got No Regrets, I Gave Everything When I Was At Everton'"
+        - paragraph: Academy |
+        - generic: 17 July 26
+      - link:
+        - /url: /news/2026/july/15/meet-our-2026-27-academy-scholars/
+        - heading [level=3]: Meet Our 2026/27 Academy Scholars
+        - paragraph: Academy |
+        - generic: 15 July 26
+      - link:
+        - /url: /news/2026/july/10/academy-update--new-look-coaching-teams/
+        - heading [level=3]: "Academy Update: New-Look Coaching Teams"
+        - paragraph: Academy |
+        - generic: 10 July 26
+  - link:
+    - /url: http://hilldickinsonstadium.com/tours/gift-vouchers
+- link:
+  - /url: https://www.cmcmarkets.com/en-gb
+- link:
+  - /url: https://www.hilldickinson.com/
+- link:
+  - /url: https://castore.com/?msclkid=0588010013d2130398726769a77f0666&utm_source=bing&utm_medium=cpc&utm_campaign=UK%20%7C%20Search%20%7C%20Own%20Brand%20%7C%20Exact&utm_term=castore&utm_content=Castore%20All
+- link:
+  - /url: https://evertondirect.evertonfc.com/stores/everton/en
+- link:
+  - /url: https://www.christopherward.com/home?utm_source=Everton&utm_medium=web&utm_campaign=I_Everton_timing_partner
+- link:
+  - /url: https://www.perfectdraft.com/en-gb/budweiser
+- link:
+  - /url: https://www.seatunique.com/sport-tickets/football/everton-fc-tickets
+- link:
+  - /url: https://www.aramark.com/home
+- link:
+  - /url: https://www.pepsi.co.uk/
+- link:
+  - /url: https://www.ticketmastersport.com/
+- link:
+  - /url: https://www.fantokens.com/trade/everton-fc-fan-token
+- link:
+  - /url: https://nemiroff.vodka/en-uk/
+- link:
+  - /url: https://www.redbull.com/
+- link:
+  - /url: https://www.davanti-tyres.com/
+- link:
+  - /url: https://www.strauss.com?utm_source=web&utm_medium=extern&utm_campaign=Everton
+- link:
+  - /url: https://www.corpay.com/cross-border
+- link:
+  - /url: https://www.sportsbreaks.com/football/premier-league/everton?utm_source=Everton&utm_medium=Referral&utm_campaign=Everton_mainNav_2627
+- link:
+  - /url: https://www.hpe.com/uk/en/home.html
+- link:
+  - /url: https://uk.ocs.com/about-ocs
+- link:
+  - /url: https://www.ggmgastro.com/
+- link:
+  - /url: https://heinztohome.co.uk/?_gl=1*cwetkx*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMIra3r-eypkwMVnYBQBh2zvg8wEAAYASAAEgJsGfD_BwE&gbraid=0AAAAAqPxMthla_yu6Ma1vbxdKN2ZN0QHh
+- link "everton":
+  - /url: https://www.facebook.com/everton
+- link "everton":
+  - /url: https://www.instagram.com/everton
+- link "everton":
+  - /url: https://x.com/everton
+- link "everton":
+  - /url: https://www.youtube.com/@Everton
+- link "everton":
+  - /url: https://www.tiktok.com/@everton
+- link "everton":
+  - /url: https://www.threads.net/@everton
+- link "everton-football-club":
+  - /url: https://uk.linkedin.com/company/everton-football-club
+- link "Accessibility":
+  - /url: /content/accessibility
+- link "Contact Us":
+  - /url: /club/contact-us
+- link "Privacy":
+  - /url: /privacy-portal
+- link "MSA Statement":
+  - /url: /content/msa-statement
+- link "Terms And Conditions":
+  - /url: /content/terms-and-conditions
+- paragraph: © Copyright 1878 - 2026 Everton Football Club
+- link "Premium Experiences with Seat Unique":
+  - /url: https://www.seatunique.com/sport-tickets/football/everton-fc-tickets?utm_source=solus&utm_medium=pop-up&utm_campaign=20261006_sport_football_Everton--RV--ADHC--EFC
+  - img "Premium Experiences with Seat Unique"
+- tab:

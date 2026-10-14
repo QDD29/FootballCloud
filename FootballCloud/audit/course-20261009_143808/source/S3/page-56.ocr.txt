@@ -1,0 +1,17 @@
+课 程 内 容 安 排 （ 3 ）
+丸 1 彳 上 /
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+· saas 技 术 与 方 法 ： saas Porta 丨 技 术 ， saas 服 务 器 基 本 概 念 和 知 识 ， IIS/TOMCAT/JBOSS 等 服 务
+暑 工 亻 乍 原 王 里 ， Header 、 Footer 、 Service PortifoIio 、 Service NavBar 、 Service Workplace 、
+...GUls 实 现 方 法 ， HTML/CSS/Javascript/JSP/Servlet 等 编 程 的 技 能 与 方 法 ， saas GUls 工 作 原
+理 与 编 程 方 法 ， saas 层 № Tier 、 MVC 设 计 及 设 施 。
+· paas 技 术 及 方 法 ： paas 中 间 件 服 务 器 (IIS/TOMCAT/JBOSS 等 ） 概 念 、 技 术 与 方 法 ， web 中
+间 件 容 器 ， J2EE/.Net Framework 中 间 件 容 器 服 务 作 为 paas 方 法 ， Paas 开 发 环 境 与 平 台 （
+MyEclipse/Visual Studi0) ， PaaS 设 计 模 式 (MAVEN 、 ANT 、 」 2EE 模 式 、 .Net Framework 模 式
+） ， Paas 工 场 ， Paas 组 装 线 ℃ c 方 法 ， paas 数 据 库 资 源 池 及 配 置 。
+· 云 服 务 工 程 应 用 项 目 案 例 研 宄 ： 云 计 算 环 境 (saas 、 Paas 、 laas) 、 基 于 SOA 体 系 结 构 及
+设 计 方 法 、 绩 效 / 技 术 / 业 务 / 服 务 组 件 / 数 据 参 考 模 型 与 结 构 规 范 、 客 户 层 体 系 结 构 与 设 计
+、 saas p 。 rta 丨 表 示 层 体 系 结 构 与 设 计 、 paas 层 体 系 结 构 与 设 计 、 资 源 访 问 层 体 系 结 构 与 设

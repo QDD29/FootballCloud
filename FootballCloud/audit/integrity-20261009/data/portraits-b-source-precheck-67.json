@@ -1,0 +1,164 @@
+{
+  "observedUtc": "2026-10-09T05:37:41.202283+00:00",
+  "manifestSha256": "f035ec26a3c0be9b4b75ce31b1cb34eb8fda10168cfc572b97105fc2b2b696ce",
+  "count": 3,
+  "items": [
+    {
+      "index": 1,
+      "system_id": "REAL:PL:PLAYER:574398",
+      "name": "Franco Umeh-Chibueze",
+      "profileUrl": "https://www.cpfc.co.uk/news/announcement/franco-umeh-departs-palace-for-portsmouth/",
+      "imageUrl": "https://media-cdn.cortextech.io/665343fb-81d1-4b96-b7d7-388f959a7aa5.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p574398-6839c9fe95.jpg",
+      "actualSha256": "6839c9fe955e2d38e9722ce78de21d64af4de1500911b977714c4648ed76c7a6",
+      "manifestSha256": "6839c9fe955e2d38e9722ce78de21d64af4de1500911b977714c4648ed76c7a6",
+      "hashMatches": true,
+      "rawSize": [
+        4860,
+        3220
+      ],
+      "manifestSize": [
+        4860,
+        3220
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-67-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\574398-club.html",
+          "sha256": "787451667aa87ce9b3f79b81f8568063e5c2d7c20367cf5358de8731bb8dbc38",
+          "title": "Who is Franco Umeh? The Academy forward on the bench against Everton",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Franco",
+            "Umeh",
+            "Chibueze"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\574398-pl.html",
+          "sha256": "f24b1709414ef9dfaac5ee44c24f0d0d68f7c0b3e5ef36b4eff7a9cec2bd9c53",
+          "title": "Franco Umeh-Chibueze Portsmouth Forward, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Franco",
+            "Umeh",
+            "Chibueze"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "system_id": "REAL:PL:PLAYER:589117",
+      "name": "Murray Campbell",
+      "profileUrl": "https://www.burnleyfootballclub.com/media-article/campbell-on-scotland-duty-and-life-in-burnley",
+      "imageUrl": "https://contentful-assets.yinzcam.com/images/pxdskn6sumdq/1mgbq6TkUEMs1bNnVWPyqx/ebc8e793dd4dbb4ab85a60e4160fac3a/abca3333-e34d-4652-82b2-9fb83ec09620.jpg",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p589117-352f3b588c.jpg",
+      "actualSha256": "352f3b588c6cfbf71bf86b88741434661ce8a2eb5bec648935d45fcb5c5620c5",
+      "manifestSha256": "352f3b588c6cfbf71bf86b88741434661ce8a2eb5bec648935d45fcb5c5620c5",
+      "hashMatches": true,
+      "rawSize": [
+        1280,
+        720
+      ],
+      "manifestSize": [
+        1280,
+        720
+      ],
+      "exifOrientation": 1,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-67-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589117-club.html",
+          "sha256": "6e1130387f5b212640de0c2778ebed4d8c3134e01c97d5d4282a4a6ff7312986",
+          "title": "Warrington Rylands sign young Burnley defender",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Murray",
+            "Campbell"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589117-pl.html",
+          "sha256": "5e4400e2589f79ba2e1eea1882df527a1ab339aba4b9b37bce9867cc93a76ae4",
+          "title": "Murray Campbell Burnley U21 Defender, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Murray",
+            "Campbell"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\589117-public.html",
+          "sha256": "042479437eb3d596bb25999781b68fc2702e3651f1d0b1968c8bb3b2c0e94dc6",
+          "title": "Murray Campbell",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "t=\"720\" width=\"1280\" src=\"https://contentful-assets.yinzcam.com/images/pxdskn6sumdq/1mgbq6TkUEMs1bNnVWPyqx/ebc8e793dd4dbb4ab85a60e4160fac3a/abca3333-e34d-4652-82b2-9fb83ec09620.jpg?clxf=t_general_medium\" data-real-src=\"https://contentful-assets.yinzcam.com/images/pxdskn6sumdq/1mgbq6TkUEMs1bNnVWPyqx/ebc8e793dd4dbb4ab85a60e4160fac3a/abca3333-e34d-4652-82b2-9fb",
+            "al_medium\" data-real-src=\"https://contentful-assets.yinzcam.com/images/pxdskn6sumdq/1mgbq6TkUEMs1bNnVWPyqx/ebc8e793dd4dbb4ab85a60e4160fac3a/abca3333-e34d-4652-82b2-9fb83ec09620.jpg?clxf=t_general_medium\" loading=\"lazy\" fetchpriority=\"auto\" draggable=\"false\" class=\"svelte-82tchi display-block-enabled fill-height-enabled fill-width-enabled object-fit-enabled\" "
+          ],
+          "nameTokensFound": [
+            "Murray",
+            "Campbell"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "system_id": "REAL:PL:PLAYER:678552",
+      "name": "Malcom DaCosta",
+      "profileUrl": "https://www.eluniverso.com/deportes/futbol/quien-es-malcom-dacosta-la-joya-del-bournemouth-que-sorprendio-en-la-convocatoria-de-ecuador-nota/",
+      "imageUrl": "https://www.eluniverso.com/resizer/v2/3XZGUE5E7NAVHMMIKBL7SGWTVA.png?auth=1e709834135648cc1cd919d4977b275e93528c394156984608aaebaa6fa9e439&width=640&height=515&quality=75&smart=true",
+      "originalPath": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p678552-f304f24890.jpg",
+      "actualSha256": "f304f24890175134505c04a27bbf18b50e1440dc5f55ae9b7c9ce5a514be4ef9",
+      "manifestSha256": "f304f24890175134505c04a27bbf18b50e1440dc5f55ae9b7c9ce5a514be4ef9",
+      "hashMatches": true,
+      "rawSize": [
+        640,
+        515
+      ],
+      "manifestSize": [
+        640,
+        515
+      ],
+      "exifOrientation": null,
+      "mode": "RGB",
+      "contactSheet": "portraits-b-cross-contact-new-67-1.jpg",
+      "localPages": [
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\678552-pl.html",
+          "sha256": "e2e1e1b82296ab4b5dff9b2e75d43dfce0440a2b9ab0dfdc0473f15ec05a7e3e",
+          "title": "Malcom DaCosta Bournemouth U21 Midfielder, Profile & Stats | Premier League",
+          "imageAssetFound": false,
+          "imageContexts": [],
+          "nameTokensFound": [
+            "Malcom",
+            "DaCosta"
+          ]
+        },
+        {
+          "path": "audit\\integrity-20261009\\portraits_b\\678552-wave14-0.html",
+          "sha256": "ad6dc5c83d23d3eb6dc814102436ddbf4c44dd039db626b0d3ef65bb3462619c",
+          "title": "¿Quién es Malcom Dacosta? La joya del Bournemouth que sorprendió en la convocatoria de Ecuador | Fútbol | Deportes | El Universo",
+          "imageAssetFound": true,
+          "imageContexts": [
+            "b inglés tras ser elegido como el mejor jugador de la academia.\"/><meta name=\"twitter:image\" content=\"https://www.eluniverso.com/resizer/v2/3XZGUE5E7NAVHMMIKBL7SGWTVA.png?auth=1e709834135648cc1cd919d4977b275e93528c394156984608aaebaa6fa9e439&width=640&height=515&quality=75&smart=true\"/><meta property=\"twitter:card\" content=\"summary_large_image\"/><me",
+            "ub inglés tras ser elegido como el mejor jugador de la academia.\"/><meta property=\"og:image\" content=\"https://www.eluniverso.com/resizer/v2/3XZGUE5E7NAVHMMIKBL7SGWTVA.png?auth=1e709834135648cc1cd919d4977b275e93528c394156984608aaebaa6fa9e439&width=640&height=515&quality=75&smart=true\"/><meta property=\"og:image:secure_url\" content=\"https://www.eluniv"
+          ],
+          "nameTokensFound": [
+            "Malcom",
+            "DaCosta"
+          ]
+        }
+      ]
+    }
+  ]
+}

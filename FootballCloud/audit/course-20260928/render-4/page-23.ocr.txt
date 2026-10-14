@@ -1,0 +1,79 @@
+技 术 体 系 架 构
+Technical Architecture
+。 技 术 参 考 架 构 核 心 服 务 域 ：
+Servlce ACCesS and DeIivery
+学
+务 访 1 和 交 付
+intraoet
+EXti
+用 户 认 证
+点 录
+务 管
+Service Transport
+就 00r ， 5 “ 巫 ～ 0
+Hardware 2 lnfrastructure
+000 匚 00 ， 0n0n9
+Oata Management
+lnterfa ce
+协 作 及 时 巛 平 台
+服 务 平 台
+* 灬
+平 台 盈 、 7 鴿 02EE 》
+平 台 务 《 ． ET ，
+全 体 率
+融 1 ， 莶 名
+， 支 安 到 务
+衲 息 吨 唁 以 t
+第 少 彳 上 计 算 机 字 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNIVERSITY OF TECHNOLOGY
+* 图 片 引 自 互 联 网
+骁 传
+能 开 1 小 喧
+还 眢
+、 还 胥 瞠
+Access
+， r 过 0 生 POA
+CO 》 ab 虻 n / C《@nmur`0該地，苤
+SuPPOIt Platforms
+00 0 ． nt
+Softe••re Ervineering
+Security
+lntegration
+En 斷 ； ' ' A 阵 《 aton 歹 0 《 00
+Celivery
+E 040 《
+Service Requirements
+L 40 、 ComV 《 ～
+粼 慮 、 nt 為 ： 0t0 ， / 3 忡 产 00n 地 n
+Service PIatform and ln frastructure
+Oelivery Servers
+禹 p 的 0 吓 过 《 过 0v00
+Oatat ， ase ， Storage
+00 恤 上 嘲 00
+C omponent Framework
+Presentation lnterface Logic
+b 暇 务 0
+脚 ． 用 暇 务 器
+务 ． 平 台 与 尽 砒 设
+务 c
+嵌 入 鼎 、 禾 设 备
+外 设 备
+一 ^ · LAN
+： 议 投
+诅 iA 讠
+系 胥 呷
+平 台 鞭 、 7
+平 台 儐
+等 焯 P2P 》
+c00 到 00n0
+Oata lnterchange
+Service lntertace and 《 ntegration
+lnteroperability
+0 副 0 阝 心 0 Vø ． dato 邝
+00 ， tr• ， 0rm0000
+猶 息 一 ETL EiI
+& 泌 數 ． ： EAI B20i
+对 象 i 中 介
+、 暇 鴿 以 飞
+· 务 槿 啶 义 ．

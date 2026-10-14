@@ -1,0 +1,362 @@
+[
+  {
+    "page": 1,
+    "text": "               2026-2027学年第一学期（Fall 2026）\n         《云服务工程》课程概要与安排\n         Cloud Service Engineering: Overview\n\n                               林绍福\n                          2026年9月10日\n\n\n\n\n\nSchool of Software Engineering (BJUT-SSE)           云服务工程（Cloud Service Engineering）",
+    "characters": 273
+  },
+  {
+    "page": 2,
+    "text": " 请扫码入群\n\n\n\np《云服务工程》课程群二维码\np请把昵称设置为：实名+学号",
+    "characters": 39
+  },
+  {
+    "page": 3,
+    "text": "  致注目礼\n\n\n\n         n 张洪午  n 闫贺翔  n张励涛   n钱雨童  n 邓本然   n 李翰霖\n         n 王赫   n 杨羲和  n阎思宇   n王子晞  n 赵俊博   n 李佳骏\n         n 马茹玥  n 胡伯忞  n吴雨泽   n许世达  n 蒋含瑞   n 王常奎\n         n 杨喻凯  n 霍泓予  n魏汝青   n弓泽冉  n 李袁隆煜  n 赵达济\n         n 李卓霖  n 李子墨  n胡梦飞   n高子欣  n 芦宇轩   n 赵墨涵\n         n 边聿恒  n 马睿泽  n田鹏    n孙凌云  n 王琪    n 刘睿涵\n•后续课程时间  n 王思博  n 文浩人  n丁梓涵   n周璐   n 刘赫石   n 沈博\n ü考勤签到   n 韦祥毅  n 吴方雨  n袁泽熙   n王朝阳  n 王子彤   n 陈逸峰\n ü抽查 + 问候n 杨皓宇  n 龚德庆  n陈睿    n刘星语  n 张童竣   n 郭泽同\n ü随机点名 +\n  互动交流   n 白恩驰  n 孙博   n宋佳琳   n王润石  n 赵宇晨   n 王丽娜\n                                            n 韩昊然",
+    "characters": 569
+  },
+  {
+    "page": 4,
+    "text": "互动交流\n\nØ 你了解云服务/云计算吗？\n\n  n  选了这门课才知道有“云服务/云计算”这个说法                       人\n\n  n  之前从媒体、网络等渠道知道有“云服务/云计算”这个说法，但\n     具体不了解                                                                                                人\n  n  阅读过有关“云服务/云计算”的新闻信息或相关文章              人\n\n  n  使用和体验过“云服务/云计算”的具体应用和服务                   人\n\n  n  参加过有关“云服务/云计算”的会议、活动、课题等              人\n\nØ 你用1-2句话描述一下云计算、云服务？",
+    "characters": 383
+  },
+  {
+    "page": 5,
+    "text": "互动交流\n\nØ 你在学习中了解和使用AI大语言模型吗？\n\n  n 知道大语言模型这个词                                                                         人\n\n  n 具体学习和了解过“大语言模型”的概念和相关知识               人\n\n  n 具体了解和使用过国内外的大语言模型                                          人\n     Ø 具体是哪个/些大语言模型？\n  n 了解到大语言模型能否自动生成软件程序代码等功能               人\n\n  n 参加过有关大语言模型及应用的会议、活动、开发等               人\n\n  n 使用和体验过大语言模型和Agent的，用于做什么？ 有没有用于编程？\n\nØ 你用1-2句话描述一下对大语言模型的认识和应用体验？",
+    "characters": 410
+  },
+  {
+    "page": 6,
+    "text": "    软件开发知识和技能\n\nØ  先修课程                                                            Ø   熟悉/用过的浏览器端开发\n   n   高级语言程序设计                      人，其中：                             n   HTML/XHTML/HTML5            人\n       Java     人，C     人，C++     人，Python     人                       n   CSS/CSS3/ Bootstrap              人\n    n   面向对象程序设计(C++)             人\n    n  软件设计与体系结构                  人                                    n   XML/JSON                                 人\n   n   Web 中间件技术                           人                           n   JavaScript/ jQuery/E4X          人\nØ   熟悉/用过的软件开发环境与工具                                                    n   HTML/XML DOM                     人\n    n  PowerBuilder          人        n  JDK                       人   n   AJAX                                           人\n   n   Visual Studio           人      n  MyEclipse           人         n   DHTML                                       人\n                                                                       n   Java Applet                                人\n   n   其他________________          人\nØ  熟悉/用过的中间件                                                       Ø   熟悉/用过的服务器端开发\n   n   TomCat                      人 n   IIS                         人 n   ASP/VBScript                            人\n   n   WildFly/JBOSS          人      n   WebLogic等       人             n   Java Servlet/Bean                    人\nØ  熟悉/用过的数据库                                                           n   PHP                                             人\n   n   SQL Server                人   n   MySQL                 人       n   SQL                                             人\n   n   ORACLE                     人  n   其他_____          人            n   ADO                                            人",
+    "characters": 1779
+  },
+  {
+    "page": 7,
+    "text": "一  课程核心价值\n\n二  课程核心内容描述\n\n三  教学设计和规划\n\n四  课程内容概览\n\n五  课程单元内容组织",
+    "characters": 58
+  },
+  {
+    "page": 8,
+    "text": "•云服务工程(Cloud Service Engineering)，本课程是面向新一代信息技术的软件工程理论与\n 方法\n•使用云计算的基础设施作为技术基础：\n  ü高性能的服务器设备、\n  ü高速通讯网络、\n  ü大规模的存储设备、\n  ü和各种计算传感设备\n\n•构建针对具体领域（教育、医疗、企业、\n政府、 ......）的云服务环境\n•适应于互联网+行动计划，推动教育、医疗\n、企业、政府、......等数字化转型，实现\n üE-教育、E-医疗、E-企业、E-政府、.......\n\n                     *图片引自网络",
+    "characters": 272
+  },
+  {
+    "page": 9,
+    "text": "•领域云服务环境（教育、医疗、企业、政府、….）：是一种基于信息技术能力、信息技术\n 资源、知识能力、知识管理、大数据资源（领域数据库）为基础，所创建的一种具有\n  ü Open (开放)、\n  ü Shared (共享)、\n  ü Collaborative （协同）、\n  ü Multi-Tenants （多租户）、\n  ü Multi-Organizations （多组织）、\n  ü Innovative （创新/可持续性演化）、\n的领域数字化服务生态环境\n（Digital Service Ecosystem for Domain-Specific）\n\n\n\n\n                                                *图片引自网络",
+    "characters": 341
+  },
+  {
+    "page": 10,
+    "text": "• 云服务工程总体架构：\n                           领域终端客户        产品（/服务/资源）组          政府监管与服务        云服务环境平台开发\n                            （消费者）        织提供者（业务人员）            （业务人员）         与维护（IT人员）\n                                                     Internet\n\n             领域云服务                领域(教育、医疗健康、企业、防疫、用能……)数字化生态环境\n                环境                            领域云服务门户端口(IP Address: Port)\n\n                            E-组织和E-组织机制服务          E-业务线和E-流程服务         E-产品（服务）和渠道服务\n\n             云计算平台                                    SaaS Application\n                Cloud                                 PaaS Application\n              Computing\n               Platform                               IaaS Application\n\n              虚拟化技术\n              Virtualized                    OpenStack, VMWare, Hypervisors, ……\n             Technologies\n             云基础设施\n             Cloud-based\n              Hardware    High-Performance       High-Speed         Large Scale       Embedded\n             Infrastruture  Cluster Servers    Communication        Databases          Devices\n                                                   Devices",
+    "characters": 1133
+  },
+  {
+    "page": 11,
+    "text": "•教育云服务案例：\n  n在线教育：云课堂/云面试/云答辩/云毕业典礼\n  n云视频会议：学术会议/课题工作会/课题组例会\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                        *图片引自网络",
+    "characters": 111
+  },
+  {
+    "page": 12,
+    "text": "•体育/媒体云服务案例：\n  n在线观赛：云转播（2024巴黎奥运会转播；2022北京冬奥会）\n  n在线报名与参赛：云赛事/虚拟赛事（马拉松/自行车等大型群众体育赛事/活动云参与）\nØ奥林匹克广播服务公司：巴黎奥运期间，云上转播将\n 正式超越卫星转播，成为2024年巴黎奥运会直播信\n 号远程分发的主要方式。约11000小时的赛事直播画\n 面，通过云上转播向全球分发，这将是1964年奥运\n 会开始卫星电视转播以来，又一次重大技术进步。\nØ2022年北京冬奥会上有超过22家持权转播机构采用\n 云计算来分发直播信号。2024年巴黎奥运会由54家\n 转播机构采用云计算来分发直播，成为历史上全球覆\n 盖最广的一届奥运会。\nØOBS Live Cloud平台承载三分之二的远程直播分发服务\n ，这些信号将从巴黎传输至全球200多个国家和地区\n ，触及数十亿观众。更大范围的云上转播进一步降低\n 了经济成本，且使转播制作更加高效、智能、环保。\n*图片引自：《云上转播成直播信号远程分发主要方式！细说巴黎奥运会转播创新亮点》",
+    "characters": 459
+  },
+  {
+    "page": 13,
+    "text": "•医疗云服务案例：\n  ü健康码，北京健康宝，京心相助，京心相护\n  ü在线预约挂号，便民APP\n  ü云HIS、云PACS/RIS、云LIS、云HRP\n  ü远程医疗\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                            *图片引自网络",
+    "characters": 135
+  },
+  {
+    "page": 14,
+    "text": "•企业云服务案例：        n典型案例：2021年郑州7.20水灾时网上协同编辑的共享文档：“待救\n  n云办公            援人员信息+漏电位置提醒+救援队信息 中文+English”\n  n云视频会议         n2023年7.29-8.2京津冀暴雨救援需求文档\n                 n共享型媒介\n  n云商贸（购物）\n  n物流配送\n  n……\n\n\n\n\n\n\n\n\n\n\n\n\n\n                               *图片引自网络",
+    "characters": 245
+  },
+  {
+    "page": 15,
+    "text": "•政务云服务案例：\nn 互联网+办事服务\n  Ø 广东“粤省事”\n  Ø 湖北“鄂汇办”\n  Ø 海南“码上办”\n  Ø 安徽“皖事通”\n  Ø ……\n\n\n\n\n\n\n\n\n\n\n\n\n\n                             *图片引自网络",
+    "characters": 125
+  },
+  {
+    "page": 16,
+    "text": "•AI大模型云服务案例：\nn DeepSeek\n\n\nn Kimi\n\n\nn 阿里通义千问\n\n\nn 豆包\n\n\nn 百度文心一言\n\n\nn 腾讯元宝\n\n\nn 讯飞星火\n  Ø ……                        *图片引自网络",
+    "characters": 117
+  },
+  {
+    "page": 17,
+    "text": "一  课程核心价值\n\n二  课程核心内容描述\n\n三  教学设计和规划\n\n四  课程内容概览\n\n五  课程单元内容组织",
+    "characters": 58
+  },
+  {
+    "page": 18,
+    "text": "•一种云服务环境（领域数字生态环境）服务理论与模式\n  ü E-Organization E-组织服务与管理\n  ü E-BusinessLine E-业务线服务与管理\n  ü E-Product/Service/Resource E-产品服务与管理\n•领域云服务系统应用场景与功能模型\n\n•领域云服务环境体系结构及设计\n  ü IaaS 层体系结构分析、设计、以及设计模式\n  ü  PaaS 层体系结构分析、设计、以及设计模式\n  ü SaaS 层体系结构分析、设计、以及设计模式\n•领域云服务环境的工程实施\n  ü IaaS 层体系结构工程实施\n  ü PaaS 层体系结构工程实施\n  ü SaaS 层体系结构工程实施             *图片引自网络",
+    "characters": 333
+  },
+  {
+    "page": 19,
+    "text": "•一种云服务环境（领域数字生态环境）服务理论与模式\n•Case： 智慧企业云服务环境服务理论与模式\n   üE-Organization 服务与管理： 加盟、信息采集、认证、授权，产生E-组织及组织机制，业务工人\n    角色，…..\n   üE-BusinessLine 服务与管理： R&D, E-组织上线/下线，E-Marketing, E-客户关系管理，……\n   üE-Product/Service/Resource 服务与管理：E-Product/Service/Resource 服务与管理\n\n\n\n\n\n\n\n\n\n\n\n\n\n     阿里云对象存储服务（OSS）应用场景                       Salesforce产品矩阵       *图片引自网络",
+    "characters": 341
+  },
+  {
+    "page": 20,
+    "text": "• 领域云服务系统应用场景与功能模型\n• Case： 智慧企业云服务环境服务理论与模式\n    ü 应用场景图\n    ü 用例图                  客户端Client\n\n                              View\n                            Controller\n\n                           服务器Server\n                  Facade                  DTO\n                  Service              Service Model\n                 Mapper                   Entity\n\n\n                           数据库Databases\n\n\n                             硬件Hardware\n\n\n         Hardware ServerNetwork NodeDatabasesEMoble Devices",
+    "characters": 499
+  },
+  {
+    "page": 21,
+    "text": "•领域云服务体系结构及设计\n   ü IaaS 层体系结构分析、设计、以及设计模式\n\n   ü PaaS 层体系结构分析、设计、以及设计模式\n   •E-Organization E组织管理服务模型\n   •E-BusinessLine E企业管理服务模型                      ü SaaS 层体系结构分析、设计、以及设计模式\n      -- 研发业务线R&D BusinessLine                    •云工程Cloud Project\n      -- 生产业务线Manufacting BusinessLine            •云服务环境工厂模式\n      -- 营销业务线Marketing BusinessLine                Cloud Service Environment Factory Pattern\n      -- ....                                     •抽象云服务环境模式\n   •E-Product/Service E产品/服务管理服务模型                  Abstract Cloud Service Environment Pattern\n   •Multi-Tenant多租户管理服务与模型                        •门户模式Portal Pattern\n   •Multi-Organization 多组织管理服务模型                  •门户构建者模式Portal Builder Pattern\n                                                  •用户门户外观设计模式User Portal Facade Pattern",
+    "characters": 792
+  },
+  {
+    "page": 22,
+    "text": "•领域云服务环境的工程实施\n•IaaS 层体系结构工程实施和实现\n\n•PaaS 层体系结构工程实施                                ü SaaS 层体系结构工程实施和实现\n   ü E-Organization E组织管理服务模型实施                •  云工程实施Cloud Project\n   ü E-BusinessLine E企业管理服务模型实施                •  云服务环境工厂模式实施\n   ü E-Product/Service E产品/服务管理服务                      Cloud Service Environment Factory Pattern\n     模型实施                                      •  抽象云服务环境模式实施\n   ü Multi-Tenant多租户管理服务与模型实施\n   ü Multi-Organization 多组织管理服务模型                      Abstract Cloud Service Environment Pattern\n     实施                                        •  门户模式实施Portal Pattern\n                                               •  门户构建模式实施Portal Builder Pattern\n                                               •  用户门户外观设计模式实施\n                                                       User Portal Facade Pattern",
+    "characters": 815
+  },
+  {
+    "page": 23,
+    "text": "一  课程核心价值\n\n二  课程核心内容描述\n\n三  教学设计和规划\n\n四  课程内容概览\n\n五  课程单元内容组织",
+    "characters": 58
+  },
+  {
+    "page": 24,
+    "text": "•英文名称：Cloud Service Engineering\n•学　　时： 32 (讲授 20 学时，实验+大作业 12 学时)\n•学       分：32\n\n\n•北工大软件工程大数据方向本科生\n    Senior Students  in Software Engineering, BJUT\n•专业限选课之一\n    As One of Core Selective Courses in Software Engineering\n•先修课程：\n   ü Object-Oriented Design & Programming,\n   ü C++/Java/C# Programming,\n   ü Hands-on Design/Development Experiences",
+    "characters": 344
+  },
+  {
+    "page": 25,
+    "text": "  软件是什么  What's Software?\n\nØ国标中对软件的定义为：与计算机系统操作有关的计算机程序、规程、规则，以\n 及可能有的文件、文档及数据。\n  •运行时，能够提供所要求功能和性能的指令或计算机程序集合。\n  •程序能够满意地处理信息的数据结构。\n  •描述程序功能需求以及程序如何操作和使用所要求的文档。\nØ以开发语言作为描述语言，可以认为：软件=程序+数据+文档\n  •按应用范围划分，一般划分为系统软件、应用软件和介于这两者之间\n  的中间件。\n  •依据许可方式的不同，大致可将软件区分为专属、自由、共享、免费、公共几大类。\nØ软件的特点：\n  •无形的，没有物理形态，只能通过运行状况来了解功能、特性和质量\n  •软件渗透了大量的脑力劳动，人的逻辑思维、智能活动和技术水平是软件产品的关键\n  •软件不会像硬件一样老化磨损，但存在缺陷维护和技术更新\n  •软件的开发和运行必须依赖于特定的计算机系统环境，对于硬件有依赖性，为了减少依赖，开\n   发中提出了软件的可移植性\n\n  25•软件具有可复用性，软件开发出来很容易被复制，从而形成多个副本",
+    "characters": 486
+  },
+  {
+    "page": 26,
+    "text": "   软件：产品、工具\n\n\nØ软件作为产品 (Software is a product)\n    • 提供计算潜力\n        Delivers computing potential\n    • 产生、管理、获取、修改、显示或传输信息\n        Produces, manages, acquires, modifies, displays, or transmits\n    information\nØ软件作为工具 (Software is a vehicle for delivering a product)\n    • 支持或直接提供系统功能\n        Supports or directly provides system functionality\n    • 控制其他程序（如操作系统）\n        Controls other programs (e.g., an operating system)\n    • 效果通信（如网络软件）\n        Effects communications (e.g., networking software)\n    • 协助构建其他软件（如软件工具）\n        Helps build other software (e.g., software tools)\n\n   26",
+    "characters": 585
+  },
+  {
+    "page": 27,
+    "text": "   大型软件系统  Large-Scale Software System\n\nØ大型软件系统Large-Scale Software System\n       • 100万以上的代码行数number of lines of code (> million)\n       • 100人以上的用户number of people involved (> 100)\n       • 存储、处理和操作的数据量大 amount of data stored, processed and manipulated\n       • 硬件组成数量多number of hardware components\n       • 异构的平台  heterogeneous platforms\n       • 分布式（非集中式）环境  distributed (decentralized) environment\nØ大型任务关键型系统特点Key Aspects of Large-scale Mission-critical Systems\n       • 分散式/解构式 Decentralization/Decomposition\n       • 重要性 Importability\n       • 可扩展性  Scalability\n       • 可管理性  Manageability\n       • 安全性  Security\n       • 可持续工程化/进化  Sustaining Engineering/Evolution\n   27",
+    "characters": 679
+  },
+  {
+    "page": 28,
+    "text": "    软件系统/IT服务系统的思考和认识\n\n•软件系统是现代社会进步和竞争力发展的重要推动力量\n•现代软件系统和应用所代表的是人类对复杂管理问题的智慧、对客观世界认\n识和研究所形成的核心算法、对商业和工程技术流程的规范化集成、和对人\n类一切文明可计算模式的工程探索。\n•大型软件系统建设 -- 如数字政府、数字城市、电子商务、航天航空控制、机\n器人控制、金融交易平台、先进集成制造、大型科学计算（模拟经济运行和\n气候变化）、工业企业管理平台等的构建，早已超出纯技术范畴的内容，而\n是加入人类如何组织各种计算资源 （软件构件、数据资源、电子实体资源、…）\n的组织管理行为艺术。\n\n\n\n\n\n\n\n\n\n28",
+    "characters": 300
+  },
+  {
+    "page": 29,
+    "text": "• 计算机程序：是指为了得到某种结果而可以由计算机等具有信息处理能力的装置执行的代码\n  化指令序列，或者可被自动转换成代码化指令序列的符号化指令序列或者符号化语句序列。\n   ü编程的本质：将人类解题思维，转化为逻辑严谨、可被计算机执行的指令序列\n• 软件程序代码：是软件的具体体现，是软件项目核心资产，是开发者思维与技术的具象化，\n  承载项目全部功能逻辑与实现思路\n• 程序开发方式的演变：手工编码—→IDE辅助—→AI编程\n• 程序开发语言的演变：机器语言—→汇编语言—→高级语言—→自然语言\n                           手工编码       机器语言            二进制指令\n                                                      直接操作硬件\n          程序                                     汇编语言，助记符替代二进制\n         Program                      汇编语言            引入汇编器\n\n数据输入     计算机      数据输出                           FORTRAN、COBOL、PASCAL、C、\nData InputComputerData OutputIDE辅助    高级语言           Java、Python等\n                                                    引入编译器/解释器\n     可编程数据处理模型\n    Model for Programmable Data 人机协同  自然语言          自然语言描述需求\n         Processing        /AI编程                      AI生成代码",
+    "characters": 833
+  },
+  {
+    "page": 30,
+    "text": " 软件编程方式的演变：手工编码\n•手工编码\n  ü20世纪50年代至21世纪初期，贯穿早期软件工程主要实践历程\n  ü编程语音依次迭代演进：机器语言、汇编语言、高级语言（C、Java、Python等）\n  ü软件开发中所有代码均由程序员亲手逐行撰写\n  ü代码生成完全依托人类思维，计算机仅负责执行指令，不参与代码创作\n  ü程序员需将抽象算法思路、问题解决方案转化为计算机可识别的指令，兼顾系统架构搭建与语\n   法细节精准度\n  ü手工编写的代码融合开发者逻辑判断、项目经验与创造性思维，是人类智慧与技术的集中体现\n•手工编码的底层理论支撑：\n  ü图灵机计算模型：\n    Ø证明了通用计算理论，肯定了计算机实现的可能性，同时它给出了计算机应有的主要架构；\n    Ø图灵机模型引入了读写、算法与程序语言的概念；\n    Ø很多问题可以转化为图灵计算问题，所有可计算问题，均可通过机器以有限步骤完成。\n  ü冯·诺依曼体系架构：\n    Ø确立“存储程序”核心概念，指令与数据同存储，由CPU顺序读取执行\n•编程的本质：将人类解题思维，转化为逻辑严谨、可被计算机执行的指令序列\n\n\n 30",
+    "characters": 497
+  },
+  {
+    "page": 31,
+    "text": " 手工编码的必需与局限\n\n•手工编码模式的根本性发展困境：1968年北约首次提出“软件危机”\n  ü进度、预算失控，项目工期、成本远超预期；\n  ü代码缺陷率高，软件质量难以把控；\n  ü代码修改易引发新问题，维护难度大；\n  ü相似功能模块无法复用，重复编码问题突出。\n•核心矛盾（戴克斯特拉观点）：\n  ü人类思维具备灵活性、模糊性，与机器指令执行的严谨性、确定性存在难以逾越的鸿\n   沟\n•手工编码的不可替代应用场景\n  ü系统底层开发、高性能核心模块开发、涉密安全代码编写，典型应用包括Linux内核、数据库引\n   擎、嵌入式系统开发等\n•手工编码的当代应用场景中的局限挑战\n  ü常规企业级业务应用中，大量CRUD操作、数据校验、接口定义等标准化、低创造性代码，手\n   工编写耗时耗力且易出现人为失误\n\n\n\n 31",
+    "characters": 365
+  },
+  {
+    "page": 32,
+    "text": " 软件编程方式的演变：IDE辅助\n•IDE辅助：是软件开发以集成开发环境为主要工作平台的阶段\n  ü20 世纪 90 年代发展至今，与早期手工编码开发方式长期并存，开发者依托 IDE 各类功能开发，\n   不再完全依赖纯文本编辑器和命令行工具，贯穿软件工程全生命周期\n•IDE 的核心价值\n  ü改变了程序员的工作方式，替代编码过程中语法核对、拼写检查、文件组织等机械性、重复性、\n   规则性工作，不替代开发者核心思考，帮助开发者减负，让精力聚焦于问题求解与业务实现\n•IDE 技术演进历程\n  ü早期 Turbo C、Visual Studio 实现编辑、编译、调试一体化；\n  ü中期 Eclipse、IntelliJ IDEA 强化面向对象开发、插件扩展、大型项目管理能力；\n  ü近年 VS Code 主打轻量化、高可扩展性、跨语言支持，各类 IDE 核心目标均为提升开发效率\n•IDE 的理论意义\n  ü从媒介理论看，是程序员能力的技术延伸，将个人记忆类工作转化为工具内置功能；\n  ü从软件工程角度看，契合关注点分离思想，实现业务逻辑与语法细节、工程配置等底层工作的拆分落地\n\n\n\n\n\n\n\n\n\n 32",
+    "characters": 507
+  },
+  {
+    "page": 33,
+    "text": " IDE辅助编程的能效\n•降低了学习和使用门槛\n  ü对于初学者而言，IDE能够通过代码提示、错误标记和模板补全提供即时帮助，使其不必在一\n   开始就死记大量语法规则，从而更容易进入编程实践\n•提高了开发效率\n  ü自动补全、快速跳转、批量重构和图形化调试等功能，减少了大量机械操作，使开发过程更加\n   流畅。许多研究和实践经验都表明，合理使用IDE可以明显缩短编码和排错时间\n•改善了代码质量\n  üIDE通常具备静态检查、语法分析和重构支持等能力，可以帮助开发者尽早发现低级错误，并\n   推动代码结构持续优化，这对于维护中大型软件项目尤其重要\n•促进了团队开发规范化\n  ü统一的格式化工具、项目配置和插件体系，有助于减少个人编码习惯差异带来的沟通成本，使\n   团队协作更加顺畅\n\n\n\n\n\n\n\n\n\n\n\n 33",
+    "characters": 360
+  },
+  {
+    "page": 34,
+    "text": "  软件编程方式的演变：人机协同/AI编程\n•AI编程（AI Programming）是指利用人工智能技术辅助或参与软件开发全流程的编程实践。\n  ü与传统编程以人类开发者为主体、使用编程语言直接编写代码不同，AI编程将大语言模型作为编\n   程协作的核心参与者，通过自然语言或结构化指令与AI交互，由AI完成代码生成、调试、优化等\n   具体编码任务\n  ü从技术演进的角度看，AI编程是软件开发自动化进程中的一个重要阶段\n•AI编程本质是编程过程的人机协同模式\n  üAI 编程阶段的工具定位与开发模式发生质变，AI 不再是局部辅助工具，可深度参与代码生成、测\n   试编写、错误修复等全流程开发，软件开发从开发者纯手工编码，转变为人类提目标、AI 参与实\n   现的人机协同模式；\n  üAI 编程时代重构了开发分工体系，传统开发由程序员兼顾目标确定与代码实现，当下开发者重心\n   转变为需求定义、任务拆解、结果评估、系统把控等，而基础编码、补全结构、编写测试等实操\n   工作则可交由 AI 完成；\n  ü各类 AI 编程工具为新模式落地提供现实基础，GitHub Copilot、Trae、通义灵码等工具，支持开发\n   者用自然语言描述需求，自动生成代码、注释、测试样例及重构方案，AI 成为具备执行能力的开\n   发协同参与者。\n•AI编程模式的技术演进脉络\n  ü从 2017 年 Transformer 架构奠定基础，到后续 GPT 系列模型迭代、代码相关能力升级，再到\n   2021 年 GitHub Copilot 问世，推动 AI 编程从技术探索走向大规模落地应用，整体呈现模型扩容、\n   语料全覆盖、场景落地化的发展趋势",
+    "characters": 726
+  },
+  {
+    "page": 35,
+    "text": " AI编程：发展历程（1）\n\n•AI编程是指利用人工智能技术和工具来辅助或自动化软件开发过程的实践，是开发能自动\n 执行学习、推理、感知、问题解决和语言理解等任务的计算机程序的过程。\n•AI编程正经历从“辅助工具”到“自主执行者”的深刻变革，其核心逻辑从“辅助人”逐\n 步向“替代流程”转变，正在重塑软件开发的整个生命周期。\n•AI编程技术演进的阶段划分\n  ü早期探索与规则驱动（2015-2018年）：以Tabnine等早期工具为代表，基于预定义模板和规则，\n   提供基础的代码补全功能，准确率约在60%-70%。\n  ü机器学习与大模型驱动（2018-2024年）：2021年GitHub Copilot的推出标志着生成式编程进入\n   新阶段。随着大语言模型（LLM）的爆发，AI具备了项目级代码理解和自然语言交互能力，准\n   确率跃升至90%以上，编程范式从“人适应机器”转向“机器适应人”。\n  ü智能体（Agent）自主时代（2025年至今）：AI编程进入“第三时代”。以Claude Code、Cursor\n   等为代表的云端智能体，能够自主规划、编码、调试并交付“可评审工件”，实现了从需求分\n   析到测试验证的完整闭环。\n\n\n\n\n\n\n\n\n 35",
+    "characters": 536
+  },
+  {
+    "page": 36,
+    "text": " AI编程：发展历程（2）\n\n•AI编程场景演化的阶段划分\n  ü补全时代（2021-2024年）：以GitHub Copilot为代表，AI作为“高级自动补全”工具，主要根\n   据上下文预测并补全单行或代码片段，核心价值在于减少开发者的打字量。\n  ü对话时代（2024-2025年）：以Cursor、Claude Code为代表，AI开始理解项目级上下文，开发者\n   通过自然语言描述需求，AI进行跨文件协同与代码生成，交互模式转变为“提示-响应”的同步\n   循环。\n  ü自治时代（2025年至今）：以云端Agent（如OpenAI Codex、Cursor Cloud Agent）为代表，AI具\n   备了长时序自主规划、执行、测试和交付的能力。它们能在云端沙箱中独立完成端到端任务，\n   并以PR（代码提交）等可评审工件的形式交付，开发者角色正式向“审代码的人”和“决策者”\n   转变。\n•AI编程人智协同演化的阶段划分（时间划分同上）\n  üAI辅助编程：AI执行，人类决策\n  üAI协同编程：人机协作，共同决策\n  üAI自主编程：AI自主，人类监督\n\n\n\n\n\n\n 36",
+    "characters": 499
+  },
+  {
+    "page": 37,
+    "text": " AI编程：生产力优势\n\n•AI编程带来的生产力跃升，是指在开发者与人工智能协同工作的条件下，软件开发活动在\n 效率、能力边界和试验成本等方面出现明显提升的现象。\n•不只是“写代码更快”的单一变化，而是覆盖了从需求理解、代码生成、问题排查到技术\n 探索等多个环节。AI编程改变的不是某一个局部步骤，而是整个软件生产过程的运行效率。\n  ü最容易观察到的变化是编码效率的提高\n  üAI编程扩大了开发者的问题处理范围\n  üAI编程显著降低了创新和试错成本\n•在实际应用场景中体现：\n  ü在遗留系统维护方面，AI可以帮助团队理解和迁移长期积累的旧代码\n  ü在快速原型开发方面，AI尤其具有优势\n  ü在技术栈迁移方面，AI也表现出较强实用性\n  ü在人才培养和能力成长方面，AI能够在一定程度上加快初级开发者的学习速度\n\n\n\n\n\n\n 37",
+    "characters": 370
+  },
+  {
+    "page": 38,
+    "text": " AI编程：局限\n\n•大模型幻觉\n  ü生成看似正确实际错误的代码\n  ü代码无报错，但逻辑错误\n•不了解企业私有知识库\n  ü不了解企业内部框架和组件库\n  ü不了解业务规则和领域知识\n  ü不了解特定技术约束\n  ü不了解项目特有上下文\n•氛围编程的生产级争议\n  ü氛围编程适用场景：\n    Ø前端开发React/Tailwind/Next.js，AI表现出色\n    Ø个人微型应用一次性原型，AI可独立完成\n  ü谨慎使用氛围编程\n    Ø后端基础设施高安全/高稳定性，人类参与\n    Ø企业级系统、长生命周期的业务系统，人类把关\n 38",
+    "characters": 277
+  },
+  {
+    "page": 39,
+    "text": "  AI编程驱动软件开发范式变革\n\n•AI 编程是软件开发范式的重要变革，软件已改变各行业运行模式，\n当前 AI将重塑软件生产机制，软件依旧是数字世界核心载体，其构\n建过程已被 AI 深刻影响，形成软件开发新模式。\n•意图驱动开发\n  ü开发者首先描述需求目标、输入输出关系和约束条件，再由AI生成初\n   始代码框架或具体实现。这种方式强调“先表达目的，再生成实现”\n•对话式编程\n  ü开发者不必一次性给出完整需求，而是通过连续对话逐步修正、补充\n   和优化代码。编程过程因此呈现出更明显的迭代特征\n•智能代码补全\n  üAI能够结合当前文件内容、函数上下文和项目结构，预测开发者下一\n   步的编写意图，从而提供比传统补全更具语义理解能力的建议\n•自动化测试生成\n  üAI可以根据已有代码、函数行为说明或接口设计，自动生成单元测试、\n   边界测试甚至部分测试数据，从而减轻测试编写负担\n•智能缺陷分析\n  üAI能够在代码审查和运行前分析中发现潜在错误、逻辑漏洞或安全风\n\n  39险，为程序质量控制提供新的支持方式",
+    "characters": 464
+  },
+  {
+    "page": 40,
+    "text": " AI时代程序员新增的工程责任\n\n•随着AI从“辅助编写代码”进一步走向“参与需求理解、方案生成、代码实现与问题修\n 复”，程序员的角色正在发生变化。过去，程序员的核心职责更多体现在“写出代码”；\n 而在AI时代，程序员更需要承担起对需求、方案、实现、验证和结果的整体工程责任。\n•需求约束：程序员需要将业务目标、功能边界、质量标准、数据权限和安全要求明确表达\n 出来，把模糊需求转化为可执行约束，避免AI生成偏离场景、脱离规则或不可落地的内容。\n•架构判断：AI能够快速给出实现方案，但是否采用某种技术路线、模块划分是否合理、系\n 统是否具备可维护性、可扩展性和稳定性，仍然需要程序员基于工程经验作出判断。\n•代码审查：AI生成代码虽然提高了开发效率，但也可能带来逻辑错误、重复实现、性能隐\n 患、安全漏洞和规范不一致等问题。因此，程序员必须承担代码审查责任，确保生成代码\n “能写出来”更“能用得住”。\n•运行验证：程序员不能只停留在“代码生成完成”这一层面，还需要通过测试、联调、日\n 志检查、异常排查和场景验证，确认系统在真实运行环境中是正确、稳定、可靠的。\n•结果负责：AI可以参与开发过程，但无法替代程序员对最终结果负责。无论是功能缺陷、\n 系统故障、数据安全问题，还是业务后果，最终都要求程序员对交付质量和工程结果承担\n 责任。\n\n 40",
+    "characters": 576
+  },
+  {
+    "page": 41,
+    "text": "   中国软件技术的发展态势\n•软件的产业地位：软件是新一代信息技术的灵魂，是数字经济发展的基础，是制造强国、网\n 络强国、数字中国建设的关键支撑。\n•我国软件产业正经历从规模扩张向质量提升的关键跃迁，成为数字经济发展的核心驱动力。\n  ü在国产基础软件崛起与垂直大模型落地的双轮驱动下，产业结构持续优化，迈入价值深耕的新阶\n   段。\n  ü同时，智能体技术的爆发式渗透与开源生态的加速繁荣，进一步筑牢了产业智能化根基，推动技\n   术创新从单点突破向体系化演进。\n•2025年，我国软件和信息技术服务业运行态势良好。\n  ü软件业务收入154831亿元，同比增长13.2%。我国软件业利润总额18848亿元，同比增长7.3%。\n  ü信息技术服务收入106366亿元，同比增长14.7%。\n    Ø 其中，云计算、大数据服务共实现收入16230亿元，同比增长13.6%；集成电路设计收入4421亿元，同比\n      增长18.9%；电子商务平台技术服务收入14855亿元，同比增长12.7%。\n    Ø 信息安全产品和服务收入2235亿元，同比增长6.7%；嵌入式系统软件收入13869亿元，同比增长9.3%；\n      工业软件产品收入3330亿元，同比增长9.7%。\n *中国软协《中国软件产业高质量发展报告（2025）\nn黄仁勋在2025年7月接受澎湃新闻采访时明确表示：“中国的计算机科学和软件是世界级的。”\n 他认为中国在基础软件研发、人才培养等方面具有全球领先优势，并指出未来万物都将与软\n 件深度融合，包括工业产品等实物领域。",
+    "characters": 676
+  },
+  {
+    "page": 42,
+    "text": "  软件领域发展的机遇、挑战和行动\n\nn八大机遇——为产业高质量发展                   n五大挑战——制约产业进阶的\n  提供关键突破口                          关键瓶颈\n• 大模型引领技术革新与生态重构                  •产业增长结构失衡，政府投资依赖引\n• 人机共治时代工业软件成为行业引擎                 发稳定性隐忧；\n• 数据资产化从资源管理进阶入表实践                •中小企业软件生态紊乱，代码质量问\n• 软件客户向消费端转变重塑开发范式                 题突出；\n• 数据联接跨界融合驱动社会智能治理                •央企数科扩张引发行业内卷，竞争生\n                                   态恶化；\n• 软件企业并购促技术升级与市场拓展                •开源领域乱象隐现，质量与合规风险\n• 软件驱动行业数字化转型赋能新发展                 并存；\n• 软件出海服务外包并进重塑产业格局                •生产方式变革冲击传统企业，价值体\n                                   现受阻\nn五大行动——产业发展行动指南\n•加快企业数字化转型重塑竞争力，推动软件价值评估标准化落地实施，破除行业内卷构建产业竞合\n 新生态，强化知识产权保护鼓励创新投入，多要素多主体协同推进开源生态建设\n\n                               *中国软协《中国软件产业高质量发展报告（2025）",
+    "characters": 724
+  },
+  {
+    "page": 43,
+    "text": " 什么是云计算?\n\n•云计算（Cloud Computing ）：是分布式处理(Distributed Computing)、并行处理(Parallel\n Computing)和网格计算(Grid Computing)的发展，或者说是这些计算机科学概念的商业实现。\n 是指基于互联网的超级计算模式--即把存储于个人电脑、移动电话和其他设备上的大量信\n 息和处理器资源集中在一起，协同工作。在极大规模上可扩展的信息技术能力向外部客户\n 作为服务来提供的一种计算方式。\n•云计算的基本原理是通过使计算分布在大量的分布式计算机上，而非本地计算机或远程服\n 务器中，企业数据中心的运行将更与互联网相似。这使得企业能够将资源切换到需要的应\n 用上，根据需求访问计算机和存储系统。\n•“云”实质上就是一个网络，狭义上讲，云计算就是一种提供资源的网络，使用者可以随\n 时获取“云”上的资源，按需求量使用，并且可以看成是无限扩展的。\n•从广义上说，云计算是与信息技术、软件、互联网相关的一种服务，这种计算资源共享池\n 叫做“云”。\n•云计算的特点\n  ü虚拟化技术、动态可扩展、按需部署、灵活性高、可靠性高、性价比高、可扩展性\n\n\n\n 43",
+    "characters": 512
+  },
+  {
+    "page": 44,
+    "text": " 云计算的特征\n\n•云计算是一种资源和服务共享的方式，在云计算平台，硬件资源、网络、应用环\n 境都可以被随时随地、按需按量地分配调用。符合此理念的IT服务都可属于云计\n 算服务。\n•云计算具有资源池、按需求调配、快速弹性、网络访问的广泛性、可度量的服务\n 等。\n\n\n\n\n\n\n\n\n\n\n\n\n 引自：智研咨询发布\n 的《2023-2029年中\n 国云计算软件行业市\n 场运营格局及未来前\n 景分析报告》",
+    "characters": 198
+  },
+  {
+    "page": 45,
+    "text": "一  课程核心价值\n\n二  课程核心内容描述\n\n三  教学设计和规划\n\n四  课程内容概览\n\n五  课程单元内容组织",
+    "characters": 58
+  },
+  {
+    "page": 46,
+    "text": "•云服务工程 （面向服务设计模式）：\n 本课程涵盖在云计算平台进行服务计算软件开发所必须具备的知识和技能\n  ü云服务工程基本概念，\n  ü面向服务（SOA）设计模式与方法，\n  ü云服务工程开发编程语言基础（Java/C#），\n  ü云服务工程开发基础的规范与标准（specification），\n  ü云服务工程设计概念（针对多租户、共享、可管理、可扩展、安全、统一身份认证与授权、共\n   享数据资源、...等问题），\n  ü云服务工程的实现技术方法，\n  ü以及进行云服务系统完整的生命周期的开发。\n•重点介绍 SaaS、PaaS、IaaS 服务相关概念，SaaS/PaaS 结构设计方法和策略，以及服\n 务契约(Contract)、服务端点(Endpoint)、服务绑定(Binding)、服务托管(Hosting)、 服\n 务交易(Transaction)等相关技术。从工程实施的角度指导，如何基于 J2EE/MyEclipse，\n C#/Visual Studio平台 + IIS/TOMCAT/JBOSS/Weblogic + MySQL /SQLServer 来配置\n 和搭建云服务工程的开发环境和平台，进行 SaaS、PaaS 服务组件的设计、开发、编码、\n 编译、配置、部署的实现。",
+    "characters": 552
+  },
+  {
+    "page": 47,
+    "text": "• Cloud Service Engineering is one of the discipline elective courses for undergraduate\n  students majoring in softwre engineer.\nThe main target of this course is to clarify the knowledge and skills required for developing service\ncomputing software on cloud computing platforms.\nThis course is focus on the basic concepts of cloud service engineering, SOA design patterns and\nmethods, programming language basics, basic technical specifications, engineering design methods\nand implementation techniques, as well as the full lifecycle development and implementation for cloud\nservice engineering.\nThe teaching contents are mainly covered by the following aspects: Introduce the concepts, design\nmethods, and strategies related to SaaS, PaaS, IaaS, as well as the relevant technologies for SOA design\nand implementation; Guide the configuration and establishment of a development environment and\nplatform for cloud service engineering based on mainstream software architecture, and design,\ndevelop, code, compile, configure, and deploy SaaS and PaaS service components.\nThe difficulties of teaching contents are described as followings: SOA software implementation\nmethodology, SOA service component design, cloud service engineering technical specifications, and\nthe design and implementation of distributed software architecture for cloud service platforms (SaaS,\nPaaS, IaaS).",
+    "characters": 1377
+  },
+  {
+    "page": 48,
+    "text": "• 林绍福：云服务工程及实践（讲义），2021-2025\n• 张建：云服务工程及实践（讲义），2020\n• Mike Rosen,Boris Lublinsky etc., Applied SOA Service-Oriented Architecture and Design\n  Strategies, Wiley Publishing, Inc., 2008\n• Thomas Erl, Andre Tost, etc., SOA with Java-Realizing Service-Orientation with Java\n  Technologies,Pretice Hall Publishing,2014\n• Michael J. Kavis, Architecting The Cloud-Design Decision For Cloud Computing Service\n  Models(SaaS,PaaS,IaaS), John Wiley & Sons, Inc, Hoboken, New Jersey, 2014\n• Pethuru Raj Cheliah, Torsten Winterberg, etc.,Next Generation SOA - Real-World Guide\n  to Modern Service-Oriented Computing, Prentice Hall Publising, 2014\n• David Chou, John deVadoss, Thomas Erl,etc., SOA With .Net and Windows Azure-\n  Realizing Service-Orientation with the Microsoft Platform,PRENTICE HALL,2014",
+    "characters": 790
+  },
+  {
+    "page": 49,
+    "text": "•“云服务工程”课程是北京工业大学软件工程专业本科生的专业限选课之一。\n  ü通过以云计算平台（SaaS、PaaS、IaaS）作为新一代软件开发的支撑环境与平台，全面、系统、\n   概括而清晰地介绍以面向服务（SOA）为基础的现代软件系统的设计概念、原理、方法和工具；\n  ü课程的实践环节支持学生在具有多层次、开放性、分布式计算环境进行面向服务（SOA）的现代\n   软件系统分析、设计、开发、部署运行的工程实践，培养学生软件系统构建能力。\n•课程属于新一代信息技术领域中软件工程的方法论，课程是提升软件工程(大数据方向)软件\n 系统或程序设计能力、是进行现代复杂软件工程设计素质培养的基础之一。\n•是一门基于新兴软件世界观与方法论的理论与工程实践相结合的课程，要求学习这门课程前\n 具备基础的软件开发与编程知识，以及具有一定软件分析与设计能力，如高级语言程序设计\n 、面向对象程序设计(C++)、Java 程序设计、Web 中间件技术、软件需求分析与建模、软件\n 设计与体系结构等。\nn本课程对应的毕业要求\n  ü3.3：能够运用所学知识，识别解决软件工程问题的多种方案，并通过文献研究寻求可替代的解\n   决方案。\n  ü9.2具备独立完成工作任务的能力，能够在多样化、跨学科背景下的团队中，承担团队成员角色\n   并发挥团队协作精神。",
+    "characters": 571
+  },
+  {
+    "page": 50,
+    "text": "•使学生能够了解和掌握以云计算（SaaS、PaaS、IaaS）、面向服务架构（SOA）与模式\n 、大数据存储为核心的新一代信息技术的基本概念。\n\n\n•使学生了解和掌握面向服务架构SOA的基本概念，在理解和掌握SOA架构基本概念的基础\n 上，掌握进行SOA复杂软件系统软件体系结构的设计的方法和过程。\n\n\n•掌握以客户层、SaaS层、PaaS层、IaaS层为基础云计算环境的SOA软件体系结构模式及\n 其应用，掌握SOA软件体系结构的形式化描述方法，培养学生将软件需求转化为软件体系\n 结构的工程问题分析能力，提高软件工程中软件设计能力。\n\n\n•掌握运用主流开发环境与平台（Java/J2EE、C#/.Net Framework/WCF），以及 SOA开\n 发环境所提供的基础内库OGSI/WCF进行面向服务软件体系结构的工程实现和工程实践。",
+    "characters": 370
+  },
+  {
+    "page": 51,
+    "text": "•使学生了解我国新兴软件产业在推动国家新质生产力、未来产业发展中所扮演的重要角色\n ，激发学生服务“四个面向”的理想信念和家国情怀，坚定自己作为未来的软件管理与工程\n 实施人员的责任与担当。\n\n\n•引导学生坚定对我国突破“卡脖子”、实现技术和产业创新超越的信念、意志和信心，增强\n 民族自信。\n\n\n•使学生了解并掌握架构方法论、软件开发新模式及新兴软件工程实施人员的职业道德规范\n ，树立追求成为国际化、世界级高端软件人才的远大目标。",
+    "characters": 217
+  },
+  {
+    "page": 52,
+    "text": "•掌握以云计算，包括SaaS、PaaS、IaaS为服务平台的新一代计算环境和平台，理解以云\n 计算支撑环境与平台为基础进行企业级软件应用开发的核心概念和模式（即一个企业级应\n 用由客户层组件程序、 SaaS 层服务组件程序、PaaS层服务组件程序、IaaS 资源服务层\n 组件服务组件程序等组成），以及服务网络(Internet of Services)概念。\n•掌握以Java/J2EE开发环境与平台、C#/.Net Framework 开发环境与平台、MySQL/MS\n SQLServer 作为数据库，进行云计算开发环境与平台搭建、配置方法， 以及对云服务软\n 件开发环境的知识，掌握Java/J2EE 开发环境与语言、C#/.Net Framework 开发环境与\n 语言、IIS/TOMCAT/JBOSS/Weblogic 中间件服务器技术。\n•掌握面向服务模式（SOA）为核心软件设计的方法论：掌握以分布式、SaaS层、PaaS 层\n 、IaaS层、SOA组件、连接件、接口、契约、绑定、输入/输出模块、边界模块、约束条\n 件等中间件容器架构为软件设计规范和方法的设计工程基础理论，和认识世界的方法。",
+    "characters": 506
+  },
+  {
+    "page": 53,
+    "text": "•掌握运用核心Java/J2EE或 C#/.Net Framework编程技术基础和Web应用开发的基础技\n 术，以及 OSGI/WCF面向服务开发技术，进行 SaaS 服务组件、PaaS 服务组件设计、编\n 译、运行、配置、部署的方法、理论和操作。\n  ü掌握 SaaS 层技术、设计模式与方法；\n  ü掌握 PaaS 层技术、设计模式与方法；\n  ü掌握IaaS云数据资源中心建设中进行资源库访问组件的设计和实施方法。\n•增强在云计算支撑环境和平台下，进行知识创新的新一代软件设计和实施能力，体验创造\n 大型软件系统产品体系结构的工程设计和实施体验。",
+    "characters": 277
+  },
+  {
+    "page": 54,
+    "text": "•绪论：教学内容和核心价值、为何进入云时代与云的价值、服务互联网(Internet of\n Services) 、云服务工程基本内容、面向服务计算软件工程方法论、云计算平台与环境基本\n 概念、云服务架构及SaaS、PaaS、IaaS设计规范和模型。\n•云服务工程基础：云计算与云服务工程定义、服务计算定义、云服务工程计算环境（SaaS\n 层中间件容器、PaaS 层中间件容器）、面向服务架构（SOA）、实施云服务工程的知识体\n 系和能力。\n•云计算开发环境与平台：搭建 IaaS 平台环境与环境设置（物理与虚拟服务器集群平台搭建\n ），搭建 PaaS 平台环境与环境设置，Java/J2EE/MyEclipse 云计算环境，C#/.Net\n Framework/Visual Studio 云计算环境，搭建 SaaS 平台环境与环境设置。",
+    "characters": 369
+  },
+  {
+    "page": 55,
+    "text": "•云服务工程编程基础Java/C# 及Web应用编程：Java/J2EE、C#/.Net Framework 语言关键字/\n 变量类型与赋值/运算/顺序结构/选择结构/循环结构/Java/C#基础类库、Java/C# 面向对象\n 编程基础/类/对象/实例/继承/封装/异常处理、Web Site/Web 应用基础、\n HTML/CSS/Javascript/JQuery/JSon 基础、静态网页编程/动态网页编程技术、HTTP/HTTPS 结\n 构及规范、Web 应用结构及规范。\n•SOA 架构及技术规范：创建新一代、可信、安全SOA 服务技术与方法，J2EE和SOA设计技\n 术与规范， WCF与 SOA服务组件设计技术与规范，J2EE/OSGI/Servlet/EJB SOA组件设计与方\n 法，C#/.Net Framework/WCF SOA 组件设计与方法，J2EE/.Net Framework SOA Specification (\n 包括 Servlet/JSP、EJB、WCF、JNDI/JDBC/JMS/JTA、…)。",
+    "characters": 471
+  },
+  {
+    "page": 56,
+    "text": "•SaaS 技术与方法：SaaS Portal 技术,  SaaS服务器基本概念和知识，IIS/TOMCAT/JBOSS等服务\n 器工作原理，Header、Footer、Service Portifolio、Service NavBar、Service Workplace、\n ….GUIs 实现方法，HTML/CSS/Javascript/JSP/Servlet等编程的技能与方法，SaaS GUIs工作原\n 理与编程方法, SaaS 层 N-Tier、MVC设计及设施。\n•PaaS技术及方法：PaaS中间件服务器（IIS/TOMCAT/JBOSS等）概念、技术与方法，Web中\n 间件容器，J2EE/.Net Framework中间件容器服务作为PaaS方法，PaaS 开发环境与平台（\n MyEclipse/Visual Studio），PaaS 设计模式（MAVEN、ANT、J2EE模式、.Net Framework 模式\n ），PaaS 工场，PaaS 组装线 IOC方法，PaaS 数据库资源池及配置。\n•云服务工程应用项目案例研究：云计算环境（SaaS、PaaS、IaaS）、 基于SOA体系结构及\n 设计方法、绩效/技术/业务/服务组件/数据参考模型与结构规范、客户层体系结构与设计\n 、SaaS Portal表示层体系结构与设计、PaaS 层体系结构与设计、资源访问层体系结构与设\n 计。",
+    "characters": 605
+  },
+  {
+    "page": 57,
+    "text": "•智慧企业（Cyber-Product）云服务理论与模式、云服务架构设计、以及云服务系统工程实\n 施\n•领域（政务、教育、健康医疗等）云服务理论与模式、云服务架构设计、以及云服务系统\n 工程实施\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                            *图片引自互联网络",
+    "characters": 158
+  },
+  {
+    "page": 58,
+    "text": "•智慧企业（Cyber-Product）云服务理论与模式、云服务架构设计、以及云服务系统工\n程实施\n ü项目使用云计算装置、服务计算理论及相关技术，为大中企业提供开放、共享、协同、高效\n  的、便捷的、廉价的、个性化的SaaS层、PaaS层企业云服务环境。\n ü通过开发、共享、协同、基于服务资源定制机制，为异构、异质、异地、异域、....的企业组\n  织，向数字化E-企业（Cyber-企业）转换，提供可定制化的 IT 能力、知识与素质，推动企业\n  向更高层次发展；主要的服务类型产品包括： 企业用户管理平台、企业资源综合服务平台、\n  企业社区服务平台、....。\n ü架构的方式是基于云计算的三层体系结构IaaS、PaaS、SaaS。在这三层结构上分别采用不同\n  的技术架构设计。主要的实施方案是基于IaaS层搭建PaaS层所需要的软件中间件，再在PaaS\n  层设计利用J2EE技术搭建系统平台门户网站，实现SaaS层服务的功能。\n ü系统的特征是将传统的企业服务从线下搬到线上，使得企业用户可以像网购一样便捷的购买\n  企业所需的相关业务支持服务。企业不必自建工厂，不必自行组织研发，节省了资本投入，\n  也为企业服务提供商带来了一种全新模式的销售渠道，构建了一种从提供商品到提供服务的\n  企业经营模式的转变。同时，本系统还提供了企业社区服务，在社区平台上实现企业与企业\n  之间的互动交流，加深企业之间的感情，努力构建企业合作绿色生态圈。",
+    "characters": 628
+  },
+  {
+    "page": 59,
+    "text": "课程设计项目选题\n\n\n       实战项目：“物联网与智慧城市关键技术及示范”2020年度重点专项项目“面向城市宜居的认知计\n医疗云    算与一体化服务平台及其应用示范”课题2“宜居城市全域联动认知计算关键技术研究与系统研发”\n\n简介：医疗云是在医疗护理领域采用现代计算技术，使用“云计算”的理念来构建医疗保健服\n务的系统。这种医疗保健服务系统能有效地提高医疗保健的质量、控制成本和能够便捷访问的\n医疗保健服务。本课程实现的功能包括：预约挂号、疾病诊断及缴费功能。\n服务人员：病人\n使用人员：医护工作人员、卫生监管机构",
+    "characters": 261
+  },
+  {
+    "page": 60,
+    "text": "  课程设计项目选题\n\n\n          实战项目：数智北京创新场景揭榜挂帅项目——北京市域光伏资源分级评估\n光伏资源云     本项目面向北京市16区及经开区，通过整合高分辨率遥感影像、建筑与用地属性、电网接入与\n          消纳、气象辐射、既有光伏项目等多源数据，构建覆盖屋顶光伏、已有集中式光伏及农业光伏\n          资源的智能化分级评估框架，为光伏资源开发规划、能效预测和政策制定提供技术支撑。\n简介：光伏资源云是面向能源管理业务人员的北京市光伏资源 空间数据库和\"一张图\"决策支持系统，提供数据接\n入、数据预处理、行政区级联筛选、筛选服务、容量计算、Web地图展示、统计展示与导出等功能。本课程设计\n需实现数据接入、预处理、按照行政区划或地图筛选、屋顶面积和发电潜力展示、统计分析与导出等功能。\n使用人员：能源管控监管部门\n                                   筛选条件区：进行面积、区域、类型上的筛选\n\n                                   消纳能力展示模块，当前区域建筑物类型比例\n                                   统计展示\n\n                                   结果明细模块：显示在当前筛选条件下的每个\n                                   屋顶的详细信息\n                                   实时统计模块：显示在当前筛选条件下的计算\n                                   结果\n\n                                   AI问答模块：根据筛选情况提供建议",
+    "characters": 777
+  },
+  {
+    "page": 61,
+    "text": "课程设计项目选题\n\n\n        实战项目：国家重点研发计划项目“冬奥会首钢赛区数字化生态创意设计研究与示范”之课\n节能云     题二“首钢赛区数字化生态自适应协同管控集成服务系统设计与开发”的智慧用能管控系统\n\n简介：节能云是把能源相关的所有业务对象，进行管理、调度、控制。比如能源设备运维、分\n布式能源监控、能源安全管理、费用管理、质量、相关管理流程优化、能源工艺等，并且面向\n工业和建筑，包括能源的生产、输配、转换等功能。本课程所讲解的节能云需实现设备管理功\n能、设备监测功能以及灯光调节功能。\n使用人员：能源管控监管部门",
+    "characters": 267
+  },
+  {
+    "page": 62,
+    "text": "课程设计项目选题\n\n企业云/电商云\n\n简介：企业云是在云计算模式下对工业企业提供软件服务，使工业企业的社会资源实现共享化。\n“工业云”有望成为我国中小型工业企业进行信息化建设的另外一个理想选择，因为“工业云”\n的出现将大大降低我国制造业信息建设的门槛。主要实现的功能包括订单管理、人员管理、生产\n管理和财务管理等功能。\n服务人员：企业用户\n使用人员：企业工作人员、企业监管机构",
+    "characters": 188
+  },
+  {
+    "page": 63,
+    "text": "课程设计项目选题\n\n\n        实战项目：2020-2022年，北京市疫情防控与复工复产监测分析； 2022年北京工业大学科技\n防疫云     抗疫工作方案及项目设计\n\n简介：防疫云是运用“互联网+”信息化手段，开发的疫情防控登记平台，具有风险地点登记\n、风险人员筛查的功能，实现针对疫情防控，快速采集数据、简化管理流程、压实工作责任、\n科学指挥决策，为常态化疫情防控提供强有力的技术和数据支撑。防疫云实现的功能主要包括\n风险楼宇管理、时空重合人员筛查等。\n服务人员：学生、教职工\n使用人员：学校管理部门、卫健委监管机构",
+    "characters": 263
+  },
+  {
+    "page": 64,
+    "text": "•实验 1：云计算平台（SaaS、PaaS、IaaS）和环境的搭建、配置、与部署机制           2 学时\n•实验 2：云服务工程设计环境、编程及开发技术                                                                  2学时\n•实验 3：SaaS Portal编程与SaaS服务中间件技术                                                                     2学时\n•实验4：PaaS 层技术与业务逻辑服务组件设计与编程                                                          2学时\n•实验5：云服务工程设计模式、服务组件设计及案例实现综合实验                                2学时\n\n\n•根据同学们的进度情况，考虑申请安排实验室时间，供同学们课后自行开展实验操作。\n•鼓励同学们自带电脑，课后自行开展实验操作。\n\nØ 互动调研：\n   ü 哪些同学自带电脑，并安装实验系统环境？",
+    "characters": 508
+  },
+  {
+    "page": 65,
+    "text": "•课堂表现与出勤占10%\n  ü 其中：考勤共计为 15 次，全勤 60分，缺席1次扣8分，迟到与早退、病假、事假各扣4分。\n  ü 平时表现40分，考核点：积极主动合作、组织小组成员开展讨论、发言和提问。\n  ü 最终成绩折算占总成绩 10%。\n•实验成绩满分100分，由考核环节1、2、3、4、5的平均成绩确定，占总成绩20%（含期中\n 成绩，占总成绩的10%）\n  ü 云计算平台（SaaS、PaaS、IaaS）和环境的搭建、配置、与部署机制 20分\n  ü Java/J2EE/程序设计基础、及Web 应用基本编程技术 20分\n  ü SaaS Portal编程与SaaS服务中间件技术 20分\n  ü PaaS 层技术与业务逻辑服务组件设计与编程 20分\n  ü 云服务工程设计模式、服务组件设计及实现综合实验 20分\n•课程项目设计（大作业）：评分100分, 占总成绩 70%\n  ü 团队团队考核：                               20%\n  ü 项目小组成果（设计文档）：     30%\n  ü 个人（项目系统设计及实施）： 50%",
+    "characters": 489
+  },
+  {
+    "page": 66,
+    "text": "一  课程核心价值\n\n二  课程核心内容描述\n\n三  教学设计和规划\n\n四  课程内容概览\n\n五  课程单元内容组织",
+    "characters": 58
+  },
+  {
+    "page": 67,
+    "text": "章节    主要内容                    授课方式      学分     日期       周次    备注\n•0课程时间安排表绪论: 课程概述             讲课        2      9.10     1\n 1         云服务工程基础            讲课        2      9.17     2\n 2                            实验        2      9.24     3     实验一\n        云计算开发环境与平台            讲课        2      10.1     4     放假，自学\n 4    云服务工程编程基础Java/C#        讲课        2      10.8     5     含预讲授实验二\n            Web应用编程\n  3       SOA 架构及技术规范         讲课        2      10.15    6     含预讲授实验二\n                              实验        2      10.22    7     实验二\n                              讲课        2      10.29    8     含预讲授实验三\n 5           SaaS 技术          讲课        2      11.5     9     含预讲授实验三\n                              讲课        2      11.12    10    含预讲授实验三\n                              实验        2      11.19    11    实验三\n 6           PaaS技术           讲课        2      11.26    12    讲授+预讲实验四\n                              实验        2      12.3     13    实验四\n 7    云服务工程应用项目案例研究           讲课/实验     2      12.10    14    讲授+预讲实验五\n                              实验        2      12.17    15    实验五\n 8        考试复习(大作业)           考试        2      12.24    16    综合实验/大作业\n               合计                       32",
+    "characters": 1204
+  },
+  {
+    "page": 68,
+    "text": "• 课堂讲授：每周2学时，10单元*2 = 20学时\n    ü Lectures [2  hours per week  10 units*2 hours = 20 hours]\n• 实验：5次 * 2学时 = 10学时\n    ü Labs [5 labs * 2 hours = 10 hours]:\n    ü 每2-3章安排有1次实验训练Each 2-3 chapter of the course has one course’s lab session.\n• 案例综合研究设计与总结：2 * 1学时 = 2学时\n    ü Case study & review report [2 * 1 hours = 2 hours]:\n• 团队设计和实施项目Team’s Programming Project:\n    ü 每个任务组在机器上完成设计和编程作业 There are design and programming assignments that require tasks\n      to be done at a computer for each Team\n• 建立微信群“2026云服务工程课程群”，日常研讨交流\n• 应急：线上/线下授课结合，\n    ü 线上：日新学堂/学习通\n    ü 腾讯会议室：《云服务工程》线上教室，#腾讯会议：xxxxxx",
+    "characters": 593
+  },
+  {
+    "page": 69,
+    "text": "•选课人数61人，分为6个团队，每个团队10-11人，每个团队确定一个选题\n•团队结构和组织Team Structure & Organization\n   ü设置1名团队负责人One Team Leader for Each Group Leadership and Management of the Group\n•设置1名学术（副）组长One Academic Head for Each Group\n   üAcademic Head in Tutoring and Mentoring  of Other Co-Members\n•团队小组成员                                        n  设立5个选题可选：\n   üTeam Members: 10-11 People                    •  E-健康医疗/康养/防疫\n   ü团队下设5-6个小组，每小组1-2人。                           •  E-教育\n•成果与考核                                            •  E-企业/商务\n   ü大作业:                                          •  节能降碳（/能源/环境）\n                                                  •  E-旅游/文化/体育等\n\n•课后由助教老师和同学们讨论确定团队构建、选题、人员分组分工方案，下周二（9月15\n 日）前反馈。\n   •由助教老师牵头，6个团队的Team Leader负责协调督促各自团队的考勤及课程学习、实验等相关事宜。",
+    "characters": 751
+  },
+  {
+    "page": 70,
+    "text": "n学习的方法 (How to get the goals? )\nnCDIO工程教育模式：\n•C：构思Conceive，产品的概念和思想 (Product Concept  and Market Screening)\n   ü 服务计算如何改变世界\n   ü 服务计算解决人类面临的挑战性问题\n   ü IP 和软件著作权\n•D：设计Design，学会面向对象的软件体系结构分析和设计思维方法 (Think)\n   ü Think in service objects, think in service components\n   ü 人类智慧的可计算模式设计：业务实体，业务过程、算法\n•I：实现Implement，实践、实践、再实践 (and Practice)\n   ü Do as many coding as possible and make them running\n   ü 在知识不完备、开发式环境进行开发的实施\n•O：运作Operate，创新和知识的再发现 (Ask questions)\n   ü Write down the questions on a piece of paper and hand it in",
+    "characters": 519
+  },
+  {
+    "page": 71,
+    "text": "    课后安排及学习参考\n\nn 课后分发：讲课课件。\nn 自由组队：按照10-11人1组自由组队，确定组长、副组长。按照实验课和大作业内容设置，\n  各组分别选定领域云服务工程选题，初步确定组内成员分工，后续可以再迭代优化。\nn UML建模技术学习参考\n   • UML 教程_w3cschool网站https://www.w3cschool.cn/uml_tutorial/uml_tutorial-19ew28y7.html。\nn PowerDesigner学习参考\n   ü “PowerDesigner16.7中文教程-数据库模型操作教程”\n   ü 视频网址：https://www.bilibili.com/video/BV17t411T7ju?from=search&seid=13368073192704032172\nn 安装和配置JDK1.8参考及JAVA编程学习参考\n   ü https://www.runoob.com/java/java-tutorial.html。按照网页中的教程完成Java开发环境的配置和基础\n     语法的学习。\nn Web应用编程学习参考（HTML, CSS, Javascript, jQuery, JSON, Bootstrap, Java Applet）\n   ü w3school 在线教程https://www.w3school.com.cn/\n   ü 菜鸟教程 -  https://www.runoob.com/\nn AI编程学习参考\n   ü 《AI编程与智能体开发》，林子雨 编著，人民邮电出版社 预计2026年11月上市销售\n   官网：https://dblab.xmu.edu.cn/post/ai-programming-agent/\n   ü Vibe Coding：AI 时代的高效编程范式，https://app.ai-shifu.cn/c/652bdd163f4a4564a1da5e291b9c3a84",
+    "characters": 848
+  },
+  {
+    "page": 72,
+    "text": "                               问题与研讨\n                                     Q & A\n\n                                       林绍福\n                    软件楼313D， linshaofu@bjut.edu.cn\n                                  2026年9月10日\n\n\n\n\n\nSchool of Software Engineering (BJUT-SSE)                      云服务工程（Cloud Service Engineering）",
+    "characters": 320
+  }
+]

@@ -1,0 +1,22 @@
+数 据 库 详 情 页 面 图
+3 ． 搭 建 掌 握 J2EE PaaS 集 成 开 发 环 境 与 平 台 （ 可 选 VisuaI Studio WCF 开 发 环 境 ）
+要 求 ：
+展 示 Tomcat 和 Wi 《 d 中 间 件 的 运 行 时 主 界 面
+以 上 为 基 本 要 求 ， 同 学 可 根 据 课 上 的 学 习 和 网 络 查 找 资 料 的 方 式 配 置 安 装 Visual Studio 的 集 成 开 发 环
+境 。
+3 ． 1 基 于 Paas 模 式 saas 门 户 开 发 环 境 与 平 台
+Tomcat 界 面 （ 127 ． 0 ． 0 ． 1 ： 8080 或 127 ． 0 、 0 ． 1 ： 8088 ）
+3 、 2 基 于 Paas 模 式 智 慧 医 疗 核 心 业 务 内 核 开 发 环 境 与 平 台
+WildFly 界 面 （ 127 、 0 ． 0 、 1 ： 8080 ）
+3 、 3 基 于 paas 模 式 VisualStudio SaaS 门 户 开 发 环 境 （ 可 选 ）
+3 、 4 基 于 Paas 智 慧 × × × 核 心 业 务 内 核 开 发 环 境 与 平 台 （ 可 选 ）
+4 、 SaaS 服 务 器 上 部 署 软 件 方 法
+4 ． 1 基 于 saas 模 式 TOMCAT 中 间 件 服 务 器
+MyEclipse 的 Se rver Runtime Environments 配 置 Tomcat 界 面
+使 用 MyEcIipse
+打 开 Tomcat ， ConsoIe 控 匍 台 截 图
+Tomcat 界 面 （ 127 ． 0 ． 0 ． 1 ： 8080 或 127 ． 0 、 0 ． 1 ： 8088 ）
+4 ． 2 基 于 saas 模 式 JBOSS 中 间 件 服 务 器
+MyEclipse 的 Server Runtime Environments 配 置 WildFly 界 面
+使 用 MyEclipse 打 开 WildFly ， Console 控 制 台 截 图
+WildFly 界 面 （ 127 、 0 ． 0 、 1 ： 8080 ）

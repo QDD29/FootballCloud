@@ -1,0 +1,17 @@
+    Tomcat 配置
+
+
+n  Web Container Server ：Tomcat Configuration
+
+p  Download Tomcat apache-tomcat-7.0.26-windows-x86.zip
+
+p  Unzip apache-tomcat-7.0.26-windows-x86.zip into directory
+   D:\Programmer\Tomcat\apache-tomcat-9.0.24
+
+
+p  Setup TOMCAT’s Home Directory
+
+      TOMCAT_HOME: D:\env\apache-tomcat-9.0.24
+
+     Add Path
+        path  D:\env\apache-tomcat-9.0.24\bin

@@ -1,0 +1,14 @@
+•领域云服务环境的工程实施
+•IaaS 层体系结构工程实施和实现
+
+•PaaS 层体系结构工程实施                                ü SaaS 层体系结构工程实施和实现
+   ü E-Organization E组织管理服务模型实施                •  云工程实施Cloud Project
+   ü E-BusinessLine E企业管理服务模型实施                •  云服务环境工厂模式实施
+   ü E-Product/Service E产品/服务管理服务                      Cloud Service Environment Factory Pattern
+     模型实施                                      •  抽象云服务环境模式实施
+   ü Multi-Tenant多租户管理服务与模型实施
+   ü Multi-Organization 多组织管理服务模型                      Abstract Cloud Service Environment Pattern
+     实施                                        •  门户模式实施Portal Pattern
+                                               •  门户构建模式实施Portal Builder Pattern
+                                               •  用户门户外观设计模式实施
+                                                       User Portal Facade Pattern

@@ -1,0 +1,53 @@
+UDD 丨 信 息 模 型
+。 UDD | 基 本 数 据 结 构
+<businessEntitY> 商 业 实 体 信 息 ·
+名 称 、 联 系 、 描
+述 、 标 识 、 分 类
+<tModel>
+<businessService>
+商 业 服 务
+信 息 （ 1 “ n ） ·
+绑 定 模 板 信 息
+（ 1 ． ． n ） ： 技 术 信 愿
+<bindingTempIate>
+訁 息 模 型
+0 UDDI 亻 ：
+businessEntity
+Busi nessKey
+name
+description
+businessServices
+categoryBag
+identifierBa
+businessService
+serviceKey
+businessKey
+name
+description
+bind ingTemplates
+cate o Ba
+． 1
+bind ingTemplate
+bind ingKey
+serviceKey
+description
+hosting Redirector
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+tModel
+name
+description
+overviewDoc
+category3ag
+identifier3ag
+identifierBag
+categoryBag
+keyed Reference
+keyName
+keyValue
+tModellnstancelnfo
+Description
+OverviewDoc

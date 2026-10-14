@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "operator": "Astra primary agent",
+  "date": "2026-09-25",
+  "tool": "Codex in-app browser via cua_repl",
+  "buildAtStart": "2026-09-25 18:16:07 +08:00",
+  "status": "PASS",
+  "scope": "Premier League only; REAL/GAME/SIMULATION separated; desktop web acceptance; mobile-width acceptance excluded by latest explicit user instruction",
+  "screenshotEvidence": "Screenshots were actually rendered and inspected in the tool conversation. No exported screenshot files are claimed.",
+  "referencesReopened": [
+    "audit/references/fc界面/review/02.jpg",
+    "audit/references/fc界面/review/04.jpg",
+    "audit/references/fc界面/review/33.jpg"
+  ],
+  "cases": [
+    {
+      "id": "B01",
+      "status": "PASS",
+      "name": "Visitor account entry opens visible login"
+    },
+    {
+      "id": "B02",
+      "status": "PASS",
+      "name": "REAL schedule → match → player → favorite",
+      "detail": "380 fixtures; Liverpool 4:2 Bournemouth; PL_R3 team statistics separate from FPL_R2 player rows; Mohamed Salah favorite persisted."
+    },
+    {
+      "id": "B03",
+      "status": "PASS",
+      "name": "Unmatched FC detail and unknown-code preservation",
+      "detail": "Kepa OVR79 potential79; independent GAME detail; 115 raw fields folded; preferredfoot raw code not guessed."
+    },
+    {
+      "id": "B04",
+      "status": "PASS",
+      "name": "Three-player comparison retains selection across keyword filter",
+      "detail": "James Milner/Tom Heaton/Kepa direct attributes: acceleration45/44/38, finishing62/12/11, shortpassing75/38/60, dribbling71/17/20, standingtackle75/15/17, stamina47/20/35; differences7/51/37/54/60/27."
+    },
+    {
+      "id": "B05",
+      "status": "PASS",
+      "name": "REAL lineup save → reopen → update",
+      "detail": "浏览器验收阵容 20260925; 11 starters retained across name search; S11 Mohamed Salah; persisted note changed on reopen."
+    },
+    {
+      "id": "B06",
+      "status": "PASS",
+      "name": "Permanent transfer full UI flow",
+      "detail": "SIM only: Mohamed Salah Liverpool→Arsenal; draft fee1234.56 edited1200.25 GBP; submit, source accept, target complete; cancel confirmation retained ACCEPTED; confirm changed registration/history."
+    },
+    {
+      "id": "B07",
+      "status": "PASS",
+      "name": "Shortlist and loan full UI flow",
+      "detail": "Mohamed Salah added shortlist; Arsenal→Liverpool LOAN0.00GBP; submit/source accept/target complete. Owner Arsenal, playing Liverpool, active loan."
+    },
+    {
+      "id": "B08",
+      "status": "PASS",
+      "name": "Loan due return via simulation clock",
+      "detail": "Advanced to2027-01-16T12:00 local; preview1 return; actual1 return; owner/playing Arsenal, history return at2027-01-15T12:00 local."
+    },
+    {
+      "id": "B09",
+      "status": "PASS",
+      "name": "Duplicate bundled import and explicit reprocess",
+      "detail": "8098 MAINTAINER: duplicate reused original published batch; reprocess created batch-38e2d2be-3413-446e-b706-c69417beeb92, REVIEW_REQUIRED; original release unchanged."
+    },
+    {
+      "id": "B10",
+      "status": "PASS",
+      "name": "Review → publication → release creation",
+      "detail": "counts checked via real HTTP:380matches760team29747player665season884subjects20teams303quarantined. UI prompt resolved issue retaining quarantine; published real-3edb6573-6c27-47d2-8082-8f1454fd8e6c; createdrelease-30d013f7-22ba-4a67-89b0-295e5356a631."
+    },
+    {
+      "id": "B11",
+      "status": "PASS",
+      "name": "Activate → portal version → rollback",
+      "detail": "After18:42 corrective build, UI activated release-30d013f7-22ba-4a67-89b0-295e5356a631 and rolled back release-25cc7b9b-1559-4b1a-a1fe-9920adffa232 without reload. REAL label matched each release and380matches remained. Final active restored to original."
+    },
+    {
+      "id": "B12",
+      "status": "PASS",
+      "name": "Desktop1366x900 visual verification",
+      "detail": "Actual screenshots reviewed for FC Kepa attribute card/radar,11-starter pitch,14bench slots,save/cancel separate buttons,and management publication. User explicitly removed mobile-width optimization/acceptance from scope; earlier390px checks are partial only, final mobile patch not retested."
+    },
+    {
+      "id": "B13",
+      "status": "PASS",
+      "name": "Publication rollback preserves unsaved historical lineup edits",
+      "detail": "8098UI saved/reopened plan发布切换保留阵容20260925, edited note, rolled back release viaadmin, returned to still-open historical editor and saved. IndependentHTTP confirmed lineup-21227e9e-edb1-43c0-88de-8c33621fa71a contextId real-3edb6573-6c27-47d2-8082-8f1454fd8e6c,11slots,version1,note preserved."
+    },
+    {
+      "id": "B14",
+      "status": "PASS",
+      "name": "Final admin navigation and disabled QA account",
+      "detail": "Final18:51WAR: data management aria-current=page; original release active. ApprovedQAmaintainer disabled after tests; old HTTP session401,new login401; browser read queue displayed UNAUTHENTICATED requestd4f2b7a8-8265-481d-bada-25657a1411b9. See browser-qa-disabled.json."
+    },
+    {
+      "id": "B15",
+      "status": "PASS",
+      "name": "Final public portal and standings",
+      "detail": "8088 final18:51build visitor reads380matches;20-team PL standings with source R1 fixture results and explicit rule version; desktop screenshot actually reviewed."
+    },
+    {
+      "id": "B16",
+      "status": "PASS",
+      "name": "Final simulation history refresh and zero duplicate return",
+      "detail": "After final deployment, existing owner reopened Salah membership:owner/playingArsenal,one priorLOAN_RETURN. Refresh history hid stale detail. Advance to2027-01-17T12:00 local preview0/0 and actual0expiredOffers/0returnedLoans. Logged out afterward."
+    }
+  ],
+  "pending": [],
+  "buildAtEnd": "2026-09-25 18:51:22 +08:00",
+  "evidenceLimits": [
+    "HTTP suites retain original execution times; not all rerun after frontend-only fixes.",
+    "No real confirmed cross-source identity is claimed; only independently retained GAME and controlled QA matching tests.",
+    "Mobile final acceptance excluded by explicit user steering.",
+    "Screenshots actually inspected inline; no screenshot export files."
+  ],
+  "finalArtifacts": {
+    "earSha256": "f66fe8d4ddace8889e4738d825db574c54ec26814735c40140ffc082fc0018ad",
+    "warSha256": "bbe171072c166e5f2a5ac062fe4a0f80fd3cdb365e33e31b6f310536994bcd99"
+  },
+  "finalRecordVerifiedAtUtc": "2026-09-25T11:05:14.479637+00:00"
+}

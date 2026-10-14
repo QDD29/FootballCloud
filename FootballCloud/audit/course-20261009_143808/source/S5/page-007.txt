@@ -1,0 +1,9 @@
+服务计算工程（Services Computing Engineering）
+   ü 旨在介绍服务计算的入门级知识体系，包括服务、服务技术和服务系统的基本概念和方法。
+   ü Aims to introduce the entry-level body of knowledge areas of services computing, including the basic
+     concept and methodologies of services, services technologies and services systems.
+ - 分布式计算环境和信息基础设施（云计算、网格计算环境）
+    Distributed Computing Environment and Information Infrastructure (Cloud Computing,
+ Grid-Computing Environment)
+  - 面向服务的计算基础 Services-Oriented Computing Fundamentals
+  - SOA框架和设计模式 The Framework of SOA and Design Patterns

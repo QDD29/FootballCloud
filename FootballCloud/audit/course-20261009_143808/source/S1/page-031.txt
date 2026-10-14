@@ -1,0 +1,11 @@
+   MyEclipse 集成开发环境
+
+
+n MyEclipse IDE Environment
+
+1 Java Editor             (Java  程序编辑器)
+2 Project Wizard      （项目生成器）
+3 Build Environment （集成的编译/解释环境）
+4 Run Environment  （集成调试和配置环境）
+5 Resources & Toolsets：（工具和资源集成环境）
+6 Container Server Configuration：服务器配置环境

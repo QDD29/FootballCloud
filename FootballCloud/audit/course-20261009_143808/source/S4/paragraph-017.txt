@@ -1,0 +1,15 @@
+软件架构建模核心技术基础 Core Technical Foundation for Modeling of SA
+企业架构(Enterprise Architecture)设计标准
+
+
+
+
+业务参考模型Business Reference Model
+技术参考模型Technical Reference Model
+
+组件/服务参考模型Component/Service Reference Model
+
+数据/信息参考模型Data/Information Reference Model
+
+绩效参考模型Performance Reference Model
+NOTES:

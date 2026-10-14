@@ -1,0 +1,54 @@
+软 件 建 模 流 程
+。 软 件 建 模 基 本 步 骤
+/ 分 析 思 考 兮 框 架 设 计 兮 概 要 设 计 （ 信
+息 组 织 ） 兮 详 细 设 计 兮 集 成 验 证 原
+型 构 造 与 测 试 兮 评 估 与 改 进
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+0 UML??
+。 OO/UML 建 模 流 程
+/ 客 户 描 述 需 求 ， 分 析 人 员 从 用 户 描 述 中 获 取 用 例 。
+/ 分 析 人 员 从 用 例 图 中 得 出 概 念 模 型 ， 并 分 析 出 活 动
+图 、 顺 序 图 、 状 态 图
+/ 设 计 人 员 从 顺 序 图 中 设 计 出 类 图 ， 以 及 边 界 。
+/ 程 序 人 员 编 程 实 现 。
+知 识 ． 经 輪 ， 地
+揣 達 等 的 慟 入
+到 成
+原 型 陶 造 和
+应 模 的 步 0
+相 互 交 流
+在 工 具 里 将 获
+取 的 信 息 织 ，
+产 生 图
+更 多 考 图 的
+- 细 ， 将 佴 雪
+得 更 仔 细
+将 爭 或 与
+- 項 目 中 其 他 图
+型 集 成 ， 确 保 他 们
+之 的 一 皱 性
+构 透 原 型
+不 符 合 要 求 ， 返
+回 修 改
+OOA
+分 析
+一 兮 OOD
+计
+类 图
+一 兮 OOP
+活 动 玺
+通 过 客 户 的 需 求 述
+用 例 （ 芒 讠 去
+顺 “ 一 边 界 一 实 现
+业 务 流 惺
+状 态 图
+4 ℃ lass Diagram 7 ． DeIpoyment Diagram
+I .Use-Case D iagram
+2 ， sequence diagram
+3 ， Collaboration/
+Communication diagram
+5 .Package Diagram
+6.State Diagrams
+* 图 片 引 自 互 联 网

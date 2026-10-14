@@ -1,0 +1,36 @@
+{
+  "observed_at": "2026-10-09T17:39:39.065764+08:00",
+  "scope": "configured file only; no live management query; no credentials or raw security block emitted",
+  "datasources": [
+    {
+      "attributes": {
+        "jndi-name": "java:/jdbc/FootballDS",
+        "pool-name": "FootballDS",
+        "enabled": "true",
+        "use-java-context": "true"
+      },
+      "source_path": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\configuration\\standalone.xml",
+      "lines": {
+        "connection-url": [
+          137,
+          145
+        ],
+        "driver": [
+          138,
+          146
+        ],
+        "transaction-isolation": [
+          147
+        ]
+      },
+      "connection-url": "jdbc:mysql://127.0.0.1:3306/football_cloud_dev_20260925?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=UTC&rewriteBatchedStatements=true",
+      "driver": "mysql-connector-java-5.1.49.jar_com.mysql.jdbc.Driver_5_1",
+      "transaction-isolation": "TRANSACTION_READ_COMMITTED",
+      "credential_configuration_present": true,
+      "validation": {
+        "check-valid-connection-sql": "SELECT 1",
+        "background-validation": "true"
+      }
+    }
+  ]
+}

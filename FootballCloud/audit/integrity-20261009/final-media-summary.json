@@ -1,0 +1,39 @@
+{
+  "real": 884,
+  "ability": 546,
+  "teams": 20,
+  "matches": 380,
+  "realMissing": 0,
+  "abilityMissing": 0,
+  "firstReal": {
+    "id": "REAL:PL:PLAYER:622758",
+    "name": "Aarón Anselmino",
+    "kind": "PLAYER",
+    "sourceId": "622758",
+    "parentId": null,
+    "region": null,
+    "type": null,
+    "position": "DEF",
+    "nationality": null,
+    "coverage": "PARTIAL",
+    "standingsApplicable": null,
+    "startDate": null,
+    "endDate": null,
+    "sourcePath": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+    "logicalRow": 10043,
+    "packageHash": "d911478e0a88b56ecddd2a7b6b595f47aafc4e8ed20e31a79e89507b303ff21e",
+    "portrait": "assets/media/real-heads/p622758.png",
+    "exists": true
+  },
+  "firstGame": {
+    "gamePlayerId": "GAME:FC26:PLAYER:138412",
+    "name": "James Milner",
+    "gameTeamId": "GAME:FC26:TEAM:1808",
+    "overallrating": 73,
+    "potential": 73,
+    "matchStatus": "UNMATCHED",
+    "snapshotId": "game-649871d5-4906-46ba-a47b-40b6a0cabbca",
+    "portrait": "assets/media/heads/p138412.png",
+    "exists": true
+  }
+}

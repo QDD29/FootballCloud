@@ -1,0 +1,19 @@
+     基于XML和SOAP的服务互操作
+
+
+
+n  互操作是满足用户在很少或没有了解各种功能单元的特点的情况下在这些功能单元(如对象或服务)
+之间的通讯、执行程序、转换数据的能力。                                                                              信封的
+                                                                <SOAP-ENV:Envelope               名空间
+n  服务互操作通过服务交互实现。                                               xmlns:SOAP-ENV=
+                                                                "http://www.w3.org/2001/06/soap-envelope"
+                                                                SOAP-ENV:encodingStyle=
+                                                                "http://www.w3.org/2001/06/soap-encoding">
+                                                                <SOAP-ENV:Body>
+                                                                <m:GetLastTradePrice xmlns:m="Some-URI">
+                                                               消息的<symbol>IBM</symbol>
+                                                               名空间</m:GetLastTradePrice>       消息
+                                                                </SOAP-ENV:Body>               (Message)
+                                                                </SOAP-ENV:Envelope>
+                                                                                             信封
+                                                                                             (Envelope)

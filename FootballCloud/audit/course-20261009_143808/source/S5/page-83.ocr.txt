@@ -1,0 +1,11 @@
+SCA 设 计 域
+Design Domain Of Services—Oriented Components
+到 设 计 方 法 概 述
+Overview of all methods
+1. MOd 刨 斷
+4 ． interfaces
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY

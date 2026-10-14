@@ -1,0 +1,40 @@
+到 web 服 务 体 系 结 构 的 基 础 是 三 种 角 色 ： 服 务 供 应 者 、 服 务 注 册 库 （ 服 务 中 介 ） 和 服 务
+需 求 者 ， 以 及 三 者 之 间 的 三 种 交 互 操 作 ： 发 布 、 查 找 和 绑 定 。
+web 服 务 模 型
+WS D L, SOAP
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+。 web 服 务 组 成 角 色
+/ 服 务 供 应 者 拥 有 网 络 可 访 问 的 软 件 模 块 （ 即 web 服 务
+的 实 现 ） ， 并 定 义 为 一 项 web 服 务 的 服 务 描 述 ， 然 后
+向 服 务 的 需 求 者 或 服 务 注 册 库 （ 服 务 中 介 ） 发 布 。
+/ 服 务 请 求 者 通 过 查 找 操 作 从 本 地 或 者 服 务 注 册 库 （
+服 务 代 理 ） 获 取 服 务 描 述 ， 并 使 用 服 务 描 述 与 服 务
+供 应 者 绑 定 ， 调 用 或 交 互 执 行 web 服 务 的 实 现 。
+/ 服 务 注 册 库 ： 是 可 搜 索 的 服 务 供 应 者 发 布 的 服 务 描
+述 的 注 册 库 ， 实 际 上 是 服 务 的 注 册 交 换 中 心 和 服 务
+中 介 。
+。 web 服 务 的 交 互 操 作
+/ 发 布
+/ 查 找
+/ 绑 定
+ervlce
+escri ti
+Service Registry
+/Broker 服 务 注
+弋 理
+Find
+Service
+Bind
+Requestor 月 艮
+需 求 者
+（ 引 自 旧 M ）
+Publish
+SDL, U D D
+Service
+provider 服 务
+Service
+ervlce
+escri t

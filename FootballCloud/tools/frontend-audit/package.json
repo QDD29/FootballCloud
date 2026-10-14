@@ -1,0 +1,10 @@
+{
+  "name": "football-cloud-frontend-audit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local development audits; not shipped in the portal WAR",
+  "scripts": {
+    "audit": "lighthouse http://127.0.0.1:8088/football-portal/#home --preset=desktop --only-categories=performance,accessibility,best-practices --chrome-flags=--headless --output=json --output=html --output-path=../../audit/frontend-20261009/lighthouse --quiet"
+  },
+  "devDependencies": { "lighthouse": "13.5.0" }
+}

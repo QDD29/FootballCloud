@@ -1,0 +1,22 @@
+小结
+主题：云服务工程SOA设计基础
+软件设计的多维建模：EA方法论，软件体系架构（SA）的核心技术基础
+绩效参考架构Performance Reference Architecture
+业务参考架构Business Reference Architecture
+技术参考架构Technical Reference Architecture
+组件参考架构Component Reference Architecture
+数据参考架构Data/Information Reference Architecture
+云服务工程建模基础：PowerDesigner 构建云服务理论和服务模式
+软件开发模型、软件模型设计方法、UML建模技术、PowerDesigner建模技术
+ICloudService、CloudServiceFactory
+EnterpriseCloudService、 EducationCloudService、 HealthcareCloudService、 GovermentCloudService
+云服务技术参考模型：IaaS层体系架构与技术、PaaS层应用与技术、SaaS层应用与技术
+COCI技术基础：SaaS智能客户服务终端及SaaS、PaaS、IaaS服务器集群与中间件
+J2EE框架：J2EE架构、多层模型、技术体系（服务器端和客户端）、J2EE标准服务
+WCF技术基础：SOA和WCF的概念，WCF的定位及适用场景、特性、体系架构、机制
+
+
+
+
+
+NOTES:

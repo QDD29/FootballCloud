@@ -1,0 +1,22 @@
+{
+  "check": "real-it",
+  "exitCode": 0,
+  "started": "2026-10-09T14:49:35.2591322+08:00",
+  "command": "D:\\大学\\移动软件开发\\SoftwareDeveloping\\apache-maven-3.9.16\\bin\\mvn.cmd",
+  "finished": "2026-10-09T14:49:55.9554268+08:00",
+  "arguments": [
+    "-f",
+    "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\isolated-src\\pom.xml",
+    "-Dmaven.repo.local=D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\B\\m2-cache",
+    "-B",
+    "-ntp",
+    "-o",
+    "-pl",
+    "football-integration-tests",
+    "-am",
+    "test",
+    "-Dtest=RealApiIT",
+    "-Dsurefire.failIfNoSpecifiedTests=false",
+    "-Dfootball.api.baseUrl=http://127.0.0.1:8088/football-portal/api/v1"
+  ]
+}

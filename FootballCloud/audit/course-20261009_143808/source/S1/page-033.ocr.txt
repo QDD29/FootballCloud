@@ -1,0 +1,43 @@
+的
+MyEc 丨 ipse Java 企 业 版
+MyEclipse Java Enterprise
+SourceCodes -Java - Dashboard 一 M li se Ente •se Workbench
+File Edit Navigate Search Project Run Window Help
+记
+MyEclipse Dashboard
+mueclipse
+A1ready have project?
+0 lmport project from file system
+Get started on S o•ething nev ！
+0
+Latest Hevs
+MyEclipse 2021 Sneak Peek—Awesome AF
+GOt a project in S ource control?
+0 Check out as Maven project 行 om SCM
+lmport projects from Git
+Docu•entation
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+0
+0
+JEE
+C10ud
+Modern Web
+Reports & DB
+General Learning Center
+'hat dO you vant tO
+． · Create an EAR Project
+Create an EJB Project
+0 Create a Web Project
+do ？
+Create 月 Weh Fraament Proipct
+Examples Delivery Log Templates
+MetrlCS
+Developing 」 EE Enterprise Applications
+Developing an EJB 3 Stateless Session Bean
+Creating Web Projects in MyEclipse
+Using Web Fragments with Web Projects
+[ ] Don't show dashboard on startup

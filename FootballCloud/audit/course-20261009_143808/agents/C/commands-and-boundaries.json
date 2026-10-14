@@ -1,0 +1,34 @@
+{
+  "write_scope": "D:\\云服务工程项目\\FootballCloud\\audit\\course-20261009_143808\\agents\\C",
+  "executed": [
+    "读AGENTS和统一进度顶部",
+    "rg --files --hidden工作区及安装/最近IDE工作区检索",
+    "版本查询java/javac/Maven/ServerInfo/mysqld",
+    "CIM进程及NetTCP监听只读查询(提升)",
+    "归档manifest/entry/class major/SHA256读取",
+    "只读SELECT MySQL版本/40表/外键元数据(提升)",
+    "MyEclipse配置及卸载注册表读取",
+    "恢复17:36和用户启动后17:51只读进程/端口刷新，另存不覆盖旧证据",
+    "安全白名单解析DS配置，不输出security块",
+    "runtime API manifests Servlet/JSP/JPA/JTA/EJB核对",
+    "本地管理CLI只读enabled与test-connection-in-pool均success",
+    "36证据路径/行号和A候选REQ引用完整性验证"
+  ],
+  "not_executed": [
+    "启停服务",
+    "迁移/写入/清理正式数据库",
+    "覆盖源码/配置/部署包",
+    "C本轮源码新构建",
+    "C发起HTTP/浏览器运行",
+    "限制后实际报告/模型内容审查"
+  ],
+  "failures": [
+    "默认CIM拒绝，提升只读查询成功",
+    "默认MySQL套接字10013，提升只读查询成功",
+    "bundled Python没有pymysql，采用mysql.exe并用MYSQL_PWD内存环境传密码",
+    "Maven版查询前输出Access is denied，但后续输出Maven与Java版本，未视为构建通过",
+    "默认Oracle java -version未及时返回，结束查询，只用FileVersion记默认路径版本",
+    "CLI --commands括号被bat解析失败，无操作执行；改已审固定--file后成功"
+  ],
+  "excluded_artifacts_manifest": "USER_SCOPE_EXCLUSIONS.json"
+}

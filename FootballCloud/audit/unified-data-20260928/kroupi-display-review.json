@@ -1,0 +1,16 @@
+{
+  "reviewedAt": "2026-09-28",
+  "realId": "REAL:PL:PLAYER:560262",
+  "realName": "Junior Kroupi",
+  "realSource": "pl_stats/Bournemouth_91/players_stats/2025-26_players_stats.csv",
+  "realTeamId": "REAL:PL:TEAM:91",
+  "gameId": "GAME:FC26:PLAYER:277909",
+  "gameName": "Eli Junior Kroupi",
+  "gameSource": "data/offline/pl_players_full_from_save.csv",
+  "gameTeamId": "GAME:FC26:TEAM:1943",
+  "evidence": "Unique Junior Kroupi name within both local datasets; same reviewed Bournemouth/AFC Bournemouth team alias. FC player_targets.csv confirms playerid/headassetid 277909 and current_teamid 1943. image_link_index.csv maps object_id 277909 to the exported PNG. PNG opened and checked for standard color portrait format.",
+  "portrait": "images/png/heads/p277909.png",
+  "status": "ROOT_REVIEWED_DISPLAY_ONLY",
+  "businessIdentityConfirmed": false,
+  "limitations": "No shared REAL/FC numeric identifier and no REAL DOB in supplied data. This alias only selects a portrait; it does not merge statistics, career membership or FC attributes."
+}

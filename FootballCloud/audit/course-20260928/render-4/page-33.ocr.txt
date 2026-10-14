@@ -1,0 +1,51 @@
+UML 建 模 技 术
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+。 UML 是 用 来 描 述 模 型 的 ， 用 模 型 来 描 述 系 统 的 结 构 或 静 态 特 征 ， 以 及 行 为 或 动 态 特 征 。 从 不
+同 的 视 角 为 系 统 的 构 架 建 模 ， 形 成 系 统 的 不 同 视 图 (VIEW) 。
+/ 用 例 视 图 （ use case view)
+/ 逻 辑 视 图 (logical view ） / 结 构 模 型 视 图 (structural model view)/ 静 态 视 图 (static view)
+/ 并 发 视 图 (concurrent view)/ 行 为 模 型 视 图 (behavioral model view)/ 动 态 视 图 (dynamic view)
+/ 组 件 视 图 (component view)/ 实 现 模 型 视 图 (implementation model view)
+/ 配 置 视 图 (deployment view)/ 环 境 模 型 视 图 (environment model view)/ 物 理 视 图 (physical view)
+C011aboration
+Group Of responsibilities<—
+AdditionaI c
+nentS Can
+be used for clarification
+Use Case
+Register Student
+Additiona1
+be used for
+№ 茈 y fra 盍
+： 皿 匕 state
+0 the ±ject
+lnsett
+： n t 瞠 d
+state
+ts can
+Active C1ass
+SchOOl
++ name ： String
++ address: Stnng
++ add Department 0
+Component
+Attributes
+| n 楠
+exit
+此 al S
+(Failure)
+transaction
+覽 a 匕
+厩 t from menu
+C 開 上
+NOte is added here for additional i nformation
+Additiona1
+components Can
+* 图 片 引 自 互 联 网
+be added
+Note
+lnit.lal
+?inal
+§ ta 愧

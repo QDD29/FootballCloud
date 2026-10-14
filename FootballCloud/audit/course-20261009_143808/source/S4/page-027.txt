@@ -1,0 +1,22 @@
+数据
+/
+信息体系架构 
+Data/Information Architecture
+数据描述
+:
+提供一种统一描述数据的方法，从而支持数据的发现和共享。
+      
+Data Description
+: Provides a means to uniformly describe data ,thereby supporting its discovery and sharing.
+数据上下文：
+通过一种根据分类法对数据进行分类的方法来促进数据的发现。此外，还支持在
+COI
+中取消对权威数据资产的定义。
+      Data context: Facilitates discovery of data through an approach to the categorization of data according to taxonomies. Additionally, enables the 
+deifinition
+ of authoritative data assets within a COI.
+数据共享：
+支持数据的访问和交换，其中访问由临时请求（如数据资产的查询）组成，交换由各方之间固定的、重复发生的事务组成。由数据上下文和数据描述标准化区域提供的功能启用。 
+      Data Sharing: Supports the access and exchange of data where access consists of ad-hoc requests (such as a query of a data asset), and exchange consists of fixed, re-occurring transactions between parties. Enabled by capabilities provided by both the Data Context and Data Description standardization areas.
+     
+[NOTES]

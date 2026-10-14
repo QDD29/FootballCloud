@@ -1,0 +1,13 @@
+Paas 层 服 务
+到 paas 层 ： 基 础 软 件 服 务 池 ， 提 供 基 础 软 件 服 务 ， 包 括
+CS
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+* 各 种 基 础 性 的 中 间 件 服 务 器 服 务 ： web 服 务 中 间 件 服 务 ： 巧 、 TOMCAT ，
+MAVEN ， ANT ， GIT ， JBOSS, WebIogic, .Net Framework
+* 开 发 环 境 与 平 台 服 务 ： MyEclipse 20 VisuaI Studio 2013 / 2015 / 2017 / 2019
+* 测 试 平 台 服 务 ：
+* 服 务 集 成 平 台 服 务 ：
+* 数 据 库 及 管 理 服 务 ：
+* 网 络 配 置 与 管 理 服 务 ：

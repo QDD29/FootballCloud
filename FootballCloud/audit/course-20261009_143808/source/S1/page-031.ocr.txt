@@ -1,0 +1,15 @@
+MyEc 丨 ipse 集 成 开 发 环 境
+0 MyEclipse 旧 E Environment
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+1 Java Editor
+0 ava 程 序 编 辑 器 ）
+（ 项 目 生 成 器 ）
+2 Project Wizard
+3 Build Environment （ 集 成 的 编 译 / 解 释 环 境 ）
+4 Run Environment （ 集 成 调 试 和 配 置 环 境 ）
+5 Resources & Toolsets ： （ 工 具 和 资 源 集 成 环 境 ）
+6 Container Server Configuration ： 月 务 器 酉 己 置 环 境

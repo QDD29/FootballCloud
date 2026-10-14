@@ -1,0 +1,14 @@
+EJB Server 酉 己 置
+0 EJ B Container Server ： EJ B Configuration
+囗 Download JBoss jboss-as-distribution-6.I.O.Final.zip
+囗 Unzip jboss-as-distribution-6.I.O.Final.zip intO directory
+D:\Programmer\CloudComputing\wildfIy-10.O.0.FinaI
+囗 Setup TOMCAT's Home Directory
+」 BOSS HOME: D:\env\wildfIy-10.0.O.FinaI
+Add Path
+path D:\env\wiIdfIy-IO.O.O.FinaI\bin
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY

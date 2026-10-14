@@ -1,0 +1,25 @@
+SCA 设 计 域 ： 业 务 服 务 案 例
+到 服 务 和 组 件 目 录
+Service and component categories
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+lnteraction
+Business Process
+Business Function
+Business Data
+0
+0 Business setvices (and application
+setvices) can be categorized
+0 Components that implement the services
+have the same category:
+lnteraction service lnteraction
+component
+Business process service 9 business
+process component
+Business function service 9 business
+function component
+Business data service business
+data component

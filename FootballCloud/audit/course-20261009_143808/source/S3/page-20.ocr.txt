@@ -1,0 +1,33 @@
+丸 1 彳 上 /
+应 用 场 景 与 功 能 模 型
+· 领 域 云 服 务 系 统 应 用 场 景 与 功 能 模 型
+· Case: 智 慧 企 业 云 服 务 环 境 服 务 理 论 与 模 式
+/ 应 用 场 景 图
+/ 例 图
+客 户 端 CIient
+ontro er
+服 务 器 Server
+aca e
+ervlce
+apper
+ervlce 0
+ntlty
+主 册
+企 娃 用
+审 核
+览 企 信 息
+登 录
+管 哩 产 品
+数 据 库 Databases
+硬 件 Hardware
+Hardware Server N etwo rk NOde Databases
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+笪 哩 员
+添 加 卉 品 信 息
+皚 改 产 品 信 息
+下 架 声 品
+EMoble Devices

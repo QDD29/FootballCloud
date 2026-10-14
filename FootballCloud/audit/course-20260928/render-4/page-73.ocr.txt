@@ -1,0 +1,37 @@
+WCF 的 定 位 及 适 用 场 景
+0 WCF 在 Windows .NET Framework v3 ． 0 的 架 构 中 的 定 位
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+您 的 汩 力 ． 我 们 的 动 力
+微 软 《 中 国 } 有 公 司
+。 WCF 的 适 用 场 景
+/ 面 向 SOA 体 系 的 解 决 方 案
+/ 安 全 的 服 务 体 系
+/ 需 要 与 其 他 平 台 交 互
+/ 在 多 个 服 务 器 上 运 行 服 务 以 支 撑 大 量 的 访
+问 负 荷 、 大 数 据 量 处 理 、 数 据 挖 掘 等 工 作
+/ 通 信 技 术 之 间 的 迁 移
+什 么 是 WCF?
+Windows Communication Foundation
+Microsoft@ .NET F ra m ework v3 ． 0 的 组 成 部 多
+_ Windows Vista@ 扌巢 作 系 3C 和 Windows Server@ 2008 扌 作 系
+统 的 一 部 分
+_ Windows@ XP Service Pack 2 (SP2) 与 Windows Server@
+2003 也 支 持
+1 Windows@ Presentation
+Foundation (WPF)
+2 Windowsa Workf10vv
+Foundation (WF)
+3 Windows@ CardSpaceTM
+* 图 片 引 自 互 联 网
+WPFI
+、V《n山 〕 ws Vista
+F2
+CardSpacea
+WCF
+Frame•.•. ℃ rk 2 0
+WindOWS Server WindOWS Server
+Windows XP SP2
+2003
+2D08

@@ -1,0 +1,74 @@
+[
+  {
+    "topic": "Java EE",
+    "actual": "7.0 provided",
+    "build_configuration": "D:\\云服务工程项目\\FootballCloud\\pom.xml:6",
+    "requirement_id": "REQ-API-007",
+    "interpretation": "教材未指定该规范版本；事实对照",
+    "runtime_api_evidence": "C-EV-032",
+    "source_code_evidence": "evidence-index C-EV-002..017"
+  },
+  {
+    "topic": "Servlet",
+    "actual": "target descriptor3.1; Tomcat API4.0",
+    "build_configuration": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\webapp\\WEB-INF\\web.xml:2",
+    "requirement_id": "REQ-API-007",
+    "interpretation": "有HttpServlet实际入口，业务执行由主Agent",
+    "runtime_api_evidence": "C-EV-032",
+    "source_code_evidence": "evidence-index C-EV-002..017"
+  },
+  {
+    "topic": "JSP",
+    "actual": "Tomcat API2.3; no .jsp in portal webapp search",
+    "build_configuration": "D:\\云服务工程项目\\FootballCloud\\football-portal\\src\\main\\webapp\\WEB-INF\\web.xml:5",
+    "requirement_id": "REQ-API-007",
+    "interpretation": "未用JSP不自动不符合；p27技术介绍",
+    "runtime_api_evidence": "C-EV-032",
+    "source_code_evidence": "evidence-index C-EV-002..017"
+  },
+  {
+    "topic": "EJB",
+    "actual": "plugin3.2; installed API3.2",
+    "build_configuration": "D:\\云服务工程项目\\FootballCloud\\pom.xml:15",
+    "requirement_id": "REQ-API-007",
+    "interpretation": "业务行为由B",
+    "runtime_api_evidence": "C-EV-032",
+    "source_code_evidence": "evidence-index C-EV-002..017"
+  },
+  {
+    "topic": "JPA",
+    "actual": "descriptor/API2.1; Hibernate provider5.0.7",
+    "build_configuration": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\src\\main\\resources\\META-INF\\persistence.xml:2",
+    "requirement_id": "REQ-ARCH-003",
+    "interpretation": "配置与运行加载；实际数据库操作链另复核",
+    "runtime_api_evidence": "C-EV-032",
+    "source_code_evidence": "evidence-index C-EV-002..017"
+  },
+  {
+    "topic": "JTA",
+    "actual": "transaction-type JTA; installed API1.2",
+    "build_configuration": "D:\\云服务工程项目\\FootballCloud\\football-persistence\\src\\main\\resources\\META-INF\\persistence.xml:2",
+    "requirement_id": "REQ-API-007",
+    "interpretation": "理论API列表不独立强制业务功能；具体事务覆盖由B",
+    "runtime_api_evidence": "C-EV-032",
+    "source_code_evidence": "evidence-index C-EV-002..017"
+  },
+  {
+    "topic": "JDBC",
+    "actual": "driver implementation5.1.49/API4.2",
+    "build_configuration": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\configuration\\standalone.xml:146",
+    "requirement_id": "REQ-API-007",
+    "interpretation": "部署端驱动，无指定固定版出处",
+    "runtime_api_evidence": "C-EV-032",
+    "source_code_evidence": "evidence-index C-EV-002..017"
+  },
+  {
+    "topic": "JNDI datasource",
+    "actual": "FootballDS enabled; READ_COMMITTED; pool testtrue",
+    "build_configuration": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\configuration\\standalone.xml:144",
+    "requirement_id": "REQ-ARCH-002",
+    "interpretation": "配置与池连通不代替完整业务链",
+    "runtime_api_evidence": "C-EV-032",
+    "source_code_evidence": "evidence-index C-EV-002..017"
+  }
+]

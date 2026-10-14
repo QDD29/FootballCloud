@@ -1,0 +1,20 @@
+一
+软件
+设计的
+多维建模
+内容纲要
+二
+云服务工程建模基础
+三
+COCI
+技术
+基础
+四
+J2EE
+架构
+五
+Windows
+通信基础
+WCF
+[NOTES]
+COCI: Cloud-based Open Cyber-Infrastructure

@@ -1,0 +1,45 @@
+基 于 )(ML 和 SOAP 的 服 务 互 操 作
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+到 互 操 作 是 满 足 用 户 在 很 少 或 没 有 了 解 各 种 功 能 单 元 的 特 点 的 情 况 下 在 这 些 功 能 单 元 （ 如 对 象 或 服 务 ）
+之 间 的 通 讯 、 执 行 程 序 、 转 换 数 据 的 能 力 。
+占 封 的
+名 空 间
+<SOAP-ENV:Envelope
+xmlns ： SOAP-ENV=
+到 服 务 互 操 作 通 过 服 务 交 互 实 现 。
+服 务 请 求 者
+'http://www.w3.org/20Q1/06fs6ap-enveI$é
+》 http://www.w3.org/2001/06/soap-encoding">
+<SPAP-ENVBOdY>
+etLastTradePrice xmlns:m= 'Some-URl'
+应 用
+1
+SOAP
+网 络 协 议
+基 于 XML 消 息 机
+刂 的 分 布 式 计 算
+4
+响 应
+请 求 （ 服 务 调 用 ）
+服 务 提 供 者
+应 用
+web 服 务
+SOAP
+网 络 协 议
+' 息 的 >iBM</symbol>-
+空 间 -astTradeP-rLce>-
+< AP-ÉNV:BOdY>
+< SOAP-ENV:Envelo e>
+S OAP EnveIope
+SOAP Header
+SOAP BIock
+SOAP BIOCk
+SOAP Body
+SOAP BIock
+SOAP BIock
+Message)
+nvelope)

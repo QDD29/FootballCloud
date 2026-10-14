@@ -1,0 +1,13 @@
+•英文名称：Cloud Service Engineering
+•学　　时： 32 (讲授 20 学时，实验+大作业 12 学时)
+•学       分：32
+
+
+•北工大软件工程大数据方向本科生
+    Senior Students  in Software Engineering, BJUT
+•专业限选课之一
+    As One of Core Selective Courses in Software Engineering
+•先修课程：
+   ü Object-Oriented Design & Programming,
+   ü C++/Java/C# Programming,
+   ü Hands-on Design/Development Experiences

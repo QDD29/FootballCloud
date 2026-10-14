@@ -1,0 +1,18 @@
+0
+E 一 产 品 / 服 务 / 资 源 模 型
+的 E · 产 品 / 服 务 / 资 源 服 务 管 理 建 设 目 标
+/ E-Product 模 型 ：
+/ E-Product 入 库 管 理 服 务 （ 分 类 、 录 入 、 采 集 、 查 询 、 ， 一 ） ·
+/ E-Product 上 架 管 理 服 务 （ 定 价 、 优 惠 、
+/ E-Product 电 子 商 务 服 务 （ 查 找 / 搜 寻 / 过 滤 、 查 询 、 选 择 、 订 单 、 配 送 、
+/ E-Product 市 场 调 研 管 理 服 务 ：
+/ E-Product 知 识 产 权 保 护 服 务 ：
+/ E-Product 市 场 推 广 服 务 （ 广 告 ） ：
+/ E-Product ·
+电 子 商 务 Marketing & CRM PortaI:
+/ Header, Footer, ServicePortfoIio, ContentNav, WorkpIace, ·
+的 电 子 商 务 门 户 构 建 者 p 。 rta | Bui 尾 er ：
+到 用 户 外 观 UserFacade
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY

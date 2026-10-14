@@ -1,0 +1,26 @@
+云 服 务 技 术 参 考 模 型
+CS
+| T 人 员 终 端
+移 动 终 端
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+企 业 客 户 终 端 业 务 人 员 / 主 管 终 端 政 府 监 管 人 员 终 端
+。 云 服 务 技 术
+移 动 终 端
+Secure( 又 ）
+ProfiIe( |
+Subscribe(E ）
+旧 见 ；
+移 动 终 端
+rne
+旧 苋 口
+． ） 云 服 务 ()P ： Po rt
+（ 企 业 、 教 育 、 健 康 、
+Myspace
+U se r 、
+-- PortaI)
+LFascade 、 PortaIBuiIder
+pa a s 应 用 服 务 集 群
+laaS
+核 心 业 务 模 型 服 务

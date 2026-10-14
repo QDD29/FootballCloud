@@ -1,0 +1,10 @@
+saas 层 技 术
+到 Portal 技 术 ： lBM/Microsoft/0racle/BEA Portal Server, Portlet, ·
+到 Web Tier 技 术 ： TomCat, Java ServIet/Bean, ASP/VBScript, PHP,
+CS
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+到 Client Tier 技 术 ： HTML/XHTML/HTML5, CSS/CSS3/ B00tstrap, XML/JSON,
+JavaScript/ jQuery/E4X, HTML/XML DOM, AJ AX, DHTML, Java Applet,
+到 软 件 组 装 线 技 术 ： MAVEN ， GIT ，

@@ -1,0 +1,18 @@
+多 租 户 服 务 门 户
+租 户 服 务 门 户 ， 用 户 ： User, Customer, BusinessWorker,
+。 Multi-Tenant 服 务 管 理
+•User:
+•Customer.
+•BusinessWorker 0 ：
+•BusinessAdministrator:
+•Govern mentWorker.
+•GovernmentAdministrator.
+•lTWorker.
+•lTAdministrator.
+到 门 户 portal
+•Header, Footer, ServicePortfoIio, ContentNav, WorkpIace,
+到 门 户 构 建 者 PortaIBuiIder:
+的 用 户 外 观 UserFacade:
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY

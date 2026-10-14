@@ -1,0 +1,21 @@
+   SOA/BPM:业务与IT协作
+
+n SOA/BPM实现业务和IT的协作
+SOA/BPM – Enabling Collaboration Between Business and IT
+
+
+                                                          信息化
+                                         业务分析              IT
+                                        Business
+                                         Analyst
+  s社会环境Social environment                           s系统结构Systematic structure
+      © 组织Organization                                  © 硬件Hardware
+      © 雇员Employees                                     © 软件Software
+  s不断变化的外部影响                                        s期望最小化变化频率
+    Constantly changing external influence            Desire to minimize frequency of change
+  s需随日/周调整流程                                        s能够在数月内实施流程变更
+    Need to change processes daily/weekly             Able to implement process change in months
+  s高度动态变化的环境                                        s稳定和测试过的系统
+    Highly dynamic environment                        Stable and tested systems
+  s衡量标准：盈利能力                                        s衡量标准：服务等级
+    Measure: Profitability                            Measure: Service Level

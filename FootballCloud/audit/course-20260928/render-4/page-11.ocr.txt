@@ -1,0 +1,19 @@
+0
+了 、 少 彳 上 计 算 机 字 院
+软 件 设 计 的 目 标 和 任 务
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+《 a 5 K a n Q 00d 《 TO r bOTtwa re LESIgn
+》 学 过 《 软 件 工 程 》 课 吗 ？ 是 否 了 解 软 件 分 析 设 计 的 目 标 、 任 务 、 方 法 、 产 出 物 ？
+》 了 解 企 业 架 构 的 概 念 、 方 法 吗 ？
+到 软 件 设 计 的 输 入 点 （ 文 档 中 设 计 问 题 和 目 标 的 表 述 ）
+lnput Points for Softwa re Design (Statement Of Design ProbIems and Objectives in Documents) ：
+》 产 品 概 念 模 型 Product Concept Conceived (Description of Products)
+》 业 务 模 型 Business Model
+》 需 求 规 范 Requirement Specification
+》 限 制 条 件 constraints （ 资 源 、 资 金 、 技 术 、 一 ）
+》 逻 辑 依 据 Ra № na |
+》 用 途 描 述 Description Of Usage
+》 思 路 （ 技 术 筛 选 、 市 场 筛 选 、 客 户 筛 选 ）
+ldeas (Technical Screening, Marketi ng Screening, Customer Screening)
+》 生 产 计 划 P | an of Production

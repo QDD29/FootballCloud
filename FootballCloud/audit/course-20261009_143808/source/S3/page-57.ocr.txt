@@ -1,0 +1,29 @@
+案 例 分 析
+丸 1 彳 上 /
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+· 智 慧 企 业 (Cyber-Product) 云 服 务 理 论 与 模 式 、 云 服 务 架 构 设 计 、 以 及 云 服 务 系 统 工 程 实
+· 领 域 （ 政 务 、 教 育 、 健 康 医 疗 等 ） 云 服 务 理 论 与 模 式 、 云 服 务 架 构 设 计 、 以 及 云 服 务 系 统
+工 程 实 施
+General HO 、 p 《 t 引
+Health
+lnsurance
+Health
+Research
+Center
+Government
+Ageocy
+0
+Smart Health
+Network
+0
+SpectaItzed HO 、 p
+Pharmaceut•cal
+Health 4 ． 0 AppIications
+SOM Specific Health 4 ． 0 AppIications Related Services
+SOM Val ue-Added Services
+SOM Core Services
+国 回 回 回 囗 囗
+* 图 片 引 自 互 联 网 络

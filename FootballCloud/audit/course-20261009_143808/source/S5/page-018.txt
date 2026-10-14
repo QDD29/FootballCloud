@@ -1,0 +1,26 @@
+云计算和网格计算环境
+Cloud- & Grid-Computing Environment
+
+
+
+
+                                        汽车电子设备
+
+                 GPS
+
+    导航
+
+
+
+
+
+                                                 iPhone
+
+
+   移动电话                                          PDAs
+
+
+
+                                                   DCs
+
+            TVs      PCs   智能家电    传感器        。。。

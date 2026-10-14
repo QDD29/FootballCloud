@@ -1,0 +1,15 @@
+•领域云服务环境（教育、医疗、企业、政府、….）：是一种基于信息技术能力、信息技术
+ 资源、知识能力、知识管理、大数据资源（领域数据库）为基础，所创建的一种具有
+  ü Open (开放)、
+  ü Shared (共享)、
+  ü Collaborative （协同）、
+  ü Multi-Tenants （多租户）、
+  ü Multi-Organizations （多组织）、
+  ü Innovative （创新/可持续性演化）、
+的领域数字化服务生态环境
+（Digital Service Ecosystem for Domain-Specific）
+
+
+
+
+                                                *图片引自网络

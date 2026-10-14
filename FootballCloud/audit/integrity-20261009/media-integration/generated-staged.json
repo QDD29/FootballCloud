@@ -1,0 +1,217 @@
+[
+  {
+    "system_id": "REAL:PL:PLAYER:517179",
+    "name": "Alfie Pond",
+    "sourceIDs": {
+      "source_namespace": "REAL",
+      "source_id": "517179"
+    },
+    "source_team_names": [
+      "Wolves"
+    ],
+    "date": "2026-10-09",
+    "profile_url": "https://crewe.nub.news/news/local-sport/crewe-complete-first-2026-signing-as-another-defender-departs-284058",
+    "image_url": "https://nub.news/api/image/719883/article.jpeg",
+    "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\imagegen\\alfie-pond-generated-final.png",
+    "format": "PNG",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "4a29a275ed0f650f191e350f011dd3c8173f80918a2309619bafd40c137f55fc",
+    "identity_evidence": [
+      "Nub News report photo explicitly captions Alfie Pond age 21 centre-back on loan from Wolves to Crewe; photo credit Crewe Alex",
+      "Web tool opened official article and clicked its lead image; exact source ID 517179 preserved in PL local record"
+    ],
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "search_log": [
+      {
+        "url": "https://www.premierleague.com/en/players/517179/alfie-pond/overview",
+        "result": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/517179/alfie-pond/overview",
+        "result": "Exact data-player-id verified",
+        "published_image_urls": [
+          "https://resources.premierleague.com/premierleague25/photos/players/110x140/517179.png"
+        ]
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/517179.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/517179.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/alfie-pond/",
+        "result": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/alfie-pond/",
+        "result": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/mens-first-team/alfie-pond/",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      },
+      {
+        "url": "https://crewe.nub.news/news/local-sport/crewe-complete-first-2026-signing-as-another-defender-departs-284058",
+        "result": "Source verified via web open; image link clicked",
+        "image_url": "https://nub.news/api/image/719883/article.jpeg"
+      },
+      {
+        "url": "https://chesterfield-fc.co.uk/news/fourth-summer-signing-as-pond-arrives",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      },
+      {
+        "url": "https://b2947192.assetcdn.net/2.0/2947192/wp-content/uploads/2026/07/20260626_New-Signing_0094-web.jpg?lossy=1&strip=1&webp=1",
+        "result": "503 Server Error: Service Unavailable for url: https://b2947192.assetcdn.net/2.0/2947192/wp-content/uploads/2026/07/20260626_New-Signing_0094-web.jpg?lossy=1&strip=1&webp=1"
+      },
+      {
+        "url": "https://b2947192.assetcdn.net/2.0/2947192/wp-content/uploads/2026/07/20260626_New-Signing_0094-web.jpg?lossy=1&strip=1&webp=1",
+        "result": "503 Server Error: Service Unavailable for url: https://b2947192.assetcdn.net/2.0/2947192/wp-content/uploads/2026/07/20260626_New-Signing_0094-web.jpg?lossy=1&strip=1&webp=1"
+      },
+      {
+        "url": "https://chesterfield-fc.co.uk/news/fourth-summer-signing-as-pond-arrives",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      },
+      {
+        "url": "https://b2947192.assetcdn.net/2.0/2947192/wp-content/uploads/2026/07/20260626_New-Signing_0094-web.jpg?lossy=1&strip=1&webp=1",
+        "result": "('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))"
+      }
+    ],
+    "status": "root_reviewed_generated_candidate",
+    "next_path": "Alternative official individual portrait/full original source",
+    "visual_review": {
+      "date": "2026-10-09",
+      "method": "Manual view_image original or parent original review",
+      "notes": "Hair/top of head clipped in current source; keep outside ready until complete-head replacement."
+    },
+    "bytes": 210572,
+    "crop_suggestion": "Crop sole named player face and neck; Proctor shirt should be excluded, Bastien sole player center, Tom single player at right; preserve original",
+    "media_kind": "AI_DERIVED",
+    "reference_original": {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_517179.jpg",
+      "sha256": "2528091866d1e6662d48c84b77c554ce021da7c9faa0e498dfe431634b598185",
+      "image_url": "https://nub.news/api/image/719883/article.jpeg"
+    },
+    "generation_evidence": "audit/integrity-20261009/imagegen/alfie-pond-generation-evidence.json",
+    "display_copy": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\media-integration\\display-copies\\real-p517179.png",
+    "display_asset": "assets/media/real-heads/p517179.png",
+    "crop": {
+      "size": [
+        1254,
+        1254
+      ],
+      "rect": [
+        180,
+        60,
+        900,
+        1194
+      ],
+      "mediaKind": "AI_DERIVED"
+    }
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:491460",
+    "name": "Alfie Brooks",
+    "sourceIDs": {
+      "source_namespace": "REAL",
+      "source_id": "491460"
+    },
+    "source_team_names": [
+      "Wolves"
+    ],
+    "date": "2026-10-09",
+    "profile_url": "https://telfordunited.com/news/2025/08/08/welcome-freddie-and-alfie",
+    "image_url": "https://storage.googleapis.com/touchline-uploads/afctelfordunited/clubMedia/Freddie-and-Alfie.png",
+    "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\imagegen\\alfie-brooks-generated-final.png",
+    "format": "PNG",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "97806b8e4f131a1e3072131d76364fbc744448c6c536901f78c84ad3cc36cf33",
+    "identity_evidence": [
+      "Official cachedPL491460 exactdata-player-id/nameAlfieBrooks/WolverhamptonU21Goalkeeper.",
+      "OfficialTelford8Aug2025 names21yearold goalkeeper AlfieBrooks fromWestBrom/Birmingham/Stoke; rightgreenkeeper inFreddie/Alfiecomposite, leftpersondefenderFreddieCook.",
+      "ActualwebSoccerbase182214 DOB2003-10-15 England, TelfordAugust2025->WolvesU21September2025; actualwebOptaAnalyst13372fullnameAlfieJoeBrooks sameDOBWolves corroborates clubs andage. ProviderIDs remain distinctPL491460; no numericguesscrosssource."
+    ],
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "search_log": [
+      {
+        "url": "https://www.premierleague.com/en/players/491460/alfie-brooks/overview",
+        "result": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+      },
+      {
+        "url": "https://www.premierleague.com/en/players/491460/alfie-brooks/overview",
+        "result": "Exact data-player-id verified",
+        "published_image_urls": [
+          "https://resources.premierleague.com/premierleague25/photos/players/110x140/491460.png"
+        ]
+      },
+      {
+        "url": "https://resources.premierleague.com/premierleague25/photos/players/110x140/491460.png",
+        "result": "HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://resources.premierleague.pulselive.com/premierleague25/photos/players/110x140/491460.png",
+        "result": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/under-21/alfie-brooks/",
+        "result": "HTTP Error 404: Not Found"
+      },
+      {
+        "url": "https://www.wolves.co.uk/teams/under-21/alfie-brooks/",
+        "result": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      },
+      {
+        "url": "https://telfordunited.com/news/2025/08/08/welcome-freddie-and-alfie",
+        "result": "Name present on official page",
+        "title": "Welcome Freddie and Alfie! | AFC Telford United",
+        "candidate_urls": [
+          "https://storage.googleapis.com/touchline-uploads/afctelfordunited/clubMedia/Freddie-and-Alfie.png"
+        ]
+      }
+    ],
+    "status": "root_reviewed_generated_candidate",
+    "next_path": "ParentAIreference option or clearer officialsinglehead. Reference right x980-1090 y85-225; neveruseleftFreddie.",
+    "visual_review": {
+      "method": "root original and generated image viewed",
+      "notes": "Right green goalkeeper reference, AI-derived complete head and neck with explicit provenance label."
+    },
+    "bytes": 1668468,
+    "public_identity": {
+      "full_name": "Alfie Joe Brooks",
+      "birth_date": "2003-10-15",
+      "nationality": "England",
+      "identity_profile": "https://theanalyst.com/players/13372/alfie-brooks",
+      "additional_reference": "https://www.soccerbase.com/players/player.sd?player_id=182214"
+    },
+    "reference_original": {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_491460.png",
+      "sha256": "5d4162881180c4848c7661745153e8a19bad3d9ad8c9a6155f392b0655c4320f",
+      "image_url": "https://storage.googleapis.com/touchline-uploads/afctelfordunited/clubMedia/Freddie-and-Alfie.png"
+    },
+    "media_kind": "AI_DERIVED",
+    "generation_evidence": "audit/integrity-20261009/imagegen/alfie-brooks-generation-evidence.json",
+    "display_copy": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\media-integration\\display-copies\\real-p491460.png",
+    "display_asset": "assets/media/real-heads/p491460.png",
+    "crop": {
+      "size": [
+        1254,
+        1254
+      ],
+      "rect": [
+        210,
+        0,
+        830,
+        1254
+      ],
+      "mediaKind": "AI_DERIVED"
+    }
+  }
+]

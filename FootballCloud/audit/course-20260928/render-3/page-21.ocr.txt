@@ -1,0 +1,49 @@
+云 服 务 的 类 型 及 层 次 关 系
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+0 Cloud Service
+领 域 （ 教 育
+、 医 疗 、 企
+业 等 ） 云 服
+务 坏 境
+云 计 算 平 台
+Cloud
+Computing
+Platform
+虚 拟 化 技 术
+Virtua11zed
+Technologies
+云 基 础 设 施
+Cloud-based
+领 域 终 端 客 户
+（ 消 费 者 ）
+产 品 （ / 服 务 / 资 源 ） 组 政 府 监 管 与 服 务 云 服 务 环 境 平 台 开 发
+（ 业 务 人 员 ） 与 维 护 ()T 人 员 ）
+织 提 供 者 （ 业 务 人 员 ）
+lnternet
+领 域 （ 教 育 、 医 疗 、 企 业 、
+． “ ） 数 字 化 生 态 环 境
+以 云 月 艮 冂 端 囗 IP Address: Port
+E 一 一 且 。 只 和 E 一
+一 目 一 丿 、
+口
+《 服
+日 E 一 冫 讠
+Application
+SaaS
+PaaS Application
+I aaS Application
+E- 品 （ 服 ） 和 、 服
+0penStack ， VMWare, Hypervisors ，
+High¯Performance
+lnfrastruture
+Cluster Servers
+High¯Speed
+Commun i cat i on Devices
+Large ScaI e
+Databases
+Embedded
+Devices

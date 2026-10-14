@@ -1,0 +1,45 @@
+J2EE 技 术
+到 」 2EE 主 要 技 术
+/ Java Servlets
+VJSP (Java Server pages)
+VEJB （ Enterprise JavaBean
+CS
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+/ RMI/IIOP （ Remote Meth0d lnvocation/lnternet Inter-0RB protoco 冱 联 网 内 部 对 象 请 求 代 理 协 议 ）
+VJAF (JavaBeans Activation Framework ， JavaBeans 激 活 框 架 ）
+•/JTA/JTS (Java Transaction Architecture ， Java 事 务 构 架 /Java Transaction Service ， 」 ava 事 务 服 务 ）
+VJMS （ Java Message Service)
+VJDBC (Java Database Connectivity)
+VJNDI (Java Name and Directory lnterface)
+/ Java 《 DL/CORBA
+/ JavaMail
+/ JAAS
+V)(ML (ExtensibIe Markup Language)
+* 图 片 引 自 互 联 网
+客 户 层
+Web 浏 览 器
+A let
+〕 2EE 应 用 服 务 器
+表 示 层
+WebG 器
+〕 SP
+ServIet
+〕 ava8ean
+业 务 逻 辑 层
+（ E 〕 器 ）
+会 话 E
+息 驱 动 a
+0
+< 0
+凵
+叫 0
+业 信 息 系 纟 一
+目 录 服 务
+ERP
+遗 留 系 £
+Z
+0
+0
+0

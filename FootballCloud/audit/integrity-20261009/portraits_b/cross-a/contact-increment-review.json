@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-09",
+  "method": "B actually viewed contact-increment-1 through view_image and individually opened both full originals",
+  "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\cross-a\\contact-increment-1.jpg",
+  "sha256": "fb0fe3a97453d8acbfc987bf7f90d82c01c7e69598c04c15c5fec19c6298da49",
+  "findings": [
+    "Coby Ebere: single Everton blue shirt, full braids and neck, clear face; exact saved parent official page DOM name and image UUID match.",
+    "Callum Bates: single Everton blue shirt, full brown fringe and neck, clear face; exact saved parent official page DOM name and image UUID match."
+  ]
+}

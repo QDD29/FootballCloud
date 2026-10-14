@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-09",
+  "system_id": "REAL:PL:PLAYER:517179",
+  "name": "Alfie Pond",
+  "status": "reviewed_candidate_ready_for_integration",
+  "media_kind": "AI_DERIVED",
+  "tool": "image_gen.imagegen",
+  "authorization": "User explicitly authorized realistic generated head portraits based on verified real reference photographs when suitable real portraits cannot be found.",
+  "generated_file": "alfie-pond-generated-pending.png",
+  "generated_sha256": "b5340a59d16d8796c5f14582dbf2608a13d03d8f052c6a425d7744a59a1eb4da",
+  "original_tool_output": "C:/Users/19148/.codex/generated_images/01a11e0e-b251-79a2-84b8-48d93e6637fc/exec-d4b85176-b48b-4d3b-9e70-d55e587846ff.png",
+  "reference_file": "../portraits_a/originals/REAL_PL_PLAYER_517179.jpg",
+  "reference_sha256": "2528091866d1e6662d48c84b77c554ce021da7c9faa0e498dfe431634b598185",
+  "reference_page": "https://crewe.nub.news/news/local-sport/crewe-complete-first-2026-signing-as-another-defender-departs-284058",
+  "reference_image_url": "https://nub.news/api/image/719883/article.jpeg",
+  "transparent_background": true,
+  "prompt": "Use case: identity-preserve. Edit the supplied real photograph of footballer Alfie Pond for a football directory portrait. This is a faithful photo restoration/cutout, not a different person. Preserve the existing face exactly: same facial proportions, eyes, nose, smile, skin texture, ears, hair colour and hairstyle, lighting, age and expression. The top edge of the reference clips a small amount of his hair: extend only the missing upper hair contour naturally, with clear space above the complete head. Frame a centered square head-and-neck portrait down to the shirt collar and a little shoulder, excluding the pointing hand by cropping. Keep the visible original neck and dark blue/yellow shirt collar. True transparent background. Complete head including all hair and both ears, complete neck, no text, no labels, no watermark, no invented accessories. Do not beautify, alter facial identity, or change expression. High resolution photographic appearance.",
+  "review_remaining": "Recheck identity, full hair contour and top margin; preserve original reference; label derivative provenance in credits before any integration. Prompt describes intent, not a guarantee of exact facial preservation.",
+  "final_generated_file": "alfie-pond-generated-final.png",
+  "final_generated_sha256": "4a29a275ed0f650f191e350f011dd3c8173f80918a2309619bafd40c137f55fc",
+  "framing_edit_prompt": "Preserve exact face, hair, expression, neck, collar, texture and lighting; place complete head and neck on a larger square transparent canvas with about 10% clear space above the hair and space around ears. No beautification, no text."
+}

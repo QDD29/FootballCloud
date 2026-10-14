@@ -1,0 +1,25 @@
+应 用 领 域 示 例
+0 电 信 / 协 作 月 务 Telecom/Collaborative Services
+0 Emerging standards will enable
+/ FlexibIe, dynamic incorporation Of features
+/ Convergence Of telecom and we b services
+0 Bearer traffic VS. signaling/control traffic
+会 话 协 调
+Session
+Coordinator
+预 付
+Pre-Pay
+媒 体 服 务 器
+Media Server
+(video)
+媒 体 服 务 器
+Media Server
+(voice)
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+场 服 务
+Presence
+Server

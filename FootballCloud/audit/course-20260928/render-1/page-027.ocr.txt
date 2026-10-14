@@ -1,0 +1,17 @@
+J2EE & 中 间 件 技 术 应 用
+到 使 用 」 2EE 平 台 、 」 2EE 架 构 、 」 2EE 中 间 件 技 术
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+lmplementing Web-based Application using J2EE Platform, J2EE System Architecture, &
+J2EE Middleware Technologies
+/ 用 」 2EE 平 台 实 施 软 件 应 用 lmplementing Application Using J2EE Platform （ C re ate Web Sites that
+server as delivery channel)
+/ 禾 刂 用 」 2EE 架 构 及 设 计 模 式 Leveraging J2EE N-Tier Framework & Design Patterns
+A s et Of basic service support by middleware container for ·
+/ 亻 吏 用 J2EE APls ， UsingJ2EE APls ：
+J2SE, JDBC, ServIet/JSP, EJ B, JNDI.
+Working with components of J2EE ： 」 ava application, Applet, ServIet, JSP,EJB (JNDI, JTA, JmaiI, ）
+搭 建 掌 握 J2EE Paas 中 间 件 环 境

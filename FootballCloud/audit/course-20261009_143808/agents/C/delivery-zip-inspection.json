@@ -1,0 +1,58 @@
+{
+  "path": "D:\\云服务工程项目\\交付包\\FootballCloud_完整项目与说明_20260929.zip",
+  "sha256": "39dec6acc90caaa093b78252febd541710ac8a2ca2b41eb2aa90b054140a19e5",
+  "entry_count": 1653,
+  "matching_artifacts": [
+    "FootballCloud_完整项目与说明_20260929/老师下发的参考资料和作业/学号_姓名_班级一Cloud Service Enginee (1).doc"
+  ],
+  "comparisons": [
+    {
+      "relative": "football-portal/src/main/webapp/index.html",
+      "entry": "FootballCloud_完整项目与说明_20260929/FootballCloud/football-portal/src/main/webapp/index.html",
+      "zip_sha256": "9ca1ed9e02d3defae18aedeae6c555896b234f44fd1b94b1367c48b15a869a89",
+      "current_exists": true,
+      "current_sha256": "ca691e7e0c38f2033491fac7588b7d3dcec681d5d1dca134af0dfb86e84898a4",
+      "equal": false
+    },
+    {
+      "relative": "football-portal/src/main/webapp/assets/app.js",
+      "entry": "FootballCloud_完整项目与说明_20260929/FootballCloud/football-portal/src/main/webapp/assets/app.js",
+      "zip_sha256": "746d19f81dc77d0c6fa2e94d6f2d0044ef7c7a7f460700f2fda39e38e3cbc93c",
+      "current_exists": true,
+      "current_sha256": "212a446478ef93ad6cae99ed0b7a27cbbf569ac3b7183170dde5144291fa1185",
+      "equal": false
+    },
+    {
+      "relative": "football-portal/src/main/webapp/assets/media.js",
+      "entry": "FootballCloud_完整项目与说明_20260929/FootballCloud/football-portal/src/main/webapp/assets/media.js",
+      "zip_sha256": "dd2915f32321dcc27ab9117032f6de43757895c52518689e1251b6ce9c7e679d",
+      "current_exists": true,
+      "current_sha256": "6f6d27bf8a7509d2615bb0991fd9f1bfb818c70461d59f0baa572dd48017dabe",
+      "equal": false
+    },
+    {
+      "relative": "football-services/src/main/java/cloud/football/service/FootballFacade.java",
+      "entry": "FootballCloud_完整项目与说明_20260929/FootballCloud/football-services/src/main/java/cloud/football/service/FootballFacade.java",
+      "zip_sha256": "3fec53f4a00f983046c3518fe5ae596df84d66b8dd9885c7b539e49cb5a3303d",
+      "current_exists": true,
+      "current_sha256": "3fec53f4a00f983046c3518fe5ae596df84d66b8dd9885c7b539e49cb5a3303d",
+      "equal": true
+    },
+    {
+      "relative": "docs/TECHNICAL_ARCHITECTURE.md",
+      "entry": "FootballCloud_完整项目与说明_20260929/FootballCloud/docs/TECHNICAL_ARCHITECTURE.md",
+      "zip_sha256": "c141d4dc7cd9657ed59d3ff60e2303c4d3b24ad2bbc1e27ac9e9f03659e2bbb8",
+      "current_exists": true,
+      "current_sha256": "32db1f0009e5b1803efcabd009d8ed1d6ef812b383ed4e742849019d7b8b0cb5",
+      "equal": false
+    },
+    {
+      "relative": "pom.xml",
+      "entry": "FootballCloud_完整项目与说明_20260929/FootballCloud/pom.xml",
+      "zip_sha256": "f4e7bfdc291ad0bb4f554aa077a31d85f1274cad5a2a9b2c1a4da881a00a16ae",
+      "current_exists": true,
+      "current_sha256": "f4e7bfdc291ad0bb4f554aa077a31d85f1274cad5a2a9b2c1a4da881a00a16ae",
+      "equal": true
+    }
+  ]
+}

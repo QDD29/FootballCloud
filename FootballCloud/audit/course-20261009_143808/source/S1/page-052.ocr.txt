@@ -1,0 +1,15 @@
+吏 用 PowerDesigner 进 行 laas 服 务 器 集 群 建 模
+1 绘 制 “ 智 慧 医 疗 云 服 务 工 程 应 用 场 景 图 "
+0 •:Empty Pr 《 ： 1 、
++ 」 Frame. 、 0 '
+面 的 云 脲 务 鯿 方
+- 。 《 0 ' 儲 mn ' 还 忙 噝 〔 0 甾 2020750 〕 0 ^ “ 0 ' ' 0
+、 面 的 云
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+1 、 创 建 项 目 名 称 （ 可 自 定 义 ）
+2 、 设 定 项 目 存 储 地 ±
+3 、 点 击 OK, 创 建 项 目

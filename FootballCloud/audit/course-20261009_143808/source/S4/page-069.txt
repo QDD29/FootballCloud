@@ -1,0 +1,11 @@
+J2EE
+体系架构
+RMI
+J2EE
+ 
+Architecture RMI
+*
+图片引自
+互联
+网
+[NOTES]

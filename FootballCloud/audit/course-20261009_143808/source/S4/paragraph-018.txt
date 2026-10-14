@@ -1,0 +1,26 @@
+绩效体系架构 
+任务和业务成果
+      Mission & Business Results
+客户成果
+      Customers Results
+业务流程和活动成果
+      Business Process and Activities Results
+技术成果
+      Technology Results
+
+
+第一级： 评测领域（Measurement Area）
+
+第二级：评测类别（Measurement Category） 
+第三级：评测指标（Measurement Indicator） 
+通用评测指标（Generic 
+Measurement Indicator) 
+操作评测指标（Operationalized
+Measurement Indicator）
+
+
+
+
+
+
+NOTES:

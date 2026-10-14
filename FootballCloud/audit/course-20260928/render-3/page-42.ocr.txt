@@ -1,0 +1,25 @@
+SOAP 松 耦 合 互 操 作
+。 基 于 文 档 消 息 通 讯 和 × ML 远 程 过 程 调 用 （ × ML · RPC ） 的 标 准 化 封 装 机 制
+。 SOAP 有 效 地 隐 藏 了 前 端 和 后 端 的 实 现 细 节 ， 使 互 操 作 简 单 化
+简 单 、 标 准
+服 务 请 求 者
+浏 览 器
+用 户
+lnternet
+月 务 提 供 者
+HTTP 服
+务 器
+O
+飞 彳 计 算 机 学 院
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+上 」
+SOAP 服 务 （
+路 山 ） 器
+O
+CS
+专
+SOAP 包
+装 器
+后 端 系
+（ 根 据 旧 M 的 资 料 修 改 ）

@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-09",
+  "method": "All five currentcontactpages actually viewed via tools.view_image after67ready rebuild; all new originalphotos individuallyopened in addition.",
+  "pages": [
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\contact-1.jpg",
+      "sha256": "5ef025cbdb72146af5583c60f7afbbca2b4004fce96494e2ec222ce25f4674d3",
+      "reviewed": true
+    },
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\contact-2.jpg",
+      "sha256": "84dd0bfe43eb61d92778cb5b3a2dd1dbb42422f80a269dfc7c5181b76030ea46",
+      "reviewed": true
+    },
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\contact-3.jpg",
+      "sha256": "5eca228a435051c4a889054fe6a0abcb74b353c7d92dd4d173bba35af2ece3f0",
+      "reviewed": true
+    },
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\contact-4.jpg",
+      "sha256": "d919d19c70de9c5c3c59c72eb2bb7314ac0e2d45d60d903619d4a15664a1cad4",
+      "reviewed": true
+    },
+    {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\contact-5.jpg",
+      "sha256": "82933a7741a6536bfa4bbee8a1b0e15d0bae3959a7fc65905b30914ce7a9ad9f",
+      "reviewed": true
+    }
+  ],
+  "findings": [
+    "Franco newclear4860photo centerPalace redblue identitypassed",
+    "Finn new1439FFAtrainingphoto sameArmenian/Sunderlandplayer; hairtopverycloseedge finalcropQArequired",
+    "Malcom640face~55x80pixels sameBournemouth2008player; improvedportraitseek",
+    "RedmondEXIForientationrotationmustbeappliedbeforecrop",
+    "AllnewnamedofficialVilla/Forest/Arsenalstandardportraitscompletehair; multi-playeractionsubjectpositionsinmanifest"
+  ]
+}

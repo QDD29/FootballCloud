@@ -1,0 +1,11 @@
+PaaS层服务
+PaaS 层： 基础软件服务池，提供基础软件服务，包括
+     * 各种基础性的中间件服务器服务： Web 服务中间件服务： IIS、TOMCAT， 
+        MAVEN，ANT，GIT， JBOSS， Weblogic, .Net Framework, …….
+     * 开发环境与平台服务：   MyEclipse 2017, Visual Studio 2013/2015/2017/2019, ……
+     * 测试平台服务：
+     * 服务集成平台服务：
+     * 数据库及管理服务： 
+     * 网络配置与管理服务： 
+
+NOTES:

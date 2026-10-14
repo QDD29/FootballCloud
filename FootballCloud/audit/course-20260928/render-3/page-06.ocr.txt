@@ -1,0 +1,16 @@
+领 域 云 服 务 环 境
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+。 领 域 云 服 务 环 境 （ 教 育 、 医 疗 、 企 业 、 政 府 、 · · · · ） ： 是 一 种 基 于 信 息 技 术 能
+力 、 信 息 技 术 资 源 、 知 识 能 力 、 知 识 管 理 、 大 数 据 资 源 （ 领 域 数 据 库 ） 为 基 础
+， 所 创 建 的 一 种 具 有
+>Open （ 开 放 ） 、
+>Shared （ 共 享 ） 、
+>Collaborative （ 协 同 ）
+>Multi-Tenants （ 多 租 户 ）
+》 MuIti-Organizations （ 多 组 织 ）
+nnovative （ 可 持 续 性 演 化 ）
+的 领 域 数 字 化 服 务 生 态 环 境 (Digital Service Ecosystem fo r Domain-Specific)

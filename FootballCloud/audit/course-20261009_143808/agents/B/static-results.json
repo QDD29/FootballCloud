@@ -1,0 +1,769 @@
+{
+  "timestamp": "2026-10-09T14:46:45.553922+08:00",
+  "scope": "Eight modules source snapshot, excludes original target/.runtime/audit/docs and external installation libraries",
+  "module_dependencies": {
+    "football-contracts": [],
+    "football-domain": [],
+    "football-ingestion": [
+      "football-domain"
+    ],
+    "football-persistence": [
+      "football-domain"
+    ],
+    "football-services": [
+      "football-contracts",
+      "football-domain",
+      "football-ingestion",
+      "football-persistence"
+    ],
+    "football-portal": [
+      "football-contracts"
+    ],
+    "football-paas": [
+      "football-services",
+      "football-contracts",
+      "football-domain",
+      "football-ingestion",
+      "football-persistence"
+    ],
+    "football-integration-tests": [
+      "football-contracts",
+      "football-domain"
+    ]
+  },
+  "dependency_cycles": [],
+  "course_types": {
+    "Cloud": [],
+    "ICloudService": [],
+    "CloudServiceFactory": [
+      "football-portal\\src\\main\\java\\cloud\\football\\portal\\CloudServiceFactory.java"
+    ],
+    "PortalBuilder": [],
+    "UserFacade": []
+  },
+  "produce_method_candidates": [],
+  "frontend_navigation_endpoint_consumers": [],
+  "portal_forbidden_dependency_candidates": [],
+  "facts": [
+    {
+      "path": "football-contracts\\src\\main\\java\\cloud\\football\\contracts\\FootballRemote.java",
+      "line": 3,
+      "markers": [
+        "@Remote"
+      ],
+      "text": "@Remote public interface FootballRemote { ApiResponse execute(ApiRequest request); }"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\catalog\\CatalogRepository.java",
+      "line": 9,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\catalog\\CatalogRepository.java",
+      "line": 11,
+      "markers": [
+        "@PersistenceContext"
+      ],
+      "text": "    @PersistenceContext(unitName=\"FootballPU\") private EntityManager em;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\game\\GameRepository.java",
+      "line": 9,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\game\\GameRepository.java",
+      "line": 11,
+      "markers": [
+        "@PersistenceContext"
+      ],
+      "text": " @PersistenceContext(unitName=\"FootballPU\") private EntityManager em;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\game\\GameRepository.java",
+      "line": 14,
+      "markers": [
+        "PESSIMISTIC_WRITE"
+      ],
+      "text": " public GamePlayer lockPlayer(String id){return em.find(GamePlayer.class,id,javax.persistence.LockModeType.PESSIMISTIC_WRITE);}"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\game\\GameRepository.java",
+      "line": 38,
+      "markers": [
+        "PESSIMISTIC_WRITE"
+      ],
+      "text": " public void lockMappingRegistry(){if(em.find(ActiveRelease.class,\"active\",javax.persistence.LockModeType.PESSIMISTIC_WRITE)==null)throw new IllegalStateException(\"active release lock row missing\");}"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\game\\PlayerIdentityMatch.java",
+      "line": 13,
+      "markers": [
+        "@Version"
+      ],
+      "text": " @Version public long version;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\identity\\IdentityRepository.java",
+      "line": 3,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless public class IdentityRepository {"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\identity\\IdentityRepository.java",
+      "line": 4,
+      "markers": [
+        "@PersistenceContext"
+      ],
+      "text": " @PersistenceContext(unitName=\"FootballPU\") private EntityManager em;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\identity\\IdentityRepository.java",
+      "line": 12,
+      "markers": [
+        "PESSIMISTIC_WRITE"
+      ],
+      "text": " public void lock(UserAccount u){em.refresh(u,LockModeType.PESSIMISTIC_WRITE);}"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\identity\\UserAccount.java",
+      "line": 10,
+      "markers": [
+        "@Version"
+      ],
+      "text": " @Version public long version;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\identity\\WorkspaceMember.java",
+      "line": 8,
+      "markers": [
+        "@Version"
+      ],
+      "text": " public boolean active=true; @Version public long version;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\personal\\LineupPlan.java",
+      "line": 13,
+      "markers": [
+        "@Version"
+      ],
+      "text": " @Version public long version;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\personal\\PersonalRepository.java",
+      "line": 3,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless public class PersonalRepository {"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\personal\\PersonalRepository.java",
+      "line": 4,
+      "markers": [
+        "@PersistenceContext"
+      ],
+      "text": " @PersistenceContext(unitName=\"FootballPU\") private EntityManager em;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\personal\\PersonalRepository.java",
+      "line": 9,
+      "markers": [
+        "PESSIMISTIC_WRITE"
+      ],
+      "text": " public void lock(LineupPlan p){em.lock(p,LockModeType.PESSIMISTIC_WRITE);}public void flush(){em.flush();}"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\provenance\\ActiveRelease.java",
+      "line": 6,
+      "markers": [
+        "@Version"
+      ],
+      "text": " @Version public long version;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\provenance\\ImportBatch.java",
+      "line": 12,
+      "markers": [
+        "@Version"
+      ],
+      "text": " public long createdAt;public Long finishedAt;@Version public long version;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\provenance\\PublicationRepository.java",
+      "line": 3,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless public class PublicationRepository {"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\provenance\\PublicationRepository.java",
+      "line": 4,
+      "markers": [
+        "@PersistenceContext"
+      ],
+      "text": " @PersistenceContext(unitName=\"FootballPU\") private EntityManager em;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\provenance\\PublicationRepository.java",
+      "line": 11,
+      "markers": [
+        "PESSIMISTIC_WRITE"
+      ],
+      "text": " public ActiveRelease active(boolean lock){return lock?em.find(ActiveRelease.class,\"active\",LockModeType.PESSIMISTIC_WRITE):em.find(ActiveRelease.class,\"active\");}"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\provenance\\PublicationRepository.java",
+      "line": 21,
+      "markers": [
+        "@TransactionAttribute"
+      ],
+      "text": " @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW) public int recoverInterrupted(){"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\provenance\\PublicationRepository.java",
+      "line": 26,
+      "markers": [
+        "@TransactionAttribute"
+      ],
+      "text": " @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW) public void finish(String id,String status,String counts,String error){"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\provenance\\ValidationIssue.java",
+      "line": 9,
+      "markers": [
+        "@Version"
+      ],
+      "text": " @Version public long version;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\real\\RealRepository.java",
+      "line": 9,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\real\\RealRepository.java",
+      "line": 11,
+      "markers": [
+        "@PersistenceContext"
+      ],
+      "text": "    @PersistenceContext(unitName=\"FootballPU\") private EntityManager em;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\simulation\\ClubManager.java",
+      "line": 6,
+      "markers": [
+        "@Version"
+      ],
+      "text": " public boolean active=true; @Version public long version;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\simulation\\Registration.java",
+      "line": 7,
+      "markers": [
+        "@Version"
+      ],
+      "text": " @Version public long version;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\simulation\\Scenario.java",
+      "line": 10,
+      "markers": [
+        "@Version"
+      ],
+      "text": " public long simulationClock; @Version public long version;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\simulation\\SimulationRepository.java",
+      "line": 3,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless public class SimulationRepository {"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\simulation\\SimulationRepository.java",
+      "line": 4,
+      "markers": [
+        "@PersistenceContext"
+      ],
+      "text": " @PersistenceContext(unitName=\"FootballPU\") private EntityManager em;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\simulation\\SimulationRepository.java",
+      "line": 5,
+      "markers": [
+        "PESSIMISTIC_WRITE"
+      ],
+      "text": " public Scenario scenario(String id,boolean lock){return lock?em.find(Scenario.class,id,LockModeType.PESSIMISTIC_WRITE):em.find(Scenario.class,id);}"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\simulation\\SimulationRepository.java",
+      "line": 8,
+      "markers": [
+        "PESSIMISTIC_WRITE"
+      ],
+      "text": " public TransferOffer lockedOffer(String id){TransferOffer offer=em.find(TransferOffer.class,id);if(offer!=null)em.refresh(offer,LockModeType.PESSIMISTIC_WRITE);return offer;}"
+    },
+    {
+      "path": "football-persistence\\src\\main\\java\\cloud\\football\\persistence\\simulation\\TransferOffer.java",
+      "line": 10,
+      "markers": [
+        "@Version"
+      ],
+      "text": " @Version public long version;"
+    },
+    {
+      "path": "football-persistence\\src\\main\\resources\\db\\migration\\V001__initial.sql",
+      "line": 1,
+      "markers": [
+        "course_pattern_name"
+      ],
+      "text": "-- V001: initial Football Cloud schema. Apply only to a new dedicated schema."
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\catalog\\CatalogImportService.java",
+      "line": 23,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\catalog\\CatalogImportService.java",
+      "line": 25,
+      "markers": [
+        "@EJB"
+      ],
+      "text": "    @EJB private CatalogRepository catalog;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\catalog\\CatalogServiceBean.java",
+      "line": 26,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless @LocalBean"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\catalog\\CatalogServiceBean.java",
+      "line": 28,
+      "markers": [
+        "@EJB"
+      ],
+      "text": "    @EJB private CatalogRepository catalog;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\catalog\\CatalogServiceBean.java",
+      "line": 29,
+      "markers": [
+        "@EJB"
+      ],
+      "text": "    @EJB private RealRepository real;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\catalog\\CatalogServiceBean.java",
+      "line": 30,
+      "markers": [
+        "@EJB"
+      ],
+      "text": "    @EJB private CatalogImportService importer;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\FootballFacade.java",
+      "line": 4,
+      "markers": [
+        "@Stateless",
+        "@TransactionAttribute"
+      ],
+      "text": "@Stateless(name=\"FootballFacade\") @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED)"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\FootballFacade.java",
+      "line": 6,
+      "markers": [
+        "@EJB"
+      ],
+      "text": " @EJB private IdentityServiceBean identity;@EJB private CatalogServiceBean catalog;@EJB private RealServiceBean real;@EJB private GameServiceBean game;@EJB private PersonalServiceBean personal;@EJB private ScenarioServiceBean scenarios;@EJB private TransferServiceBean transfers;@EJB private PublicationServiceBean publication;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\game\\GameServiceBean.java",
+      "line": 36,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless @LocalBean"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\game\\GameServiceBean.java",
+      "line": 38,
+      "markers": [
+        "@EJB"
+      ],
+      "text": " @EJB private GameRepository repo;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\game\\GameServiceBean.java",
+      "line": 39,
+      "markers": [
+        "@EJB"
+      ],
+      "text": " @EJB private CatalogServiceBean catalog;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\identity\\IdentityBootstrap.java",
+      "line": 4,
+      "markers": [
+        "@EJB"
+      ],
+      "text": " @EJB private IdentityServiceBean identity;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\identity\\IdentityServiceBean.java",
+      "line": 4,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless @LocalBean public class IdentityServiceBean implements DomainEndpoint {"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\identity\\IdentityServiceBean.java",
+      "line": 5,
+      "markers": [
+        "@EJB"
+      ],
+      "text": " @EJB private IdentityRepository repo;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\personal\\PersonalServiceBean.java",
+      "line": 4,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless @LocalBean public class PersonalServiceBean implements DomainEndpoint {"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\personal\\PersonalServiceBean.java",
+      "line": 5,
+      "markers": [
+        "@EJB"
+      ],
+      "text": " @EJB private cloud.football.persistence.identity.IdentityRepository identities;@EJB private cloud.football.service.provenance.PublicationServiceBean publication;@EJB private PersonalRepository repo;@EJB private CatalogServiceBean catalog;@EJB private GameServiceBean game;@EJB private SimulationRepository simulation;@EJB private SimulationAccess simAccess;@EJB private IdentityServiceBean identity;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\ImportRecovery.java",
+      "line": 14,
+      "markers": [
+        "@EJB"
+      ],
+      "text": "    @EJB private PublicationRepository repository;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\ImportWorker.java",
+      "line": 4,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless public class ImportWorker {"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\ImportWorker.java",
+      "line": 5,
+      "markers": [
+        "@EJB"
+      ],
+      "text": " @EJB private PublicationRepository repo;@EJB private RealServiceBean real;@EJB private GameServiceBean game;@EJB private CatalogServiceBean catalog;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\ImportWorker.java",
+      "line": 6,
+      "markers": [
+        "@TransactionAttribute",
+        "@Asynchronous"
+      ],
+      "text": " @Asynchronous @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED) public void execute(String batchId){ImportBatch b=repo.batch(batchId);SourceArtifact a=repo.artifact(b.artifactId);try{Map<?,?> counts;if(!SafeArchives.hash(Paths.get(a.localPath)).equals(a.packageHash))throw new IllegalStateException(\"Artifact changed after registration\");if(a.type.equals(\"GAME\"))counts=game.importZip(Paths.get(a.localPath),b.dataVersion,a.packageHash);else{Path root=SafeArchives.extract(Paths.get(a.localPath),Paths.get(System.getProperty(\"football.staging\")).resolve(b.id));if(a.type.equals(\"REAL\"))counts=real.importDirectory(SafeArchives.locateReal(root),b.dataVersion,a.packageHash);else counts=catalog.importDirectory(root,b.dataVersion,a.packageHash);}Object anomalies=counts.get(\"pendingAttribution\");String status=anomalies instanceof Number&&((Number)anomalies).intValue()>0?\"REVIEW_REQUIRED\":\"READY\";repo.finish(b.id,status,Json.stringify(counts),null);}catch(Exception e){Logger.getLogger(getClass().getName()).log(Level.SEVERE,\"Import failed batch=\"+batchId,e);repo.finish(b.id,\"FAILED\",null,\"导入校验或持久化失败；批次未发布，请按批次号查看服务日志\");}}"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\PublicationServiceBean.java",
+      "line": 4,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless @LocalBean public class PublicationServiceBean implements DomainEndpoint {"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\PublicationServiceBean.java",
+      "line": 5,
+      "markers": [
+        "@EJB"
+      ],
+      "text": " @EJB private PublicationRepository repo;@EJB private ImportWorker worker;@EJB private IdentityRepository audit;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\provenance\\PublicationServiceBean.java",
+      "line": 33,
+      "markers": [
+        "@TransactionAttribute"
+      ],
+      "text": " @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED) public void dispatchImport(String id){worker.execute(id);}"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\real\\RealImportService.java",
+      "line": 30,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\real\\RealImportService.java",
+      "line": 32,
+      "markers": [
+        "@EJB"
+      ],
+      "text": "    @EJB private RealRepository real;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\real\\RealImportService.java",
+      "line": 33,
+      "markers": [
+        "@EJB"
+      ],
+      "text": "    @EJB private CatalogRepository catalog;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\real\\RealServiceBean.java",
+      "line": 31,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless @LocalBean"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\real\\RealServiceBean.java",
+      "line": 33,
+      "markers": [
+        "@EJB"
+      ],
+      "text": "    @EJB private RealRepository real;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\real\\RealServiceBean.java",
+      "line": 34,
+      "markers": [
+        "@EJB"
+      ],
+      "text": "    @EJB private RealImportService importer;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\ScenarioServiceBean.java",
+      "line": 4,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless @LocalBean public class ScenarioServiceBean implements DomainEndpoint {"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\ScenarioServiceBean.java",
+      "line": 5,
+      "markers": [
+        "@EJB"
+      ],
+      "text": " @EJB private cloud.football.service.provenance.PublicationServiceBean publicationService;@EJB private cloud.football.service.game.GameServiceBean game;@EJB private SimulationRepository repo;@EJB private IdentityRepository identities;@EJB private IdentityServiceBean identity;@EJB private SimulationAccess access;@EJB private CatalogServiceBean catalog;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\SimulationAccess.java",
+      "line": 4,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless public class SimulationAccess {"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\SimulationAccess.java",
+      "line": 5,
+      "markers": [
+        "@EJB"
+      ],
+      "text": " @EJB private SimulationRepository repo; @EJB private IdentityServiceBean identity;"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\TransferServiceBean.java",
+      "line": 6,
+      "markers": [
+        "@Stateless"
+      ],
+      "text": "@Stateless @LocalBean public class TransferServiceBean implements DomainEndpoint {"
+    },
+    {
+      "path": "football-services\\src\\main\\java\\cloud\\football\\service\\simulation\\TransferServiceBean.java",
+      "line": 7,
+      "markers": [
+        "@EJB"
+      ],
+      "text": " @EJB private SimulationRepository repo; @EJB private SimulationAccess access;"
+    },
+    {
+      "path": "football-portal\\src\\main\\webapp\\assets\\app.js",
+      "line": 148,
+      "markers": [
+        "course_pattern_name"
+      ],
+      "text": "    else if (error instanceof TypeError) message = '无法连接到 Football Cloud 服务，请检查服务状态后重试。';"
+    },
+    {
+      "path": "football-portal\\src\\main\\webapp\\index.html",
+      "line": 9,
+      "markers": [
+        "course_pattern_name"
+      ],
+      "text": "  <title>绿茵云 Football Cloud · 英超数据与球员</title>"
+    },
+    {
+      "path": "football-portal\\src\\main\\webapp\\index.html",
+      "line": 26,
+      "markers": [
+        "course_pattern_name"
+      ],
+      "text": "      <a class=\"brand\" href=\"#home\" data-view-target=\"real\" data-real-tab=\"home\" aria-label=\"FC 绿茵云 Football Cloud 首页\">"
+    },
+    {
+      "path": "football-portal\\src\\main\\webapp\\index.html",
+      "line": 28,
+      "markers": [
+        "course_pattern_name"
+      ],
+      "text": "        <span><strong>绿茵云</strong><small>Football Cloud</small></span>"
+    },
+    {
+      "path": "football-portal\\src\\main\\webapp\\index.html",
+      "line": 48,
+      "markers": [
+        "course_pattern_name"
+      ],
+      "text": "        <div class=\"crumbs\"><span class=\"mode-pill real-pill\" id=\"global-context\"><i></i><span id=\"global-context-label\">Football Cloud</span></span><strong id=\"global-view-name\">绿茵云</strong></div>"
+    },
+    {
+      "path": "football-portal\\src\\main\\webapp\\index.html",
+      "line": 162,
+      "markers": [
+        "course_pattern_name"
+      ],
+      "text": "        <section id=\"login-panel\" class=\"panel auth-panel\"><div><span class=\"section-kicker\">账户</span><h2>登录 Football Cloud</h2><p>登录后访问个人空间并创建模拟场景。</p></div><form id=\"login-form\" class=\"login-form\"><label class=\"filter-field\"><span>用户名</span><input name=\"username\" autocomplete=\"username\" required></label><label class=\"filter-field\"><span>密码</span><input name=\"password\" type=\"password\" autocomplete=\"current-password\" required></label><button class=\"primary-button\" type=\"submit\">登录 <span>→</span></button><div id=\"login-status\" class=\"form-status\" role=\"status\"></div></form></section>"
+    },
+    {
+      "path": "football-portal\\src\\main\\webapp\\WEB-INF\\web.xml",
+      "line": 3,
+      "markers": [
+        "course_pattern_name"
+      ],
+      "text": " <display-name>Football Cloud</display-name>"
+    }
+  ],
+  "test_inventory": [
+    {
+      "path": "football-domain\\src\\test\\java\\cloud\\football\\domain\\identity\\PasswordsTest.java",
+      "test_methods": 2,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-domain\\src\\test\\java\\cloud\\football\\domain\\real\\StandingsCalculatorTest.java",
+      "test_methods": 3,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-domain\\src\\test\\java\\cloud\\football\\domain\\simulation\\TransferRulesTest.java",
+      "test_methods": 8,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-ingestion\\src\\test\\java\\cloud\\football\\ingestion\\common\\CsvTableTest.java",
+      "test_methods": 2,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-ingestion\\src\\test\\java\\cloud\\football\\ingestion\\game\\Fc26SnapshotImporterTest.java",
+      "test_methods": 4,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-ingestion\\src\\test\\java\\cloud\\football\\ingestion\\real\\RealPlCsvAdapterTest.java",
+      "test_methods": 1,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-persistence\\src\\test\\java\\cloud\\football\\persistence\\catalog\\PlayerSearchAliasesTest.java",
+      "test_methods": 3,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-persistence\\src\\test\\java\\cloud\\football\\persistence\\game\\GameRepositoryTest.java",
+      "test_methods": 1,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-services\\src\\test\\java\\cloud\\football\\service\\JsonBoundaryTest.java",
+      "test_methods": 2,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-services\\src\\test\\java\\cloud\\football\\service\\catalog\\CatalogImportServiceTest.java",
+      "test_methods": 1,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-services\\src\\test\\java\\cloud\\football\\service\\catalog\\CatalogServiceBeanTest.java",
+      "test_methods": 1,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-services\\src\\test\\java\\cloud\\football\\service\\game\\GameActualPackageTest.java",
+      "test_methods": 1,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-services\\src\\test\\java\\cloud\\football\\service\\game\\GameServiceBeanTest.java",
+      "test_methods": 8,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-services\\src\\test\\java\\cloud\\football\\service\\provenance\\SafeArchivesTest.java",
+      "test_methods": 5,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-services\\src\\test\\java\\cloud\\football\\service\\real\\HistoricalAttributionTest.java",
+      "test_methods": 1,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-services\\src\\test\\java\\cloud\\football\\service\\real\\PlayerStatisticsViewTest.java",
+      "test_methods": 3,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-services\\src\\test\\java\\cloud\\football\\service\\real\\RealImportServiceTest.java",
+      "test_methods": 3,
+      "database_or_network_candidates": false
+    },
+    {
+      "path": "football-integration-tests\\src\\test\\java\\cloud\\football\\integration\\RealApiIT.java",
+      "test_methods": 1,
+      "database_or_network_candidates": true
+    }
+  ],
+  "jpa_entity_count": 40,
+  "repository_count": 7
+}

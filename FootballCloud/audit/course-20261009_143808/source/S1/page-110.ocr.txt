@@ -1,0 +1,15 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 ． 基 于 saas 模 式 WildFly 10 (JBOSS) 中 间 件 服 务 器
+0
+10 、 右 键 Sewers-> 上
+10 ， 点 击 stop, 关 闭 ·
+中 间 件 服 务 。
+、 的 ， 、 ， 0 0 卧黼1，T@ 》 0 吖 ． 以 然
+CS
+飞 彳 计 算 机 学 院
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+（ 帛 · 00
+将 配 置 过 程 中 的 重 要 步 骤 截 图 放 入 实 验 报 告 中 ， 如 丝 ！ 路 径 的 选 择 ， 型 蹴 · 启
+动 后 ， MyEcl i pse 中 console 中 现 实 的 内 容 ， 浏 览 器 访 问 刂 欢 迎 界 面 等 。

@@ -1,0 +1,13 @@
+  服务计算基础
+  Service Computing Fundamental
+
+n服务计算： 利用信息技术基础设施作为技术支撑环境，分析、设计和实现领域
+ 具体（教育、医疗、企业、…）的软件系统，通过软件提供自上而下标准化、规
+ 范化的服务模式。比如从 CRM， SupplyChain，ERP，Marketing，….形成开放、
+ 共享、完善、标准、..的服务定义，形成独立的软件组件 （Software Components
+ ），为领域异构、异质的组织提供信息技术能力支撑。
+n面向服务计算：
+  ü合约Contract （ServiceContract，OperationContract, DataContract）
+  ü端点/绑定EndPoint/Binding
+  ü托管Hosting
+  üSOAP/XML

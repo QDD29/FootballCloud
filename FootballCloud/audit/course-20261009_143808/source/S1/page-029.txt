@@ -1,0 +1,14 @@
+   J2EE 开发环境与平台
+
+
+n J2EE开发环境平台
+
+
+p Java Development Kits （JDK  Java 开发包）：JDK 1.8
+
+
+p J2EE 集成开发环境：Eclipse， MyEclipse，Jbuilder， NetBean， IBM WSAD （
+  Websphere Studio Application Developer）， Oracle Jdeveloper
+
+
+p J2EE Container Servers：Websphere 7，Weblogic 11, Oc4j, Tomcat, Jboss

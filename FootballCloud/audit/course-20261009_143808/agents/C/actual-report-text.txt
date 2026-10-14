@@ -1,0 +1,148 @@
+word/document.xml p1: 北京工业大学
+word/document.xml p2: 2026-2027学年第一学期
+word/document.xml p3: 计算机学院
+word/document.xml p6: 课程名称：
+word/document.xml p7: 云服务工程（Cloud Service Engineering） 
+word/document.xml p8: 报告性质：
+word/document.xml p9: □作业报告        ■实验报告
+word/document.xml p10: 学号：
+word/document.xml p11: 24080219
+word/document.xml p12: 姓名：
+word/document.xml p13: 钱雨童
+word/document.xml p14: 任课教师：
+word/document.xml p15: 林绍福
+word/document.xml p16: 课程性质：
+word/document.xml p17: 专业选修课
+word/document.xml p18: 学分：
+word/document.xml p19: 2
+word/document.xml p20: 学时：
+word/document.xml p21: 32
+word/document.xml p22: 班级：
+word/document.xml p23: 240802
+word/document.xml p24: 成绩：
+word/document.xml p25: Lab #1 : pass
+word/document.xml p26: Lab #2 : pass
+word/document.xml p27: Lab #3 : pass
+word/document.xml p28: Lab #4 : pass
+word/document.xml p29: Lab #5 : pass
+word/document.xml p30: Lab #6 : pass
+word/document.xml p31: 小组成员：
+word/document.xml p32: 吴雨泽 钱雨童 田鹏 胡梦飞 弓泽冉 王子晞 许世达 孙凌云 王朝阳 张洪午
+word/document.xml p33: 教师评语：
+word/document.xml p34: 1 Lab performance : far above in the requirement: excellent   : 
+word/document.xml p35: 2 Lab performance : above in the requirement: good         : 
+word/document.xml p36: 3 Lab performance : average in the requirement: satisfactory  : 
+word/document.xml p37: 4 Lab performance : below in the requirement: pass         :       
+word/document.xml p38: 5 Lab performance : far below in the requirement: poor & fail  : 
+word/document.xml p39: Overrate Score:
+word/document.xml p41: 2026年 10 月 5 日
+word/document.xml p44: Lab-1(报告题目): 
+word/document.xml p45: 云计算平台（SaaS、PaaS、IaaS）和环境的
+word/document.xml p46: 搭建、配置与部署机制
+word/document.xml p48: 一、Lab Requirement (实验要求)
+word/document.xml p49: 本实验目的：实验和掌握云计算平台（SaaS、PaaS、IaaS）和环境的搭建、配置、与部署机制：能够利用物理/虚拟机作为IaaS服务器，进行PaaS中间件的安装、配置与部署，进一步部署SaaS服务器，要求学生能按理论教学要求，实现云服务工程开发与运行平台与环境；具体任务包括
+word/document.xml p51: 搭建基于物理/虚拟机集群IaaS 层环境与配置；
+word/document.xml p52: 搭建掌握J2EE PaaS 中间件环境；
+word/document.xml p53: 搭建掌握J2EE PaaS 集成开发环境与平台；
+word/document.xml p54: SaaS 服务器上部署软件方法。
+word/document.xml p57: 评分标准： 
+word/document.xml p58: 按实验 PPT_1 和老师在课堂上的演示，学生在完成每个实验项，成绩： 通过
+word/document.xml p59: 每个实验项目的每一项，按老师要求，完成实验结果，并把实验结果的截图进行拷贝，成绩： 优（90--99）
+word/document.xml p60:      良 (80-89)
+word/document.xml p61:      中 (70-79)
+word/document.xml p62:      合格 (60-69)
+word/document.xml p63:      未通过 (0-59)
+word/document.xml p64: 老师根据学生在实验中的表现，包括实验态度、团队协作、实验环节的表现，写出实验评语，根据每一个实验的具体内容，进行打分。  
+word/document.xml p66: 二、Lab Requirement Details (实验项目)
+word/document.xml p67: 1．搭建基于物理/虚拟机集群IaaS 层环境与配置；
+word/document.xml p68: 1.1 安装并打开PowerDesigner。
+word/document.xml p71: 双击打开PowerDesigner.exe文件，进行PowerDesigner的安装
+word/document.xml p73: 安装结束时，点击Finish
+word/document.xml p75: 打开PowerDesigner工具，进入到初始界面
+word/document.xml p76: 1.2 使用PowerDesigner 进行 IaaS 服务器集群建模，绘制智慧XX云服务工程应用场景图。
+word/document.xml p77: 要求：
+word/document.xml p78: 基础设层（高性能服务器+高速通讯网络+大规模的存储设备+动态分配技术）
+word/document.xml p79: 虚拟化技术层
+word/document.xml p80: 云计算平台层（IaaS+PaaS+SaaS）
+word/document.xml p81: XXX云服务环境层（云服务组件集合+云服务接口）
+word/document.xml p82: 因特网
+word/document.xml p83: 用户（服务对象/客户+服务提供者/业务人员+服务监管者/管理机构人员+服务接口开发人员）
+word/document.xml p84: 以上为基本要求，同学可根据课上的学习和网络查找资料的方式继续细化完善SaaS、PaaS、IaaS层的结构。
+word/document.xml p89: 智慧体育云（足球云）服务工程应用场景图
+word/document.xml p90: 1.3 产生 IaaS 服务器集群:
+word/document.xml p91: 要求：
+word/document.xml p92: 按需提供 70 台 IaaS 服务器，每台服务器配置如下：
+word/document.xml p93: Intel i5 3.2GHz (3.2*2^10*2^10 次运算)
+word/document.xml p94: Memory 4G
+word/document.xml p95: 100G Storage
+word/document.xml p96: Ipv4 Ipv6 网络
+word/document.xml p97: Window OS
+word/document.xml p98: 防火墙（反入侵+防病毒）
+word/document.xml p99: 安全机房  
+word/document.xml p100: 70台服务器通过网络节点进行互联互通。
+word/document.xml p101: 以上为基本要求，同学可根据课上的学习和网络查找资料的方式绘制服务器集群的分布式计算和存储逻辑。
+word/document.xml p102: 运行结果
+word/document.xml p105: IaaS 服务器-N计算资源 （N=1， 2， …. 70）
+word/document.xml p108: IaaS 服务器-N 防病毒、防火墙安全机制
+word/document.xml p111: IaaS 服务器-N IPV4 网络通讯能力
+word/document.xml p114: IaaS 服务器集群（70台实体/虚拟服务器）的服务模式
+word/document.xml p116: 2．搭建掌握J2EE PaaS 中间件环境（可选Visual Studio 2012 WCF开发环境）;
+word/document.xml p117: 2.1 基于PaaS 模式 使用 PowerDesigner 基础软件的软件服务分析和设计环境
+word/document.xml p118: 要求：
+word/document.xml p119: PaaS服务模式环境要求如下：
+word/document.xml p120: 基础设施（硬件+操作系统+网络配置等）
+word/document.xml p121: 运行时环境（.Net Frameword 或 J2EE Middleare）
+word/document.xml p122: 软件开发平台（MyEclipse 或 Visual Studio）
+word/document.xml p123: 中间件（IIS+J2EE Web Middleware等）
+word/document.xml p124: 以上为基本要求，同学可根据课上的学习和网络查找资料的方式细化运行时环境和中间件部分。
+word/document.xml p127: 基于PaaS 模式分析设计环境
+word/document.xml p129: 2.2 基于 Visual Studio WCF 面向服务开发环境（与2.3小节二选一）
+word/document.xml p130: 基于PaaS 模式 Visual Studio WCF 开发环境
+word/document.xml p131: 2.3 基于 PaaS 模式 MyEclipse面向服务开发环境（与2.2小节二选一）
+word/document.xml p135: MyEclipse安装成功界面截图
+word/document.xml p139: Maven 界面截图
+word/document.xml p141: Startup and Shutdown 页面配置截图
+word/document.xml p142: 2.4 基于 PaaS 模式MySQL数据库存储环境
+word/document.xml p144: 数据库连接页面配置图
+word/document.xml p147: 数据库详情页面图
+word/document.xml p149: 3．搭建掌握J2EE PaaS 集成开发环境与平台（可选Visual Studio WCF开发环境）;
+word/document.xml p150: 要求：
+word/document.xml p151: 展示Tomcat和WildFly中间件的运行时主界面
+word/document.xml p152: 以上为基本要求，同学可根据课上的学习和网络查找资料的方式配置安装Visual Studio的集成开发环境。
+word/document.xml p153: 3．1 基于PaaS 模式SaaS 门户开发环境与平台
+word/document.xml p156: Tomcat 界面（127.0.0.1:8080 或 127.0.0.1:8088）
+word/document.xml p157: 3.2 基于PaaS 模式智慧医疗核心业务内核开发环境与平台
+word/document.xml p159: WildFly界面（127.0.0.1:8080）
+word/document.xml p160: 3.3 基于PaaS模式 Visual Studio SaaS 门户开发环境（可选）
+word/document.xml p162: 3.4 基于 PaaS 智慧XXX核心业务内核开发环境与平台（可选）
+word/document.xml p164: 4. SaaS 服务器上部署软件方法
+word/document.xml p166: 4.1 基于 SaaS 模式 TOMCAT 中间件服务器
+word/document.xml p170: MyEclipse的Server Runtime Environments配置Tomcat界面
+word/document.xml p175: 使用MyEclipse打开Tomcat，Console 控制台截图
+word/document.xml p177: Tomcat 界面（127.0.0.1:8080 或 127.0.0.1:8088）
+word/document.xml p178: 4.2 基于 SaaS 模式 JBOSS  中间件服务器
+word/document.xml p182: MyEclipse的Server Runtime Environments配置WildFly界面
+word/document.xml p186: 使用MyEclipse打开WildFly，Console 控制台截图
+word/document.xml p188: WildFly界面（127.0.0.1:8080）
+word/document.xml p189: 5. AI辅助编程的环境配置（Claude Code实现了要求的云服务环境检测Java 编译和Tomcat部署项目开发，Codex实现了云服务简单示例网站的实现）
+word/document.xml p190: 5.1 在vscode中配置Codex ai辅助编程
+word/document.xml p192: 在vscode的扩展中安装codex插件
+word/document.xml p193: 5.2 在vscode中使用Codex辅助编程进行项目设计，差异审查，人工修正，迭代，以及最终的编译实现
+word/document.xml p197: 在vscode中与codex对话，并让codex进行项目设计，给出不修改文件的实施计划
+word/document.xml p199: 在codex设计完成并对计划完成初步审查后，让codex进行实现
+word/document.xml p201: Codex实现的初版结果
+word/document.xml p204: 通过与Codex进行人机对话，进行项目迭代
+word/document.xml p207: 对Codex生成的代码进行差异审查，审查发现第68行代码不够严谨，除了“停止”和“异常”，任何状态都会显示为绿色。以后增加“维护中”等状态时，也会被显示成正常状态。
+word/document.xml p209: 对Codex生成的代码（原第68行）进行人工修正，这样已知状态的显示不变，未知状态使用现有的灰色样式，判断也更容易阅读。
+word/document.xml p211: Codex迭代以及差异审查，人工修改后的最终结果，代码编译通过
+word/document.xml p212: 5.3 在vscode中配置 Claude Code ai辅助编程
+word/document.xml p215: 在vscode中安装Claude Code插件（调用DeepSeek模型的API）
+word/document.xml p219: 按照DeepSeek开放平台的教程，在Claude Code中配置使用DeepSeek的API
+word/document.xml p220: 5.4 在vscode中使用Claude Code辅助进行项目设计，差异审查，人工修正，迭代，以及最终的编译实现
+word/document.xml p225: 在vscode中与Claude Code对话，并让Claude Code进行项目设计与沟通，给出不修改文件的实施计划
+word/document.xml p227: Claude Code完成计划设计并人工审查后，进行的第一版实现
+word/document.xml p229: 对Claude Code生成的内容进行差异审查
+word/document.xml p232: 审查后发现代码有一个缺点，通过人工修改增加了通用读取入口，以后要新增一项检测，页面可以直接读任意System属性（第51-54行）
+word/document.xml p235: Claude Code的实现结果
+word/document.xml p237: 对Claude Code的实现提出修改意见
+word/document.xml p240: Claude Code的最终实现结果，java与javac均显示1.8。Tomcat在8088启动。

@@ -1,0 +1,156 @@
+[
+  {
+    "system_id": "REAL:PL:PLAYER:589117",
+    "source_id": "589117",
+    "name": "Murray Campbell",
+    "name_variants": [
+      "Murray Campbell"
+    ],
+    "birth_date": null,
+    "nationality": null,
+    "sourceIDs": {
+      "premierleague": "589117"
+    },
+    "profile_url": "https://www.burnleyfootballclub.com/media-article/campbell-on-scotland-duty-and-life-in-burnley",
+    "image_url": "https://contentful-assets.yinzcam.com/images/pxdskn6sumdq/1mgbq6TkUEMs1bNnVWPyqx/ebc8e793dd4dbb4ab85a60e4160fac3a/abca3333-e34d-4652-82b2-9fb83ec09620.jpg",
+    "date": "2026-10-09",
+    "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p589117-352f3b588c.jpg",
+    "format": "JPEG",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "352f3b588c6cfbf71bf86b88741434661ce8a2eb5bec648935d45fcb5c5620c5",
+    "identity_evidence": [
+      {
+        "source": "Official named caption",
+        "details": "Burnley2024-02-26 MurrayCampbell17yo StMirrenSeptember2023 signing, picturedbackleft inbothScotlandteamphotos; actual page retained murray-burnley-scotland.html."
+      },
+      {
+        "source": "Actualfullarticle andScotlandteamphoto caption + manual original review",
+        "url": "https://www.burnleyfootballclub.com/media-article/campbell-on-scotland-duty-and-life-in-burnley",
+        "details": "Articleexplicit MurrayCampbell17yo StMirren→BurnleySeptember2023 andpicturedBACKLEFT inbothScotlandteamphotos. Teamoriginal p589117-bb96643926.jpg manuallyviewed: backleftnavy4fullfrontface, matchesnavy4foregroundhero subject withinthissameofficialevent/source. Originalhero1280x720 manualview plusparentindependentlyqualityapproved~140pxface/fullhair/neck. No crosssource numericIDidentity inference."
+      },
+      {
+        "source": "Original imported PL/FPL source row",
+        "stable_source_id": "589117",
+        "name": "Murray Campbell",
+        "teams": [
+          "Burnley"
+        ],
+        "row": {
+          "real_id": "REAL:PL:PLAYER:589117",
+          "name": "Murray Campbell",
+          "pl_source": "pl_stats\\Burnley_90\\players_stats\\2025-26_players_stats.csv",
+          "pl_logical_row": "32",
+          "pl_team_id": "90",
+          "fpl_rows": "0",
+          "fpl_source": "",
+          "fpl_team_codes": "",
+          "fc_display_asset_id": "",
+          "fc_name": "",
+          "fc_attribute_record": "False",
+          "portrait_file": "",
+          "relationship": "UNMATCHED",
+          "business_identity": "NOT_CONFIRMED"
+        }
+      }
+    ],
+    "attribution": "Burnley Football Club official article26February2024, ScotlandU19 photography; copyright remainswithpublisher, noopenlicenseasserted; originalURLretained.",
+    "license": null,
+    "visual_review": {
+      "date": "2026-10-09",
+      "method": "B agent manually viewed contact sheets and individually opened new full originals with view_image; individual findings recorded below",
+      "finding": "True human photograph; named source and source-roster team cross-checked. MurrayCampbell foregroundScotlandNAVYnumber4, fullbrownhair/neck and~140px clearface slightlydown/side; excludeTurkeyWHITE19leftbehind. OfficialBurnley26February2024namedinterview hero1280x720 individually manually viewed andparentindependentlyapproved. SamearticlecaptionexplicitBACKLEFTMurrayinScotlandteamphoto p589117-bb96643926.jpg navy4frontface manuallyviewed corroboratesidentitywithinonesource/event. SupersedesblurryNPL50pxface."
+    },
+    "crop_suggestion": "MurrayCampbell foregroundScotlandNAVYnumber4, fullbrownhair/neck and~140px clearface slightlydown/side; excludeTurkeyWHITE19leftbehind. OfficialBurnley26February2024namedinterview hero1280x720 individually manually viewed andparentindependentlyapproved. SamearticlecaptionexplicitBACKLEFTMurrayinScotlandteamphoto p589117-bb96643926.jpg navy4frontface manuallyviewed corroboratesidentitywithinonesource/event. SupersedesblurryNPL50pxface."
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:591894",
+    "source_id": "591894",
+    "name": "Zyan Blake",
+    "name_variants": [
+      "Zyan Blake"
+    ],
+    "birth_date": null,
+    "nationality": null,
+    "sourceIDs": {
+      "premierleague": "591894"
+    },
+    "profile_url": "https://www.nottinghamforest.co.uk/teams/b-team/zyan-blake",
+    "image_url": "https://images.gc.nffcservices.co.uk/fit-in/600x600/6c1d5df0-a850-11f1-8735-f5659f329ad4.jpg",
+    "date": "2026-10-09",
+    "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p591894-d11a8b4d56.jpg",
+    "format": "JPEG",
+    "size": [
+      600,
+      600
+    ],
+    "sha256": "d11a8b4d56836d226ec2224f279812c65b277778e61f87e7a7df947808aec8a1",
+    "identity_evidence": [
+      {
+        "source": "Original imported Premier League source row",
+        "stable_source_id": "591894",
+        "name": "Zyan Blake",
+        "teams": [
+          "Nott'm Forest"
+        ],
+        "row": {
+          "real_id": "REAL:PL:PLAYER:591894",
+          "name": "Zyan Blake",
+          "pl_source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+          "pl_logical_row": "37",
+          "pl_team_id": "17",
+          "fpl_rows": "0",
+          "fpl_source": "",
+          "fpl_team_codes": "",
+          "fc_display_asset_id": "",
+          "fc_name": "",
+          "fc_attribute_record": "False",
+          "portrait_file": "",
+          "relationship": "UNMATCHED",
+          "business_identity": "NOT_CONFIRMED"
+        }
+      },
+      {
+        "source": "Official Nottingham Forest profile, live DOM observed by parent",
+        "url": "https://www.nottinghamforest.co.uk/teams/b-team/zyan-blake",
+        "local_evidence_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\root-sources\\zyan-dom.json",
+        "evidence_sha256": "e174d19a346189612540413b200ae7fda822e1ebe7008c882037c2bc5fa55c6b",
+        "details": "Profile names ZYAN Blake, age 18, B-team; actual img alt Zyan Blake Profile Image and exact public image UUID 6c1d5df0-a850-11f1-8735-f5659f329ad4. Same named player and source club; no cross-source numeric-ID inference."
+      },
+      {
+        "source": "Original imported PL/FPL source row",
+        "stable_source_id": "591894",
+        "name": "Zyan Blake",
+        "teams": [
+          "Nott'm Forest"
+        ],
+        "row": {
+          "real_id": "REAL:PL:PLAYER:591894",
+          "name": "Zyan Blake",
+          "pl_source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+          "pl_logical_row": "37",
+          "pl_team_id": "17",
+          "fpl_rows": "0",
+          "fpl_source": "",
+          "fpl_team_codes": "",
+          "fc_display_asset_id": "",
+          "fc_name": "",
+          "fc_attribute_record": "False",
+          "portrait_file": "",
+          "relationship": "UNMATCHED",
+          "business_identity": "NOT_CONFIRMED"
+        }
+      }
+    ],
+    "attribution": "Nottingham Forest FC official Zyan Blake profile and photograph; copyright retained, no open license asserted. Source and exact image URL retained.",
+    "license": null,
+    "visual_review": {
+      "date": "2026-10-09",
+      "method": "B agent manually viewed contact sheets and individually opened new full originals with view_image; individual findings recorded below",
+      "finding": "True human photograph; named source and source-roster team cross-checked. Single smiling ZyanBlake redForestshirt greybackground official600squareportrait; whole black curly hair with about24px top margin, clearface and complete neck. Exact profile DOM named alt/imageUUID independentlyread locally and original individuallyviewed."
+    },
+    "crop_suggestion": "Single smiling ZyanBlake redForestshirt greybackground official600squareportrait; whole black curly hair with about24px top margin, clearface and complete neck. Exact profile DOM named alt/imageUUID independentlyread locally and original individuallyviewed."
+  }
+]

@@ -1,0 +1,2390 @@
+[
+  {
+    "system_id": "REAL:PL:PLAYER:574398",
+    "source_id": "574398",
+    "name": "Franco Umeh-Chibueze",
+    "name_variants": [
+      "Franco Umeh-Chibueze"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Crystal Palace"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:574398",
+      "name": "Franco Umeh-Chibueze",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "31",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:576323",
+    "source_id": "576323",
+    "name": "Oluwaseun Adewumi",
+    "name_variants": [
+      "Oluwaseun Adewumi"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Burnley"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:576323",
+      "name": "Oluwaseun Adewumi",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "90",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:576756",
+    "source_id": "576756",
+    "name": "Zépiqueno Redmond",
+    "name_variants": [
+      "Zepiqueno Redmond",
+      "Zépiqueno Redmond"
+    ],
+    "position": "FWD",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Aston Villa"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:576756",
+      "name": "Zépiqueno Redmond",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "7",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:576980",
+    "source_id": "576980",
+    "name": "Zach Marsh",
+    "name_variants": [
+      "Zach Marsh"
+    ],
+    "position": "FWD",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Crystal Palace"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:576980",
+      "name": "Zach Marsh",
+      "pl_source": "pl_stats\\Palace_31\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "35",
+      "pl_team_id": "31",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "31",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:577722",
+    "source_id": "577722",
+    "name": "Carter Pinnington",
+    "name_variants": [
+      "Carter Pinnington"
+    ],
+    "position": "Defender",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Liverpool"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:577722",
+      "name": "Carter Pinnington",
+      "pl_source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "8",
+      "pl_team_id": "14",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:577731",
+    "source_id": "577731",
+    "name": "Ben Broggio",
+    "name_variants": [
+      "Ben Broggio"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Aston Villa"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:577731",
+      "name": "Ben Broggio",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "7",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:578512",
+    "source_id": "578512",
+    "name": "Miodrag Pivaš",
+    "name_variants": [
+      "Miodrag Pivas",
+      "Miodrag Pivaš"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Newcastle"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:578512",
+      "name": "Miodrag Pivaš",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "4",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:579075",
+    "source_id": "579075",
+    "name": "Asher Agbinone",
+    "name_variants": [
+      "Asher Agbinone"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Crystal Palace"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:579075",
+      "name": "Asher Agbinone",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "31",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:580919",
+    "source_id": "580919",
+    "name": "Tyrone Samba",
+    "name_variants": [
+      "Tyrone Samba"
+    ],
+    "position": "Forward",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Man City"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:580919",
+      "name": "Tyrone Samba",
+      "pl_source": "pl_stats\\Man_City_43\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "35",
+      "pl_team_id": "43",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:580921",
+    "source_id": "580921",
+    "name": "Reigan Heskey",
+    "name_variants": [
+      "Reigan Heskey"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Man City"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:580921",
+      "name": "Reigan Heskey",
+      "pl_source": "pl_stats\\Man_City_43\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "27",
+      "pl_team_id": "43",
+      "fpl_rows": "22",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "43",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:587178",
+    "source_id": "587178",
+    "name": "Yasin Özcan",
+    "name_variants": [
+      "Yasin Ozcan",
+      "Yasin Özcan"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Aston Villa"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:587178",
+      "name": "Yasin Özcan",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "7",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:587433",
+    "source_id": "587433",
+    "name": "Conor McManus",
+    "name_variants": [
+      "Conor McManus"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Brentford"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:587433",
+      "name": "Conor McManus",
+      "pl_source": "pl_stats\\Brentford_94\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "5",
+      "pl_team_id": "94",
+      "fpl_rows": "8",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "94",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:588793",
+    "source_id": "588793",
+    "name": "Maldini Kacurri",
+    "name_variants": [
+      "Maldini Kacurri"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Arsenal"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:588793",
+      "name": "Maldini Kacurri",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "3",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:588796",
+    "source_id": "588796",
+    "name": "Ismeal Kabia",
+    "name_variants": [
+      "Ismeal Kabia"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Arsenal"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:588796",
+      "name": "Ismeal Kabia",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "3",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:589100",
+    "source_id": "589100",
+    "name": "Jacob Slater",
+    "name_variants": [
+      "Jacob Slater"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Brighton"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:589100",
+      "name": "Jacob Slater",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "36",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:589117",
+    "source_id": "589117",
+    "name": "Murray Campbell",
+    "name_variants": [
+      "Murray Campbell"
+    ],
+    "position": "Defender",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Burnley"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:589117",
+      "name": "Murray Campbell",
+      "pl_source": "pl_stats\\Burnley_90\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "32",
+      "pl_team_id": "90",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:589121",
+    "source_id": "589121",
+    "name": "Ethan Sutherland",
+    "name_variants": [
+      "Ethan Sutherland"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Wolves"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:589121",
+      "name": "Ethan Sutherland",
+      "pl_source": "pl_stats\\Wolves_39\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "9",
+      "pl_team_id": "39",
+      "fpl_rows": "20",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "39",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:589507",
+    "source_id": "589507",
+    "name": "Leon Chiwome",
+    "name_variants": [
+      "Leon Chiwome"
+    ],
+    "position": "FWD",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Wolves"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:589507",
+      "name": "Leon Chiwome",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "39",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:590014",
+    "source_id": "590014",
+    "name": "Rio Cardines",
+    "name_variants": [
+      "Rio Cardines"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Crystal Palace"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:590014",
+      "name": "Rio Cardines",
+      "pl_source": "pl_stats\\Palace_31\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "30",
+      "pl_team_id": "31",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "31",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:590035",
+    "source_id": "590035",
+    "name": "Yusuf Akhamrich",
+    "name_variants": [
+      "Yusuf Akhamrich"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Spurs"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:590035",
+      "name": "Yusuf Akhamrich",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "28",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "6",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:590040",
+    "source_id": "590040",
+    "name": "Jimmy Sinclair",
+    "name_variants": [
+      "Jimmy Sinclair"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Nott'm Forest"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:590040",
+      "name": "Jimmy Sinclair",
+      "pl_source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "15",
+      "pl_team_id": "17",
+      "fpl_rows": "3",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "17",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:590760",
+    "source_id": "590760",
+    "name": "Daniel Adu-Adjei",
+    "name_variants": [
+      "Daniel Adu-Adjei"
+    ],
+    "position": "FWD",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Bournemouth"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:590760",
+      "name": "Daniel Adu-Adjei",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "91",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:591384",
+    "source_id": "591384",
+    "name": "George King",
+    "name_variants": [
+      "George King"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Crystal Palace"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:591384",
+      "name": "George King",
+      "pl_source": "pl_stats\\Palace_31\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "17",
+      "pl_team_id": "31",
+      "fpl_rows": "18",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "31",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:591385",
+    "source_id": "591385",
+    "name": "Samuel Amissah",
+    "name_variants": [
+      "Sam Amissah",
+      "Samuel Amissah"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Fulham"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:591385",
+      "name": "Sam Amissah",
+      "pl_source": "pl_stats\\Fulham_54\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "22",
+      "pl_team_id": "54",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "54",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:591894",
+    "source_id": "591894",
+    "name": "Zyan Blake",
+    "name_variants": [
+      "Zyan Blake"
+    ],
+    "position": "Midfielder",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Nott'm Forest"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:591894",
+      "name": "Zyan Blake",
+      "pl_source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "37",
+      "pl_team_id": "17",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:595480",
+    "source_id": "595480",
+    "name": "Floyd Samba",
+    "name_variants": [
+      "Floyd Samba"
+    ],
+    "position": "Midfielder",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Man City"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:595480",
+      "name": "Floyd Samba",
+      "pl_source": "pl_stats\\Man_City_43\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "7",
+      "pl_team_id": "43",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:596054",
+    "source_id": "596054",
+    "name": "Tom Edozie",
+    "name_variants": [
+      "Tom Edozie"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Wolves"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:596054",
+      "name": "Tom Edozie",
+      "pl_source": "pl_stats\\Wolves_39\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "28",
+      "pl_team_id": "39",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "39",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:601956",
+    "source_id": "601956",
+    "name": "Saheed Olagunju",
+    "name_variants": [
+      "Saheed Olagunju"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Wolves"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:601956",
+      "name": "Saheed Olagunju",
+      "pl_source": "pl_stats\\Wolves_39\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "24",
+      "pl_team_id": "39",
+      "fpl_rows": "22",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "39",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:604988",
+    "source_id": "604988",
+    "name": "Freddie Simmonds",
+    "name_variants": [
+      "Freddie Simmonds"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Brighton"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:604988",
+      "name": "Freddie Simmonds",
+      "pl_source": "pl_stats\\Brighton_36\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "10",
+      "pl_team_id": "36",
+      "fpl_rows": "22",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "36",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:605319",
+    "source_id": "605319",
+    "name": "Luke Rawlings",
+    "name_variants": [
+      "Luke Rawlings"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Wolves"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:605319",
+      "name": "Luke Rawlings",
+      "pl_source": "pl_stats\\Wolves_39\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "19",
+      "pl_team_id": "39",
+      "fpl_rows": "22",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "39",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:606796",
+    "source_id": "606796",
+    "name": "Adam Harrison",
+    "name_variants": [
+      "Adam Harrison"
+    ],
+    "position": "Goalkeeper",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Newcastle"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:606796",
+      "name": "Adam Harrison",
+      "pl_source": "pl_stats\\Newcastle_4\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "3",
+      "pl_team_id": "4",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:608028",
+    "source_id": "608028",
+    "name": "Khari Ranson",
+    "name_variants": [
+      "Khari Ranson"
+    ],
+    "position": "Goalkeeper",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Arsenal"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:608028",
+      "name": "Khari Ranson",
+      "pl_source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "24",
+      "pl_team_id": "3",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:610818",
+    "source_id": "610818",
+    "name": "Finn Geragusyan",
+    "name_variants": [
+      "Finn Geragusyan"
+    ],
+    "position": "Forward",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Sunderland"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:610818",
+      "name": "Finn Geragusyan",
+      "pl_source": "pl_stats\\Sunderland_56\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "14",
+      "pl_team_id": "56",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:611926",
+    "source_id": "611926",
+    "name": "Amara Nallo",
+    "name_variants": [
+      "Amara Nallo"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Liverpool"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:611926",
+      "name": "Amara Nallo",
+      "pl_source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "5",
+      "pl_team_id": "14",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "14",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:613232",
+    "source_id": "613232",
+    "name": "James Wilson",
+    "name_variants": [
+      "James Wilson"
+    ],
+    "position": "FWD",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Spurs"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:613232",
+      "name": "James Wilson",
+      "pl_source": "pl_stats\\Spurs_6\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "16",
+      "pl_team_id": "6",
+      "fpl_rows": "12",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "6",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:616059",
+    "source_id": "616059",
+    "name": "Jack Porter",
+    "name_variants": [
+      "Jack Porter"
+    ],
+    "position": "Goalkeeper",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Arsenal"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:616059",
+      "name": "Jack Porter",
+      "pl_source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "18",
+      "pl_team_id": "3",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:616068",
+    "source_id": "616068",
+    "name": "Ife Ibrahim",
+    "name_variants": [
+      "Ife Ibrahim"
+    ],
+    "position": "Midfielder",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Arsenal"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:616068",
+      "name": "Ife Ibrahim",
+      "pl_source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "17",
+      "pl_team_id": "3",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:616074",
+    "source_id": "616074",
+    "name": "Brando Bailey-Joseph",
+    "name_variants": [
+      "Brando Bailey-Joseph"
+    ],
+    "position": "Forward",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Arsenal"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:616074",
+      "name": "Brando Bailey-Joseph",
+      "pl_source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "5",
+      "pl_team_id": "3",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:616957",
+    "source_id": "616957",
+    "name": "Joshua Ajala",
+    "name_variants": [
+      "Joshua Ajala"
+    ],
+    "position": "Forward",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "West Ham"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:616957",
+      "name": "Joshua Ajala",
+      "pl_source": "pl_stats\\West_Ham_21\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "15",
+      "pl_team_id": "21",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:617719",
+    "source_id": "617719",
+    "name": "Kornel Misciur",
+    "name_variants": [
+      "Kornel Misciur"
+    ],
+    "position": "Goalkeeper",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Liverpool"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:617719",
+      "name": "Kornel Misciur",
+      "pl_source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "28",
+      "pl_team_id": "14",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:618027",
+    "source_id": "618027",
+    "name": "TJ Carroll",
+    "name_variants": [
+      "TJ Carroll"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Aston Villa"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:618027",
+      "name": "TJ Carroll",
+      "pl_source": "pl_stats\\Villa_7\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "33",
+      "pl_team_id": "7",
+      "fpl_rows": "19",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "7",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:619536",
+    "source_id": "619536",
+    "name": "Seth Ridgeon",
+    "name_variants": [
+      "Seth Ridgeon"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Fulham"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:619536",
+      "name": "Seth Ridgeon",
+      "pl_source": "pl_stats\\Fulham_54\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "26",
+      "pl_team_id": "54",
+      "fpl_rows": "22",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "54",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:623095",
+    "source_id": "623095",
+    "name": "Yang Min-hyeok",
+    "name_variants": [
+      "Yang Min-hyeok"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Spurs"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:623095",
+      "name": "Yang Min-hyeok",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "6",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:627550",
+    "source_id": "627550",
+    "name": "Nils Ramming",
+    "name_variants": [
+      "Nils Ramming"
+    ],
+    "position": "Goalkeeper",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Brighton"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:627550",
+      "name": "Nils Ramming",
+      "pl_source": "pl_stats\\Brighton_36\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "25",
+      "pl_team_id": "36",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:627888",
+    "source_id": "627888",
+    "name": "Josh Gracey",
+    "name_variants": [
+      "Josh Gracey"
+    ],
+    "position": "GKP",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Wolves"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:627888",
+      "name": "Josh Gracey",
+      "pl_source": "pl_stats\\Wolves_39\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "15",
+      "pl_team_id": "39",
+      "fpl_rows": "4",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "39",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:629068",
+    "source_id": "629068",
+    "name": "Braiden Graham",
+    "name_variants": [
+      "Braiden Graham"
+    ],
+    "position": "FWD",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Everton"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:629068",
+      "name": "Braiden Graham",
+      "pl_source": "pl_stats\\Everton_11\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "4",
+      "pl_team_id": "11",
+      "fpl_rows": "20",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "11",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:630668",
+    "source_id": "630668",
+    "name": "Malik Olayiwola",
+    "name_variants": [
+      "Malik Olayiwola"
+    ],
+    "position": "Midfielder",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Everton"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:630668",
+      "name": "Malik Olayiwola",
+      "pl_source": "pl_stats\\Everton_11\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "18",
+      "pl_team_id": "11",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:631106",
+    "source_id": "631106",
+    "name": "Ben Casey",
+    "name_variants": [
+      "Ben Casey"
+    ],
+    "position": "FWD",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Crystal Palace"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:631106",
+      "name": "Ben Casey",
+      "pl_source": "pl_stats\\Palace_31\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "3",
+      "pl_team_id": "31",
+      "fpl_rows": "20",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "31",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:640108",
+    "source_id": "640108",
+    "name": "Antoñito Cordero Campillo",
+    "name_variants": [
+      "Antonito Cordero Campillo",
+      "Antoñito Cordero Campillo"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Newcastle"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:640108",
+      "name": "Antoñito Cordero Campillo",
+      "pl_source": "",
+      "pl_logical_row": "",
+      "pl_team_id": "",
+      "fpl_rows": "38",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "4",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:643000",
+    "source_id": "643000",
+    "name": "Rhys Oakley",
+    "name_variants": [
+      "Rhys Oakley"
+    ],
+    "position": "Goalkeeper",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Aston Villa"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:643000",
+      "name": "Rhys Oakley",
+      "pl_source": "pl_stats\\Villa_7\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "29",
+      "pl_team_id": "7",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:643473",
+    "source_id": "643473",
+    "name": "Airidas Golambeckis",
+    "name_variants": [
+      "Airidas Golambeckis"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "West Ham"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:643473",
+      "name": "Airidas Golambeckis",
+      "pl_source": "pl_stats\\West_Ham_21\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "4",
+      "pl_team_id": "21",
+      "fpl_rows": "28",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "21",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:644593",
+    "source_id": "644593",
+    "name": "Kian McMahon-Brown",
+    "name_variants": [
+      "Kian McMahon-Brown"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Burnley"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:644593",
+      "name": "Kian McMahon-Brown",
+      "pl_source": "pl_stats\\Burnley_90\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "21",
+      "pl_team_id": "90",
+      "fpl_rows": "10",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "90",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:645551",
+    "source_id": "645551",
+    "name": "Ceadach O’Neill",
+    "name_variants": [
+      "Ceadach ONeill",
+      "Ceadach O’Neill"
+    ],
+    "position": "Forward",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Arsenal"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:645551",
+      "name": "Ceadach O’Neill",
+      "pl_source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "7",
+      "pl_team_id": "3",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:645618",
+    "source_id": "645618",
+    "name": "Bradley Burrowes",
+    "name_variants": [
+      "Bradley Burrowes"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Aston Villa"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:645618",
+      "name": "Bradley Burrowes",
+      "pl_source": "pl_stats\\Villa_7\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "6",
+      "pl_team_id": "7",
+      "fpl_rows": "37",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "7",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:647960",
+    "source_id": "647960",
+    "name": "Oliver Pimlott",
+    "name_variants": [
+      "Oliver Pimlott"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Burnley"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:647960",
+      "name": "Oliver Pimlott",
+      "pl_source": "pl_stats\\Burnley_90\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "33",
+      "pl_team_id": "90",
+      "fpl_rows": "20",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "90",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:658013",
+    "source_id": "658013",
+    "name": "Charlie Stevens",
+    "name_variants": [
+      "Charlie Stevens"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Bournemouth"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:658013",
+      "name": "Charlie Stevens",
+      "pl_source": "pl_stats\\Bournemouth_91\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "9",
+      "pl_team_id": "91",
+      "fpl_rows": "17",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "91",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:659290",
+    "source_id": "659290",
+    "name": "Mohamed Koné",
+    "name_variants": [
+      "Mohamed Kone",
+      "Mohamed Koné"
+    ],
+    "position": "Midfielder",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Aston Villa"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:659290",
+      "name": "Mohamed Koné",
+      "pl_source": "pl_stats\\Villa_7\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "25",
+      "pl_team_id": "7",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:664015",
+    "source_id": "664015",
+    "name": "Leon Routh",
+    "name_variants": [
+      "Leon Routh"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Aston Villa"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:664015",
+      "name": "Leon Routh",
+      "pl_source": "pl_stats\\Villa_7\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "21",
+      "pl_team_id": "7",
+      "fpl_rows": "22",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "7",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:666607",
+    "source_id": "666607",
+    "name": "Sam Alabi",
+    "name_variants": [
+      "Sam Alabi"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Newcastle"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:666607",
+      "name": "Sam Alabi",
+      "pl_source": "pl_stats\\Newcastle_4\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "27",
+      "pl_team_id": "4",
+      "fpl_rows": "21",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "4",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:672492",
+    "source_id": "672492",
+    "name": "Joél Drakes-Thomas",
+    "name_variants": [
+      "Joel Drakes-Thomas",
+      "Joél Drakes-Thomas"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Crystal Palace"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:672492",
+      "name": "Joél Drakes-Thomas",
+      "pl_source": "pl_stats\\Palace_31\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "23",
+      "pl_team_id": "31",
+      "fpl_rows": "22",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "31",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:677945",
+    "source_id": "677945",
+    "name": "Will Wright",
+    "name_variants": [
+      "Will Wright"
+    ],
+    "position": "FWD",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Liverpool"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:677945",
+      "name": "Will Wright",
+      "pl_source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "42",
+      "pl_team_id": "14",
+      "fpl_rows": "5",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "14",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:678552",
+    "source_id": "678552",
+    "name": "Malcom DaCosta",
+    "name_variants": [
+      "Malcom DaCosta"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Bournemouth"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:678552",
+      "name": "Malcom DaCosta",
+      "pl_source": "pl_stats\\Bournemouth_91\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "22",
+      "pl_team_id": "91",
+      "fpl_rows": "25",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "91",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:680832",
+    "source_id": "680832",
+    "name": "Tye Hall",
+    "name_variants": [
+      "Tye Hall"
+    ],
+    "position": "Midfielder",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Spurs"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:680832",
+      "name": "Tye Hall",
+      "pl_source": "pl_stats\\Spurs_6\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "35",
+      "pl_team_id": "6",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:685628",
+    "source_id": "685628",
+    "name": "Jerome Abbey",
+    "name_variants": [
+      "Jerome Abbey"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Wolves"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:685628",
+      "name": "Jerome Abbey",
+      "pl_source": "pl_stats\\Wolves_39\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "14",
+      "pl_team_id": "39",
+      "fpl_rows": "15",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "39",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:687076",
+    "source_id": "687076",
+    "name": "Lamin Sillah",
+    "name_variants": [
+      "Lamin Sillah"
+    ],
+    "position": "FWD",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Nott'm Forest"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:687076",
+      "name": "Lamin Sillah",
+      "pl_source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "19",
+      "pl_team_id": "17",
+      "fpl_rows": "1",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "17",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:704232",
+    "source_id": "704232",
+    "name": "George Brierley",
+    "name_variants": [
+      "George Brierley"
+    ],
+    "position": "MID",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Burnley"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:704232",
+      "name": "George Brierley",
+      "pl_source": "pl_stats\\Burnley_90\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "11",
+      "pl_team_id": "90",
+      "fpl_rows": "19",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "90",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:704962",
+    "source_id": "704962",
+    "name": "Ellis Clark",
+    "name_variants": [
+      "Ellis Clark"
+    ],
+    "position": "Midfielder",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Burnley"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:704962",
+      "name": "Ellis Clark",
+      "pl_source": "pl_stats\\Burnley_90\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "8",
+      "pl_team_id": "90",
+      "fpl_rows": "0",
+      "fpl_source": "",
+      "fpl_team_codes": "",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:718875",
+    "source_id": "718875",
+    "name": "Talla Ndiaye",
+    "name_variants": [
+      "Talla Ndiaye"
+    ],
+    "position": "DEF",
+    "birth_date": null,
+    "nationality": null,
+    "source_team_names": [
+      "Liverpool"
+    ],
+    "source_links": {
+      "real_id": "REAL:PL:PLAYER:718875",
+      "name": "Talla Ndiaye",
+      "pl_source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+      "pl_logical_row": "36",
+      "pl_team_id": "14",
+      "fpl_rows": "4",
+      "fpl_source": "fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv",
+      "fpl_team_codes": "14",
+      "fc_display_asset_id": "",
+      "fc_name": "",
+      "fc_attribute_record": "False",
+      "portrait_file": "",
+      "relationship": "UNMATCHED",
+      "business_identity": "NOT_CONFIRMED"
+    },
+    "game_raw": {},
+    "search_log": [],
+    "identity_status": "pending",
+    "next_search": "Local archives/index first, then exact source-ID league profile, club/academy/historical official profile and captioned news.",
+    "owner": "portraits_b"
+  }
+]

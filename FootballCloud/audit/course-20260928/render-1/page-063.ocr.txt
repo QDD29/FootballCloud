@@ -1,0 +1,50 @@
+1
+、 右 键
+使 用 powerDesigner 进 行 laas 服 务 器 集 群 建 模
+绘 制 “ 智 慧 医 疗 云 服 务 工 程 应 用 场 景 图 "
+PcwerDecigner (FAM 总 结 智 彗 医 疗 云 工 应 則 场 景 图 1
+File Edit View 帥 元 曰 Symbol Report Repository TODIS 敲 w Help
+智 慧 医 疔 云 服 务 工 程 瓯 场 景 图
+workspace
+三 0 面 向 云 号 工 程 解 决 方 蒹
+0 囗 倉 1 地 1
+冒 医 疗 《 工 程 应 用 量 戔
+飛 貝
+CIOud•based Ha1dware lrl astru 《
+0 Local 0 Rep5sitory
+Cloud—based r 耵 tnfragtructLu•e
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+Toolbox
+Standard
+^ Technology lnfrastrut
+囗 过
+选 择 更 改 图 像 。
+0
+Find in 所 然 豇
+lmpact and Linea Anal 这 “
+Attach OW
+Sub
+Spell Ch
+Related Diagram
+Composlte View
+Format..
+Change lmage
+Get Format
+厶 pp 》 y Format
+Adjust tO Text
+Disposition
+Order
+Edit
+Rename
+Properties
+Ctr14B
+Ctrl+Fl ]
+Ctrl+T
+Ctrl+J
+Alt+Enter
+0
+中 。 ， 導

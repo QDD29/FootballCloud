@@ -1,0 +1,19 @@
+云 计 算 实 验 课 程 总 体 安 排
+实 验 四 ： 后 台 逻 辑 层 面 编 程 一 > WildF 《 y 中 间 件 容 器 （ 逻 辑 代 码 接
+接 口
+口 开 放 ）
+实 验 三 ： SaaS Web 编 程 一 > mcat 中 间 件 容 器 （ 页 面 部 署 发 布
+实 验 二 ． 细 化 总 体 环 境 设 计 (PowerDesigner) +SaaS Web 编
+程 （ 页 面 实 现 ）
+总 体 环 境 设 计 (PowerDesigner) + 环 境 安 装 配 置
+实 验 一
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+实 验 五 ： 数
+据 库
+大 作 业 ： 加 入 场 景 （ 医 疗 云 、
+用 能 云 、 抗 疫 云 、 企 业 云 或 教
+育 云 等 ）

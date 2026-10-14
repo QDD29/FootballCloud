@@ -1,0 +1,19 @@
+推 荐 参 考 书 目
+丸 1 彳 上 /
+· 林 绍 福 ： 云 服 务 工 程 及 实 践 （ 讲 义 ） ， 2021 一 2025
+· 张 建 ： 云 服 务 工 程 及 实 践 （ 讲 义 ） ， 2020
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+． Mike Rosen,Boris Lublinsky etc., Applied SOA Service-Oriented Architecture and Design
+Strategies, Wiley Publishing, lnc., 2008
+． Thomas ErI, Andre TOSt, etc., SOA with Java-Realizing Service-Orientation with Java
+Technologies,Pretice HaII PubIishing,2014
+． MichaeI 上 Kavis, Architecting The CIoud-Design Decision For CIoud Computing Service
+Models(SaaS,PaaS,laaS), JOhn Wiley & Sons, lnc, Hoboken, New Jersey, 2014
+． Pethuru R aj CheIiah, Torsten Winterberg, etc.,Next Generation SOA - ReaI-WorId Guide
+tO Modern Service-Oriented Computing, Prentice HaII Publising, 2014
+． David Chou, John deVadoss, Thomas Erl,etc., SOA With .Net and Windows Azure-
+Realizing Service-Orientation with the Microsoft Platform,PRENT ℃ E HALL,2014

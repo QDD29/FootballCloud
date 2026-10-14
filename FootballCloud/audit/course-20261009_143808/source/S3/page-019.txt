@@ -1,0 +1,20 @@
+•一种云服务环境（领域数字生态环境）服务理论与模式
+•Case： 智慧企业云服务环境服务理论与模式
+   üE-Organization 服务与管理： 加盟、信息采集、认证、授权，产生E-组织及组织机制，业务工人
+    角色，…..
+   üE-BusinessLine 服务与管理： R&D, E-组织上线/下线，E-Marketing, E-客户关系管理，……
+   üE-Product/Service/Resource 服务与管理：E-Product/Service/Resource 服务与管理
+
+
+
+
+
+
+
+
+
+
+
+
+
+     阿里云对象存储服务（OSS）应用场景                       Salesforce产品矩阵       *图片引自网络

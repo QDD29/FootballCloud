@@ -1,0 +1,1063 @@
+=== page 1 ===
+丸 1 彳上 /
+飞彳计算机学院
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+
+=== page 2 ===
+《 彐丿
+coMPUTE&
+“ 上计算机字院
+“ CS
+COLLEGE OF COMPUTER SCIENCE
+\ ， ，@ BEIJING UNIVERSITY OF TECHNOLOGY
+Cloud Service Engineering ： Fundamentals
+0 北 《 过 0
+
+=== page 3 ===
+》 上次课讲了什么 ？ 课后做了什么 ？ 》 课后怎么形成分组的 ？
+到请各组 （ 副 ） 组长分别简介组队和选题情况的请各组 （ 副 ） 组长报告本次课考勤情况
+丁梓氵函
+王氵闰石
+王子日希
+第 5 组 （ 表 5 + 6 ） 第 6 组 ：
+赵墨氵函
+刘睿氵函
+
+=== page 4 ===
+上次课内容回顾
+领域云服务环境体系结构及设计 (laaS 、 PaaS 、 SaaS)
+领域云服务环境的工程实施 (laaS 、 PaaS 、 SaaS)
+/ 软件 、 云计算的基本概念 ， A 《 编程的基本概念 ， 软件和云服务的应用案例 ， 软件和 T 服务系统的重要性
+
+=== page 5 ===
+务环境 ， 适应于互联网 + (lnternet ofServices) 的行动计划纲领 ， 推动教育 、 医疗
+、 企业 、 政府 、 一一迈向
+》 E 一教育 、
+》 E 一医疗 、
+》 E 一企业 、
+》 E 一政府 、
+
+=== page 6 ===
+。 领域云服务环境 （ 教育 、 医疗 、 企业 、 政府 、 · · · · ） ： 是一种基于信息技术能
+>Open （ 开放 ） 、
+>Shared （ 共享 ） 、
+
+=== page 7 ===
+Distributed Computing Environment and lnformation lnfrastructure (Cloud Computing,
+
+=== page 8 ===
+教学目标
+l-earrmng C)DJeCtl\/eS
+Techn010gicaI Architecture and lnfrastructure Of Services-Computing Engineering
+lnteroperability and lntegration of We b Service
+Basic Concepts and Terms of S OA
+AnaIysis and Design of SOA System
+
+=== page 9 ===
+Actlon Agenda Ot CIOUd servlce EnglneerIng
+Expand the 《 nnovative Horizon Of 仃 l<nowledge Engineering
+Maximize the Business VaIue Of 仃 & Knowledge Management Engineering
+Management Services + IT: Open Up a WorId Of Knowledge lnnovation
+
+=== page 10 ===
+突破 、 新的商业模式 、 业务流程的创新 、 · · · ， 对组织的竞争力具有革命性的力量 ， 个人智力
+
+=== page 11 ===
+引子 ： 新一代丨 T 与数字经济
+》 01 数字产品制造业 02 数字产品服务
+、 服务 、 基础设施和解决方案以及完全依赖于数字技术 、 数据要
+》 数字经济核心产业对应的 01 一 04 大类即数字产业化部分 ， 主要包括计
+； 第 05 大类为产业数字化部分扌匕应用数字技术和数据资源为传统产
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+
+=== page 12 ===
+
+
+=== page 13 ===
+》 《 新产业标准化领航工程实施方案 （ 2023 一 2035 年 ） 》 明确的九大产业包括 ： 元宇宙 、 脑机接口 、 量子信
+
+=== page 14 ===
+
+
+=== page 15 ===
+0 内容纲要
+
+=== page 16 ===
+软件体系结构的发展演化
+计算模式 ： 主机 pc 机兮网络兮移动互联兮云 ． 边 ． 端 ， P2P
+终端设备 ： 字符哑终端兮图形终端兮网络 / 移动终端 ； 瘦兮胖兮瘦客户端
+05 短勢 》
+到 。 b 服身孬
+[ 0 户尸
+0 $ ， 、 的户
+终条器
+- （ B / s 》 模式
+P2P 模式
+〕 》 （ 的边端协同模式
+
+=== page 17 ===
+Technical lnfrastructure
+成了现代社会和国民经济赖以生存的基础和环境 （ lnformat ion lnfrastructure)
+》 计算设备 《 信息基础设施 》
+》 仃 、 计算机应用平台和环境 《 仃服务平台和环境 》
+
+=== page 18 ===
+片车电子多
+传 0 器
+
+=== page 19 ===
+Management/Maintanence/MobiIity As a Service (MaaS ）
+ParaIIeI
+Data Exp10de
+CIoud
+
+=== page 20 ===
+0 云计算是分布式计算 （ Distributed Computing) 、 并行计算 (parallel Computing) 、 效用计
+算 （ UtiIity Computing) 、 网络存储 （ Network Storage Technologies) 、 虚拟化 （
+Virtualization) 、 负载均衡 (Load Balance) 等计算机与网络技术发展融合的产物 ， 它为云
+云计算的特点
+核心网络
+按需服务
+通用性
+高可靠性
+高可扩展性
+极其廉价
+
+=== page 21 ===
+领域 （ 教育
+、 医疗 、 企
+业等 ） 云服
+务坏境
+云计算平台
+Computing
+Platform
+虚拟化技术
+Virtua11zed
+Technologies
+云基础设施
+Cloud-based
+领域终端客户
+（ 消费者 ）
+产品 （ / 服务 / 资源 ） 组政府监管与服务云服务环境平台开发
+（ 业务人员 ） 与维护 ()T 人员 ）
+织提供者 （ 业务人员 ）
+lnternet
+领域 （ 教育 、 医疗 、 企业 、
+． “ ） 数字化生态环境
+以云月艮冂端囗 IP Address: Port
+E 一一且 。 只和 E 一
+一目一丿 、
+日 E 一冫讠
+Application
+SaaS
+PaaS Application
+I aaS Application
+E- 品 （ 服 ） 和 、 服
+0penStack ， VMWare, Hypervisors ，
+High¯Performance
+lnfrastruture
+Cluster Servers
+High¯Speed
+Commun i cat i on Devices
+Large ScaI e
+Databases
+Embedded
+Devices
+
+=== page 22 ===
+(Google, NSTL,
+CALIS, CSDL)
+
+=== page 23 ===
+SO 厶休系结构
+传统架构
+影 〖 到 LJTiO
+〖 00 i 看 〕
+用户管理
+映像管理
+资海管理
+资源虚拟化
+物理瓷源
+管理中间件
+用户身份管理用户许可用户请求管理使用计费
+像创建映像部署映像库管理映像生命期管理
+负载均衡故障检测故障恢复监视统计
+计筧资源池
+身份论证
+访问授权
+应用务
+远行时间
+运行时间
+中间件
+搡忙系统
+laaS
+运行时
+中间伴
+虍以化
+PaaS
+虍拟化
+庄用务
+远 《 于时阆
+中河件
+虚拟化
+
+=== page 24 ===
+学生档案实物存档
+教师信息纸质登记
+各类备课纸质
+各种教研活动纸质记录
+学生教师考勤人工控制
+人员出入门卫人为判断
+统计数据纸质报表
+通知公告口头传达件
+纸质存储不易查找和保存
+学生档案单机存储
+教师档案单机存储
+备课数或教师自主备份
+教研活动网络发布
+单机单机卡或者指纹考勤
+门卫人为判断
+报表单机糸统分栅汇总
+通知公告单系统发送
+信息化存储但各系统独立不互通
+学生档案智能存储联网
+教师档案网络集中智能存储
+协同备课 ， 集中存储
+教师集中网络教研 ， 信息自动归档
+教室宿舍会议室图书馆等自动管理
+智能门禁自动识别控制
+学校管理信息联网共享自动抡掘分析
+通知公告网绷七自动推送
+集中存储 ， 系统互朕互通智能惟送
+
+=== page 25 ===
+ABSTRACTION ， T （ A ON CONSUMAB 儿仃 Y SECURITY STANDARDIZATION
+PEOPLE
+B U 引 N E S S
+INFRASTRUCTURE
+训引凵 TY
+Access business services
+anytime ， anyh OW
+Enhanced B2B and B2C delivery Of
+services and processes
+Model, design and bu ild web delivered
+application and services
+Midd leware components optimized tO deploy ，
+manage and run b usiness applications
+Simplify access and con tO a vast ，
+vi rtualized po OflT resources
+CONTROL ． 乛众 UTOM 众 ON
+一 to deliver
+smaner
+business
+outcomes
+with agility
+and speed
+
+=== page 26 ===
+基于云开放数字服务计算环境平台 CI 。 ud ． based Open cyber-lnfrastructure
+具体领域客户用 ， 户异构异质异域实体单位业务人员
+一种开放共享具体领域数字化服务生态环境
+IT 人员
+E 一一且一只旺一一且 。 只
+丿 、 石冂口 IP
+珩口万
+E- 业一 ． 和 E 一氵比干服
+基于云开放共享协同多领域软件服务系统
+一种多领域 （ 教育 、 医疗 、 企业 、 “ ． · 一 ） 云计算装置与平台
+s aas 里用服器
+PaaS 里
+I aaS 服器
+虚拟化技术 (OpenStack ， VMWare ， Hypervisors 等 ）
+高性能集群服务器
+高速通讯网络设各
+人悍仔储设备其他计算传感设各
+
+=== page 27 ===
+持异构 、 异质 、 异域 、 异地机构向 E 一机构或云端机构 、 智慧机构的战略转型 ， 以及数学化服
+流程转换为 E 一流程 ， 执行机构产品 、 资源 、 服务渠道转换为 E 一产品 、 E 一资源 、 E 一渠道
+
+=== page 28 ===
+具体 （ 教育 、 医疗 、 企业 、 “ · ） 的软件系统 ， 通过软件提供自上而下标准化 、 规
+范化的服务模式 。 比如从 CRM ， SupplyChain, ERP ， Marketing ， · 一形成开放 、
+智能工厂
+吓 m 釧 0 乖
+
+=== page 29 ===
+
+
+=== page 30 ===
+
+
+=== page 31 ===
+算作为赋能智能经济发展的关键基座 ， 己成为新质生产力和数智基础设施的核心组成 ， 是驱
+》 2025 年全球云计算市场规模达 8230 亿美元 ， 同比增长 1 & 8 ‰ 2029 年将超 1 ． 6 万亿美元 。
+模达 10692 亿元 ， 同比增长 29 ‰ 2029 年市场规模有望突破 2 ． 5 万亿元 。
+
+=== page 32 ===
+。 智算云 ： 赋能 A | 规模化应用的关键载体
+供给方式 ， 更凭借高效 、 安全 、 易用的服务加速 A 丨技术在各行业的深度渗透 ， 成为驱动实体经济智能
+
+=== page 33 ===
+
+
+=== page 34 ===
+心夯君 、 彦 、
+
+=== page 35 ===
+/ 在当前的技术背景下 ， 服务更多是指基于 )(ML 的 web 服务
+/ 狭义定义 ()P ， 2000 ） ： 电子化服务是能够被其它应用软件或组件通过丨 nternet 跨机构来访问的应用
+服务被部署后 ， 其它应用 （ 和其它 web 服务 ） 就可以发现和调用己部署的服务 。
+V(Microsoft, 2000 ） web 服务的定义 ： web 服务是可使用标准的丨 nternet 协议访问的可编程的应用逻辑 。
+
+=== page 36 ===
+到服务指的是基于 lnternet 的 、 可编程或基于 L 文档的 、 完成特定任务 、 解决特定问题或事务以满
+/ 具有接口 （ 可编程接口或基于文档 ） ， 是程序之间的接口
+/ 服务资源包括程序模块 （ 小程序或组件 ） 、 商业流程 、 数据和专家知识等
+到 “ 服务 ” 是一种业务逻辑的软件实现 （ 含接口 ） ， web 服务则是一种软件接口
+
+=== page 37 ===
+WS D L, SOAP
+向服务的需求者或服务注册库 （ 服务中介 ） 发布 。
+ervlce
+escri ti
+Service Registry
+/Broker 服务注
+Find
+Service
+Bind
+Requestor 月艮
+（ 引自旧 M ）
+Publish
+SDL, U D D
+provider 服务
+escri t
+
+=== page 38 ===
+/ 查找操作使用 UDD 丨和 web 服务描述语言 （ WSD 刂的组合 ；
+HTTP
+Service Descnption
+XML-B ased Messagmg
+基于 XML 的消息机制
+Network
+
+=== page 39 ===
+服务 (Service)
+接口 (lnterface)
+交互 (lnteraction)/fk
+消息 (Message)
+1 ： 1
+绑定 (Binding)
+、 议 (ProtocoI
+Address)
+
+=== page 40 ===
+BPEL Service Flow
+WSFL 服务流
+Work Flow
+工作流
+Static*UDDl
+Direct+UDDl
+WSDL
+SOAP
+HTTP, FTP,
+SMTP, POP,
+| ℃ 巳 MQ,etc.
+Service Discovery
+服务发现
+Service Publication
+服务发布
+Service Description
+服务描述
+XML-Based Messaging
+基于 × ML 的消息机制
+
+=== page 41 ===
+xmlns ： SOAP-ENV=
+服务请求者
+'http://www.w3.org/20Q1/06fs6ap-enveI$é
+<SPAP-ENVBOdY>
+网络协议
+基于 XML 消息机
+刂的分布式计算
+请求 （ 服务调用 ）
+服务提供者
+web 服务
+空间 -astTradeP-rLce>-
+< AP-ÉNV:BOdY>
+S OAP EnveIope
+SOAP Header
+SOAP BIock
+SOAP Body
+
+=== page 42 ===
+。 基于文档消息通讯和 × ML 远程过程调用 （ × ML · RPC ） 的标准化封装机制
+简单 、 标准
+浏览器
+月务提供者
+HTTP 服
+SOAP 服务 （
+路山 ） 器
+（ 根据旧 M 的资料修改 ）
+
+=== page 43 ===
+服务实现定义
+(Service
+lmplementation
+服务接口定义
+(Service lnterface
+Definition)
+service( 服务 ）
+po 唄端口 ）
+Binding( 绑定 ）
+PortType( 端口类型 ）
+Message( 消息 ）
+Type( 类型 ）
+<servlce>
+<port>
+1 或多个服务
+Service(s)
+<binding>
+CO R BA
+DCOM
+支持的协议
+<portType>
+<operation>
+服务与操作 ， 如
+Java class
+method
+<message>
+Request
+Response
+SOAP 请求 / 响
+应消息
+
+=== page 44 ===
+UDD 丨信息模型
+。 UDD | 基本数据结构
+<businessEntitY> 商业实体信息 ·
+名称 、 联系 、 描
+述 、 标识 、 分类
+<tModel>
+<businessService>
+商业服务
+信息 （ 1 “ n ） ·
+绑定模板信息
+（ 1 ． ． n ） ： 技术信愿
+<bindingTempIate>
+0 UDDI 亻 ：
+businessEntity
+Busi nessKey
+name
+description
+businessServices
+categoryBag
+identifierBa
+businessService
+serviceKey
+bind ingTemplates
+cate o Ba
+bind ingTemplate
+bind ingKey
+hosting Redirector
+tModel
+overviewDoc
+category3ag
+identifier3ag
+identifierBag
+keyed Reference
+keyName
+keyValue
+tModellnstancelnfo
+
+=== page 45 ===
+合约描述
+A reement Descri tion
+端点描述
+End Point Descri tion
+Service 《 m lementation Definition
+Service lnterface Definition
+u00 WS 《 《
+WSDW
+服务请求 / 提供
+者 （ 用户 ）
+UDDI
+SOAP 请求
+SOAP 响应
+)(ML 消息
+（ 格式 + 内容 ）
+UDD 《 注册节点
+UDD | 注册服务 （ 器 ）
+服务目录
+路由 ） 器
+创建 、 视图 、 修改和删除注册条目
+
+=== page 46 ===
+交互 1
+交互 2
+交互 3
+交互 4
+交互 5
+交互 6
+Dependences
+SV Operation
+(from Service ModeI)
++dependsOn
++opera lOn ame.•
+arac e r rlng
+{o rd e red }
++dependsO
+Chaining( 链接 ）
++chain
+SV OperationChain
++name: CharacterString
++description[O,1]: CharacterString
+
+=== page 47 ===
+globalModel
+serviceProviderType
+serviceprovider
+plugLink
+fiowModel
+activity
+control Link
+dataLink
+fiowSource
+serv ceprovider
+type
+export
+locator
+actl\/ity
+performedBy
+implement
+cont 「 olLink
+SOl_lrCe
+target, result
+tra nsitionCondition
+source ， target
+map, converter
+Source
+target
+bindTime
+selectionpolicy
+mplement
+portType
+operatlon
+SOu 「 CC
+map
+SourceMessage
+tergetMessage
+
+=== page 48 ===
+。 流程模型流程的排版 ， 用 × ML 表示的一个对商业
+flowM od el
+fl OWSou
+flowSink
+ocator
+pertormedBy
+SOlNCe
+target, 「 esult
+SOlNCe ， target
+map ， converter
+
+=== page 49 ===
+月反务流引擎简化买现
+用 fIowModeI ， 不使用刨 oba 丨 Mode | 。
+全局模型中的 p | ugLink 兀素 ， 但要使用厩 ator 兀素 。
+/ 只使用本地和 UDD 啶位器 ， 不使用静态定位和动态定位方式 。
+
+=== page 50 ===
+服务消费者 （ 旅游
+者 ） 查询选择
+提交预订
+订单确认
+接收处理
+旅游服务提供者 （
+以宾馆 / 酒店为例 ）
+接收分析
+处理预订
+地图导航
+接收地图
+生成 / 发 、 、
+地图 / 位置服
+务提供者
+接收处理地图订
+生成位置
+生成行车路生成公交路
+生成导航
+发送导航
+
+=== page 51 ===
+旅游服务提供者
+（ 以宾馆 / 酒店为
+处理预
+地图导
+一收地图
+导航信息
+接收地图导航请 、
+收处理地图订单
+处理地图
+生成行车路一
+生成公交路一
+
+=== page 52 ===
+到业务流程执行语言 (BPEL 或 BPEL4WS)
+集成 （ Business-to-Business lntegration ） ， 企业间跨行业整合 (syndication)
+， 松耦合 (LooselyCoupled) ， 动态交互 ，
+5 ： p 厚
+Web rv
+& lnvoke
+Web crv 妃
+Web s v ℃ 鬱
+、 b rv 0
+Wcb scrvicc
+
+=== page 53 ===
+0 ^ 引 S
+WS-BPEL in the WS-* Stack
+Variables
+WS-BPEL
+WSDL, POlicy, UDDI, lnspection
+ReliabIe
+Security
+Messaging
+SOAP (Logical Messaging)
+XML ， Encoding
+Transactions
+Coordi
+Other protocols
+Other services
+processes
+Qual ity
+Transport
+and
+Encodi ng
+Basic
+Activities
+Stru ctured
+Properti es
+Correlation Sets
+Partner
+Links
+Handlers
+囗亠 - 灬 ”
+
+=== page 54 ===
+
+
+=== page 55 ===
+。 web 应用可以基于 web 服务来构建一一新一代软件体系结构和软件开发模式 ， 即基于 web 服
+终端设备
+访问应用
+lnterne
+、 。 用服务
+应用服务 （ 代码 ）
+操作系统及本地服务
+垂直和门
+专题应用
+构建积木
+
+=== page 56 ===
+服夯工程
+
+=== page 57 ===
+从概念上讲 ， SOA 并不是一个新概念 ConceptuaIIy, SOA is n 0t a new idea
+远程过程调用 RPC (Remote Procedure CaII) tO invoke a procedure anywhere as if O n the same machine
+RMI (Remote Method lnvocation),
+
+=== page 58 ===
+囗 50 0 厂 m 可 technology architecture 饷 0 dh eres the 厂忉 c 驷 / es 可 service-
+establishes the e 冂 0 / su 0 硭 0 冂 d promote these 厂忉 c 驷 / es throughout the
+business process 0 冂 d automa 0 冂 domains 0 丆 0 冂 e 冂 te 厂万 S 巳
+
+=== page 59 ===
+Serviee
+PubIish
+(WSDL)
+Producer
+Registry
+(SOAP)
+MESSAGE
+Discovery
+(UDDIJ
+Consumer
+XML
+
+=== page 60 ===
+Fine 0
+Program/
+Object Oriented
+(for e-g- Java Objects)
+Objects
+· ObJects implement fine
+grained functionality
+· Objects are accessed in
+n 旧 mo
+· Ba unit 一 Objects
+Coupiing
+Gran ularity
+Scope
+Component base
+(for e.g- EJB ， s & -NET
+remoting)
+Components
+· Defines well defined
+functionallty 什 om a set 0f
+· Components are accessed via
+distnbuted middleware (RMI,
+.NET remotrng)
+· Base unit 一 Classes Jars ， wars
+Loose
+Coa rse
+Enterprise
+Servi ce Oriented
+(for e-g- web services)
+Services
+· Represents a hlgher-lever
+busness function
+· PredominantIy asynchronous
+and stateless
+· Semces are accessed via the
+network (HTTP etc.)
+· Base unit - schemasfinterfaces
+
+=== page 61 ===
+Ma n ag M anag•
+巳 P 彐 」 、 MS ， BPML Business p Orchestration
+》 S Security
+C 0 aneard
+斗 ia 凵枞
+ReIiabIe
+WS-ReIi ab
+M 0 0 ng
+S-Coordination. WS
+tomicTran 霉 actio
+usinessA ctlv ity
+Transaction
+W3RP
+rovisioni
+MSFT/IBM
+OASIS
+Other
+攵 A 亡 ， ． WS-Trust
+WS.Federati on
+' S · 点 dd 鬈巧 9
+U001 ． 、 MS•Oiecovery
+Addressing
+Di scovery and Registty
+Descrip60n WS•PoIi cy. 、 NS*oIicyAttachment
+Transp01t
+
+=== page 62 ===
+Flow
+Existing
+APPlications 皿
+Data
+New SerVlce
+Log ic
+BPCL Wodflow
+T n ． 轾 ro ' 0 、 i ～ ，
+XML T000
+eh ． & V 出 id Ot
+M• 过 ng
+心 b000
+Ente rprise Servlce Bus (ESB)
+Po a 《
+SOAP Service Request
+(e.g. J2EE ， ， N ET)
+B2 B
+lnteractions
+
+=== page 63 ===
+基于架构的 T 解决方案
+/ 例女日 ： Create lnvoice
+/ 优点 ： 快速构建和集成一无需软件编码 / 开发
+BuiId and integrate quickly 一 without software coding/development
+reVleW
+
+=== page 64 ===
+SOA/BPM 业务与丨 T 协作
+业务芬断
+AnaIyst
+· 社 ． 会环境 socia 丨 environment
+人雇员 EmpIoyees
+Measure ： ProfitabiIity
+
+=== page 65 ===
+。 业务与 T 分离
+
+=== page 66 ===
+Business Strategy
+Buslness Architecture
+(Business Services ，
+Business Processes ，
+Business Objects,
+Organisation)
+仃 Strategy
+IT Architecture
+(Application Landscape)
+
+=== page 67 ===
+Require•
+ments
+lmplemen•
+tation
+Business Architecture
+(Business rvl s ，
+Business Öbjects,
+lnformation System
+Architecture
+
+=== page 68 ===
+Contextual
+(whP)
+Conceptual
+(what?)
+Logical
+(how?)
+PhysicaI
+(with what)
+Business Archltecture
+(Business Services,
+Dusiness 「 e ，
+Business Ob
+lnformation System Technical lnfrastructure(TI)
+Domains
+Technical
+p № n Semces
+Applicat10n and
+AL-Components
+lntegratlon Platforms
+and e 亻 lnterfaces
+PhysicaI Application and
+ALComponentg
+丨 n on PIatforms
+and thelr lnterfaces
+
+=== page 69 ===
+SO 為堞
+
+=== page 70 ===
+Design Domain Of Services—Oriented Architecture
+Designing domains: t he fi rst ste p
+towards the ideal application landscape
+IDEAL
+Cau 00 《 r
+
+=== page 71 ===
+Pla n
+Purchase
+Produce
+Com pose travel
+SelI
+Book travel
+Transact
+payment
+Level 1
+Level 2
+
+=== page 72 ===
+lnput # 1 ： Business services (LeveI 1 ）
+Accounting
+CCT Services
+nagement and support
+Reporting
+Personell
+
+=== page 73 ===
+lnput # 2 ： Business objects (LeveI 1 ）
+Customer
+Product
+Business Object
+Order
+Supplier
+Resource
+
+=== page 74 ===
+Step # 1 ： Apply core business services
+PIanning
+(PLA)
+Purchasing
+()U R)
+Production
+(PRD)
+Sales
+(SAL)
+(SRV)
+
+=== page 75 ===
+Step # 2 ． Apply business dimensions
+BLJSIness dimension
+Package tour
+Package Tours
+PT)
+oducts
+Custom tour
+Product10n
+Custom Tours
+PCT)
+
+=== page 76 ===
+Step # 2 ： SpIit domains according tO business dimensions
+ExampIe: SaIes
+Travel
+agenoy
+Business dimenslon / value a
+(subservices)
+Con 叩 9
+TraveI agency
+(TRA)
+(INT)
+Call Center
+Booking
+（ BO 勺
+Call Centre
+(CCE)
+
+=== page 77 ===
+ResuIting domains after Step # 2
+Planning
+Travel agency
+(PUR)
+(CC9
+B00king
+
+=== page 78 ===
+。 步骤 3 ： 应用业务对象
+Step # 3 ： Apply business objects
+TraveI Agency, lnternet ，
+Call Center ， B00king
+Production Custom
+Tours ， Production
+Packa e Tours
+Booki ng ， Setvice
+Purchasing ， B00king
+Management
+CLJM
+Custom prodl 」 ct management 们
+Production Custom Tours,
+Package Product managenet in
+Production Package Tours
+Suppller Management in
+esource
+RSM
+
+=== page 79 ===
+Resulting domains after Step # 3
+(PPT)
+(CUM
+「 er
+ORM
+
+=== page 80 ===
+Step # 4 ： Apply management- and support services
+nagement and suppo
+(ACC)
+(REP)
+(PER)
+
+=== page 81 ===
+Step # 5 ： FinaIize
+CCT
+uctlon
+但 0 勺
+Serwce
+
+=== page 82 ===
+
+
+=== page 83 ===
+Design Domain Of Services—Oriented Components
+Overview of all methods
+1. MOd 刨斷
+4 ． interfaces
+
+=== page 84 ===
+Domain
+Domain 2
+C 2 ． 1
+忻 3 ， 3
+CI 」
+C 2 ． 2
+C 2 ， 4
+Vf2 ， 3
+C 23
+C 2 ， 5
+
+=== page 85 ===
+Compose
+C t tO 山 '
+Check
+咖曲塒
+BO travel
+C № 醵 availability
+Manage travel
+Manage
+customers
+尹 nt
+引创 n Tours
+a agency
+rurchasing
+ment
+3ervice
+()R 坳
+
+=== page 86 ===
+Service and component categories
+lnteraction
+Business Process
+Business Function
+Business Data
+0 Business setvices (and application
+setvices) can be categorized
+0 Components that implement the services
+have the same category:
+lnteraction service lnteraction
+component
+Business process service 9 business
+process component
+Business function service 9 business
+function component
+Business data service business
+data component
+
+=== page 87 ===
+Specification Of interfaces
+丨 nterface
+Operations
+Signature
+Semantics
+lnterface name
+public inteHace Or rManager
+Return type Operation name
+Parameters and 呼 S
+Order pIaceOrder (Customer customer ， ArticIe article)
+throws N0tAvaiIabIeException;
+Except10n
+Pre-condit ℃ ns ， post-conditions ， etc.:
+rose or semi- formal notation
+Non-functional properti es
+Prose
+Prose ， sequence dlagrams ， etC.
+
+=== page 88 ===
+
+
+=== page 89 ===
+/ 业务模型 、 业务价值链 （ 组织和业务处理模型 ） 、 丨 T 解决方案 （ 信息基础设施和数据资源构建 ） 、 业务
+/ 集成日装配模式设计 Design Of lntegration & Composition Patte rn
+
+=== page 90 ===
+访问 UML 教程 w3cschool 网站 htt s ： www.w3csch001.cn uml tutorial uml tutorial-19ew28 7.html
+。 按照网页 ． 中的教程完成 U M L
+日 、 、 子习 。
+/ 按照 “ powerDesigner16 ． 7 中文教程一数据库模型操作教程 ” 进行学习
+安装和配置 」 DKI ． 8
+昀 ava 学习网站 https://www.runoob.com/java/java-tutorial.html"o 按照网页中的教程完成 」 ava 开发
+。 学习 」 AVA 编程
+w3school 在纟呈 htt s ： www.w3school.com/cn
+到 AI 口子习彡
+coding: AI 时代的高效程范式 ， https://app.ai-
+
+=== page 91 ===

@@ -1,0 +1,11 @@
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+1
+f 吏 用 PowerDesigner 进 行 laas 服 务 器 集 群 建 模
+绘 制 “ 智 慧 医 疗 云 服 务 工 程 应 用 场 景 图 "
+a. 创 建 项 目 ． 文 件 一 > 新 建 项 目 ->Location( 创 建 自 己 的 文 件 夹 ， 所 有 项 目 都 要 放 在 自 己
+的 文 件 夹 中 ）
+CtH•F3

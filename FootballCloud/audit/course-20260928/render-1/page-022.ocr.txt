@@ -1,0 +1,39 @@
+开 发 环 境 与 平 台 服 务
+囗 MyEclipse 2017 /
+囗 Visual Studio 2012 / 2013 / 2015 / 2017 / 2019
+File Fdit Navigare Search Projecr Run Windo•.X' Help
+， CIoud ， 0 VVebRoot ， 《 0 indeYJSP
+《 MyEclipse DashOoard
+nveclipse
+老
+project?
+2 《 《 m 卩 0 冒 pro 怍 0 from 0 已 5 口
+Get 3tarted so•ething ，
+0
+Latest
+MyEc'igse 2021 雪 24 一 R 射 「 hed and Refined!
+COt source C ontrol ？
+《 0 诞 & out 虻 n 0 ct 行 0 口 SCM
+忌 《 m 00 0 已 亡 trom Git
+Developing a REST 0 SeNice With MyEClipse
+Exgosing 卵 三 ntiti 凸 vi& REST Web Services
+DeveIoping JAX-RPC We5 Se 、 tor WebSphere
+a 」 ． 0 与 V 已 0 5 已 ice & Client
+了
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+VisuaI Studi0
+Cloud
+dO
+nt to do ？
+C Web 忙 0 已 0
+． 彳 a Web Service
+0
+Modern Web
+， CreaIe a Web Service CIienI
+Reports DB
+General 《 Learning Center Examples [ 09 Templares Metrics
+」 Don't show dashboard on startup

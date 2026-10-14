@@ -1,0 +1,33 @@
+J2EE 客 户 端
+到 J2EE Clients
+/ Application CIients
+V\Neb Clients
+/ AppIets
+/ Wireless clients
+* 图 片 引 自 互 联 网
+CS
+客 户 层
+WebäJ 览 器
+Applet
+应 用 客 户 端
+〕 2EE 应 用 服 务 器
+表 示 层
+web? 器
+JSP
+ServIet
+〕 avaBean
+业 务 逻 辑 层
+会 话 E
+消 息 驱 动 3ea n
+： 冫 积 计 算 机 学 院
+COLLEGE OF COMPUTER SCIENCE
+BEIJING UNI 、 ， ERSITY OF TECHNOLOGY
+业 信 息 系 纟
+数 据 库
+目 录 服 务
+消 息 队 |
+ERP
+亻 留 ， 、 纟
+宀
+0
+0

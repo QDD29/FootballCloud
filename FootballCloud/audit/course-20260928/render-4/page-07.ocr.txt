@@ -1,0 +1,30 @@
+A 丨 辅 助 编 程 工 具 链
+ama 本 地 模 型
+千 问 /DeepSeek
+无 平 台 调 用 额 度
+ModeIScope 免 费 API
+千 问 /DeepSeek
+每 人 独 立 免 费 额 度
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+Git 基 线 、 差 异 、
+回 滚 和 实 验 证 据
+MyEcIipse
+负 责 原 项 目 构
+建 和 部 署
+编 辑 器
+A | 编 程 插 件
+模 型 运 行 服 务
+模 型
+原 项 目 部 署 工 具
+VS Code+Cline
+负 责 A 丨 对 话 、 代 码
+修 改 和 差 异 审 查
+层 次
+示 例
+VS Code
+Cline
+OIIama 、 ModelScope
+千 问 、 DeepSeek
+MyEclipse 、 Tomcat 、 WiIdFIy

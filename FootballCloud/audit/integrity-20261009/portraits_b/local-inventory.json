@@ -1,0 +1,62 @@
+[
+  {
+    "archive": "D:\\云服务工程项目\\足球云数据\\英超2025-26真实数据.zip",
+    "member_count": 43,
+    "image_count": 0,
+    "sample": []
+  },
+  {
+    "archive": "D:\\云服务工程项目\\球员球队联赛资源数据\\FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip",
+    "member_count": 1798,
+    "image_count": 886,
+    "sample": [
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l1.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l10.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l106.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l11.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l110.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l13.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l14.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l144.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l1796.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l1799.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l18.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l1808.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l19.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l1925.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l1943.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l2.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l5.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l7.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l8.png",
+      "FC26_LiveStart_2026-05-25_PL_Data_2D/images/png/crest/dark/l9.png"
+    ]
+  },
+  {
+    "archive": "D:\\云服务工程项目\\球员球队联赛资源数据\\fc界面.zip",
+    "member_count": 68,
+    "image_count": 66,
+    "sample": [
+      "fc界面/01_主页面_01_联赛赛程与待办.jxr",
+      "fc界面/01_主页面_02_新闻卡片.jxr",
+      "fc界面/01_主页面_03_欧冠比赛日与待办.jxr",
+      "fc界面/02_通知页面_收件箱与球员消息.jxr",
+      "fc界面/03_球队阵容管理页面_01_首发阵容与球员资料.jxr",
+      "fc界面/03_球队阵容管理页面_02_替补与预备队球员资料.jxr",
+      "fc界面/04_战术与阵型页面_01_战术预设与阵型.jxr",
+      "fc界面/04_战术与阵型页面_02_球员角色与职责.jxr",
+      "fc界面/04_战术与阵型页面_03_阵型选择_4231紧凑.jxr",
+      "fc界面/04_战术与阵型页面_04_阵型选择_4141.jxr",
+      "fc界面/04_战术与阵型页面_05_阵型选择_4132.jxr",
+      "fc界面/05_球队中心页面_01_球员状态_贝蒂内利.jxr",
+      "fc界面/05_球队中心页面_02_球员状态_姆巴马.jxr",
+      "fc界面/05_球队中心页面_03_统计数据_哈兰德.jxr",
+      "fc界面/05_球队中心页面_04_球员属性_哈兰德.jxr",
+      "fc界面/05_球队中心页面_05_球员财务_哈兰德.jxr",
+      "fc界面/06_发展计划页面_01_守门员能力_奥尔特加.jxr",
+      "fc界面/06_发展计划页面_02_后卫能力_奥赖利.jxr",
+      "fc界面/07_转会页面_01_全球转会网络与球探报告.jxr",
+      "fc界面/07_转会页面_02_候选名单.jxr"
+    ]
+  }
+]

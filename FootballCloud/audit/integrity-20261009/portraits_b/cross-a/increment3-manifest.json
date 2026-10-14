@@ -1,0 +1,76 @@
+[
+  {
+    "system_id": "REAL:PL:PLAYER:567121",
+    "name": "Joe Knight",
+    "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_567121.webp",
+    "sha256": "4f16dc92cd7b4356ddf876be808c15e359cb04e623b0e2bde36572d6d5279081",
+    "manifest_sha_matches": true,
+    "source_bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\joe-knight-observed.json",
+        "sha256": "381de2070598342801fa411a0a28c4c0e761eeeaf7ece3b403d80804cdb33156",
+        "title": null,
+        "asset": "https://cdn.suttonunited.net/wp-content/uploads/2026/09/11201221/Joe-Knight-240x300.webp",
+        "snippet": " \"method\": \"Actualwebread and picturelinkobserved viaweb; normal publicdownload urllib then actualview_image by A\",\n  \"profile_url\": \"https://www.suttonunited.net/player/joe-knight/\",\n  \"image_url\": \"https://cdn.suttonunited.net/wp-content/uploads/2026/09/11201221/Joe-Knight-240x300.webp\",\n  \"identity_evidence\": [\n    \"OfficialSuttonactualwebprofiletitle/altJoeKnight andpublishedURL samefilename; academyBrighton->Stevenage->Suttonchain.\"\n  ],\n  \"",
+        "method": "B independently read actual saved source/DOM locally"
+      }
+    ],
+    "visual_review": {
+      "method": "B actual individual full original tools.view_image on2026-10-09",
+      "quality": "native_crop_review_small_face",
+      "notes": "Single Sutton yellow-black shirt standard portrait, blond hair with about10px top margin, complete ears/chin and neck. Native240x300, face about80x95px; clear enough for small output, preserve original detail and avoid enlarging beyond native face quality."
+    },
+    "attribution": "Copyright original club/league photographer; source retained for attribution; no redistribution license asserted",
+    "source_evidence_from_collector": [
+      "OfficialSuttonactualwebprofiletitle/altJoeKnight andpublishedURL samefilename; academyBrighton->Stevenage->Suttonchain."
+    ],
+    "source_status": "verified_source_photo_binding",
+    "final_status": "verified_original_candidate",
+    "independent_stable_source_identity": {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-567121.html",
+      "sha256": "2a4d0c734c0fc87284009a049cd62e875e57b4cb07279fe5bc5f2b10d8ca6050",
+      "title": "Joe Knight Stevenage Midfielder, Profile & Stats | Premier League",
+      "exact_data_player_id_present": true,
+      "source_namespace": "PremierLeague",
+      "source_id": "567121",
+      "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+    }
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:568791",
+    "name": "Callan McKenna",
+    "original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\originals\\REAL_PL_PLAYER_568791.jpg",
+    "sha256": "476c2f53c965df361fa61c1f22049f46b93f0e09de027e2b2a0b7db676088624",
+    "manifest_sha_matches": true,
+    "source_bindings": [
+      {
+        "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\callan-mckenna-observed.json",
+        "sha256": "33276dcba4894830756adfbcea540217f07a1b9d98596797e4eac5988ea6eeaa",
+        "title": null,
+        "asset": "https://s.yimg.com/ny/api/res/1.2/C7E0lx761iFquqZAa_cORQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTE2MjA7aD0xMDc4O2NmPXdlYnA-/https%3A/media.zenfs.com/en/manchester_evening_news_792/246c3de4821e4ecd08b2a6eca86411a5",
+        "snippet": "d and picturelinkobserved viaweb; normal publicdownload urllib then actualview_image by A\",\n  \"profile_url\": \"https://uk.news.yahoo.com/teen-star-explains-why-snubbed-083143380.html\",\n  \"image_url\": \"https://s.yimg.com/ny/api/res/1.2/C7E0lx761iFquqZAa_cORQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTE2MjA7aD0xMDc4O2NmPXdlYnA-/https%3A/media.zenfs.com/en/manchester_evening_news_792/246c3de4821e4ecd08b2a6eca86411a5\",\n  \"identity_evidence\": [\n    \"Actualimage_query",
+        "method": "B independently read actual saved source/DOM locally"
+      }
+    ],
+    "visual_review": {
+      "method": "B actual individual full original tools.view_image on2026-10-09",
+      "quality": "pass_original",
+      "notes": "Single Bournemouth grey goalkeeper tracksuit subject beside white goalpost, whole short blond hair with about30px top margin, clear front face about120x160px and neck. Original810x539 manually opened."
+    },
+    "attribution": "Manchester Evening News via Yahoo; original public interview image retained unchanged; no reuse license asserted.",
+    "source_evidence_from_collector": [
+      "Actualimage_query namedManchesterEveningNews/Yahooarticle Callan17Bournemouthkeeper explainschosenclubJan2024; samePL568791DOB22Dec2006 fromQueensPark;imageactualsearchlink."
+    ],
+    "source_status": "verified_source_photo_binding",
+    "final_status": "verified_original_candidate",
+    "independent_stable_source_identity": {
+      "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_a\\pages\\pl-568791.html",
+      "sha256": "68d2d784c2a9f195e43268b7669f35862b49c9fdede79749b32239fb53ac4137",
+      "title": "Callan McKenna Bournemouth U21 Goalkeeper, Profile & Stats | Premier League",
+      "exact_data_player_id_present": true,
+      "source_namespace": "PremierLeague",
+      "source_id": "568791",
+      "note": "Public player ID is checked only within its own PremierLeague namespace; provider photo linkage uses named page/caption evidence above."
+    }
+  }
+]

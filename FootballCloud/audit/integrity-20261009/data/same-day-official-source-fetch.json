@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://live.mancity.com/news/mens/stefan-ortega-nottingham-forest-transfer-manchester-city-63905537",
+    "file": "official-source-pages/c64f45bf632426fa72f4a14d6556d0f3c4efa8440d89bebfb3374c98a8f3d448.bin.gz",
+    "bytes": 234025,
+    "sha256": "4b50d49cbfddd566e6e6f7795687b8fcf14919e94751db3af27fee0b6714273c",
+    "status": "SAVED"
+  },
+  {
+    "url": "https://livepreview.nottinghamforest.co.uk/news/2025/august/16/forest-sign-james-mcatee/",
+    "file": "official-source-pages/b486c66ed368a3653ea30176a39627ab748643e893b654854c4283ae885fd8a9.bin.gz",
+    "bytes": 191161,
+    "sha256": "2516e9460258349a64a72a9f4b2ef81b215a3eee60c1f5951cafc6aa162090a3",
+    "status": "SAVED"
+  },
+  {
+    "url": "https://www.burnleyfootballclub.com/media-article/match-preview-burnley-v-manchester-united-2026",
+    "file": "official-source-pages/6dca22ed48b88de7ef97ce8fddb64a4b18fd45a9108f5a55f1f5e8b65b1df656.bin.gz",
+    "bytes": 1050701,
+    "sha256": "3112a7b3bd82235b92b68a9522dd801fe71f4ad8cf0ab1a64b19df5cce4d2a19",
+    "status": "SAVED"
+  },
+  {
+    "url": "https://www.chelseafc.com/en/news/article/chelsea-complete-alejandro-garnacho-signing",
+    "file": "official-source-pages/118cde40c50ea820e481da4faa472eb368d7bc45f554db6cb006c1d33bccb2ba.bin.gz",
+    "bytes": 123659,
+    "sha256": "92d522582e6e7fe0e4ca9a7ea477e3e00d0b17e45bfa49e5ccb070c5f2c0c764",
+    "status": "SAVED"
+  },
+  {
+    "url": "https://www.mancity.com/news/mens/wolves-manchester-city-202526-team-news-63890950",
+    "file": "official-source-pages/0f9926cb3354a9eb12a09b8712362f9a0193a778bb0e2fca53e1c0bb1e30a6b4.bin.gz",
+    "bytes": 239239,
+    "sha256": "1aebec047abaa07161018307682842abb93e3ce7c2658c79f97649d72f8c6e85",
+    "status": "SAVED"
+  },
+  {
+    "url": "https://www.tottenhamhotspur.com/news/1008954/confirmed-line-ups-spurs-vs-man-city",
+    "status": "FETCH_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "REAL:PL:TEAM:3",
+    "name": "Arsenal",
+    "asset": "assets/media/crest/light/l1.png",
+    "http200": true,
+    "sha256": "3fdb46872f2f2fb6ed272d12cf71f8af965dffbfa6f753c1a3e03ad167db62c7",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:7",
+    "name": "Aston Villa",
+    "asset": "assets/media/crest/light/l2.png",
+    "http200": true,
+    "sha256": "aef28a3c20ac85f398e5dc215bcfa25510ef8e8f938204136c63c6877db7b98f",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:91",
+    "name": "Bournemouth",
+    "asset": "assets/media/crest/light/l1943.png",
+    "http200": true,
+    "sha256": "14d20cdf00632b4c661831b0d13e51a78f5329ebe1b501bbfb1b1311a484fb17",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:94",
+    "name": "Brentford",
+    "asset": "assets/media/crest/light/l1925.png",
+    "http200": true,
+    "sha256": "43b2e85a197b26ddece7cb8e3c4856471272e33b30bcbda11d650854d26fea58",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:36",
+    "name": "Brighton",
+    "asset": "assets/media/crest/light/l1808.png",
+    "http200": true,
+    "sha256": "284122aea89fc0837237b4233c5d0e68b89a9783916c2c7518de30e35ef4898a",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:90",
+    "name": "Burnley",
+    "asset": "assets/media/crest/light/l1796.png",
+    "http200": true,
+    "sha256": "c52e00c3f70b091b12922ac9ec169dea5244fe15a23593b67c5e6d4a64038e3d",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:8",
+    "name": "Chelsea",
+    "asset": "assets/media/crest/light/l5.png",
+    "http200": true,
+    "sha256": "516762454654e54343a30a464ccda7888d6b86ae4c731dd7b3687c484153bd29",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:31",
+    "name": "Crystal Palace",
+    "asset": "assets/media/crest/light/l1799.png",
+    "http200": true,
+    "sha256": "8c678ed4d06112c5d53febd61b9fa7cbf44b6c2509eed4757dc7e05a9dafecdb",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:11",
+    "name": "Everton",
+    "asset": "assets/media/crest/light/l7.png",
+    "http200": true,
+    "sha256": "54ca1ebac8658e6ba0d57ef468fd4775757e94ac9bca3a2bfd3d02fed9ff4553",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:54",
+    "name": "Fulham",
+    "asset": "assets/media/crest/light/l144.png",
+    "http200": true,
+    "sha256": "a749bb8772b57fb8f4567520951e8cf9ef425a613805cd01a630c4dfc6eb1b3f",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:2",
+    "name": "Leeds",
+    "asset": "assets/media/crest/light/l8.png",
+    "http200": true,
+    "sha256": "2332990b521252a9cbd17055902673ac9e734cd67f22a299861807cdb51f1e88",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:14",
+    "name": "Liverpool",
+    "asset": "assets/media/crest/light/l9.png",
+    "http200": true,
+    "sha256": "a6263944084751e4c2462cee3afba388268910e8528a74cebf183aa0700fe91c",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:43",
+    "name": "Man City",
+    "asset": "assets/media/crest/light/l10.png",
+    "http200": true,
+    "sha256": "a02d6bb357a51ea9e809095fdf415fbdd90b0f43654641d46d9dba0d56f00377",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:1",
+    "name": "Man Utd",
+    "asset": "assets/media/crest/light/l11.png",
+    "http200": true,
+    "sha256": "38ff436b91feaeee3585536ff355212c8c1f98e2bea88f00ae34605e26d8d5ad",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:4",
+    "name": "Newcastle",
+    "asset": "assets/media/crest/light/l13.png",
+    "http200": true,
+    "sha256": "60d267000f227df883fba44366f08a2e655ce0998ff2a0bb92f93e70bf40c92f",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:17",
+    "name": "Nott'm Forest",
+    "asset": "assets/media/crest/light/l14.png",
+    "http200": true,
+    "sha256": "eb024288dc856f484938282d828b52352c6e824ec98d4f9a7a2303dc3a35f0fa",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:6",
+    "name": "Spurs",
+    "asset": "assets/media/crest/light/l18.png",
+    "http200": true,
+    "sha256": "aaf6977918df412e7715c5b92348c90fa6ea5943c3e9240e8596c5fdf64323a6",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:56",
+    "name": "Sunderland",
+    "asset": "assets/media/crest/light/l106.png",
+    "http200": true,
+    "sha256": "46226b96bcedab9ff03e6128d9702628bf7822fefa42988396b82d67cb200eb9",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:21",
+    "name": "West Ham",
+    "asset": "assets/media/crest/light/l19.png",
+    "http200": true,
+    "sha256": "137efed1a969886cafcfb54acb9d276dc20e2ebf3db80c78b2a971c217d579d7",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:TEAM:39",
+    "name": "Wolves",
+    "asset": "assets/media/crest/light/l110.png",
+    "http200": true,
+    "sha256": "2b4b2a39faf328b5416c0cee188ac95b23906460319f4e5f0823502a08d683f6",
+    "deployedBytesMatch": true
+  },
+  {
+    "id": "REAL:PL:COMP:PL",
+    "asset": "assets/media/league512x512/light/l13.png",
+    "http200": true,
+    "sha256": "8462007871cda09f7a4b40d57e9fbb8c77ebb8a47e64ce59f9c548526a8b7ba3",
+    "deployedBytesMatch": true
+  },
+  {
+    "asset": "assets/media.js",
+    "deployedBytesMatch": true,
+    "sha256": "6f6d27bf8a7509d2615bb0991fd9f1bfb818c70461d59f0baa572dd48017dabe"
+  },
+  {
+    "asset": "assets/media-display-map.js",
+    "deployedBytesMatch": true,
+    "sha256": "9ca562b07831885137352d2c2bfa3bed1397ef26a7db2aec352b5dab3cea6764"
+  },
+  {
+    "asset": "assets/portrait-crops.js",
+    "deployedBytesMatch": true,
+    "sha256": "adaedeab8cf63a3976dcc4d06e5c2b06b1a6ae1979081073ea5df3373fedf1a8"
+  },
+  {
+    "asset": "index.html",
+    "deployedBytesMatch": true,
+    "sha256": "ca691e7e0c38f2033491fac7588b7d3dcec681d5d1dca134af0dfb86e84898a4"
+  },
+  {
+    "asset": "media-credits.html",
+    "deployedBytesMatch": true,
+    "sha256": "6d9147cffaa6edb24a0f7ddb4650d88e050ceca59a0e8e4edca1784f159671d1"
+  }
+]

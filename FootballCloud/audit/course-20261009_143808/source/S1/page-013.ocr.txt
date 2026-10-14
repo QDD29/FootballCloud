@@ -1,0 +1,13 @@
+教 学 目 标
+l-earrung ODJeCtlVeS
+． 搭 建 基 于 物 王 野 虚 拟 机 集 群 | aaS 层 环 境 与 配 置
+． 搭 建 掌 握 」 2 E E PaaS 中 间 件 环 境
+． 搭 建 掌 握 」 2 E E PaaS 集 成 开 发 环 境 与 平 台
+． SaaS 服 务 器 上 部 署 软 件 方 法
+成 果 交 付 物 ： CIoud Service Engineering-Lab 一 1 Report （ 试 填 模 板 ）
+成 果 交 付 时 间 ： 2026 · 10 · 7
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY

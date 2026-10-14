@@ -1,0 +1,45 @@
+{
+  "original_doc_sha256": "a52bcbbee115f50f2f22572b33e90d689a458d9e5c64eff6f9022cac397c271e",
+  "prior_manifest_doc_sha256": "a52bcbbee115f50f2f22572b33e90d689a458d9e5c64eff6f9022cac397c271e",
+  "conversion_pdf_sha256": "a82afbf522f480bb4ab0968279af4652eb7a363daa64ffe03abfce5c42b1a7a8",
+  "pages": 4,
+  "current_doc_read": "2026-10-09 readonly Word COM, full StoryRanges, 1 table, 0 inline shapes/text boxes",
+  "derivative_origin": "2026-09-28 Word conversion; current ExportAsFixedFormat hung and audit-only WINWORD processes stopped. Reused unchanged-source derivative after text comparison, newly rendered with Poppler. Not a current conversion success.",
+  "differences": [
+    {
+      "kind": "insert",
+      "doc": "",
+      "pdf": ""
+    },
+    {
+      "kind": "insert",
+      "doc": "",
+      "pdf": ""
+    },
+    {
+      "kind": "insert",
+      "doc": "",
+      "pdf": ""
+    },
+    {
+      "kind": "insert",
+      "doc": "",
+      "pdf": ""
+    },
+    {
+      "kind": "insert",
+      "doc": "",
+      "pdf": "1."
+    },
+    {
+      "kind": "insert",
+      "doc": "",
+      "pdf": "2."
+    },
+    {
+      "kind": "insert",
+      "doc": "",
+      "pdf": "3."
+    }
+  ]
+}

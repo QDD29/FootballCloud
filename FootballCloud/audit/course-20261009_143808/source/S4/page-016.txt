@@ -1,0 +1,148 @@
+美国联邦企业架构（
+FEA
+） 
+美国
+白宫
+管理与预算
+办公室
+(OMB)2002
+年
+6
+月成立
+了下属“
+联邦组织架构管理办公室
+” 
+(FEA-PMO)
+，
+主要负责建立联邦政府统一的电子政府结构体系
+--“
+联邦组织架构”（简称
+FEA
+）
+。
+FEA
+作为
+一个以业务为中心的框架，详细描述了联邦政府与公民互动之过程、政府履行的各种功能与各类业务以及关键的业务流程
+。
+FEA
+由
+5
+个相互关联的参考模型
+构成。
+目标
+控制
+IT
+拨款，发现并制止
+IT
+投资的冗余和重复现象
+IT
+预算与政务绩效和
+IT
+绩效紧密挂钩
+横向（跨部门）和纵向（联邦政府、州政府、地方政府）
+IT
+资源和信息资源的集成整合共享
+基于组件的架构，标准化、可重用
+任务
+建立战略模型和战略计划
+改进联邦政府的信息技术投资的管理
+创建跨部门的协同
+提高政府整体范围的信息共享
+可理解的战略框架，指导业务梳理、
+IT
+投资绩效、模块重用等
+未来发展的清晰的
+路线图
+业务参考模型 
+(BRM)
+各业务部门的业务规程
+政府机构
+,
+客户和 合作伙伴
+服务组件参考模型 
+(SRM)
+ 
+服务领域
+, 
+服务类型
+ 业务和服务组件
+技术参考模型 
+(TRM)
+ 
+服务组件接口
+, 
+互操作性
+ 技术
+,
+标准
+, 
+产品
+选型
+数据参考模型 
+(DRM)
+ 
+以业务为中心的数据标准化 
+ 跨政府机构的信息交换
+绩效和业务驱动
+绩效参考模型 
+(PRM)
+全政府绩效评估和结果
+业务部门特定的绩效评估和结果
+组件架构
+[NOTES]
+FEA
+使得
+OMB 
+和联邦各部门可以控制、分析、评估电子政府建设投资，同时有助于政府各部门间的横向整合以及各级政府间的纵向集成。
+Business Reference Model
+The BRM now in version 2.0, is a function-driven framework that describes the Lines of Business
+and Sub-Functions performed by the federal government independent of the agencies that
+perform them.
+6 
+The model provides a common understanding of the federal government’s
+business for agencies, oversight bodies, IT decision makers, and other stakeholders; and facilitates
+the identification of cross-agency opportunities and redundancies.
+Of all the FEA reference models, the PRM is most closely tied to the BRM. The BRM provides a
+functional description of what Lines of Business and Sub-functions agencies currently conduct.
+Over time, the PRM can be applied to BRM Sub-functions to assess how well agencies conduct
+them. The BRM provides the content for the Mission and Business Results Measurement Area and
+the starting point to determine which Processes and Activities agencies should measure through
+the PRM. How the PRM is “operationalized” will vary depending on whether the Line of Business
+or Sub-function is in the Services for Citizens Measurement Area (e.g. Border Security) or Management
+of Government Resources (e.g. Goods Acquisition).
+Service Component Reference Model
+SRM now in version 1.0, is a business-driven, functional framework that classifies Service Components
+with respect to how they support business and/or performance objectives.
+7 
+The SRM is
+structured across horizontal service areas that, independent of the business functions, can provide
+a leverage-able foundation for re-use of applications, application capabilities, components,
+and business services.
+The SRM can be used to identify collaboration opportunities around services and applications. If
+capitalized on, these opportunities will lead to performance improvements as measured
+through the PRM, such as reduced costs, reduced time to implement services and applications,
+and ultimately improvements in processes and activities and results.
+Technical Reference Model
+The TRM, now in version 1.0, is a framework to describe how technology supports the delivery,
+exchange, and construction of service components.
+8 
+The TRM outlines the technology elements
+that collectively support the adoption and implementation of component-based architectures,
+as well as the identification of proven products and toolsets that are embraced by 
+governmentwide
+initiatives such as 
+FirstGov
+, Pay.gov, and the 24 Presidential Priority E-Government Initiatives.
+Technology decisions will need to be made in the specific context of the performance improvements
+they will contribute to as articulated through the PRM.
+Data and Information Reference Model
+The DRM, still being developed, will describe at an aggregate level the data and information
+that support program and business line operations. The DRM will help describe the interactions
+and information exchanges that occur between the federal government and its customers,
+stakeholders, and business partners. The DRM will categorize the government’s information
+along general content areas specific to BRM Sub-functions and decompose those content areas
+into greater levels of detail, ultimately to data elements that are common to many business
+processes.
+Data required to conduct business should be chosen in the specific context of the performance
+improvements having that data can help the business achieve. Prudent data management is
+also a key strategy to improving performance through the PRM.

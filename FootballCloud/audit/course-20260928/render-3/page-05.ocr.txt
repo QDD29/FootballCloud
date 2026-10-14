@@ -1,0 +1,19 @@
+飞 彳 计 算 机 学 院
+CS
+云 服 务 工 程
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+CIoud Service Engineering
+。 面 向 新 一 代 信 息 技 术 的 软 件 工 程 理 论 与 方 法 ， 即 使 用 云 计 算 的 基 础 设 施 ：
+》 高 性 能 的 服 务 器 设 备 、
+》 高 速 通 讯 网 络 、
+》 大 规 模 的 存 储 设 备 、
+》 和 各 种 计 算 传 感 设 备
+作 为 技 术 基 础 ， 构 建 针 对 具 体 领 域 （ 包 括 教 育 、 医 疗 、 企 业 、 政 府 、 一 ） 云 服
+务 环 境 ， 适 应 于 互 联 网 + (lnternet ofServices) 的 行 动 计 划 纲 领 ， 推 动 教 育 、 医 疗
+、 企 业 、 政 府 、 一 一 迈 向
+》 E 一 教 育 、
+》 E 一 医 疗 、
+》 E 一 企 业 、
+》 E 一 政 府 、

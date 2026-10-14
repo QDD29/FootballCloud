@@ -1,0 +1,46 @@
+[
+  {
+    "id": "579075",
+    "image": "https://media-cdn.incrowdsports.com/3b4c5bb5-b5fa-4dff-91c4-d48cad3c0d15.jpg",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\alternate-579075-bf0a07aff3.jpg",
+    "size": [
+      1920,
+      1080
+    ],
+    "sha256": "bf0a07aff341eb77f1ae2124efbf43116132be9bf866863677445612a917323e",
+    "format": "JPEG"
+  },
+  {
+    "id": "613232",
+    "image": "https://images.ctfassets.net/qu0slcxvbwp6/6wX5OAktU2sobzD8r7ELP3/2f80908063e0df38f9d72d291f80e10a/21698604-2.jpg",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\alternate-613232-c6df409c5c.jpg",
+    "size": [
+      5506,
+      3695
+    ],
+    "sha256": "c6df409c5cda300493cedbc8af5ac47afc76a92d767b3a1df7afb0e8add26d34",
+    "format": "JPEG"
+  },
+  {
+    "id": "579075",
+    "image": "https://media-cdn.incrowdsports.com/47aba0ed-43f5-42f8-b042-50bef0c58bfa.jpg",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\alternate-579075-ecd533a456.jpg",
+    "size": [
+      2400,
+      1600
+    ],
+    "sha256": "ecd533a456e0912489413b863cffe01a13dbe41a7c5f8d30d1f849c1ed21af5f",
+    "format": "JPEG"
+  },
+  {
+    "id": "580921",
+    "image": "https://www.mancity.com/meta/media/bc1hrnf5/reigan-heskey-united.jpg?width=1620",
+    "path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\alternate-580921-2fbc9b1dd3.jpg",
+    "size": [
+      1620,
+      911
+    ],
+    "sha256": "2fbc9b1dd3341d416d71466bcd3a450e845868e33a45a5e381eea24df023f05f",
+    "format": "JPEG"
+  }
+]

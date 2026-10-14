@@ -1,0 +1,1142 @@
+[
+  {
+    "id": "153127",
+    "name": "Isaac Hayden",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "244731",
+    "name": "Luis Díaz Marulanda",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "461537",
+    "name": "Dermot Mee",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "474907",
+    "name": "Reece Welch",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "476502",
+    "name": "Boubacar Traoré",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "494556",
+    "name": "Ollie Shield",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "496279",
+    "name": "Isaac Heath",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "499167",
+    "name": "Josh Nichols",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "499173",
+    "name": "Harrison Dudziak",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "499716",
+    "name": "James Rowswell",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "500058",
+    "name": "Jayden Danns",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "502988",
+    "name": "Danny Imray",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "504296",
+    "name": "Coby Ebere",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "505079",
+    "name": "Alfie McNally",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "514315",
+    "name": "Lino da Cruz Sousa",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "514362",
+    "name": "Temple Ojinnaka",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "514515",
+    "name": "Michael Laffey",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "516234",
+    "name": "Charlie Gray",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "517179",
+    "name": "Alfie Pond",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "518335",
+    "name": "Max Merrick",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "519909",
+    "name": "Kian Noble",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Man_City_43\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "520280",
+    "name": "Keyrol Figueroa",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "530331",
+    "name": "Tommy Pilling",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "536108",
+    "name": "Luca Gunter",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Spurs_6\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "536119",
+    "name": "Charlie Crew",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "536134",
+    "name": "Rio Kyerematen",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "536682",
+    "name": "Aaron Bott",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "536687",
+    "name": "Justin Hanks",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "547671",
+    "name": "Riley Owen",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "551221",
+    "name": "Tommy Setford",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "553747",
+    "name": "Alexei Rojas",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "556637",
+    "name": "Nehemiah Oriola",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "556639",
+    "name": "Jayce Fitzgerald",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "559610",
+    "name": "Luka Bentt",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "559684",
+    "name": "Jack Moorhouse",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "560248",
+    "name": "Bastien Meupiyou Menadjou",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "563324",
+    "name": "Brayden Clarke",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "564505",
+    "name": "Sam Proctor",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "567119",
+    "name": "Shumaira Mheuka",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "568791",
+    "name": "Callan McKenna",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "569577",
+    "name": "Triston Rowe",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "571449",
+    "name": "Keehan Willows",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "574398",
+    "name": "Franco Umeh-Chibueze",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "576323",
+    "name": "Oluwaseun Adewumi",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "576620",
+    "name": "Bendito Mantato",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "576634",
+    "name": "Jim Thwaites",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "576637",
+    "name": "Godwill Kukonki",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "576756",
+    "name": "Zépiqueno Redmond",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "576980",
+    "name": "Zach Marsh",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "577722",
+    "name": "Carter Pinnington",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "577731",
+    "name": "Ben Broggio",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "579075",
+    "name": "Asher Agbinone",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "587433",
+    "name": "Conor McManus",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "589100",
+    "name": "Jacob Slater",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "589117",
+    "name": "Murray Campbell",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Burnley_90\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "589507",
+    "name": "Leon Chiwome",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "590014",
+    "name": "Rio Cardines",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "590035",
+    "name": "Yusuf Akhamrich",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "590040",
+    "name": "Jimmy Sinclair",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "590760",
+    "name": "Daniel Adu-Adjei",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "591384",
+    "name": "George King",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "591385",
+    "name": "Samuel Amissah",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "591894",
+    "name": "Zyan Blake",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Forest_17\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "595480",
+    "name": "Floyd Samba",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Man_City_43\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "605319",
+    "name": "Luke Rawlings",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "606796",
+    "name": "Adam Harrison",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Newcastle_4\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "611134",
+    "name": "Kendry Páez Andrade",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "611912",
+    "name": "Landon Emenalo",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "611917",
+    "name": "Lucá Williams-Barnett",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "611926",
+    "name": "Amara Nallo",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "613232",
+    "name": "James Wilson",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "616059",
+    "name": "Jack Porter",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "616252",
+    "name": "Charlie Holland",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Chelsea_8\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "616286",
+    "name": "Ryan Kavuma-McQueen",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "616957",
+    "name": "Joshua Ajala",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\West_Ham_21\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "617719",
+    "name": "Kornel Misciur",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Liverpool_14\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "618873",
+    "name": "Sékou Koné",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "619536",
+    "name": "Seth Ridgeon",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "623095",
+    "name": "Yang Min-hyeok",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "627550",
+    "name": "Nils Ramming",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Brighton_36\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "627888",
+    "name": "Josh Gracey",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "629068",
+    "name": "Braiden Graham",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "630668",
+    "name": "Malik Olayiwola",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Everton_11\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "631106",
+    "name": "Ben Casey",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "643473",
+    "name": "Airidas Golambeckis",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: HTTP Error 403: Forbidden",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "645551",
+    "name": "Ceadach O’Neill",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Arsenal_3\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "664015",
+    "name": "Leon Routh",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "666607",
+    "name": "Sam Alabi",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "672492",
+    "name": "Joél Drakes-Thomas",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "678552",
+    "name": "Malcom DaCosta",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "680832",
+    "name": "Tye Hall",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Spurs_6\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "685628",
+    "name": "Jerome Abbey",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "704232",
+    "name": "George Brierley",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "704962",
+    "name": "Ellis Clark",
+    "evidence": "PL playerId",
+    "source": "pl_stats\\Burnley_90\\players_stats\\2025-26_players_stats.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  },
+  {
+    "id": "718875",
+    "name": "Talla Ndiaye",
+    "evidence": "FPL player_code (= PL source ID)",
+    "source": "fpl_scraper\\fpl_stats\\_merged\\players\\2025-26_all_players_gw.csv",
+    "status": "unavailable",
+    "errors": [
+      "250x250: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>",
+      "110x140: HTTP Error 403: Forbidden"
+    ],
+    "reason_category": "network_affected"
+  }
+]

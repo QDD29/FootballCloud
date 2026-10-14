@@ -1,0 +1,9 @@
+•云服务工程编程基础Java/C# 及Web应用编程：Java/J2EE、C#/.Net Framework 语言关键字/
+ 变量类型与赋值/运算/顺序结构/选择结构/循环结构/Java/C#基础类库、Java/C# 面向对象
+ 编程基础/类/对象/实例/继承/封装/异常处理、Web Site/Web 应用基础、
+ HTML/CSS/Javascript/JQuery/JSon 基础、静态网页编程/动态网页编程技术、HTTP/HTTPS 结
+ 构及规范、Web 应用结构及规范。
+•SOA 架构及技术规范：创建新一代、可信、安全SOA 服务技术与方法，J2EE和SOA设计技
+ 术与规范， WCF与 SOA服务组件设计技术与规范，J2EE/OSGI/Servlet/EJB SOA组件设计与方
+ 法，C#/.Net Framework/WCF SOA 组件设计与方法，J2EE/.Net Framework SOA Specification (
+ 包括 Servlet/JSP、EJB、WCF、JNDI/JDBC/JMS/JTA、…)。

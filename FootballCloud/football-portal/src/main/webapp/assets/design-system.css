@@ -1,0 +1,138 @@
+@charset "UTF-8";
+/* Football Cloud: native CSS sports editorial system, not a vendor design system.
+   Layers: content 0, navigation 20, toast 40, native dialog top layer. */
+html.fc-design {
+  color-scheme: light;
+  --fc-bg: #f5f5f8;
+  --fc-surface: #fefefe;
+  --fc-surface-soft: #efeff4;
+  --fc-glass: rgba(254,254,254,.88);
+  --fc-text: #252331;
+  --fc-muted: #666373;
+  --fc-line: #dedde6;
+  --fc-accent: #7041bd;
+  --fc-accent-hover: #5a309e;
+  --fc-accent-soft: #eee7f8;
+  --fc-on-accent: #fefcff;
+  --fc-success: #23745b;
+  --fc-danger: #ad304c;
+  --fc-warning: #8d5b16;
+  --fc-shadow: 0 8px 28px rgba(40,31,60,.045);
+  --fc-radius: 20px;
+  --fc-radius-control: 10px;
+  --fc-space: 24px;
+  --fc-ease: cubic-bezier(.2,.8,.2,1);
+  --ink: var(--fc-text); --muted: var(--fc-muted); --faint: var(--fc-muted);
+  --line: var(--fc-line); --panel: var(--fc-surface); --panel-soft: var(--fc-surface-soft);
+  --mint: var(--fc-accent); --cyan: var(--fc-success); --blue: var(--fc-accent);
+  --amber: var(--fc-warning); --danger: var(--fc-danger);
+  --material-glass-fill: var(--fc-glass); --material-solid-fill: var(--fc-surface);
+  --material-glass-edge: var(--fc-line); --material-solid-edge: var(--fc-line);
+  --material-shadow-soft: var(--fc-shadow);
+  font-family: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  background: var(--fc-bg);
+}
+html.fc-design[data-theme="dark"] {
+  color-scheme: dark;
+  --fc-bg: #17161c; --fc-surface: #222129; --fc-surface-soft: #2c2a35;
+  --fc-glass: rgba(34,33,41,.92); --fc-text: #f0eef5; --fc-muted: #b5b0c3;
+  --fc-line: #403c4d; --fc-accent: #bea1f0; --fc-accent-hover: #d0b9f7;
+  --fc-accent-soft: #3b2e50; --fc-on-accent: #211332;
+  --fc-success: #83ceb1; --fc-danger: #ffa5b7; --fc-warning: #eac28a;
+  --fc-shadow: 0 8px 28px rgba(8,6,15,.15);
+}
+html.fc-design body { min-width: 320px; min-height: 100dvh; background: var(--fc-bg); color: var(--fc-text); font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+html.fc-design body::before { display: none; }
+html.fc-design .app-shell { min-height: 100dvh; }
+html.fc-design .site-header { max-width: 1600px; min-height: 80px; padding: 16px 32px; gap: 24px; }
+html.fc-design .brand { color: var(--fc-text); gap: 12px; }
+html.fc-design .brand-mark { color: var(--fc-accent); font-size: 36px; width: 48px; }
+html.fc-design .brand strong { font-size: 21px; letter-spacing: .02em; }
+html.fc-design .brand small { display: block; color: var(--fc-muted); font-size: 10px; letter-spacing: .06em; }
+html.fc-design .main-nav { flex-shrink: 0; gap: 2px; padding: 4px; background: var(--fc-glass); border: 1px solid var(--fc-line); box-shadow: none; backdrop-filter: blur(12px); }
+html.fc-design .main-nav a { min-height: 38px; padding: 0 17px; color: var(--fc-muted); font-size: 15px; font-weight: 600; }
+html.fc-design .main-nav a.active { color: var(--fc-accent); }
+html.fc-design .main-nav.material-segments .material-indicator { background: var(--fc-accent-soft); border-color: transparent; box-shadow: none; }
+html.fc-design .header-actions { gap: 15px; font-size: 14px; }
+html.fc-design .header-actions a { color: var(--fc-muted); }
+html.fc-design .header-actions a.active { color: var(--fc-accent); box-shadow: 0 2px var(--fc-accent); }
+html.fc-design .workspace-link { border-color: var(--fc-line); padding-left: 15px !important; }
+html.fc-design .user-chip { font-size: 13px; color: var(--fc-text); }
+html.fc-design .user-avatar { background: var(--fc-accent-soft); border-color: var(--fc-line); color: var(--fc-accent); }
+html.fc-design .chevron, html.fc-design .market-link span { color: var(--fc-accent); }
+html.fc-design .main-content { max-width: 1600px; margin: auto; padding: 0 32px 48px; }
+html.fc-design .workspace-toolbar { min-height: 44px; border-top: 1px solid var(--fc-line); margin-bottom: 8px; gap: 12px; }
+html.fc-design .crumbs strong, html.fc-design .utility-nav, html.fc-design .connection { color: var(--fc-muted); font-size: 12px; }
+html.fc-design .utility-nav { gap: 16px; }
+html.fc-design .mode-pill { color: var(--fc-accent); background: var(--fc-accent-soft); border: 0; font-size: 12px; }
+html.fc-design .mode-pill i, html.fc-design .eyebrow-dot { display: none; }
+html.fc-design .connection.ready i { background: var(--fc-success); }
+html.fc-design .view { padding-top: 20px; }
+html.fc-design h1 { font-size: clamp(28px,2.5vw,38px); letter-spacing: -.035em; line-height: 1.25; font-weight: 750; }
+html.fc-design h2 { font-size: 23px; letter-spacing: -.025em; }
+html.fc-design h3 { font-size: 18px; }
+html.fc-design .page-lede { color: var(--fc-muted); font-size: 16px; }
+html.fc-design .eyebrow, html.fc-design .section-kicker { color: var(--fc-muted); font-size: 12px; letter-spacing: .03em; }
+html.fc-design .panel, html.fc-design .filter-panel, html.fc-design .context-card, html.fc-design .auth-panel { background: var(--fc-surface); color: var(--fc-text); border: 1px solid var(--fc-line); border-radius: var(--fc-radius); box-shadow: var(--fc-shadow); backdrop-filter: none; }
+html.fc-design .panel-heading { padding: 22px 24px 18px; }
+html.fc-design .filter-panel { padding: 20px 24px; margin-bottom: 24px; }
+html.fc-design .filter-field > span { color: var(--fc-muted); font-size: 13px; }
+html.fc-design input:not([type=checkbox]):not([type=radio]), html.fc-design select, html.fc-design textarea { color: var(--fc-text); background: var(--fc-surface); border: 1px solid var(--fc-line); border-radius: var(--fc-radius-control); min-height: 42px; font-size: 15px; padding: 9px 12px; }
+html.fc-design input::placeholder, html.fc-design textarea::placeholder { color: var(--fc-muted); opacity: 1; }
+html.fc-design :is(button,a,input,select,textarea,summary):focus-visible { outline: 3px solid var(--fc-accent); outline-offset: 3px; }
+html.fc-design :is(button,input,select,textarea) { accent-color: var(--fc-accent); }
+html.fc-design .primary-button { min-height: 42px; padding: 10px 18px; border: 1px solid transparent; border-radius: var(--fc-radius-control); color: var(--fc-on-accent); background: var(--fc-accent); box-shadow: none; font-size: 14px; font-weight: 650; white-space: nowrap; }
+html.fc-design .primary-button:hover:not(:disabled) { background: var(--fc-accent-hover); filter: none; transform: none; }
+html.fc-design :is(.quiet-button,.small-action,.pager-button) { min-height: 36px; padding: 7px 12px; color: var(--fc-text); background: var(--fc-surface); border: 1px solid var(--fc-line); border-radius: var(--fc-radius-control); box-shadow: none; font-size: 13px; white-space: nowrap; }
+html.fc-design :is(.quiet-button,.small-action,.pager-button):hover:not(:disabled) { color: var(--fc-accent); background: var(--fc-accent-soft); border-color: var(--fc-accent); }
+html.fc-design button:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+html.fc-design :is(.subtle,.muted,.filter-foot,.directory-status,.form-status,.page-footer,.directory-footer) { color: var(--fc-muted); font-size: 13px; }
+html.fc-design .data-table { font-size: 14px; }
+html.fc-design .data-table th { color: var(--fc-muted); background: var(--fc-surface-soft); font-size: 12px; }
+html.fc-design .data-table td { color: var(--fc-text); border-color: var(--fc-line); }
+html.fc-design .data-table tbody tr:hover { background: var(--fc-accent-soft); }
+html.fc-design .notice { color: var(--fc-danger); background: var(--fc-surface); border: 1px solid var(--fc-line); font-size: 14px; }
+html.fc-design .notice.success, html.fc-design .notice.notice-info { color: var(--fc-success); background: var(--fc-accent-soft); border-color: var(--fc-line); }
+html.fc-design .fc-dialog { color: var(--fc-text); background: var(--fc-surface); border: 1px solid var(--fc-line); border-radius: var(--fc-radius); box-shadow: 0 24px 80px rgba(20,15,35,.25); max-width: min(520px,calc(100vw - 32px)); }
+html.fc-design .fc-dialog::backdrop { background: rgba(20,15,35,.4); backdrop-filter: blur(5px); }
+html.fc-design .fc-dialog p { color: var(--fc-muted); font-size: 16px; }
+html.fc-design .fc-dialog h2 { color: var(--fc-text); }
+html.fc-design .fc-dialog .primary-button { background: var(--fc-accent); color: var(--fc-on-accent); box-shadow: none; }
+html.fc-design .theme-toggle { padding: 5px 10px; min-height: 30px; font-size: 12px; }
+html.fc-design .skip-link { position: fixed; left: 16px; top: 12px; z-index: 40; padding: 12px 18px; background: var(--fc-surface); color: var(--fc-accent); border-radius: 10px; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+html.fc-design .skip-link:focus { clip-path: none; opacity: 1; pointer-events: auto; }
+html.fc-design .view-startup { color: var(--fc-muted); }
+/* Preserve the original dark lettering on verified badges in dark mode. */
+html.fc-design[data-theme="dark"] :is(.real-league-mark,.real-score-crest,.real-fixture-crest,.real-team-card-crest,.real-standing-crest,.real-team-hero-crest,.real-player-association-crest,.fc-directory-crest,.fc-game-team-crest) { background: #f6f4f9; border-radius: 8px; padding: 4px; }
+@media (max-width:1279px) {
+  html.fc-design .site-header { padding: 14px 24px; gap: 16px; }
+  html.fc-design .main-content { padding-inline: 24px; }
+  html.fc-design .main-nav a { padding-inline: 11px; }
+  html.fc-design .header-actions { gap: 10px; font-size: 13px; }
+  html.fc-design .workspace-link { padding-left: 10px !important; }
+  html.fc-design .brand strong { font-size: 18px; }
+  html.fc-design .brand { gap: 8px; }
+}
+@media (max-width:1023px) {
+  html.fc-design .site-header { flex-wrap: wrap; gap: 12px; }
+  html.fc-design .main-nav { order: 3; width: 100%; justify-content: space-around; }
+  html.fc-design .header-actions { margin-left: auto; }
+  html.fc-design .workspace-toolbar { flex-wrap: wrap; padding-block: 10px; }
+  html.fc-design .filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:639px) {
+  html.fc-design .site-header { padding-inline: 16px; }
+  html.fc-design .main-content { padding-inline: 16px; }
+  html.fc-design .brand small, html.fc-design .connection { display: none; }
+  html.fc-design .main-nav a { padding-inline: 10px; font-size: 14px; }
+  html.fc-design .header-actions { gap: 8px; }
+  html.fc-design .header-actions .user-avatar { display: none; }
+  html.fc-design .filter-panel { padding: 16px; }
+  html.fc-design .panel-heading { padding: 18px 16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html.fc-design *, html.fc-design *::before, html.fc-design *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media (prefers-reduced-transparency:reduce) {
+  html.fc-design .main-nav { background: var(--fc-surface); backdrop-filter: none; }
+}

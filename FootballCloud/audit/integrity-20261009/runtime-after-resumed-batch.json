@@ -1,0 +1,42 @@
+{
+  "health": {
+    "data": {
+      "status": "UP",
+      "layer": "WildFly EJB / JPA / MySQL",
+      "release": {
+        "releaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232",
+        "realPublicationId": "real-e0d4c7fb-bb97-4fa0-ae82-5ee9d03975e8",
+        "catalogPublicationId": "real-e0d4c7fb-bb97-4fa0-ae82-5ee9d03975e8",
+        "gameSnapshotId": "game-649871d5-4906-46ba-a47b-40b6a0cabbca",
+        "identityMappingVersion": "UNMATCHED_V1",
+        "version": 1
+      }
+    },
+    "meta": {
+      "requestId": "5f974248-a3b9-4d1c-88b3-c15ff0188d9a"
+    },
+    "warnings": []
+  },
+  "snapshots": {
+    "data": {
+      "items": [
+        {
+          "snapshotId": "game-649871d5-4906-46ba-a47b-40b6a0cabbca",
+          "product": "FC26",
+          "gameDate": "2026-05-25",
+          "exportBatch": "20260925_082335",
+          "gameBuild": null,
+          "dictionaryVersion": "FC26-DIRECT-1",
+          "packageHash": "15d2d2a92a2976786c3bb11cd668c988ad763da5b096ad9427bef9bde94017ce",
+          "playerCount": 546,
+          "teamCount": 20,
+          "status": "READY"
+        }
+      ]
+    },
+    "meta": {
+      "requestId": "682269d0-b274-4952-92ae-74a235f674a7"
+    },
+    "warnings": []
+  }
+}

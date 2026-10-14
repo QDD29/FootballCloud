@@ -1,0 +1,15 @@
+Paas 层 技 术
+。 N-Tier 架 构
+。 服 务 架 构 及 设 计 模 式 ： WCF 、 OSGI 、 RESTful 、 · … …
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+0 We b Tier 技 术 ： HTML/CSS/JAVASCRIPT/, ServIet/JSP ， ASP/ASP. N ET, ·
+BusinessLogic Tier 扌 支 爿 ： EJ B ， Spring ，
+灬 JNDI
+0
+Data Resource Tier: Database, Hadoop, 」 PA, Hibernate, DAO
+的
+Design Pattern: Factory, AbstractFactory, Builder, Faqade, Strategy
+的
+。 核 心 业 务 流 程 服 务

@@ -1,0 +1,37 @@
+服 务 流 程 执 行 语 言 及 流 程 编 排
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+到 业 务 流 程 执 行 语 言 (BPEL 或 BPEL4WS)
+一 种 使 用 we b 服 务 定 义 和 执 行 业 务 流 程 的 语 言 。
+/ BPEL 可 以 通 过 组 合 、 编 排 和 协 调 web 服 务 自 上 而 下 地 实 现 面 向 服 务 的 体 系 结 构 (SOA) 。
+/ BPEL 提 供 了 一 种 相 对 简 单 易 懂 的 方 法 ， 可 将 多 个 web 服 务 组 合 到 一 个 新 的 复 合 服 务 （ 业 务 流 程 ） 中 。
+/ BPEL 基 于 XML 和 web 服 务 构 建 ； 支 持 web 服 务 技 术 系 列 ， 包 括 SOAP 、 WSDL 、 UDDI 、 web 服 务 可
+靠 性 消 息 、 we b 服 务 寻 址 、 web 服 务 协 调 以 及 web 服 务 事 务 。
+/ BPEL 是 两 种 早 期 工 作 流 语 言 一 IBM 的 web 服 务 流 语 言 (WSFL) 和 微 软 的 XLANG 相 结 合 的 产 物 。
+到 BPEL 产 生 的 动 机 源 于 三 方 面 的 需 求 ：
+/ 面 向 业 务 的 整 合 ， 包 括 ： 企 业 内 部 的 应 用 集 成 （ Enterprise Application lntegration ） ， 合 作 伙 伴 间 的
+集 成 （ Business-to-Business lntegration ） ， 企 业 间 跨 行 业 整 合 (syndication)
+/ we b services 到 面 向 服 务 的 计 算 （ service-Oriented computing) 的 演 进 ： 应 用 被 看 作 服 务 (service)
+， 松 耦 合 (LooselyCoupled) ， 动 态 交 互 ，
+/ 服 务 组 合 ： 域 中 的 服 务 组 合
+到 两 种 方 式 组 合 web 服 务 ： 编 制 ， 编 排
+、 b service 1 ：
+1
+5 ： p 厚
+V&b service
+3
+异 构 平 台 （ Heterogeneous Platforms ）
+Web rv
+1
+& lnvoke
+Web service
+2
+Web crv 妃
+4
+Web s v ℃ 鬱
+2
+、 b rv 0
+Wcb scrvicc
+3

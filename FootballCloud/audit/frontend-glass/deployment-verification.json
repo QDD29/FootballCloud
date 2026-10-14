@@ -1,0 +1,133 @@
+{
+  "date": "2026-09-25",
+  "deployedUrl": "http://127.0.0.1:8088/football-portal/#home",
+  "staticFilesChecked": 901,
+  "sourceWarDeployedMismatches": [],
+  "pngFiles": 886,
+  "warSha256": "0b84fe9e9b5554407e4be6054046964f43223a68d74542b5da162c75e43db53a",
+  "health": {
+    "data": {
+      "status": "UP",
+      "layer": "WildFly EJB / JPA / MySQL",
+      "release": {
+        "releaseId": "release-25cc7b9b-1559-4b1a-a1fe-9920adffa232",
+        "realPublicationId": "real-e0d4c7fb-bb97-4fa0-ae82-5ee9d03975e8",
+        "catalogPublicationId": "real-e0d4c7fb-bb97-4fa0-ae82-5ee9d03975e8",
+        "gameSnapshotId": "game-649871d5-4906-46ba-a47b-40b6a0cabbca",
+        "identityMappingVersion": "UNMATCHED_V1",
+        "version": 1
+      }
+    },
+    "meta": {
+      "requestId": "e4bd8d10-26ed-414f-8383-6e32c7c85aac"
+    },
+    "warnings": []
+  },
+  "unitTestTotals": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "cloud.football.domain.identity.PasswordsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.domain.real.StandingsCalculatorTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.domain.simulation.TransferRulesTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.ingestion.common.CsvTableTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.ingestion.game.Fc26SnapshotImporterTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.ingestion.real.RealPlCsvAdapterTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.persistence.game.GameRepositoryTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.service.catalog.CatalogImportServiceTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.service.catalog.CatalogServiceBeanTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.service.game.GameActualPackageTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.service.game.GameServiceBeanTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.service.JsonBoundaryTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.service.provenance.SafeArchivesTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cloud.football.service.real.RealImportServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "buildNote": "verify -RealData succeeded before final frontend-only changes; final package -SkipTests succeeded. No new authenticated transaction or destructive database test in this frontend task."
+}

@@ -1,0 +1,16 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 ． 基 于 saas 模 式 WildFly 10 (JBOSS) 中 间 件 服 务 器
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+0 0 ， 0
+0 0 0 ' 2700 ，
+9 、 打 开 浏 览 器 输 入 ．
+127n0 ． 1 ： 8080 ， 即 可 访 问
+埠 中 间 件 欢 迎 界 面
+忆 FI
+We lcome tO WildFly 1 0
+， 0 WOdHY IO 《 unn•n
+瓶 “ Comny.ntY

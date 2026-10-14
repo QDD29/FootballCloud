@@ -1,0 +1,17 @@
+[
+  {
+    "exitCode": 0,
+    "output": "PASS: comparison races, snapshot round-trip, stale errors, current success/error and button ownership",
+    "script": "test_comparison_race.cjs"
+  },
+  {
+    "exitCode": 0,
+    "output": "PASS: detail continuity, stale success/error, reset, current failure and retry",
+    "script": "test_player_detail_race.cjs"
+  },
+  {
+    "exitCode": 0,
+    "output": "motion spring tests passed: convergence, 60/120Hz consistency, velocity-preserving retarget, capped long pause, snap, and input validation",
+    "script": "test_motion_spring.cjs"
+  }
+]

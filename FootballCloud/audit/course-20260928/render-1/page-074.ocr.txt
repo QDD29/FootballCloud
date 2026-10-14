@@ -1,0 +1,21 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 基 于 PaaS 模 式 MyEclipse 2017 面 向 服 务 开 发 环 境
+下 载 完 成 后 ， 双 击 打 开 MyEcl i pse 安 装 包 。
+Llcense
+Destlnatlon
+lnstallation
+艹 mueclipse
+MyEcIipse 2017 CI S lnstallation Wizard
+This wizard will install MyEcIipse 17 CI 5 on your computer TO continue, click
+Next
+亠
+Genuitec
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+4 、 点 击
+Next
+Next
+Cancel

@@ -1,0 +1,50 @@
+服 务 组 件 体 系 架 构
+Service Component Architecture
+第 二 级
+第 三 级
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+。 服 务 组 件 架 构 ：
+第 一 级 ： 7 大 服 务 域
+(Service Domains)
+26 大 服 务 类
+型 (Service Types)
+178 顶 组 件
+(Components)
+Customer Services
+Process Automation
+Business Management
+S•ervices
+DigitaI Asset ～ es
+Business A na 1 yti cal
+Back Offi ce Services
+Support Services
+S rv ℃ 0 Types
+RelationsNp № nage 仟 《 以
+Customer lnitiate::::l - i 毆 a 「 贮 e
+Trocking a 「 到
+Routing a 「 到 Sche:* 」 ling
+Management Of Process
+CXganizaticnaI Mana•emerrt
+lrwestment Management
+」 pply Chain Ma 「 ． n ． 社
+Content Man&F-nent
+Document rvtanaganent
+Records Man
+AnalYEis and StatiStics
+、 visualiæ on
+巳 」 sinees lntell• @「疒 e
+Oata Managernent
+Human 」 rx -
+Finau:id Management
+Asset · Materials Man
+ColIaboration
+． 一 rch
+COmn¯• 」
+R@po i 「
+Oe•••eIoprnent and lntegration
+Hurnan Capit 」 / 、 Vcrkfccce
+Manager-na1t
+SFterns Manogernent
+Forms Management

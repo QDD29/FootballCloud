@@ -1,0 +1,65 @@
+在 线 路 线 B ： 在 VS
+Claude Code Docs snglish
+Code
+中 使 用 CIaude Code
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+0 Search... Ctrl K 众 s CTRU Claude Developer PlatfOrrn
+Gøt 山 堂 a 戊 Od 3 山 》 d 、 、 ith ClaudO COde AdminiStration Contiguration RetOrence AgentSOK Whate Ne RO 《 our 亡 CS
+ClaUde C 厄 on 剋 Web ）
+《 n 、 t the extension
+Get Started
+use the prompt bOx
+Reference 到 es “@ 阉 d “ 5
+ReStJme ClOJd
+Chcck accountand ugage
+Customize your 0 no “
+Choose where CIaude 底 噁 s
+Run multiple convergations
+0
+0
+Best pr “ 1 厩 、
+PIatformS and lntegratlonS
+Overview
+Control
+CIaLJde C0de the web
+Cla 」 dO Code Dn 00g op
+M0010
+Chromeexten5ion
+Computer use (preview)
+Visual Studio Code
+det ns 《 D [ 5
+Code &
+CIaLJdeCode in SIack
+ClaudeTag
+lnstall and conf 地 町 e the Claude Code extension for Code, Get AI
+coding assistance with inline 凶「飞，@-mentions, plan review, and
+keyboard shortcuts.
+Copy page
+The VS Code extenzion provides a natlve graphical interface for
+Claude Code ， integrated directly into 四 」 r IDE. This is the
+recommended way tO use Claude Code in VS Code.
+Ask aquestiom.
+0
+0 a 五 $ ons into gr0LJPS
+SWitch tO terminal rn
+Manage plugins
+lnstall plugins
+Manage marketplaces
+Automatø brOwS2r taSkS with Chrome
+VS COde and 0 「 t 就 ts
+Launch Codetab from other
+1 在 扩 展 商 店 搜 索 Claude Code 并
+安 装 。
+2 登 录 Claude 订 阅 账 号 或
+Cons01e/API 账 户 。
+3 课 堂 中 使 用 Plan 或 Manual 权
+限 模 式 。
+4 命 令 行 扩 展 练 习 可 安 装 Claude
+Code CLIO
+5 可 用 claude --version 和
+claude doctor 检 查 环 境 。
+。 截 图 来 源 ： Anthropic 官 方 VS Code 文 档 。 免 费 Claude 网 页 账 户 不 保 证 包 含 Claude Codeo

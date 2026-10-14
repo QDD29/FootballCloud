@@ -1,0 +1,225 @@
+{
+  "observed_at": "2026-10-09T17:55:50.791514+08:00",
+  "checks": [
+    {
+      "id": "C-EV-001",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-002",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-003",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-004",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-005",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-006",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-007",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-008",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-009",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-010",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-011",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-012",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-013",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-014",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-015",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-016",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-017",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-018",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-019",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-020",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-021",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-022",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-023",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-024",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-025",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-026",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-027",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-028",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-029",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-030",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-031",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-032",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-033",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-034",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-035",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    },
+    {
+      "id": "C-EV-036",
+      "exists": true,
+      "lines_valid": true,
+      "has_locator_line": true
+    }
+  ],
+  "missing_requirement_ids": [],
+  "excluded_content_read": false,
+  "existing_file_safety": "validated only evidence-index allowlist",
+  "all_valid": true
+}

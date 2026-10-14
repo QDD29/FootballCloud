@@ -1,0 +1,21 @@
+学 习 的 方 法
+丸 1 彳 上 /
+0 学 习 的 方 法 (HOW t0 get the goals? ）
+•cD ℃ 工 程 教 育 模 式 ：
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+· C ： 构 思 Conceive ， 产 品 的 概 ． 念 和 思 想 (Product Concept and Market Screening)
+/ 服 务 计 算 如 何 改 变 世 界
+/ 服 务 计 算 解 决 人 类 面 临 的 挑 战 性 问 题
+/ 甲 和 软 件 著 作 权
+· D ： 设 计 Desigm 学 会 面 向 对 象 的 软 件 体 系 结 构 分 析 和 设 计 思 维 方 法 (Think)
+/ Think in service objects, think in service components
+/ 人 类 智 慧 的 可 计 算 模 式 设 计 ： 业 务 实 体 ， 业 务 过 程 、 算 法
+· | ： 实 现 lmplement, 实 践 、 实 践 、 再 实 践 (and Practice)
+/ DO as many coding a s possible and make them running
+在 知 识 不 完 备 、 开 发 式 环 境 进 行 开 发 的 实 施
+· O ： 运 作 Operate, 创 新 和 知 识 的 再 发 现 (Ask questions)
+/ Write down the questions on a piece Of paper and hand it in

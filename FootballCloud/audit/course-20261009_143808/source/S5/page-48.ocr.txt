@@ -1,0 +1,41 @@
+服 务 流 模 型
+。 流 程 模 型 流 程 的 排 版 ， 用 × ML 表 示 的 一 个 对 商 业
+流 程 建 模 的 指 示 性 图 表 。
+。 服 务 提 供 者 ： 商 业 流 程 中 负 责 执 行 一 个 特 定 活 动 的
+团 体 。 由 web 服 务 架 构 文 档 定 义 的 web 服 务 提 供 者 。
+。 服 务 提 供 者 类 型 ： 服 务 提 供 者 集 合 ， 由 一 个 使 用
+WSFL 的 web 服 务 接 口 文 档 来 定 义 。
+活 动 ： 每 一 个 活 动 都 是 一 个 web 服 务 。
+0
+控 制 链 ： 商 业 流 程 有 向 图 的 有 向 边 ， 是 在 商 业 流 程
+0
+中 通 过 工 作 流 处 理 器 把 每 个 活 动 贯 通 起 来 的 机 制 。
+。 数 据 链 ： 用 来 控 制 通 过 商 业 流 程 的 数 据 流 的 机 制 。
+flowM od el
+name
+serviceProviderType
+serviceProvider
+activity
+controlLink
+dataLink
+fl OWSou
+flowSink
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+name
+type
+export
+ocator
+activity
+name
+pertormedBy
+mplement
+controlLink
+SOlNCe
+target, 「 esult
+transitionCondition
+dataLink
+SOlNCe ， target
+map ， converter

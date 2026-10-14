@@ -1,0 +1,52 @@
+WSDL 服 务 描 述
+。 WSDL 的 基 本 服 务 描 述
+。 WSDL 元 素 结 构
+服 务 实 现 定 义
+(Service
+lmplementation
+服 务 接 口 定 义
+(Service lnterface
+Definition)
+service( 服 务 ）
+po 唄 端 口 ）
+Binding( 绑 定 ）
+PortType( 端 口 类 型 ）
+Message( 消 息 ）
+Type( 类 型 ）
+<servlce>
+<port>
+<port>
+<port>
+1 或 多 个 服 务
+Service(s)
+<binding>
+SOAP
+<binding>
+CO R BA
+<binding>
+DCOM
+支 持 的 协 议
+<portType>
+<operation>
+<operation>
+<operation>
+服 务 与 操 作 ， 如
+Java class
+method
+method
+method
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+<message>
+Request
+<message>
+Response
+<message>
+Request
+<message>
+Response
+SOAP 请 求 / 响
+应 消 息

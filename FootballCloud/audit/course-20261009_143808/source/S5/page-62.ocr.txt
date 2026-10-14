@@ -1,0 +1,28 @@
+SOA 的 应 用 集 成 视 角
+。 SOA ， 通 过 ESB 实 现 的 企 业 应 用 集 成 视 图
+SOA: An EAI Perspective realized through ES B
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+Service
+Flow
+Existing
+APPlications 皿
+Data
+New SerVlce
+Log ic
+BPCL Wodflow
+T n ． 轾 ro ' 0 、 i ～ ，
+XML T000
+eh ． & V 出 id Ot
+M• 过 ng
+心 b000
+Ente rprise Servlce Bus (ESB)
+0
+Po a 《
+SOAP Service Request
+(e.g. J2EE ， ， N ET)
+B2 B
+lnteractions

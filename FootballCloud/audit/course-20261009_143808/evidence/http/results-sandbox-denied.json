@@ -1,0 +1,100 @@
+[
+  {
+    "name": "tomcat-root",
+    "time": "2026-10-09T14:52:40.366701+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "wildfly-root",
+    "time": "2026-10-09T14:52:40.455343+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8080/",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "portal",
+    "time": "2026-10-09T14:52:40.455343+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "health",
+    "time": "2026-10-09T14:52:40.471221+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/health",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "navigation",
+    "time": "2026-10-09T14:52:40.487283+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/navigation",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "me-anonymous",
+    "time": "2026-10-09T14:52:40.504223+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/me",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "admin-anonymous",
+    "time": "2026-10-09T14:52:40.520333+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/admin/users",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "release",
+    "time": "2026-10-09T14:52:40.520333+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/releases/active",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "competitions",
+    "time": "2026-10-09T14:52:40.520333+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/competitions",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "players",
+    "time": "2026-10-09T14:52:40.545658+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/players?limit=3",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "teams",
+    "time": "2026-10-09T14:52:40.545658+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/teams?limit=3",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "matches",
+    "time": "2026-10-09T14:52:40.557798+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/matches?limit=3",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "snapshots",
+    "time": "2026-10-09T14:52:40.570606+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/game/snapshots",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  },
+  {
+    "name": "scenarios-anonymous",
+    "time": "2026-10-09T14:52:40.594259+08:00",
+    "method": "GET",
+    "url": "http://127.0.0.1:8088/football-portal/api/v1/scenarios",
+    "error": "URLError(PermissionError(13, '以一种访问权限不允许的方式做了一个访问套接字的尝试。', None, 10013, None))"
+  }
+]

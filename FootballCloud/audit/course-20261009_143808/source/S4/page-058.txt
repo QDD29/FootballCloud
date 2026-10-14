@@ -1,0 +1,53 @@
+COCI
+技术基础
+COCI: Cloud-based Open Cyber-Infrastructure
+COCI
+：数字服务 
+--
+（
+Cyber 
+服务）资源的集散地、组织中心、应用服务中心、模拟及数字化实现医疗服务产业链的组织间进行协调交互、与服务虚拟化的接入环境和平台。
+SaaS
+智能服务终端、软件体系结构及应用，采用数字服务内容的适配器、通讯活动适配器、
+GUIs 
+适配器的结构，实现可动态地配置和接入数字服务云端所提供数字计算服务；客户端能实现以声音、图像、多模式文档、
+2
+维、
+3
+维等模式所表示和表达的服务模型，并进行渲染；如 
+SaaS
+智能服务终端作服务作为 
+E-Doctor Portal
+、
+E-Clinic Portal
+、
+E-Interactive Body Guide Portal
+、
+HealthyLiving
+ e-newsletter Portal
+，
+Self-Healthcare Portal
+、定位器、支付系统、患者社交中心、患者论坛等
+PaaS
+服务其集群，通过数字工场（
+Digital Workplace
+），提供针对数字服务和数字实体的数字表示方法和模型理论，提供将声音、图像、视频、多模式文档、
+2
+维、
+3
+维等素材生产、制造出数字化的服务
+实体，如
+数字化
+医生、数字
+诊室、
+数字导诊、
+......
+IaaS
+服务器集群，通过虚拟化组织技术，建立声音、图像、视频、多模式文档、
+2
+维、
+3
+维等素材的虚拟化组织、存储机制，实现对计算资源、模型资源、素材资源的
+储存
+[NOTES]
+COCI: Cloud-based Open Cyber-Infrastructure

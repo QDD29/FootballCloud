@@ -1,0 +1,47 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 ． 基 于 saas 模 式 WildFly 10 (JBOSS) 中 间 件 服 务 器
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+～ ， preferences
+ltype filter text
+Mylyn
+PDE-Tools
+） Plug-in Development
+Report Design
+Run/Debug
+Servers
+Audio
+Launching
+OverIays
+Profilers
+Runtime Environments
+Team
+Terminal
+Tools
+） UMLI
+） UML2
+） Validation
+WindowBuilder
+0
+Server Runtime Environments
+Add, remOVe, or server envlronments.
+envlronments:
+Name
+*Apache Tomcat v9 ． 0
+RMyEcIipse Tomcat v8 ． 5
+Type
+Apache Tomcat v9 刀
+MyEclipse Tomcat v8..
+1 、 点 击 Add••
+如 配 置 Tomcat 相 同 ， 打 开
+Wlndow->Preference->Servers->R
+untime Environments
+OK
+Add...
+Remove
+Search...
+Columns...
+Cancel

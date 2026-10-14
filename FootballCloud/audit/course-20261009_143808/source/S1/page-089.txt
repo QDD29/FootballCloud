@@ -1,0 +1,16 @@
+     搭建掌握J2EE PaaS中间件环境
+
+
+1. 基于PaaS 模式SaaS 门户开发环境与平台
+                                 进入bin文件夹，双击“startup.bat”文件，打
+                                 开浏览器，地址栏输入         “127.0.0.1:8080”或
+                                 “127.0.0.1:8088”，出现Tomcat欢迎界面后，
+                                 截图作为结果放入实验报告中。随后双击
+                                 bin文件夹中的    “shutdown.bat”文件，停止
+                                 Tomcat服务。
+
+
+                                 注：若想修改Tomcat     端口，打开安装文件
+                                 夹下的    conf/server.xml文件，将其中的
+                                 <Connector port="8080"字段修改为
+                                 <Connector port="8088"即可。

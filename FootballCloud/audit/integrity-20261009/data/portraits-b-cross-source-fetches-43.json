@@ -1,0 +1,46 @@
+[
+  {
+    "system_id": "REAL:PL:PLAYER:580919",
+    "url": "https://live.mancity.com/news/eds-academy/tyrone-samba-dad-chris-inspiration-63896824",
+    "observedUtc": "2026-10-09T02:46:04.744685+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:616957",
+    "url": "https://cdn.whufc.com/en/teams/mens-team/joshua-ajala",
+    "observedUtc": "2026-10-09T02:46:04.745571+00:00",
+    "finalUrl": "https://cdn.whufc.com/en/teams/mens-team/joshua-ajala",
+    "pagePath": "portrait-b-cross-source-pages/616957.html.gz",
+    "sha256": "efa15b66e8f6486e89d35424f9a743482a7746410cf5678685c620c2bf6ae58b",
+    "title": "Joshua Ajala - Men's First Team  - West Ham United FC",
+    "imageAssetFound": true,
+    "imageContexts": [
+      "ity=\"high\"/><link rel=\"preload\" as=\"image\" imageSrcSet=\"https://contentfulproxy.stadion.io/zl2jjr3puakk/4qi7HmpRJKx9a9oCm9F1Cf/549749097c8e37eb54984a251552d9a5/66_Ajala_Profile.png?fm=webp&fit=fill&f=face&w=360&h=360&q=75 360w, https://contentfulproxy.stadion.io/zl2jjr3puakk/4qi7HmpRJKx9a9oCm9F1Cf/549749097c8e37eb54984a251552d9a5/66_Ajala_Profile.png?fm=webp&fit=fill&f=face&w=768&h=768&q=75 768w, ",
+      "file.png?fm=webp&fit=fill&f=face&w=360&h=360&q=75 360w, https://contentfulproxy.stadion.io/zl2jjr3puakk/4qi7HmpRJKx9a9oCm9F1Cf/549749097c8e37eb54984a251552d9a5/66_Ajala_Profile.png?fm=webp&fit=fill&f=face&w=768&h=768&q=75 768w, https://contentfulproxy.stadion.io/zl2jjr3puakk/4qi7HmpRJKx9a9oCm9F1Cf/549749097c8e37eb54984a251552d9a5/66_Ajala_Profile.png?fm=webp&fit=fill&f=face&w=1024&h=1024&q=75 1024",
+      "file.png?fm=webp&fit=fill&f=face&w=768&h=768&q=75 768w, https://contentfulproxy.stadion.io/zl2jjr3puakk/4qi7HmpRJKx9a9oCm9F1Cf/549749097c8e37eb54984a251552d9a5/66_Ajala_Profile.png?fm=webp&fit=fill&f=face&w=1024&h=1024&q=75 1024w, https://contentfulproxy.stadion.io/zl2jjr3puakk/4qi7HmpRJKx9a9oCm9F1Cf/549749097c8e37eb54984a251552d9a5/66_Ajala_Profile.png?fm=webp&fit=fill&f=face&w=1440&h=1440&q=75 1"
+    ],
+    "nameFound": true
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:627888",
+    "url": "https://www.wolves.co.uk/news/academy/20231122-gracey-signs-first-professional-contract/",
+    "observedUtc": "2026-10-09T02:46:08.067021+00:00",
+    "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+  },
+  {
+    "system_id": "REAL:PL:PLAYER:640108",
+    "url": "https://www.newcastleunited.com/en/teams/mens-team/antonio-cordero",
+    "observedUtc": "2026-10-09T02:46:10.114073+00:00",
+    "finalUrl": "https://www.newcastleunited.com/en/teams/mens-team/antonio-cordero",
+    "pagePath": "portrait-b-cross-source-pages/640108.html.gz",
+    "sha256": "4915a29072464b134806ea8715f9ac24301423f96205d792dba282371c729039",
+    "title": "Antonio Cordero - Men | NUFC",
+    "imageAssetFound": true,
+    "imageContexts": [
+      "Image_ozzy8_5\" data-testid=\"contentful-image\"><img src=\"https://contentfulproxy.stadion.io/9ec6988xevcz/1uhyC0cAHqk17cDYQKuu7m/be6e613e717c4ab51d57b9dc6e9b86e9/Antonio_Cordero__Cadiz_.jpg?fm=webp&fit=fill&f=top&w=5960&h=4470\" srcSet=\"https://contentfulproxy.stadion.io/9ec6988xevcz/1uhyC0cAHqk17cDYQKuu7m/be6e613e717c4ab51d57b9dc6e9b86e9/Antonio_Cordero__Cadiz_.jpg?fm=webp&fit=fill&f=top&w=360&h=270&q=75 3",
+      "adiz_.jpg?fm=webp&fit=fill&f=top&w=5960&h=4470\" srcSet=\"https://contentfulproxy.stadion.io/9ec6988xevcz/1uhyC0cAHqk17cDYQKuu7m/be6e613e717c4ab51d57b9dc6e9b86e9/Antonio_Cordero__Cadiz_.jpg?fm=webp&fit=fill&f=top&w=360&h=270&q=75 360w, https://contentfulproxy.stadion.io/9ec6988xevcz/1uhyC0cAHqk17cDYQKuu7m/be6e613e717c4ab51d57b9dc6e9b86e9/Antonio_Cordero__Cadiz_.jpg?fm=webp&fit=fill&f=top&w=768&h=576&q=75 7",
+      "adiz_.jpg?fm=webp&fit=fill&f=top&w=360&h=270&q=75 360w, https://contentfulproxy.stadion.io/9ec6988xevcz/1uhyC0cAHqk17cDYQKuu7m/be6e613e717c4ab51d57b9dc6e9b86e9/Antonio_Cordero__Cadiz_.jpg?fm=webp&fit=fill&f=top&w=768&h=576&q=75 768w, https://contentfulproxy.stadion.io/9ec6988xevcz/1uhyC0cAHqk17cDYQKuu7m/be6e613e717c4ab51d57b9dc6e9b86e9/Antonio_Cordero__Cadiz_.jpg?fm=webp&fit=fill&f=top&w=1024&h=768&q=75 "
+    ],
+    "nameFound": false
+  }
+]

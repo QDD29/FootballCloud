@@ -1,0 +1,62 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 基 于 PaaS 模 式 MyEclipse 2017 面 向 服 务 开 发 环 境
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+14 、
+～ Preferences
+@ype filter text
+General
+Ant
+Database
+Files and Editors
+Frameworks
+Gradle
+Help
+Java
+） JavaScript
+JDT Weaving
+） JET Transformations
+JSON
+Maven
+Archetypes
+Discovery
+Errors/Warnings
+lnstallations
+Java EE lntegration
+Lifecycle Mappings
+Templates
+User lnterface
+User Settings
+0
+截 取 安 装 成 功 界 面 、
+验 报 告 中 。
+Maven
+囗 Offine
+[ 」 DO not automatically update dependencies from remote repositories
+[ ] 貊 the Maven Dependencies container, include classpath specified in JARs• manifest
+囗 Debug Output
+囗 Download Artifact Sources
+[ 」 Download Artifact JavaDoc
+囗 Download repository index updates on startup
+囗 Update Maven projects on Startup
+囗 Automatically update Maven projects configuration (experimental)
+囗 Hide folders Of physically nested modules (experimental)
+Global Checksum POlicy: Default
+Java JDK VM 1 · & 0 vl 12 Windows
+Maven JDK:
+16 、 点 击 OK 完 成 设 置
+Restore Defaults
+OK
+15 、 有 勾 选 的 项
+目 全 口 去 掉 ， 不 勾
+选 任 。 项 目 。 防 止
+M aven 自 动 下 载 更
+新 和 一 行
+Add..
+Apply
+Cancel
+"Sta rtup and Shutdown 配 置 图 "
+、 "Mave 配 置 图 " 等 作 为 结 果 放 入 实

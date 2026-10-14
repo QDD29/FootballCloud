@@ -1,0 +1,27 @@
+1
+吏 用 powerDesigner 进 行 IaaS 服 务 器 集 群 建 模
+绘 制 “ 智 慧 医 疗 云 服 务 工 程 应 用 场 景 图 "
+PowerDesigner IEAM 总 体 皓 构 苤 智 医 0 云 服 务 工 应 用 场 景 图
+Eile Edit w M0del ， m № | geport ßepository lools Window Eelp
+一@ Chagram_1
+三 0 总 体 结 ．
+， 智 疗 云 服 务 工 应 用 场 景
+2 、 点 击 右 侧 Palette 面 板
+中 的 Architecture Area
+（ 黄 色 方 框 ） ， 随 后 点 击
+空 白 处 创 建 ' Architecture
+Area
+心 L R90!itory
+‰ 30 是 《
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+（ 下 ） Standard
+0 岐 咸 驽
+〈 三 》 rechnology lnfrastructure
+囗 0 秘 0
+tj 」 0 」
+@》 Free symbols
+@） Predefined SymbOls

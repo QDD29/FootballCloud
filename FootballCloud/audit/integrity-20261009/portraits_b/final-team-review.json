@@ -1,0 +1,424 @@
+{
+  "reviewer": "portraits_b",
+  "date": "2026-10-09",
+  "input": "verification-final-release",
+  "assignment": "Numeric team-ID sort positions11-20, all pages",
+  "team_count": 10,
+  "page_count": 21,
+  "roster_record_occurrences": 452,
+  "all_assigned_pages_actually_viewed": true,
+  "blocking_anomalies": [],
+  "visual_result": "No obvious mismatched person, generic placeholder/silhouette, missing image, or clipped head/neck detected in assigned pages.",
+  "quality_notes": [
+    {
+      "system_id": "REAL:PL:PLAYER:567121",
+      "page": "36-2.jpg",
+      "note": "Joe Knight official240x300 standard photo; native face about80x95px, complete and clear for small output."
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:554054",
+      "page": "43-1.jpg",
+      "note": "Kaden Braithwaite action portrait has smaller native face; complete head/neck, keep native detail."
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:566213",
+      "page": "43-2.jpg",
+      "note": "Stephen Mfuni smaller side-view action face, complete head/neck."
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:589117",
+      "page": "90-2.jpg",
+      "note": "Murray Campbell downward-facing Scotland action photo has limited native detail but complete head/neck; matches independently verified accepted original."
+    }
+  ],
+  "declared_generated_portraits_in_scope": [
+    {
+      "system_id": "REAL:PL:PLAYER:491460",
+      "evidence_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\imagegen\\alfie-brooks-generation-evidence.json",
+      "evidence_sha256": "3103f82f9101908407b89ebd2eb415cdee965c17998f0bfe354febc93e11d00e",
+      "type": "user_authorized_AI_assisted_portrait",
+      "note": "Declared provenance retained by parent/C; final team review does not relabel this as an unmodified real photograph."
+    },
+    {
+      "system_id": "REAL:PL:PLAYER:517179",
+      "evidence_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\imagegen\\alfie-pond-generation-evidence.json",
+      "evidence_sha256": "a301278d803893ca0545579e326827ab663ff66b56f4182a2c02570d826fea1a",
+      "type": "user_authorized_AI_assisted_portrait",
+      "note": "Declared provenance retained by parent/C; final team review does not relabel this as an unmodified real photograph."
+    }
+  ],
+  "scope_limit": "This is final visual composition/anomaly review. Source identity proofs are recorded separately in original/source cross-review reports. Seasonal observed association is not inferred from current jersey or changed by this review.",
+  "teams": [
+    {
+      "numeric_sort_position": 11,
+      "team_id": 21,
+      "team_name": "West Ham",
+      "roster_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\21-roster.json",
+      "roster_sha256": "62f2f5d8c5ab7967ac4401f7c6e330a7db46592a5f6b8174bbb96d31854adc54",
+      "roster_records": 44,
+      "page_count": 2,
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\21-1.jpg",
+          "sha256": "095dcc068fa13e1669587dada8c71af186a79412739815cab3b2de8f31d41378",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\21-2.jpg",
+          "sha256": "a4dddf085cc99b4d1e0d9f2aa2412afcfd274207133220caae35bf61b34cd99b",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        }
+      ],
+      "observations": "Airidas whole blond hair/neck intact in replacement action portrait; Joshua Ajala full braided hair and neck. All visible portraits correspond to single subjects; no obvious identity or cropping anomaly.",
+      "blocking_anomalies": [],
+      "visual_status": "reviewed_no_blocking_anomaly"
+    },
+    {
+      "numeric_sort_position": 12,
+      "team_id": 31,
+      "team_name": "Crystal Palace",
+      "roster_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\31-roster.json",
+      "roster_sha256": "3e827915471f9dd8bf55a21bbf4d3ac73da63cf90e7df69f3717928f1e72b399",
+      "roster_records": 47,
+      "page_count": 2,
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\31-1.jpg",
+          "sha256": "62b5c935c25083e49dc28f51c1cb1510c40e380ceaf92c482ee8effb61402e93",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\31-2.jpg",
+          "sha256": "32a53c929555dba7a9383a339ebfad0fc84a1cbbfc8edb17fd8e821595fefa1e",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        }
+      ],
+      "observations": "Asher yellow-kit action portrait includes entire braided bun; Franco blue/red action crop retains full hair and clear profile; Ben Casey/Rio Cardines/Joel Drakes-Thomas and other standard portraits contain full heads and necks. No obvious identity or cropping anomaly.",
+      "blocking_anomalies": [],
+      "visual_status": "reviewed_no_blocking_anomaly"
+    },
+    {
+      "numeric_sort_position": 13,
+      "team_id": 36,
+      "team_name": "Brighton",
+      "roster_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\36-roster.json",
+      "roster_sha256": "7202e331b56159b3e46b932a855017c1f0ce56463d209cb0e602d9f26b39448b",
+      "roster_records": 48,
+      "page_count": 2,
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\36-1.jpg",
+          "sha256": "643d6d83bee4e9d58bb73423c1bde5599693c5c893216697f6ec5db268ff3610",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\36-2.jpg",
+          "sha256": "b9784107584434db2cc194b0c4faf4b51df4e7f8b857ff1ba098614bb7893249",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        }
+      ],
+      "observations": "Charlie Tasker action portrait, Freddie Simmonds long-hair portrait, Joe Knight Sutton loan portrait, Oriola and Nils Ramming interview crops retain whole heads/necks. Joe native face is smaller; acceptable for small display, avoid enlarging beyond available detail. No obvious wrong person or silhouette.",
+      "blocking_anomalies": [],
+      "visual_status": "reviewed_no_blocking_anomaly"
+    },
+    {
+      "numeric_sort_position": 14,
+      "team_id": 39,
+      "team_name": "Wolves",
+      "roster_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\39-roster.json",
+      "roster_sha256": "da5512292f400cb6e388dbc08aa28edbae06a191a82c57aafced0648c9637eeb",
+      "roster_records": 46,
+      "page_count": 2,
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\39-1.jpg",
+          "sha256": "b7e3c9446b91b86749f51309229e49107d2e559defc17cb23799be2389043030",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\39-2.jpg",
+          "sha256": "692bff7e137d9cfadf0229d50ce87b8970d5d008c1193d90f58be2145eac27e9",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        }
+      ],
+      "observations": "Alfie Brooks and Alfie Pond are declared AI-assisted outputs, separately documented, and visibly preserve complete head/neck. Other portraits include complete hair and neck: Bastien locks, Ethan, Jerome, Josh Gracey, Leon Chiwome, Luke Rawlings, Saheed Olagunju and Tom Edozie. Saheed side portrait is darker but facial profile remains visible. No obvious wrong person or clipping.",
+      "blocking_anomalies": [],
+      "visual_status": "reviewed_no_blocking_anomaly"
+    },
+    {
+      "numeric_sort_position": 15,
+      "team_id": 43,
+      "team_name": "Man City",
+      "roster_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\43-roster.json",
+      "roster_sha256": "8dbf183ba321c2846a6e3d0e51161b13a361d79128d487efb98357dcf1efefc8",
+      "roster_records": 43,
+      "page_count": 2,
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\43-1.jpg",
+          "sha256": "dbc2b7c3598ac3750e370500151f581e55858648bca961bd1666bc9c0f7f4460",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\43-2.jpg",
+          "sha256": "00a77cf273d6968f87e4dcbb727b35ccd46b0bcb7568b288df42999f2b2f6f72",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        }
+      ],
+      "observations": "Floyd Samba correct central signing subject, Charlie Gray single Academy subject, Kian Noble, Reigan Heskey, Tyrone Samba complete heads/necks. Kaden Braithwaite and Stephen Mfuni retain smaller native faces/action side views; full head and neck present, no identity mismatch apparent.",
+      "blocking_anomalies": [],
+      "visual_status": "reviewed_no_blocking_anomaly"
+    },
+    {
+      "numeric_sort_position": 16,
+      "team_id": 54,
+      "team_name": "Fulham",
+      "roster_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\54-roster.json",
+      "roster_sha256": "e8b8fdef458aa75dffc7cb67fa9749e4eabb85219d0497ec1021cceb06132eb9",
+      "roster_records": 32,
+      "page_count": 2,
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\54-1.jpg",
+          "sha256": "85f305ca3d6e6d755938ae5df37ba435a08034603b7eaa62a49ddcc8e34e9533",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\54-2.jpg",
+          "sha256": "f407b4257ae02e47253ffb300d2f337e72aff3f593985db00fe9bd186ceedc98",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        }
+      ],
+      "observations": "Alfie McNally and Samuel Amissah standard portraits retain complete hair outlines and necks; Seth Ridgeon close portrait retains whole blond hair. Full page2 has all remaining players; no placeholder, obvious wrong person or cropping anomaly.",
+      "blocking_anomalies": [],
+      "visual_status": "reviewed_no_blocking_anomaly"
+    },
+    {
+      "numeric_sort_position": 17,
+      "team_id": 56,
+      "team_name": "Sunderland",
+      "roster_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\56-roster.json",
+      "roster_sha256": "5da574f7c139eef7da70d3c2639ff6446f4403528a5b2ce01fc229924e085340",
+      "roster_records": 54,
+      "page_count": 3,
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\56-1.jpg",
+          "sha256": "9628654beff8178ca5d1e562b4189064b68d4ef8da5b035b82f7fcf817ec6ad7",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\56-2.jpg",
+          "sha256": "f991056fb7fe3c3acbe2164dab1deed5ed30f20e9565eeb937334a2f3d03329f",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\56-3.jpg",
+          "sha256": "ea90777f660c546d8da34e538833731107526d345b5a0f8f35e8c5b021d36e22",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        }
+      ],
+      "observations": "Finn Geragusyan replacement match portrait contains whole light-brown hair with adequate margin; Jaydon, Jenson and Harrison Jones display distinct correct collected portraits; Jenson contract portrait full hair/neck; Jack Whittaker whole head and neck. Third page6 players also viewed. No obvious identity or cropping anomaly.",
+      "blocking_anomalies": [],
+      "visual_status": "reviewed_no_blocking_anomaly"
+    },
+    {
+      "numeric_sort_position": 18,
+      "team_id": 90,
+      "team_name": "Burnley",
+      "roster_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\90-roster.json",
+      "roster_sha256": "cc5a9b01d08cc30937bfacb74a8f0d289cf9cf0862d3e7defe315f091e5d80d1",
+      "roster_records": 48,
+      "page_count": 2,
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\90-1.jpg",
+          "sha256": "6fe9d282b040f74af7391bc39655a9be9500136e88123c59df77dd05c2b6be33",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\90-2.jpg",
+          "sha256": "cc40bf0e31b0a126261df93b7c1d74f744aa4dac6026daf299fa525eda8e41eb",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        }
+      ],
+      "observations": "Darko Churlinov central signing person correctly cropped, Ellis Clark full side head, George Brierley, Kian McMahon-Brown, Oliver Pimlott and Oluwasuen Adewumi whole heads/necks. Murray Scotland4 source complete head/neck but looking downward and native face remains softer than studio portraits; parent/C previously accepted this improved original. No obvious swapped person or clipping.",
+      "blocking_anomalies": [],
+      "visual_status": "reviewed_no_blocking_anomaly"
+    },
+    {
+      "numeric_sort_position": 19,
+      "team_id": 91,
+      "team_name": "Bournemouth",
+      "roster_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\91-roster.json",
+      "roster_sha256": "ed38667d4cc79374a77c29bec393e61af658c7478aec42e6dd81953105ba3fc3",
+      "roster_records": 46,
+      "page_count": 2,
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\91-1.jpg",
+          "sha256": "77d6fe6f8fcf27cf4f72b0800a40370f4db2382f18e6c1998831cfa81d8f2587",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\91-2.jpg",
+          "sha256": "949bae55e0ece5b8281acd29d1a2ca4529704f29716a2bcc2da03dbd8adcc3b6",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        }
+      ],
+      "observations": "Callan McKenna full goalkeeper head/neck, Charlie Stevens correct foreground player, Daniel Adu-Adjei complete head/neck, Malcom clear Ecuador half-side training face with whole cornrows and neck, Zain complete signed-photo hair/neck. No obvious identity or cropping anomaly.",
+      "blocking_anomalies": [],
+      "visual_status": "reviewed_no_blocking_anomaly"
+    },
+    {
+      "numeric_sort_position": 20,
+      "team_id": 94,
+      "team_name": "Brentford",
+      "roster_file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\94-roster.json",
+      "roster_sha256": "cb7b14b007f8bb5ed2961fd16a537e09a42dd27f0945917e3d88ab7f35acfee0",
+      "roster_records": 44,
+      "page_count": 2,
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\94-1.jpg",
+          "sha256": "032f7dd9ecff1ba50f95e0c237138a7df068bf68562f343b763abe273671e8df",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\94-2.jpg",
+          "sha256": "6f53fb6c3170f6d933f5178d7ef9262022ab8af6e891f9d1d0bfebee29de2bdb",
+          "size": [
+            1200,
+            1020
+          ],
+          "actually_viewed": true,
+          "method": "tools.view_image full contact page, B human-visible review",
+          "blocking_anomalies": []
+        }
+      ],
+      "observations": "Conor McManus correct single subject with hand below/away from face; Luka Bentt, Ollie Shield and Riley Owen corresponding standard figures with full heads/necks. All remaining studio portraits visible; no obvious wrong person, silhouette or clipping.",
+      "blocking_anomalies": [],
+      "visual_status": "reviewed_no_blocking_anomaly"
+    }
+  ]
+}

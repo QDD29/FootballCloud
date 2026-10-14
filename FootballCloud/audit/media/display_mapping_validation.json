@@ -1,0 +1,30 @@
+{
+  "reviewBasis": "ROOT_REVIEWED_DISPLAY_ONLY",
+  "purpose": "Explicit REAL ID to FC asset aliases for choosing standard FC portrait/crest/logo PNGs only. No database identity state, player attributes, or business associations are created.",
+  "mappingCounts": {
+    "realTeams": 20,
+    "realPlayers": 516,
+    "exactNormalizedFullNamePlayers": 515,
+    "nonExactManualAliasPlayers": 1,
+    "realCompetitions": 1
+  },
+  "validation": {
+    "teamMappingsOneToOne": true,
+    "playerMappingsOneToOne": true,
+    "playerNamesExactOrExplicitManualAlias": true,
+    "allPlayersHaveReviewedSameTeam": true,
+    "allMappedPNGFilesExist": true,
+    "failures": [],
+    "passed": true
+  },
+  "notCovered": {
+    "realPlayers": 368,
+    "note": "The display map covers only the 516 reviewed player rows (515 exact normalized full-name + same-team + PNG candidates and the separately reviewed Kepa short-name candidate). Other REAL players intentionally remain without mapped FC portraits.",
+    "realPlayerUniverse": 884,
+    "universeSource": "Published REAL player directory count supplied by root on 2026-09-25."
+  },
+  "sources": [
+    "audit/media/display_mapping_review.csv",
+    "football-portal/src/main/webapp/assets/media-index.js"
+  ]
+}

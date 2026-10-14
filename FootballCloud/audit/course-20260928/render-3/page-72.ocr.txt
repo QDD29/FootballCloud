@@ -1,0 +1,19 @@
+业 务 服 务 案 例
+。 输 入 1 ： 业 务 服 务 （ 第 一 层 ）
+lnput # 1 ： Business services (LeveI 1 ）
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+Plan
+Accounting
+Purchase
+CCT Services
+Produce
+nagement and support
+services
+SelI
+Service
+Reporting
+Personell

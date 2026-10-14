@@ -1,0 +1,22 @@
+[
+  {
+    "LocalAddress": "127.0.0.1",
+    "LocalPort": 9990,
+    "OwningProcess": 11908
+  },
+  {
+    "LocalAddress": "127.0.0.1",
+    "LocalPort": 8088,
+    "OwningProcess": 22996
+  },
+  {
+    "LocalAddress": "127.0.0.1",
+    "LocalPort": 8080,
+    "OwningProcess": 11908
+  },
+  {
+    "LocalAddress": "127.0.0.1",
+    "LocalPort": 3306,
+    "OwningProcess": 26096
+  }
+]

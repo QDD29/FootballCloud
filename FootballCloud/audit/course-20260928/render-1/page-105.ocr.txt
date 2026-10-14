@@ -1,0 +1,35 @@
+搭 建 掌 握 J2EE Paas 中 间 件 环 境
+2 ． 基 于 SaaS 模 式 WiIdFIy 10
+(JBOSS) 中 间 件 服 务 器
+'@ New Server Runtime Environment
+New Server Runtime Environment
+De 絎 艹 a new server runtime environment
+Select the type 0f runtime environment:
+type filter text
+） 0 Or
+0 on
+Sun Java System Application Server
+tc Server
+TomEE
+@WebLogic
+， WebSphere Application Server
+， WebSphere Community Edition
+， WebSphere Liberty Profile
+， WebSphere PortaI Server
+0 w 劂 AS
+Runtime
+W11dFly 9 ℃ Runtime
+脚 10 ． 0R “ № 'e
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+《 闹 0 addition•il eerver 00 忡 0
+2 、
+选 择 刂 ！ Y 10 0
+Runtlme
+WildFly ApplicatiOn Server v10 supports J2EE 1 之 13 ， 1 Java EE 6 and
+@Create a new | 0 （ server
+一 3 、 一 点 击 Next-
+0

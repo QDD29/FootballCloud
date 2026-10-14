@@ -1,0 +1,359 @@
+[
+  {
+    "observation_id": "C-STACK-01",
+    "requirement_id": "REQ-STACK-001",
+    "source_id": "S1",
+    "locator": "p19/20/30/43/116",
+    "original_quote": "JDK1.8；java 与 javac 均显示1.8",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "构建及运行使用Java8，java/javac版本可核对",
+    "ambiguity": "p30混java_ee_sdk6u2下载名；1.8.0_341是路径/例图补丁，不足以判定每人必须该补丁",
+    "evidence_ids": [
+      "C-EV-001",
+      "C-EV-022",
+      "C-EV-023",
+      "C-EV-033"
+    ],
+    "judgment_scope": "JDK版本",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-02",
+    "requirement_id": "REQ-LAB-020",
+    "source_id": "S1",
+    "locator": "p30",
+    "original_quote": "JAVA_HOME；CLASSPATH；PATH",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "JDK安装/环境变量配置并能在构建与运行使用",
+    "ambiguity": "路径是示例，可使用不同实际安装路径；CLASSPATH是否严格照配需与实际构建分开",
+    "evidence_ids": [
+      "C-EV-029"
+    ],
+    "judgment_scope": "JDK环境变量",
+    "status": "B 部分符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-03",
+    "requirement_id": "REQ-STACK-007",
+    "source_id": "S1",
+    "locator": "p19/20/81",
+    "original_quote": "MAVEN",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "Maven构建能力及IDE配置",
+    "ambiguity": "S1 p81明确配置截图、全部勾选取消",
+    "evidence_ids": [
+      "C-EV-021",
+      "C-EV-022"
+    ],
+    "judgment_scope": "Maven CLI安装版本子项",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-04",
+    "requirement_id": "REQ-STACK-002",
+    "source_id": "S1",
+    "locator": "p19/20/32/42/43/87–89",
+    "original_quote": "TOMCAT9.0；Tomcat9.0.24",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "Tomcat9系列；原Cloud AI路线具体9.0.24",
+    "ambiguity": "p32下载Tomcat7.0.26却路径9.0.24；p88下载页图9.0.50；主版本9明确，补丁是否唯一须确认",
+    "evidence_ids": [
+      "C-EV-023",
+      "C-EV-033"
+    ],
+    "judgment_scope": "Tomcat版本和运行",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-05",
+    "requirement_id": "REQ-STACK-003",
+    "source_id": "S1",
+    "locator": "p19/20/35/43/90/104–110",
+    "original_quote": "Wildfly10.0(JBOSS)",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "WildFly10 J2EE业务容器",
+    "ambiguity": "p35下载JBoss6.1但目录WildFly10且错写TOMCAT_HOME；p90/105/106明确WildFly10.0.0Final",
+    "evidence_ids": [
+      "C-EV-023",
+      "C-EV-033",
+      "C-EV-035"
+    ],
+    "judgment_scope": "WildFly版本和加载",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-06",
+    "requirement_id": "REQ-STACK-005",
+    "source_id": "S1",
+    "locator": "p19/24/82–85",
+    "original_quote": "MySQL56；MySQL5.6",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "MySQL数据库及连接存储环境",
+    "ambiguity": "S2只写MySQL未定版；S1指定5.6需保留版本差异，不能用技术兼容代替课程认可",
+    "evidence_ids": [
+      "C-EV-027",
+      "C-EV-033"
+    ],
+    "judgment_scope": "MySQL版本替代",
+    "status": "E 待老师确认",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-07",
+    "requirement_id": "REQ-STACK-004",
+    "source_id": "S1",
+    "locator": "p19/20/37/43/73–81",
+    "original_quote": "MyEclipse2017",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "J2EE路线MyEclipse2017配置构建与部署",
+    "ambiguity": "截图有2021界面复用；2017主要求明确，升级替代需确认",
+    "evidence_ids": [
+      "C-EV-018",
+      "C-EV-019",
+      "C-EV-020"
+    ],
+    "judgment_scope": "MyEclipse安装与Runtime配置",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-07",
+    "requirement_id": "REQ-LAB-011",
+    "source_id": "S2",
+    "locator": "p4/二/4.1",
+    "original_quote": "MyEclipse的Server Runtime Environments配置Tomcat界面",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "MyEclipse中实际配置Tomcat运行环境并截图",
+    "ambiguity": "",
+    "evidence_ids": [
+      "C-EV-018",
+      "C-EV-019",
+      "C-EV-020"
+    ],
+    "judgment_scope": "MyEclipse安装与Runtime配置",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-07",
+    "requirement_id": "REQ-LAB-014",
+    "source_id": "S2",
+    "locator": "p4/二/4.2",
+    "original_quote": "MyEclipse的Server Runtime Environments配置WildFly界面",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "MyEclipse中实际配置WildFly Runtime并截图",
+    "ambiguity": "",
+    "evidence_ids": [
+      "C-EV-018",
+      "C-EV-019",
+      "C-EV-020"
+    ],
+    "judgment_scope": "MyEclipse安装与Runtime配置",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-08",
+    "requirement_id": "REQ-LAB-023",
+    "source_id": "S4",
+    "locator": "原s7",
+    "original_quote": "MyEclipse负责原项目构建和部署；VS Code＋Cline负责AI对话、代码修改和差异审查",
+    "attribute": "可选路线内指定操作",
+    "applicable_stage": "AI选做",
+    "acceptance": "AI工具链仅辅助，原项目构建部署职责依课程工具链",
+    "ambiguity": "S1p42同时Codex/Claude客户端/API/Ollama路线可选，不能只限Cline",
+    "evidence_ids": [
+      "C-EV-018",
+      "C-EV-019"
+    ],
+    "judgment_scope": "FootballCloud IDE工程导入与部署",
+    "status": "D 未验证",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-08",
+    "requirement_id": "REQ-LAB-026",
+    "source_id": "S1",
+    "locator": "p42/116",
+    "original_quote": "原 Cloud 工程负责实际编译与部署；代码通过原工具链编译，部署后入口可访问",
+    "attribute": "选做内指定操作",
+    "applicable_stage": "AI选做",
+    "acceptance": "AI成果使用原Cloud与工具链编译部署验证",
+    "ambiguity": "原Cloud工程未附于五资料，适配/重建是否允许待确认；截图CampusCloud.class是例图不能独立强制类名",
+    "evidence_ids": [
+      "C-EV-018",
+      "C-EV-019"
+    ],
+    "judgment_scope": "FootballCloud IDE工程导入与部署",
+    "status": "D 未验证",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-09",
+    "requirement_id": "REQ-STACK-008",
+    "source_id": "S1",
+    "locator": "p43/46–50",
+    "original_quote": "PowerDesigner16.5",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "PowerDesigner模型工具",
+    "ambiguity": "S3p71/S4s5/S5p90参考教程16.7；教程版本不是直接替代批准",
+    "evidence_ids": [
+      "C-EV-028"
+    ],
+    "judgment_scope": "PowerDesigner安装版本子项",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-10",
+    "requirement_id": "REQ-ARCH-002",
+    "source_id": "S1",
+    "locator": "p9/实验五",
+    "original_quote": "使用JNDI连接数据库",
+    "attribute": "明确强制",
+    "applicable_stage": "实验五/大作业",
+    "acceptance": "业务数据源通过JNDI定位并使用",
+    "ambiguity": "",
+    "evidence_ids": [
+      "C-EV-010",
+      "C-EV-015",
+      "C-EV-016",
+      "C-EV-017",
+      "C-EV-031",
+      "C-EV-034",
+      "C-EV-035"
+    ],
+    "judgment_scope": "JDBC/数据源配置与既存加载子项",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-STACK-10",
+    "requirement_id": "REQ-ARCH-003",
+    "source_id": "S1",
+    "locator": "p9/实验五",
+    "original_quote": "使用JPA机制操作数据库",
+    "attribute": "明确强制",
+    "applicable_stage": "实验五/大作业",
+    "acceptance": "JPA持久化参与实际数据库操作",
+    "ambiguity": "",
+    "evidence_ids": [
+      "C-EV-010",
+      "C-EV-015",
+      "C-EV-016",
+      "C-EV-017",
+      "C-EV-031",
+      "C-EV-034",
+      "C-EV-035"
+    ],
+    "judgment_scope": "JDBC/数据源配置与既存加载子项",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-RUN-RESUMED-01",
+    "requirement_id": "REQ-STACK-002",
+    "source_id": "S1",
+    "locator": "p19/20/32/42/43/87–89",
+    "original_quote": "TOMCAT9.0；Tomcat9.0.24",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "Tomcat9系列；原Cloud AI路线具体9.0.24",
+    "ambiguity": "p32下载Tomcat7.0.26却路径9.0.24；p88下载页图9.0.50；主版本9明确，补丁是否唯一须确认",
+    "evidence_ids": [
+      "C-EV-030"
+    ],
+    "judgment_scope": "恢复后的当前服务可用性",
+    "status": "D 未验证",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-RUN-RESUMED-01",
+    "requirement_id": "REQ-STACK-003",
+    "source_id": "S1",
+    "locator": "p19/20/35/43/90/104–110",
+    "original_quote": "Wildfly10.0(JBOSS)",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "WildFly10 J2EE业务容器",
+    "ambiguity": "p35下载JBoss6.1但目录WildFly10且错写TOMCAT_HOME；p90/105/106明确WildFly10.0.0Final",
+    "evidence_ids": [
+      "C-EV-030"
+    ],
+    "judgment_scope": "恢复后的当前服务可用性",
+    "status": "D 未验证",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-RUN-RESTARTED-01",
+    "requirement_id": "REQ-STACK-002",
+    "source_id": "S1",
+    "locator": "p19/20/32/42/43/87–89",
+    "original_quote": "TOMCAT9.0；Tomcat9.0.24",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "Tomcat9系列；原Cloud AI路线具体9.0.24",
+    "ambiguity": "p32下载Tomcat7.0.26却路径9.0.24；p88下载页图9.0.50；主版本9明确，补丁是否唯一须确认",
+    "evidence_ids": [
+      "C-EV-033",
+      "C-EV-034",
+      "C-EV-035"
+    ],
+    "judgment_scope": "用户启动后的最新服务时点",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-RUN-RESTARTED-01",
+    "requirement_id": "REQ-STACK-003",
+    "source_id": "S1",
+    "locator": "p19/20/35/43/90/104–110",
+    "original_quote": "Wildfly10.0(JBOSS)",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "WildFly10 J2EE业务容器",
+    "ambiguity": "p35下载JBoss6.1但目录WildFly10且错写TOMCAT_HOME；p90/105/106明确WildFly10.0.0Final",
+    "evidence_ids": [
+      "C-EV-033",
+      "C-EV-034",
+      "C-EV-035"
+    ],
+    "judgment_scope": "用户启动后的最新服务时点",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  },
+  {
+    "observation_id": "C-RUN-RESTARTED-01",
+    "requirement_id": "REQ-STACK-001",
+    "source_id": "S1",
+    "locator": "p19/20/30/43/116",
+    "original_quote": "JDK1.8；java 与 javac 均显示1.8",
+    "attribute": "指定操作",
+    "applicable_stage": "实验一",
+    "acceptance": "构建及运行使用Java8，java/javac版本可核对",
+    "ambiguity": "p30混java_ee_sdk6u2下载名；1.8.0_341是路径/例图补丁，不足以判定每人必须该补丁",
+    "evidence_ids": [
+      "C-EV-033",
+      "C-EV-034",
+      "C-EV-035"
+    ],
+    "judgment_scope": "用户启动后的最新服务时点",
+    "status": "A 符合",
+    "classification_authority": "A candidate; main Agent must review scope"
+  }
+]

@@ -1,0 +1,18 @@
+搭 建 基 于 物 理 / 虚 拟 机 集 群
+丨 aas 层 环 境 与 配 置
+用 powerDesigner 进 行 laas 服 务 器 集 群 建 模
+/ 咼 性 能 服 务 器
+/ 高 速 通 讯 网 络
+/ 大 规 模 的 存 储 设 备
+/ 虚 拟 化 技 术
+/ 动 态 分 配 技 术
+囗 按 需 提 供
+/ 安 全 、 可 靠 、 按 需 的 计 算 资 源 ： 用 于 开 发 、 测 试 、 部 署 云 服 务 的 计 算 资 源
+· lntel i5 3.2GHz （ 3 ． 2 * 2 ^ 10 * 2 ^ 10 次 运 算 ）
+Memory 4G
+100G Storage
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY

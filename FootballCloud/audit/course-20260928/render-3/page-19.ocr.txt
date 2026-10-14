@@ -1,0 +1,35 @@
+云 计 算 和 网 格 计 算 环 境
+Cloud- & Grid-Computing Environment
+。 管 理 / 维 护 / 移 动 即 服 务
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+Management/Maintanence/MobiIity As a Service (MaaS ）
+数 据 即 服 务 Data As A service (Daas ）
+0
+0 区 块 链 即 服 务 Blockchain As A Service (BaaS ）
+到 软 件 即 月 务 Software As a Service (SaaS ）
+平 台 即 服 务 Platform As A Service (PaaS ）
+基 础 设 施 及 服 务 lnfrastructure As A Service (laaS ）
+主 机 Mainframe
+超 级 计 算 机
+Super
+Computer
+PC / Linux
+集 群 并 行 计 算
+CIuster
+ParaIIeI
+lnternet
+分 布 式 计 算
+Distributed
+Computing
+拟 组 织 VirtuaI Or
+网 格 计 算
+Grid
+Computing
+Data Exp10de
+云 计 算
+CIoud
+Computing

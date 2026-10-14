@@ -1,0 +1,15 @@
+教 学 目 标
+l-earrmng C)DJeCtl\/eS
+． 服 务 计 算 工 程 技 术 体 系 架 构 和 基 础 设 施
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+Techn010gicaI Architecture and lnfrastructure Of Services-Computing Engineering
+． web 服 务 互 操 作 与 集 成
+lnteroperability and lntegration of We b Service
+． SOA 基 本 概 念 和 术 语
+Basic Concepts and Terms of S OA
+． SOA 系 统 分 析 和 设 计
+AnaIysis and Design of SOA System

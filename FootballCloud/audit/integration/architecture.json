@@ -1,0 +1,121 @@
+{
+  "checkedAt": "2026-09-25T09:54:31Z",
+  "result": "PASS",
+  "scope": "Current source tree and Maven POMs; static dependency audit, not runtime classpath instrumentation",
+  "checks": [
+    {
+      "id": "ARCH-01-PORTAL-BOUNDARY",
+      "result": "PASS",
+      "claim": "Portal source has no JPA, EntityManager, Repository, DAO, or persistence-module dependency",
+      "sourceFilesChecked": 3,
+      "scanRoot": "football-portal/src/main/java/cloud/football/portal",
+      "forbiddenPatterns": ["javax.persistence", "jakarta.persistence", "EntityManager", "Repository", "Dao", "DAO"],
+      "sourceMatches": 0,
+      "moduleDependencies": ["football-contracts"],
+      "evidencePaths": [
+        "football-portal/pom.xml",
+        "football-portal/src/main/java/cloud/football/portal/ApiServlet.java",
+        "football-portal/src/main/java/cloud/football/portal/CloudServiceFactory.java",
+        "football-portal/src/main/java/cloud/football/portal/SecurityHeadersFilter.java"
+      ],
+      "positiveBoundary": "CloudServiceFactory obtains FootballRemote through JNDI; ApiServlet delegates API requests through that remote interface"
+    },
+    {
+      "id": "ARCH-01-DOMAIN-BOUNDARY",
+      "result": "PASS",
+      "claim": "Domain source has no Servlet API dependency",
+      "sourceFilesChecked": 4,
+      "scanRoot": "football-domain/src/main/java/cloud/football/domain",
+      "forbiddenPatterns": ["javax.servlet", "jakarta.servlet", "HttpServlet", "ServletRequest", "ServletResponse"],
+      "sourceMatches": 0,
+      "moduleDependencies": [],
+      "evidencePaths": [
+        "football-domain/pom.xml",
+        "football-domain/src/main/java/cloud/football/domain/DomainException.java",
+        "football-domain/src/main/java/cloud/football/domain/real/StandingsCalculator.java",
+        "football-domain/src/main/java/cloud/football/domain/simulation/TransferRules.java",
+        "football-domain/src/main/java/cloud/football/domain/identity/Passwords.java"
+      ]
+    },
+    {
+      "id": "ARCH-02-REAL-ISOLATION",
+      "result": "PASS",
+      "claim": "REAL service, ingestion, and persistence sources have no GAME or SIMULATION package references",
+      "sourceFilesChecked": 9,
+      "scanRoots": [
+        "football-services/src/main/java/cloud/football/service/real",
+        "football-ingestion/src/main/java/cloud/football/ingestion/real",
+        "football-persistence/src/main/java/cloud/football/persistence/real"
+      ],
+      "forbiddenPatterns": [
+        "cloud.football.service.game",
+        "cloud.football.service.simulation",
+        "cloud.football.persistence.game",
+        "cloud.football.persistence.simulation",
+        "cloud.football.ingestion.game",
+        "cloud.football.domain.simulation",
+        "GameServiceBean",
+        "ScenarioServiceBean"
+      ],
+      "sourceMatches": 0,
+      "evidencePaths": [
+        "football-services/src/main/java/cloud/football/service/real/RealServiceBean.java",
+        "football-services/src/main/java/cloud/football/service/real/RealImportService.java",
+        "football-ingestion/src/main/java/cloud/football/ingestion/real/RealPlCsvAdapter.java",
+        "football-ingestion/src/main/java/cloud/football/ingestion/real/RealIds.java",
+        "football-persistence/src/main/java/cloud/football/persistence/real/RealRepository.java"
+      ]
+    },
+    {
+      "id": "ARCH-02-NO-CYCLES",
+      "result": "PASS",
+      "mavenModuleGraph": {
+        "source": "pom.xml plus the eight module pom.xml files",
+        "nodes": 8,
+        "edges": 14,
+        "acyclic": true,
+        "dependencies": {
+          "football-contracts": [],
+          "football-domain": [],
+          "football-ingestion": ["football-domain"],
+          "football-persistence": ["football-domain"],
+          "football-services": ["football-contracts", "football-domain", "football-ingestion", "football-persistence"],
+          "football-portal": ["football-contracts"],
+          "football-paas": ["football-services", "football-contracts", "football-domain", "football-ingestion", "football-persistence"],
+          "football-integration-tests": ["football-contracts", "football-domain"]
+        },
+        "topologicalOrder": ["football-contracts", "football-domain", "football-ingestion", "football-persistence", "football-services", "football-portal", "football-paas", "football-integration-tests"]
+      },
+      "servicePackageGraph": {
+        "source": "Java files in service domain subpackages under football-services/src/main/java/cloud/football/service; root FootballFacade is the composition layer and excluded; references to cloud.football.service.<package>",
+        "nodes": 8,
+        "edges": 20,
+        "acyclic": true,
+        "dependencies": {
+          "support": [],
+          "catalog": ["support"],
+          "game": ["catalog", "support"],
+          "identity": ["support"],
+          "real": ["support"],
+          "provenance": ["catalog", "game", "real", "support"],
+          "simulation": ["catalog", "game", "identity", "provenance", "support"],
+          "personal": ["catalog", "game", "identity", "provenance", "simulation", "support"]
+        },
+        "topologicalOrder": ["support", "catalog", "game", "identity", "real", "provenance", "simulation", "personal"],
+        "edgeEvidencePaths": [
+          "football-services/src/main/java/cloud/football/service/game/GameServiceBean.java",
+          "football-services/src/main/java/cloud/football/service/provenance/ImportWorker.java",
+          "football-services/src/main/java/cloud/football/service/simulation/ScenarioServiceBean.java",
+          "football-services/src/main/java/cloud/football/service/personal/PersonalServiceBean.java"
+        ]
+      }
+    }
+  ],
+  "reproduction": [
+    "rg -n 'javax\\.persistence|jakarta\\.persistence|EntityManager|Repository|\\bDao\\b|\\bDAO\\b' football-portal/src/main football-portal/pom.xml",
+    "rg -n 'javax\\.servlet|jakarta\\.servlet|HttpServlet|ServletRequest|ServletResponse' football-domain/src/main football-domain/pom.xml",
+    "rg -n 'cloud\\.football\\.(service\\.game|service\\.simulation|persistence\\.game|persistence\\.simulation|ingestion\\.game|domain\\.simulation)|\\bGameServiceBean\\b|\\bScenarioServiceBean\\b' football-services/src/main/java/cloud/football/service/real football-ingestion/src/main/java/cloud/football/ingestion/real football-persistence/src/main/java/cloud/football/persistence/real",
+    "Parse pom.xml and each module pom.xml cloud.football dependency, then depth-first cycle check",
+    "Parse all cloud.football.service.<package> source references and depth-first cycle check"
+  ]
+}

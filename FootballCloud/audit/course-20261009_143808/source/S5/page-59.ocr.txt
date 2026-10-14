@@ -1,0 +1,25 @@
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+0
+SOA 交 互 模 式
+SOA lnteraction Pattern
+Serviee
+Description
+PubIish
+(WSDL)
+Service
+Producer
+Registry
+Serviee
+lnteract
+(SOAP)
+MESSAGE
+Discovery
+(UDDIJ
+Service
+Consumer
+Description
+XML

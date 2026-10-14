@@ -1,0 +1,38 @@
+{
+  "players": [
+    {
+      "href": "https://www.safc.com/teams/under-21s/jensonjones",
+      "images": [
+        {
+          "alt": "Jenson Jones",
+          "src": "https://images.gc.safcservices.com/fit-in/2400x1350/d4737940-139f-11ef-8344-41733fe1512b.webp",
+          "srcset": "https://images.gc.safcservices.com/fit-in/2400x1350/d4737940-139f-11ef-8344-41733fe1512b.webp"
+        }
+      ],
+      "text": "48\nJenson Jones\nFULL BACK"
+    },
+    {
+      "href": "https://www.safc.com/teams/under-21s/jaydonjones",
+      "images": [
+        {
+          "alt": "Jaydon Jones",
+          "src": "https://images.gc.safcservices.com/fit-in/2400x1350/d4737940-139f-11ef-8344-41733fe1512b.webp",
+          "srcset": "https://images.gc.safcservices.com/fit-in/2400x1350/d4737940-139f-11ef-8344-41733fe1512b.webp"
+        }
+      ],
+      "text": "52\nJaydon Jones\nCENTRAL MIDFIELDER"
+    },
+    {
+      "href": "https://www.safc.com/teams/under-21s/finngeragusian",
+      "images": [
+        {
+          "alt": "Finn Geragusian",
+          "src": "https://images.gc.safcservices.com/fit-in/2400x1350/d4737940-139f-11ef-8344-41733fe1512b.webp",
+          "srcset": "https://images.gc.safcservices.com/fit-in/2400x1350/d4737940-139f-11ef-8344-41733fe1512b.webp"
+        }
+      ],
+      "text": "Finn\nGeragusian\nSTRIKER"
+    }
+  ],
+  "url": "https://www.safc.com/teams/under-21s"
+}

@@ -1,0 +1,18 @@
+软 件 设 计 的 多 维 建 模
+了 、 少 彳 上 计 算 机 字 院
+、 COLLEGE OF COMPUTER SCIENCE
+学 BEIJING UNIVERSITY OF TECHNOLOGY
+Multi-DimensionaI Modeling tO r Sottware Design Engineering
+0 软 件 体 系 架 构 建 模 （ ModeIing for S oftwa re Architecture ）
+/ 设 计 可 以 追 溯 到 对 特 定 领 域 模 型 、 计 算 环 境 、 性 能 标 准 和 数 据 / 信 息 实 体 等 的 理 解 。
+/ A design ca n be traced tO understanding Of domain-specific model, computing environment,
+performance criteria and data/information entity etc.
+0 作 为 构 建 软 件 体 系 结 构 的 技 术 基 础 ， 本 单 元 将 介 绍 设 计 技 术 ：
+As the foundations Of techniques fO r architecting software architecture' this unit will
+cove r the design techniques ：
+》 绩 效 参 考 架 构 performance Reference Architecture
+》 ）也《 务 ： 参 考 构 Business Reference Architecture
+》 技 术 参 考 架 构 Technical Reference Architecture
+》 组 件 参 考 架 构 Component Reference Architecture
+》 娄攵 扌 居： 参 考 构 Data/Information Reference Architecture
+》 软 件 体 系 架 构 的 表 小 技 术 Representation Techniques Of Software Architecture

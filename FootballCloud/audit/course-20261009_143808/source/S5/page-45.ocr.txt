@@ -1,0 +1,37 @@
+。 服 务 描 述 栈
+合 约 描 述
+A reement Descri tion
+端 点 描 述
+End Point Descri tion
+服 务 实 现 定 义
+Service 《 m lementation Definition
+服 务 接 口 定 义
+Service lnterface Definition
+服 务 描 述 栈 和 服 务 共 享 机 制
+的 服 务 注 册 、 发 布 与 实 现
+u00 WS 《 《
+WSDW
+WSDL
+服 务 请 求 / 提 供
+者 （ 用 户 ）
+UDDI
+SOAP 请 求
+UDDI
+SOAP 响 应
+lnternet
+简 单 、 标 准
+)(ML 消 息
+（ 格 式 + 内 容 ）
+CS
+专
+UDD 《 注 册 节 点
+HTTP 服
+UDD | 注 册 服 务 （ 器 ）
+服 务 目 录
+飞 彳 计 算 机 学 院
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+SOAP 服 务 （
+路 由 ） 器
+（ 根 据 旧 M 的 资 料 修 改 ）
+创 建 、 视 图 、 修 改 和 删 除 注 册 条 目

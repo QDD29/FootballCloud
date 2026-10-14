@@ -1,0 +1,25 @@
+AI 辅 助 编 程 环 境 接 入 模 式
+。 vs code/ 旧 E 开 发 环 境 令 A | 能 力 接 入 层 令 大 模 型 服 务
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+A 《 编 程 智 能 体
+· Cod ex 、 Claude Code
+· IDE 插 件 或 客 户 端 接 入
+· 支 持 代 码 理 解 、 生 成 与 修 改
+模 型 通 常 运 行 于 云 端
+到 实 验 运 行 环 境 ·
+· JDK8
+AP 《 调 用 模 式
+· Continue 等 开 发 插 件
+连 接 DeepSeek 、 千 问 等 API
+· 支 持 多 模 型 灵 活 切 换
+· 按 需 调 用 模 型 服 务
+模 型 部 署 模 式
+· O 怡 ma 本 地 模 型 运 行
+· 个 人 电 脑 或 服 务 器 部 署
+· 支 持 局 域 网 共 享 服 务
+· 数 据 可 控 、 适 合 私 有 环 境
+、 Tomcat 9 24 和 原 Cloud 工 程 负 责 实 际 编 译 与 部 署 。

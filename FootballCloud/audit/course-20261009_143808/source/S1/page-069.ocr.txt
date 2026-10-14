@@ -1,0 +1,38 @@
+用 PowerDesigner 进 行 laas 服 务 器 集 群 建 模
+2 绘 制 | aaS 服 务 器 集 群 图 ， 示 例 图 ：
+． PowerDesigner [EAM 总 体 继 laaS 务 器 1 - D № 砌 ectFile cloudCornputer 、 powe 虍 画 gner\ 向 云 虧 务 二 [ 魚 决 方 桌 隸 体 圣 0 勾 图 、 ea
+File Edit View Model Symbol Report Repository Tools Window Help
+CS
+专
+服 务 器 一 N 防 病
+飞 彳 计 算 机 学 院
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+七 彐 00 以 彗
+FiIter.
+詞 Workspace
+彐 0 面 向 云 牖 务 工 程 解 方 椠
+0 g m 1
+是 翁 茫 构
+， 習 亓 云 身 工 应
+Archltecture ^ 唣 a 、
+0 囗 ] 宀 S 务 群 ． N
+． 囗 Ne 地 故
+Wndows7
+CLJ 云 计 + 台 层
+0 囗 企 云 务 层
+囗 护 工 作 人 员
+． ． 囗 卫 生 E 菅 皆 局
+囗 基 T 云 的 硬 基 醋 0
+《 0 Su 江 A ℃ as
+囗 身 接 囗 开 就 人 员
+囗 瑋 化 术 层
+囗 防 火 墙
+的 0 Network N00a5
+的 0 Targat M0005
+过 LDC 已 1 》 Repository
+Ready
+laaS 服 务 器 1 智 医 厅 云 务 工 程 西 贈 场 到 图
+墙 安 全 机 制
+la 务
+3 0 之

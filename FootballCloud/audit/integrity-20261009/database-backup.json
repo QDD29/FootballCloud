@@ -1,0 +1,10 @@
+{
+  "created": "2026-10-09T09:50:07.164683",
+  "database": "football_cloud_dev_20260925",
+  "dump": "D:\\云服务工程项目\\FootballCloud\\.runtime\\backups\\20261009-integrity-db-095005\\football_cloud_dev_20260925.sql",
+  "bytes": 74725109,
+  "sha256": "7b01ea85d0a81e223e565fec3effad4857d5d89e87c8a321af3820bf17765324",
+  "engineCheck": "TABLE_NAME\tENGINE\ncatalog_entry\tInnoDB\ncatalog_membership\tInnoDB\ncatalog_source\tInnoDB\ngame_attribute_definition\tInnoDB\ngame_attribute_value\tInnoDB\ngame_player\tInnoDB\ngame_player_snapshot\tInnoDB\ngame_roster_snapshot\tInnoDB\ngame_snapshot\tInnoDB\ngame_team\tInnoDB\ngame_team_snapshot\tInnoDB\nmeta_active_release\tInnoDB\nmeta_artifact\tInnoDB\nmeta_import_batch\tInnoDB\nmeta_release\tInnoDB\nmeta_release_receipt\tInnoDB\nmeta_validation_issue\tInnoDB\nplayer_identity_match\tInnoDB\nreal_match\tInnoDB\nreal_player_match\tInnoDB\nreal_player_season\tInnoDB\nreal_team_match\tInnoDB\nsim_club\tInnoDB\nsim_club_manager\tInnoDB\nsim_command_receipt\tInnoDB\nsim_event\tInnoDB\nsim_loan\tInnoDB\nsim_membership_history\tInnoDB\nsim_offer\tInnoDB\nsim_player\tInnoDB\nsim_registration\tInnoDB\nsim_scenario\tInnoDB\nsim_shortlist\tInnoDB\nsim_transfer\tInnoDB\nusr_account\tInnoDB\nusr_audit_event\tInnoDB\nusr_favorite\tInnoDB\nusr_lineup\tInnoDB\nusr_session\tInnoDB\nusr_workspace_member\tInnoDB\n",
+  "counts": "playerMatch\tmatches\n29747\t380\n",
+  "method": "mysqldump --single-transaction; all base tables InnoDB; no schema/data mutation"
+}

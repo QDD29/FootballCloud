@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-09",
+  "collector": "portraits_b",
+  "method": "Actual web.image_query public result observed before stop instruction; no browser/cua/camera/microphone use. Direct web.open of post returned403; direct post body observation is not claimed.",
+  "query": "Malcom Dacosta Gonzalez Ecuador 2026",
+  "page_url": "https://x.com/afcb_academy/status/2037179760527188000",
+  "source_title": "AFC Bournemouth Academy (@afcb_academy) on X",
+  "observed_results": [
+    {
+      "image_url": "https://pbs.twimg.com/media/HEWD02IWcAE9Wnt.jpg",
+      "heading": "Malcom Dacosta Gonzalez Joins Ecuador Senior Team Training",
+      "observed_description": "Malcom Dacosta Gonzalez wears Ecuador red/navy training kit on pitch; invited to train alongside senior Ecuador national team. Two coaches in background.",
+      "download_result": "ConnectionReset10054; no usable local file, no repeat after stop."
+    },
+    {
+      "image_url": "https://pbs.twimg.com/media/HEWD3qZXYAAaTE4.jpg",
+      "heading": "Malcom Dacosta Gonzalez Training Session",
+      "observed_description": "Malcom Dacosta Gonzalez in red/navy Ecuador training top on professional pitch, senior Ecuador national team invitation announced by AFC Bournemouth Academy.",
+      "local_original_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\portraits_b\\originals\\p678552-250e3c370a.jpg",
+      "sha256": "250e3c370accef1b8ce874e12cea3482390873ae56347b3433e95715fd52fc4a",
+      "size": [1200, 1200],
+      "actual_visual_review": "B individually opened original through view_image: single foreground red/navy Ecuador training shirt, whole cornrow braided hair and neck, broad top margin, clear half-side face approximately180x210px. Background figures excluded."
+    },
+    {
+      "image_url": "https://pbs.twimg.com/media/HEWD6dvbYAMVCUo.jpg",
+      "heading": "Malcom Dacosta Gonzalez Training Session",
+      "observed_description": "Malcom Dacosta Gonzalez on green pitch in red/navy Ecuador kit with coach behind and blue/white stadium seats. Senior national team training announced by Academy.",
+      "download_result": "Not requested; one adequate raw already obtained."
+    }
+  ],
+  "identity_bridge": "Existing imported PL678552 row names Malcom DaCosta, Bournemouth, DOB2008-04-17. Independent named El Universo report confirms full Malcom Dacosta Gonzalez, Bournemouth Ecuador midfielder, Alicante DOB2008-04-17 and distinguishes older brother Michael2005. New official Academy result names same full person, club and Ecuador senior training. No cross-source numerical ID inference.",
+  "limitation": "Search-result source/photo binding has been observed; saved direct official post DOM or an independently readable matching named caption remains pending. Candidate held and not substituted into approved manifest at collection time."
+}

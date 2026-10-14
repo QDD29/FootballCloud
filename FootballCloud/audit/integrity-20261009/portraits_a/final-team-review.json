@@ -1,0 +1,358 @@
+{
+  "reviewer": "portraits_a",
+  "date": "2026-10-09",
+  "scope": "Numeric team ID order first ten teams, all 22 pages; rendered final crop contact sheets, distinct from original photo source audits.",
+  "team_ids": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    11,
+    14,
+    17
+  ],
+  "teams": [
+    {
+      "team_id": 1,
+      "roster_count": 44,
+      "roster_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\1-roster.json",
+      "roster_sha256": "4f65d6d6560c2aa2cc5a9a6f77e50e2f372e63e7f73502f0c322c4048829ee3a",
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\1-1.jpg",
+          "sha256": "f7275ca8832ce3aef0fef07e27ace81a5f7adb4f705bdab1192f8e00db73546b",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "All single corresponding people; complete visible hair/head, ears, face and neck. Dark background studio photos retain full outline.",
+          "status": "visually_reviewed"
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\1-2.jpg",
+          "sha256": "56d8d97732b2c513facb7dff7cb7713d0eacead53f22193b543cacb37fd490f5",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "All portraits visible, no placeholder or clipped head/neck observed.",
+          "status": "visually_reviewed"
+        }
+      ]
+    },
+    {
+      "team_id": 2,
+      "roster_count": 39,
+      "roster_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\2-roster.json",
+      "roster_sha256": "3d65d67a59d988e00fe374b508a33dfad3b4d800f1856de9f49447fceb22f34e",
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\2-1.jpg",
+          "sha256": "0b60b568c210faa71dfb858cc3fd2961a5f44ed10ce72a01c731697ee61caf37",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "All full head and neck; Darko is corresponding single foreground portrait.",
+          "status": "visually_reviewed"
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\2-2.jpg",
+          "sha256": "cb37214cee43ea96545c636f7f2d19f130e5dc1040ec6272a7bf1ac6e55be872",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "Mateo action half-side portrait smaller native face but clear human complete head/neck. Other portraits complete.",
+          "status": "visually_reviewed"
+        }
+      ]
+    },
+    {
+      "team_id": 3,
+      "roster_count": 44,
+      "roster_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\3-roster.json",
+      "roster_sha256": "a006ca1550fc43879bdb76d7cb046bb02504fa37ce1ca916e183dca467c62585",
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\3-1.jpg",
+          "sha256": "3d62877c67f7736b2039f736b830e37263df7027d6505a01ae08cd9eb914998d",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full refreshed page, 2026-10-09; prior original PNG and crop rect independently compared.",
+          "finding": "A actual view_image refreshed final 3-1.jpg after parent updated Jaden Dixon rect to [425,0,650,680]. Left and right afro outline now included, complete visible head/chin/neck, no adjacent person. Other 23 portraits remain unchanged and complete.",
+          "status": "visually_reviewed"
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\3-2.jpg",
+          "sha256": "d14d206d804b434297cdd47719305f02e2c15cdaa0a48c48af1c74f0cd0f22e8",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "All portraits complete, Josh action portrait complete with safe background.",
+          "status": "visually_reviewed"
+        }
+      ]
+    },
+    {
+      "team_id": 4,
+      "roster_count": 41,
+      "roster_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\4-roster.json",
+      "roster_sha256": "c2f2269b043c46daf6d7484901644a5a836d420d802805caef53b2faf86f07b8",
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\4-1.jpg",
+          "sha256": "495000955913d3e9a545bb524963e6b6a632ce7441dc09e5e1c0e333924c3afe",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "All complete. Adam Harrison training photo less sharp than studio images but face and whole head visible.",
+          "status": "visually_reviewed"
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\4-2.jpg",
+          "sha256": "5b80285ed419d065bd6ac8183d7c69b313a110b361cb9d1cd34bc79a36c61961",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "Sam Alabi dark room photo exposes whole head and neck; no adjacent face in crop. Other portraits complete.",
+          "status": "visually_reviewed"
+        }
+      ]
+    },
+    {
+      "team_id": 6,
+      "roster_count": 50,
+      "roster_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\6-roster.json",
+      "roster_sha256": "afe4dead63dd912b87fdcfb678cf5bb2097aeac8f09f9fe27ecf15b745a5e375",
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\6-1.jpg",
+          "sha256": "d552518b5de23ebb7d50af72c47ff9adacb9badcf26b8f8d4df92d67db2f3ccf",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "Callum, Rowswell and Souza standardized named portraits complete; all other head/neck visible.",
+          "status": "visually_reviewed"
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\6-2.jpg",
+          "sha256": "9e542d6368f12a79cd9ddc21451cd52b52c51c0331459422e0ed67a0c4ad07b4",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "Tye Hall action side-view has smaller soft native face but whole hair/head/chin/neck; other portraits complete.",
+          "status": "visually_reviewed"
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\6-3.jpg",
+          "sha256": "99365d1b0cf212a2f39c3a4e46ee125b18aef2ee488fc146b3d1adfa077846e8",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "Both Yusuf and Yves full head/neck with top margin visible.",
+          "status": "visually_reviewed"
+        }
+      ]
+    },
+    {
+      "team_id": 7,
+      "roster_count": 52,
+      "roster_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\7-roster.json",
+      "roster_sha256": "9e8f89e56e4311f3742b79de9111518fbe02f40f947def8c3d4914f94d4a1d2c",
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\7-1.jpg",
+          "sha256": "b44d1391b85b073fa7f562855afaf7ce3f6705e0baa35dbf5611760434ac004b",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "Bradley official standard replacement clear and complete. Alysson/George and other portraits complete.",
+          "status": "visually_reviewed"
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\7-2.jpg",
+          "sha256": "18f9a2b355a2d847417d3962247d4a6b665d9c78866100190abb276698c4dbed",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "Kadan, Ben/Rhys/Leon/TJ and Sam full hair/head/neck; Ronnie lower native detail but full head/neck.",
+          "status": "visually_reviewed"
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\7-3.jpg",
+          "sha256": "654401a0d5235ecc803ab9fe5cf7304b3263ef77ab1102ac7eff98393df29b09",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "All four full head/neck. Yasin native match background includes distant spectators above main player, no adjacent foreground face; main player clearly distinct.",
+          "status": "visually_reviewed"
+        }
+      ]
+    },
+    {
+      "team_id": 8,
+      "roster_count": 45,
+      "roster_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\8-roster.json",
+      "roster_sha256": "245a1f03c552ea5929d19bc215ec0195b099a4d13dfac306e193e9a88933d9b7",
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\8-1.jpg",
+          "sha256": "b442fb7c3d5228d2f89e8709bd7dbd8feca5ac80c80565c333d0d5bf5232f15e",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "All studio/source portraits complete; no wrong adjacent person or placeholder observed.",
+          "status": "visually_reviewed"
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\8-2.jpg",
+          "sha256": "5391be750af139f4b553d9341bf7025aab5500f2900ebb739d114e0495f442b1",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "All complete hair/head/neck, including full long hairstyles and new academy portraits.",
+          "status": "visually_reviewed"
+        }
+      ]
+    },
+    {
+      "team_id": 11,
+      "roster_count": 38,
+      "roster_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\11-roster.json",
+      "roster_sha256": "54944741f319030c0a669582df87d5de30d3812e5612b3078a2236809747f7b0",
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\11-1.jpg",
+          "sha256": "4773d97bcb38d924e8faf68ad0f57a86547d00c5de89cae891ff5b82fe5f049c",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "Ebere, Bates and latest Sherif full head/neck complete and clearly visible. Malik named source also complete.",
+          "status": "visually_reviewed"
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\11-2.jpg",
+          "sha256": "63267e724cf689caa2b95920f097b88b96df732fe001f4e10191e86c79255a02",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "All full head/neck visible; Roman smaller action head but complete.",
+          "status": "visually_reviewed"
+        }
+      ]
+    },
+    {
+      "team_id": 14,
+      "roster_count": 47,
+      "roster_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\14-roster.json",
+      "roster_sha256": "031f883993f3495966ac596dbed8c328df3f384268d1dcb4bf620be995ebb4c3",
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\14-1.jpg",
+          "sha256": "b5c045269c521aa652297081de3ebd53080275e9d864d0eb9a1e8ddf64e7379a",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "All complete; action photographs full head/neck and no neighboring face.",
+          "status": "visually_reviewed"
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\14-2.jpg",
+          "sha256": "df1c2f747041b62ecc08b8c9cb82537fe080e6233fff69350e08e3439baea803",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "Laffey replacement full hair top and neck, Danns dynamic hair complete, Figueroa full head/neck. All other portraits visible.",
+          "status": "visually_reviewed"
+        }
+      ]
+    },
+    {
+      "team_id": 17,
+      "roster_count": 47,
+      "roster_path": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\17-roster.json",
+      "roster_sha256": "fcdc555e171457054b57b9d033486a445725608d1c048bc60dca29912243dc1a",
+      "pages": [
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\17-1.jpg",
+          "sha256": "43bb63e9d97a834921e416f77c9c95314475762b0ad9094c5f54c5b2598ef969",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "Forest academy dynamic portraits full head/neck, including Jimmy and Lamin; all other portraits visible.",
+          "status": "visually_reviewed"
+        },
+        {
+          "file": "D:\\云服务工程项目\\FootballCloud\\audit\\integrity-20261009\\verification-final-release\\teams\\17-2.jpg",
+          "sha256": "d5d4dd4c4cc55487380ed2937c1de619ba0994a75b5f637e0794a26da7e3e8f1",
+          "size": [
+            1200,
+            1020
+          ],
+          "visual_method": "A actual view_image full page, 2026-10-09",
+          "finding": "Zyan dynamic official portrait complete afro edge and neck; all portraits visible.",
+          "status": "visually_reviewed"
+        }
+      ]
+    }
+  ],
+  "page_count": 22,
+  "roster_entries": 447,
+  "nonblocking_quality_observations": [
+    "Adam Harrison, Ronnie Hollingshead, Tye Hall and Mateo action photos have lower detail than studio headshots, but corresponding full head/chin/neck remain visible.",
+    "Yasin Ozcan photo contains distant stadium spectators in background above main player; no nearby foreground face overlaps his head."
+  ],
+  "result": "visually_reviewed_no_blocking_findings",
+  "blocking_findings": [],
+  "resolved_findings": [
+    {
+      "id": "REAL:PL:PLAYER:499731",
+      "name": "Jaden Dixon",
+      "page": "3-1.jpg",
+      "finding": "Existing rect [592,21,640,715] clips left afro outline; original independently viewed. Suggested approximate [425,0,650,760] requires parent crop implementation and refreshed page visual check.",
+      "resolution": "Parent rect [425,0,650,680], final page regenerated and A independently viewed full page, left afro outline restored; resolved."
+    }
+  ]
+}

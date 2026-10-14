@@ -1,0 +1,66 @@
+{
+  "observed_at": "2026-10-09T17:39:39.065764+08:00",
+  "boundary": "installed container artifacts; not live API usage",
+  "artifacts": [
+    {
+      "path": "C:\\Users\\19148\\Desktop\\云服务器\\runtime\\apache-tomcat-9.0.24\\lib\\servlet-api.jar",
+      "fields": {
+        "Bundle-Version": "9.0.24",
+        "Implementation-Title": "javax.servlet",
+        "Implementation-Version": "4.0.FR",
+        "Specification-Title": "Java API for Servlets",
+        "Specification-Version": "4.0"
+      }
+    },
+    {
+      "path": "C:\\Users\\19148\\Desktop\\云服务器\\runtime\\apache-tomcat-9.0.24\\lib\\jsp-api.jar",
+      "fields": {
+        "Bundle-Version": "9.0.24",
+        "Implementation-Title": "javax.servlet.jsp",
+        "Implementation-Version": "2.3.FR",
+        "Specification-Title": "Java API for JavaServer Pages",
+        "Specification-Version": "2.3"
+      }
+    },
+    {
+      "path": "C:\\Users\\19148\\Desktop\\云服务器\\runtime\\wildfly-10.0.0.Final\\modules\\system\\layers\\base\\javax\\persistence\\api\\main\\hibernate-jpa-2.1-api-1.0.0.Final.jar",
+      "fields": {
+        "Implementation-Title": "Java Persistence API",
+        "Implementation-Version": "1.0.0.Final",
+        "Bundle-Version": "1.0.0.Final",
+        "Specification-Title": "Java Persistence API, Version 2.1",
+        "Specification-Version": "2.1"
+      }
+    },
+    {
+      "path": "C:\\Users\\19148\\Desktop\\云服务器\\runtime\\wildfly-10.0.0.Final\\modules\\system\\layers\\base\\javax\\transaction\\api\\main\\jboss-transaction-api_1.2_spec-1.0.0.Final.jar",
+      "fields": {
+        "Implementation-Title": "Java Transaction API",
+        "Specification-Title": "JSR 907: Java Transaction API (JTA)",
+        "Implementation-Version": "1.0.0.Final",
+        "Bundle-Version": "1.0.0.Final",
+        "Specification-Version": "1.2"
+      }
+    },
+    {
+      "path": "C:\\Users\\19148\\Desktop\\云服务器\\runtime\\wildfly-10.0.0.Final\\modules\\system\\layers\\base\\javax\\ejb\\api\\main\\jboss-ejb-api_3.2_spec-1.0.0.Final.jar",
+      "fields": {
+        "Implementation-Title": "Enterprise JavaBeans(TM) 3.2 API",
+        "Specification-Title": "Enterprise JavaBeans(TM) 3.2 API",
+        "Implementation-Version": "1.0.0.Final",
+        "Bundle-Version": "1.0.0.Final",
+        "Specification-Version": "3.2"
+      }
+    },
+    {
+      "path": "C:\\Users\\19148\\Desktop\\云服务器\\runtime\\wildfly-10.0.0.Final\\modules\\system\\layers\\base\\javax\\servlet\\api\\main\\jboss-servlet-api_3.1_spec-1.0.0.Final.jar",
+      "fields": {
+        "Implementation-Title": "Java Servlet 3.1 API",
+        "Specification-Title": "JSR 315: Java(TM) Servlet 3.0 Specification",
+        "Implementation-Version": "1.0.0.Final",
+        "Bundle-Version": "1.0.0.Final",
+        "Specification-Version": "3.0"
+      }
+    }
+  ]
+}

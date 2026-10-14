@@ -1,0 +1,78 @@
+软 件 开 发 知 识 和 技 能
+丸 1 彳 上 /
+。 高 级 语 言 程 序 设 计
+人 ， 其 中 ：
+Java 人 ， C 人 ， C++ 人 ， Python 人
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+BEIJING UNIVERSITY OF NCHNOIÆ•GY
+》 熟 悉 / 用 过 的 浏 览 器 端 开 发
+到 面 向 对 象 程 序 设 计 （ c + + ）
+。 软 件 设 计 与 体 系 结 构
+。 web 中 间 件 技 术
+人
+人
+人
+》 熟 悉 / 用 过 的 软 件 开 发 环 境 与 工 具
+0
+0
+0
+0
+0
+0
+0
+0
+HTML/XHTML/HTML5
+CSS/CSS3/ Bootstra p
+XML/JSON
+JavaScript/ jQuery/E4X
+HTML/XML DOM
+AJAX
+DHTML
+Java Applet
+0 PowerBuiIder ， 人
+0 Visual Studi0 人
+。 其 他
+》 熟 悉 / 用 过 的 中 间 件
+0 TomCat
+的 WiIdFIy/JBOSS 人
+》 熟 悉 / 用 过 的 数 据 库
+JDK
+0
+MyEclipse
+人
+WebLogic
+的
+MySQL
+到
+。 其 他
+人
+人
+丿
+0 SQL Server
+到 ORACLE
+丿
+》 熟 悉 / 用 过 的 服 务 器 端 开 发
+ASP/VBScri pt
+0
+Java ServIet/Bean
+0
+PHP
+0
+0 SQL
+ADO
+0
+人
+人
+人
+人
+人
+人
+人
+人
+人
+人
+人
+人
+人

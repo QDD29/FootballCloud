@@ -1,0 +1,23 @@
+课 程 内 容 概 要
+丸 1 彳 上 /
+· 云 服 务 工 程 （ 面 向 服 务 设 计 模 式 ）
+本 课 程 涵 盖 在 云 计 算 平 台 进 行 服 务 计 算 软 件 开 发 所 必 须 具 备 的 知 识 和 技 能
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+/ 云 服 务 工 程 基 本 概 念
+/ 面 向 服 务 (SOA) 设 计 模 式 与 方 法 ，
+/ 云 服 务 工 程 开 发 编 程 语 言 基 础 (Java/C# ）
+/ 云 服 务 工 程 开 发 基 础 的 规 范 与 标 准 (specification ）
+/ 云 服 务 工 程 设 计 概 念 （ 针 对 多 租 户 、 共 享 、 可 管 理 、 可 扩 展 、 安 全 、 统 一 身 份 认 证 与 授 权 、 共
+享 数 据 资 源 、 一 等 问 题 ） ，
+/ 云 服 务 工 程 的 实 现 技 术 方 法 ，
+/ 以 及 进 行 云 服 务 系 统 完 整 的 生 命 周 期 的 开 发 。
+· 重 点 介 绍 SaaS 、 PaaS 、 laaS 服 务 相 关 概 念 ， SaaS/PaaS 结 构 设 计 方 法 和 策 略 ， 以 及 服
+务 契 约 (Contract) 、 服 务 端 点 (Endpoint) 、 服 务 绑 定 (Bindin ） 、 服 务 托 管 (Hosting) 、 服
+务 交 易 (Transaction) 等 相 关 技 术 。 从 工 程 实 施 的 角 度 指 导 ， 何 基 于 J2EE/MyEchpse,
+C#/Visual Studio 平 台 + llS/TOMCAT/JBOSS/Weblogic + MySQL /SQLServer 来 配 置
+和 搭 建 云 服 务 工 程 的 开 发 环 境 和 平 台 ， 进 行 SaaS 、 PaaS 服 务 组 件 的 设 计 、 开 发 、 编 码 、
+编 译 、 配 置 、 部 署 的 实 现 。

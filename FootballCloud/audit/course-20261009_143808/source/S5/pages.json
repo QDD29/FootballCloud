@@ -1,0 +1,457 @@
+[
+  {
+    "page": 1,
+    "text": " 请签到！\n\n\np桌面电脑选择进入操作系统sys3\np到教室的同学，请到前面签到。\np请各组按分组集中入座，便于实验课时组员之间的讨论。",
+    "characters": 68
+  },
+  {
+    "page": 2,
+    "text": "                                   第一章\n                 云服务工程概述与基础\n      Cloud Service Engineering: Fundamentals\n\n                                 林绍福\n                            2026年9月17日\n\n\n\n\n\nSchool of Software Engineering (BJUT-SSE)               云服务工程（Cloud Service Engineering）",
+    "characters": 283
+  },
+  {
+    "page": 3,
+    "text": "  互动交流\n\n\nØ上次课讲了什么？课后做了什么？           Ø课后怎么形成分组的？\nn请各组(副)组长分别简介组队和选题情况         n 请各组(副)组长报告本次课考勤情况\n  第1组：     第2组：     第3组：      第4组：     第5组(表5+6)第6组：\n  蒋含瑞       张童竣       霍泓予      吴雨泽     ：韩昊然       王丽娜\n  宋佳琳      李袁隆煜       闫贺翔      弓泽冉      王常奎       陈睿\n  张励涛       芦宇轩       韦祥毅       田鹏      赵达济       周璐\n  丁梓涵       刘赫石       杨皓宇      胡梦飞       沈博       刘睿涵\n  阎思宇       王子彤       白恩驰      钱雨童      陈逸峰       魏汝青\n  龚德庆       赵宇晨       杨羲和      王子晞      郭泽同       刘星语\n  邓本然       李翰霖       胡伯忞      许世达      赵墨涵       李卓霖\n  王润石       李佳骏       李子墨      孙凌云      杨喻凯       高子欣\n  赵俊博                 马睿泽      王朝阳      王思博       王琪\n  袁泽熙                 文浩人      张洪午       王赫       马茹玥\n                      吴方雨               边聿恒\n\n          Ø 课后继续调整优化分组，进一步讨论选题",
+    "characters": 764
+  },
+  {
+    "page": 4,
+    "text": "n主题：课程概要与安排\n•课程核心价值\n  ü 新一代信息技术的软件工程理论与方法，领域数字化服务生态环境\n•课程核心内容\n  ü 一种云服务环境（领域数字生态环境）服务理论与模式（ E-Organization、 E-BusinessLine 、 E-\n    Product/Service/Resource ）\n  ü 领域云服务系统应用场景与功能模型（应用场景架构图、用例图）\n  ü 领域云服务环境体系结构及设计（IaaS、PaaS、SaaS）\n  ü 领域云服务环境的工程实施（IaaS、PaaS、SaaS）\n•教学设计和规划\n  ü 软件、云计算的基本概念，AI编程的基本概念，软件和云服务的应用案例，软件和IT服务系统的重要性\n•课程内容概览\n  ü 课程简介，课程定位和目标，课程知识点，课程内容安排（8章），实验和案例研究，考核与成绩评定\n•课程单元内容组织\n  • 课程进度安排（15+1周，讲授10+实验5+大作业考查）\n  • 团队分组：5个Team，每个10-11人",
+    "characters": 447
+  },
+  {
+    "page": 5,
+    "text": "  云服务工程\n  Cloud Service Engineering\n\nn面向新一代信息技术的软件工程理论与方法，即使用云计算的基础设施：\n  Ø高性能的服务器设备、\n  Ø高速通讯网络、\n  Ø大规模的存储设备、\n  Ø和各种计算传感设备\n       作为技术基础，构建针对具体领域（包括教育、医疗、企业、政府、...）云服\n务环境，适应于互联网+（Internet of Services）的行动计划纲领，推动教育、医疗\n、企业、政府、......迈向\n  ØE-教育、\n  ØE-医疗、\n  ØE-企业、\n  ØE-政府、.......",
+    "characters": 273
+  },
+  {
+    "page": 6,
+    "text": "  领域云服务环境\n\n\n\nn 领域云服务环境（教育、医疗、企业、政府、….）： 是一种基于信息技术能\n  力、信息技术资源、知识能力、知识管理、大数据资源（领域数据库）为基础\n  ，所创建的一种具有\n  Ø Open (开放)、\n  Ø Shared (共享)、\n  Ø Collaborative （协同）、\n  Ø Multi-Tenants （多租户）、\n  Ø Multi-Organizations （多组织）、\n  Ø Innovative （可持续性演化）、\n的领域数字化服务生态环境（Digital Service Ecosystem for Domain-Specific）",
+    "characters": 296
+  },
+  {
+    "page": 7,
+    "text": "服务计算工程（Services Computing Engineering）\n   ü 旨在介绍服务计算的入门级知识体系，包括服务、服务技术和服务系统的基本概念和方法。\n   ü Aims to introduce the entry-level body of knowledge areas of services computing, including the basic\n     concept and methodologies of services, services technologies and services systems.\n - 分布式计算环境和信息基础设施（云计算、网格计算环境）\n    Distributed Computing Environment and Information Infrastructure (Cloud Computing,\n Grid-Computing Environment)\n  - 面向服务的计算基础 Services-Oriented Computing Fundamentals\n  - SOA框架和设计模式 The Framework of SOA and Design Patterns",
+    "characters": 535
+  },
+  {
+    "page": 8,
+    "text": "•服务计算工程技术体系架构和基础设施\n\n\n\n•Web服务互操作与集成\n\n\n\n•SOA基本概念和术语\n\n\n\n•SOA系统分析和设计",
+    "characters": 64
+  },
+  {
+    "page": 9,
+    "text": "   引子：云服务工程创新历程\n   Action Agenda of Cloud Service Engineering\n\nn 开拓 IT 知识创新的地平线\n    Expand the Innovative Horizon of  IT Knowledge Engineering\nn 最大化 IT 和知识工程的服务价值\n    Maximize the Business Value of IT & Knowledge Management Engineering\nn 云服务工程 = 管理服务创新+IT\n    Management Services + IT: Open Up a World of Knowledge Innovation",
+    "characters": 325
+  },
+  {
+    "page": 10,
+    "text": "  引子：信息技术与知识经济\n\n\n\n\nn知识经济：是指建立在知识能力、信息能力、智力资源等无形资产基础之上所\n 创造出的经济，其特征表现为\n  Ø知识创新：追求新的发现、创立新的学说、探索新的规律、发明新的技术与专利、新理论的\n   突破、新的商业模式、业务流程的创新、…，对组织的竞争力具有革命性的力量，个人智力\n   资源创造的财富胜过千军万马\n  Ø知识资源 （知识能力、信息能力、智力资源等）：知识密集配置、拥有和应用模式所产生\n   的力量和效率，已超越和凌驾于土地、资金、自然资源、劳动力、 …，成为推动生产力发\n   展的最为核心的要素\n  l知识资源 ：最为重要的战略资源",
+    "characters": 294
+  },
+  {
+    "page": 11,
+    "text": "  引子：新一代IT与数字经济\n\n\nn数字经济：是指以数据资源作为关键生产要素、以现代信息网                 云计算直接相关\n络作为重要载体、以信息通信技术的有效使用作为效率提升和经济\n结构优化的重要推动力的一系列经济活动。                        • 030306 互联网数据\nn数字经济产业范围确定5个大类。                             服务\n Ø01数字产品制造业、02数字产品服务业、03数字技术应用业、04数字       • 040502 新技术基础\n  要素驱动业、05数字化效率提升业                           设施建设\n                                           • 050101 数字化设施\nn数字经济核心产业是指为产业数字化发展提供数字技术、产品                 种植\n、服务、基础设施和解决方案，以及完全依赖于数字技术、数据要              • 050103 自动化养殖\n素的各类经济活动。                                  • 050903 数字化建筑\nØ 数字经济核心产业对应的01-04大类即数字产业化部分，主要包括计           业\n  算机通信和其他电子设备制造业、电信广播电视和卫星传输服务、互           • 050905 专业技术服\n  联网和相关服务、软件和信息技术服务业等，是数字经济发展的基础             务业数字化\n\n  ；第05大类为产业数字化部分，指应用数字技术和数据资源为传统产\n  业带来的产出增加和效率提升，是数字技术与实体经济的融合。\n----《数字经济及其核心产业统计分类（2021）》",
+    "characters": 785
+  },
+  {
+    "page": 12,
+    "text": "    引子：新质生产力\n\nn2023年9月，习近平总书记在黑龙江考察调研期间首次提到“新质生产力”。\n  Ø2024年1月31日，习近平在中共中央政治局第十一次集体学习时强调，加快发展新质生产力，扎实推进高\n   质量发展。2026年3月5日，《2026年国务院政府工作报告》提出，因地制宜发展新质生产力。\nn新质生产力是创新起主导作用，摆脱传统经济增长方式、生产力发展路径，具有高科技、高效能\n 、高质量特征，符合新发展理念的先进生产力质态。\n  Ø它由技术革命性突破、生产要素创新性配置、产业深度转型升级而催生，以劳动者、劳动资料、劳动对\n   象及其优化组合的跃升为基本内涵，以全要素生产率大幅提升为核心标志，特点是创新，关键在质优，\n   本质是先进生产力。\nn科技创新能够催生新产业、新模式、新动能，是发展新质生产力的核心要素。\n  Ø必须加强科技创新特别是原创性、颠覆性科技创新，加快实现高水平科技自立自强，打好关键核心技术\n   攻坚战，使原创性、颠覆性科技创新成果竞相涌现，培育发展新质生产力的新动能。\nn要及时将科技创新成果应用到具体产业和产业链上，改造提升传统产业，培育壮大新兴产业，布\n 局建设未来产业，完善现代化产业体系。\n  Ø围绕发展新质生产力布局产业链，提升产业链供应链韧性和安全水平，保证产业体系自主可控、安全可\n   靠。\n  Ø围绕推进新型工业化和加快建设制造强国、质量强国、网络强国、数字中国和农业强国等战略任务，科\n   学布局科技创新、产业创新。\n  Ø大力发展数字经济，促进数字经济和实体经济深度融合，打造具有国际竞争力的数字产业集群。",
+    "characters": 691
+  },
+  {
+    "page": 13,
+    "text": "   引子：未来产业\n\nn基本定义：未来产业 是由前沿技术驱动、当前处于孕育萌发阶段或产业化初期的前瞻性新兴\n 产业，具有战略性、引领性、颠覆性和不确定性，。\n  Ø（2026年政府工作报告）中央最新重点聚焦的六大方向：量子科技（量子计算、量子通信、量子测量）\n   、生物制造（合成生物学、生物基材料、新型医药制造）、氢能和核聚变能（绿色氢能、核聚变能）、\n   脑机接口、具身智能（含人形机器人）、6G\n  Ø工信部等七部门《关于推动未来产业创新发展的实施意见》提出的六大方向：未来制造、未来信息、未\n   来材料、未来能源、未来空间、未来健康。\n  Ø《新产业标准化领航工程实施方案(2023─2035年)》明确的九大产业包括：元宇宙、脑机接口、量子信\n   息、人形机器人、生成式人工智能、生物制造、未来显示、未来网络、新型储能。\n  Ø8大新兴产业 ：新一代信息技术、新能源、新材料、高端装备、新能源汽车、绿色环保、民用航空、船\n   舶与海洋工程装备。\nn核心特征 ：\n  Ø技术前沿 ：依托量子、生物、智能、能源等颠覆性技术。\n  Ø 阶段靠前 ：还处在技术孕育突破期或产业化前期，不像新兴产业那样已经规模化。\n  Ø 潜力巨大 ：有望在未来形成全球引领优势，可能成为明天的支柱产业。\n  Ø 不确定性强 ：技术路线还在探索，多条路线并行竞争。\nn目标：\n  Ø抢占科技和产业制高点、培育新质生产力、保障国家发展安全、回应人民美好生活向往。",
+    "characters": 627
+  },
+  {
+    "page": 14,
+    "text": "  引子：智能经济\n\nn2026年政府工作报告首次提出“打造智能经济新形态”。2025 年国务院印发的《关于深入\n 实施“人工智能+\"行动的意见》进一步明确了其在培育新质生产力中的关键作用 。\n\nn智能经济是以人工智能为核心驱动力，通过数据、算力、算法协同，推动生产方式和社会\n 治理系统性重构的新型经济形态 。\n\nn智能经济：不单纯是 AI 技术应用，而是以 数据为关键要素、算力为基础支撑、算法为核心\n 引擎 。它依托大模型、智能体等技术，让经济系统具备感知、学习和自主决策能力，实现\n 从“人找数据”到“数据驱动”的转变 。\n\nn智能经济呈现四个显著特征： 数据驱动、人机协同、跨界融合、共创分享 。\n  Ø生产方式上，从单点数字化走向全链条智能化，机器成为能自主优化的“认知主体”。\n  Ø组织形态上，打破刚性科层，形成人机协同的柔性网络与弹性协作团队。\n  Ø价值创造上，从规模经济转向范围经济，支持大规模个性化定制与生态共享。\n\nn智能经济是数字经济的进阶阶段。数字经济主要解决“连接”与“信息流动”问题，而智\n 能经济聚焦于“认知”与“决策优化”，推动全要素生产率提升。标志着从数字赋能向智\n 能重构的战略转型，被视为全球经济增长的新引擎 。",
+    "characters": 528
+  },
+  {
+    "page": 15,
+    "text": "一   分布式计算环境和基础设施\n\n二   Web服务互操作与集成\n\n三   面向服务的计算架构方法\n\n四   SOA系统分析设计示例\n\n五   SCA分析设计示例",
+    "characters": 82
+  },
+  {
+    "page": 16,
+    "text": "n 计算模式：主机PC机网络移动互联云-边-端，P2P\nn 终端设备：字符哑终端图形终端网络/移动终端；瘦胖瘦客户端\nn 应用从桌面到移动，Unix/Windows/Linux/Web/Java/安卓/IOS等跨平台\nn 软件体系结构：主机/终端、客户机/服务器（C/S）、浏览器/服务器（B/S）、多层分布式\n  结构、云边端协同计算、P2P计算等模式PC机时代：客户端\n\n主机时代：主机/                 /服务器(C/S)模式\n终端模式，主机                                              网络计算时代：\n分时系统，数值                                              浏览器/服务器\n计算和事务处理                                              (B/S)模式\n\n\n\n     对等计算时代：C/S+B/S                               云计算时代：云\n     混合模式，区块链                                     边端协同模式\n\n\n*图片引用自互联网络",
+    "characters": 546
+  },
+  {
+    "page": 17,
+    "text": "   信息时代的技术基础设施\n   Technical Infrastructure\nn信息技术、信息系统和软件产业是国家战略和国际竞争的重要要素。由以下要素构\n 成了现代社会和国民经济赖以生存的基础和环境 （Information Infrastructure）\n  Ø计算设备 (信息基础设施)\n       -- 计算机 (大型计算机、服务器、分布于组织和机构PC机、手提和移动电脑、打印机、和其它电子设\n   备等)\n       -- 网络与通信设备(卫星、地面站、网桥、网关、路游器、交换机，物理电线 、电缆、光缆、无线电\n   波、红外信号等介质）\n  ØIT 、计算机应用平台和环境 ( IT 服务平台和环境)\n 　  -- 操作系统、系统软件、开发平台等\n       -- 网络操作平台、网络协议、通讯协议、…\n  Ø信息系统、计算机应用系统和数字化服务系统 (IT 服务系统)\n　  -- 计算机应用系统、管理信息系统、IT 资源系统、知识系统、E-Government、E-Commerce、E-Society\n   、…\n  Ø感知体系、数据资源和智能模型\n　  -- 感知基础设施、数据资源、可信数据空间、大模型、智能体、词元、…",
+    "characters": 529
+  },
+  {
+    "page": 18,
+    "text": "云计算和网格计算环境\nCloud- & Grid-Computing Environment\n\n\n\n\n                                        汽车电子设备\n\n                 GPS\n\n    导航\n\n\n\n\n\n                                                 iPhone\n\n\n   移动电话                                          PDAs\n\n\n\n                                                   DCs\n\n            TVs      PCs   智能家电    传感器        。。。",
+    "characters": 353
+  },
+  {
+    "page": 19,
+    "text": "   云计算和网格计算环境\n   Cloud- & Grid-Computing Environment\n\n                                        n  管理/维护/移动即服务\n                                           Management/Maintanence/Mobility As a Service (MaaS )\n                                        n  数据即服务Data As A Service  (DaaS )\n\n                                        n  区块链即服务Blockchain As A Service (BaaS )\n\nn 软件即服务Software As a Service (SaaS )\nn 平台即服务Platform As A Service  (PaaS )\nn 基础设施及服务Infrastructure As A Service (IaaS )\n\n   主机Mainframe         PC / Linux        Internet    虚拟组织Virtual Org.     Data Explode\n     超级计算机           集群并行计算            分布式计算               网格计算                云计算\n     Super             Cluster         Distributed           Grid             Cloud\n    Computer           Parallel        Computing         Computing          Computing",
+    "characters": 823
+  },
+  {
+    "page": 20,
+    "text": "   云计算与边缘计算\n   Cloud-Computing\nn云计算是分布式计算（Distributed Computing）、并行计算（Parallel Computing）、效用计\n 算（Utility Computing）、网络存储（Network Storage Technologies）、虚拟化（\n Virtualization）、负载均衡（Load Balance）等计算机与网络技术发展融合的产物，它为云\n 环境构建可灵活配置、管理的，包括服务器、网络、存储设备、应用软件、服务等在内的\n 资源共享池，提供按使用量付费的服务模式。\nn边缘计算，是指在靠近物或数据源头的一侧，采用网络、计算、存储、应用核心能力为一\n 体的开放平台，就近提供最近端服务。其应用程序在边缘侧发起，产生更快的网络服务响\n 应，满足行业在实时业务、应用智能、安全与隐私保护等方面的基本需求。边缘计算处于\n 物理实体和工业连接之间，或处于物理实体的顶端。\n\n\n\n\n\n\n\n\n\n\n                  *图片引自网络",
+    "characters": 458
+  },
+  {
+    "page": 21,
+    "text": "  云服务的类型及层次关系\n\n\nnCloud Service",
+    "characters": 30
+  },
+  {
+    "page": 22,
+    "text": "   云服务的类型及层次关系\n\n\nn Cloud Service\n\n\n\n\n\n                   公共云             私有云            社区云            混合云\n               （Google，NSTL，    （Data Center）  （Community）     （Hybrid）\n                 CALIS，CSDL）\n\n\n\n                                           服务接口\n\n\n\n\n\n                                                 SaaS软件即服务\n                                                 （各类应用软件）\n\n\n                                            PaaS平台即服务\n                                 （中间件、应用服务器、数据库服务器、门户服务器）\n\n\n                                       IaaS基础设施即服务\n                                  （服务器、存储设备、网络、软件）",
+    "characters": 598
+  },
+  {
+    "page": 23,
+    "text": "  分布式计算体系架构的发展\n\nn Evolution of Distributed Computing Architecture\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n            *图片引自网络",
+    "characters": 104
+  },
+  {
+    "page": 24,
+    "text": "  案例：教育云的发展演化\n\nn 传统教育、教育信息系统与教育云的对比\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n*图片引用自互联网络",
+    "characters": 71
+  },
+  {
+    "page": 25,
+    "text": "  云计算服务\n\nn Cloud Computing Services",
+    "characters": 35
+  },
+  {
+    "page": 26,
+    "text": "  云服务环境\n\n\nn 基于云开放数字服务计算环境平台Cloud-based Open Cyber-Infrastructure",
+    "characters": 64
+  },
+  {
+    "page": 27,
+    "text": " 云服务环境\n Cloud Service Environment\n\nn一种以云计算装置、软件服务工程、云存储机制为基础，所建立的针对多领域\n 开放共享数字化服务基础设施系统及实现方法，包括：\n\n\n  ü一种针对多领域，具体含企业、教育、医疗领域开放共享协同数字化服务生态环境，适于支\n   持异构、异质、异域、异地机构向E-机构或云端机构、智慧机构的战略转型，以及数学化服\n   务模式实施和执行；\n  ü一种由云服务器集群，含IaaS 服务器集群、PaaS 服务器集群、SaaS 服务器集群构成的开放式\n   服务计算基础平台与计算装置，用于作为构建针对多领域、多组织、多租户、多产品/资源管\n   理的云服务软件的公用基础设施资源池；\n  ü一种支撑基础设施系统的面向服务软件基础结构、以及COCI 环境平台系统软件的实现理论与\n   方法，多领域云服务软件适应于针对多领域执行机构组织转换为E-组织，执行机构核心业务\n   流程转换为E-流程，执行机构产品、资源、服务渠道转换为E-产品、E-资源、E-渠道",
+    "characters": 457
+  },
+  {
+    "page": 28,
+    "text": "  服务计算基础\n  Service Computing Fundamental\n\nn服务计算： 利用信息技术基础设施作为技术支撑环境，分析、设计和实现领域\n 具体（教育、医疗、企业、…）的软件系统，通过软件提供自上而下标准化、规\n 范化的服务模式。比如从 CRM， SupplyChain，ERP，Marketing，….形成开放、\n 共享、完善、标准、..的服务定义，形成独立的软件组件 （Software Components\n ），为领域异构、异质的组织提供信息技术能力支撑。\nn面向服务计算：\n  ü合约Contract （ServiceContract，OperationContract, DataContract）\n  ü端点/绑定EndPoint/Binding\n  ü托管Hosting\n  üSOAP/XML",
+    "characters": 365
+  },
+  {
+    "page": 29,
+    "text": "   应用领域示例\n\nn 电子商务E-Commerce\n\n                   购买Buy                支付授权Authorize\n                   收取Get       商店                             银行Bank\n                               store        支付确认Ok\n\n\n                               订单   收据\n                                      receipt1    Payment1\n                                order1         支付\n                                                        Bbill1\n                                                     账单\n\n\n                                     供应商\n                                    Supplier1",
+    "characters": 560
+  },
+  {
+    "page": 30,
+    "text": "    应用领域示例\n\nn  电信/协作服务Telecom/Collaborative Services\nn  Emerging standards will enable\n    ü Flexible, dynamic incorporation of features\n    ü Convergence of telecom and web services\nn  Bearer traffic vs. signaling/control traffic\n                                              会话协调\n                                              Session\n                        预付                  Coordinator\n                      Pre-Pay\n                                                                       在场服务器\n                                  媒体服务器             媒体服务器              Presence\n                                 Media Server      Media Server          Server\n                                    (video)           (voice)",
+    "characters": 720
+  },
+  {
+    "page": 31,
+    "text": "  云计算发展态势\n\n\nn各类人工智能应用规模化落地，云端模型即服务、智能体即服务等新业态加速涌现，云计\n算作为赋能智能经济发展的关键基座，已成为新质生产力和数智基础设施的核心组成，是驱\n动千行百业智能化升级的核心引擎。2026年《政府工作报告》和“十五五”规划纲要中均明\n确提出，支持公共云发展，创新发展标准化可扩展的智算云服务。\nn面向 “十五五” 阶段，云计算作为智能经济新形态的核心技术支撑与关键服务载\n体，将持续深化云智融合技术创新与业态升级，激活千行百业智能化转型内生动力。\nn“云+AI”成为全球战略方向，云计算产业规模稳步增长\n Ø2025年全球云计算市场规模达8230亿美元，同比增长18.8%，2029年将超1.6万亿美元。\n Ø我国陆续发布政策文件，引导公共云、智算云产业实现高速、有序发展，2025年中国云计算市场规\n  模达10692亿元，同比增长29%，2029年市场规模有望突破2.5万亿元。\n\n\n\n----中国信息通信研究院《云计算产业发展研究报告（2026年）》",
+    "characters": 448
+  },
+  {
+    "page": 32,
+    "text": "    云计算发展态势\n\nn公共云：智能经济时代的公共数智基础设施\n Ø公共云是面向全社会提供普惠算力和智能服务的公共数智基础设施，核心属性是公共性、普惠性和通\n  用性，能够将高门槛的智能技术转化为按需调度、广泛覆盖的公共服务，是推动智算云普惠落地的最\n  优载体。\n Ø公共云作为承载算力、数据、模型等智能要素、支撑产业智能化升级的关键载体，其战略定位、服务\n  能力、产业业态与商业模式迎来系统性变革，实现从数字经济时代算力资源载体向智能经济时代公共\n  数智基础设施的根本性转型，其支撑人工智能规模化落地、推动千行百业数智化升级的普惠性服务底\n  座的核心定位基本确立。\nn智算云：赋能AI规模化应用的关键载体\n Ø智算云是整合异构算力、数据资源、智能模型与开发工具等能力的人工智能全生命周期技术服务体系\n  ，核心属性是专业性、高效性和场景适配性，是公共云在智能经济时代的核心升级方向。\n Ø智算云依托其深度融合云与算力、数据、模型等智能资源的核心能力，正成为赋能AI规模化应用的关\n  键载体。\n Ø智算云的技术架构、管理范式、服务模式、应用场景及安全体系均实现突破性演进，不仅重塑了算力\n  供给方式，更凭借高效、安全、易用的服务加速AI技术在各行业的深度渗透，成为驱动实体经济智能\n  化转型、释放智能经济红利的核心引擎。\n\n\n\n----中国信息通信研究院《云计算产业发展研究报告（2026年）》",
+    "characters": 606
+  },
+  {
+    "page": 33,
+    "text": "    云计算发展态势\n\nn云出海：全球化时代下拓展数字贸易新空间\n Ø云出海成为我国数字技术“走出去”的核心战略赛道，云计算出海作为我国数字技术“走出去”的关\n  键赛道，既是顺应全球算力需求激增、服务中资企业全球化布局的必然选择，也是推动我国从数字大\n  国向数字强国迈进、构建国内国际双循环新发展格局的重要支撑。\n Ø当前云出海已迈入全球布局、高速增长、本土深耕的新阶段，以算力服务、平台解决方案、生态协同\n  为核心，兼具技术输出、服务输出与标准输出三重属性。\n Ø公有云服务商、设备厂商、SaaS软件厂商三大出海主体协同推进，探索差异化出海路径，带动芯片、\n  服务器、操作系统、数据库、人工智能应用等全产业链同步出海，形成了“技术-产品-服务-生态”的\n  全球化闭环。\n\n\n\n\n----中国信息通信研究院《云计算产业发展研究报告（2026年）》",
+    "characters": 379
+  },
+  {
+    "page": 34,
+    "text": "一   分布式计算环境和基础设施\n\n二   Web服务互操作与集成\n\n三   面向服务的计算基础知识\n\n四   SOA系统分析设计示例\n\n五   SCA分析设计示例",
+    "characters": 82
+  },
+  {
+    "page": 35,
+    "text": "  服务、电子化服务和Web服务\n\n\nn服务\nü服务(Service)在信息技术领域的一般含义是指计算机服务程序或业务\nü服务是实体通过接口提供的功能的明确部分，服务是通过接口可访问的操作的集合\nü服务可以被用户使用标准协议从网络访问而与服务所部署的平台、语言和对象模型无关\nü在当前的技术背景下，服务更多是指基于XML的Web服务\nn电子化服务\nü广义定义（HP，2000） ：电子化服务是通过网络可以获取的能够促进收入流或创造新效率的任何资\n产，电子化服务包括可以在Internet安全递送的应用程序、计算资源、业务流程和信息。\nü狭义定义（HP，2000） ：电子化服务是能够被其它应用软件或组件通过Internet跨机构来访问的应用\n软件或组件。条件：可寻址、可注册、可自我描述、采用文档交换模型和XML消息来通信。\nnWeb服务\nü(IBM，2000)Web服务的定义：Web服务是新一代的Web应用，是可以通过Web发布、查找和调用的\n自包含、自描述的模块化应用。Web服务执行从简单的请求到复杂的业务流程的任何功能。一旦Web\n服务被部署后，其它应用(和其它Web服务)就可以发现和调用已部署的服务。\nüIBM还对Web服务进一步给出了明确的定义：Web服务是描述一组采用标准的XML消息机制可以从网\n络访问的操作集的接口。\nü(Microsoft，2000)Web服务的定义：Web服务是可使用标准的Internet协议访问的可编程的应用逻辑。",
+    "characters": 630
+  },
+  {
+    "page": 36,
+    "text": "  服务的综合理解\n\n\nn服务指的是基于Internet的、可编程或基于XML文档的、完成特定任务、解决特定问题或事务以满\n足特定需求的软件模块。\n\n\nn特征：\n ü具有接口(可编程接口或基于文档)，是程序之间的接口\n ü可以使用属性来描述，并通过基于属性的描述来查找\n ü服务接口隐藏了服务实现细节，具有软硬件平台无关性和编程语言无关性\n ü服务是网络可访问或可调用的，相对于客户请求而存在\n ü可管理，由参与者而不仅是用户来管理\n ü可实现松耦合、组件式、交叉技术实现的应用集成\n ü通过消息传递或数据交换以使应用、服务和设备协同工作\n ü服务资源包括程序模块(小程序或组件)、商业流程、数据和专家知识等\n\n\nn“服务”是一种业务逻辑的软件实现(含接口)，Web服务则是一种软件接口",
+    "characters": 343
+  },
+  {
+    "page": 37,
+    "text": "   Web服务模型\n\n\nnWeb服务体系结构的基础是三种角色：服务供应者、服务注册库(服务中介)和服务\n需求者，以及三者之间的三种交互操作：发布、查找和绑定。\nnWeb服务组成角色\n ü服务供应者拥有网络可访问的软件模块(即Web服务\n  的实现)，并定义为一项Web服务的服务描述，然后\n  向服务的需求者或服务注册库(服务中介)发布。\n ü服务请求者通过查找操作从本地或者服务注册库(\n  服务代理)获取服务描述，并使用服务描述与服务\n  供应者绑定，调用或交互执行Web服务的实现。\n ü服务注册库：是可搜索的服务供应者发布的服务描\n  述的注册库，实际上是服务的注册交换中心和服务\n  中介。\nnWeb服务的交互操作\n ü发布\n ü查找\n ü绑定",
+    "characters": 328
+  },
+  {
+    "page": 38,
+    "text": "  Web服务内涵和基本技术标准\n\n\n\n\nnWeb服务的内涵\n ü服务：Web服务是由服务描述定义的接口。服务是部署在服务供应商所提供的网络可访问的\n  平台上的软件模块，是Web服务的具体实现。\n ü服务描述：说明服务接口和实现的细节，包括数据类型、操作、绑定信息和网络位置，也可\n  以包括分类和其它元数据以方便服务请求者发现和使用服务。\n\nnWeb服务的基本技术标准\n ü发布操作使用“通用描述、发现和集成(UDDI)；\n ü查找操作使用UDDI和Web服务描述语言(WSDL)的组合；\n ü绑定操作处理WSDL和简单对象访问协议(SOAP)。\n\n\n\n                             (引自IBM)     Web服务互操作基本协议",
+    "characters": 332
+  },
+  {
+    "page": 39,
+    "text": "  服务互操作与服务交互\n\n\n\nn互操作是满足用户在很少或没有了解各种功能单元的特点的情况下在这些功能单元(如对象或服务)\n之间的通讯、执行程序、转换数据的能力。\n\n\nn服务互操作通过服务交互实现。\n\n\n           R  Y\n       X\n           S\n          互操作\n\n\n 服务       URI      资源\n         连接器     (数据或服务)\n\n      连接器连接服务和资源",
+    "characters": 220
+  },
+  {
+    "page": 40,
+    "text": "  Web服务协议栈\n\n\nnWeb服务协议栈\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                               互操作基\n                               本协议栈",
+    "characters": 109
+  },
+  {
+    "page": 41,
+    "text": "     基于XML和SOAP的服务互操作\n\n\n\nn  互操作是满足用户在很少或没有了解各种功能单元的特点的情况下在这些功能单元(如对象或服务)\n之间的通讯、执行程序、转换数据的能力。                                                                              信封的\n                                                                <SOAP-ENV:Envelope               名空间\nn  服务互操作通过服务交互实现。                                               xmlns:SOAP-ENV=\n                                                                \"http://www.w3.org/2001/06/soap-envelope\"\n                                                                SOAP-ENV:encodingStyle=\n                                                                \"http://www.w3.org/2001/06/soap-encoding\">\n                                                                <SOAP-ENV:Body>\n                                                                <m:GetLastTradePrice xmlns:m=\"Some-URI\">\n                                                               消息的<symbol>IBM</symbol>\n                                                               名空间</m:GetLastTradePrice>       消息\n                                                                </SOAP-ENV:Body>               (Message)\n                                                                </SOAP-ENV:Envelope>\n                                                                                             信封\n                                                                                             (Envelope)",
+    "characters": 1415
+  },
+  {
+    "page": 42,
+    "text": "  SOAP松耦合互操作\n\n\nn基于文档消息通讯和XML远程过程调用(XML-RPC)的标准化封装机制\nnSOAP有效地隐藏了前端和后端的实现细节，使互操作简单化\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                 (根据IBM的资料修改)",
+    "characters": 142
+  },
+  {
+    "page": 43,
+    "text": "  WSDL服务描述\n\n\nnWSDL的基本服务描述                     n WSDL元素结构",
+    "characters": 56
+  },
+  {
+    "page": 44,
+    "text": "   UDDI信息模型\n\nnUDDI基本数据结构                     n UDDI信息模型",
+    "characters": 55
+  },
+  {
+    "page": 45,
+    "text": "  服务描述栈和服务共享机制\n\n\nn服务描述栈\n\n\n\n\n\n\n\n\n                        n服务注册、发布与实现\n\n\n\n\n\n\n\n\n\n\n\n\n     (根据IBM的资料修改)",
+    "characters": 97
+  },
+  {
+    "page": 46,
+    "text": "  服务链与服务集成模型\n\n\nn服务链定义为一个服务序列，其中邻接的每对服务，第一个动作的发生是第二个动作发生\n的必要条件(ISO19119)。当服务被链接后，就组成一个独立的序列以完成更大的任务。\nn一个服务的输入依赖于另一个服务，使得服务链可以看成是有向图。\nn三种体系结构模式：透明/半透明/非透明\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                服务链UML模型表达",
+    "characters": 209
+  },
+  {
+    "page": 47,
+    "text": "  WSFL服务组合元模型及\n  数据元素结构\n\nn服务组合元模型：\nü流模型\nü全局模型\n\nnWSFL数据元素结构",
+    "characters": 58
+  },
+  {
+    "page": 48,
+    "text": "  服务流模型\n\n\nn流程模型：流程的排版，用XML表示的一个对商业\n流程建模的指示性图表。\nn服务提供者：商业流程中负责执行一个特定活动的\n团体。由Web服务架构文档定义的Web服务提供者。\nn服务提供者类型：服务提供者集合，由一个使用\nWSFL的Web服务接口文档来定义。\nn活动：每一个活动都是一个Web服务。\nn控制链：商业流程有向图的有向边，是在商业流程\n中通过工作流处理器把每个活动贯通起来的机制。\nn数据链：用来控制通过商业流程的数据流的机制。",
+    "characters": 229
+  },
+  {
+    "page": 49,
+    "text": "   服务组合全局模型及\n   服务流引擎简化实现\n\nn 全局模型：当流程被执行时，用来指定Web服务之间的消息在流程模型中如何传递的一系列\n必需链接。\nn 栓连接：一个请求操作对一个服务操作的调用，将两个不同端口类型的双向操作连接起来。\n\n\n\n\n\n\n\n\nnWSFL服务流引擎简化实现方案：\n üWSFL中的流程模型和全局模型合并为一个服务流模型，即只使\n  用flowModel，不使用globalModel。\n ü对flowModel中的元素进行取舍，只采用元素集的子集，不使用\n  全局模型中的plugLink元素，但要使用locator元素。\n ü只使用本地和UDDI定位器，不使用静态定位和动态定位方式。\n ü通过使用UDDI查找服务的模式，将SOAP、WSDL、UDDI、WSFL完\n  整集成。",
+    "characters": 354
+  },
+  {
+    "page": 50,
+    "text": "  服务集成机制：服务组合\n\n\nn工作流是指为满足商业需要而把各个过程组织成定义完备的操作流程。\nn商业流程就是通过组合能实现一个特定商业目标的各种活动的任一集合。\nn服务流语言WSFL用一个有向图模型来定义和执行商业流程。\nnWSFL定义了一个公共接口，允许商业流程把自己宣传成为Web服务。\nn服务流组合模型包括流模型和全局模型。",
+    "characters": 167
+  },
+  {
+    "page": 51,
+    "text": "  服务流递归组合\n\n\nn动态组合：透明链接，动态套装服务\nn商业流程包装：半透明服务链接，流程服务或链服务\nn聚集服务：非透明链接，解决方案服务、包服务或套装服务",
+    "characters": 82
+  },
+  {
+    "page": 52,
+    "text": "     服务流程执行语言及流程编排\n\n\nn 业务流程执行语言（BPEL 或 BPEL4WS）：一种使用 Web 服务定义和执行业务流程的语言。\n  ü BPEL可以通过组合、编排和协调 Web 服务自上而下地实现面向服务的体系结构 (SOA)。\n  ü BPEL 提供了一种相对简单易懂的方法，可将多个 Web 服务组合到一个新的复合服务(业务流程)中。\n  ü BPEL 基于 XML 和 Web 服务构建；支持 web 服务技术系列，包括 SOAP、WSDL、UDDI、Web 服务可\n    靠性消息、Web 服务寻址、Web 服务协调以及 Web 服务事务。\n  ü BPEL 是两种早期工作流语言 – IBM的Web 服务流语言 (WSFL) 和 微软的XLANG相结合的产物。\nn BPEL产生的动机源于三方面的需求：\n  ü 面向业务的整合，包括：企业内部的应用集成（Enterprise Application Integration），合作伙伴间的\n    集成（Business-to-Business Integration），企业间跨行业整合（Syndication）\n  ü Web Services到面向服务的计算（Service-Oriented Computing）的演进：应用被看作服务（Service）\n    ，松耦合（Loosely Coupled），动态交互，异构平台（Heterogeneous Platforms）\n  ü 服务组合：域中的服务组合\nn 两种方式组合Web服务：编制，编排",
+    "characters": 668
+  },
+  {
+    "page": 53,
+    "text": "   BPEL协议栈及要素结构\n\n\nnBPEL在Web服务标准协议栈中的位置      nBPEL语言要素组成结构",
+    "characters": 57
+  },
+  {
+    "page": 54,
+    "text": "  服务元数据模型\n\n\nn元数据：描述数据的数据\nn服务元数据：描述服务的数据\n\nnWSDL信息模型：服务、端口、绑定、端口类型、操作、消息、消息类型\nnUDDI信息模型：商业实体、商业服务、绑定信息、技术模型\nnISO 19119地理信息服务元数据：服务实例、服务元数据、服务类型\nnOGC IPSM服务元数据：服务类型、服务实例、服务元数据、内容类型、内容实例、内容\n组织、通用信息",
+    "characters": 193
+  },
+  {
+    "page": 55,
+    "text": "  Web服务的作用\n\n\nnWeb应用可以基于Web服务来构建----新一代软件体系结构和软件开发模式，即基于Web服\n务的软件开发。\nn实现了服务的互操作和无缝集成。\nn通过Web服务工作流组合就是使商业流程和利用了大量Web服务的交易活动能够进行同样\n的无缝集成。\n\nnWeb服务获得成功的原因主要有二：一是基于开放标准而实现互操作，二是实现技术的普及性。",
+    "characters": 180
+  },
+  {
+    "page": 56,
+    "text": "一   分布式计算环境和基础设施\n\n二   Web服务互操作与集成\n\n三   面向服务的计算架构方法\n\n四   SOA系统分析设计示例\n\n五   SCA分析设计示例",
+    "characters": 82
+  },
+  {
+    "page": 57,
+    "text": "     SOA的概念\n     What is SOA？\n\n\nn  简单地说，就是可以相互通信的服务集合。\n    Simply, a collection of services which can communicate with each other.\nn  服务Services\n    ü 你把什么联系在一起What you connect together\n    ü 服务提供者提供的连接的端点Endpoints of connections provided by service providers\n    ü 一般所指是Web服务By default: web services\nn  通讯Communication\n    ü 接口协议Interface agreements\n    ü 互联网协议Internet protocols\nn  从概念上讲，SOA并不是一个新概念 Conceptually, SOA is not a new idea\n    ü 远程过程调用RPC (Remote Procedure Call) to invoke a procedure anywhere as if on the same machine\n        • RMI (Remote Method Invocation),\n        • CORBA (Common Object Request Broker Architecture)\n        • DCOM (Distributed-Component Object Model)",
+    "characters": 688
+  },
+  {
+    "page": 58,
+    "text": "    SOA的定义\n    Defining SOA\n\n\nn SOA是一种遵循面向服务原则的技术体系结构。当通过Web服务技术平台实现时，\n  SOA就可以在企业的整个业务流程和自动化领域中支持和促进这些原则。\np SOA is a form of technology architecture that adheres to the principles of service-\n  orientation. When realized through the Web services technology platform, SOA\n  establishes the potential to support and promote these principles throughout the\n  business process and  automation domains of an enterprise.\n---By Thomas Erl",
+    "characters": 432
+  },
+  {
+    "page": 59,
+    "text": "   SOA交互模式\n\nn SOA Interaction Pattern",
+    "characters": 37
+  },
+  {
+    "page": 60,
+    "text": "  SOA：新一代体系架构\n\n\nn SOA 新一代体系架构进化\nSOA – The next in architectural evolution",
+    "characters": 73
+  },
+  {
+    "page": 61,
+    "text": "  SOA标准协议栈\n\n\nn 基于Web服务的SOA 标准协议栈\nSOA with Web Services - standards stack",
+    "characters": 72
+  },
+  {
+    "page": 62,
+    "text": "  SOA的应用集成视角\n\n\nn SOA，通过ESB实现的企业应用集成视图\nSOA: An EAI Perspective realized through ESB",
+    "characters": 82
+  },
+  {
+    "page": 63,
+    "text": "    基于SOA架构的IT解决方案\n\nn  SOA架构的IT解决方案IT Solution: Service Oriented Architecture\nBuild Applications Effectively\nn  两个基本概念\n    p服务Services: 可认为是组件components、业务功能business functions,或者Web服务web services\n    ü 例如： Create Invoice\n    ü                Delete Account\n    p编排Orchestration:将服务组合到业务流程中the combining of services into business processes\n    ü 优点：快速构建和集成-无需软件编码/开发                                                                 Flexible\n                      Build and integrate quickly - without software coding/development    Architecture\n                                                                                                   PROCESS\n    ü 轻松优雅地处理错误                                 Application Stove Piping\n\n                                                                                                     receive\n        Handle errors easily and elegantly                                                    SCOPE  getSSN\n\n                                                                                                     getRating\n\n                                                                                               FLOW\n                                                                                 SOA\n                                                                                                 invoke invoke\n                                                                      < >S %                    receivereceive\n                                                                      = |+ -\n                                                                                                     select\n                                                                                                     review",
+    "characters": 1753
+  },
+  {
+    "page": 64,
+    "text": "   SOA/BPM:业务与IT协作\n\nn SOA/BPM实现业务和IT的协作\nSOA/BPM – Enabling Collaboration Between Business and IT\n\n\n                                                          信息化\n                                         业务分析              IT\n                                        Business\n                                         Analyst\n  s社会环境Social environment                           s系统结构Systematic structure\n      © 组织Organization                                  © 硬件Hardware\n      © 雇员Employees                                     © 软件Software\n  s不断变化的外部影响                                        s期望最小化变化频率\n    Constantly changing external influence            Desire to minimize frequency of change\n  s需随日/周调整流程                                        s能够在数月内实施流程变更\n    Need to change processes daily/weekly             Able to implement process change in months\n  s高度动态变化的环境                                        s稳定和测试过的系统\n    Highly dynamic environment                        Stable and tested systems\n  s衡量标准：盈利能力                                        s衡量标准：服务等级\n    Measure: Profitability                            Measure: Service Level",
+    "characters": 1138
+  },
+  {
+    "page": 65,
+    "text": "  企业架构框架（1/4）\n\n\nn 业务与IT分离\nSeparating Business from IT",
+    "characters": 53
+  },
+  {
+    "page": 66,
+    "text": "  企业架构框架（2/4）\n\n\nn 需求与实现分离\nSeparating requirements from implementation",
+    "characters": 69
+  },
+  {
+    "page": 67,
+    "text": " 企业架构框架（3/4）\n\n\nn业务与IT、需求与实现关联协作",
+    "characters": 31
+  },
+  {
+    "page": 68,
+    "text": " 企业架构框架（4/4）\n\n\nn业务与IT、需求与实现的架构框架",
+    "characters": 32
+  },
+  {
+    "page": 69,
+    "text": "一   分布式计算环境和基础设施\n\n二   Web服务互操作与集成\n\n三   面向服务的计算基础知识\n\n四   SOA系统分析设计示例\n\n五   SCA分析设计示例",
+    "characters": 82
+  },
+  {
+    "page": 70,
+    "text": "   SOA设计域\n   Design Domain of Services–Oriented Architecture\n\nn设计域：迈向理想应用程序环境的第一步",
+    "characters": 81
+  },
+  {
+    "page": 71,
+    "text": "   业务服务案例\n\n\nn Business services of Christopher Columbus Travel (CCT)",
+    "characters": 68
+  },
+  {
+    "page": 72,
+    "text": " 业务服务案例\n\n\nn输入1：业务服务（第一层）",
+    "characters": 24
+  },
+  {
+    "page": 73,
+    "text": " 业务服务案例\n\n\nn输入2：业务对象（第一层）",
+    "characters": 24
+  },
+  {
+    "page": 74,
+    "text": " 业务服务案例\n\n\nn步骤1：应用核心业务服务",
+    "characters": 23
+  },
+  {
+    "page": 75,
+    "text": " 业务服务案例\n\n\nn步骤2：应用业务维度",
+    "characters": 21
+  },
+  {
+    "page": 76,
+    "text": " 业务服务案例\n\nn步骤2：根据业务维度拆分域示例",
+    "characters": 25
+  },
+  {
+    "page": 77,
+    "text": " 业务服务案例\n\n\nn步骤2之后的结果域",
+    "characters": 20
+  },
+  {
+    "page": 78,
+    "text": " 业务服务案例\n\nn步骤3: 应用业务对象",
+    "characters": 21
+  },
+  {
+    "page": 79,
+    "text": " 业务服务案例\n\n\nn步骤3之后的结果域",
+    "characters": 20
+  },
+  {
+    "page": 80,
+    "text": " 业务服务案例\n\n\nn步骤4: 应用管理和支持服务",
+    "characters": 25
+  },
+  {
+    "page": 81,
+    "text": " 业务服务案例\n\n\nn步骤5：结束",
+    "characters": 17
+  },
+  {
+    "page": 82,
+    "text": "一   分布式计算环境和基础设施\n\n二   Web服务互操作与集成\n\n三   面向服务的计算基础知识\n\n四   SOA系统分析设计示例\n\n五   SCA分析设计示例",
+    "characters": 82
+  },
+  {
+    "page": 83,
+    "text": "   SCA设计域\n   Design Domain of Services–Oriented Components\n\nn 设计方法概述",
+    "characters": 68
+  },
+  {
+    "page": 84,
+    "text": "  SCA设计域\n\n\nn设计方法概述",
+    "characters": 18
+  },
+  {
+    "page": 85,
+    "text": "  SCA设计域：业务服务案例\n\n\nn设计方法概述",
+    "characters": 25
+  },
+  {
+    "page": 86,
+    "text": " SCA设计域：业务服务案例\n\n\nn服务和组件目录",
+    "characters": 25
+  },
+  {
+    "page": 87,
+    "text": " SCA设计域：业务服务案例\n\n\nn接口规范",
+    "characters": 22
+  },
+  {
+    "page": 88,
+    "text": "                          实验一\n           1 云计算平台和环境的搭建、\n                  配置、与部署机制\n                       预操作讲解\n\n\n\n\n\n\n\n\nSchool of Software Engineering (BJUT-SSE)     云服务工程（Cloud Service Engineering）",
+    "characters": 198
+  },
+  {
+    "page": 89,
+    "text": "    SOA系统设计总结\n\nn 分布式计算环境和基础设施\nn Web服务互操作与集成\n  ü 服务概念、服务描述发现绑定集成协议栈、服务互操作、服务编制/编排\nn 面向服务的计算基础知识\n  ü SOA概念、模式、协议栈、体系架构、分析设计方法\nn SOA系统分析设计示例\n  ü 业务模型、业务价值链(组织和业务处理模型)、IT解决方案(信息基础设施和数据资源构建)、业务\n    域体系结构设计\nn SCA分析设计示例Design of SCA\n  ü 服务合约接口设计Design of Service Contract Interface\n  ü 安全模式设计Design of Security Pattern\n  ü 绑定模式设计Design of Binding Pattern\n  ü 例外设计Design of Exceptions\n  ü 集成和装配模式设计Design of Integration & Composition Pattern",
+    "characters": 433
+  },
+  {
+    "page": 90,
+    "text": "    课后自学安排\n\nn 课后分发：讲课课件，实验课课件，实验一报告模板，操作录屏。\nn 学习UML建模技术\n   • 访问UML 教程_w3cschool网站https://www.w3cschool.cn/uml_tutorial/uml_tutorial-19ew28y7.html\n     。按照网页中的教程完成UML建模技术相关知识的学习。\nn 安装和学习PowerDesigner\n   ü 按照“PowerDesigner16.7中文教程-数据库模型操作教程”进行学习\n   ü 学习视频网址：\n     https://www.bilibili.com/video/BV17t411T7ju?from=search&seid=13368073192704032172\nn 安装和配置JDK1.8\n   ü Java学习网站“https://www.runoob.com/java/java-tutorial.html”。按照网页中的教程完成Java开发\n     环境的配置和基础语法的学习。\nn 学习JAVA编程\n   ü 1、网站””https://www.runoob.com/java/java-tutorial.html”\nn Web应用编程学习参考（HTML, CSS, Javascript, jQuery, JSON, Bootstrap, Java Applet）\n   ü w3school 在线教程https://www.w3school.com.cn/\n   ü 菜鸟教程 -  https://www.runoob.com/\nn AI编程学习参考\n   ü 《AI编程与智能体开发》，林子雨 编著，人民邮电出版社 预计2026年11月上市销售\n   官网：https://dblab.xmu.edu.cn/post/ai-programming-agent/\n   ü Vibe Coding：AI 时代的高效编程范式，https://app.ai-\n     shifu.cn/c/652bdd163f4a4564a1da5e291b9c3a84",
+    "characters": 897
+  },
+  {
+    "page": 91,
+    "text": "                               问题与研讨\n                                     Q & A\n\n                                       林绍福\n                    软件楼313D， linshaofu@bjut.edu.cn\n                                  2026年9月17日\n\n\n\n\n\nSchool of Software Engineering (BJUT-SSE)                      云服务工程（Cloud Service Engineering）",
+    "characters": 320
+  }
+]

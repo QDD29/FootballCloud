@@ -1,0 +1,25 @@
+企 业 架 构 框 架 （ 3 / 4 ）
+。 业 务 与 T 、 需 求 与 实 现 关 联 协 作
+Require•
+ments
+lmplemen•
+tation
+Business
+Business Strategy
+Business Architecture
+(Business rvl s ，
+Business Processes ，
+Business Öbjects,
+Organisation)
+飞 彳 计 算 机 学 院
+CS
+COLLEGE 0 COMPUTER SCIENCE
+专
+BEIJING UMVERSITY OF NCHNOIÆ•GY
+仃 Strategy
+IT Architecture
+(Application Landscape)
+lnformation System
+Architecture
+Technical lnfrastructure
+Architecture

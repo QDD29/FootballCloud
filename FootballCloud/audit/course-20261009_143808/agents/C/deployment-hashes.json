@@ -1,0 +1,20 @@
+[
+  {
+    "build": "D:\\云服务工程项目\\FootballCloud\\football-portal\\target\\football-portal.war",
+    "live": "D:\\云服务工程项目\\FootballCloud\\.runtime\\tomcat\\webapps\\football-portal.war",
+    "build_exists": true,
+    "live_exists": true,
+    "build_sha256": "113df51438897b814b7e59cc811748f5a1a197110d4c1ccf6fc904346d9fa090",
+    "live_sha256": "113df51438897b814b7e59cc811748f5a1a197110d4c1ccf6fc904346d9fa090",
+    "equal": true
+  },
+  {
+    "build": "D:\\云服务工程项目\\FootballCloud\\football-paas\\target\\football-paas.ear",
+    "live": "D:\\云服务工程项目\\FootballCloud\\.runtime\\wildfly\\deployments\\football-paas.ear",
+    "build_exists": true,
+    "live_exists": true,
+    "build_sha256": "1a86b9829341682a287e45446dd2a810baa41d1fe8c944816c0fc9637c7c70e5",
+    "live_sha256": "1a86b9829341682a287e45446dd2a810baa41d1fe8c944816c0fc9637c7c70e5",
+    "equal": true
+  }
+]

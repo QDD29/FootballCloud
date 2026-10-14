@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-09",
+  "deployedBackup": ".runtime/backups/20261009-142129-portal",
+  "method": "CUA actual browser DOM, clicks and screenshots",
+  "checks": [
+    {
+      "view": "players",
+      "result": "Alfie filter returned 4; Brooks and Pond image alt/title explicitly AI-assisted; full head and neck visually inspected"
+    },
+    {
+      "view": "player detail",
+      "result": "Brooks Wolves source relation and zero appearance data; Sherif final source portrait full head/neck inspected from Everton roster"
+    },
+    {
+      "view": "teams",
+      "result": "20 team directory; Everton season roster38, Bates/Ebere/Sherif images present; top scorer Beto9 and standings13th49points"
+    },
+    {
+      "view": "leaderboards",
+      "result": "Assist and goal filter works; goal leaderboard Haaland27, Thiago22; portraits shown"
+    },
+    {
+      "view": "matches",
+      "result": "380 total,19 pages; Liverpool4:2Bournemouth detail and technical statistics; player records include images and distinct FPL-assist labels"
+    },
+    {
+      "view": "ability",
+      "result": "546 total; Milner/Heaton comparison charts and attributes; comparison removed after test; Mantato filter1, overall62 potential83 full photo and actual radar chart inspected"
+    },
+    {
+      "view": "home",
+      "result": "Loaded actual standings, scores and top scorer images, screenshot viewed"
+    },
+    {
+      "view": "final Dixon correction",
+      "result": "After final deployment reloaded browser, searched Jaden Dixon, opened correct Arsenal detail, inspected full left hair and neck; dixon-final-detail.png"
+    }
+  ],
+  "consoleErrorsForLocalhost": [],
+  "limitations": "Screenshots inspect selected representative views; complete asset coverage independently verified through all API pages and HTTP SHA hashes. Offscreen lazy-loaded images were not counted as failures."
+}
