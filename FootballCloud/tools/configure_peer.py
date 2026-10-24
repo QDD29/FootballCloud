@@ -34,8 +34,8 @@ def main():
                 a.wildfly/'standalone/configuration/standalone.xml', a.tomcat/'bin/bootstrap.jar',
                 a.tomcat/'conf/web.xml', a.mysql/'bin/mysql.exe', a.mysql/'bin/mysqld.exe',
                 a.driver,
-                ROOT.parent/'足球云数据/英超2025-26真实数据.zip',
-                ROOT.parent/'球员球队联赛资源数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip']
+                ROOT.parent/'原始数据/英超现实数据/英超2025-26真实数据.zip',
+                ROOT.parent/'原始数据/FC数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip']
     missing = [str(f) for f in required if not f.is_file()]
     if missing: p.error('Missing required files:\n'+'\n'.join(missing))
     if a.driver.name != 'mysql-connector-java-5.1.49.jar':
@@ -73,9 +73,9 @@ def main():
                dbPassword=secrets.token_hex(24), ejbUser='football_portal', ejbPassword=secrets.token_hex(24),
                wildflyBase=str(runtime/'wildfly'), tomcatBase=str(runtime/'tomcat'),
                adminPasswordFile=str(local/'admin-password.txt'), uploads=str(runtime/'uploads'),
-               staging=str(runtime/'staging'), realDirectory=str(ROOT.parent/'足球云数据/英超2025-26真实数据'),
-               realZip=str(ROOT.parent/'足球云数据/英超2025-26真实数据.zip'),
-               gameZip=str(ROOT.parent/'球员球队联赛资源数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip'))
+               staging=str(runtime/'staging'), realDirectory=str(ROOT.parent/'原始数据/英超现实数据/英超2025-26真实数据'),
+               realZip=str(ROOT.parent/'原始数据/英超现实数据/英超2025-26真实数据.zip'),
+               gameZip=str(ROOT.parent/'原始数据/FC数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip'))
     (local/'runtime.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2),encoding='utf-8')
     (local/'admin-password.txt').write_text(secrets.token_urlsafe(24),encoding='utf-8')
     (runtime/'mysql/my.ini').write_text(

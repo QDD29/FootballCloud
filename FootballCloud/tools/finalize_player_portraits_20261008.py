@@ -27,7 +27,7 @@ def main():
             real.setdefault(row['playerId'], set()).add((row['playerName'], teams.get(row['team_id'])))
     for row in csv.DictReader((DATA / 'fpl_scraper/fpl_stats/_merged/players/2025-26_all_players_gw.csv').open(encoding='utf-8-sig')):
         real.setdefault(row['player_code'], set()).add((row['first_name']+' '+row['second_name'], teams.get(row['team_code'])))
-    archive = ROOT.parent / '球员球队联赛资源数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip'
+    archive = ROOT.parent / '原始数据/FC数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip'
     with zipfile.ZipFile(archive) as z:
         def rows(suffix):
             return list(csv.DictReader(io.StringIO(z.read(next(n for n in z.namelist() if n.endswith('/'+suffix))).decode('utf-8-sig'))))

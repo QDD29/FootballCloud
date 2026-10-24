@@ -42,7 +42,7 @@ def iter_files(base):
         for name in names: yield Path(folder)/name
 
 
-for base in [ROOT,WORK/'output',WORK/'release',WORK/'足球云数据',WORK/'球员球队联赛资源数据',WORK/'老师下发的参考资料和作业']:
+for base in [ROOT,WORK/'output',WORK/'release',WORK/'原始数据',WORK/'老师下发的参考资料和作业']:
     for path in iter_files(base):
         rel=path.relative_to(WORK)
         if not path.is_file(): continue
@@ -121,7 +121,7 @@ raise SystemExit(1 if failures else 0)
 '''
 generated={'verify_package.py':verifier.encode('utf-8')}
 inventory=[{'path':n,'bytes':p.stat().st_size,'sha256':sha(p)} for n,p in sorted(files.items())]
-missing_references=[n for n in ['球员球队联赛资源数据/fc界面.zip'] if not (WORK/n).is_file()]
+missing_references=[n for n in ['原始数据/FC数据/fc界面.zip'] if not (WORK/n).is_file()]
 contents={'createdAt':datetime.now(ZoneInfo('Asia/Hong_Kong')).isoformat(),'workingTreeIncluded':True,
           'originalDataAndReferencesIncluded':not missing_references,
           'missingOptionalReferenceArchives':missing_references,'privateRuntimeExcluded':True,

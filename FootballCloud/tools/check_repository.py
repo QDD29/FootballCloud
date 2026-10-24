@@ -18,6 +18,29 @@ from xml.etree import ElementTree as ET
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT.parent
 NS = {'m': 'http://maven.apache.org/POM/4.0.0'}
+# Old paths are used only to locate blobs in the original Git snapshot.
+DATA_RELOCATIONS = {
+    '球员球队联赛资源数据/': '原始数据/FC数据/',
+    '足球云数据/': '原始数据/英超现实数据/',
+}
+
+
+def relocated_path(name):
+    for old, new in DATA_RELOCATIONS.items():
+        if name.startswith(old):
+            return new + name[len(old):]
+    return name
+
+
+def expected_path_update(name, content):
+    # Only these wrappers/configuration change; every source ZIP/CSV stays exact.
+    if name in (prefix+'README.md' for prefix in DATA_RELOCATIONS):
+        return content.replace(b'../RESOURCE_USAGE.md', b'../../RESOURCE_USAGE.md')
+    if name == 'FootballCloud/config/runtime.example.json':
+        for old, new in DATA_RELOCATIONS.items():
+            content = content.replace(old[:-1].encode(), new[:-1].encode())
+    return content
+
 # Explicit user-requested course removals (2026-10-24). Other baseline files
 # under output/ or the course directory remain protected against accidental loss.
 APPROVED_COURSE_REMOVALS = {
@@ -45,6 +68,8 @@ def run(baseline=None):
     docs = [ROOT/'README.md', ROOT/'RESOURCE_USAGE.md', PROJECT/'README.md',
             PROJECT/'AGENTS.md', PROJECT/'tools/README.md', PROJECT/'audit/README.md',
             PROJECT/'design/README.md', PROJECT/'design/FRONTEND_DESIGN_SYSTEM_20261009.md']
+    docs += [ROOT/'原始数据/README.md', ROOT/'原始数据/FC数据/README.md',
+             ROOT/'原始数据/英超现实数据/README.md', PROJECT/'audit/media/README.md']
     docs += sorted((PROJECT/'docs').glob('*.md'))
     links = 0
     for doc in docs:
@@ -61,6 +86,26 @@ def run(baseline=None):
             check(path.is_relative_to(ROOT) and path.exists(),
                   'Broken local link: '+str(doc.relative_to(ROOT))+' -> '+target)
     counts.update(documents=len(docs), localLinks=links)
+    for old in DATA_RELOCATIONS:
+        check(not (ROOT/old).exists(), 'Obsolete raw-data directory remains: '+old)
+    active = docs + [PROJECT/'config/runtime.example.json', ROOT/'.gitattributes']
+    active += [p for p in (PROJECT/'tools').iterdir()
+               if p.suffix in ('.py', '.ps1') and p.name != Path(__file__).name]
+    for path in active:
+        if not path.is_file():
+            continue
+        source = path.read_text(encoding='utf-8-sig')
+        # Historical name mapping is documented in the audit/data entry points.
+        if path not in (PROJECT/'audit/README.md', ROOT/'原始数据/README.md'):
+            for old in DATA_RELOCATIONS:
+                check(not re.search(re.escape(old.rstrip('/'))+r'''(?=[/\\'"\s`]|$)''', source),
+                      'Obsolete active data path: '+str(path.relative_to(ROOT)))
+    config = json.loads((PROJECT/'config/runtime.example.json').read_text(encoding='utf-8-sig'))
+    for key in ('realDirectory', 'realZip', 'gameZip'):
+        path = (PROJECT/config[key]).resolve()
+        check(path.is_relative_to(ROOT/'原始数据') and path.exists(),
+              'Invalid example data path: '+key)
+    counts['exampleDataPaths'] = 3
 
     pom = ET.parse(PROJECT/'pom.xml').getroot()
     modules = [e.text for e in pom.findall('m:modules/m:module', NS)]
@@ -149,9 +194,9 @@ def run(baseline=None):
     if baseline:
         tree = subprocess.check_output(['git','ls-tree','-rz',baseline], cwd=ROOT)
         protected = ['FootballCloud/'+module+'/' for module in modules]
-        protected += ['足球云数据/', '球员球队联赛资源数据/', '老师下发的参考资料和作业/',
+        protected += list(DATA_RELOCATIONS) + ['原始数据/', '老师下发的参考资料和作业/',
                       'output/', 'FootballCloud/data/', 'FootballCloud/config/']
-        n, approved_removals = 0, 0
+        n, approved_removals, moved, path_updates = 0, 0, 0, 0
         for row in tree.split(b'\0'):
             if not row:
                 continue
@@ -159,7 +204,8 @@ def run(baseline=None):
             name = encoded.decode('utf-8')
             if not any(name.startswith(prefix) for prefix in protected):
                 continue
-            file = ROOT/name
+            current_name = relocated_path(name)
+            file = ROOT/current_name
             if name in APPROVED_COURSE_REMOVALS and not file.exists():
                 approved_removals += 1
                 continue
@@ -168,10 +214,20 @@ def run(baseline=None):
                 continue
             content = file.read_bytes()
             digest = hashlib.sha1(('blob '+str(len(content))+'\0').encode()+content).hexdigest()
-            check(digest==meta.split()[2].decode(), 'Protected baseline bytes changed: '+name)
-            n += 1
+            old_digest = meta.split()[2].decode()
+            if digest != old_digest:
+                original = subprocess.check_output(['git','cat-file','blob',old_digest], cwd=ROOT)
+                expected = expected_path_update(name, original)
+                check(expected != original and content == expected,
+                      'Protected baseline bytes changed: '+name)
+                path_updates += 1
+            else:
+                n += 1
+            moved += current_name != name
         counts['unchangedProtectedFiles'] = n
         counts['approvedRemovedCourseFiles'] = approved_removals
+        counts['relocatedDataFiles'] = moved
+        counts['approvedPathOnlyUpdates'] = path_updates
         legacy = ['MANIFEST.sha256','PACKAGE_CONTENTS.json','UPLOAD_CONTENTS.json',
                   'parts-manifest.json','merge_release.py']
         for name in legacy:

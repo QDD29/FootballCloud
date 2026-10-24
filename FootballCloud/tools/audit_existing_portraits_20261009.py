@@ -9,7 +9,7 @@ OUT.mkdir(parents=True,exist_ok=True)
 B=json.loads((OUT.parent/'baseline.json').read_text(encoding='utf-8'))
 WEB=ROOT/'football-portal/src/main/webapp'
 norm=lambda s:re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower())
-with zipfile.ZipFile(ROOT.parent/'球员球队联赛资源数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip') as z:
+with zipfile.ZipFile(ROOT.parent/'原始数据/FC数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip') as z:
     member=next(n for n in z.namelist() if n.endswith('/image_link_index.csv'))
     images={r['object_id']:r for r in csv.DictReader(io.StringIO(z.read(member).decode('utf-8-sig'))) if r['kind']=='player_portrait'}
 links={r['real_id']:r for r in csv.DictReader((ROOT/'audit/unified-data-20260928/player_resource_links.csv').open(encoding='utf-8-sig'))}

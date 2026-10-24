@@ -16,7 +16,7 @@ import urllib.request
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT.parent / '足球云数据/英超2025-26真实数据'
+DATA = ROOT.parent / '原始数据/英超现实数据/英超2025-26真实数据'
 ASSETS = ROOT / 'football-portal/src/main/webapp/assets'
 AUDIT = ROOT / 'audit/media/20261008-portraits'
 OUT = ASSETS / 'media/real-heads'

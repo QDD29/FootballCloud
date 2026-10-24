@@ -12,8 +12,8 @@ from zipfile import ZipFile
 import argparse, csv, gzip, hashlib, io, json, re, urllib.request, urllib.parse, urllib.error
 
 PROJECT = Path(__file__).resolve().parents[1]
-REAL = PROJECT.parent / '足球云数据' / '英超2025-26真实数据'
-RESOURCES = PROJECT.parent / '球员球队联赛资源数据'
+REAL = PROJECT.parent / '原始数据/英超现实数据' / '英超2025-26真实数据'
+RESOURCES = PROJECT.parent / '原始数据/FC数据'
 OUT = PROJECT / 'audit/integrity-20261009/data'
 SEASON = 'REAL:PL:SEASON:2025-26'
 COMP = 'REAL:PL:COMP:PL'

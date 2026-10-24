@@ -33,8 +33,9 @@ cd FootballCloud
 
 ```text
 FootballCloud/       八模块Maven工程、tools、config、docs、design、audit、目录补充数据
-足球云数据/          REAL原始ZIP与CSV
-球员球队联赛资源数据/ FC数据及资源原包
+原始数据/
+  FC数据/            GAME属性快照与资源原包
+  英超现实数据/      REAL原始ZIP与CSV
 release/20261013/    历史完整交付包恢复脚本与原始清单
 启动足球云.cmd       已配置环境的日常启动入口
 ```

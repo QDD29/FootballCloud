@@ -37,8 +37,8 @@ ReleaseManifest固定现实、目录、FC快照、身份映射版本；公开读
 
 | 输入 | 路径 / 用途 |
 |---|---|
-| REAL | `足球云数据/英超2025-26真实数据.zip`及同名目录 |
-| FC | `球员球队联赛资源数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip` |
+| REAL | `原始数据/英超现实数据/英超2025-26真实数据.zip`及同名目录 |
+| FC | `原始数据/FC数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip` |
 | 目录补充 | `FootballCloud/data/catalog-supplement-v1/`，格式与来源保留，不代表已激活 |
 | 界面参考 | 原Release中 `fc界面.zip`，用于设计取证，不是业务导入或启动依赖 |
 
