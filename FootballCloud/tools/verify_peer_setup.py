@@ -25,23 +25,30 @@ try:
     assert c['wildflyBase']==str(project/'.runtime/wildfly')
     assert c['mysqlPort']==cfg.get('mysqlPort',3306)
     assert Path(c['mysqlDefaultsFile']).is_relative_to(project/'.runtime')
-    assert 'port='+str(c['mysqlPort']) in Path(c['mysqlDefaultsFile']).read_text()
+    assert 'port='+str(c['mysqlPort']) in Path(c['mysqlDefaultsFile']).read_text(encoding='utf-8')
     ET.parse(project/'.runtime/wildfly/configuration/standalone.xml')
     ET.parse(project/'.runtime/tomcat/conf/server.xml')
     sql=(project/'.local/peer-bootstrap.sql').read_text(encoding='utf-8')
-    assert 'V001__initial.sql' in sql and 'V002__simulation_initialization_evidence.sql' in sql
+    migrations=sorted((root/'football-persistence/src/main/resources/db/migration').glob('V*.sql'))
+    for migration in migrations:
+        checksum=hashlib.sha256(migration.read_bytes()).hexdigest()
+        assert ('-- '+migration.name+'\n') in sql
+        assert ("VALUES ('"+migration.name+"','"+checksum+"',") in sql
+    assert sql.count('INSERT INTO meta_schema_migration(')==len(migrations)
+    assert 'CREATE TABLE usr_lineup_save' in sql
     assert 'CREATE DATABASE `football_cloud_peer`' in sql and c['dbPassword'] in sql
     digest=hashlib.md5((c['ejbUser']+':ApplicationRealm:'+c['ejbPassword']).encode()).hexdigest()
-    assert digest in (project/'.runtime/wildfly/configuration/application-users.properties').read_text()
+    assert digest in (project/'.runtime/wildfly/configuration/application-users.properties').read_text(encoding='utf-8')
     before=(project/'.local/runtime.json').read_bytes()
     second=subprocess.run(command,capture_output=True)
     assert second.returncode!=0 and before==(project/'.local/runtime.json').read_bytes()
-    result={'configurationGeneration':'PASS','xmlParse':'PASS','bothMigrationsIncluded':True,
+    result={'configurationGeneration':'PASS','xmlParse':'PASS','migrationsIncluded':len(migrations),
+            'migrationChecksumsRecorded':'PASS','lineupSaveSchemaIncluded':True,
             'realmDigest':'PASS','existingConfigurationRefused':'PASS','sqlExecuted':False,
             'servicesStarted':False,'boundary':'Temporary project; data ZIP path fixtures only. Not a fresh-machine end-to-end deployment.'}
 finally:
     assert tmp.is_relative_to((root/'.local').resolve()) and tmp.name.startswith('peer-config-check-')
     shutil.rmtree(tmp)
-out=root/'audit/local-setup-20261016'; out.mkdir(exist_ok=True)
+out=root/'.local/qa'; out.mkdir(parents=True,exist_ok=True)
 (out/'peer-setup-verification.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result))

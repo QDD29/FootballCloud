@@ -43,6 +43,12 @@ def main():
     source = (a.wildfly/'standalone/configuration/standalone.xml').read_text(encoding='utf-8-sig')
     if '<drivers>' not in source or 'FootballDS' in source or 'football-paas' in source:
         p.error('Use a clean WildFly vendor configuration, not an existing project configuration')
+    migration_dir = ROOT/'football-persistence/src/main/resources/db/migration'
+    migrations = sorted(migration_dir.glob('V*.sql'))
+    if (not migrations or
+        any(not re.fullmatch(r'V\d{3}__[a-zA-Z0-9_]+\.sql', f.name) for f in migrations) or
+        [int(f.name[1:4]) for f in migrations] != list(range(1, len(migrations)+1))):
+        p.error('The complete, consecutively numbered migration chain is required')
     if a.check_only:
         print('Input paths and clean WildFly configuration checked. No files written; versions/ports still require verification.')
         return
@@ -98,8 +104,15 @@ def main():
     sql += "CREATE USER '"+cfg['dbUser']+"'@'127.0.0.1' IDENTIFIED BY '"+cfg['dbPassword']+"';\n"
     sql += "GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,ALTER,INDEX,REFERENCES ON `"+cfg['database']+"`.* TO '"+cfg['dbUser']+"'@'127.0.0.1';\n"
     sql += 'USE `'+cfg['database']+'`;\n'
-    for name in ('V001__initial.sql','V002__simulation_initialization_evidence.sql'):
-        sql += '\n-- '+name+'\n'+(ROOT/'football-persistence/src/main/resources/db/migration'/name).read_text(encoding='utf-8-sig')+'\n'
+    sql += ('CREATE TABLE IF NOT EXISTS meta_schema_migration ('
+            'filename VARCHAR(180) NOT NULL PRIMARY KEY,checksum VARCHAR(64) NOT NULL,'
+            'appliedAt BIGINT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 '
+            'COLLATE=utf8mb4_unicode_ci;\n')
+    for migration in migrations:
+        checksum = hashlib.sha256(migration.read_bytes()).hexdigest()
+        sql += '\n-- '+migration.name+'\n'+migration.read_text(encoding='utf-8-sig')+'\n'
+        sql += ("INSERT INTO meta_schema_migration(filename,checksum,appliedAt) VALUES ('"+
+                migration.name+"','"+checksum+"',UNIX_TIMESTAMP()*1000);\n")
     (local/'peer-bootstrap.sql').write_text(sql,encoding='utf-8')
     print('New private config and SQL created. No database SQL executed; no services started. Never share .local or .runtime.')
 

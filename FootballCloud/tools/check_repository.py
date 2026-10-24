@@ -1,0 +1,174 @@
+"""Check maintained documentation, resources and immutable repository inputs offline.
+
+Run from any directory. --baseline REF additionally verifies every retained module,
+raw-data, course and output blob against that Git revision. No SQL or services run.
+Historical audit transcripts, generated design prompts and original data documents
+are evidence rather than maintained manuals; their historical links are not checked.
+"""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree as ET
+
+PROJECT = Path(__file__).resolve().parents[1]
+ROOT = PROJECT.parent
+NS = {'m': 'http://maven.apache.org/POM/4.0.0'}
+
+
+def run(baseline=None):
+    errors, counts = [], {}
+
+    def check(ok, message):
+        if not ok:
+            errors.append(message)
+
+    docs = [ROOT/'README.md', ROOT/'RESOURCE_USAGE.md', PROJECT/'README.md',
+            PROJECT/'AGENTS.md', PROJECT/'tools/README.md', PROJECT/'audit/README.md',
+            PROJECT/'design/README.md', PROJECT/'design/FRONTEND_DESIGN_SYSTEM_20261009.md']
+    docs += sorted((PROJECT/'docs').glob('*.md'))
+    links = 0
+    for doc in docs:
+        check(doc.is_file(), 'Missing maintained document: '+str(doc.relative_to(ROOT)))
+        if not doc.is_file():
+            continue
+        source = re.sub(r'```[\s\S]*?```', '', doc.read_text(encoding='utf-8-sig'))
+        for match in re.finditer(r'!?\[[^\]\n]*\]\((<[^>]*>|[^\s)]+)(?:\s+"[^"]*")?\)', source):
+            target = match.group(1).strip('<>')
+            if not target or target.startswith('#') or urlsplit(target).scheme:
+                continue
+            path = (doc.parent/unquote(urlsplit(target).path)).resolve()
+            links += 1
+            check(path.is_relative_to(ROOT) and path.exists(),
+                  'Broken local link: '+str(doc.relative_to(ROOT))+' -> '+target)
+    counts.update(documents=len(docs), localLinks=links)
+
+    pom = ET.parse(PROJECT/'pom.xml').getroot()
+    modules = [e.text for e in pom.findall('m:modules/m:module', NS)]
+    check(len(modules)==8 and len(set(modules))==8, 'Expected eight distinct Maven modules')
+    graph = {}
+    for module in modules:
+        module_pom = PROJECT/module/'pom.xml'
+        check(module_pom.is_file(), 'Missing module POM: '+module)
+        if not module_pom.is_file():
+            continue
+        node = ET.parse(module_pom).getroot()
+        graph[module] = [d.findtext('m:artifactId', namespaces=NS)
+                         for d in node.findall('m:dependencies/m:dependency', NS)
+                         if d.findtext('m:groupId', namespaces=NS)=='cloud.football']
+    visited, visiting = set(), set()
+
+    def visit(name):
+        check(name not in visiting, 'Circular module dependency: '+name)
+        if name in visited or name in visiting:
+            return
+        visiting.add(name)
+        for dependency in graph.get(name, []):
+            check(dependency in modules, 'Unknown module dependency: '+dependency)
+            visit(dependency)
+        visiting.remove(name)
+        visited.add(name)
+    for module in modules:
+        visit(module)
+    check(set(graph.get('football-portal', [])) <= {'football-contracts'},
+          'Portal depends on a business/persistence module')
+    counts['modules'] = len(modules)
+
+    web = PROJECT/'football-portal/src/main/webapp'
+    resources = set()
+
+    def asset(base, value):
+        value = value.strip().strip('"\'')
+        if not value or value.startswith(('#', '/', '${')) or urlsplit(value).scheme:
+            return
+        resources.add((base/unquote(urlsplit(value).path)).resolve())
+
+    class Assets(HTMLParser):
+        def __init__(self, base):
+            super().__init__()
+            self.base = base
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if tag in ('script', 'img', 'source') and attrs.get('src'):
+                asset(self.base, attrs['src'])
+            if tag=='link' and attrs.get('href'):
+                asset(self.base, attrs['href'])
+    for path in web.rglob('*.html'):
+        Assets(path.parent).feed(path.read_text(encoding='utf-8-sig'))
+    for path in (web/'assets').rglob('*.css'):
+        for value in re.findall(r'url\(([^)]+)\)', path.read_text(encoding='utf-8-sig')):
+            asset(path.parent, value)
+    for name in ('media-index.js', 'media-display-map.js', 'media.js'):
+        for value in re.findall(r'["\'](assets/media/[^"\'\s]+\.(?:png|jpg|jpeg|webp|svg))["\']',
+                                (web/'assets'/name).read_text(encoding='utf-8-sig')):
+            asset(web, value)
+    for path in resources:
+        check(path.is_relative_to(web) and path.is_file(), 'Missing web asset: '+str(path))
+    counts['webAssets'] = len(resources)
+    vendor = web/'assets/vendor'
+    metadata = json.loads((vendor/'plotly-source.json').read_text(encoding='utf-8-sig'))
+    library = vendor/'plotly.min.js'
+    check(library.is_file(), 'Missing pinned Plotly library')
+    if library.is_file():
+        check(hashlib.sha256(library.read_bytes()).hexdigest()==metadata['sha256'], 'Plotly checksum mismatch')
+    check((vendor/'plotly-LICENSE.txt').is_file(), 'Missing Plotly license')
+
+    catalog = PROJECT/'data/catalog-supplement-v1'
+    manifest = json.loads((catalog/'manifest.json').read_text(encoding='utf-8-sig'))
+    for name, entry in manifest['files'].items():
+        path = (catalog/name).resolve()
+        check(path.is_relative_to(catalog) and path.is_file(), 'Missing catalog input: '+name)
+        if path.is_relative_to(catalog) and path.is_file():
+            check(hashlib.sha256(path.read_bytes()).hexdigest()==entry['sha256'], 'Catalog checksum mismatch: '+name)
+    counts['catalogChecksums'] = len(manifest['files'])
+    migrations = sorted((PROJECT/'football-persistence/src/main/resources/db/migration').glob('V*.sql'))
+    numbers = [int(p.name[1:4]) for p in migrations]
+    check(numbers==list(range(1,14)), 'Expected continuous V001–V013 migration chain')
+    counts['migrations'] = len(migrations)
+
+    if baseline:
+        tree = subprocess.check_output(['git','ls-tree','-rz',baseline], cwd=ROOT)
+        protected = ['FootballCloud/'+module+'/' for module in modules]
+        protected += ['足球云数据/', '球员球队联赛资源数据/', '老师下发的参考资料和作业/',
+                      'output/', 'FootballCloud/data/', 'FootballCloud/config/']
+        n = 0
+        for row in tree.split(b'\0'):
+            if not row:
+                continue
+            meta, encoded = row.split(b'\t',1)
+            name = encoded.decode('utf-8')
+            if not any(name.startswith(prefix) for prefix in protected):
+                continue
+            file = ROOT/name
+            check(file.is_file(), 'Missing protected baseline file: '+name)
+            if not file.is_file():
+                continue
+            content = file.read_bytes()
+            digest = hashlib.sha1(('blob '+str(len(content))+'\0').encode()+content).hexdigest()
+            check(digest==meta.split()[2].decode(), 'Protected baseline bytes changed: '+name)
+            n += 1
+        counts['unchangedProtectedFiles'] = n
+        legacy = ['MANIFEST.sha256','PACKAGE_CONTENTS.json','UPLOAD_CONTENTS.json',
+                  'parts-manifest.json','merge_release.py']
+        for name in legacy:
+            old = subprocess.check_output(['git','rev-parse',baseline+':'+name], cwd=ROOT).decode().strip()
+            file = ROOT/'release/20261013'/name
+            check(file.is_file(), 'Missing original Release metadata: '+name)
+            if file.is_file():
+                content = file.read_bytes()
+                digest = hashlib.sha1(('blob '+str(len(content))+'\0').encode()+content).hexdigest()
+                check(digest==old, 'Original Release metadata changed: '+name)
+        counts['unchangedReleaseFiles'] = len(legacy)
+    print(json.dumps({'result':'FAIL' if errors else 'PASS','checks':counts,'errors':errors}, ensure_ascii=False, indent=2))
+    return 1 if errors else 0
+
+
+if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--baseline', help='Git revision to compare immutable inputs against')
+    raise SystemExit(run(parser.parse_args().baseline))
