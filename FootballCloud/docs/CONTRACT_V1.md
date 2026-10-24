@@ -1,4 +1,4 @@
-# Implementation contract v1 (Astra, 2026-09-25)
+# API v1 详细契约
 
 ## 2026-10-24 阵容存档接口补充
 
@@ -17,7 +17,7 @@
 创建/复制请求幂等键在owner+path范围内有效；相同键不同请求返回IDEMPOTENCY_CONFLICT。变更版本过期返回VERSION_CONFLICT；越权读取不存在的档返回NOT_FOUND，绕过场景权限返回FORBIDDEN。托管场景finance POST返回BUDGET_LOCKED，预算在创建时固定；旧/me/lineups的通用copy/PUT/DELETE不能修改托管存档，也不能向其场景添加另一份阵容。活跃数据的后续业务规则保持本契约下文定义。
 
 
-The handoff documents 01-12 remain normative. Java package prefix `cloud.football`.
+当前数据与模块约束见 [API与数据](API_AND_DATA.md) 和 [架构](ARCHITECTURE.md)。Java package prefix `cloud.football`.
 Remote transport: `FootballRemote.execute(ApiRequest) -> ApiResponse`, EJB in an EAR.
 ApiRequest carries method, path (without /api/v1), query String map, JSON body, opaque session token and requestId.
 ApiResponse carries HTTP status and a JSON envelope. Business endpoints are separate stateless local EJB components implementing DomainEndpoint.handle(request, actor).
@@ -29,10 +29,9 @@ DomainEndpoint owns route matching and calls only its domain's repositories. No 
 
 Shared helpers: `service.support.Json` (Jackson parsing/envelope), `service.support.Requests` (validated input), `domain.DomainException` (code), `contracts.Actor`.
 JPA unit FootballPU, JNDI java:/jdbc/FootballDS. Entities have explicit table names. Repositories do not commit; EJB transactions own boundaries.
-Each domain writes migration proposals under docs/schema-proposals; root reviews and assigns actual migrations.
+数据库迁移编号由主负责人统一分配；历史迁移不改写。
 Public query methods must not initialize, import or change clock/state.
 
-Ownership initially: root = foundation/identity/simulation/publication/portal transport; sol_data = audit only; luna_assets = references only; sol_catalog = supplement only. New implementation permissions are issued explicitly.
 
 ## 2026-10-18 · 查询扩展（兼容v1）
 
@@ -139,18 +138,6 @@ BUYBACK/FIRST_REFUSAL申请行使时，当前模拟owner必须仍为条款debtor
 
 错误状态按FootballFacade：INVALID_INPUT=400、未登录401、FORBIDDEN=403、NOT_FOUND=404；VERSION_CONFLICT、IDEMPOTENCY_CONFLICT、TRANSFER_STATE_CONFLICT、OWNERSHIP_CHANGED、PLAYER_RESERVED、ACTIVE_LOAN、BUDGET_LOCKED为409。INSUFFICIENT_BUDGET、UNKNOWN_MEMBERSHIP、TRADE_CONTEXT_REQUIRED、NEGOTIATION_LIMIT、MARKET_EVENT_LIMIT、FILTER_UNAVAILABLE等业务拒绝为422；不可用服务为503。重试须保留原请求和幂等键；真实编辑使用新键及最新版本。
 
-### 验收与升级恢复边界
+### 验证与迁移
 
-2026-10-20独立测试实例完成18/18 HTTP验收：保留原16组的买卖/反报价/合同、分期、手动归还/买断、奖金/交换、权限、预算锁与旧接口绕过、强制买断超预算回滚、并发严格预算、模拟资料、组合筛选、自由签约、解约金及REAL/GAME全目录不变性；新增GBP1.00固定回购与优先购买权的申请—独立谈判—个人合同—结算—EXERCISED闭环。另验证错误回购金额/重复申请/过早结算拒绝及优先权不绕过普通价格谈判。最终证据为 `audit/trade-prd-20261019/api-acceptance.json`，原16组通过记录保留于 `api-acceptance-16-pass.json`；执行器为 `tools/verify_trade_prd.py`，固定隔离端口8098。此证据不等同正式部署、重启恢复或全部条款/UI已验收；后续结果以统一进度为准。
-
-最终release重验仍为18/18 PASS，并在原自由签约组内增加签后合同优先断言：精确ID+CONTRACTED+年薪20000000联合筛选返回唯一球员，市场和profile GET均标SIMULATED_SIGNED_CONTRACT，FREE_AGENT筛选不再命中，可按当前球队正常起草有费出售。前一轮18组证据留 `api-acceptance-18-pre-contract-priority.json`；最终结果仍以api-acceptance.json为准。
-
-development/test已应用V003–V012，共51张基表；阶段一的40表/无模拟业务记录是迁移前历史快照。升级备份保留于 `.runtime/backups/trade-pre-v003-20261019-161817/before-v003.sql`，SHA256 `89e03d8b064b6e716fc907f5fd1f9202b7d739714e96c1aec7ab9a5a6eb3eddb`。
-
-当前已有模拟业务记录，不能直接删字段/表降级。优先保留加性schema，恢复经核对兼容、配套的EAR/WAR，并保留新业务数据和迁移历史；先在隔离库验证所选程序与schema兼容。若必须全量恢复升级前数据库，会丢失升级后所有写入，须先停服、确认恢复范围、另做当前一致性备份，先恢复到隔离库核对，再决定切换。本文仅提供恢复建议，没有执行回退。
-
-恢复工具为 `tools/recover_trade_backup.py`：默认 `python tools/recover_trade_backup.py` 仅离线核验固定路径/SHA、实际SQL字符集保存头、40表备份计数及迁移文件，输出计划，不连接数据库。`--self-test` 测试外部路径/校验和/危险SQL/目标schema和已存在schema拒绝等纯逻辑。仅显式 `--restore-isolated` 才经database.run(admin=True)新建“配置development库名_recovery_时间_随机安全后缀”的空schema，存在即拒绝；不支持外部备份、自定目标或覆盖。
-
-隔离恢复剔除固定备份中的40条DROP TABLE，拒绝库级DDL/USE/跨库/账号指令；还原后核对40表全部行数及884现实目录球员等关键数量，登记V001/V002基线SHA，按顺序重放V003–V012并登记SHA，最后核对51表及迁移历史。失败保留隔离库供检查，不自动删除。工具不切runtime配置、不启停服务、不修改运行库或MySQL账号/授权；备份中的应用账号仅随隔离数据还原。
-
-2026-10-20仅执行只读plan及纯逻辑自测；`--restore-isolated`、真实导入/迁移重放和切库均未演练，不能宣称一键恢复已验证。隔离恢复写入须明确选择该参数；任何实际切库仍须人工确认范围、当前备份及兼容EAR/WAR，另按受控停服流程实施。
+当前迁移链为V001–V013。执行范围、历史验收与未执行项见 [当前状态](PROJECT_STATUS.md)，数据库升级、固定备份工具边界和Release恢复见 [运维](OPERATIONS.md)。

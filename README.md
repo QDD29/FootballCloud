@@ -1,33 +1,48 @@
-# 绿茵云 Football Cloud
+# 绿茵云 FootballCloud
 
-完整项目私有交付仓库。源码、运行图片、原始业务数据、老师资料和交接文档位于本仓库目录；完整包包含全部资源及审计图片、构建产物，下载入口为[私有Release](https://github.com/QDD29/FootballCloud/releases/tag/delivery-20261013)。
+面向课程本地环境的足球数据与模拟交易平台。Java 8 / javax Java EE 7 / Maven，Tomcat 9门户 → WildFly 10远程EJB → JPA/JNDI → MySQL。保留现实统计REAL、FC属性GAME、独立存档SIMULATION三域隔离。
 
-## 数据与图片资源用途
+当前实现包括英超赛程、球队球员、榜单、FC能力筛选和比较、2D/3D分析、收藏、独立阵容存档，以及合同、工资、预算、交换、租借、分期和附加条款模拟。数据为离线包；模拟操作不改现实事实、不发生实际支付。
 
-**非商用，非盈利，仅用于学术研究用途。**
+## 开始使用
 
-球员、球队、联赛和比赛数据，以及头像、队徽、联赛图标、球衣及相关参考图片，仅用于学术研究、课程实验、教学演示与学习交流。该说明同时覆盖本仓库的完整交付包附件。相关权利、来源和原始许可信息保留，详见[资源用途声明](RESOURCE_USAGE.md)。
+已有本机配置：双击 `启动足球云.cmd`，或在 `FootballCloud/` 执行 `./tools/start_all.ps1`。新电脑先按[环境配置与启动](FootballCloud/docs/GETTING_STARTED.md)准备软件、独立配置、迁移和数据发布。私有配置位于 `.local/`，不随仓库提供。
 
-## 接手入口
+```powershell
+cd FootballCloud
+./tools/build_peer.ps1 -Goal verify
+```
 
-- [项目索引：架构、类与方法定位](FootballCloud/docs/项目索引.md)
+门户位于实际配置端口的 `/football-portal/`；新配置默认8088，协作者最近历史实例使用18088。不要把某台电脑端口或旧验收结果当作当前环境事实。
 
-- [详细交接说明](FootballCloud/docs/PROJECT_HANDOFF.md)
-- [环境配置和启动指南](FootballCloud/docs/AI_SETUP_GUIDE.md)
-- [技术架构说明](FootballCloud/docs/TECHNICAL_ARCHITECTURE.md)
-- [功能说明](FootballCloud/docs/FUNCTIONAL_SPECIFICATION.md)
-- [使用手册](FootballCloud/docs/USER_MANUAL.md)
-- [统一项目规则](FootballCloud/AGENTS.md)
-- [统一进度](项目统一进度.md)
+## 文档
 
-Java 8 / Java EE 7 / Maven / Tomcat 9 / WildFly 10 / JPA / MySQL 5.7。原生HTML/CSS/JavaScript，网站地址http://127.0.0.1:8088/football-portal/#home。
+| 入口 | 内容 |
+|---|---|
+| [环境启动](FootballCloud/docs/GETTING_STARTED.md) | 软件、首次配置、空库与日常启动 |
+| [架构](FootballCloud/docs/ARCHITECTURE.md) | 八模块职责、请求链及常用源码定位 |
+| [功能与使用](FootballCloud/docs/FEATURES_AND_USAGE.md) | 查询、分析、个人存档与交易操作 |
+| [API与数据](FootballCloud/docs/API_AND_DATA.md) | 接口入口、原始数据、口径和资源 |
+| [开发与测试](FootballCloud/docs/DEVELOPMENT_AND_TESTING.md) | 构建、静态校验、回归和隔离验收 |
+| [运维](FootballCloud/docs/OPERATIONS.md) | 部署、迁移、备份、恢复和Release |
+| [当前状态](FootballCloud/docs/PROJECT_STATUS.md) | 本次验证、历史证据与待完成事项 |
+| [课程要求](FootballCloud/docs/COURSE_REQUIREMENTS.md) | 约束、实验成果与课程差距 |
+| [维护规则](FootballCloud/AGENTS.md) | 工程、数据、协作与记录规范 |
 
-## 获取完整包
+## 目录
 
-Release的两个分卷与merge_release.py放在同一目录，执行python merge_release.py。脚本合并为原ZIP并校验完整SHA256；解压后执行python verify_package.py。
+```text
+FootballCloud/       八模块Maven工程、tools、config、docs、design、audit、目录补充数据
+足球云数据/          REAL原始ZIP与CSV
+球员球队联赛资源数据/ FC数据及资源原包
+老师下发的参考资料和作业/ 教师原件
+output/实验二/       已有课程成果
+release/20261013/    历史完整交付包恢复脚本与原始清单
+启动足球云.cmd       已配置环境的日常启动入口
+```
 
-GitHub的Code→Download ZIP下载的是源码快照；所有完整交付资源使用Release分卷。UPLOAD_CONTENTS.json记录每个文件所在位置。大型参考ZIP、WAR/EAR及审计二进制材料完整保存在同一私有仓库Release中。
+目录内原始输入、媒体来源、第三方LICENSE和课程成果保留。工具分类见[工具入口](FootballCloud/tools/README.md)，关键证据见[审计入口](FootballCloud/audit/README.md)。
 
-本仓库和Release保持私有。作者个人密码、本机数据库与第三方软件安装程序不在共享包中，新电脑按配置指南生成自己的环境。
+历史[私有Release](https://github.com/QDD29/FootballCloud/releases/tag/delivery-20261013)包含当时完整分卷及大型参考资源；它与当前Git源码是不同快照。恢复和校验步骤见运维文档，不对当前源码运行旧包清单校验。
 
-本次交付源码构建49测试通过。异机首次配置、导入和运行请按指南验收。照片及老师资料保留原权利；两条AI辅助头像在页面和署名中标识。
+资源**非商用、非盈利，仅用于学术研究**；保留原权利人、来源、署名和许可，详见[资源用途声明](RESOURCE_USAGE.md)。用途声明不替代第三方授权。课程完成状态与应用功能分别记录。
