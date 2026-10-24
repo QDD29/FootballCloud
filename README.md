@@ -35,13 +35,11 @@ cd FootballCloud
 FootballCloud/       八模块Maven工程、tools、config、docs、design、audit、目录补充数据
 足球云数据/          REAL原始ZIP与CSV
 球员球队联赛资源数据/ FC数据及资源原包
-老师下发的参考资料和作业/ 教师原件
-output/实验二/       已有课程成果
 release/20261013/    历史完整交付包恢复脚本与原始清单
 启动足球云.cmd       已配置环境的日常启动入口
 ```
 
-目录内原始输入、媒体来源、第三方LICENSE和课程成果保留。工具分类见[工具入口](FootballCloud/tools/README.md)，关键证据见[审计入口](FootballCloud/audit/README.md)。
+目录内业务原始输入、媒体来源、第三方LICENSE和必要课程审计保留。教师参考资料及实验二环境图已按用户要求从整理分支移除，可从原协作者分支或历史Release恢复。工具分类见[工具入口](FootballCloud/tools/README.md)，关键证据见[审计入口](FootballCloud/audit/README.md)。
 
 历史[私有Release](https://github.com/QDD29/FootballCloud/releases/tag/delivery-20261013)包含当时完整分卷及大型参考资源；它与当前Git源码是不同快照。恢复和校验步骤见运维文档，不对当前源码运行旧包清单校验。
 

@@ -18,6 +18,21 @@ from xml.etree import ElementTree as ET
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT.parent
 NS = {'m': 'http://maven.apache.org/POM/4.0.0'}
+# Explicit user-requested course removals (2026-10-24). Other baseline files
+# under output/ or the course directory remain protected against accidental loss.
+APPROVED_COURSE_REMOVALS = {
+    'output/实验二/01_PaaS服务模式环境图/'+name for name in (
+        '01_绘图依据与工程对应.md', '01_足球云_PaaS服务模式环境图.png',
+        '01_足球云_PaaS服务模式环境图.svg', '取证记录.json', 'layout-check.json',
+        'render_diagram.py', 'svg-render-check.png')
+} | {
+    '老师下发的参考资料和作业/'+name for name in (
+        '1 云计算平台和环境的搭建、配置、与部署机制20260924 (1).pdf',
+        'C0云服务工程概述（Overview）20260910.pdf',
+        'C1+2SOA设计基础和云计算开发环境与平台20261001.pptx',
+        'C1云服务工程概述与基础20260917 (1).pdf',
+        '学号_姓名_班级一Cloud Service Enginee (1).doc')
+}
 
 
 def run(baseline=None):
@@ -136,7 +151,7 @@ def run(baseline=None):
         protected = ['FootballCloud/'+module+'/' for module in modules]
         protected += ['足球云数据/', '球员球队联赛资源数据/', '老师下发的参考资料和作业/',
                       'output/', 'FootballCloud/data/', 'FootballCloud/config/']
-        n = 0
+        n, approved_removals = 0, 0
         for row in tree.split(b'\0'):
             if not row:
                 continue
@@ -145,6 +160,9 @@ def run(baseline=None):
             if not any(name.startswith(prefix) for prefix in protected):
                 continue
             file = ROOT/name
+            if name in APPROVED_COURSE_REMOVALS and not file.exists():
+                approved_removals += 1
+                continue
             check(file.is_file(), 'Missing protected baseline file: '+name)
             if not file.is_file():
                 continue
@@ -153,6 +171,7 @@ def run(baseline=None):
             check(digest==meta.split()[2].decode(), 'Protected baseline bytes changed: '+name)
             n += 1
         counts['unchangedProtectedFiles'] = n
+        counts['approvedRemovedCourseFiles'] = approved_removals
         legacy = ['MANIFEST.sha256','PACKAGE_CONTENTS.json','UPLOAD_CONTENTS.json',
                   'parts-manifest.json','merge_release.py']
         for name in legacy:
