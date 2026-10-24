@@ -1,0 +1,22 @@
+{
+  "baseUrl": "http://127.0.0.1:8098/football-portal/api/v1",
+  "scenarioId": "scenario-7670c2b4-08fa-4905-9e3f-de9c352bdc1b",
+  "actingClub": "club-adda7aa6-f321-493d-8c2d-f0fa6a7df0d1",
+  "before": {
+    "/me/lineups": "4a352764ba747cefa340dbb5d5407c0c4d643dca86acd64f6f4455340c3c1605",
+    "/scenarios/scenario-7670c2b4-08fa-4905-9e3f-de9c352bdc1b/context?actingClub=club-adda7aa6-f321-493d-8c2d-f0fa6a7df0d1": "9fc18195f0c2ddbd7523697bfab89837915dcf9305fbed4ee4d267b1043b7a44",
+    "/scenarios/scenario-7670c2b4-08fa-4905-9e3f-de9c352bdc1b/finance?actingClub=club-adda7aa6-f321-493d-8c2d-f0fa6a7df0d1": "c665ea141d1fda5119bc375920826e6a764da92a657b27b5f294b0821d0cdb48",
+    "/scenarios/scenario-7670c2b4-08fa-4905-9e3f-de9c352bdc1b/roster?actingClub=club-adda7aa6-f321-493d-8c2d-f0fa6a7df0d1": "57b155c91e81a881275e399b8b69f5faea0ef9b7e6da98c652b1f39fa6929403",
+    "/scenarios/scenario-7670c2b4-08fa-4905-9e3f-de9c352bdc1b/market?pageSize=100": "a015eed0ce7773795fd81646c7a4571c769b7b32b6fbc2cd5cbd44a125c68891"
+  },
+  "startedAt": "2026-10-20T09:18:13",
+  "after": {
+    "/me/lineups": "4a352764ba747cefa340dbb5d5407c0c4d643dca86acd64f6f4455340c3c1605",
+    "/scenarios/scenario-7670c2b4-08fa-4905-9e3f-de9c352bdc1b/context?actingClub=club-adda7aa6-f321-493d-8c2d-f0fa6a7df0d1": "9fc18195f0c2ddbd7523697bfab89837915dcf9305fbed4ee4d267b1043b7a44",
+    "/scenarios/scenario-7670c2b4-08fa-4905-9e3f-de9c352bdc1b/finance?actingClub=club-adda7aa6-f321-493d-8c2d-f0fa6a7df0d1": "c665ea141d1fda5119bc375920826e6a764da92a657b27b5f294b0821d0cdb48",
+    "/scenarios/scenario-7670c2b4-08fa-4905-9e3f-de9c352bdc1b/roster?actingClub=club-adda7aa6-f321-493d-8c2d-f0fa6a7df0d1": "57b155c91e81a881275e399b8b69f5faea0ef9b7e6da98c652b1f39fa6929403",
+    "/scenarios/scenario-7670c2b4-08fa-4905-9e3f-de9c352bdc1b/market?pageSize=100": "a015eed0ce7773795fd81646c7a4571c769b7b32b6fbc2cd5cbd44a125c68891"
+  },
+  "result": "PASS",
+  "finishedAt": "2026-10-20T09:19:05"
+}

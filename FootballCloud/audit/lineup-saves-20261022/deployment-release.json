@@ -1,0 +1,67 @@
+{
+  "checkedAt": "2026-10-24T11:52:40.360011",
+  "services": {
+    "18088": {
+      "health": {
+        "status": "UP",
+        "layer": "WildFly EJB / JPA / MySQL",
+        "release": {
+          "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+          "realPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+          "catalogPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+          "gameSnapshotId": "game-743b779b-3cca-4a4c-8516-36629c645e06",
+          "identityMappingVersion": "UNMATCHED_V1",
+          "version": 1
+        }
+      },
+      "war": "bbca3603dc7daa0ef3cd7df0c94d31c5e6a608b28e1659dce46571e52a124219",
+      "ear": "41ed9cbcbc8255d8caaaf63a09f19b4154551d9a9890e2da3a5fcfed73a850fc"
+    },
+    "8098": {
+      "health": {
+        "status": "UP",
+        "layer": "WildFly EJB / JPA / MySQL",
+        "release": {
+          "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+          "realPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+          "catalogPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+          "gameSnapshotId": "game-743b779b-3cca-4a4c-8516-36629c645e06",
+          "identityMappingVersion": "UNMATCHED_V1",
+          "version": 1
+        }
+      },
+      "war": "bbca3603dc7daa0ef3cd7df0c94d31c5e6a608b28e1659dce46571e52a124219",
+      "ear": "41ed9cbcbc8255d8caaaf63a09f19b4154551d9a9890e2da3a5fcfed73a850fc"
+    }
+  },
+  "files": {
+    "index.html": "2f4d088b5957ea63813ede41102833cccf6809f4e01e9758bf88dbfaebf1b9a5",
+    "assets/personal.js": "a4db18318652eca42a7b439fc81be81b2776bc47b992552ccf57409bd017e12b",
+    "assets/simulation.js": "a870d180057672d395b5156755522c79651d4bc01d1a923c7dae77f4782e6a6d",
+    "assets/trade-desk.js": "e3b391ba6eb3be37273ef51d04987dd49c248102b28225afa57bc4f466c89bab",
+    "assets/lineup-saves.css": "9b065c33bf6c1b0fd82ef83e688b5a514622f42e881d1d2e5e825d0eceac561a"
+  },
+  "schema": {
+    "development": {
+      "tables": 52,
+      "V013": "4854d3bbd2d840fcf6e3e9e6d5880a4f5c4575d04b8f3ec4da67c660a8345f2e"
+    },
+    "test": {
+      "tables": 52,
+      "V013": "4854d3bbd2d840fcf6e3e9e6d5880a4f5c4575d04b8f3ec4da67c660a8345f2e"
+    }
+  },
+  "result": "PASS",
+  "unitTests": {
+    "tests": 147,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cleanup": {
+    "checkedAt": "2026-10-24T11:57:33.291726",
+    "testContainers": "stopped after verification; database and evidence retained",
+    "development": "UP at 18088",
+    "viewport": "reset; development tab left open"
+  }
+}

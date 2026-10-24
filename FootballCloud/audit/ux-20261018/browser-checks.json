@@ -1,0 +1,143 @@
+{
+  "result": "PASS",
+  "abilityOrder": {
+    "comparisonTop": 1486.4583740234375,
+    "directoryTop": 605.7916870117188,
+    "emptyVisible": false,
+    "sectionOrder": [
+      "filter-panel",
+      "directory-panel panel",
+      "compare-panel panel"
+    ]
+  },
+  "rankingAutoLocation": {
+    "located": "50Erling Haaland2953",
+    "page": "第 3 / 43 页",
+    "search": ""
+  },
+  "finalThreePlayerLayout": {
+    "heroes": [
+      {
+        "width": 370.4375,
+        "x": 56.66666793823242,
+        "y": 0.125
+      },
+      {
+        "width": 370.4479370117187,
+        "x": 447.1041870117187,
+        "y": 0.125
+      },
+      {
+        "width": 370.4479370117187,
+        "x": 837.5521240234375,
+        "y": 0.125
+      }
+    ],
+    "labels": [
+      "A",
+      "B",
+      "C"
+    ],
+    "maxDotError": 0.0012292652574359408,
+    "radars": [
+      {
+        "width": 370.4375,
+        "x": 56.66666793823242,
+        "y": 1380.291748046875
+      },
+      {
+        "width": 370.4479370117187,
+        "x": 447.1041870117187,
+        "y": 1380.291748046875
+      },
+      {
+        "width": 370.4479370117187,
+        "x": 837.5521240234375,
+        "y": 1380.291748046875
+      }
+    ],
+    "width": 1280
+  },
+  "responsiveLayouts": [
+    {
+      "heroes": [
+        {
+          "w": 249.1041717529297,
+          "x": 48.66666793823242,
+          "y": -912.7083740234376
+        },
+        {
+          "w": 249.11459350585935,
+          "x": 317.7708435058594,
+          "y": -912.7083740234376
+        },
+        {
+          "w": 249.1041717529297,
+          "x": 586.8854370117188,
+          "y": -912.7083740234376
+        }
+      ],
+      "radars": [
+        {
+          "w": 249.1041717529297,
+          "x": 48.66666793823242,
+          "y": 454.125
+        },
+        {
+          "w": 249.11459350585935,
+          "x": 317.7708435058594,
+          "y": 454.125
+        },
+        {
+          "w": 249.1041717529297,
+          "x": 586.8854370117188,
+          "y": 454.125
+        }
+      ],
+      "width": 900
+    },
+    {
+      "heroes": [
+        {
+          "w": 565.6666870117188,
+          "x": 56.66666793823242,
+          "y": 0.125
+        },
+        {
+          "w": 565.6666870117188,
+          "x": 642.3333740234375,
+          "y": 0.125
+        }
+      ],
+      "radars": [
+        {
+          "w": 565.6666870117188,
+          "x": 56.66666793823242,
+          "y": 1380.291748046875
+        },
+        {
+          "w": 565.6666870117188,
+          "x": 642.3333740234375,
+          "y": 1380.291748046875
+        }
+      ],
+      "width": 1280
+    }
+  ],
+  "checks": [
+    "Ability preview dialog with radar and source values",
+    "Multiple ranges AND:142 players",
+    "Ability sorted results direct page3/4",
+    "Team player query finds Bournemouth and Man City",
+    "Team overview and roster direct page3/4",
+    "Expanded player metrics and match history direct page4/4",
+    "Haaland search returns35 played matches",
+    "Unique player ranking auto-location at global rank50/page3",
+    "Real player goals sort and page45/45",
+    "Lineup player Enter jump page30/30 without form submission"
+  ],
+  "console": [],
+  "limitations": [
+    "Simulation market/offer pagination validated by actual controller VM regression; no new scenario or transfer business records created."
+  ]
+}

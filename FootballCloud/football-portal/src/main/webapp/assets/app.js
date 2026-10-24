@@ -19,7 +19,7 @@
 
   const state = {
     snapshotId: '', snapshots: [], players: [], page: 1, total: 0, selectedId: '',
-    compared: [], playerNameById: new Map(), playerById: new Map(), teamNames: new Map(), attributeFilter: '', currentPlayer: null, attributes: [], warnings: [], requestSerial: 0, directorySerial: 0
+    compared: [], playerNameById: new Map(), playerById: new Map(), teamNames: new Map(), attributeFilter: '', currentPlayer: null, attributes: [], warnings: [], requestSerial: 0, directorySerial: 0, definitions: []
   };
   const session = { user: null, csrfToken: null, workspaces: [] };
   let activeRelease = null;
@@ -130,6 +130,7 @@
     els.connection.classList.remove('ready', 'error');
     if (kind) els.connection.classList.add(kind);
     els.connection.lastChild.textContent = label;
+    els.connection.hidden = kind !== 'error';
   }
 
   function announce(message, isError = true) {
@@ -212,7 +213,7 @@
       els.snapshotSelect.value = state.snapshotId;
       const chosen = selectedSnapshot();
       els.snapshotMeta.textContent = chosen ? `更新日期 ${safeText(firstDefined(chosen.gameDate, chosen.snapshotDate), '—')}` : '';
-      await loadGameTeams();
+      await Promise.all([loadGameTeams(), loadAttributeDefinitions()]);
       await loadPlayers(1);
     } catch (error) {
       setConnection('error', '业务服务不可用');
@@ -269,6 +270,7 @@
       const avatar = mediaImage('player', id, playerName(player), 'mini-avatar fc-directory-portrait');
       const name = document.createElement('strong');
       name.textContent = playerName(player);
+      name.title = name.textContent;
       open.append(avatar, name);
       open.addEventListener('click', () => loadAttributes(player, true));
       nameCell.append(open);
@@ -277,10 +279,15 @@
       const teamId = firstDefined(player.gameTeamId, player.teamId);
       const teamName = safeText(firstDefined(player.gameTeamName, player.teamName, state.teamNames.get(String(teamId)), teamId));
       if (teamId) teamCell.append(mediaImage('team', teamId, teamName, 'fc-directory-crest'));
-      const teamLabel = document.createElement('span'); teamLabel.textContent = teamName; teamCell.append(teamLabel);
+      const teamLabel = document.createElement('span'); teamLabel.textContent = teamName; teamLabel.title = teamName; teamCell.append(teamLabel);
       const ratingCell = document.createElement('td');
       ratingCell.className = 'rating-cell';
       ratingCell.textContent = displayNumber(player.overallrating);
+      const sortCode = $('#game-sort').value;
+      if (!['name', 'team', 'overallrating'].includes(sortCode)) {
+        const label = $('#game-sort').selectedOptions[0] && $('#game-sort').selectedOptions[0].textContent || sortCode;
+        ratingCell.append(node('small', 'fc-sort-value', `${label} ${displayNumber(player.numericAttributes && player.numericAttributes[sortCode])}`));
+      }
       const compareCell = document.createElement('td');
       const compare = document.createElement('input');
       compare.type = 'checkbox';
@@ -290,7 +297,11 @@
       compare.setAttribute('aria-label', `将 ${playerName(player)} 加入比较`);
       compare.addEventListener('change', () => toggleCompared(player));
       compareCell.append(compare);
-      row.append(nameCell, teamCell, ratingCell, compareCell);
+      const previewCell = document.createElement('td');
+      const preview = node('button', 'quiet-button fc-preview-button', '预览能力');
+      preview.type = 'button'; preview.setAttribute('aria-label', `预览 ${playerName(player)} 的能力`);
+      preview.addEventListener('click', () => previewAbility(player)); previewCell.append(preview);
+      row.append(nameCell, teamCell, ratingCell, previewCell, compareCell);
       els.rows.append(row);
     });
     const detailCompare = $('#fc-detail-compare');
@@ -302,8 +313,130 @@
     }
   }
 
+  async function loadAttributeDefinitions() {
+    const snapshotId = state.snapshotId;
+    try {
+      const response = await api(`/game/attribute-definitions?${buildQuery({ snapshotId })}`);
+      if (snapshotId !== state.snapshotId) return;
+      state.definitions = asArray(response.data).filter(item => item.interpretationStatus === 'APPROVED');
+      const previous = $('#game-sort').value;
+      $('#game-sort').replaceChildren(new Option('姓名', 'name'), new Option('所属球队', 'team'));
+      state.definitions.forEach(item => $('#game-sort').add(new Option(item.label || item.rawCode, item.rawCode)));
+      if ([...$('#game-sort').options].some(option => option.value === previous)) $('#game-sort').value = previous;
+      $('#game-range-add').disabled = false;
+      document.querySelectorAll('.fc-range-code').forEach(select => populateRangeFields(select));
+    } catch (error) {
+      if (snapshotId === state.snapshotId) announce(`能力筛选字典读取失败。${failureMessage(error)}`);
+    }
+  }
+
+  function populateRangeFields(select) {
+    const old = select.value;
+    select.replaceChildren(new Option('选择能力', ''));
+    state.definitions.forEach(item => select.add(new Option(item.label || item.rawCode, item.rawCode)));
+    select.value = old;
+  }
+
+  function collectGameRanges() {
+    const ranges = [], seen = new Set();
+    for (const row of document.querySelectorAll('.fc-range-row')) {
+      const code = row.querySelector('select').value;
+      const minText = row.querySelector('[data-range="min"]').value;
+      const maxText = row.querySelector('[data-range="max"]').value;
+      if (!code && !minText && !maxText) continue;
+      if (!code || (!minText && !maxText)) throw new Error('每个能力条件请选择能力，并至少填写一个范围边界。');
+      if (seen.has(code)) throw new Error('同一能力请在一条条件中设置范围。');
+      const min = minText === '' ? 0 : Number(minText), max = maxText === '' ? 100 : Number(maxText);
+      if (!Number.isFinite(min) || !Number.isFinite(max) || min < 0 || max > 100 || min > max) throw new Error('能力范围须在 0–100 内，且下限不能大于上限。');
+      seen.add(code); ranges.push({ code, min, max });
+    }
+    return ranges;
+  }
+
+  function addGameRange() {
+    if (document.querySelectorAll('.fc-range-row').length >= 12) { announce('最多同时设置 12 个能力范围。'); return; }
+    const row = node('div', 'fc-range-row');
+    const field = node('select', 'fc-range-code'); field.setAttribute('aria-label', '筛选能力'); populateRangeFields(field);
+    const input = bound => {
+      const element = node('input'); element.type = 'number'; element.min = 0; element.max = 100; element.step = 1;
+      element.dataset.range = bound; element.placeholder = bound === 'min' ? '最低 0' : '最高 100';
+      element.setAttribute('aria-label', bound === 'min' ? '能力范围下限' : '能力范围上限'); return element;
+    };
+    const remove = node('button', 'quiet-button', '移除'); remove.type = 'button'; remove.addEventListener('click', () => row.remove());
+    row.append(field, input('min'), node('span', '', '至'), input('max'), remove); $('#game-range-rows').append(row); field.focus();
+  }
+
+  let previewSerial = 0;
+  let previewReturnFocus = null;
+  async function previewAbility(player) {
+    const dialog = $('#game-preview');
+    const serial = ++previewSerial, snapshotId = state.snapshotId;
+    previewReturnFocus = document.activeElement;
+    $('#game-preview-title').textContent = '能力预览';
+    const content = $('#game-preview-content'); content.replaceChildren(node('p', 'subtle', '正在读取能力…'));
+    if (!dialog.open) dialog.showModal();
+    try {
+      const response = await api(`/game/players/${encodeURIComponent(identifier(player))}/attributes?${buildQuery({ snapshotId })}`);
+      if (serial !== previewSerial || snapshotId !== state.snapshotId || !dialog.open) return;
+      const data = response.data || {}, attributes = normalizedAttributes(data.attributes);
+      const hero = node('div', 'fc-preview-hero');
+      hero.append(mediaImage('player', identifier(player), playerName(player), 'fc-preview-portrait'));
+      const overview = node('div');
+      overview.append(node('h3', '', playerName(data) === '未命名球员' ? playerName(player) : playerName(data)),
+        node('p', 'subtle', state.teamNames.get(String(data.gameTeamId || player.gameTeamId)) || '球队未标注'),
+        node('strong', '', `总评 ${displayNumber(approvedValue(attributes.find(a => a.rawCode === 'overallrating')))} · 潜力 ${displayNumber(approvedValue(attributes.find(a => a.rawCode === 'potential')))}`));
+      hero.append(overview);
+      const chart = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); chart.setAttribute('role', 'img'); chart.setAttribute('aria-label', `${playerName(player)} 的六项能力雷达图`);
+      const caption = node('div', 'fc-preview-caption'); renderRadar(chart, attributes, caption, true);
+      const compare = node('button', 'primary-button', state.compared.includes(identifier(player)) ? '移出比较' : '加入比较'); compare.type = 'button';
+      compare.disabled = !state.compared.includes(identifier(player)) && state.compared.length >= 3;
+      if (compare.disabled) compare.textContent = '已选满 3 人';
+      compare.addEventListener('click', () => { toggleCompared(player); dialog.close(); });
+      content.replaceChildren(hero, chart, caption, node('p', 'subtle', 'FC 游戏能力'), compare);
+    } catch (error) {
+      if (serial !== previewSerial || !dialog.open) return;
+      const retry = node('button', 'quiet-button', '重试'); retry.type = 'button'; retry.onclick = () => previewAbility(player);
+      content.replaceChildren(node('p', '', failureMessage(error)), retry);
+    }
+  }
+
+  function initializeGameTools() {
+    const toolbar = node('div', 'fc-game-sort');
+    const sortLabel = node('label', 'filter-field'); sortLabel.append(node('span', '', '排序方式'));
+    const sort = node('select'); sort.id = 'game-sort'; sort.add(new Option('姓名', 'name')); sort.add(new Option('所属球队', 'team')); sortLabel.append(sort);
+    const directionLabel = node('label', 'filter-field'); directionLabel.append(node('span', '', '顺序'));
+    const direction = node('select'); direction.id = 'game-sort-direction'; direction.add(new Option('升序', 'asc')); direction.add(new Option('降序', 'desc')); directionLabel.append(direction);
+    toolbar.append(sortLabel, directionLabel); $('.directory-panel .panel-heading').after(toolbar);
+    [sort, direction].forEach(select => select.addEventListener('change', () => loadPlayers(1)));
+    const ranges = node('div', 'fc-game-ranges');
+    const header = node('div', 'fc-range-heading'); header.append(node('strong', '', '多项能力范围'));
+    const add = node('button', 'quiet-button', '+ 添加能力条件'); add.type = 'button'; add.id = 'game-range-add'; add.disabled = true; add.onclick = addGameRange;
+    const reset = node('button', 'quiet-button', '清空筛选'); reset.type = 'button';
+    reset.onclick = () => { $('#game-range-rows').replaceChildren(); els.search.value = ''; els.team.value = ''; els.minRating.value = ''; loadPlayers(1); };
+    header.append(add, reset); const rows = node('div'); rows.id = 'game-range-rows';
+    const rangeHelp = node('details', 'fc-filter-help');
+    rangeHelp.append(node('summary', '', '条件说明'), node('p', '', '同时满足所有条件；空白上下限按 0 和 100 处理。'));
+    ranges.append(header, rows, rangeHelp);
+    els.filters.append(ranges);
+    const jump = node('form', 'fc-page-jump'); const label = node('label', '', '跳至');
+    const input = node('input'); input.id = 'game-page-jump'; input.type = 'number'; input.min = 1; input.step = 1; input.value = 1; input.required = true; input.setAttribute('aria-label', '能力目录页码'); label.append(input);
+    const button = node('button', 'quiet-button', '跳转'); button.id = 'game-jump-button'; button.type = 'submit'; jump.append(label, node('span', '', '页'), button);
+    jump.addEventListener('submit', event => { event.preventDefault(); if (jump.reportValidity()) loadPlayers(Number(input.value)); });
+    els.pageLabel.parentElement.append(jump);
+    const dialog = node('dialog', 'fc-ability-preview'); dialog.id = 'game-preview'; dialog.setAttribute('aria-labelledby', 'game-preview-title');
+    const heading = node('div', 'fc-preview-heading'); const title = node('h2'); title.id = 'game-preview-title';
+    const close = node('button', 'quiet-button', '关闭'); close.type = 'button'; close.onclick = () => dialog.close();
+    heading.append(title, close); const body = node('div'); body.id = 'game-preview-content'; dialog.append(heading, body); document.body.append(dialog);
+    dialog.addEventListener('click', event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } });
+    dialog.addEventListener('close', () => { ++previewSerial; if (previewReturnFocus && previewReturnFocus.isConnected) previewReturnFocus.focus(); });
+  }
+
   async function loadPlayers(page = 1) {
     if (!state.snapshotId) return;
+    let ranges;
+    try { ranges = collectGameRanges(); } catch (error) { announce(error.message); return; }
+    const queryKey = JSON.stringify([state.snapshotId, els.search.value, els.team.value, els.minRating.value, ranges, $('#game-sort').value, $('#game-sort-direction').value]);
+    if (state.directoryQuery !== queryKey) { page = 1; state.directoryQuery = queryKey; }
     const serial = ++state.directorySerial;
     state.page = page;
     const params = buildQuery({
@@ -312,9 +445,13 @@
       pageSize: PAGE_SIZE,
       keyword: els.search.value,
       gameTeamId: els.team.value,
-      minOverall: els.minRating.value
+      minOverall: els.minRating.value,
+      ranges: ranges.length ? JSON.stringify(ranges) : '',
+      sortBy: $('#game-sort').value, sortDirection: $('#game-sort-direction').value
     });
     setDirectoryState('正在读取球员…', false);
+    els.previous.disabled = true; els.next.disabled = true;
+    $('#game-page-jump').disabled = true; $('#game-jump-button').disabled = true;
     els.rows.replaceChildren();
     try {
       const response = await api(`/game/players?${params}`);
@@ -327,9 +464,12 @@
       const pageCount = Math.max(1, Math.ceil(state.total / PAGE_SIZE));
       els.count.textContent = Number.isFinite(state.total) ? String(state.total) : '—';
       els.pageLabel.textContent = `第 ${page} / ${pageCount} 页`;
+      $('#game-page-jump').max = pageCount; $('#game-page-jump').value = page;
+      $('#game-page-jump').disabled = state.total === 0;
+      $('#game-jump-button').disabled = state.total === 0;
       els.previous.disabled = page <= 1;
       els.next.disabled = page >= pageCount || state.players.length === 0;
-      setDirectoryState(state.players.length ? `显示 ${state.players.length} 名球员` : '没有符合筛选条件的球员。', false);
+      setDirectoryState(state.players.length ? '' : '没有符合筛选条件的球员。', false);
       updateWarnings(response.warnings);
       if (state.selectedId && !state.players.some(player => identifier(player) === state.selectedId)) {
         resetPlayerDetail();
@@ -553,6 +693,11 @@
         shownValue.textContent = approved ? displayNumber(value) : safeText(attribute.rawValue, '未提供');
         row.append(name, track, shownValue);
         row.title = `${name.textContent} · ${shownValue.textContent}`;
+        if (approved && value >= 0 && value <= 100 && window.fcMetricPreview) {
+          row.removeAttribute('title');
+          window.fcMetricPreview.attach(row, { domain: 'GAME', playerId: state.selectedId, name: playerName(state.currentPlayer || {}),
+            version: state.snapshotId, metric: attribute.rawCode, label: name.textContent, value, source: 'FC26', series: [] });
+        }
         section.append(row);
       });
       els.attributeGroups.append(section);
@@ -598,12 +743,27 @@
     const potential = approvedValue(attributes.find(attribute => attribute.rawCode === 'potential'));
     els.detailOverall.textContent = displayNumber(firstDefined(player.overallrating, data.overallrating, overall));
     els.detailPotential.textContent = displayNumber(firstDefined(player.potential, data.potential, potential));
+    if (window.fcMetricPreview) {
+      [[els.detailOverall.closest('.rating-orb'), 'overallrating', '总评', overall], [els.detailPotential.parentElement, 'potential', '潜力', potential]].forEach(([element, metric, label, value]) => {
+        window.fcMetricPreview.attach(element, { domain: 'GAME', playerId: state.selectedId, name: els.detailName.textContent,
+          version: state.snapshotId, metric, label, value, source: 'FC26', series: [] });
+      });
+    }
     const match = safeText(firstDefined(data.matchStatus, player.matchStatus), 'UNMATCHED');
     els.matchStatus.hidden = true;
     els.detailDate.textContent = safeText(firstDefined(data.gameDate, data.snapshotDate, selectedSnapshot() && selectedSnapshot().gameDate));
     els.detailBatch.textContent = safeText(firstDefined(data.exportBatch, selectedSnapshot() && selectedSnapshot().exportBatch));
     els.detailDictionary.textContent = safeText(firstDefined(data.dictionaryVersion, response.meta && response.meta.dictionaryVersion));
     $('#fc-favorite').onclick = () => window.dispatchEvent(new CustomEvent('fc:add-favorite', { detail: { type: 'GAME_PLAYER', subjectId: state.selectedId, version: state.snapshotId } }));
+    let detailAnalysis = $('#fc-detail-analysis');
+    if (!detailAnalysis) {
+      detailAnalysis = node('button', 'quiet-button', '在图中查看'); detailAnalysis.type = 'button'; detailAnalysis.id = 'fc-detail-analysis';
+      $('.player-hero', els.detailContent).append(detailAnalysis);
+    }
+    detailAnalysis.onclick = () => {
+      const detail = { domain: 'GAME', id: state.selectedId, name: els.detailName.textContent, snapshotId: state.snapshotId };
+      navigate('analytics', 'analysis'); window.dispatchEvent(new CustomEvent('fc:analysis-focus', { detail }));
+    };
     let detailCompare = $('#fc-detail-compare');
     if (!detailCompare) {
       detailCompare = node('button', 'primary-button');
@@ -646,6 +806,8 @@
     $('#detail-feedback').hidden = true;
     $('#detail-retry').onclick = null;
     $('#game-view').classList.remove('has-player-detail');
+    $('.detail-panel', $('#game-view')).hidden = true;
+    const preview = $('#game-preview'); if (preview && preview.open) preview.close();
     $('#detail-title').textContent = '选择一名球员';
   }
 
@@ -658,6 +820,7 @@
     const hasPrevious = !els.detailContent.hidden && !!state.currentPlayer;
     state.selectedId = id;
     renderPlayerRows();
+    $('.detail-panel', $('#game-view')).hidden = false;
     els.detailContent.inert = true;
     els.detailContent.setAttribute('aria-busy', 'true');
     els.detailEmpty.hidden = true;
@@ -718,6 +881,7 @@
       const player = comparedPlayer(id);
       const chip = document.createElement('span'); chip.className = 'selected-player';
       const label = document.createElement('span'); label.textContent = player ? playerName(player) : id;
+      label.title = label.textContent;
       const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', `移除 ${label.textContent}`);
       remove.addEventListener('click', () => { state.compared = state.compared.filter(item => item !== id); renderCompareSelection(); renderPlayerRows(); });
       chip.append(mediaImage('player', id, label.textContent, 'fc-selected-portrait'), label, remove); els.compareSelection.append(chip);
@@ -743,46 +907,39 @@
     const metadata = node('div', 'compare-metadata');
     metadata.hidden = true;
     const hero = node('div', 'fc-compare-heroes');
+    hero.style.setProperty('--compare-count', Math.max(1, players.length));
     players.forEach((player, index) => {
       const local = comparedPlayer(player.gamePlayerId);
       const card = node('article', 'fc-compare-hero');
       card.style.setProperty('--player-color', colors[index]);
-      card.append(node('span', 'fc-compare-player-index', String(index + 1)));
+      card.append(node('span', 'fc-compare-player-index', String.fromCharCode(65 + index)));
       card.append(mediaImage('player', player.gamePlayerId, player.name, 'fc-compare-portrait'));
       const info = node('div', 'fc-compare-hero-info');
       const teamId = firstDefined(player.gameTeamId, local.gameTeamId);
       const teamName = safeText(state.teamNames.get(String(teamId)), '球队');
       const crest = node('div', 'fc-compare-team');
       if (teamId) crest.append(mediaImage('team', teamId, teamName, 'fc-compare-crest'));
-      crest.append(node('span', '', teamName));
-      info.append(crest, node('h3', '', safeText(player.name, playerName(local))));
+      const teamText = node('span', '', teamName); teamText.title = teamName; crest.append(teamText);
+      const name = node('h3', '', safeText(player.name, playerName(local))); name.title = name.textContent;
+      info.append(crest, name);
       const ratings = node('div', 'fc-compare-ratings');
       ratings.append(node('span', '', `总评 ${displayNumber(local.overallrating)}`), node('span', '', `潜力 ${displayNumber(local.potential)}`));
       info.append(ratings); card.append(info); hero.append(card);
     });
-    if (players.length < 3) {
-      const empty = node('button', 'fc-compare-add');
-      empty.type = 'button';
-      empty.setAttribute('aria-label', '从球员目录添加比较球员');
-      empty.addEventListener('click', () => {
-        const available = $('.compare-check:not(:checked):not(:disabled)', els.rows);
-        if (available) available.focus();
-        else els.search.focus();
-      });
-      empty.append(node('span', 'fc-compare-plus', '+'), node('strong', '', '还可添加球员'), node('small', '', '最多比较 3 人'));
-      hero.append(empty);
-    }
     const board = node('section', 'fc-compare-board');
     const heading = node('div', 'fc-compare-board-heading');
     heading.append(node('h3', '', '关键属性对比'));
     const legend = node('div', 'fc-compare-legend');
     players.forEach((player, index) => {
-      const item = node('span', '', `${index + 1} · ${safeText(player.name, '未命名球员')}`);
+      const item = node('span', '', `${String.fromCharCode(65 + index)} · ${safeText(player.name, '未命名球员')}`);
+      item.title = item.textContent;
       item.style.setProperty('--player-color', colors[index]);
       legend.append(item);
     });
     heading.append(legend); board.append(heading);
-    board.append(node('p', 'fc-compare-note', '刻度 0 至 100；差值范围为已提供数值的最大值与最小值之差。'));
+    const scaleHelp = node('details', 'fc-filter-help');
+    scaleHelp.append(node('summary', '', '指标说明'), node('p', '', '刻度 0 至 100；差值范围为已提供数值的最大值与最小值之差。'));
+    board.append(scaleHelp);
     const rows = node('div', 'fc-compare-axis-list');
     const axisHead = node('div', 'fc-compare-axis-heading');
     axisHead.append(node('span', '', '能力'), node('span', '', '各球员数值'), node('span', '', '差值范围'));
@@ -794,8 +951,9 @@
       const label = node('strong', 'fc-compare-axis-label', safeText(definition.label, code));
       const axis = node('div', 'fc-compare-axis');
       const tickLabels = node('div', 'fc-compare-axis-ticks');
-      ['0', '50', '100'].forEach(tick => tickLabels.append(node('span', '', tick)));
+      [0, 25, 50, 75, 100].forEach(tick => { const label = node('span', '', tick); label.style.left = `${tick}%`; tickLabels.append(label); });
       const rail = node('div', 'fc-compare-axis-rail');
+      [0, 25, 50, 75, 100].forEach(tick => { const mark = node('span', 'fc-compare-scale-mark'); mark.style.left = `${tick}%`; rail.append(mark); });
       const numbers = [];
       players.forEach((player, index) => {
         const value = valueFor(definition, player.gamePlayerId);
@@ -805,7 +963,8 @@
         dot.style.left = `${value}%`;
         dot.style.setProperty('--player-color', colors[index]);
         dot.style.setProperty('--player-index', index);
-        dot.dataset.playerIndex = String(index);
+        dot.dataset.playerIndex = String(index); dot.dataset.value = value;
+        dot.textContent = String.fromCharCode(65 + index);
         dot.title = `${safeText(player.name)} · ${safeText(definition.label, code)} ${displayNumber(value)}`;
         dot.setAttribute('aria-label', dot.title);
         rail.append(dot);
@@ -819,7 +978,7 @@
       const values = node('div', 'fc-compare-axis-values');
       players.forEach((player, index) => {
         const value = valueFor(definition, player.gamePlayerId);
-        const item = node('span', value === null ? 'is-missing' : '', `${index + 1} · ${value === null ? '未提供' : displayNumber(value)}`);
+        const item = node('span', value === null ? 'is-missing' : '', `${String.fromCharCode(65 + index)} · ${value === null ? '未提供' : displayNumber(value)}`);
         item.title = `${safeText(player.name)}：${value === null ? '未提供' : displayNumber(value)}`;
         item.style.setProperty('--player-color', colors[index]); values.append(item);
       });
@@ -833,7 +992,8 @@
     players.forEach((player, index) => {
       const card = node('section', 'compare-radar-card');
       card.style.setProperty('--player-color', colors[index]);
-      const heading = node('h4', '', `${index + 1} · ${safeText(player.name, '未命名球员')}`);
+      const heading = node('h4', '', `${String.fromCharCode(65 + index)} · ${safeText(player.name, '未命名球员')}`);
+      heading.title = heading.textContent;
       const chart = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       chart.setAttribute('role', 'img'); chart.setAttribute('aria-label', `${heading.textContent} 的六项能力`);
       const attributes = selectedCodes.map(code => ({ rawCode: code, label: byCode.get(code) && byCode.get(code).label, interpretationStatus: 'APPROVED', numericValue: valueFor(byCode.get(code), player.gamePlayerId) }));
@@ -925,6 +1085,9 @@
       const user = session.user;
       els.userLabel.textContent = user ? safeText(user.displayName || user.username, '已登录') : '访客';
       $('#logout-button').hidden = !user;
+      $('#account-action').hidden = Boolean(user);
+      $('#account-action').textContent = '登录';
+      els.userLabel.title = els.userLabel.textContent;
       const role = user && user.role;
       const maintainer = role === 'ADMIN' || role === 'MAINTAINER';
       $('[data-nav="admin"]').hidden = !maintainer;
@@ -934,6 +1097,9 @@
       if (error.status === 401 || error.code === 'UNAUTHENTICATED') {
         session.user = null; session.csrfToken = null; session.workspaces = [];
         els.userLabel.textContent = '访客';
+        $('#account-action').textContent = '登录';
+        $('#account-action').hidden = false;
+        els.userLabel.title = '访客';
         $('#logout-button').hidden = true;
         $('[data-nav="admin"]').hidden = true; $('[data-nav="users"]').hidden = true;
         window.dispatchEvent(new CustomEvent('fc:session', { detail: { user: null, workspaces: [] } }));
@@ -1009,21 +1175,22 @@
   }
 
   const viewElements = {
-    game: $('#game-view'), real: $('#real-view'), simulation: $('#simulation-view'), personal: $('#personal-view'), admin: $('#admin-view'), users: $('#users-view')
+    game: $('#game-view'), real: $('#real-view'), analytics: $('#analytics-view'), simulation: $('#simulation-view'), personal: $('#personal-view'), admin: $('#admin-view'), users: $('#users-view')
   };
   function navigate(view, fragment, realTab) {
+    closeUserMenu();
     const target = viewElements[view] ? view : 'game';
     Object.entries(viewElements).forEach(([key, element]) => { element.hidden = key !== target; element.classList.toggle('active', key === target); });
     const resolvedRealTab = target === 'real' && fragment === 'home' ? 'home' : realTab;
-    const activeKey = target === 'real' ? (resolvedRealTab === 'standings' ? 'leaderboards' : fragment === 'schedule' ? 'schedule' : (resolvedRealTab || fragment || 'home')) : (target === 'personal' ? 'workspace' : target === 'simulation' ? 'market' : target);
+    const activeKey = target === 'real' ? (resolvedRealTab === 'standings' ? 'leaderboards' : fragment === 'schedule' ? 'schedule' : (resolvedRealTab || fragment || 'home')) : (target === 'personal' ? 'workspace' : target === 'simulation' ? 'market' : target === 'analytics' ? 'analysis' : target);
     const links = [...document.querySelectorAll('[data-view-target]')];
     const visible = link => !link.hidden && link.getClientRects().length > 0;
     const activeLink = links.find(link => visible(link) && link.dataset.nav === activeKey)
       || links.find(link => link.dataset.nav === activeKey)
       || links.find(link => visible(link) && link.dataset.viewTarget === target);
     links.forEach(link => { const active = link === activeLink; link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
-    const viewLabels = { game: '能力', real: ({ home: '英超首页', competitions: '赛事中心', teams: '英超球队', players: '英超球员', schedule: '英超赛程', leaderboards: '英超榜单' }[activeKey] || '英超数据'), simulation: '模拟市场', personal: '我的空间', admin: '数据管理', users: '账号管理' };
-    const contextLabels = { game: '球员能力', real: '英超 · 2025/26', simulation: '模拟转会', personal: '个人空间', admin: '平台维护', users: '平台维护' };
+    const viewLabels = { game: '能力', analytics: '球员分析', real: ({ home: '英超首页', competitions: '赛事中心', teams: '英超球队', players: '英超球员', schedule: '英超赛程', leaderboards: '英超榜单' }[activeKey] || '英超数据'), simulation: '模拟市场', personal: '我的空间', admin: '数据管理', users: '账号管理' };
+    const contextLabels = { game: '球员能力', analytics: '综合分析', real: '足球数据', simulation: '模拟转会', personal: '个人空间', admin: '平台维护', users: '平台维护' };
     $('#global-view-name').textContent = viewLabels[target];
     $('#global-context-label').textContent = contextLabels[target];
     $('#global-context').className = `mode-pill ${target === 'game' ? 'game-pill' : target === 'real' ? 'real-pill' : target === 'simulation' ? 'simulation-pill' : 'personal-pill'}`;
@@ -1049,7 +1216,21 @@
     event.preventDefault();
     navigate(link.dataset.viewTarget, link.getAttribute('href').slice(1), link.dataset.realTab);
   }));
-  $('.user-chip').addEventListener('click', () => {
+  function closeUserMenu() {
+    $('#user-menu').hidden = true;
+    $('#user-menu-toggle').setAttribute('aria-expanded', 'false');
+  }
+  $('#user-menu-toggle').addEventListener('click', () => {
+    const open = $('#user-menu').hidden;
+    $('#user-menu').hidden = !open;
+    $('#user-menu-toggle').setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', event => { if (!event.target.closest('.user-menu-wrap')) closeUserMenu(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !$('#user-menu').hidden) { closeUserMenu(); $('#user-menu-toggle').focus(); }
+  });
+  document.addEventListener('focusin', event => { if (!event.target.closest('.user-menu-wrap')) closeUserMenu(); });
+  $('#account-action').addEventListener('click', () => {
     if (session.user) {
       navigate('personal', 'workspace');
       $('#personal-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1076,6 +1257,7 @@
   else if (initialFragment === 'admin') navigate('admin', 'admin');
   else if (initialFragment === 'users') navigate('users', 'users');
   else if (initialFragment === 'game') navigate('game', 'game');
+  else if (initialFragment === 'analysis') navigate('analytics', 'analysis');
   else navigate('real', 'home', 'home');
 
   // Keep directly edited/bookmarked hash routes in sync without handling the skip link.
@@ -1084,7 +1266,7 @@
     if (['home', 'competitions', 'teams', 'players', 'schedule', 'leaderboards', 'standings'].includes(fragment)) {
       navigate('real', fragment, fragment === 'schedule' ? 'matches' : fragment);
     } else {
-      const targets = { market: 'simulation', workspace: 'personal', admin: 'admin', users: 'users', game: 'game' };
+      const targets = { market: 'simulation', workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics' };
       if (targets[fragment]) navigate(targets[fragment], fragment);
     }
   });
@@ -1093,7 +1275,6 @@
     event.preventDefault();
     resetPlayerDetail();
     renderCompareSelection();
-    $('.empty-detail p').textContent = '从球员目录选择一名球员，查看能力与特点。';
     loadPlayers(1);
   });
   els.snapshotSelect.addEventListener('change', async () => {
@@ -1105,7 +1286,7 @@
     renderPlayerRows(); renderCompareSelection();
     const snap = selectedSnapshot();
     els.snapshotMeta.textContent = snap ? `更新日期 ${safeText(firstDefined(snap.gameDate, snap.snapshotDate), '—')}` : '';
-    await loadGameTeams();
+    await Promise.all([loadGameTeams(), loadAttributeDefinitions()]);
     if (snapshotId === state.snapshotId) loadPlayers(1);
   });
   window.addEventListener('fc:open-game-player', async event => {
@@ -1118,7 +1299,7 @@
       resetPlayerDetail();
       if (![...els.snapshotSelect.options].some(option => option.value === version)) els.snapshotSelect.add(new Option('已收藏的数据日期', version));
       els.snapshotSelect.value = version; state.compared = []; state.selectedId = ''; state.playerById.clear(); state.players = []; renderCompareSelection();
-      await loadGameTeams();
+      await Promise.all([loadGameTeams(), loadAttributeDefinitions()]);
       if (state.snapshotId !== version) return;
       await loadPlayers(1);
     }
@@ -1127,11 +1308,39 @@
     await loadAttributes(player);
     els.detailContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  let analysisComparisonSerial = 0;
+  window.addEventListener('fc:analysis-compare-game', async event => {
+    const detail = event.detail || {}, snapshotId = detail.snapshotId;
+    const ids = [...new Set(Array.isArray(detail.ids) ? detail.ids : [])].filter(id => typeof id === 'string' && /^GAME:FC26:PLAYER:\d+$/.test(id));
+    if (!snapshotId || ids.length < 2 || ids.length > 3) { announce('请选择同一快照中的 2–3 名 FC 球员。'); return; }
+    const serial = ++analysisComparisonSerial;
+    navigate('game', 'game');
+    try {
+      if (state.snapshotId !== snapshotId) {
+        state.snapshotId = snapshotId; ++state.directorySerial; resetPlayerDetail();
+        state.compared = []; state.playerById.clear(); state.players = [];
+        if (![...els.snapshotSelect.options].some(option => option.value === snapshotId)) els.snapshotSelect.add(new Option('已选分析快照', snapshotId));
+        els.snapshotSelect.value = snapshotId;
+        await Promise.all([loadGameTeams(), loadAttributeDefinitions()]);
+      }
+      const results = await Promise.all(ids.map(id => api(`/game/players/${encodeURIComponent(id)}/attributes?${buildQuery({ snapshotId })}`)));
+      if (serial !== analysisComparisonSerial || state.snapshotId !== snapshotId || $('#game-view').hidden) return;
+      results.forEach((response, index) => {
+        const player = { ...(response.data || {}), gamePlayerId: ids[index] };
+        const values = normalizedAttributes(player.attributes);
+        player.overallrating = approvedValue(values.find(attribute => attribute.rawCode === 'overallrating'));
+        player.potential = approvedValue(values.find(attribute => attribute.rawCode === 'potential'));
+        state.playerById.set(ids[index], player); state.playerNameById.set(ids[index], playerName(player));
+      });
+      state.compared = ids; renderPlayerRows(); renderCompareSelection(); await comparePlayers();
+    } catch (error) { if (serial === analysisComparisonSerial && !$('#game-view').hidden) announce(failureMessage(error)); }
+  });
   els.refresh.addEventListener('click', () => loadPlayers(state.page));
   els.previous.addEventListener('click', () => { if (state.page > 1) loadPlayers(state.page - 1); });
   els.next.addEventListener('click', () => loadPlayers(state.page + 1));
   els.compareButton.addEventListener('click', comparePlayers);
   $('#attribute-search').addEventListener('input', event => { state.attributeFilter = event.target.value || ''; renderAttributes(state.attributes); });
+  initializeGameTools();
   const gameView = $('#game-view');
   gameView.classList.add('game-glass');
   const distribution = node('div', 'fc-attribute-distribution');

@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-10-22T14:14:26",
+  "environment": "dedicated test 8098; development 8088 read-only health/source checks",
+  "cases": [
+    "Choose Arsenal, add Kepa as main, add own Abdoullah Ba as exchange",
+    "Save GBP 15000000 draft; one new draft displayed with both clubs/assets and cash direction",
+    "Reload after test container restart; draft and original budget/roster remain",
+    "Reopen persisted draft; portraits, OVR, valuation, fee and exchange contract restored; Save enabled",
+    "Save edited draft returns to workbench with same two offer rows, no duplicate new draft",
+    "Find player search Kepa automatically selects Arsenal and opens trade conditions",
+    "Choose Manchester City then own Abdoullah Ba starts SELL route",
+    "Scoped picker disables club change and already-selected asset; Clear All retains own 32-player scope"
+  ],
+  "desktop": {
+    "requestedWidth": 1280,
+    "clientWidth": 1265,
+    "scrollWidth": 1265,
+    "shelfWidths": [
+      543.6667,
+      543.6667
+    ],
+    "sameRow": true,
+    "portraitWidth": 82,
+    "portraitHeight": 96
+  },
+  "mobile": {
+    "requestedWidth": 390,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "shelfWidths": [
+      309.3333,
+      309.3333
+    ],
+    "stacked": true,
+    "portraitWidth": 64,
+    "portraitHeight": 80,
+    "picker": {
+      "x": 19,
+      "y": 8,
+      "width": 336.6667,
+      "height": 828,
+      "clientWidth": 320,
+      "scrollWidth": 320
+    }
+  },
+  "consoleErrorsAndWarnings": [],
+  "testState": {
+    "cash": 97485000,
+    "annualSalary": 200000,
+    "availablePlayers": 32,
+    "newDrafts": 1,
+    "newSettlements": 0
+  },
+  "limitations": "This frontend round does not rerun the 2026-10-20 full backend HTTP/concurrency suite. Narrow full-page screenshot was unavailable; viewport images and DOM dimensions were verified.",
+  "screenshots": [
+    "desktop-trade-desk.png",
+    "mobile-trade-desk.png",
+    "mobile-player-picker.png"
+  ],
+  "result": "PASS"
+}

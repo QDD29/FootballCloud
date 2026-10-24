@@ -1,12 +1,14 @@
 # 给组员 AI 的接手、环境配置和启动说明
 
-版本：2026-10-13。读者是另一台电脑上协助组员的AI。目标是用共享包独立复现足球云，不复制作者电脑的密码、数据库或绝对路径。先核对事实再执行；保存真实命令与结果，不能把脚本存在当成已运行。
+原交付版本：2026-10-13；本机路径与配置约定更新：2026-10-16。读者是协助组员的AI。目标是用共享包独立复现足球云，不复制作者电脑的密码、数据库或绝对路径。先核对事实再执行；保存真实命令与结果，不能把脚本存在当成已运行。本机已完成构建和部署，最新结果见 [项目统一进度](../../项目统一进度.md)。
+
+本机日常使用：返回工作区双击 `启动足球云.cmd`，无需执行下面的首次初始化流程。一键启动已在 Windows PowerShell 5.1 验证；首次配置示例使用 PowerShell 7。管理员初始密码仅见工程 `.local/admin-password.txt`。
 
 ## 0. 先读、先分清已有环境与新环境
 
 依次读本文件、TECHNICAL_ARCHITECTURE.md、项目根目录的 AGENTS.md 与工作区根目录的项目统一进度.md。早期方案有多联赛、跨联赛的完整目标，最新用户范围以英超为主，其他联赛预留；不能重新扩大范围。旧工作区说明中的“没有源码”是历史状态，当前源码就是FootballCloud。
 
-首先检查 `.local/runtime.json`、`.runtime`、3306/8080/8088/9990端口、Java进程及数据库归属：
+首先检查 `.local/runtime.json`、`.runtime`、3306/3307/8080/8088/9990端口、Java进程及数据库归属。当前本机保留MySQL8.0.46的3306，项目独立MySQL5.7.44使用3307；项目端口从 `mysqlPort` 读取：
 
 - 已有配置或正在运行：优先使用已有实例，禁止再执行初始化或生成工具。
 - 刚解压的独立电脑：按下面首次配置流程做。
@@ -16,7 +18,7 @@
 
 ## 1. 解压目录必须保持兄弟关系
 
-建议解压至用户可写的新目录，例如 `D:\FootballCloudTeam`，不要放Program Files、云盘同步目录或覆盖已有项目。
+建议解压至用户可写的新目录，并保留下面兄弟关系；工作区相对本文件为 `../../`。不要放Program Files、云盘同步目录或覆盖已有项目。
 
 ```text
 FootballCloudTeam/
@@ -34,17 +36,19 @@ FootballCloudTeam/
   启动足球云.cmd
 ```
 
-外层文件名和顶层目录由本次包清单确定。解压后先在外层运行 `python verify_package.py`，确认清单中所有文件SHA-256一致；此校验只能证明内容一致，不代替可信来源验证。不要再解压663MB界面参考ZIP来启动服务器；它是设计原图，不是运行依赖。两个业务数据目录已经完整提供。
+上图是完整Release的历史目录约定，当前文件是否齐全应按清单和实际文件核对，不能仅凭目录图判断。解压后先在外层运行 `python verify_package.py`，记录缺失或变化；此校验只能证明内容一致，不代替可信来源验证。界面参考ZIP是设计原图，不是启动依赖。教师原件也可位于桌面课程目录（见主索引），不要求把其历史兄弟目录伪装为已存在。
 
-本包不含第三方运行环境安装程序、不含Maven缓存、不含私密配置和数据库转储。需要合法、已安装或从官方来源获得的JDK/Maven/Tomcat/WildFly/MySQL；不要从不明网盘安装。没联网且无Maven依赖缓存时可先使用artifacts中的WAR/EAR启动，但仍需运行环境和数据库。
+原交付包不含第三方运行环境安装程序、私密配置或数据库转储，Maven缓存也需在本机准备。需要合法、已安装或从官方来源获得的JDK/Maven/Tomcat/WildFly/MySQL；不要从不明网盘安装。没联网且无依赖缓存时，只有确认 `artifacts` 同名WAR/EAR实际存在且来源/哈希可信，才能使用交付产物启动；不能据清单记录认定本机已有它们。
 
 ## 2. 软件基线与检查清单
+
+下表“已验”保留作者交付时的历史验证口径；本机已安装软件、配置完成和应用构建/部署通过应分别核验，不沿用历史结果。
 
 | 软件 | 目标 | 检查方式 |
 |---|---|---|
 | Windows x64 | 本指南的脚本平台 | PowerShell与路径检查 |
 | PowerShell | 7.x | `$PSVersionTable.PSVersion` |
-| JDK | 8，已验8u504 | `& "$jdk\bin\java.exe" -version` |
+| JDK | 8；作者历史8u504，本机已有MyEclipse附带8u112 | `& "$jdk\bin\java.exe" -version`，构建/运行结果另记 |
 | Maven | 3.9.x，已验3.9.16 | `& "$maven\bin\mvn.cmd" -version` |
 | WildFly | 10.0.0.Final | 检查jboss-modules.jar、版本说明与标准standalone配置 |
 | Tomcat | 9，已验9.0.24 | 安装包版本说明；不是Tomcat10 |
@@ -54,17 +58,18 @@ FootballCloudTeam/
 
 MyEclipse2017不是命令行启动依赖；课程规定的IDE实操需另行完成。Node也不是网站运行依赖；只在JavaScript语法/专项测试时使用。无npm install步骤。不要用PATH里的Java17/21/25替代JDK8，也不要把javax.*批量改成jakarta.*。
 
-下面命令均在PowerShell7执行。把示例路径改为实际路径，不要逐字复制作者的C:\Users\19148路径。
+下面命令均在PowerShell7执行。首次从解压包外层目录打开终端；先将 `FOOTBALL_*_HOME` 环境变量填为本机已核对的安装目录，不复制作者安装位置。这些变量只是本说明的首次配置输入；已生成配置后以 `.local/runtime.json` 为准。
 
 ```powershell
-$bundle = 'D:\FootballCloudTeam'
+$bundle = (Get-Location).Path
 $project = Join-Path $bundle 'FootballCloud'
-$jdk = 'D:\devtools\jdk8u504-b01'
-$maven = 'D:\devtools\apache-maven-3.9.16'
-$wildfly = 'D:\devtools\wildfly-10.0.0.Final'
-$tomcat = 'D:\devtools\apache-tomcat-9.0.24'
-$mysql = 'D:\devtools\mysql-5.7.44-winx64'
-$driver = Join-Path $bundle 'artifacts\mysql-connector-java-5.1.49.jar'
+$jdk = $env:FOOTBALL_JDK_HOME
+$maven = $env:FOOTBALL_MAVEN_HOME
+$wildfly = $env:FOOTBALL_WILDFLY_HOME
+$tomcat = $env:FOOTBALL_TOMCAT_HOME
+$mysql = $env:FOOTBALL_MYSQL_HOME
+$mysqlPort = 3307
+$driver = Join-Path $project '.m2\mysql\mysql-connector-java\5.1.49\mysql-connector-java-5.1.49.jar'
 $env:JAVA_HOME = $jdk
 $env:PYTHONIOENCODING = 'utf-8'
 Set-Location $project
@@ -72,40 +77,13 @@ Set-Location $project
 
 ## 3. MySQL准备（先判断是否已有数据库服务）
 
-若已有MySQL5.7，先核对3306归属，复用该安装的mysqlHome；取得本机管理员授权，由操作者在本机密码提示中输入管理员密码，不发到聊天或日志。现有MySQL若不是5.7或由Windows服务管理，先检查其defaults-file；本项目start_all会核对可执行文件和my.ini路径，不匹配会拒绝，不应绕过检查。
+先核对现有服务与端口归属。本机3306属于已有MySQL8.0.46，保留该实例；足球云另用MySQL5.7.44、3307，不修改原服务的datadir、账户或配置。本项目程序目录由 `$mysql` 指定，应用配置和数据位于项目 `.runtime/mysql`。启动器核对配置中的程序、`mysqlDefaultsFile` 和端口归属，不匹配时应检查原因。
 
-新安装的独立ZIP实例应先由组员完成一次MySQL初始配置：
-
-1. 新建空datadir，例如 `D:/devdata/football-mysql`，确认不是旧库目录。
-2. 在 `$mysql\my.ini` 写入下列配置，按实际绝对路径修改。不要覆盖别人的my.ini。
-
-```ini
-[mysqld]
-basedir=D:/devtools/mysql-5.7.44-winx64
-datadir=D:/devdata/football-mysql
-port=3306
-bind-address=127.0.0.1
-character-set-server=utf8mb4
-collation-server=utf8mb4_unicode_ci
-default-storage-engine=InnoDB
-[client]
-host=127.0.0.1
-port=3306
-default-character-set=utf8mb4
-```
-
-3. 仅在新空datadir初始化：`& "$mysql\bin\mysqld.exe" "--defaults-file=$mysql\my.ini" --initialize --console`。初始化生成临时root密码；该过程应由本机操作者查看，AI不要把含临时密码的输出贴入交付记录。已有datadir绝不再initialize。
-4. 启动此独立实例：
-
-```powershell
-Start-Process -FilePath "$mysql\bin\mysqld.exe" `
-  -ArgumentList ('--defaults-file="'+$mysql+'\my.ini"') `
-  -WorkingDirectory $mysql -WindowStyle Hidden
-```
-
-5. 操作者本机登录mysql并设置其root密码，再核对版本、端口、用户。不要使用免密码的root作为长期运行配置；项目应用不会使用root。不要让AI抄录密码到源码或共享包。
+新环境先按第4节生成配置。工具只创建 `.runtime/mysql/data` 空目录和 `.runtime/mysql/my.ini`，不初始化或启动数据库。随后按第4节末尾步骤仅对这个新空datadir初始化，再创建项目库。已有配置或非空datadir不要重复初始化。
 
 常见SQL核对：`SELECT VERSION(), @@port, @@character_set_server;`、`SELECT USER(), CURRENT_USER();`。确认新项目库和将要创建的应用用户名未被使用。如果已有同名库/用户，应选择新的名称而不是删除或重置。
+
+JDBC 驱动需先从可信 Maven 源准备到上述位置；本机已经完成。安装包目录不再重复放驱动或 WAR/EAR。
 
 ## 4. 生成本机项目配置（只做一次，不启动、不执行SQL）
 
@@ -114,26 +92,39 @@ Start-Process -FilePath "$mysql\bin\mysqld.exe" `
 ```powershell
 python tools/configure_peer.py --java "$jdk" --maven "$maven" `
   --wildfly "$wildfly" --tomcat "$tomcat" --mysql "$mysql" `
-  --driver "$driver" --database football_cloud_peer --db-user football_peer --check-only
+  --driver "$driver" --mysql-port $mysqlPort --database football_cloud_peer --db-user football_peer --check-only
 if ($LASTEXITCODE -ne 0) { throw '前置文件检查失败' }
 
 python tools/configure_peer.py --java "$jdk" --maven "$maven" `
   --wildfly "$wildfly" --tomcat "$tomcat" --mysql "$mysql" `
-  --driver "$driver" --database football_cloud_peer --db-user football_peer
+  --driver "$driver" --mysql-port $mysqlPort --database football_cloud_peer --db-user football_peer
 if ($LASTEXITCODE -ne 0) { throw '配置生成失败；检查部分产物，不自动删除重试' }
 ```
 
 生成的关键文件：
 
-- `.local/runtime.json`：安装路径、项目base、数据路径、随机DB/EJB凭据，以及maven路径。
+- `.local/runtime.json`：安装路径、项目base、数据路径、随机DB/EJB凭据、`mysqlPort`、`mysqlDefaultsFile`、`mysqlDataDirectory` 和 `mavenRepository`（项目 `.m2`）。
 - `.local/portal.properties`：远程EJB端点/凭据/上传目录。
 - `.local/admin-password.txt`：新环境网站admin初始密码，仅操作者本机读取。
 - `.local/peer-bootstrap.sql`：新库/受限应用用户/授权/V001/V002完整SQL，含随机应用密码，不分享。
 - `.runtime/wildfly/configuration/standalone.xml`：数据源及项目事务配置。
 - `.runtime/wildfly/deployments/mysql-connector-java-5.1.49.jar`：驱动及部署标记。
 - `.runtime/tomcat/conf/server.xml`：8088回环HTTP，无AJP。
+- `.runtime/mysql/my.ini`：项目MySQL配置，3307、回环绑定、utf8mb4；datadir为 `.runtime/mysql/data`，日志在 `.runtime/mysql/logs`，不改安装目录的配置。
 
-不要使用旧 `prepare_runtime.py` 替代这一步，它仍按作者本机路径配置。旧 `database.py init/health` 还依赖作者MySQL的mysql-init.sql，不是组员通用初始化入口。`database.py query/migrate`读取项目应用账号，可用于已配置环境，但迁移不要重复执行。
+不要使用旧 `prepare_runtime.py` 替代这一步，它仍按作者本机路径配置。当前 `database.py health/query/migrate` 使用本机应用账号和 `mysqlPort`；管理员操作另需本机私有 `.local/mysql-admin.ini`。首次建库可按第5节执行生成SQL，不要重复执行 `database.py init` 或已合并的迁移。
+
+仅新空环境继续，先核对生成的 `mysqlDataDirectory` 中没有已有数据库文件：
+
+```powershell
+$runtimeConfig = Get-Content -Raw -Encoding UTF8 .local/runtime.json | ConvertFrom-Json
+$mysqlDefaults = $runtimeConfig.mysqlDefaultsFile
+$mysql = $runtimeConfig.mysqlHome
+$mysqlPort = $runtimeConfig.mysqlPort
+& "$mysql\bin\mysqld.exe" "--defaults-file=$mysqlDefaults" --initialize --console
+```
+
+初始化会显示临时root密码，仅由本机操作者读取，不贴入聊天或日志；已有datadir绝不再次执行。初始化成功后，在单独PowerShell调用中执行 `./tools/runtime.ps1 -Action mysql`，由操作者使用本机密码提示登录3307并设置root密码，再核对版本和端口。项目应用使用受限账户，不长期使用root。
 
 ## 5. 创建新库与40张表
 
@@ -144,7 +135,7 @@ if ($LASTEXITCODE -ne 0) { throw '配置生成失败；检查部分产物，不�
 ```powershell
 $OutputEncoding = [Text.UTF8Encoding]::new($false)
 Get-Content -Raw -Encoding UTF8 .local/peer-bootstrap.sql |
-  & "$mysql\bin\mysql.exe" --host=127.0.0.1 --port=3306 --user=root `
+  & "$mysql\bin\mysql.exe" --host=127.0.0.1 "--port=$mysqlPort" --user=root `
     --password --default-character-set=utf8mb4 --batch
 if ($LASTEXITCODE -ne 0) { throw '数据库初始化未完成；保留现场，不重跑全部SQL' }
 
@@ -157,7 +148,7 @@ python tools/database.py query --query "SELECT COUNT(*) AS tables_count FROM inf
 
 ## 6. 构建或使用预构建产物
 
-新组员应使用 `build_peer.ps1`，从本机配置读取路径并使用当前用户默认Maven仓库，避开作者build.ps1硬编码路径。
+本机使用 `build_peer.ps1`，从本机配置读取Java/Maven和原包路径，通过 `mavenRepository` 使用项目 `.m2`，兼容入口build.ps1也委托给同一实现。安装位置和本地缓存存在不代表构建已通过。
 
 ```powershell
 ./tools/build_peer.ps1 -Goal verify
@@ -189,7 +180,7 @@ $health = Invoke-RestMethod 'http://127.0.0.1:8088/football-portal/api/v1/health
 $health.data.status
 ```
 
-必须带`-SkipBuild`，因为deploy.ps1默认会调用旧的本机build.ps1。部署脚本启动WildFly和Tomcat，不负责初始化MySQL。首次容器可能需要几十秒，start_all会等待；检查成功输出及health=UP。若EAR失败，不要只凭端口开放继续。
+本流程使用 `-SkipBuild`，因为已在独立调用中完成构建。当前deploy.ps1默认构建入口已改为build_peer.ps1，但构建脚本含exit，应先单独检查构建结果，再部署。部署脚本启动WildFly和Tomcat，不负责初始化MySQL。首次容器可能需要几十秒，start_all会等待；检查成功输出及health=UP。若EAR失败，不要只凭端口开放继续。
 
 WildFly关键绑定：`java:/jdbc/FootballDS`、`FootballPU`、`football-paas/football-services/FootballFacade!cloud.football.contracts.FootballRemote`。驱动名固定包含5.1.49；更换驱动文件名而不改配置会导致数据源失败。
 
@@ -239,10 +230,10 @@ python tools/database.py query --query "SELECT COUNT(*) AS tables_count FROM inf
 | 症状 | 首先检查 | 不应采用 |
 |---|---|---|
 | 双击闪退/中文乱码 | 通过PowerShell7运行，检查退出码与脚本路径 | 反复initialize数据库 |
-| 端口冲突/归属不匹配 | netstat与Win32_Process的exe/commandline，核对my.ini/base | taskkill全部java/mysqld |
+| 端口冲突/归属不匹配 | netstat与Win32_Process的exe/commandline，核对mysqlPort/mysqlDefaultsFile/base；保留其他实例 | taskkill全部java/mysqld |
 | Unsupported class version | 实际JAVA_HOME及容器java.exe是否JDK8 | 全局替换Java/重写业务代码 |
 | Maven离线失败 | 首次联网、镜像/证书与缓存完整性 | 删除pom依赖伪装通过 |
-| FootballDS/驱动失败 | 驱动部署标记、配置driver名称、密码/schema/3306 | hbm2ddl.auto=create |
+| FootballDS/驱动失败 | 驱动部署标记、配置driver名称、密码/schema/mysqlPort（本机3307） | hbm2ddl.auto=create |
 | EAR.failed | .runtime/wildfly/log/server.log、deployments/*.failed | 只重启浏览器 |
 | EJB查找/认证503 | EAR模块名、ApplicationRealm用户名摘要、portal.properties | 给门户直连数据库 |
 | health UP但空页面 | 活动发布是否存在、REAL/GAME是否激活 | 前端写死假数据 |
@@ -268,7 +259,7 @@ python tools/database.py query --query "SELECT COUNT(*) AS tables_count FROM inf
 
 全部修正原始数据所需的归属规则与姓名搜索资源随源码包含。新环境UUID会变化，使用活动发布接口获取上下文，不复制作者UUID。
 
-作者快捷build.ps1有本机固定JDK/Maven路径，接收方使用build_peer.ps1；完整部署调用deploy.ps1 -SkipBuild，避免隐式使用作者构建路径。多个步骤分别在独立PowerShell调用执行并检查退出码，build脚本含exit，不能把后续部署放进同一脚本后期待继续运行。
+作者快捷build.ps1保留历史固定JDK/Maven路径，本机使用build_peer.ps1。推荐单独构建后调用deploy.ps1 -SkipBuild；deploy默认构建也已读取本机build_peer配置。多个步骤分别在独立PowerShell调用执行并检查退出码，build脚本含exit，不能把后续部署放进同一脚本后期待继续运行。
 
 Python配置工具只需标准库。头像/审计脚本按各脚本import安装Pillow等依赖；这些开发工具不属于网站运行必需条件。网站直接由Tomcat提供，无npm install步骤。
 

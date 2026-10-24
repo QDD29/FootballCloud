@@ -6,4 +6,4 @@
 
 当前状态、待办、部署、验证及历史记录统一在该文件更新。
 
-[本文件整合前原文](../../进度记录归档/20261009_082358/FootballCloud_Codex_Handoff/workflow/PROGRESS.md)
+整合前独立归档的历史位置：`../../进度记录归档/20261009_082358/FootballCloud_Codex_Handoff/workflow/PROGRESS.md`（相对本文件；当前快照未收录）。当前进度及合并后的历史原文仍以上方统一记录为准。

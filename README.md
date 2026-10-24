@@ -10,6 +10,8 @@
 
 ## 接手入口
 
+- [项目索引：架构、类与方法定位](FootballCloud/docs/项目索引.md)
+
 - [详细交接说明](FootballCloud/docs/PROJECT_HANDOFF.md)
 - [环境配置和启动指南](FootballCloud/docs/AI_SETUP_GUIDE.md)
 - [技术架构说明](FootballCloud/docs/TECHNICAL_ARCHITECTURE.md)

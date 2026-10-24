@@ -4,21 +4,21 @@
 
 ## 1. 原始资料与阅读范围
 
-资料目录：`D:\云服务工程项目\老师下发的参考资料和作业`。递归清点共 5 个文件，没有遗漏的子目录文件。
+本节保留2026-09-28作者环境的审计范围：当时资料目录递归清点共5个文件，没有遗漏的子目录文件。迁移后的原件位置以桌面课程目录（见主索引）为准；下面列文件名和历史阅读范围，不表示当前包内已恢复全部原件。
 
 |代号|原文件|完整范围|
 |---|---|---|
-|L|[云计算平台和环境的搭建、配置、与部署机制](<D:/云服务工程项目/老师下发的参考资料和作业/1 云计算平台和环境的搭建、配置、与部署机制20260924 (1).pdf>)|117 页|
-|C0|[云服务工程概述](<D:/云服务工程项目/老师下发的参考资料和作业/C0云服务工程概述（Overview）20260910.pdf>)|72 页|
-|C1|[云服务工程概述与基础](<D:/云服务工程项目/老师下发的参考资料和作业/C1云服务工程概述与基础20260917 (1).pdf>)|91 页|
-|P|[SOA 设计基础和云计算开发环境与平台](<D:/云服务工程项目/老师下发的参考资料和作业/C1+2SOA设计基础和云计算开发环境与平台20261001.pptx>)|84 张，含隐藏页 14、37、40、81，以及备注、SmartArt 文字|
-|W|[实验一报告模板](<D:/云服务工程项目/老师下发的参考资料和作业/学号_姓名_班级一Cloud Service Enginee (1).doc>)|Word 只读排版导出 4 页，正文、表格及 StoryRanges|
+|L|`1 云计算平台和环境的搭建、配置、与部署机制20260924 (1).pdf`|117 页|
+|C0|`C0云服务工程概述（Overview）20260910.pdf`|72 页|
+|C1|`C1云服务工程概述与基础20260917 (1).pdf`|91 页|
+|P|`C1+2SOA设计基础和云计算开发环境与平台20261001.pptx`|84 张，含隐藏页 14、37、40、81，以及备注、SmartArt 文字|
+|W|`学号_姓名_班级一Cloud Service Enginee (1).doc`|Word 只读排版导出 4 页，正文、表格及 StoryRanges|
 
 累计 280 页 PDF、84 张幻灯片、4 页 Word。PDF 逐页提取；PPT 按真实幻灯片顺序读取正文和关联备注；旧 DOC 使用 Word 只读打开。全部页面渲染并进行本地 OCR，补读图中新增内容。PowerPoint 常规 PDF 导出只有 80 页，已单独导出并补读 4 张隐藏页，报告中的 P 页码始终使用原 PPT 页序。
 
 重要要求页另做图像核对：L 第 9、13、67、70 页，P 第 41、42、44、45、47、50 张，W 第 3 页。**未把全部 368 页都声称为逐张人工视觉验收**；低分辨率菜单、旧技术架构小字仍可能存在 OCR 误识别，不据此推导新增硬性要求。正文、备注与 OCR 补充已完整读过，不把外链教程、视频视为本轮已观看内容。
 
-原件没有修改；5 个 SHA-256 复核全部一致。清单、逐页原文、OCR、渲染、复现脚本保存在 [审计目录](<D:/云服务工程项目/FootballCloud/audit/course-20260928>)。
+当时原件没有修改，5个SHA-256复核全部一致。历史清单、逐页原文、OCR和复现脚本见 [审计目录](../audit/course-20260928/)；部分渲染或日志不随当前源码快照提供，需按清单核对。
 
 ## 2. 要求与实现对照
 
@@ -54,18 +54,18 @@ flowchart LR
   Persistence --> DB[(MySQL · java:/jdbc/FootballDS)]
 ```
 
-关键实现：[根 POM](<D:/云服务工程项目/FootballCloud/pom.xml>)、[工厂现状](<D:/云服务工程项目/FootballCloud/football-portal/src/main/java/cloud/football/portal/CloudServiceFactory.java>)、[API 入口](<D:/云服务工程项目/FootballCloud/football-portal/src/main/java/cloud/football/portal/ApiServlet.java>)、[远程契约](<D:/云服务工程项目/FootballCloud/football-contracts/src/main/java/cloud/football/contracts/FootballRemote.java>)、[业务 Facade](<D:/云服务工程项目/FootballCloud/football-services/src/main/java/cloud/football/service/FootballFacade.java>)、[持久化配置](<D:/云服务工程项目/FootballCloud/football-persistence/src/main/resources/META-INF/persistence.xml>)。
+关键实现：[根 POM](../pom.xml)、[工厂现状](../football-portal/src/main/java/cloud/football/portal/CloudServiceFactory.java)、[API 入口](../football-portal/src/main/java/cloud/football/portal/ApiServlet.java)、[远程契约](../football-contracts/src/main/java/cloud/football/contracts/FootballRemote.java)、[业务 Facade](../football-services/src/main/java/cloud/football/service/FootballFacade.java)、[持久化配置](../football-persistence/src/main/resources/META-INF/persistence.xml)。
 
 本轮实际执行并保留结果：
 
-- `tools/build.ps1 -Goal verify -RealData -Offline`：2026-09-28 20:32:49 构建成功，耗时 33.512 秒，产生 WAR/EAR。14 份本轮 Surefire 报告合计 **41 tests / 0 failures / 0 errors / 0 skipped**。日志：[build-verify.log](<D:/云服务工程项目/FootballCloud/audit/course-20260928/build-verify.log>)。
+- `tools/build.ps1 -Goal verify -RealData -Offline`：2026-09-28 20:32:49 构建成功，耗时 33.512 秒，产生 WAR/EAR。14 份本轮 Surefire 报告合计 **41 tests / 0 failures / 0 errors / 0 skipped**。历史日志位置：`../audit/course-20260928/build-verify.log`（相对本文件；当前快照可能未收录）。
 - 八模块直接依赖图无环；门户 Java 源码无 JPA/EntityManager/Repository/DAO 引用，门户内部模块依赖只有 contracts。属于静态边界核验，不是运行时类加载追踪。
 - GET `http://127.0.0.1:8088/football-portal/api/v1/health` 返回 HTTP 200、UP；结合 `/health` 在 EJB 中读取 `publication.active()` 的实现，确认当时已部署实例能访问 JPA/MySQL。
 - 新构建产物本轮**未重新部署**；健康结果证明原在运行实例健康，不能冒充新产物的全量容器验收。`football-integration-tests` 构建有空 JAR 提示；41 项测试不包含本轮完整浏览器/事务/租户隔离回归。
 - `java -version` / `javac -version` 实测 JDK 8u504，`mysqld --version` 实测 5.7.44；当前 WildFly 日志含 10.0.0.Final 启动记录。版本目录、POM、操作说明交叉核对，没有重装运行环境。
 - 本轮未启动 MyEclipse、PowerDesigner，未进行全站浏览器验收，未新增账号、迁移数据库、导入业务数据或修改前端。
 
-结构化证据：[verification.json](<D:/云服务工程项目/FootballCloud/audit/course-20260928/verification.json>)，可通过同目录 `verify_evidence.py` 重查。旧验收结果仍保留其原日期，不混成本轮测试。
+结构化证据：[verification.json](../audit/course-20260928/verification.json)。同目录 `verify_evidence.py` 依赖历史原件和本机运行环境，复跑前先核对路径，不能直接沿用旧机配置。旧验收结果仍保留其原日期，不混成本机当前测试。
 
 ## 4. 必须正确处理的差异
 

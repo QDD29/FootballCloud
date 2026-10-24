@@ -22,8 +22,10 @@
 
 ## 使用
 
-- [本机门户](http://127.0.0.1:8088/football-portal/)：赛事、赛程、积分、球队与球员、FC 游戏属性、个人空间、模拟转会、数据管理。
-- [健康检查](http://127.0.0.1:8088/football-portal/api/v1/health)：真实查询 WildFly / JPA / MySQL。
+当前本机开发门户使用18088、WildFly内部18080；原8080/8088所在范围被Windows保留。端口从私有runtime配置读取，启动器保留课程Java8容器链。
+
+- [本机门户](http://127.0.0.1:18088/football-portal/)：赛事、赛程、积分、球队与球员、FC 游戏属性、个人空间、模拟转会、数据管理。
+- [健康检查](http://127.0.0.1:18088/football-portal/api/v1/health)：真实查询 WildFly / JPA / MySQL。
 - 初始管理员用户名 `admin`，密码只保存在本机 `.local/admin-password.txt`。登录后可创建账号与私人空间；普通新账号首次登录须改密。
 - [独立验收门户](http://127.0.0.1:8098/football-portal/)使用独立数据库。不要把 QA 测试记录当成真实转会。
 

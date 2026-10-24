@@ -10,10 +10,11 @@
     pageLabel: $('#real-page-label'), previous: $('#real-previous'), next: $('#real-next'), detail: $('#real-record-detail')
   };
   const state = { competitions: [], seasons: [], stages: [], tab: 'home', page: 1, total: 0, pageSize: 20, loaded: false, serial: 0, detailSerial: 0, releaseId: app.getRelease() && app.getRelease().releaseId || null, releaseRevision: 0, releaseRefreshInProgress: 0,
-    teamNames: new Map(), playerNames: new Map(), playerDirectoryPromise: null, calendarMode: false, calendarMonth: '', calendarMatches: null, openingRecord: false, requestedMetric: null };
+    teamNames: new Map(), playerNames: new Map(), playerDirectoryPromise: null, calendarMode: false, calendarMonth: '', calendarMatches: null, calendarKey: '', structureSerial: 0, openingRecord: false, requestedMetric: null, rankingHighlights: [] };
+  let searchTimer;
   const tabTitles = { home: ['赛季概览', '英超赛季'], competitions: ['赛事目录', '赛事'], matches: ['比赛赛程', '比赛'], standings: ['积分榜', '球队排名'], teams: ['球队目录', '球队'], players: ['球员目录', '球员'], leaderboards: ['指标榜单', '球员排名'] };
   const metricOptions = [
-    ['PL_GOAL_ASSISTS', '助攻'], ['FPL_GOALS', '进球'], ['FPL_ASSISTS', '逐场助攻'],
+    ['PL_GOAL_ASSISTS', '助攻 · PL'], ['FPL_GOALS', '进球'], ['FPL_ASSISTS', '助攻 · FPL'],
     ['FPL_MINUTES', '出场分钟'], ['FPL_STARTS', '首发'], ['FPL_YELLOW_CARDS', '黄牌'],
     ['FPL_RED_CARDS', '红牌'], ['FPL_SAVES', '扑救'], ['FPL_CLEAN_SHEETS', '零封']
   ];
@@ -23,7 +24,84 @@
     return labels[value] || String(value);
   }
   function node(tag, className, value) { const element = document.createElement(tag); if (className) element.className = className; if (value !== undefined) element.textContent = display(value, ''); return element; }
+  function named(tag, className, value) { const element = node(tag, className, value); element.title = display(value, ''); return element; }
+  function sourceDisclosure(title, ...content) { const details = node('details', 'real-stat-sources'); details.append(node('summary', '', title), ...content); return details; }
+  const previewRawFields = {
+    expectedGoals: 'expected_goals', expectedAssists: 'expected_assists', expectedGoalInvolvements: 'expected_goal_involvements',
+    expectedGoalsConceded: 'expected_goals_conceded', goalsConceded: 'goals_conceded', penaltiesSaved: 'penalties_saved',
+    penaltiesMissed: 'penalties_missed', totalPoints: 'total_points', bonus: 'bonus', bps: 'bps',
+    clearancesBlocksInterceptions: 'clearances_blocks_interceptions', recoveries: 'recoveries', tackles: 'tackles', defensiveContribution: 'defensive_contribution'
+  };
+  function previewNumber(value) { return value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value); }
+  function playerMetricField(label, value, metric, context, missing = '暂无数据') {
+    const field = detailField(label, value == null ? missing : metricText(value));
+    if (!window.fcMetricPreview) return field;
+    const archived = metric.startsWith('pl');
+    const references = { goals: ['expectedGoals', '预期进球 xG'], expectedGoals: ['goals', '实际进球'], fplAssists: ['expectedAssists', '预期助攻 xA'], expectedAssists: ['fplAssists', '助攻 · FPL'], goalsConceded: ['expectedGoalsConceded', '预期失球 xGC'], expectedGoalsConceded: ['goalsConceded', '失球 · FPL'] };
+    const reference = references[metric];
+    const read = (row, code) => code === 'appearancesMinutesPositive' ? (previewNumber(row.minutes) === null ? null : Number(row.minutes) > 0 ? 1 : 0) : previewNumber(previewRawFields[code] ? (row.rawFields || {})[previewRawFields[code]] : row[code]);
+    const rows = archived ? [] : [...(context.statistics.playerMatches || [])].sort((a, b) => String(a.kickoffUtc || '').localeCompare(String(b.kickoffUtc || '')) || Number(a.gameweek || 0) - Number(b.gameweek || 0));
+    const series = rows.map((row, index) => ({ label: row.gameweek ? `第 ${row.gameweek} 轮` : `记录 ${index + 1}`, date: row.kickoffUtc || '', minutes: previewNumber(row.minutes), value: read(row, metric), reference: reference ? read(row, reference[0]) : null }));
+    window.fcMetricPreview.attach(field, { domain: 'REAL', playerId: context.id, name: context.name, version: context.version, seasonId: context.seasonId,
+      catalogPublicationId: context.catalogPublicationId, position: context.position, metric, label, value: previewNumber(value), source: archived ? 'PL_R4' : 'FPL_R2', series, referenceLabel: reference && reference[1] });
+    return field;
+  }
   function action(label, className, handler) { const button = node('button', className, label); button.type = 'button'; button.addEventListener('click', handler); return button; }
+  function pageCount(total, size) { return Math.max(1, Math.ceil(Number(total || 0) / size)); }
+  function validPage(value, total, size) {
+    const text = String(value).trim();
+    if (!/^\d+$/.test(text)) return null;
+    const page = Number(text);
+    return Number.isSafeInteger(page) && page >= 1 && page <= pageCount(total, size) ? page : null;
+  }
+  function pageJump(label, navigate) {
+    const form = node('form', 'real-page-jump');
+    const field = node('label', '', '跳至');
+    const input = node('input'); input.type = 'number'; input.min = '1'; input.step = '1'; input.required = true; input.setAttribute('aria-label', label);
+    const submit = node('button', 'pager-button', '跳转'); submit.type = 'submit';
+    field.append(input, node('span', '', '页')); form.append(field, submit);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const target = validPage(input.value, Number(form.dataset.total), Number(form.dataset.size));
+      if (target === null) { input.setCustomValidity(`请输入 1 至 ${input.max} 之间的整数页码。`); input.reportValidity(); return; }
+      input.setCustomValidity(''); navigate(target);
+    });
+    input.addEventListener('input', () => input.setCustomValidity(''));
+    form.update = (page, total, size) => { form.dataset.total = String(total); form.dataset.size = String(size); input.max = String(pageCount(total, size)); input.value = String(page); input.disabled = total === 0; submit.disabled = total === 0; };
+    return form;
+  }
+  function localPager(label, navigate) {
+    const pager = node('div', 'real-local-pager'); const text = node('span'); let current = 1;
+    const previous = action('‹ 上页', 'pager-button', () => navigate(current - 1));
+    const next = action('下页 ›', 'pager-button', () => navigate(current + 1));
+    const jump = pageJump(label, navigate); pager.append(text, previous, next, jump);
+    pager.update = (page, total, size) => { current = page; const pages = pageCount(total, size); text.textContent = `第 ${page} / ${pages} 页 · ${total} 条`; previous.disabled = page <= 1; next.disabled = page >= pages; jump.update(page, total, size); };
+    return pager;
+  }
+  function mountDirectoryControls() {
+    const footer = els.pageLabel.closest('.directory-footer');
+    const jump = pageJump('目录跳转页码', page => { state.page = page; loadCurrentTab(); });
+    footer.append(jump); els.pageJump = jump;
+    const sortField = node('label', 'filter-field real-player-sort'); sortField.append(node('span', '', '球员排序'));
+    const sort = node('select'); sort.id = 'real-player-sort';
+    [['name', '姓名'], ['team', '所属球队'], ['goals', '赛季进球'], ['fplAssists', '赛季助攻 · FPL'], ['minutes', '上场分钟'], ['appearances', '出场次数'], ['starts', '首发'], ['yellowCards', '黄牌'], ['redCards', '红牌'], ['saves', '扑救'], ['fplCleanSheets', '零封 · FPL']].forEach(([value, title]) => sort.add(new Option(title, value)));
+    sortField.append(sort);
+    const orderField = node('label', 'filter-field real-player-sort'); orderField.append(node('span', '', '排序方向'));
+    const order = node('select'); order.id = 'real-player-order'; order.add(new Option('从小到大 / A → Z', 'asc')); order.add(new Option('从大到小 / Z → A', 'desc')); orderField.append(order);
+    const filters = els.keyword.closest('.real-filters'); filters.append(sortField, orderField);
+    const actions = node('div', 'real-filter-actions'); actions.append(els.apply, els.refresh); filters.append(actions);
+    const help = node('p', 'real-search-help sr-only'); help.id = 'real-search-help'; filters.after(help); els.keyword.setAttribute('aria-describedby', help.id);
+    els.sort = sort; els.order = order; els.sortFields = [sortField, orderField]; els.searchHelp = help;
+    sort.addEventListener('change', () => { if (!['name', 'team'].includes(sort.value)) order.value = 'desc'; state.page = 1; loadCurrentTab(); });
+    order.addEventListener('change', () => { state.page = 1; loadCurrentTab(); });
+  }
+  function updateDirectoryPager() {
+    const paginated = !['home', 'standings', 'competitions'].includes(state.tab) && !(state.tab === 'matches' && state.calendarMode);
+    const pages = pageCount(state.total, state.pageSize);
+    els.pageLabel.textContent = !paginated ? state.tab === 'home' ? '赛季概览' : state.tab === 'matches' ? '月历视图' : `共 ${state.total} 条` : `第 ${state.page} / ${pages} 页`;
+    els.previous.disabled = !paginated || state.page <= 1; els.next.disabled = !paginated || state.page >= pages || !state.total;
+    els.pageJump.hidden = !paginated; els.pageJump.update(state.page, state.total, state.pageSize);
+  }
   function media(kind, id, name, className) {
     const image = id && window.fcMedia && window.fcMedia.image(kind, id, name, className);
     if (image instanceof HTMLElement) return image;
@@ -45,6 +123,8 @@
   function setStatus(message, error = false) { els.dataStatus.textContent = message; els.dataStatus.hidden = !message; els.dataStatus.classList.toggle('error', error); }
   function setLoading(message) {
     setStatus(message);
+    els.previous.disabled = true; els.next.disabled = true;
+    if (els.pageJump) els.pageJump.inert = true;
     if (window.fcMotion) { els.content.setAttribute('aria-busy', 'true'); els.content.inert = true; }
     else els.content.replaceChildren();
   }
@@ -65,11 +145,11 @@
     const stage = node('section', `real-score-stage${compact ? ' compact' : ''}`);
     const meta = node('div', 'real-score-meta', `第 ${display(match.sourceGameweek, '-')} 轮 · ${kickoff(match.kickoffUtc)}`);
     const home = node('div', 'real-score-club');
-    home.append(media('team', match.homeTeamId, teamName(match.homeTeamId), 'real-score-crest'), node('strong', '', teamName(match.homeTeamId)));
+    home.append(media('team', match.homeTeamId, teamName(match.homeTeamId), 'real-score-crest'), named('strong', '', teamName(match.homeTeamId)));
     const center = node('div', 'real-score-center');
     center.append(node('span', 'real-score-state', match.finished ? '已结束' : '赛果待确认'), node('strong', 'real-score-number', scoreText(match)));
     const away = node('div', 'real-score-club');
-    away.append(media('team', match.awayTeamId, teamName(match.awayTeamId), 'real-score-crest'), node('strong', '', teamName(match.awayTeamId)));
+    away.append(media('team', match.awayTeamId, teamName(match.awayTeamId), 'real-score-crest'), named('strong', '', teamName(match.awayTeamId)));
     const body = node('div', 'real-score-body'); body.append(home, center, away); stage.append(meta, body);
     return stage;
   }
@@ -78,9 +158,9 @@
     const date = node('span', 'real-fixture-date', kickoff(match.kickoffUtc));
     const teams = node('span', 'real-fixture-teams');
     const home = node('span', 'real-fixture-club');
-    home.append(media('team', match.homeTeamId, teamName(match.homeTeamId), 'real-fixture-crest'), node('span', 'real-fixture-club-name', teamName(match.homeTeamId)));
+    home.append(media('team', match.homeTeamId, teamName(match.homeTeamId), 'real-fixture-crest'), named('span', 'real-fixture-club-name', teamName(match.homeTeamId)));
     const away = node('span', 'real-fixture-club away');
-    away.append(media('team', match.awayTeamId, teamName(match.awayTeamId), 'real-fixture-crest'), node('span', 'real-fixture-club-name', teamName(match.awayTeamId)));
+    away.append(media('team', match.awayTeamId, teamName(match.awayTeamId), 'real-fixture-crest'), named('span', 'real-fixture-club-name', teamName(match.awayTeamId)));
     teams.append(home, node('strong', 'real-fixture-result', scoreText(match)), away);
     row.title = '查看比赛详情';
     row.append(date, teams, node('span', 'real-fixture-chevron', '›'));
@@ -88,7 +168,7 @@
   }
   function standingLine(entry) {
     const row = action('', 'real-standing-line', () => showTeam(entry.teamId, els.season.value));
-    row.append(node('strong', 'real-standing-rank', entry.rank), media('team', entry.teamId, teamName(entry.teamId), 'real-standing-crest'), node('span', 'real-standing-name', teamName(entry.teamId)), node('span', 'real-standing-played', `${entry.played} 场`), node('span', 'real-standing-difference', `${entry.goalDifference > 0 ? '+' : ''}${entry.goalDifference}`), node('strong', 'real-standing-points', entry.points));
+    row.append(node('strong', 'real-standing-rank', entry.rank), media('team', entry.teamId, teamName(entry.teamId), 'real-standing-crest'), named('span', 'real-standing-name', teamName(entry.teamId)), node('span', 'real-standing-played', `${entry.played} 场`), node('span', 'real-standing-difference', `${entry.goalDifference > 0 ? '+' : ''}${entry.goalDifference}`), node('strong', 'real-standing-points', entry.points));
     return row;
   }
   async function loadHome(serial, filters) {
@@ -133,7 +213,7 @@
     people.forEach((player, index) => {
       const card = action('', 'real-home-person', () => showPlayer(player.id || player.leader.playerId, filters.seasonId));
       const info = node('span', 'real-home-person-info');
-      info.append(node('span', 'real-home-person-rank', player.leader.rank || index + 1), node('strong', '', display(player.name, player.leader.playerId)), node('small', '', app.positionLabel(player.position)), node('span', 'real-home-goals', `${player.leader.value} 球`));
+      info.append(node('span', 'real-home-person-rank', player.leader.rank || index + 1), named('strong', '', display(player.name, player.leader.playerId)), node('small', '', app.positionLabel(player.position)), node('span', 'real-home-goals', `${player.leader.value} 球`));
       card.append(media('player', player.id || player.leader.playerId, player.name, 'real-home-person-image'), info);
       portraits.append(card);
     });
@@ -157,7 +237,9 @@
     if (standingsResponse) statusParts.push(`积分榜按 ${display(standingsResponse.data && standingsResponse.data.ruleVersion)} 计算`);
     if (leadersResponse) statusParts.push('球员榜单为 FPL_R2');
     if (standingsResult.error || leadersResult.error) statusParts.push('部分板块读取失败，请在卡片中重试');
-    setStatus(`${statusParts.join('；')}。`, Boolean(standingsResult.error || leadersResult.error));
+    grid.append(sourceDisclosure('数据来源', node('p', '', `${statusParts.join('；')}。`)));
+    setStatus(standingsResult.error || leadersResult.error ? '部分板块读取失败。' : '', Boolean(standingsResult.error || leadersResult.error));
+    updateDirectoryPager();
   }
   function renderMatches(records) {
     const list = node('div', 'real-match-list real-glass-list');
@@ -176,8 +258,9 @@
     const grid = node('div', 'real-team-grid');
     records.forEach(team => {
       const card = action('', 'real-team-card real-glass-surface', () => showTeam(team.id, els.season.value));
-      card.append(media('team', team.id, team.name, 'real-team-card-crest'), node('strong', 'real-team-card-name', team.name));
-      card.append(node('span', 'real-team-card-open', '查看球队 →')); grid.append(card);
+      card.title = team.name; card.setAttribute('aria-label', `查看 ${team.name}`);
+      card.append(media('team', team.id, team.name, 'real-team-card-crest'), named('strong', 'real-team-card-name', team.name));
+      card.append(node('span', 'real-team-card-open', '↗')); grid.append(card);
     });
     if (!records.length) grid.append(node('p', 'real-empty', '当前筛选没有球队。'));
     els.content.replaceChildren(grid);
@@ -188,28 +271,36 @@
       const card = action('', 'real-player-card real-glass-surface', () => showPlayer(player.id, els.season.value));
       card.append(media('player', player.id, player.name, 'real-player-card-portrait'));
       const copy = node('span', 'real-player-card-copy');
-      copy.append(node('strong', '', player.name), node('small', '', app.positionLabel(player.position)));
+      card.title = player.name;
+      copy.append(named('strong', '', player.name), node('small', '', app.positionLabel(player.position)));
+      const clubs = (player.teamIds || []).map(teamName).join(' / ');
+      if (clubs) copy.append(named('small', 'real-player-card-teams', clubs));
+      if (player.statistics) {
+        const metric = { goals: ['进球', 'goals'], fplAssists: ['助攻 · FPL', 'fplAssists'], minutes: ['分钟', 'minutes'], appearances: ['出场', 'appearancesMinutesPositive'], starts: ['首发', 'starts'], yellowCards: ['黄牌', 'yellowCards'], redCards: ['红牌', 'redCards'], saves: ['扑救', 'saves'], fplCleanSheets: ['零封 · FPL', 'fplCleanSheets'] }[els.sort.value];
+        if (metric) copy.append(node('small', 'real-player-card-value', `${metric[0]} · ${metricText(player.statistics[metric[1]])}`));
+      }
       card.append(copy, node('span', 'real-player-card-open', '↗')); grid.append(card);
     });
     if (!records.length) grid.append(node('p', 'real-empty', '当前筛选没有球员。'));
     els.content.replaceChildren(grid);
   }
   async function loadCalendarMatches(seasonStage, revision) {
-    if (state.calendarMatches) return state.calendarMatches;
+    const key = JSON.stringify(seasonStage);
+    if (state.calendarMatches && state.calendarKey === key) return state.calendarMatches;
     const first = await request(`/matches?${baseQuery({ ...seasonStage, page: 1, pageSize: 100 })}`);
     const result = [...items(first.data)];
     for (let page = 2; page <= Math.ceil(metaTotal(first, result.length) / 100); page += 1) {
       const response = await request(`/matches?${baseQuery({ ...seasonStage, page, pageSize: 100 })}`);
       result.push(...items(response.data));
     }
-    if (revision === state.releaseRevision) {
-      state.calendarMatches = result;
+    if (revision === state.releaseRevision && key === JSON.stringify(matchFilters())) {
+      state.calendarMatches = result; state.calendarKey = key;
       if (!state.calendarMonth && result.length) state.calendarMonth = result[0].kickoffUtc.slice(0, 7);
     }
     return result;
   }
   async function renderCalendar(serial) {
-    const matches = await loadCalendarMatches(activeFilters(), state.releaseRevision);
+    const matches = await loadCalendarMatches(matchFilters(), state.releaseRevision);
     if (serial !== state.serial) return;
     const filter = matchFilters();
     const selected = matches.filter(match => (!filter.teamId || filter.teamId === match.homeTeamId || filter.teamId === match.awayTeamId) && (!filter.gameweek || Number(filter.gameweek) === Number(match.sourceGameweek)));
@@ -241,7 +332,8 @@
     }
     wrap.append(grid); els.content.replaceChildren(wrap);
     state.total = selected.filter(match => match.kickoffUtc && match.kickoffUtc.startsWith(month)).length;
-    setStatus(`月历显示 ${month} 的 ${state.total} 场比赛，按 UTC 日期归档。点击比赛查看详情。`);
+    setStatus(state.total ? '' : '本月没有符合筛选的比赛。');
+    title.title = '按 UTC 日期归档';
     if (els.pageLabel) els.pageLabel.textContent = '月历视图';
   }
   async function request(path) {
@@ -253,9 +345,9 @@
   }
   function baseQuery(values) { const params = new URLSearchParams(); Object.entries(values).forEach(([key, value]) => { if (value !== '' && value !== null && value !== undefined) params.set(key, value); }); return params.toString(); }
   function publishedQuery(path, key, version) { return version ? `${path}${path.includes('?') ? '&' : '?'}${key}=${encodeURIComponent(version)}` : path; }
-  async function loadTeamNames(seasonId, revision = state.releaseRevision) {
+  async function loadTeamNames(seasonId, revision = state.releaseRevision, selection = state.structureSerial) {
     const response = await request(`/teams?${baseQuery({ seasonId, page: 1, pageSize: 100 })}`);
-    if (revision !== state.releaseRevision) return;
+    if (revision !== state.releaseRevision || selection !== state.structureSerial) return;
     const teams = items(response.data);
     state.teamNames = new Map(teams.map(team => [team.id, team.name]));
     if (els.teamFilter) {
@@ -268,6 +360,7 @@
   async function ensurePlayerDirectory(seasonId) {
     if (state.playerDirectoryPromise) return state.playerDirectoryPromise;
     const revision = state.releaseRevision;
+    const selection = state.structureSerial;
     const loading = (async () => {
       const first = await request(`/players?${baseQuery({ seasonId, page: 1, pageSize: 100 })}`);
       const all = [...items(first.data)];
@@ -276,7 +369,7 @@
         const response = await request(`/players?${baseQuery({ seasonId, page, pageSize: 100 })}`);
         all.push(...items(response.data));
       }
-      if (revision === state.releaseRevision) state.playerNames = new Map(all.map(player => [player.id, player.name]));
+      if (revision === state.releaseRevision && selection === state.structureSerial) state.playerNames = new Map(all.map(player => [player.id, player.name]));
     })();
     state.playerDirectoryPromise = loading;
     try { await loading; } catch (error) { if (state.playerDirectoryPromise === loading) state.playerDirectoryPromise = null; throw error; }
@@ -291,6 +384,7 @@
     }
     const serial = ++state.serial;
     const revision = state.releaseRevision;
+    const selection = ++state.structureSerial;
     state.loaded = false;
     state.teamNames.clear(); state.playerNames.clear(); state.playerDirectoryPromise = null; state.calendarMatches = null; state.calendarMonth = '';
     els.status.textContent = '正在读取赛事…';
@@ -303,9 +397,9 @@
       if (!state.competitions.length) { els.status.textContent = '活动版本没有已发布赛事目录。'; return; }
       const preferred = state.competitions.find(item => item.id === 'REAL:PL:COMP:PL') || state.competitions[0];
       els.competition.value = preferred.id;
-      await loadSeasons(preferred.id, revision);
+      await loadSeasons(preferred.id, revision, selection);
       if (serial !== state.serial || revision !== state.releaseRevision) return;
-      if (els.season.value) await loadTeamNames(els.season.value, revision);
+      if (els.season.value) await loadTeamNames(els.season.value, revision, selection);
       if (serial !== state.serial || revision !== state.releaseRevision) return;
       els.status.textContent = '';
       state.loaded = true;
@@ -316,18 +410,18 @@
       setStatus(app.failureMessage(error), true);
     }
   }
-  async function loadSeasons(competitionId, revision = state.releaseRevision) {
+  async function loadSeasons(competitionId, revision = state.releaseRevision, selection = state.structureSerial) {
     const response = await request(`/seasons?${baseQuery({ competitionId, page: 1, pageSize: 100 })}`);
-    if (revision !== state.releaseRevision) return;
+    if (revision !== state.releaseRevision || selection !== state.structureSerial) return;
     state.seasons = items(response.data);
     els.season.replaceChildren();
     state.seasons.forEach(item => els.season.add(new Option(item.name, item.id)));
-    if (state.seasons.length) await loadStages(state.seasons[0].id, revision);
+    if (state.seasons.length) await loadStages(state.seasons[0].id, revision, selection);
     else { els.stage.replaceChildren(new Option('无可用赛季', '')); }
   }
-  async function loadStages(seasonId, revision = state.releaseRevision) {
+  async function loadStages(seasonId, revision = state.releaseRevision, selection = state.structureSerial) {
     const response = await request(`/stages?${baseQuery({ seasonId, page: 1, pageSize: 100 })}`);
-    if (revision !== state.releaseRevision) return;
+    if (revision !== state.releaseRevision || selection !== state.structureSerial) return;
     state.stages = items(response.data);
     els.stage.replaceChildren();
     state.stages.forEach(item => els.stage.add(new Option(item.name === 'League' ? '联赛' : item.name, item.id)));
@@ -337,14 +431,15 @@
     const selectedSeason = els.season.value;
     return { seasonId: selectedSeason, stageId: els.stage.value };
   }
-  function matchFilters() { return { ...activeFilters(), teamId: els.teamFilter && els.teamFilter.value, date: els.date && els.date.value, gameweek: els.gameweek && els.gameweek.value }; }
+  function matchFilters() { return { ...activeFilters(), q: els.keyword.value.trim(), teamId: els.teamFilter && els.teamFilter.value, date: els.date && els.date.value, gameweek: els.gameweek && els.gameweek.value }; }
 
   function setTab(tab, load = true) {
     if (!tabTitles[tab]) return;
+    clearTimeout(searchTimer);
     if (load) { app.navigate('real', tab === 'matches' ? 'schedule' : tab, tab); return; }
     state.tab = tab; state.page = 1;
-    const [title, kicker] = tabTitles[tab];
-    els.title.textContent = title; els.kicker.textContent = kicker;
+    const [title] = tabTitles[tab];
+    els.title.textContent = title; els.kicker.textContent = ''; els.kicker.hidden = true;
     $('#real-view').classList.toggle('real-home-mode', tab === 'home');
     $('#real-view').dataset.realMode = tab;
     $('#real-title').textContent = tab === 'home' ? '英超赛季' : title;
@@ -352,6 +447,13 @@
     if (!els.rankingField.hidden) els.rankingType.value = tab;
     if (els.calendarToggle) els.calendarToggle.hidden = tab !== 'matches';
     const metricSelector = $('.metric-selector'); if (metricSelector) metricSelector.hidden = tab !== 'leaderboards';
+    els.sortFields.forEach(field => { field.hidden = tab !== 'players'; });
+    const hints = { matches: '搜索球员显示其实际出场的比赛；也支持球队名称与常用别名。可叠加球队、日期与轮次筛选。', teams: '搜索球队名称、常用别名或球员；球员结果显示本赛季有效关联的俱乐部。', players: '支持球员姓名、常用别名及所属球队；排序作用于全部匹配球员。', leaderboards: '搜索唯一球员后按回车或读取数据直接定位原名次；多个结果可分别点击“定位”。', standings: '输入球队名称或常用别名筛选积分榜。' };
+    els.searchHelp.textContent = hints[tab] || ''; els.searchHelp.hidden = !hints[tab]; els.keyword.title = hints[tab] || '';
+    els.keyword.placeholder = tab === 'matches' ? '球员 / 球队 / 常用别名' : tab === 'leaderboards' ? '查找球员在榜单的位置' : '球员 / 球队 / 常用别名';
+    const searches = Boolean(hints[tab]); els.keyword.closest('label').hidden = !searches;
+    [els.teamFilter, els.date, els.gameweek].forEach(field => { if (field) field.closest('label').hidden = tab !== 'matches'; });
+    els.pageJump.hidden = ['home', 'standings', 'competitions'].includes(tab) || (tab === 'matches' && state.calendarMode);
     if (load && state.loaded) loadCurrentTab();
   }
 
@@ -391,18 +493,23 @@
       } else if (state.tab === 'standings') {
         response = await request(`/standings?${baseQuery(seasonStage)}`);
         if (serial !== state.serial) return;
-        const data = response.data || {}; const records = Array.isArray(data.entries) ? data.entries : [];
+        const data = response.data || {}; let records = Array.isArray(data.entries) ? data.entries : [];
+        if (keyword) {
+          const matching = await request(`/teams?${baseQuery({ seasonId: seasonStage.seasonId, q: keyword, page: 1, pageSize: 100 })}`);
+          if (serial !== state.serial) return;
+          const ids = new Set(items(matching.data).map(team => team.id)); records = records.filter(entry => ids.has(entry.teamId));
+        }
         state.total = records.length;
         renderStandings(records);
         setStatus(records.length ? '' : '暂时没有积分榜数据。');
       } else if (state.tab === 'teams') {
-        response = await request(`/teams?${baseQuery({ ...pageParams, seasonId: seasonStage.seasonId, keyword })}`);
+        response = await request(`/teams?${baseQuery({ ...pageParams, seasonId: seasonStage.seasonId, q: keyword })}`);
         if (serial !== state.serial) return;
         const records = items(response.data); state.total = metaTotal(response, records.length);
         renderTeams(records);
         setStatus(records.length ? '' : '当前筛选没有球队。');
       } else if (state.tab === 'players') {
-        response = await request(`/players?${baseQuery({ ...pageParams, seasonId: seasonStage.seasonId, keyword })}`);
+        response = await request(`/players?${baseQuery({ ...pageParams, seasonId: seasonStage.seasonId, q: keyword, sort: els.sort.value, order: els.order.value })}`);
         if (serial !== state.serial) return;
         const records = items(response.data); state.total = metaTotal(response, records.length);
         renderPlayers(records);
@@ -412,15 +519,14 @@
         if (serial !== state.serial || !response) return;
       }
       els.count.textContent = String(state.total);
-      const pages = Math.max(1, Math.ceil(state.total / state.pageSize));
-      els.pageLabel.textContent = state.tab === 'matches' && state.calendarMode ? '月历视图' : `第 ${state.page} / ${pages} 页`;
-      els.previous.disabled = (state.tab === 'matches' && state.calendarMode) || state.page <= 1;
-      els.next.disabled = (state.tab === 'matches' && state.calendarMode) || state.page >= pages || state.total === 0;
+      if (response && response.meta && response.meta.page != null) state.page = Number(response.meta.page);
+      updateDirectoryPager();
     } catch (error) {
       if (serial !== state.serial) return;
       setStatus(app.failureMessage(error), true);
       els.content.replaceChildren(); els.count.textContent = '-';
     } finally {
+      if (serial === state.serial && els.pageJump) els.pageJump.inert = false;
       if (serial === state.serial && window.fcMotion) {
         els.content.removeAttribute('aria-busy'); els.content.inert = false;
         window.fcMotion.reveal(els.content);
@@ -438,21 +544,33 @@
       label.append(span, metric); $('#real-data-content').before(label);
     }
     if (state.requestedMetric) { metric.value = state.requestedMetric; state.requestedMetric = null; }
-    const response = await request(`/leaderboards?${baseQuery({ ...pageParams, ...filters, metricDefinitionId: metric.value })}`);
+    const keyword = els.keyword.value.trim();
+    const response = await request(`/leaderboards?${baseQuery({ ...pageParams, ...filters, q: keyword, metricDefinitionId: metric.value })}`);
     if (serial !== state.serial) return null;
     const data = response.data || {}; const records = Array.isArray(data.entries) ? data.entries : [];
+    if (state.rankingAutoLocate && keyword && records.length === 1 && metaTotal(response, records.length) === 1) {
+      state.rankingAutoLocate = false; clearTimeout(searchTimer);
+      const target = records[0]; els.keyword.value = ''; state.rankingHighlights = [target.playerId];
+      state.page = Number(target.targetPage) || Math.floor((Number(target.ordinal || target.rank) - 1) / state.pageSize) + 1;
+      loadCurrentTab(); return null;
+    }
     await ensurePlayerDirectory(filters.seasonId).catch(() => {});
     if (serial !== state.serial) return null;
     state.total = metaTotal(response, records.length);
     renderTable(['排名', '球员', '数量'], records, (row, item) => {
+      if (state.rankingHighlights.includes(item.playerId)) { row.classList.add('real-ranking-highlight'); row.setAttribute('aria-label', `已定位：${playerName(item.playerId)}，第 ${item.rank} 名`); }
       row.append(cell(item.rank));
       const nameCell = node('td', 'real-leader-player');
       const open = action('', 'data-link', () => showPlayer(item.playerId, filters.seasonId));
-      open.append(media('player', item.playerId, playerName(item.playerId), 'real-leader-photo'), node('span', '', playerName(item.playerId)));
-      nameCell.append(open); row.append(nameCell, cell(item.value));
+      open.append(media('player', item.playerId, playerName(item.playerId), 'real-leader-photo'), named('span', '', playerName(item.playerId)));
+      nameCell.append(open);
+      if (keyword) nameCell.append(action(`定位第 ${item.rank} 名 →`, 'real-ranking-locate real-text-action', () => {
+        clearTimeout(searchTimer); els.keyword.value = ''; state.rankingHighlights = [item.playerId]; state.page = Number(item.targetPage) || Math.floor((Number(item.ordinal || item.rank) - 1) / state.pageSize) + 1; loadCurrentTab();
+      }));
+      row.append(nameCell, cell(item.value));
     }, 'real-data-table real-leaderboard-table');
     const warnings = Array.isArray(response.warnings) ? response.warnings : [];
-    setStatus(warnings.length ? warnings.join('；') : records.length ? '' : '当前指标暂无数据。');
+    setStatus([...warnings, ...(!records.length ? ['当前筛选没有榜单记录。'] : [])].filter(Boolean).join('；'));
     return response;
   }
 
@@ -461,6 +579,23 @@
   }
   function detailSection(title) { const section = document.createElement('section'); section.className = 'real-detail-section'; const heading = document.createElement('h4'); heading.textContent = title; section.append(heading); return section; }
   function metricText(value, unit = '') { return value == null ? '-' : `${Number(value).toLocaleString('zh-CN', { maximumFractionDigits: 2 })}${unit}`; }
+  function remoteDetailList(section, list, firstResponse, size, pagePath, fill, detailSerial, revision) {
+    let serial = 0, current = 1, total = metaTotal(firstResponse, items(firstResponse.data).length);
+    const status = node('p', 'real-source-note'); status.setAttribute('aria-live', 'polite');
+    const pager = localPager(`${section.querySelector('h4').textContent}跳转页码`, async page => {
+      if (validPage(page, total, size) === null) return;
+      const ticket = ++serial; status.textContent = '正在读取…'; list.inert = true;
+      try {
+        const response = await request(pagePath(page));
+        if (ticket !== serial || detailSerial !== state.detailSerial || revision !== state.releaseRevision) return;
+        current = page; total = metaTotal(response, total); render(response); status.textContent = '';
+      } catch (error) {
+        if (ticket === serial && detailSerial === state.detailSerial && revision === state.releaseRevision) status.textContent = `读取失败：${app.failureMessage(error)}。可重新跳转或翻页重试。`;
+      } finally { if (ticket === serial) list.inert = false; }
+    });
+    function render(response) { list.replaceChildren(); items(response.data).forEach(record => fill(list, record)); if (!list.children.length) list.append(node('p', 'real-empty', '当前没有记录。')); pager.update(current, total, size); }
+    section.append(list, status, pager); render(firstResponse);
+  }
   function comparison(teams, homeId, awayId) {
     const section = detailSection('双方技术统计'); section.classList.add('real-stat-compare');
     const home = teams.find(item => item.teamId === homeId), away = teams.find(item => item.teamId === awayId);
@@ -489,26 +624,33 @@
       [lv, rv].forEach((value, index) => { const bar = document.createElement('span'); bar.className = `real-stat-bar ${index ? 'away' : 'home'}`; bar.style.width = `${value === null ? 0 : Math.max(0, Math.min(50, value / denominator * 50))}%`; bars.append(bar); });
       middle.append(title, bars); const r = document.createElement('span'); r.textContent = metricText(rv, unit); row.append(l, middle, r); section.append(row);
     });
-    const note = document.createElement('p'); note.className = 'detail-note'; note.textContent = '条形按双方较大值缩放，控球率按 100% 缩放。'; section.append(note);
+    section.append(sourceDisclosure('统计口径', node('p', '', '条形按双方较大值缩放，控球率按 100% 缩放。')));
     return section;
   }
   function matchPlayers(players, seasonId, homeId, awayId, publicationVersion) {
     const section = detailSection(`球员逐场记录 · ${players.length} 条`); const list = document.createElement('div'); list.className = 'real-player-list';
     const order = id => id === homeId ? 0 : id === awayId ? 1 : 2;
-    [...players].sort((a, b) => order(a.matchTeamId) - order(b.matchTeamId) || (b.minutes || 0) - (a.minutes || 0)).forEach(item => {
+    const ordered = [...players].sort((a, b) => order(a.matchTeamId) - order(b.matchTeamId) || (b.minutes || 0) - (a.minutes || 0));
+    let page = 1; const size = 15;
+    const pager = localPager('比赛球员记录跳转页码', value => { page = value; render(); });
+    function render() {
+      list.replaceChildren();
+      ordered.slice((page - 1) * size, page * size).forEach(item => {
       const row = document.createElement('button'); row.type = 'button'; row.className = 'real-player-row';
-      const name = document.createElement('strong'); name.textContent = playerName(item.playerId);
-      const team = document.createElement('span'); team.textContent = item.matchTeamId ? teamName(item.matchTeamId) : '比赛球队归属待核对';
+      const name = named('strong', '', playerName(item.playerId));
+      const team = named('span', '', item.matchTeamId ? teamName(item.matchTeamId) : '比赛球队归属待核对');
       const stats = document.createElement('span'); stats.textContent = `${metricText(item.minutes, '′')} · 进球 ${metricText(item.goals)} · FPL助攻 ${metricText(item.fplAssists)}${item.yellowCards ? ' · 黄牌 ' + item.yellowCards : ''}${item.redCards ? ' · 红牌 ' + item.redCards : ''}`;
       row.append(media('player', item.playerId, playerName(item.playerId), 'real-match-player-photo'), name, team, stats); row.addEventListener('click', () => showPlayer(item.playerId, seasonId, publicationVersion)); list.append(row);
-    });
-    if (!players.length) { const empty = document.createElement('p'); empty.className = 'detail-note'; empty.textContent = '此比赛没有逐场球员记录。'; list.append(empty); }
-    section.append(node('p', 'real-source-note', '逐场记录包含未出场球员；暂不提供换人与进球时间线。'), list); return section;
+      });
+      if (!players.length) list.append(node('p', 'detail-note', '此比赛没有逐场球员记录。'));
+      pager.update(page, ordered.length, size);
+    }
+    render(); section.append(list, pager, sourceDisclosure('记录口径', node('p', '', '逐场记录包含未出场球员；暂不提供换人与进球时间线。'))); return section;
   }
   function showDetail(title, fields, note, favorite, extra) {
     els.detail.replaceChildren();
     const heading = document.createElement('div'); heading.className = 'panel-heading';
-    const inner = document.createElement('div'); const kicker = document.createElement('span'); kicker.className = 'section-kicker'; kicker.textContent = '记录详情'; const h3 = document.createElement('h3'); h3.textContent = title; inner.append(kicker, h3); heading.append(inner);
+    const inner = document.createElement('div'); const h3 = document.createElement('h3'); h3.textContent = title; inner.append(h3); heading.append(inner);
     const controls = document.createElement('div'); controls.className = 'detail-controls';
     if (favorite) { const save = document.createElement('button'); save.type = 'button'; save.className = 'quiet-button'; save.textContent = '♡ 收藏'; save.addEventListener('click', () => window.dispatchEvent(new CustomEvent('fc:add-favorite', { detail: favorite }))); controls.append(save); }
     const close = document.createElement('button'); close.type = 'button'; close.className = 'quiet-button'; close.textContent = '关闭'; close.addEventListener('click', () => { state.detailSerial += 1; els.detail.hidden = true; $('#real-view').classList.remove('real-detail-open'); }); controls.append(close); heading.append(controls);
@@ -536,6 +678,7 @@
         [...panels.children].forEach((panel, i) => { const entering = panel.hidden && i === index; panel.hidden = i !== index; if (entering) window.fcMotion?.reveal(panel); });
       };
       sections.forEach((section, index) => {
+        section.element.querySelector('h4')?.classList.add('sr-only');
         const tab = action(section.label, '', () => select(index));
         tab.id = `real-${kind}-tab-${index}`; tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', `real-${kind}-panel-${index}`);
         tab.addEventListener('keydown', event => {
@@ -549,7 +692,11 @@
       els.detail.append(tabs, panels);
       select(Math.max(0, sections.findIndex(section => section.label === initialTab)));
     } else if (sections.length) els.detail.append(sections[0].element);
-    if (note) els.detail.append(node('p', 'real-source-note', note));
+    if (note) {
+      const source = els.detail.querySelector('.real-stat-sources');
+      if (source) source.append(node('p', '', note));
+      else els.detail.append(sourceDisclosure('数据说明', node('p', '', note)));
+    }
     const revealDetail = () => {
       els.detail.hidden = false;
       $('#real-view').classList.add('real-detail-open');
@@ -562,20 +709,23 @@
     const detailSerial = ++state.detailSerial;
     const revision = state.releaseRevision;
     try {
+      const rosterSize = 12, matchSize = 10;
+      const rosterPath = page => publishedQuery(`/teams/${encodeURIComponent(id)}/players?${baseQuery({ seasonId, page, pageSize: rosterSize, associationType: 'SEASON_ROSTER' })}`, 'catalogPublicationId', publicationVersion);
+      const resultsPath = page => `/matches?${baseQuery({ seasonId, teamId: id, page, pageSize: matchSize })}`;
       const [teamRes, playersRes, standingsRes, matchesRes, scorerResult] = await Promise.all([
-        request(publishedQuery(`/teams/${encodeURIComponent(id)}`, 'catalogPublicationId', publicationVersion)),
-        request(publishedQuery(`/teams/${encodeURIComponent(id)}/players?${baseQuery({ seasonId, page: 1, pageSize: 100, associationType: 'SEASON_ROSTER' })}`, 'catalogPublicationId', publicationVersion)),
+        request(publishedQuery(`/teams/${encodeURIComponent(id)}?${baseQuery({ seasonId })}`, 'catalogPublicationId', publicationVersion)),
+        request(rosterPath(1)),
         publicationVersion ? Promise.resolve(null) : request(`/standings?${baseQuery({ seasonId })}`).catch(() => null),
-        publicationVersion ? Promise.resolve(null) : request(`/matches?${baseQuery({ seasonId, teamId: id, page: 1, pageSize: 4 })}`).catch(() => null),
+        publicationVersion ? Promise.resolve(null) : request(resultsPath(1)).catch(() => null),
         publicationVersion ? Promise.resolve({}) : request(`/leaderboards?${baseQuery({ seasonId, teamId: id, metricDefinitionId: 'FPL_GOALS', page: 1, pageSize: 1 })}`).then(response => ({ response })).catch(error => ({ error }))
       ]);
       if (revision !== state.releaseRevision || detailSerial !== state.detailSerial) return;
       const team = teamRes.data || {}; const memberships = items(playersRes.data);
-      const standing = standingsRes && standingsRes.data && (standingsRes.data.entries || []).find(entry => entry.teamId === id);
+      const standing = team.statistics && team.statistics.standings || standingsRes && standingsRes.data && (standingsRes.data.entries || []).find(entry => entry.teamId === id);
       const hero = node('div', 'real-team-hero real-glass-surface');
       const identity = node('div', 'real-team-identity');
       identity.append(media('team', id, team.name, 'real-team-hero-crest'));
-      const title = node('div', 'real-team-hero-copy'); title.append(node('span', 'real-overline', seasonLabel()), node('h2', '', display(team.name, id)), node('p', '', '英超'));
+      const title = node('div', 'real-team-hero-copy'); title.append(node('span', 'real-overline', seasonLabel()), named('h2', '', display(team.name, id)));
       identity.append(title); hero.append(identity);
       const spotlight = node('div', 'real-team-spotlight'); hero.append(spotlight);
       const scorer = scorerResult.response && scorerResult.response.data && scorerResult.response.data.entries[0];
@@ -585,7 +735,7 @@
         if (revision !== state.releaseRevision || detailSerial !== state.detailSerial) return;
         spotlight.append(media('player', scorer.playerId, scorerPlayer.name, 'real-team-hero-player'));
         const scorerLink = action('', 'real-team-scorer', () => showPlayer(scorer.playerId, seasonId));
-        scorerLink.append(node('small', '', '队内进球最多'), node('strong', '', scorerPlayer.name), node('span', '', `${scorer.value} 球`));
+        scorerLink.append(node('small', '', '队内进球最多'), named('strong', '', scorerPlayer.name), node('span', '', `${scorer.value} 球`));
         scorerLink.title = '按本赛季逐场进球统计；并列时按球员 ID 稳定排序。';
         spotlight.append(scorerLink);
       } else spotlight.append(node('p', 'real-source-note', scorerResult.error ? '队内射手数据暂时无法读取。' : '此版本暂无队内进球记录。'));
@@ -597,25 +747,33 @@
       hero.append(facts);
       const roster = detailSection(`赛季收录球员 · ${display(playersRes.meta && playersRes.meta.total, memberships.length)}`);
       const rosterGrid = node('div', 'real-roster-grid');
-      memberships.forEach(member => {
+      remoteDetailList(roster, rosterGrid, playersRes, rosterSize, rosterPath, (list, member) => {
         if (!member.player) return;
         const player = member.player;
         const card = action('', 'real-roster-card', () => showPlayer(player.id, seasonId, publicationVersion));
-        card.append(media('player', player.id, player.name, 'real-roster-photo'), node('strong', '', player.name), node('small', '', app.positionLabel(player.position)));
-        rosterGrid.append(card);
-      });
-      if (!memberships.length) rosterGrid.append(node('p', 'real-empty', '此赛季没有球员关联记录。'));
-      roster.append(rosterGrid);
+        card.title = player.name;
+        card.append(media('player', player.id, player.name, 'real-roster-photo'), named('strong', '', player.name), node('small', '', app.positionLabel(player.position)));
+        list.append(card);
+      }, detailSerial, revision);
       const overview = detailSection('球队概览');
-      const overviewFacts = node('div', 'real-glass-facts');
-      [['球队', team.name], ['赛季球员', playersRes.meta && playersRes.meta.total], ['赛季', seasonLabel()]].forEach(([label, value]) => overviewFacts.append(detailField(label, value)));
-      overview.append(overviewFacts);
+      overview.append(node('p', 'real-roster-count', `赛季球员 ${display(playersRes.meta && playersRes.meta.total, memberships.length)} 人`));
+      const teamMetrics = team.statistics && team.statistics.teamMetrics || {};
+      const technical = node('div', 'real-player-metrics real-team-technical');
+      const coverage = node('ul', 'real-coverage-list');
+      [['expectedGoals', '赛季预期进球 xG'], ['expectedAssists', '赛季预期助攻 xA'], ['possessionPercentage', '场均控球率'], ['totalScoringAtt', '射门'], ['ontargetScoringAtt', '射正'], ['bigChanceCreated', '创造绝佳机会'], ['bigChanceMissed', '错失绝佳机会'], ['totalPass', '传球'], ['accuratePass', '成功传球'], ['totalTackle', '抢断'], ['interception', '拦截'], ['totalClearance', '解围'], ['duelWon', '对抗成功'], ['duelLost', '对抗失败'], ['wonCorners', '角球'], ['saves', '扑救'], ['totalYelCard', '黄牌'], ['totalRedCard', '红牌']].forEach(([code, label]) => {
+        const metric = teamMetrics[code];
+        const field = detailField(label, metricText(metric && metric.value, code === 'possessionPercentage' && metric && metric.value != null ? '%' : ''));
+        const note = metric ? `${metric.aggregation === 'AVERAGE' ? '场均' : '已知记录合计'} · ${metric.knownRows}/${metric.totalRows} 场有值` : '此版本未提供球队统计';
+        field.title = note; coverage.append(node('li', '', `${label}：${note}`));
+        if (metric && metric.knownRows > 0 && metric.knownRows < metric.totalRows) field.append(node('small', 'real-metric-coverage', '部分场次'));
+        technical.append(field);
+      });
+      overview.append(node('h4', 'real-metric-group-title', '技术统计 · PL'), technical, sourceDisclosure('统计来源与覆盖', node('p', '', '排名与胜平负由已发布赛果计算；技术统计来自 PL_R3，控球率取已知场次平均，其余按已知记录累加。覆盖不足时不将空值当作 0。'), coverage));
       const results = detailSection('比赛结果');
-      const matches = matchesRes ? items(matchesRes.data) : [];
-      matches.forEach(match => results.append(fixtureLine(match)));
-      if (!matches.length) results.append(node('p', 'real-empty', publicationVersion ? '历史目录版本未绑定此页的比赛结果。' : '暂无可展示赛果。'));
+      if (matchesRes) remoteDetailList(results, node('div', 'real-team-results'), matchesRes, matchSize, resultsPath, (list, match) => list.append(fixtureLine(match)), detailSerial, revision);
+      else results.append(node('p', 'real-empty', publicationVersion ? '历史目录版本未绑定此页的比赛结果。' : '比赛结果暂时无法读取，请重试。'));
       if (revision !== state.releaseRevision || detailSerial !== state.detailSerial) return;
-      mountGlassDetail('team', hero, [{ label: '球队概览', element: overview }, { label: '赛季球员', element: roster }, { label: '比赛结果', element: results }], '球队名单为赛季记录，不代表当前合同归属。', { type: 'TEAM', subjectId: id, version: publicationVersion }, '赛季球员');
+      mountGlassDetail('team', hero, [{ label: '球队概览', element: overview }, { label: '赛季球员', element: roster }, { label: '比赛结果', element: results }], '球队名单为赛季记录，不代表当前合同归属。', { type: 'TEAM', subjectId: id, version: publicationVersion }, '球队概览');
     } catch (error) { if (revision === state.releaseRevision && detailSerial === state.detailSerial) showDetail('球队详情不可用', [['球队ID', id]], app.failureMessage(error)); }
   }
   async function showPlayer(id, seasonId, publicationVersion) {
@@ -629,29 +787,59 @@
       const player = playerRes.data || {}; const stats = statsRes.data || {};
       state.playerNames.set(id, player.name);
       const seasons = Array.isArray(stats.plSeasonObservations) ? stats.plSeasonObservations : [];
-      const pl = seasons.find(row => row.seasonId === seasonId) || seasons[0] || {};
+      const pl = seasons.find(row => row.seasonId === seasonId) || (!seasonId && seasons[0]) || {};
       const fpl = stats.fplDerived || {};
       const memberships = Array.isArray(player.memberships) ? player.memberships : [];
+      const metricContext = { id, name: player.name, position: player.position, seasonId: seasonId || pl.seasonId || els.season.value,
+        version: publicationVersion || (app.getRelease() || {}).realPublicationId,
+        catalogPublicationId: publicationVersion || (app.getRelease() || {}).catalogPublicationId, statistics: stats };
       const seasonAssociation = memberships.find(row => row.associationType === 'SEASON_ASSOCIATION' && row.seasonId === seasonId);
       const hero = node('div', 'real-player-hero real-glass-surface');
       hero.append(media('player', id, player.name, 'real-player-hero-portrait'));
       const copy = node('div', 'real-player-hero-copy');
-      copy.append(node('span', 'real-overline', seasonLabel()), node('h2', '', display(player.name, id)), node('p', '', `位置：${app.positionLabel(player.position)}`));
+      copy.append(node('span', 'real-overline', seasonLabel()), named('h2', '', display(player.name, id)), node('p', '', app.positionLabel(player.position)));
+      copy.append(action('在图中查看', 'quiet-button', () => {
+        app.navigate('analytics', 'analysis');
+        window.dispatchEvent(new CustomEvent('fc:analysis-focus', { detail: { domain: 'REAL', id, name: player.name, seasonId: metricContext.seasonId } }));
+      }));
       if (seasonAssociation) {
         const association = node('div', 'real-player-association');
-        association.append(media('team', seasonAssociation.teamId, teamName(seasonAssociation.teamId), 'real-player-association-crest'), node('span', '', `${teamName(seasonAssociation.teamId)} · 赛季来源关联`));
+        association.append(media('team', seasonAssociation.teamId, teamName(seasonAssociation.teamId), 'real-player-association-crest'), named('span', '', teamName(seasonAssociation.teamId)));
+        association.title = '赛季来源关联，不代表当前合同归属';
         copy.append(association);
       }
       hero.append(copy);
       const overview = detailSection('赛季数据');
       const metrics = node('div', 'real-player-metrics');
-      [['进球', fpl.goals], ['出场', fpl.appearancesMinutesPositive], ['上场分钟', fpl.minutes], ['助攻 · FPL', fpl.fplAssists]].forEach(([label, value]) => metrics.append(detailField(label, value == null ? '暂无逐场记录' : value)));
+      [['进球', fpl.goals, 'goals'], ['出场', fpl.appearancesMinutesPositive, 'appearancesMinutesPositive'], ['上场分钟', fpl.minutes, 'minutes'], ['首发', fpl.starts, 'starts'], ['助攻 · FPL', fpl.fplAssists, 'fplAssists'], ['助攻 · PL 归档', pl.plGoalAssists, 'plGoalAssists']].forEach(([label, value, code]) => metrics.append(playerMetricField(label, value, code, metricContext)));
+      overview.append(metrics);
+      const groups = [
+        ['进攻与预期表现', [['expectedGoals', '预期进球 xG'], ['expectedAssists', '预期助攻 xA'], ['expectedGoalInvolvements', '预期进球参与 xGI'], ['penaltiesMissed', '罚失点球'], ['ownGoals', '乌龙球']]],
+        ['防守与门将 · FPL 逐场', [['fplCleanSheets', '零封 · FPL'], ['goalsConceded', '失球 · FPL'], ['expectedGoalsConceded', '预期失球 xGC'], ['saves', '扑救'], ['penaltiesSaved', '扑出点球'], ['clearancesBlocksInterceptions', '解围 / 封堵 / 拦截'], ['recoveries', '夺回球权'], ['tackles', '抢断'], ['defensiveContribution', '防守贡献 · FPL']]],
+        ['纪律记录', [['yellowCards', '黄牌'], ['redCards', '红牌']]],
+        ['梦幻英超指标 · FPL', [['totalPoints', 'FPL 积分'], ['bonus', 'FPL 奖励分'], ['bps', 'FPL BPS']]]
+      ];
+      const coverage = node('ul', 'real-coverage-list');
+      groups.forEach(([heading, fields]) => {
+        const grid = node('div', 'real-player-metrics');
+        fields.forEach(([code, label]) => {
+          const field = playerMetricField(label, fpl[code], code, metricContext);
+          const known = fpl[`${code}KnownRows`];
+          if (known != null) {
+            field.title = `${known}/${fpl.observedRows} 条逐场观察有值`;
+            coverage.append(node('li', '', `${label}：${field.title}`));
+            if (known > 0 && known < fpl.observedRows) field.append(node('small', 'real-metric-coverage', '部分记录'));
+          }
+          grid.append(field);
+        });
+        overview.append(node('h4', 'real-metric-group-title', heading), grid);
+      });
       const sources = node('details', 'real-stat-sources');
-      sources.append(node('summary', '', '统计来源与赛季归档'));
+      sources.append(node('summary', '', '统计来源与覆盖'));
       const archived = node('div', 'real-player-metrics');
-      [['PL 归档进球', pl.plGoals], ['PL 归档助攻', pl.plGoalAssists], ['PL 归档出场', pl.appearances], ['PL 归档分钟', pl.timePlayed]].forEach(([label, value]) => archived.append(detailField(label, value == null ? (seasons.length ? '源文件空白' : '没有归档记录') : value)));
-      sources.append(node('p', '', '上方数据由本赛季逐场记录汇总，出场按上场时间大于 0 分钟计；助攻使用 FPL 口径。PL 归档是另一份来源，空白保留为空白，不当作 0，也不混合两种助攻定义。'), archived);
-      overview.append(metrics, sources);
+      [['PL 归档进球', pl.plGoals, 'plGoals'], ['PL 归档助攻', pl.plGoalAssists, 'plGoalAssists'], ['PL 归档出场', pl.appearances, 'plAppearances'], ['PL 归档分钟', pl.timePlayed, 'plMinutes']].forEach(([label, value, code]) => archived.append(playerMetricField(label, value, code, metricContext, pl.seasonId ? '源文件空白' : '没有本赛季归档记录')));
+      sources.append(node('p', '', '逐场统计来自 FPL_R2，出场按上场时间大于 0 分钟计。xG、xA 是来源提供的预期统计；FPL 零封、失球及助攻遵循 FPL 定义。FPL 积分、BPS 和防守贡献为梦幻游戏指标，不作为现实评分。PL 归档为独立来源，保留空白，不混合两种助攻定义。'), archived, coverage);
+      overview.append(sources);
       const associations = detailSection('球队来源观察');
       const associationList = node('div', 'real-player-association-list');
       memberships.forEach(row => {
@@ -672,23 +860,23 @@
     const played = matches.filter(match => match.minutes > 0);
     const toolbar = node('div', 'real-history-toolbar');
     const summary = node('p', '', `本赛季 ${played.length} 次出场 · 最近比赛在前`);
-    let all = false, limit = 10;
-    const toggle = action('查看全部记录', 'real-glass-button', () => { all = !all; limit = 10; render(); });
+    let all = false, page = 1; const size = 10;
+    const toggle = action('查看全部记录', 'real-glass-button', () => { all = !all; page = 1; render(); });
     const list = node('div', 'real-performance-list');
-    const more = action('加载更多比赛', 'real-glass-button', () => { limit += 10; render(); });
-    toolbar.append(summary, toggle); recent.append(toolbar, list, more);
+    const pager = localPager('球员逐场比赛跳转页码', value => { page = value; render(); });
+    toolbar.append(summary, toggle); recent.append(toolbar, list, pager);
     function render() {
       toggle.textContent = all ? '只看出场比赛' : `查看全部 ${matches.length} 条记录`;
       toggle.setAttribute('aria-pressed', String(all));
       const ordered = (all ? matches : played).slice().sort((a, b) => (b.kickoffUtc || '').localeCompare(a.kickoffUtc || '') || (b.gameweek || 0) - (a.gameweek || 0) || b.matchId.localeCompare(a.matchId));
       list.replaceChildren();
-      ordered.slice(0, limit).forEach(match => {
+      ordered.slice((page - 1) * size, page * size).forEach(match => {
         const row = action('', 'real-performance-row', event => showMatch(match.matchId, publicationVersion, event.currentTarget));
         const when = node('span', 'real-performance-date');
         when.append(node('strong', '', match.gameweek ? `第 ${match.gameweek} 轮` : '比赛'), node('small', '', kickoff(match.kickoffUtc)));
         const opponent = node('span', 'real-performance-opponent');
         if (match.opponentTeamId) {
-          opponent.append(media('team', match.opponentTeamId, teamName(match.opponentTeamId), 'real-fixture-crest'), node('strong', '', teamName(match.opponentTeamId)), node('small', '', match.venue === 'HOME' ? '主场' : '客场'));
+          opponent.append(media('team', match.opponentTeamId, teamName(match.opponentTeamId), 'real-fixture-crest'), named('strong', '', teamName(match.opponentTeamId)), node('small', '', match.venue === 'HOME' ? '主场' : '客场'));
         } else opponent.append(node('strong', '', match.homeTeamId && match.awayTeamId ? `${teamName(match.homeTeamId)} / ${teamName(match.awayTeamId)}` : '比赛信息待补'), node('small', '', match.attributionQuality === 'NOT_APPLICABLE' ? '来源零分钟观察 · 该场归属不适用' : '球员归属待核对'));
         const score = node('span', 'real-performance-score');
         const known = match.finished && match.homeGoals != null && match.awayGoals != null;
@@ -704,7 +892,7 @@
         row.append(when, opponent, score, minutes, output, node('span', 'real-fixture-chevron', '›')); list.append(row);
       });
       if (!ordered.length) list.append(node('p', 'real-empty', all ? '没有逐场记录。' : '暂无出场比赛，可切换查看全部记录。'));
-      more.hidden = ordered.length <= limit;
+      pager.update(page, ordered.length, size);
     }
     render(); return recent;
   }
@@ -728,10 +916,32 @@
     finally { window.fcMotion?.endTicket(motionOrigin); }
   }
 
+  function applyFilters(locateUnique = false) {
+    state.rankingAutoLocate = locateUnique === true && state.tab === 'leaderboards';
+    clearTimeout(searchTimer); state.page = 1; state.rankingHighlights = [];
+    if (state.calendarMode && els.date && els.date.value) state.calendarMonth = els.date.value.slice(0, 7);
+    loadCurrentTab();
+  }
+  async function changeStructure(competitionChanged) {
+    clearTimeout(searchTimer);
+    const selection = ++state.structureSerial, revision = state.releaseRevision;
+    state.serial += 1; state.detailSerial += 1; state.page = 1;
+    state.calendarMatches = null; state.calendarMonth = ''; state.playerDirectoryPromise = null; state.playerNames.clear();
+    setLoading('正在切换赛季…');
+    try {
+      if (competitionChanged) await loadSeasons(els.competition.value, revision, selection);
+      else await loadStages(els.season.value, revision, selection);
+      if (selection !== state.structureSerial || revision !== state.releaseRevision) return;
+      if (els.season.value) await loadTeamNames(els.season.value, revision, selection);
+      if (selection !== state.structureSerial || revision !== state.releaseRevision) return;
+      await loadCurrentTab();
+    } catch (error) { if (selection === state.structureSerial && revision === state.releaseRevision) { setStatus(app.failureMessage(error), true); els.content.inert = false; els.content.removeAttribute('aria-busy'); } }
+  }
+  mountDirectoryControls();
   els.rankingType.addEventListener('change', () => setTab(els.rankingType.value));
-  els.competition.addEventListener('change', async () => { try { await loadSeasons(els.competition.value); state.calendarMatches = null; state.calendarMonth = ''; state.playerDirectoryPromise = null; state.playerNames.clear(); if (els.season.value) await loadTeamNames(els.season.value); await loadCurrentTab(); } catch (error) { setStatus(app.failureMessage(error), true); } });
-  els.season.addEventListener('change', async () => { try { await loadStages(els.season.value); state.calendarMatches = null; state.calendarMonth = ''; state.playerDirectoryPromise = null; state.playerNames.clear(); if (els.season.value) await loadTeamNames(els.season.value); await loadCurrentTab(); } catch (error) { setStatus(app.failureMessage(error), true); } });
-  els.stage.addEventListener('change', () => loadCurrentTab());
+  els.competition.addEventListener('change', () => changeStructure(true));
+  els.season.addEventListener('change', () => changeStructure(false));
+  els.stage.addEventListener('change', applyFilters);
   els.refresh.addEventListener('click', async () => {
     state.releaseRefreshInProgress += 1;
     try { await app.refreshRelease(); }
@@ -739,17 +949,21 @@
     finally { state.releaseRefreshInProgress -= 1; }
     await loadStructure();
   });
-  els.apply.addEventListener('click', () => { state.page = 1; if (state.calendarMode && els.date && els.date.value) state.calendarMonth = els.date.value.slice(0, 7); loadCurrentTab(); });
-  if (els.teamFilter) els.teamFilter.addEventListener('change', () => { state.page = 1; loadCurrentTab(); });
+  els.apply.addEventListener('click', () => applyFilters(true));
+  els.keyword.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); applyFilters(true); } });
+  els.keyword.addEventListener('input', () => { clearTimeout(searchTimer); state.serial += 1; state.detailSerial += 1; if (state.loaded) searchTimer = setTimeout(applyFilters, 400); });
+  if (els.teamFilter) els.teamFilter.addEventListener('change', applyFilters);
+  [els.date, els.gameweek].forEach(field => { if (field) { field.addEventListener('change', applyFilters); field.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); applyFilters(); } }); } });
   if (els.calendarToggle) els.calendarToggle.addEventListener('click', () => { state.calendarMode = !state.calendarMode; state.page = 1; if (state.calendarMode && els.date && els.date.value) state.calendarMonth = els.date.value.slice(0, 7); els.calendarToggle.textContent = state.calendarMode ? '列表' : '月历'; loadCurrentTab(); });
   els.previous.addEventListener('click', () => { if (state.page > 1) { state.page -= 1; loadCurrentTab(); } });
-  els.next.addEventListener('click', () => { state.page += 1; loadCurrentTab(); });
-  document.addEventListener('change', event => { if (event.target && event.target.id === 'real-metric') { state.page = 1; loadCurrentTab(); } });
+  els.next.addEventListener('click', () => { if (state.page < pageCount(state.total, state.pageSize)) { state.page += 1; loadCurrentTab(); } });
+  document.addEventListener('change', event => { if (event.target && event.target.id === 'real-metric') applyFilters(); });
   window.addEventListener('fc:release', event => {
     const releaseId = event.detail && event.detail.releaseId || null;
     if (releaseId === state.releaseId) return;
     state.releaseId = releaseId;
     state.releaseRevision += 1;
+    clearTimeout(searchTimer); state.structureSerial += 1;
     state.serial += 1;
     state.detailSerial += 1;
     state.loaded = false;
@@ -769,6 +983,10 @@
     const fragment = type === 'MATCH' ? 'schedule' : tab;
     try {
       if (!state.loaded) await loadStructure();
+      if (record.seasonId) {
+        if (![...els.season.options].some(option => option.value === record.seasonId)) throw new Error('所选分析赛季不在当前发布目录中。');
+        els.season.value = record.seasonId;
+      }
       state.openingRecord = true;
       try { app.navigate('real', fragment, tab); } finally { state.openingRecord = false; }
       const loading = loadCurrentTab();
@@ -779,6 +997,12 @@
       else if (type === 'TEAM') await showTeam(id, els.season.value, record.version);
       else await showPlayer(id, els.season.value, record.version);
     } catch (error) { setStatus(app.failureMessage(error), true); }
+  });
+  window.addEventListener('fc:analysis-open-real', event => {
+    const detail = event.detail || {};
+    if (!detail.id) return;
+    window.dispatchEvent(new CustomEvent('fc:open-real-record', { detail: { type: 'PLAYER', subjectId: detail.id,
+      seasonId: detail.seasonId, version: detail.version || (app.getRelease() || {}).realPublicationId } }));
   });
   window.addEventListener('fc:navigate', event => {
     state.detailSerial += 1;

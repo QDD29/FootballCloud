@@ -3,10 +3,21 @@ package cloud.football.service.real;
 import cloud.football.persistence.real.RealMatch;
 import cloud.football.persistence.real.RealPlayerMatch;
 import java.util.*;
+import java.math.BigDecimal;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class PlayerStatisticsViewTest {
+    @Test public void advancedMetricsKeepSourceCoverageAndDoNotReplaceUnknownWithZero() {
+        RealPlayerMatch a=new RealPlayerMatch();a.starts=1;a.yellowCards=0;
+        a.rawJson="{\"expected_goals\":\"0.12\",\"expected_assists\":\"\",\"tackles\":\"2\"}";
+        RealPlayerMatch b=new RealPlayerMatch();b.rawJson="{\"expected_goals\":\"0.21\",\"tackles\":\"\"}";
+        Map<String,Object> total=PlayerStatisticsView.totals(Arrays.asList(a,b));
+        assertEquals(new BigDecimal("0.33"),total.get("expectedGoals"));assertEquals(2,total.get("expectedGoalsKnownRows"));
+        assertNull(total.get("expectedAssists"));assertEquals(0,total.get("expectedAssistsKnownRows"));
+        assertEquals(new BigDecimal("2"),total.get("tackles"));assertEquals(1,total.get("tacklesKnownRows"));
+        assertEquals(0,total.get("yellowCards"));assertNull(total.get("redCards"));assertEquals("FPL_R2",total.get("sourceDefinition"));
+    }
     @Test public void unknownValuesAreNotInventedZeros() {
         Map<String,Object> empty=PlayerStatisticsView.totals(Collections.emptyList());
         assertNull(empty.get("goals")); assertNull(empty.get("minutes"));

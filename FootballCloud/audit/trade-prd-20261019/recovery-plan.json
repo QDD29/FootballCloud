@@ -1,0 +1,124 @@
+{
+  "mode": "READ_ONLY_PLAN",
+  "backup": ".runtime/backups/trade-pre-v003-20261019-161817/before-v003.sql",
+  "sha256": "89e03d8b064b6e716fc907f5fd1f9202b7d739714e96c1aec7ab9a5a6eb3eddb",
+  "backupHeaderVerified": true,
+  "baselineTables": 40,
+  "baselineRowCounts": {
+    "catalog_entry": 907,
+    "catalog_membership": 2057,
+    "catalog_source": 0,
+    "game_attribute_definition": 149,
+    "game_attribute_value": 81354,
+    "game_player": 546,
+    "game_player_snapshot": 546,
+    "game_roster_snapshot": 546,
+    "game_snapshot": 1,
+    "game_team": 20,
+    "game_team_snapshot": 20,
+    "meta_active_release": 1,
+    "meta_artifact": 2,
+    "meta_import_batch": 2,
+    "meta_release": 1,
+    "meta_release_receipt": 1,
+    "meta_validation_issue": 0,
+    "player_identity_match": 0,
+    "real_match": 380,
+    "real_player_match": 29747,
+    "real_player_season": 665,
+    "real_team_match": 760,
+    "sim_club": 0,
+    "sim_club_manager": 0,
+    "sim_command_receipt": 0,
+    "sim_event": 0,
+    "sim_loan": 0,
+    "sim_membership_history": 0,
+    "sim_offer": 0,
+    "sim_player": 0,
+    "sim_registration": 0,
+    "sim_scenario": 0,
+    "sim_shortlist": 0,
+    "sim_transfer": 0,
+    "usr_account": 1,
+    "usr_audit_event": 5,
+    "usr_favorite": 0,
+    "usr_lineup": 0,
+    "usr_session": 2,
+    "usr_workspace_member": 1
+  },
+  "recoverySchema": "football_cloud_recovery_20261020_093151_13bd2e",
+  "migrations": [
+    {
+      "filename": "V001__initial.sql",
+      "sha256": "ba2d2dcc750658c0996f686b8420ef19aebd91a99fc815650f68df30a3b4dff2",
+      "action": "BASELINE_RECORD_ONLY"
+    },
+    {
+      "filename": "V002__simulation_initialization_evidence.sql",
+      "sha256": "2fb524cc57ab3de247c9f4073dbf0d08b38351d97cc12dae927d0c42d9da36e1",
+      "action": "BASELINE_RECORD_ONLY"
+    },
+    {
+      "filename": "V003__trade_finance_contracts.sql",
+      "sha256": "f16f2bc10f0b21a3b083b1665d955ea87e3db20c989e64f0fd6ad1508c67bb17",
+      "action": "REPLAY"
+    },
+    {
+      "filename": "V004__trade_audit_events.sql",
+      "sha256": "dd50d00dad4bdac0529b04f2f5deb1dacbf9fe0e12698d3c6b7d1c92371283f3",
+      "action": "REPLAY"
+    },
+    {
+      "filename": "V005__trade_exchange_clauses.sql",
+      "sha256": "333225e4c0cabcbc78211e62a6f39c9dd208924f4a820e7c1b2d85cb133f347d",
+      "action": "REPLAY"
+    },
+    {
+      "filename": "V006__trade_cash_direction.sql",
+      "sha256": "c72323fd0ba171aa7396fc6e697580f3c816f707d560c9b9ea24812887e1fc21",
+      "action": "REPLAY"
+    },
+    {
+      "filename": "V007__club_ai_personality.sql",
+      "sha256": "ee062aa9b7170daaac07e38efa1d1a477eee6df6110f14ffb8ca5046528bf2c4",
+      "action": "REPLAY"
+    },
+    {
+      "filename": "V008__loan_salary_share.sql",
+      "sha256": "ef9ec9a5d3834463a65d9de0a03b74ea585f8eeb3801dbe44ea7e7bfc81f8dcc",
+      "action": "REPLAY"
+    },
+    {
+      "filename": "V009__loan_contract_commitment.sql",
+      "sha256": "f484cefa959be5cc0f21b602887e9c7a438fa6b8c8c21fd74a54e495412ab701",
+      "action": "REPLAY"
+    },
+    {
+      "filename": "V010__simulation_player_contract_profile.sql",
+      "sha256": "43a04641cdfa9472a7399ccfd500ba8f67ffb71622ad4c1e686a2341d4510495",
+      "action": "REPLAY"
+    },
+    {
+      "filename": "V011__schema_migration_history.sql",
+      "sha256": "3a18512ac86137e901557a2565bc86e0a98088fb5210bbbca9a6f45aa18c7d82",
+      "action": "REPLAY"
+    },
+    {
+      "filename": "V012__trade_engine_config_snapshot.sql",
+      "sha256": "5562f1928212ff183dc0623e9a233fb9d92caf5796fc37a749a142c9c012db46",
+      "action": "REPLAY"
+    }
+  ],
+  "expectedFinalTables": 51,
+  "databaseAccess": false,
+  "runtimeSwitch": false,
+  "accountChanges": false,
+  "automaticCleanup": false,
+  "steps": [
+    "Verify fixed backup and SQL boundary; refuse existing schema",
+    "Create new isolated schema; import without DROP; verify all 40 baseline table counts",
+    "Record V001/V002 baseline; apply V003-V012 and record exact migration SHA256",
+    "Verify 51 tables, history and unchanged baseline rows; retain schema",
+    "Review separately; cutover needs explicit human confirmation and current backup"
+  ]
+}

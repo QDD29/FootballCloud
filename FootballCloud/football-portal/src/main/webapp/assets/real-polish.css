@@ -13,11 +13,16 @@ html.fc-design #real-view {
 html.fc-design #real-view .page-heading h1 { font-size: clamp(28px,2.5vw,38px); line-height: 1.25; }
 html.fc-design #real-view .page-lede { color: var(--fc-muted); font-size: 16px; }
 html.fc-design #real-view :is(.eyebrow,.section-kicker,.filter-field > span) { color: var(--fc-muted); font-size: 13px; letter-spacing: .02em; }
-html.fc-design #real-view .real-filters { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
-html.fc-design #real-view :is(input,select) { min-height: 42px; height: auto; color: var(--fc-text); background: var(--fc-surface); border-color: var(--fc-line); font-size: 15px; }
-html.fc-design #real-view .primary-button { min-height: 42px; border: 1px solid transparent; border-radius: var(--fc-radius-control); color: var(--fc-on-accent); background: var(--fc-accent); font-size: 14px; box-shadow: none; white-space: nowrap; }
+html.fc-design #real-view .real-filters { grid-template-columns: repeat(4,minmax(0,1fr)); align-items: end; gap: 16px; }
+html.fc-design #real-view .real-filters .filter-field { display: grid; grid-template-rows: 20px 44px; gap: 6px; min-width: 0; }
+html.fc-design #real-view :is(input,select) { width: 100%; min-width: 0; min-height: 44px; height: 44px; color: var(--fc-text); background: var(--fc-surface); border-color: var(--fc-line); font-size: 15px; }
+html.fc-design #real-view .real-filter-actions { display: flex; align-items: center; align-self: end; gap: 10px; min-height: 44px; }
+html.fc-design #real-view .real-filter-actions .primary-button { flex: 1; min-width: 0; }
+html.fc-design #real-view .filter-topline .section-kicker { display: none; }
+html.fc-design #real-view .filter-topline:has(#real-status:empty) { display: none; }
+html.fc-design #real-view .primary-button { min-height: 44px; height: 44px; border: 1px solid transparent; border-radius: var(--fc-radius-control); color: var(--fc-on-accent); background: var(--fc-accent); font-size: 14px; box-shadow: none; white-space: nowrap; }
 html.fc-design #real-view .primary-button:hover { color: var(--fc-on-accent); background: var(--fc-accent-hover); transform: none; }
-html.fc-design #real-view :is(.quiet-button,.real-glass-button,.real-text-action,.small-action,.pager-button) { min-height: 40px; color: var(--fc-accent); font: inherit; font-size: 14px; font-weight: 650; white-space: nowrap; box-shadow: none; }
+html.fc-design #real-view :is(.quiet-button,.real-glass-button,.real-text-action,.small-action,.pager-button) { min-height: 44px; color: var(--fc-accent); font: inherit; font-size: 14px; font-weight: 650; white-space: nowrap; box-shadow: none; }
 html.fc-design #real-view :is(.quiet-button,.real-glass-button,.small-action,.pager-button) { padding: 9px 16px; border: 1px solid var(--fc-line); border-radius: var(--fc-radius-control); background: var(--fc-surface); }
 html.fc-design #real-view .real-text-action { border: 0; background: transparent; }
 html.fc-design #real-view :is(.quiet-button,.real-glass-button,.real-text-action,.small-action,.pager-button):hover:not(:disabled) { color: var(--fc-accent-hover); background: var(--fc-accent-soft); transform: none; }
@@ -44,6 +49,27 @@ html.fc-design #real-view .real-data-panel .panel-heading h2 { font-size: 24px; 
 html.fc-design #real-view :is(.real-empty,.real-source-note,.detail-note,.directory-status,.real-stat-sources) { color: var(--fc-muted); font-size: 14px; line-height: 1.65; }
 html.fc-design #real-view .directory-status.error { color: var(--fc-danger); }
 html.fc-design #real-view .real-empty { padding: 12px 0; }
+html.fc-design #real-view .real-search-help { margin: 0; }
+html.fc-design #real-view .directory-footer { flex-wrap: wrap; gap: 12px 20px; }
+html.fc-design #real-view :is(.real-page-jump,.real-local-pager) { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+html.fc-design #real-view .real-page-jump { margin: 0; }
+html.fc-design #real-view .real-page-jump label { display: flex; align-items: center; gap: 8px; color: var(--fc-muted); font-size: 14px; white-space: nowrap; }
+html.fc-design #real-view .real-page-jump input { width: 78px; min-width: 64px; padding: 6px 8px; border: 1px solid var(--fc-line); border-radius: var(--fc-radius-control); }
+html.fc-design #real-view .real-local-pager { justify-content: flex-end; margin-top: 22px; }
+html.fc-design #real-view .real-local-pager > span { margin-right: auto; color: var(--fc-muted); font-size: 14px; }
+html.fc-design #real-view .real-player-card-teams { font-size: 12px; line-height: 1.5; }
+html.fc-design #real-view .real-player-card-value { color: var(--fc-accent); }
+html.fc-design #real-view .real-leader-player .real-ranking-locate { display: block; margin: 6px 0 0 94px; padding: 4px 0; font-size: 13px; }
+html.fc-design #real-view .real-ranking-highlight { background: var(--fc-accent-soft); outline: 2px solid var(--fc-accent); outline-offset: -2px; }
+html.fc-design #real-view .real-metric-coverage { display: block; margin-top: 8px; color: var(--fc-muted); font-size: 12px; line-height: 1.5; font-weight: 400; }
+html.fc-design #real-view .real-metric-group-title { margin-top: 30px; }
+html.fc-design #real-view .real-team-technical { margin-top: 20px; }
+html.fc-design #real-view .real-stat-sources { clear: both; }
+html.fc-design #real-view .real-stat-sources summary { width: fit-content; padding-block: 8px; }
+html.fc-design #real-view .real-stat-sources p { margin: 12px 0; }
+html.fc-design #real-view .real-coverage-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 24px; margin: 16px 0 0; padding-left: 20px; font-size: 13px; }
+html.fc-design #real-view .real-home-grid > .real-stat-sources { grid-column: 1 / -1; margin-top: 0; }
+html.fc-design #real-view .real-page-jump[hidden] { display: none; }
 html.fc-design #real-view .real-overline { color: var(--fc-muted); font-size: 13px; font-weight: 600; letter-spacing: .02em; text-transform: none; }
 html.fc-design #real-view .real-media-fallback { color: var(--fc-accent); background: var(--fc-accent-soft); }
 html.fc-design #real-view :is(.real-glass-heading h3,.real-detail-section h4) { color: var(--fc-text); font-size: 21px; line-height: 1.4; letter-spacing: -.025em; }
@@ -60,6 +86,9 @@ html.fc-design #real-view :is(.real-home-results,.real-home-standings) { min-hei
 html.fc-design #real-view .real-home-intro { align-items: center; justify-content: start; gap: 14px; margin-bottom: 18px; }
 html.fc-design #real-view .real-league-mark { width: 42px; height: 42px; }
 html.fc-design #real-view .real-home-context { display: flex; align-items: center; gap: 12px; }
+html.fc-design #real-view .real-home-context > .real-overline { flex: 0 0 auto; white-space: nowrap; }
+html.fc-design #real-view .real-home-context > .real-home-season { width: auto; flex: 0 1 170px; }
+html.fc-design #real-view.real-home-mode .filter-panel:has(#real-status:empty) { display: none; }
 html.fc-design #real-view .real-home-season { max-width: 230px; min-height: 38px; padding-block: 6px; border: 0; background: var(--fc-surface-soft); font-weight: 600; }
 html.fc-design #real-view .real-home-featured-label { margin-left: auto; color: var(--fc-muted); font-size: 13px; }
 html.fc-design #real-view .real-score-meta { margin: 8px 0 22px; color: var(--fc-muted); font-size: 20px; font-weight: 500; }
@@ -73,12 +102,12 @@ html.fc-design #real-view .real-hero-cta { margin: 24px auto 0; color: var(--fc-
 html.fc-design #real-view .real-hero-cta:hover { color: var(--fc-on-accent); background: var(--fc-accent-hover); }
 html.fc-design #real-view .real-home-feature .real-glass-heading { flex-wrap: wrap; gap: 4px 12px; }
 html.fc-design #real-view .real-home-portraits { flex-direction: column; gap: 18px; margin: 4px 0 20px; }
-html.fc-design #real-view .real-home-person { position: relative; justify-content: start; flex: 1; gap: 0; padding: 0; color: var(--fc-text); background: var(--fc-surface-soft); border-radius: 14px; overflow: hidden; text-align: left; }
+html.fc-design #real-view .real-home-person { position: relative; display: grid; grid-template-rows: 215px minmax(100px,auto); align-content: start; justify-content: normal; flex: 1; gap: 0; padding: 0; color: var(--fc-text); background: var(--fc-surface-soft); border-radius: 14px; overflow: hidden; text-align: left; }
 html.fc-design #real-view .real-home-person:hover { background: var(--fc-accent-soft); }
-html.fc-design #real-view .real-home-person-image { width: min(100%,240px); height: 215px; margin: auto auto 0; }
+html.fc-design #real-view .real-home-person-image { width: 100%; height: 215px; margin: 0; }
 html.fc-design #real-view .real-home-person-info { display: grid; grid-template-columns: 26px minmax(0,1fr) auto; align-items: center; gap: 3px 9px; width: 100%; padding: 14px; background: var(--fc-surface); }
 html.fc-design #real-view .real-home-person-rank { grid-row: 1 / 3; color: var(--fc-muted); font-size: 20px; }
-html.fc-design #real-view .real-home-person strong { white-space: normal; overflow: visible; overflow-wrap: anywhere; font-size: 16px; line-height: 1.4; }
+html.fc-design #real-view .real-home-person strong { min-height: 2.8em; font-size: 16px; line-height: 1.4; }
 html.fc-design #real-view .real-home-person small { grid-column: 2; color: var(--fc-muted); font-size: 13px; }
 html.fc-design #real-view .real-home-goals { grid-column: 3; grid-row: 1 / 3; color: var(--fc-accent); font-size: 18px; font-weight: 750; white-space: nowrap; }
 html.fc-design #real-view .real-home-feature > .real-glass-button { align-self: stretch; min-width: 0; }
@@ -123,14 +152,14 @@ html.fc-design #real-view :is(.real-fixture-line,.real-standing-line):last-child
 html.fc-design #real-view :is(.real-team-grid,.real-player-grid,.real-roster-grid) { gap: 20px; }
 html.fc-design #real-view :is(.real-team-card,.real-player-card) { color: var(--fc-text); transition: border-color 180ms var(--fc-ease), box-shadow 180ms var(--fc-ease); }
 html.fc-design #real-view :is(.real-team-card,.real-player-card):hover { transform: none; border-color: var(--fc-accent); box-shadow: var(--fc-shadow); }
-html.fc-design #real-view .real-team-card { min-height: 260px; padding: 24px; }
-html.fc-design #real-view .real-team-card-crest { width: 108px; height: 108px; margin-bottom: 18px; }
+html.fc-design #real-view .real-team-card { display: grid; grid-template-rows: 108px 2.7em 24px; align-content: start; justify-items: center; gap: 16px; min-height: 260px; padding: 24px; }
+html.fc-design #real-view .real-team-card-crest { width: 108px; height: 108px; margin-bottom: 0; }
 html.fc-design #real-view .real-team-card-name { font-size: 21px; line-height: 1.35; }
 html.fc-design #real-view :is(.real-team-card-open,.real-player-card-open) { color: var(--fc-accent); font-size: 14px; }
-html.fc-design #real-view .real-player-card { min-height: 282px; padding: 12px 12px 18px; }
+html.fc-design #real-view .real-player-card { display: grid; grid-template-rows: 204px minmax(130px,auto); align-content: start; min-height: 282px; padding: 12px 12px 18px; }
 html.fc-design #real-view .real-player-card-portrait { height: 204px; border-radius: 12px; background: var(--fc-surface-soft); }
-html.fc-design #real-view .real-player-card-copy { gap: 5px; padding: 0 26px 0 4px; }
-html.fc-design #real-view .real-player-card-copy strong { overflow: visible; white-space: normal; overflow-wrap: anywhere; font-size: 17px; line-height: 1.4; }
+html.fc-design #real-view .real-player-card-copy { display: grid; align-content: start; gap: 5px; min-width: 0; padding: 0 26px 0 4px; }
+html.fc-design #real-view .real-player-card-copy strong { min-height: 2.8em; font-size: 17px; line-height: 1.4; }
 html.fc-design #real-view .real-player-card-copy small { color: var(--fc-muted); font-size: 14px; }
 html.fc-design #real-view .real-leaderboard-table { min-width: 520px; border: 1px solid var(--fc-line); border-radius: var(--fc-radius); overflow: hidden; background: var(--fc-surface); }
 html.fc-design #real-view .real-leaderboard-table th { padding: 16px 24px; color: var(--fc-muted); background: var(--fc-surface-soft); font-size: 14px; }
@@ -140,7 +169,7 @@ html.fc-design #real-view .real-leaderboard-table th:last-child { width: 140px; 
 html.fc-design #real-view .real-leaderboard-table td:last-child { color: var(--fc-accent); text-align: right; }
 html.fc-design #real-view .real-leader-photo { width: 76px; height: 76px; flex-basis: 76px; border-radius: 12px; background: var(--fc-surface-soft); }
 html.fc-design #real-view .data-link { color: var(--fc-text); }
-html.fc-design #real-view .real-leader-player .data-link { color: var(--fc-text); font-size: 19px; line-height: 1.4; gap: 18px; }
+html.fc-design #real-view .real-leader-player .data-link { display: grid; grid-template-columns: 76px minmax(0,1fr); width: 100%; color: var(--fc-text); font-size: 19px; line-height: 1.4; gap: 18px; }
 html.fc-design #real-view .real-leader-player .data-link:hover { color: var(--fc-accent); }
 html.fc-design #real-view .metric-selector { max-width: 300px; margin-bottom: 20px; }
 html.fc-design #real-view .table-scroll { border-radius: var(--fc-radius); }
@@ -161,11 +190,11 @@ html.fc-design #real-view :is(.real-glass-facts,.real-player-metrics) span { col
 html.fc-design #real-view .real-glass-facts strong { color: var(--fc-text); font-size: 18px; }
 html.fc-design #real-view .real-player-metrics strong { color: var(--fc-text); font-size: 32px; }
 html.fc-design #real-view .real-team-hero { grid-template-columns: minmax(0,1fr) minmax(170px,.65fr) minmax(340px,1.15fr); align-items: center; gap: 24px; padding: 28px; min-height: 310px; background: var(--fc-surface); }
-html.fc-design #real-view .real-team-identity { align-items: center; flex-wrap: wrap; gap: 20px; }
+html.fc-design #real-view .real-team-identity { display: grid; grid-template-columns: 108px minmax(0,1fr); align-items: center; gap: 20px; min-width: 0; }
 html.fc-design #real-view .real-team-hero-crest { width: 108px; height: 108px; }
 html.fc-design #real-view .real-team-hero-copy h2 { color: var(--fc-text); font-size: clamp(29px,3vw,46px); line-height: 1.15; overflow-wrap: anywhere; text-transform: none; }
 html.fc-design #real-view .real-team-hero-copy p { color: var(--fc-muted); font-size: 15px; }
-html.fc-design #real-view .real-team-spotlight { width: 100%; align-self: center; }
+html.fc-design #real-view .real-team-spotlight { display: grid; grid-template-rows: 220px minmax(100px,auto); justify-items: center; width: 100%; align-self: center; }
 html.fc-design #real-view .real-team-hero-player { position: static; height: 220px; width: 220px; max-width: 100%; opacity: 1; }
 html.fc-design #real-view .real-team-scorer { color: var(--fc-text); border: 0; border-radius: 12px; background: var(--fc-surface-soft); box-shadow: none; font-family: inherit; text-align: center; }
 html.fc-design #real-view .real-team-scorer small { color: var(--fc-muted); font-size: 12px; }
@@ -175,10 +204,10 @@ html.fc-design #real-view .real-team-facts { min-height: 180px; gap: 14px; paddi
 html.fc-design #real-view .real-team-facts span { color: var(--fc-muted); font-size: 13px; }
 html.fc-design #real-view .real-team-facts strong { color: var(--fc-text); font-size: 36px; line-height: 1.25; }
 html.fc-design #real-view .real-team-record { color: var(--fc-muted); font-size: 14px; line-height: 1.6; }
-html.fc-design #real-view .real-roster-card { color: var(--fc-text); background: var(--fc-surface); border-color: var(--fc-line); border-radius: 14px; }
+html.fc-design #real-view .real-roster-card { display: grid; grid-template-rows: 204px 2.8em auto; align-content: start; gap: 12px; color: var(--fc-text); background: var(--fc-surface); border-color: var(--fc-line); border-radius: 14px; }
 html.fc-design #real-view .real-roster-card:hover { border-color: var(--fc-accent); }
 html.fc-design #real-view .real-roster-photo { height: 204px; background: var(--fc-surface-soft); }
-html.fc-design #real-view .real-roster-card strong { margin: 14px 16px 4px; white-space: normal; overflow: visible; overflow-wrap: anywhere; font-size: 16px; line-height: 1.4; }
+html.fc-design #real-view .real-roster-card strong { margin: 0 16px; font-size: 16px; line-height: 1.4; }
 html.fc-design #real-view .real-roster-card small { margin: 0 16px; color: var(--fc-muted); font-size: 14px; }
 html.fc-design #real-view .real-player-hero { grid-template-columns: minmax(220px,.6fr) minmax(0,1.4fr); align-items: center; min-height: 320px; background: var(--fc-surface); }
 html.fc-design #real-view .real-player-hero-portrait { height: 320px; background: var(--fc-surface-soft); }
@@ -225,12 +254,26 @@ html.fc-design #real-view .real-calendar-day.selected { outline-color: var(--fc-
 html.fc-design #real-view .real-calendar-fixture { min-height: 34px; gap: 6px; padding: 6px; color: var(--fc-text); background: var(--fc-surface-soft); border-radius: 8px; font-size: 14px; }
 html.fc-design #real-view .real-calendar-crest { width: 24px; height: 24px; }
 
+/* The image frame owns its space; names occupy at most two text lines. */
+html.fc-design #real-view :is(.real-home-person strong,.real-team-card-name,.real-player-card-copy strong,.real-player-card-teams,.real-roster-card strong,.real-leader-player .data-link > span:last-child,.real-score-club strong,.real-standing-name,.real-fixture-club-name,.real-team-scorer strong,.real-player-row > strong,.real-performance-opponent > strong,.real-team-hero-copy h2,.real-player-hero-copy h2) {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  min-width: 0; max-width: 100%; max-height: 2.8em; overflow: hidden;
+  white-space: normal; overflow-wrap: anywhere; text-overflow: ellipsis;
+}
+html.fc-design #real-view :is(.real-team-card-crest,.real-player-card-portrait,.real-roster-photo,.real-home-person-image,.real-leader-photo,.real-score-crest,.real-standing-crest,.real-fixture-crest,.real-team-hero-crest,.real-team-hero-player,.real-player-hero-portrait,.real-player-association-crest,.real-match-player-photo,.real-calendar-crest) { flex-shrink: 0; }
+html.fc-design #real-view :is(.real-player-card-copy,.real-team-hero-copy,.real-player-hero-copy,.real-player-association > span:last-child,.real-player-association-row > span:last-child,.real-player-row > span,.real-home-person-info) { min-width: 0; }
+html.fc-design #real-view :is(.real-team-card,.real-player-card,.real-roster-card,.real-home-person) { height: 100%; }
+html.fc-design #real-view .real-team-card-open { padding: 0; margin: 0; }
+html.fc-design #real-view .real-player-association-row > span:last-child { overflow-wrap: anywhere; }
+html.fc-design #real-view .real-stat-sources > p { max-width: 90ch; }
+
 @media (max-width:1279px) {
   html.fc-design #real-view .real-home-grid { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); }
   html.fc-design #real-view .real-home-hero { grid-column: 1; grid-row: 1; min-height: 360px; padding: 24px; }
   html.fc-design #real-view .real-home-feature { grid-column: 2; grid-row: 1; padding: 24px 18px; }
   html.fc-design #real-view .real-home-portraits { flex-direction: row; gap: 10px; }
   html.fc-design #real-view .real-home-person-image { width: 100%; height: 190px; }
+  html.fc-design #real-view .real-home-person { grid-template-rows: 190px minmax(110px,auto); }
   html.fc-design #real-view .real-home-person-info { grid-template-columns: 20px minmax(0,1fr); gap: 4px 5px; padding: 12px; }
   html.fc-design #real-view .real-home-goals { grid-column: 2; grid-row: 3; font-size: 18px; }
   html.fc-design #real-view .real-home-person strong { font-size: 15px; }
@@ -241,6 +284,7 @@ html.fc-design #real-view .real-calendar-crest { width: 24px; height: 24px; }
   html.fc-design #real-view .real-score-meta { font-size: 18px; }
   html.fc-design #real-view .real-team-hero { grid-template-columns: minmax(0,1fr) 190px minmax(310px,1.1fr); padding: 24px; gap: 20px; }
   html.fc-design #real-view .real-team-hero-player { height: 200px; }
+  html.fc-design #real-view .real-team-spotlight { grid-template-rows: 200px minmax(100px,auto); }
   html.fc-design #real-view .real-team-facts { gap: 8px; padding: 20px 12px; }
   html.fc-design #real-view .real-team-facts strong { font-size: 30px; }
   html.fc-design #real-view .real-performance-row { grid-template-columns: 150px minmax(120px,1fr) 70px 80px 130px 12px; gap: 12px; padding: 16px; }
@@ -289,15 +333,20 @@ html.fc-design #real-view .real-calendar-crest { width: 24px; height: 24px; }
   html.fc-design #real-view .real-standings-board .real-standing-name { font-size: 14px; }
   html.fc-design #real-view :is(.real-team-grid,.real-player-grid,.real-roster-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
   html.fc-design #real-view .real-team-card { min-height: 210px; padding: 16px; }
+  html.fc-design #real-view .real-team-card { grid-template-rows: 80px 2.8em 24px; gap: 12px; }
   html.fc-design #real-view .real-team-card-crest { width: 80px; height: 80px; }
   html.fc-design #real-view .real-team-card-name { font-size: 17px; }
   html.fc-design #real-view .real-player-card { min-height: 230px; }
+  html.fc-design #real-view .real-player-card { grid-template-rows: 150px minmax(130px,auto); }
+  html.fc-design #real-view .real-roster-card { grid-template-rows: 150px 2.8em auto; }
   html.fc-design #real-view :is(.real-player-card-portrait,.real-roster-photo) { height: 150px; }
   html.fc-design #real-view .real-player-card-copy strong { font-size: 15px; }
   html.fc-design #real-view .real-team-hero { grid-template-columns: minmax(0,1fr) 125px; padding: 20px 16px; gap: 16px; }
   html.fc-design #real-view .real-team-hero-crest { width: 75px; height: 75px; }
+  html.fc-design #real-view .real-team-identity { grid-template-columns: 75px minmax(0,1fr); gap: 12px; }
   html.fc-design #real-view .real-team-hero-copy h2 { font-size: 26px; }
   html.fc-design #real-view .real-team-hero-player { height: 170px; }
+  html.fc-design #real-view .real-team-spotlight { grid-template-rows: 170px minmax(100px,auto); }
   html.fc-design #real-view .real-team-facts strong { font-size: 26px; }
   html.fc-design #real-view .real-team-scorer { padding: 8px; }
   html.fc-design #real-view .real-team-scorer strong { font-size: 14px; }
@@ -320,7 +369,30 @@ html.fc-design #real-view .real-calendar-crest { width: 24px; height: 24px; }
   html.fc-design #real-view :is(.real-stat-row,.real-stat-head) { grid-template-columns: 50px minmax(0,1fr) 50px; gap: 10px; font-size: 14px; }
   html.fc-design #real-view .real-detail-tabs { overflow-x: auto; }
   html.fc-design #real-view .real-detail-tabs button { flex: 0 0 auto; padding-inline: 14px; }
+  html.fc-design #real-view .real-home-person { grid-template-rows: 160px minmax(110px,auto); }
+  html.fc-design #real-view .real-home-person-image { height: 160px; }
+  html.fc-design #real-view .real-leaderboard-table { min-width: 0; }
+  html.fc-design #real-view .real-leaderboard-table :is(th,td) { padding: 12px; }
+  html.fc-design #real-view .real-leaderboard-table th:first-child { width: 54px; }
+  html.fc-design #real-view .real-leaderboard-table th:last-child { width: 78px; }
+  html.fc-design #real-view .real-leader-player .data-link { grid-template-columns: 52px minmax(0,1fr); gap: 10px; font-size: 15px; }
+  html.fc-design #real-view .real-leader-photo { width: 52px; height: 52px; }
+  html.fc-design #real-view .real-leader-player .real-ranking-locate { margin-left: 0; white-space: normal; text-align: left; }
+  html.fc-design #real-view .real-coverage-list { grid-template-columns: minmax(0,1fr); }
+  html.fc-design #real-view .real-local-pager > span { flex-basis: 100%; }
+  html.fc-design #real-view .real-filter-actions { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion:reduce) {
   html.fc-design #real-view :is(.real-team-card,.real-player-card,.real-glass-button,.real-fixture-line,.real-standing-line) { transition: none; }
 }
+/* Card names share the portrait centre, including full-width two-line names. */
+html.fc-design #real-view :is(.real-player-card-copy,.real-team-card-name,.real-roster-card,.real-player-hero-copy,.real-team-hero-copy,.real-team-scorer) { text-align: center; }
+html.fc-design #real-view .real-player-card-copy { padding-inline: 6px; }
+html.fc-design #real-view .real-player-card-copy > :is(strong,small) { width: 100%; }
+html.fc-design #real-view .real-home-person-info { grid-template-columns: auto minmax(0,1fr) auto; grid-template-rows: 2.8em auto auto; text-align: center; }
+html.fc-design #real-view .real-home-person-info strong { grid-column: 1 / -1; grid-row: 1; width: 100%; text-align: center; }
+html.fc-design #real-view .real-home-person-info small { grid-column: 1 / -1; grid-row: 2; }
+html.fc-design #real-view .real-home-person-rank { grid-column: 1; grid-row: 3; justify-self: start; }
+html.fc-design #real-view .real-home-goals { grid-column: 3; grid-row: 3; justify-self: end; }
+html.fc-design #real-view .real-player-association { justify-content: center; }
+html.fc-design #real-view .real-team-hero-copy { flex: 1; }

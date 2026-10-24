@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1];c=json.loads((ROOT/'.local/runtime.json
 source=(Path(c['wildflyHome'])/'standalone/configuration/standalone.xml').read_text(encoding='utf-8-sig')
 source=re.sub(r'<deployments>.*?</deployments>','',source,flags=re.S)
 ds='''<datasource jndi-name="java:/jdbc/FootballDS" pool-name="FootballDS" enabled="true" use-java-context="true">
-<connection-url>jdbc:mysql://127.0.0.1:3306/'''+c['database']+'''?useUnicode=true&amp;characterEncoding=UTF-8&amp;useSSL=false&amp;serverTimezone=UTC&amp;rewriteBatchedStatements=true</connection-url>
+<connection-url>jdbc:mysql://127.0.0.1:'''+str(c.get('mysqlPort',3306))+'/'+c['database']+'''?useUnicode=true&amp;characterEncoding=UTF-8&amp;useSSL=false&amp;serverTimezone=UTC&amp;rewriteBatchedStatements=true</connection-url>
 <driver>mysql-connector-java-5.1.49.jar_com.mysql.jdbc.Driver_5_1</driver>
 <transaction-isolation>TRANSACTION_READ_COMMITTED</transaction-isolation>
 <security><user-name>'''+c['dbUser']+'</user-name><password>'+html.escape(c['dbPassword'])+'''</password></security>

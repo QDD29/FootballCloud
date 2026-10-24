@@ -1,18 +1,20 @@
 # 本机运行与恢复
 
-工程目录：`D:\云服务工程项目\FootballCloud`。源码使用 Java 8 / Java EE 7。MyEclipse 可导入现有 Maven 多模块工程；把项目 JRE 配置为下列 JDK8，不使用机器 PATH 中的 Java25。
+工程目录为 [本说明的上一级](../README.md)。下文命令均从该源码目录运行，路径相对源码目录；文档链接相对本文件。源码使用 Java 8 / Java EE 7。MyEclipse 可导入现有 Maven 多模块工程；项目 JRE 与容器使用 `.local/runtime.json` 的 `java`，不直接采用全局 PATH 中的 Java。
 
-## 已核验环境
+## 本机配置与历史基线
 
-|组件|实际路径|
-|---|---|
-|JDK8|`C:\Users\19148\Desktop\云服务器\runtime\jdk8u504-b01`|
-|Maven|`D:\大学\移动软件开发\SoftwareDeveloping\apache-maven-3.9.16\bin\mvn.cmd`|
-|Tomcat9|`C:\Users\19148\Desktop\云服务器\runtime\apache-tomcat-9.0.24`|
-|WildFly10|`C:\Users\19148\Desktop\云服务器\runtime\wildfly-10.0.0.Final`|
-|MyEclipse|`C:\Users\19148\AppData\Local\MyEclipse 2017 CI`|
+|组件|本机路径来源|历史与当前边界|
+|---|---|---|
+|JDK8|`runtime.json → java`|作者历史8u504；本机已有MyEclipse附带8u112，实际构建/容器JDK以配置与验证记录为准|
+|Maven|`runtime.json → maven`；依赖仓库 `mavenRepository`|本机仓库使用项目 `.m2`，不复制作者TEMP路径|
+|Tomcat9|`runtime.json → tomcatHome / tomcatBase`|本机9.0.24安装已确认，应用base在项目 `.runtime/tomcat`|
+|WildFly10|`runtime.json → wildflyHome / wildflyBase`|本机安装已确认，应用base在项目 `.runtime/wildfly`|
+|MyEclipse / PowerDesigner|本机安装核对与桌面课程目录（见主索引）|已有MyEclipse与PowerDesigner16.5；安装存在不等于课程操作已验收|
 
-MySQL 5.7.44 位于本用户 TEMP 下的 `cloudlab-runtime/mysql-5.7.44-winx64`。准确路径在本机 `.local/runtime.json`。不要将该文件或其中的凭据复制到报告、提交或截图。
+本轮为项目单独配置 MySQL 5.7.44，端口 **3307**，保留原有 MySQL 8.0.46 的3306。程序目录读取 `mysqlHome`；配置文件读取 `mysqlDefaultsFile`（项目 `.runtime/mysql/my.ini`），数据目录读取 `mysqlDataDirectory`（项目 `.runtime/mysql/data`）。`mysqlPort` 必须与数据源、启动和数据库客户端一致。不要将私有配置或凭据复制到报告、提交或截图。
+
+上述是本机配置约定，不代表应用已部署成功；当前构建、启动和导入结果以 [项目统一进度](../../项目统一进度.md) 为准。首次配置步骤见 [环境配置指南](AI_SETUP_GUIDE.md)。
 
 ## 访问与账号
 
@@ -27,13 +29,24 @@ MySQL 5.7.44 位于本用户 TEMP 下的 `cloudlab-runtime/mysql-5.7.44-winx64`�
 在工程目录的 PowerShell 7 运行：
 
 ```powershell
-./tools/build.ps1 -Goal verify -RealData
-./tools/deploy.ps1
+./tools/build_peer.ps1 -Goal verify
 ```
 
-`-RealData` 实际读取本地原包进行 REAL 和 FC 导入回归。依赖缓存位于本用户 TEMP 下 `footballcloud-m2`。第一次离线使用前需要缓存已存在；`-Offline` 可要求全程离线构建。脚本仅设置当前进程 JAVA_HOME。
+构建脚本以退出码结束，先确认构建成功，再在单独的PowerShell调用中部署：
 
-产物：`football-portal/target/football-portal.war` 和 `football-paas/target/football-paas.ear`。部署脚本先构建成功，再核验 `.local/*.pid` 对应 Java 命令确属 `.runtime` 项目实例，备份现有产物到 `.runtime/backups/<时间>/`，然后替换并启动。脚本输出“启动”不代表健康，须再查：
+```powershell
+./tools/deploy.ps1 -SkipBuild
+```
+
+最后运行启动器并检查真实健康接口：
+
+```powershell
+./tools/start_all.ps1
+```
+
+`build_peer.ps1` 从本机配置读取JDK、Maven、原始REAL/FC包及 `mavenRepository`。第一次离线使用前需要项目 `.m2` 依赖完整；`-Offline` 可要求全程离线构建。脚本只设置当前进程JAVA_HOME。旧 `build.ps1` 保存作者固定路径，不作为本机入口；部署显式使用 `-SkipBuild`，先单独完成上述构建。
+
+产物：`football-portal/target/football-portal.war` 和 `football-paas/target/football-paas.ear`。上述流程先单独确认构建成功，再用 `-SkipBuild` 部署；部署脚本核验 `.local/*.pid` 对应Java命令确属 `.runtime` 项目实例，备份现有产物到 `.runtime/backups/<时间>/`，然后替换并启动。其默认构建入口也已改为build_peer.ps1。脚本输出“启动”不代表健康，须再查：
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8088/football-portal/api/v1/health
@@ -49,13 +62,13 @@ Invoke-RestMethod http://127.0.0.1:8088/football-portal/api/v1/health
 ./tools/runtime.ps1 -Action wildfly
 ```
 
-同样支持 Tomcat。MySQL 3306 是已有本地实验实例，本项目不提供自动停止整个数据库的动作。已有进程占用端口时脚本拒绝覆盖。新启动均隐藏窗口。
+同样支持 Tomcat。项目MySQL使用配置的3307，原有3306实例保留；本项目不自动停止其他数据库服务。已有进程占用端口时脚本拒绝覆盖。新启动均隐藏窗口。
 
 门户日志 `.runtime/tomcat/logs/console.err`，业务日志 `.runtime/wildfly/log/server.log`。API 响应携带 `meta.requestId` 与 `X-Request-ID`，可在两层日志按请求号检索。依赖停止时返回明确 `503 SERVICE_UNAVAILABLE`，没有静态业务数据兜底。
 
 ## 初始化、迁移和恢复
 
-已有本机不要重复初始化。`prepare_runtime.py` 拒绝覆盖已有配置；`database.py init` 拒绝重建已有库/用户。它们用于新的受控环境，路径需按目标机器先调整。JDBC 驱动为 `mysql-connector-java-5.1.49.jar`，置于项目 WildFly deployments；不要更换未知驱动后直接重装服务器。
+已有本机不要重复初始化。新环境使用 `configure_peer.py --mysql-port 3307` 生成配置，拒绝覆盖已有 `.local/.runtime`；已配置环境先检查实际文件。旧 `prepare_runtime.py` 及 `database.py init` 带作者环境假设，不作为本机通用入口。JDBC驱动为 `mysql-connector-java-5.1.49.jar`，置于项目WildFly deployments；不要更换未知驱动后直接重装服务器。
 
 实际迁移顺序：V001 建立40张表，V002 增加模拟初始归属说明和同场景主体唯一索引。迁移脚本在 `football-persistence/src/main/resources/db/migration`，使用 `database.py migrate --sql-file <路径>`，每份只应用一次。脚本拒绝 DROP/TRUNCATE/DELETE；修复错误不能靠重新初始化清库。
 

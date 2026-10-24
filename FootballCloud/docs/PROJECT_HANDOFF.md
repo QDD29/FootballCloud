@@ -32,7 +32,7 @@
 
 ## 4. 运行职责与凭据
 
-浏览器访问Tomcat8088；Tomcat通过EJB客户端连接WildFly8080；WildFly使用JPA/JTA和java:/jdbc/FootballDS访问MySQL3306。9990为管理端口。
+浏览器访问Tomcat8088；Tomcat通过EJB客户端连接WildFly8080；WildFly使用JPA/JTA和java:/jdbc/FootballDS访问配置的MySQL端口。作者历史默认3306；当前本机项目MySQL5.7使用3307，保留原有3306实例，具体读取 `.local/runtime.json` 的 `mysqlPort`。9990为管理端口。本机部署结果见 [项目统一进度](../../项目统一进度.md)。
 
 数据库管理员、受限数据库应用账号、EJB通信账号、网页admin是不同账号。configure_peer生成新机所需应用/EJB/admin随机密码，保存在.local。操作者在本机输入数据库管理员密码，不将凭据写入文档或共享包。作者cloudQYT为课程演示账号，football_app为作者环境应用账号；新机独立配置。
 

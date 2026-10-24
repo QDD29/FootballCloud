@@ -1,0 +1,97 @@
+{
+  "date": "2026-10-16",
+  "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+  "counts": {
+    "players": 884,
+    "teams": 20,
+    "matches": 380,
+    "gamePlayers": 546
+  },
+  "checks": [
+    {
+      "name": "active release",
+      "result": "PASS"
+    },
+    {
+      "name": "real players 884 unique",
+      "result": "PASS"
+    },
+    {
+      "name": "teams 20",
+      "result": "PASS"
+    },
+    {
+      "name": "matches 380 unique",
+      "result": "PASS"
+    },
+    {
+      "name": "game players 546",
+      "result": "PASS"
+    },
+    {
+      "name": "standings 20",
+      "result": "PASS"
+    },
+    {
+      "name": "GAME:FC26:PLAYER:138412 overallrating",
+      "result": "PASS"
+    },
+    {
+      "name": "GAME:FC26:PLAYER:138412 potential",
+      "result": "PASS"
+    },
+    {
+      "name": "GAME:FC26:PLAYER:138412 acceleration",
+      "result": "PASS"
+    },
+    {
+      "name": "GAME:FC26:PLAYER:138412 finishing",
+      "result": "PASS"
+    },
+    {
+      "name": "GAME:FC26:PLAYER:138412 shortpassing",
+      "result": "PASS"
+    },
+    {
+      "name": "GAME:FC26:PLAYER:138412 stamina",
+      "result": "PASS"
+    },
+    {
+      "name": "GAME:FC26:PLAYER:163264 overallrating",
+      "result": "PASS"
+    },
+    {
+      "name": "GAME:FC26:PLAYER:163264 potential",
+      "result": "PASS"
+    },
+    {
+      "name": "GAME:FC26:PLAYER:163264 acceleration",
+      "result": "PASS"
+    },
+    {
+      "name": "GAME:FC26:PLAYER:163264 finishing",
+      "result": "PASS"
+    },
+    {
+      "name": "GAME:FC26:PLAYER:163264 shortpassing",
+      "result": "PASS"
+    },
+    {
+      "name": "GAME:FC26:PLAYER:163264 stamina",
+      "result": "PASS"
+    },
+    {
+      "name": "two-player comparison",
+      "result": "PASS"
+    },
+    {
+      "name": "favorite written and read",
+      "result": "PASS"
+    },
+    {
+      "name": "verification favorite removed",
+      "result": "PASS"
+    }
+  ],
+  "temporaryBusinessRecordsRemaining": 0
+}

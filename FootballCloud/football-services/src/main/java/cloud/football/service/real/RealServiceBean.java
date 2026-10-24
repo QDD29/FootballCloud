@@ -14,6 +14,9 @@ import cloud.football.persistence.real.RealTeamMatch;
 import cloud.football.service.support.DomainEndpoint;
 import cloud.football.service.support.Json;
 import cloud.football.service.support.Requests;
+import cloud.football.service.catalog.CatalogSearch;
+import cloud.football.persistence.catalog.CatalogEntry;
+import cloud.football.persistence.catalog.CatalogRepository;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -32,6 +35,7 @@ import javax.ejb.Stateless;
 public class RealServiceBean implements DomainEndpoint {
     @EJB private RealRepository real;
     @EJB private RealImportService importer;
+    @EJB private CatalogRepository catalog;
     public Map<String,Integer> importDirectory(Path root,String publicationId,String packageHash) {
         return importer.importDirectory(root,publicationId,packageHash);
     }
@@ -56,8 +60,23 @@ public class RealServiceBean implements DomainEndpoint {
         if(date!=null && !date.matches("\\d{4}-\\d{2}-\\d{2}"))throw new DomainException("INVALID_INPUT","date格式无效");
         if(gw!=null)try{int n=Integer.parseInt(gw);if(n<1||n>100)throw new NumberFormatException();}catch(NumberFormatException e){throw new DomainException("INVALID_INPUT","gameweek范围无效");}
         List<Map<String,Object>> list=new ArrayList<Map<String,Object>>();
-        for(RealMatch m:real.matches(pub,season,stage,team,date,gw,(page-1)*size,size))list.add(matchMap(m));
-        return Json.ok(r,list,Json.map("page",page,"pageSize",size,"total",real.countMatches(pub,season,stage,team,date,gw)),Collections.emptyList());
+        String query=CatalogSearch.query(r);
+        if(query==null) {
+            for(RealMatch m:real.matches(pub,season,stage,team,date,gw,(page-1)*size,size))list.add(matchMap(m));
+            return Json.ok(r,list,Json.map("page",page,"pageSize",size,"total",real.countMatches(pub,season,stage,team,date,gw)),Collections.emptyList());
+        }
+        String catalogPub=required(r,"catalogPublicationId");
+        List<String> playerIds=new ArrayList<>(CatalogSearch.matchingPlayerIds(catalog,catalogPub,query));
+        java.util.Set<String> played=new java.util.HashSet<>(real.appearedMatches(pub,playerIds));
+        java.util.Set<String> teamIds=new java.util.HashSet<>();
+        for(CatalogEntry entry:catalog.entries(catalogPub,"TEAM",season,null,0,Integer.MAX_VALUE))if(CatalogSearch.nameMatches(entry,query))teamIds.add(entry.publicId);
+        List<RealMatch> selected=new ArrayList<>();
+        for(RealMatch match:real.matches(pub,season,stage,team,date,gw,0,Integer.MAX_VALUE))
+            if(played.contains(match.publicId)||teamIds.contains(match.homeTeamId)||teamIds.contains(match.awayTeamId)
+                ||match.kickoffUtc!=null&&match.kickoffUtc.startsWith(query))selected.add(match);
+        int from=Math.min(selected.size(),(page-1)*size),to=Math.min(selected.size(),from+size);
+        for(RealMatch match:selected.subList(from,to))list.add(matchMap(match));
+        return Json.ok(r,list,Json.map("page",page,"pageSize",size,"total",selected.size()),Collections.emptyList());
     }
     private ApiResponse match(ApiRequest r,String pub,String id) {
         RealMatch m=real.match(pub,id);
@@ -78,8 +97,18 @@ public class RealServiceBean implements DomainEndpoint {
             return Json.ok(r,Json.map("availability","NOT_APPLICABLE","entries",Collections.emptyList()));
         List<StandingsCalculator.MatchResult> fixtures=new ArrayList<StandingsCalculator.MatchResult>();
         for(RealMatch m:real.allMatches(pub,season,stage))fixtures.add(new StandingsCalculator.MatchResult(m.publicId,m.homeTeamId,m.awayTeamId,m.homeGoals,m.awayGoals,m.finished));
+        List<StandingsCalculator.Entry> entries=new StandingsCalculator().calculate(fixtures);
+        String query=CatalogSearch.query(r);
+        if(query!=null) {
+            String catalogPub=required(r,"catalogPublicationId");java.util.Set<String> teamIds=new java.util.HashSet<>();
+            java.util.Set<String> players=CatalogSearch.matchingPlayerIds(catalog,catalogPub,query);
+            for(CatalogEntry team:catalog.entries(catalogPub,"TEAM",season,null,0,Integer.MAX_VALUE))if(CatalogSearch.nameMatches(team,query))teamIds.add(team.publicId);
+            for(cloud.football.persistence.catalog.CatalogMembership member:catalog.allMemberships(catalogPub))
+                if(players.contains(member.playerId)&&CatalogSearch.actualMembership(member)&&season.equals(member.seasonId))teamIds.add(member.teamId);
+            List<StandingsCalculator.Entry> selected=new ArrayList<>();for(StandingsCalculator.Entry entry:entries)if(teamIds.contains(entry.teamId))selected.add(entry);entries=selected;
+        }
         return Json.ok(r,Json.map("availability",fixtures.isEmpty()?"NOT_PROVIDED":"AVAILABLE",
-            "ruleVersion","pl-3-1-0-goal-difference-goals-v1","entries",new StandingsCalculator().calculate(fixtures),
+            "ruleVersion","pl-3-1-0-goal-difference-goals-v1","entries",entries,
             "source","R1 fixture results"));
     }
     private ApiResponse leaderboard(ApiRequest r,String pub) {
@@ -106,17 +135,22 @@ public class RealServiceBean implements DomainEndpoint {
         }
         List<Map.Entry<String,Long>> sorted=new ArrayList<Map.Entry<String,Long>>(totals.entrySet());
         sorted.sort((a,b)->{int c=Long.compare(b.getValue(),a.getValue());return c!=0?c:a.getKey().compareTo(b.getKey());});
-        int page=Requests.page(r),size=Requests.size(r),from=Math.min(sorted.size(),(page-1)*size),to=Math.min(sorted.size(),from+size);
+        int page=Requests.page(r),size=Requests.size(r);
+        String query=CatalogSearch.query(r);java.util.Set<String> matched=query==null?null:CatalogSearch.matchingPlayerOrTeamIds(catalog,required(r,"catalogPublicationId"),query,season);
+        List<Integer> selected=new ArrayList<>();
+        for(int i=0;i<sorted.size();i++)if(matched==null||matched.contains(sorted.get(i).getKey()))selected.add(i);
+        int from=Math.min(selected.size(),(page-1)*size),to=Math.min(selected.size(),from+size);
         List<Map<String,Object>> entries=new ArrayList<Map<String,Object>>();
         for(int i=from;i<to;i++) {
-            Map.Entry<String,Long> e=sorted.get(i);
-            entries.add(Json.map("rank",i+1,"playerId",e.getKey(),"value",e.getValue(),"observedRows",coverage.get(e.getKey())));
+            int index=selected.get(i);Map.Entry<String,Long> e=sorted.get(index);
+            entries.add(Json.map("rank",index+1,"ordinal",index+1,"targetPage",index/size+1,"playerId",e.getKey(),"value",e.getValue(),"observedRows",coverage.get(e.getKey())));
         }
         List<String> warnings=new ArrayList<String>();
         if(team!=null)warnings.add("已排除比赛球队归属待核对的球员记录");
         return Json.ok(r,Json.map("metricDefinitionId",metric,"sourceDefinition","plGoalAssists".equals(field)?"PL_R4":"FPL_R2",
-            "availability",entries.isEmpty()?"NOT_PROVIDED":"AVAILABLE","entries",entries),
-            Json.map("page",page,"pageSize",size,"total",sorted.size()),warnings);
+            "availability",entries.isEmpty()?"NOT_PROVIDED":"AVAILABLE","entries",entries,"totalRanked",sorted.size(),
+            "matchedPlayerIds",matched==null?Collections.emptyList():matched),
+            Json.map("page",page,"pageSize",size,"total",selected.size()),warnings);
     }
     private ApiResponse playerStatistics(ApiRequest r,String pub,String id) {
         String requestedSeason=r.parameter("seasonId");

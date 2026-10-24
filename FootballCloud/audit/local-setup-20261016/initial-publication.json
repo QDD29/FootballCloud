@@ -1,0 +1,47 @@
+{
+  "commands": [
+    {
+      "type": "REAL",
+      "batchId": "batch-7f368c9d-6206-4ac8-8dca-ea2184a5292a",
+      "hash": "d911478e0a88b56ecddd2a7b6b595f47aafc4e8ed20e31a79e89507b303ff21e",
+      "counts": {
+        "matches": 380,
+        "teamMatchStats": 760,
+        "playerMatchStats": 29747,
+        "playerSeasonStats": 665,
+        "players": 884,
+        "teams": 20,
+        "pendingAttribution": 0
+      }
+    },
+    {
+      "type": "GAME",
+      "batchId": "batch-d2b0486f-95db-496c-b778-f9e1ef59e9b2",
+      "hash": "15d2d2a92a2976786c3bb11cd668c988ad763da5b096ad9427bef9bde94017ce",
+      "counts": {
+        "snapshotId": "game-743b779b-3cca-4a4c-8516-36629c645e06",
+        "product": "FC26",
+        "gameDate": "2026-05-25",
+        "exportBatch": "20260925_082335",
+        "gameBuild": null,
+        "dictionaryVersion": "FC26-DIRECT-1",
+        "packageHash": "15d2d2a92a2976786c3bb11cd668c988ad763da5b096ad9427bef9bde94017ce",
+        "playerCount": 546,
+        "teamCount": 20,
+        "status": "READY"
+      }
+    }
+  ],
+  "dataVersions": {
+    "REAL": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+    "GAME": "game-743b779b-3cca-4a4c-8516-36629c645e06"
+  },
+  "activeRelease": {
+    "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+    "realPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+    "catalogPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+    "gameSnapshotId": "game-743b779b-3cca-4a4c-8516-36629c645e06",
+    "identityMappingVersion": "UNMATCHED_V1",
+    "version": 1
+  }
+}

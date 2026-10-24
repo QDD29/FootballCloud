@@ -6,6 +6,7 @@ import re
 import runpy
 import secrets
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,8 +17,11 @@ def main():
         p.add_argument('--'+name, required=True, type=Path)
     p.add_argument('--database', default='football_cloud_peer')
     p.add_argument('--db-user', default='football_peer')
+    p.add_argument('--mysql-port', type=int, default=3306)
     p.add_argument('--check-only', action='store_true')
     a = p.parse_args()
+    if not 1024 <= a.mysql_port <= 65535:
+        p.error('mysql-port must be between 1024 and 65535')
     for name in ('database', 'db_user'):
         if not re.fullmatch(r'[a-z][a-z0-9_]{0,39}', getattr(a, name)):
             p.error(name+' must contain lowercase ASCII letters, numbers and underscores')
@@ -29,7 +33,7 @@ def main():
     required = [a.java/'bin/java.exe', a.maven/'bin/mvn.cmd', a.wildfly/'jboss-modules.jar',
                 a.wildfly/'standalone/configuration/standalone.xml', a.tomcat/'bin/bootstrap.jar',
                 a.tomcat/'conf/web.xml', a.mysql/'bin/mysql.exe', a.mysql/'bin/mysqld.exe',
-                a.mysql/'my.ini', a.driver,
+                a.driver,
                 ROOT.parent/'足球云数据/英超2025-26真实数据.zip',
                 ROOT.parent/'球员球队联赛资源数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip']
     missing = [str(f) for f in required if not f.is_file()]
@@ -47,7 +51,8 @@ def main():
         p.error('.local or .runtime already exists. Refusing to overwrite; inspect existing configuration instead.')
     local.mkdir()
     for d in ('wildfly/configuration','wildfly/deployments','wildfly/log','wildfly/data','wildfly/tmp',
-              'tomcat/conf','tomcat/logs','tomcat/temp','tomcat/work','tomcat/webapps','uploads','staging'):
+              'tomcat/conf','tomcat/logs','tomcat/temp','tomcat/work','tomcat/webapps','uploads','staging',
+              'mysql/data','mysql/logs'):
         (runtime/d).mkdir(parents=True, exist_ok=True)
     for f in (a.wildfly/'standalone/configuration').iterdir():
         if f.is_file() and f.suffix in ('.xml','.properties'):
@@ -56,6 +61,9 @@ def main():
         if f.is_file(): shutil.copy2(f, runtime/'tomcat/conf'/f.name)
     cfg = {k:str(v) for k,v in paths.items()}
     cfg.update(database=a.database, testDatabase=a.database+'_test', dbUser=a.db_user,
+               mysqlPort=a.mysql_port, mysqlDefaultsFile=str(runtime/'mysql/my.ini'),
+               mysqlDataDirectory=str(runtime/'mysql/data'),
+               mavenRepository=str(ROOT/'.m2'), python=sys.executable,
                dbPassword=secrets.token_hex(24), ejbUser='football_portal', ejbPassword=secrets.token_hex(24),
                wildflyBase=str(runtime/'wildfly'), tomcatBase=str(runtime/'tomcat'),
                adminPasswordFile=str(local/'admin-password.txt'), uploads=str(runtime/'uploads'),
@@ -64,6 +72,15 @@ def main():
                gameZip=str(ROOT.parent/'球员球队联赛资源数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip'))
     (local/'runtime.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2),encoding='utf-8')
     (local/'admin-password.txt').write_text(secrets.token_urlsafe(24),encoding='utf-8')
+    (runtime/'mysql/my.ini').write_text(
+        '[mysqld]\nbasedir='+a.mysql.resolve().as_posix()+
+        '\ndatadir='+(runtime/'mysql/data').as_posix()+
+        '\nport='+str(a.mysql_port)+'\nbind-address=127.0.0.1\n'
+        'character-set-server=utf8mb4\ncollation-server=utf8mb4_unicode_ci\n'
+        'default-storage-engine=InnoDB\nexplicit_defaults_for_timestamp=ON\n'
+        'log-error='+(runtime/'mysql/logs/mysql-error.log').as_posix()+
+        '\n[client]\nhost=127.0.0.1\nport='+str(a.mysql_port)+
+        '\ndefault-character-set=utf8mb4\n',encoding='utf-8')
     digest = hashlib.md5((cfg['ejbUser']+':ApplicationRealm:'+cfg['ejbPassword']).encode()).hexdigest()
     (runtime/'wildfly/configuration/application-users.properties').write_text(cfg['ejbUser']+'='+digest+'\n',encoding='ascii')
     (runtime/'wildfly/configuration/application-roles.properties').write_text(cfg['ejbUser']+'=portal\n',encoding='ascii')

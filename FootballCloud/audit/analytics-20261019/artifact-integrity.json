@@ -1,0 +1,62 @@
+[
+  {
+    "check": "built/deployed WAR identical",
+    "sha256": "96d6be363bffb90392d04abbe7c2b2c3c28a53396b84a5b0f01aede82d3d1a9d"
+  },
+  {
+    "file": "index.html",
+    "sha256": "2f844ba7d4c16e86c1bb692ccf754f794ba3cfcd8590d54eced0d4b558e569a0"
+  },
+  {
+    "file": "assets/app.js",
+    "sha256": "da6e9296128d99b1eac872858800e12b1c1b8733af23f9126a6640e2d5f79159"
+  },
+  {
+    "file": "assets/real.js",
+    "sha256": "88c30fb3f4e2292fbfa43b21fd2f0f78d6c98a1302e03393961f0864c43b84fb"
+  },
+  {
+    "file": "assets/design-system.css",
+    "sha256": "962f3d1a160dc1c895f7dbb5cab25e3967b046c3075c10c00cb12968d2661b23"
+  },
+  {
+    "file": "assets/metric-preview.js",
+    "sha256": "3c6f7fe9bd9ca90114371478f7d30527c52cf1c4786639a27af098c7ce5b6a70"
+  },
+  {
+    "file": "assets/metric-preview.css",
+    "sha256": "7a5def80fe78abfe1402b370168a873277401fa6256fee335199caee075173a2"
+  },
+  {
+    "file": "assets/analytics-model.js",
+    "sha256": "d5500cf627bb7e47e6d43e58eee1dac47c9cce74bfe3796dd802f653c2c2100a"
+  },
+  {
+    "file": "assets/analytics.js",
+    "sha256": "1dd28b01f763f6c310da50a1759bbc9b72ce55ace2e8cc8f1559e845a66f938b"
+  },
+  {
+    "file": "assets/analytics.css",
+    "sha256": "28252e1ff4e3af5de1642a788c7ffd9380ebbd85913c591ecbab2777e7069b8b"
+  },
+  {
+    "file": "assets/vendor/plotly.min.js",
+    "sha256": "2f645d1bade8182fce161b7f10f89402f8b315805250ff4a94672a28d23c390a"
+  },
+  {
+    "file": "assets/vendor/plotly-source.json",
+    "sha256": "05fef029e70db64dc38a767470d15693241c093e484a9b7b29b8fd0007aa7048"
+  },
+  {
+    "file": "assets/vendor/plotly-LICENSE.txt",
+    "sha256": "8c45d9eaf50c2f72dd9c7ab9ef440788ba58a3538484b5c51c1f17d5128752e7"
+  },
+  {
+    "check": "built/deployed EAR identical",
+    "sha256": "afce7c95dfc968b568790f8bed903bbeef941032bfea304ffe0038fc2aeec79b"
+  },
+  {
+    "check": "analytics and facade compiled classes match EAR",
+    "classCount": 11
+  }
+]

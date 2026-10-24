@@ -1,0 +1,70 @@
+package cloud.football.service.analytics;
+
+import cloud.football.contracts.*;
+import cloud.football.domain.DomainException;
+import cloud.football.persistence.catalog.CatalogRepository;
+import cloud.football.persistence.real.RealRepository;
+import cloud.football.persistence.game.*;
+import cloud.football.service.support.*;
+import java.util.*;
+import javax.ejb.*;
+
+@Stateless @LocalBean
+public class AnalyticsServiceBean implements DomainEndpoint {
+    @EJB private CatalogRepository catalog;
+    @EJB private RealRepository real;
+    @EJB private GameRepository game;
+    /** Publication injection validates visibility on every request before this read-only cache is consulted. */
+    private static final Map<String,List<AnalyticsPlayer>> CACHE=new LinkedHashMap<String,List<AnalyticsPlayer>>(8,.75f,true) {
+        @Override protected boolean removeEldestEntry(Map.Entry<String,List<AnalyticsPlayer>> eldest){return size()>4;}
+    };
+    @Override public ApiResponse handle(ApiRequest request,Actor actor) {
+        Requests.method(request,"GET");
+        if(!"/analytics/players".equals(request.path)&&!"/analytics/metrics".equals(request.path))throw new DomainException("NOT_FOUND","分析接口不存在");
+        String domain=required(request,"domain");if(!"REAL".equals(domain)&&!"GAME".equals(domain))throw new DomainException("INVALID_INPUT","domain须为REAL或GAME");
+        String season="REAL".equals(domain)?required(request,"seasonId"):null;
+        String version=required(request,"REAL".equals(domain)?"realPublicationId":"snapshotId");
+        String catalogVersion="REAL".equals(domain)?required(request,"catalogPublicationId"):null;
+        List<AnalyticsPlayer> players=load(domain,version,catalogVersion,season);
+        Map<String,Object> data=Json.map("domain",domain,"version",version,"metrics",metricViews(domain,players));
+        data.put("REAL".equals(domain)?"seasonId":"snapshotId","REAL".equals(domain)?season:version);
+        if("REAL".equals(domain))data.put("catalogPublicationId",catalogVersion);
+        if("/analytics/players".equals(request.path)) {
+            String mode=request.parameter("valueMode");if(mode==null)mode="total";
+            if(!"total".equals(mode)&&!"per90".equals(mode))throw new DomainException("INVALID_INPUT","valueMode无效");
+            boolean per90="per90".equals(mode);if(per90&&"GAME".equals(domain))throw new DomainException("INVALID_INPUT","FC能力值不支持每90分钟");
+            int min=Requests.integer(request,"minMinutes","REAL".equals(domain)?900:0,0,20000);
+            if("GAME".equals(domain)&&min!=0)throw new DomainException("INVALID_INPUT","FC能力没有现实出场分钟阈值");
+            String position=trim(request.parameter("position")),team=trim(request.parameter("teamId"));
+            if(position!=null&&!Arrays.asList("GKP","DEF","MID","FWD","UNKNOWN").contains(position))throw new DomainException("INVALID_INPUT","position无效");
+            if(team!=null&&!team.startsWith("REAL".equals(domain)?"REAL:":"GAME:FC26:TEAM:"))throw new DomainException("INVALID_INPUT","球队ID与分析数据域不一致");
+            List<AnalyticsMetric> axes=new ArrayList<>();axes.add(AnalyticsMetric.require(domain,required(request,"x")));axes.add(AnalyticsMetric.require(domain,required(request,"y")));
+            String z=trim(request.parameter("z"));if(z!=null)axes.add(AnalyticsMetric.require(domain,z));
+            for(AnalyticsMetric metric:axes)if(per90&&!metric.per90)throw new DomainException("UNSUPPORTED_METRIC",metric.label+"不支持每90分钟");
+            data.putAll(AnalyticsProjection.project(players,domain,axes,per90,min,position,team));data.put("valueMode",mode);
+            List<Map<String,Object>> selected=new ArrayList<>();for(AnalyticsMetric axis:axes)selected.add(axis.view());data.put("axes",selected);
+        }
+        return Json.ok(request,data,Json.map("version",version,"cachePolicy","immutable-published-version-lru-4"),Collections.emptyList());
+    }
+    private List<AnalyticsPlayer> load(String domain,String version,String catalogVersion,String season) {
+        if("GAME".equals(domain)) {
+            GameSnapshot snapshot=game.snapshot(version);if(snapshot==null||!"READY".equals(snapshot.status))throw new DomainException("NOT_FOUND","游戏快照不存在或未就绪");
+        }
+        String key=domain+"|"+version+"|"+catalogVersion+"|"+season;
+        synchronized(CACHE) {
+            List<AnalyticsPlayer> found=CACHE.get(key);if(found!=null)return found;
+            List<AnalyticsPlayer> loaded="REAL".equals(domain)?RealAnalyticsLoader.load(catalog,real,version,catalogVersion,season):GameAnalyticsLoader.load(game,version);
+            CACHE.put(key,loaded);return loaded;
+        }
+    }
+    private static List<Map<String,Object>> metricViews(String domain,List<AnalyticsPlayer> players) {
+        List<Map<String,Object>> result=new ArrayList<>();
+        for(AnalyticsMetric metric:AnalyticsMetric.metrics(domain)) {
+            int known=0;for(AnalyticsPlayer player:players){AnalyticsPlayer.Cell value=player.metrics.get(metric.code);if(value!=null&&value.total!=null)known++;}
+            Map<String,Object> view=metric.view();view.put("availability",known==0?"NOT_PROVIDED":"AVAILABLE");view.put("availablePlayers",known);result.add(view);
+        }
+        return result;
+    }
+    private static String required(ApiRequest request,String key){String value=trim(request.parameter(key));if(value==null)throw new DomainException("INVALID_INPUT",key+"必填");return value;}
+    private static String trim(String value){return value==null||value.trim().isEmpty()?null:value.trim();}
+}

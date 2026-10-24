@@ -1,0 +1,89 @@
+{
+  "startedAt": "2026-10-24T11:32:44",
+  "checks": [
+    {
+      "name": "Atomic named save includes private team, eleven mapped starters, fixed budget and context",
+      "result": "PASS",
+      "detail": {
+        "id": "lineup-045ae5ac-069d-4495-be51-34da5453f9ff",
+        "scenarioId": "scenario-8e5caf9b-f8fd-406a-9b26-bed053d9fd35",
+        "sourceSlots": 11
+      }
+    },
+    {
+      "name": "Create retry is idempotent and altered payload conflicts",
+      "result": "PASS",
+      "detail": {
+        "sameId": true
+      }
+    },
+    {
+      "name": "Ownership, immutable initial budget and legacy endpoint bypass guards",
+      "result": "PASS",
+      "detail": {
+        "ownerOnly": true,
+        "budgetFixed": true,
+        "genericCopyBlocked": true
+      }
+    },
+    {
+      "name": "Invalid formation request leaves no partial scene or save",
+      "result": "PASS",
+      "detail": {
+        "partialScenarios": 0
+      }
+    },
+    {
+      "name": "Seed completed transfer with contract, installment and bonus clause",
+      "result": "PASS",
+      "detail": {
+        "offerId": "offer-6389a7e1-d045-4776-9652-e8b07f8d3432"
+      }
+    },
+    {
+      "name": "Seed active loan with wage sharing and manual return date",
+      "result": "PASS",
+      "detail": {
+        "offerId": "offer-d17de855-d6a9-4f5e-9f8e-42e2eb84c483"
+      }
+    },
+    {
+      "name": "Complete-progress branch preserves cash, obligations, wages, transactions, clock, shortlist and remaps IDs",
+      "result": "PASS",
+      "detail": {
+        "sourceId": "lineup-045ae5ac-069d-4495-be51-34da5453f9ff",
+        "branchId": "lineup-67aff216-f317-4766-8e9c-56ffc91d3e88",
+        "transactions": 2,
+        "pending": 1,
+        "cash": "496380000.00"
+      }
+    },
+    {
+      "name": "Paying copied installment updates only copied finance and obligation",
+      "result": "PASS",
+      "detail": {
+        "originalUnchanged": true,
+        "branchPaid": 10000.0
+      }
+    },
+    {
+      "name": "Renaming a save is versioned and isolated from its source",
+      "result": "PASS",
+      "detail": {
+        "versionIncreased": true
+      }
+    },
+    {
+      "name": "Concurrent copy retry creates one branch; archive preserves history and blocks writes",
+      "result": "PASS",
+      "detail": {
+        "singleCopy": "lineup-734e2e49-e7d7-4ba0-8ed9-5f2c69e927ac",
+        "archivedWritesBlocked": true
+      }
+    }
+  ],
+  "result": "PASS",
+  "finishedAt": "2026-10-24T11:33:00",
+  "source": "lineup-045ae5ac-069d-4495-be51-34da5453f9ff",
+  "branch": "lineup-67aff216-f317-4766-8e9c-56ffc91d3e88"
+}

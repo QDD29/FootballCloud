@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-15",
+  "timeZone": "Asia/Shanghai",
+  "diagramKind": "01 PaaS 服务模式环境图",
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) i9-14900HX",
+    "physicalMemoryBytes": 16774549504,
+    "physicalMemoryGiB": 15.6,
+    "projectVolume": "X:",
+    "volumeCapacityBytes": 512102494208,
+    "volumeCapacityGiB": 476.9
+  },
+  "osRegistry": {
+    "ProductName": "Windows 10 Home China",
+    "DisplayVersion": "26H2",
+    "CurrentBuildNumber": "26300"
+  },
+  "osLabelReason": "Use Windows x64 only: registry ProductName is a legacy string, exact marketing edition not independently verified.",
+  "cim": "Unavailable to this client; CPU read from registry, RAM via GlobalMemoryStatusEx, logical volume via disk_usage.",
+  "sources": [
+    {
+      "path": "C:\\Users\\王朝阳\\OneDrive\\Desktop\\云服务工程\\文档\\01_课程云服务开发环境与架构说明.md",
+      "sha256": "76f48141f7be28ac9acd8150ef0ab4977c76ddc462b2be5729ddb760a4dbc344"
+    },
+    {
+      "path": "C:\\Users\\王朝阳\\OneDrive\\Desktop\\云服务工程\\文档\\02_实验二图模型与工程文档制作清单.md",
+      "sha256": "db55fb2ce74f96f74cc822e18ec2005ec9667a49cbb17806dc1efd59410d8348"
+    },
+    {
+      "path": "X:\\FootballCloud\\FootballCloud\\pom.xml",
+      "sha256": "f4e7bfdc291ad0bb4f554aa077a31d85f1274cad5a2a9b2c1a4da881a00a16ae"
+    },
+    {
+      "path": "X:\\FootballCloud\\FootballCloud\\config\\runtime.example.json",
+      "sha256": "9a8241e359191fe51bb99e66cb3e0fd388853d522a61cc5ff3f9ee58146820a2"
+    }
+  ],
+  "status": "Course baseline plus source configuration; not a current deployment proof"
+}

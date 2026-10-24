@@ -1,22 +1,119 @@
 package cloud.football.service.simulation;
 import cloud.football.contracts.*;import cloud.football.domain.*;import cloud.football.domain.simulation.TransferRules;import cloud.football.persistence.simulation.*;import cloud.football.persistence.identity.*;import cloud.football.service.catalog.CatalogServiceBean;import cloud.football.service.identity.IdentityServiceBean;import cloud.football.service.support.*;
-import javax.ejb.*;import com.fasterxml.jackson.databind.JsonNode;import java.util.*;
+import javax.ejb.*;import com.fasterxml.jackson.databind.JsonNode;import java.util.*;import java.math.BigDecimal;
+import cloud.football.persistence.catalog.CatalogEntry;import cloud.football.persistence.catalog.CatalogRepository;
+import cloud.football.service.catalog.CatalogSearch;
 @Stateless @LocalBean public class ScenarioServiceBean implements DomainEndpoint {
- @EJB private cloud.football.service.provenance.PublicationServiceBean publicationService;@EJB private cloud.football.service.game.GameServiceBean game;@EJB private SimulationRepository repo;@EJB private IdentityRepository identities;@EJB private IdentityServiceBean identity;@EJB private SimulationAccess access;@EJB private CatalogServiceBean catalog;
+ @EJB private cloud.football.service.provenance.PublicationServiceBean publicationService;@EJB private cloud.football.service.game.GameServiceBean game;@EJB private SimulationRepository repo;@EJB private IdentityRepository identities;@EJB private IdentityServiceBean identity;@EJB private SimulationAccess access;@EJB private CatalogServiceBean catalog;@EJB private CatalogRepository catalogRepository;
  private String id(String prefix){return prefix+UUID.randomUUID();}
  public ApiResponse handle(ApiRequest r,Actor actor){Requests.authenticated(actor);JsonNode b=Json.body(r);
   if("/scenarios".equals(r.path)){if("GET".equals(r.method)){List<String> spaces=new ArrayList<String>();for(WorkspaceMember m:identities.memberships(actor.id))spaces.add(m.workspaceId);List<Object> out=new ArrayList<Object>();for(Scenario s:repo.scenarios(spaces))out.add(SimulationViews.scenario(s));return Json.ok(r,out);}Requests.method(r,"POST");return create(r,actor,b);}
   String[] p=r.path.split("/");if(p.length<3)throw new DomainException("NOT_FOUND","场景接口不存在");Scenario s=access.scenario(p[2],actor,!"GET".equals(r.method));
   if(p.length==3){Requests.method(r,"GET");return Json.ok(r,SimulationViews.scenario(s));}
-  if(p[3].equals("clubs")){Requests.method(r,"GET");List<Object> out=new ArrayList<Object>();for(SimulationClub c:repo.clubs(s.id))out.add(Json.map("id",c.id,"name",c.name,"sourceTeamId",c.sourceTeamId,"leagueId",c.leagueId,"seasonId",c.seasonId,"canManage",access.manages(c.id,actor)));return Json.ok(r,out);}
-  if(p[3].equals("managers")){Requests.method(r,"POST");access.owner(s,actor);String club=Requests.text(b,"clubId"),user=Requests.text(b,"userId");access.club(s,club);UserAccount u=identities.find(user);if(u==null||!u.active)throw new DomainException("NOT_FOUND","用户不存在");identity.requireWorkspace(new Actor(u.id,u.username,u.role,u.mustChangePassword),s.workspaceId);ClubManager m=repo.manager(club,user);if(m==null){m=new ClubManager();m.id=club+"|"+user;m.scenarioId=s.id;m.clubId=club;m.userId=user;m.active=b.path("active").asBoolean(true);repo.save(m);}else{TransferRules.version(m.version,Requests.version(b));m.active=b.path("active").asBoolean(true);}identities.audit(actor.id,"CLUB_MANAGER",m.id,r.requestId);repo.flush();return Json.ok(r,m);}
-  if(p[3].equals("market")){Requests.method(r,"GET");String keyword=r.parameter("keyword"),club=r.parameter("clubId"),league=r.parameter("leagueId"),origin=r.parameter("originType");MarketFilters filters=new MarketFilters(r);if(filters.hasAttributes()&&s.gameSnapshotId==null)throw new DomainException("DATASET_INVALID","场景未固定FC快照");Map<String,Map<String,java.math.BigDecimal>> attributeIndex=filters.hasAttributes()?game.marketAttributes(s.gameSnapshotId,s.identityMappingVersion):Collections.<String,Map<String,java.math.BigDecimal>>emptyMap();List<Object> out=new ArrayList<Object>();for(SimulationPlayer player:repo.players(s.id)){Registration reg=repo.registration(player.id);SimulationClub c=reg.playingClub==null?null:repo.club(reg.playingClub);if(keyword!=null&&!player.displayName.toLowerCase(Locale.ROOT).contains(keyword.toLowerCase(Locale.ROOT)))continue;if(club!=null&&!club.equals(reg.playingClub))continue;if(league!=null&&(c==null||!league.equals(c.leagueId)))continue;if(origin!=null&&!origin.equals(player.originType))continue;Map<String,Object> attributes=new LinkedHashMap<String,Object>();boolean matched=true;for(String code:filters.codes()){Map<String,java.math.BigDecimal> values=attributeIndex.get(player.subjectRef);java.math.BigDecimal value=values==null?null:values.get(code);attributes.put(code,value);if(!filters.accepts(code,value))matched=false;}if(!matched)continue;out.add(Json.map("id",player.id,"name",player.displayName,"subjectRef",player.subjectRef,"originType",player.originType,"owningClub",reg.owningClub,"playingClub",reg.playingClub,"clubName",c==null?null:c.name,"leagueId",c==null?null:c.leagueId,"activeLoanId",reg.activeLoanId,"reservedOfferId",reg.reservedOfferId,"version",reg.version,"availability",reg.owningClub==null?"PENDING_REVIEW":"AVAILABLE","evidenceRef",player.evidenceRef,"gameAttributes",attributes.isEmpty()?null:attributes,"context","SIMULATION"));}return paged(r,out);}
+  if(p[3].equals("clubs")){Requests.method(r,"GET");List<Object> out=new ArrayList<Object>();for(SimulationClub c:repo.clubs(s.id))out.add(Json.map("id",c.id,"name",c.name,"sourceTeamId",c.sourceTeamId,"leagueId",c.leagueId,"seasonId",c.seasonId,"personality",c.personality,"canManage",access.manages(c.id,actor)));return Json.ok(r,out);}
+  if(p[3].equals("managers")){Requests.method(r,"POST");access.owner(s,actor);access.requireLegacySetup(s);String club=Requests.text(b,"clubId"),user=Requests.text(b,"userId");access.club(s,club);UserAccount u=identities.find(user);if(u==null||!u.active)throw new DomainException("NOT_FOUND","用户不存在");identity.requireWorkspace(new Actor(u.id,u.username,u.role,u.mustChangePassword),s.workspaceId);ClubManager m=repo.manager(club,user);if(m==null){m=new ClubManager();m.id=club+"|"+user;m.scenarioId=s.id;m.clubId=club;m.userId=user;m.active=b.path("active").asBoolean(true);repo.save(m);}else{TransferRules.version(m.version,Requests.version(b));m.active=b.path("active").asBoolean(true);}identities.audit(actor.id,"CLUB_MANAGER",m.id,r.requestId);repo.flush();return Json.ok(r,m);}
+  if(p[3].equals("market")){Requests.method(r,"GET");return market(r,s,actor);}
   if(p[3].equals("players")&&p.length==6&&p[5].equals("initialize")){Requests.method(r,"POST");access.owner(s,actor);SimulationPlayer player=access.player(s,p[4]);String club=Requests.text(b,"clubId");access.manager(s,club,actor);Registration reg=repo.registration(player.id);TransferRules.version(reg.version,Requests.version(b));if(reg.owningClub!=null||reg.activeLoanId!=null||reg.reservedOfferId!=null)throw new DomainException("TRANSFER_STATE_CONFLICT","仅未初始化球员可设定归属");String reason=Requests.text(b,"reason");if(!b.path("confirmSimulationOnly").asBoolean(false))throw new DomainException("INVALID_INPUT","须确认仅为模拟设定");repo.closeHistory(s.id,player.id,s.simulationClock);reg.owningClub=club;reg.playingClub=club;MembershipHistory h=new MembershipHistory();h.id=id("membership-");h.scenarioId=s.id;h.playerId=player.id;h.owningClub=club;h.playingClub=club;h.validFrom=s.simulationClock;h.reason="MANUAL_INITIAL_SETTING";h.initializationEvidence=reason;repo.save(h);identities.audit(actor.id,"INITIALIZE_SIMULATION_MEMBERSHIP",player.id,r.requestId);repo.flush();return Json.ok(r,reg);}
   if(p[3].equals("shortlist")){String acting="GET".equals(r.method)?r.parameter("actingClub"):Requests.text(b,"actingClub");access.manager(s,acting,actor);if("GET".equals(r.method))return Json.ok(r,repo.shortlists(s.id,acting));if("POST".equals(r.method)){String player=Requests.text(b,"playerId");access.player(s,player);String key=acting+"|"+player;ShortlistEntry e=repo.shortlist(key);if(e==null){e=new ShortlistEntry();e.id=key;e.scenarioId=s.id;e.actingClub=acting;e.playerId=player;repo.save(e);}e.note=b.path("note").asText("");if(e.note.length()>1000)throw new DomainException("INVALID_INPUT","备注过长");return Json.ok(r,e);}if("DELETE".equals(r.method)&&p.length==5){ShortlistEntry e=repo.shortlist(p[4]);if(e==null||!e.scenarioId.equals(s.id)||!e.actingClub.equals(acting))throw new DomainException("NOT_FOUND","候选不存在");repo.delete(e);return Json.ok(r,Json.map("deleted",true));}}
   throw new DomainException("NOT_FOUND","场景接口不存在");
  }
+ private ApiResponse market(ApiRequest request,Scenario scenario,Actor actor){
+  MarketFilters filters=new MarketFilters(request);
+  if(filters.needsAttributes()&&scenario.gameSnapshotId==null)
+   throw new DomainException("DATASET_INVALID","场景未固定FC快照，不能按能力筛选或排序");
+  // The FC adapter only exposes approved numeric codes and confirmed REAL identity links.
+  Map<String,Map<String,BigDecimal>> attributeIndex=scenario.gameSnapshotId==null
+   ?Collections.<String,Map<String,BigDecimal>>emptyMap()
+   :game.marketAttributes(scenario.gameSnapshotId,scenario.identityMappingVersion);
+  Map<String,CatalogEntry> realPlayers=new HashMap<String,CatalogEntry>();
+  Map<String,CatalogEntry> sourceClubs=new HashMap<String,CatalogEntry>();
+  for(CatalogEntry entry:catalogRepository.entries(scenario.catalogPublicationId,"PLAYER",null,null,0,Integer.MAX_VALUE))
+   realPlayers.put(entry.publicId,entry);
+  if(filters.keyword()!=null)for(CatalogEntry entry:catalogRepository.entries(scenario.catalogPublicationId,"TEAM",null,null,0,Integer.MAX_VALUE))
+   sourceClubs.put(entry.publicId,entry);
+  Map<String,SimulationClub> clubs=new HashMap<String,SimulationClub>();
+  for(SimulationClub club:repo.clubs(scenario.id))clubs.put(club.id,club);
+  Map<String,SimulationPlayer> playerIndex=new HashMap<String,SimulationPlayer>();
+  Map<String,SimulationPlayerProfile> profiles=new HashMap<String,SimulationPlayerProfile>();
+  for(SimulationPlayerProfile profile:repo.profiles(scenario.id))profiles.put(profile.playerId,profile);
+  Map<String,PlayerContract> signedContracts=new HashMap<String,PlayerContract>();
+  for(PlayerContract contract:repo.contracts(scenario.id))if("ACTIVE".equals(contract.status))signedContracts.put(contract.playerId,contract);
+  Map<String,Registration> registrationIndex=new HashMap<String,Registration>();
+  List<MarketFilters.Candidate> selected=new ArrayList<MarketFilters.Candidate>();
+  Set<String> availablePositions=new TreeSet<String>();
+  for(SimulationPlayer player:repo.players(scenario.id)){
+   Registration registration=repo.registration(player.id);
+   if(registration==null)throw new DomainException("DATASET_INVALID","场景球员缺少模拟注册记录: "+player.id);
+   SimulationClub club=clubs.get(registration.playingClub);
+   CatalogEntry real="REAL".equals(player.originType)?realPlayers.get(player.subjectRef):null;
+   String position=real==null?null:real.position;
+   if(position==null||position.trim().isEmpty())availablePositions.add("UNKNOWN");
+   else for(String raw:position.split("[,/;|]"))if(!raw.trim().isEmpty())availablePositions.add(raw.trim());
+   Map<String,BigDecimal> values=attributeIndex.get(player.subjectRef);
+   if(values==null)values=Collections.emptyMap();
+   SimulationPlayerProfile profile=profiles.get(player.id);
+   String availability=registration.reservedOfferId!=null?"NEGOTIATION_LOCKED"
+    :registration.activeLoanId!=null?"LOANED_OUT"
+    :registration.owningClub==null?profile!=null&&"FREE_AGENT".equals(profile.contractStatus)?"FREE_AGENT":"PENDING_REVIEW":"AVAILABLE";
+   MarketFilters.Candidate candidate=new MarketFilters.Candidate(player.id,player.subjectRef,player.displayName,
+    registration.playingClub,club==null?null:club.name,club==null?null:club.leagueId,
+    player.originType,position,availability,values);
+   candidate.age=profile==null?null:profile.age;candidate.annualSalary=profile==null?null:profile.annualSalary;
+   candidate.contractStatus=profile==null?"UNKNOWN":profile.contractStatus;
+   PlayerContract signed=signedContracts.get(player.id);
+   if(signed!=null&&signed.clubId.equals(registration.playingClub)){
+    candidate.contractStatus="CONTRACTED";candidate.annualSalary=signed.annualSalary;
+   }
+   candidate.simulatedValue=profile!=null&&profile.simulatedValue!=null?profile.simulatedValue:TradeMath.valuation(values.get("overallrating"),values.get("potential"));
+   CatalogEntry sourceClub=club==null?null:sourceClubs.get(club.sourceTeamId);
+   if(!filters.matches(candidate,sourceClub!=null&&CatalogSearch.nameMatches(sourceClub,filters.keyword())))continue;
+   selected.add(candidate);playerIndex.put(player.id,player);registrationIndex.put(player.id,registration);
+  }
+  Collections.sort(selected,filters.comparator());
+  int page=Requests.page(request),size=Requests.size(request),total=selected.size();
+  long offset=((long)page-1L)*size;
+  int from=(int)Math.min(offset,total),to=Math.min(total,from+size);
+  List<Object> out=new ArrayList<Object>();
+  for(MarketFilters.Candidate candidate:selected.subList(from,to)){
+   SimulationPlayer player=playerIndex.get(candidate.id);
+   Registration registration=registrationIndex.get(candidate.id);
+   SimulationPlayerProfile profile=profiles.get(candidate.id);
+   Map<String,Object> displayed=new LinkedHashMap<String,Object>();
+   for(String code:filters.codes())displayed.put(code,candidate.attributes.get(code));
+   displayed.put("overallrating",candidate.attributes.get("overallrating"));
+   displayed.put("potential",candidate.attributes.get("potential"));
+   if(!displayed.containsKey(filters.sortBy)&&candidate.attributes.containsKey(filters.sortBy))
+    displayed.put(filters.sortBy,candidate.attributes.get(filters.sortBy));
+   Map<String,Object> missing=Json.map("position",candidate.position==null,
+    "overallrating",candidate.attributes.get("overallrating")==null,
+    "potential",candidate.attributes.get("potential")==null,
+    "contract","UNKNOWN".equals(candidate.contractStatus),"age",candidate.age==null,"marketValue",true,"wage",candidate.annualSalary==null);
+   BigDecimal overall=candidate.attributes.get("overallrating"),potential=candidate.attributes.get("potential");
+   BigDecimal simulatedValuation=candidate.simulatedValue;
+   out.add(Json.map("id",player.id,"name",player.displayName,"subjectRef",player.subjectRef,
+    "originType",player.originType,"owningClub",registration.owningClub,"playingClub",registration.playingClub,
+    "clubName",candidate.clubName,"leagueId",candidate.leagueId,"position",candidate.position,
+    "positionOrigin",candidate.position==null?"UNKNOWN":"REAL_SOURCE",
+    "activeLoanId",registration.activeLoanId,"reservedOfferId",registration.reservedOfferId,
+    "version",registration.version,"availability",candidate.availability,
+    "contractStatus",candidate.contractStatus,"contractSource",signedContracts.containsKey(player.id)&&signedContracts.get(player.id).clubId.equals(registration.playingClub)?"SIMULATED_SIGNED_CONTRACT":profile==null?"UNKNOWN":profile.source,
+    "age",candidate.age,"ageSource",candidate.age==null?"UNKNOWN":"SIMULATED",
+    "annualSalary",candidate.annualSalary,"releaseClauseAmount",profile==null?null:profile.releaseClauseAmount,
+    "canEditSimulationProfile",scenario.ownerId.equals(actor.id),"evidenceRef",player.evidenceRef,
+    "gameAttributes",displayed,"gameAttributeSource",scenario.gameSnapshotId,
+    "simulatedValuation",simulatedValuation.toPlainString(),"valuationCurrency","GBP",
+    "valuationSource",profile!=null&&profile.simulatedValue!=null?"SIMULATED_USER":overall==null?"SIMULATED_DEFAULT":"SIMULATED_FROM_GAME_RATING",
+    "valuationRuleVersion","SIM_VALUATION_V1",
+    "missing",missing,"context","SIMULATION"));
+  }
+  return Json.ok(request,out,Json.map("page",page,"pageSize",size,"total",total,
+   "sortBy",filters.sortBy,"sortDirection",filters.sortDirection,
+   "availablePositions",availablePositions,"attributeSnapshotId",scenario.gameSnapshotId,
+   "attributeDictionary","FC26-DIRECT-1","context","SIMULATION"),Collections.emptyList());
+ }
  private ApiResponse create(ApiRequest r,Actor a,JsonNode b){publicationService.lockMappingRegistry();String sourceType=b.path("initializationSource").asText("REAL");if(!Arrays.asList("REAL","GAME").contains(sourceType))throw new DomainException("INVALID_INPUT","初始化来源须为REAL或GAME");String workspace=Requests.text(b,"workspaceId");identity.requireWorkspace(a,workspace);if(!b.path("confirmInitialMembership").asBoolean(false))throw new DomainException("INVALID_INPUT","须确认赛季资料仅用于设定模拟初始归属");String publication=r.parameter("catalogPublicationId");if(publication==null)throw new DomainException("DATASET_INVALID","尚无已发布目录");List<Map<String,Object>> teams=sourceType.equals("GAME")?game.simulationTeams(r.parameter("gameSnapshotId")):catalog.simulationTeams(publication);if(teams.isEmpty())throw new DomainException("DATASET_INVALID","目录无球队");Scenario s=new Scenario();s.id=id("scenario-");s.workspaceId=workspace;s.ownerId=a.id;s.name=Requests.text(b,"name");if(s.name.length()>150)throw new DomainException("INVALID_INPUT","名称过长");s.catalogPublicationId=publication;s.gameSnapshotId=r.parameter("gameSnapshotId");if(s.gameSnapshotId!=null){ApiRequest check=new ApiRequest();check.method="GET";check.path="/game/attribute-definitions";check.query.put("snapshotId",s.gameSnapshotId);check.requestId=r.requestId;game.handle(check,a);}s.identityMappingVersion=r.parameter("identityMappingVersion")==null?"UNMATCHED_V1":r.parameter("identityMappingVersion");s.simulationClock=TransferRules.instant(Requests.text(b,"initialTime"));repo.save(s);Map<String,String> clubMap=new HashMap<String,String>();
-  for(Map<String,Object> t:teams){SimulationClub c=new SimulationClub();c.id=id("club-");c.scenarioId=s.id;c.sourceTeamId=(String)t.get("id");c.name=(String)t.get("name");c.leagueId=(String)t.get("leagueId");c.seasonId=(String)t.get("seasonId");repo.save(c);clubMap.put(c.sourceTeamId,c.id);if(b.path("manageAllClubs").asBoolean(false)){ClubManager m=new ClubManager();m.id=c.id+"|"+a.id;m.scenarioId=s.id;m.clubId=c.id;m.userId=a.id;repo.save(m);}}
+  String[] personalities={"PRAGMATIC","HARDLINE","FINANCE_DRIVEN","TALENT_DEVELOPER","RELATIONSHIP_DRIVEN"};
+  for(Map<String,Object> t:teams){SimulationClub c=new SimulationClub();c.id=id("club-");c.scenarioId=s.id;c.sourceTeamId=(String)t.get("id");c.name=(String)t.get("name");c.leagueId=(String)t.get("leagueId");c.seasonId=(String)t.get("seasonId");c.personality=personalities[Math.floorMod(c.sourceTeamId.hashCode(),personalities.length)];repo.save(c);clubMap.put(c.sourceTeamId,c.id);if(b.path("manageAllClubs").asBoolean(false)){ClubManager m=new ClubManager();m.id=c.id+"|"+a.id;m.scenarioId=s.id;m.clubId=c.id;m.userId=a.id;repo.save(m);}}
   for(Map<String,Object> source:sourceType.equals("GAME")?game.simulationPlayers(s.gameSnapshotId):catalog.simulationPlayers(publication)){SimulationPlayer p=new SimulationPlayer();p.id=id("sim-player-");p.scenarioId=s.id;p.subjectRef=(String)source.get("id");p.identityKey=p.subjectRef;p.displayName=(String)source.get("displayName");p.originType=sourceType;p.evidenceRef=sourceType.equals("GAME")?s.gameSnapshotId:(String)source.get("evidenceRef");repo.save(p);Registration reg=new Registration();reg.playerId=p.id;reg.scenarioId=s.id;reg.owningClub=clubMap.get(source.get("teamId"));reg.playingClub=reg.owningClub;repo.save(reg);MembershipHistory h=new MembershipHistory();h.id=id("membership-");h.scenarioId=s.id;h.playerId=p.id;h.owningClub=reg.owningClub;h.playingClub=reg.playingClub;h.validFrom=s.simulationClock;h.reason="INITIAL_SETTING";repo.save(h);}
   identities.audit(a.id,"CREATE_SCENARIO",s.id,r.requestId);return Json.ok(r,SimulationViews.scenario(s));
  }

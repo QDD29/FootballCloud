@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-16",
+  "fullServiceRestart": "MySQL, WildFly, Tomcat stopped and restarted via original launcher; exit 0",
+  "health": {
+    "data": {
+      "status": "UP",
+      "layer": "WildFly EJB / JPA / MySQL",
+      "release": {
+        "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+        "realPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+        "catalogPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+        "gameSnapshotId": "game-743b779b-3cca-4a4c-8516-36629c645e06",
+        "identityMappingVersion": "UNMATCHED_V1",
+        "version": 1
+      }
+    },
+    "meta": {
+      "requestId": "cc30f17b-2192-4318-8202-817ff125dff6"
+    },
+    "warnings": []
+  },
+  "releaseIdUnchanged": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+  "databaseCounts": "tables_count\n40\nrelease_count\n1\nplayer_count\n884\ngame_player_count\n546\n",
+  "result": "PASS"
+}

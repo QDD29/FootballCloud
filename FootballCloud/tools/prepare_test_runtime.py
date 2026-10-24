@@ -19,14 +19,15 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / ".local"
 RUNTIME = ROOT / ".runtime"
 DEV = json.loads((LOCAL / "runtime.json").read_text(encoding="utf-8"))
-TEST_DB = "football_cloud_acceptance_20260925"
+TEST_DB = DEV["testDatabase"]
 
 
 def mysql_client_file():
-    fd, name = tempfile.mkstemp(prefix="footballcloud-test-mysql-", suffix=".ini")
+    from database import mysql_port, option_value
+    fd, name = tempfile.mkstemp(prefix="footballcloud-test-mysql-", suffix=".ini", dir=LOCAL)
     os.close(fd)
     path = Path(name)
-    path.write_text("[client]\nuser=%s\npassword=\"%s\"\nhost=127.0.0.1\nport=3306\ndefault-character-set=utf8mb4\n" % (DEV["dbUser"], DEV["dbPassword"]), encoding="utf-8")
+    path.write_text("[client]\nuser="+option_value(DEV["dbUser"])+"\npassword="+option_value(DEV["dbPassword"])+"\nhost=127.0.0.1\nport="+str(mysql_port())+"\ndefault-character-set=utf8mb4\n", encoding="utf-8")
     return path
 
 

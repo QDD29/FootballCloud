@@ -26,7 +26,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import javax.ejb.EJB;
@@ -188,36 +187,45 @@ public class GameServiceBean implements DomainEndpoint {
  private Map<String,String> raw(GamePlayerSnapshot p){try{return Json.MAPPER.readValue(p.rawJson,Json.MAPPER.getTypeFactory().constructMapType(LinkedHashMap.class,String.class,String.class));}catch(Exception e){throw new IllegalStateException("stored game row invalid",e);}}
  private ApiResponse players(ApiRequest r){
   GameSnapshot s=requiredSnapshot(r);int page=Requests.page(r),size=Requests.size(r);
-  String keyword=r.parameter("keyword"),team=r.parameter("gameTeamId"),position=r.parameter("position");
-  if(r.parameter("confirmedPosition")!=null)position=r.parameter("confirmedPosition");
-  if(position!=null&&!"UNKNOWN".equals(position))throw new DomainException("ATTRIBUTE_UNINTERPRETED","游戏位置编码未解释");
-  String attribute=r.parameter("attributeCode");
-  if(attribute!=null&&!GameFieldDictionary.approved().containsKey(attribute))throw new DomainException("ATTRIBUTE_UNINTERPRETED","属性不能用于筛选");
-  BigDecimal min=decimal(r.parameter(attribute==null?"minOverall":"minValue")),max=decimal(r.parameter(attribute==null?"maxOverall":"maxValue"));
-  BigDecimal minPotential=decimal(r.parameter("minPotential")),maxPotential=decimal(r.parameter("maxPotential"));
-  if(min!=null&&max!=null&&min.compareTo(max)>0)throw new DomainException("INVALID_INPUT","数值范围倒置");
-  if(minPotential!=null&&maxPotential!=null&&minPotential.compareTo(maxPotential)>0)throw new DomainException("INVALID_INPUT","潜力范围倒置");
-  List<Object> items=new ArrayList<Object>();int total=0;
-  for(GamePlayerSnapshot raw:repo.playerSnapshots(s.snapshotId)){
-   Map<String,String> row=raw(raw);String name=row.get("player_name");
-   if(keyword!=null&&!name.toLowerCase(Locale.ROOT).contains(keyword.toLowerCase(Locale.ROOT)))continue;
-   GameRosterSnapshot roster=repo.roster(s.snapshotId,raw.gamePlayerId);
-   if(roster==null)throw new IllegalStateException("roster missing for "+raw.gamePlayerId);
-   if(team!=null&&!team.equals(roster.gameTeamId))continue;
-   GameAttributeValue rating=repo.value(s.snapshotId,raw.gamePlayerId,DEF_PREFIX+"overallrating");
-   GameAttributeValue potential=repo.value(s.snapshotId,raw.gamePlayerId,DEF_PREFIX+"potential");
-   GameAttributeValue filter=attribute==null?rating:repo.value(s.snapshotId,raw.gamePlayerId,DEF_PREFIX+attribute);
-   if(minPotential!=null&&(potential==null||potential.numericValue==null||potential.numericValue.compareTo(minPotential)<0))continue;
-   if(maxPotential!=null&&(potential==null||potential.numericValue==null||potential.numericValue.compareTo(maxPotential)>0))continue;
-   if(min!=null&&(filter==null||filter.numericValue==null||filter.numericValue.compareTo(min)<0))continue;
-   if(max!=null&&(filter==null||filter.numericValue==null||filter.numericValue.compareTo(max)>0))continue;
-   total++;if(total<=(page-1)*size||items.size()>=size)continue;
-   items.add(Json.map("gamePlayerId",raw.gamePlayerId,"name",name,"gameTeamId",roster.gameTeamId,"overallrating",number(rating),"potential",number(potential),"matchStatus",matchStatus(raw.gamePlayerId,r.parameter("mappingVersion")),"snapshotId",s.snapshotId));
+  GamePlayerQuery query=new GamePlayerQuery(r);
+  Map<String,Map<String,BigDecimal>> attributes=new HashMap<String,Map<String,BigDecimal>>();
+  for(GameAttributeValue value:repo.numericValues(s.snapshotId)){
+   if(!value.definitionId.startsWith(DEF_PREFIX))continue;
+   String code=value.definitionId.substring(DEF_PREFIX.length());
+   if(!GameFieldDictionary.approved().containsKey(code))continue;
+   Map<String,BigDecimal> values=attributes.get(value.gamePlayerId);
+   if(values==null){values=new LinkedHashMap<String,BigDecimal>();attributes.put(value.gamePlayerId,values);}
+   values.put(code,value.numericValue);
   }
-  return Json.ok(r,Json.map("items",items,"page",page,"pageSize",size,"total",total),Json.map("snapshotId",s.snapshotId,"dictionaryVersion",s.dictionaryVersion),Collections.emptyList());
+  Map<String,String> teams=new HashMap<String,String>();
+  for(GameTeamSnapshot team:repo.teamSnapshots(s.snapshotId)){
+   try{teams.put(team.gameTeamId,Json.MAPPER.readTree(team.rawJson).path("teamname").asText(null));}
+   catch(Exception e){throw new IllegalStateException("stored game team row invalid",e);}
+  }
+  Map<String,GameRosterSnapshot> rosters=new HashMap<String,GameRosterSnapshot>();
+  for(GameRosterSnapshot roster:repo.rosterSnapshots(s.snapshotId))rosters.put(roster.gamePlayerId,roster);
+  Map<String,String> statuses=new HashMap<String,String>();
+  String mappingVersion=r.parameter("mappingVersion");
+  if(mappingVersion!=null)for(PlayerIdentityMatch match:repo.matchesForVersion(mappingVersion)){
+   if("CONFIRMED".equals(match.status)||!statuses.containsKey(match.gamePlayerId))statuses.put(match.gamePlayerId,match.status);
+  }
+  List<GamePlayerQuery.Entry> selected=new ArrayList<GamePlayerQuery.Entry>();
+  for(GamePlayerSnapshot player:repo.playerSnapshots(s.snapshotId)){
+   GameRosterSnapshot roster=rosters.get(player.gamePlayerId);
+   if(roster==null)throw new IllegalStateException("roster missing for "+player.gamePlayerId);
+   Map<String,BigDecimal> values=attributes.get(player.gamePlayerId);
+   if(values==null)values=Collections.emptyMap();
+   GamePlayerQuery.Entry entry=new GamePlayerQuery.Entry(player.gamePlayerId,raw(player).get("player_name"),roster.gameTeamId,teams.get(roster.gameTeamId),values);
+   if(query.matches(entry))selected.add(entry);
+  }
+  Collections.sort(selected,query.comparator());
+  List<Object> items=new ArrayList<Object>();int total=selected.size(),start=(page-1)*size;
+  for(int index=start;index<total&&items.size()<size;index++){
+   GamePlayerQuery.Entry entry=selected.get(index);String status=statuses.get(entry.id);
+   items.add(Json.map("gamePlayerId",entry.id,"name",entry.name,"gameTeamId",entry.teamId,"gameTeamName",entry.teamName,"overallrating",entry.attributes.get("overallrating"),"potential",entry.attributes.get("potential"),"numericAttributes",entry.attributes,"matchStatus",status==null?"UNMATCHED":status,"snapshotId",s.snapshotId));
+  }
+  return Json.ok(r,Json.map("items",items,"page",page,"pageSize",size,"total",total,"sortBy",query.sortBy,"sortDirection",query.sortDirection),Json.map("snapshotId",s.snapshotId,"dictionaryVersion",s.dictionaryVersion),Collections.emptyList());
  }
- private static BigDecimal decimal(String text){if(text==null||text.isEmpty())return null;try{return new BigDecimal(text);}catch(NumberFormatException e){throw new DomainException("INVALID_INPUT","数值筛选无效");}}
- private static BigDecimal number(GameAttributeValue v){return v==null?null:v.numericValue;}
  private String matchStatus(String id,String mappingVersion){if(mappingVersion==null)return "UNMATCHED";for(PlayerIdentityMatch m:repo.matches(id))if(mappingVersion.equals(m.mappingVersion)&&"CONFIRMED".equals(m.status))return "CONFIRMED";for(PlayerIdentityMatch m:repo.matches(id))if(mappingVersion.equals(m.mappingVersion)&&"CANDIDATE".equals(m.status))return "CANDIDATE";return "UNMATCHED";}
  private ApiResponse attributes(ApiRequest r,String id){
   GameSnapshot s=requiredSnapshot(r);if(!id.startsWith(PLAYER_PREFIX))throw new DomainException("NOT_FOUND","游戏球员ID无效");

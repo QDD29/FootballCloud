@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1600" viewBox="0 0 1800 1600" role="img" aria-labelledby="title desc">
+<title id="title">足球云 PaaS 服务模式环境图</title>
+<desc id="desc">课程成果01。五类环境由上到下为中间件、软件开发平台、运行时环境、设计环境和基础设施。区分课程基线、源码配置与本机核验；不表示已完成部署。</desc>
+<rect width="1800" height="1600" fill="white"/>
+<text x="72" y="79.0" font-family="Microsoft YaHei, sans-serif" font-size="49" font-weight="700" fill="#142B45">足球云 PaaS 服务模式环境图</text>
+<text x="74" y="127.0" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#4E6177">实验二 · 成果 01  |  Java / J2EE 路线  |  课程基线与项目配置</text>
+<rect x="72" y="160" width="1656" height="1194" fill="white" stroke="#215B91" stroke-width="2"/>
+<rect x="73" y="161" width="1654" height="68" fill="#E8F0F8"/>
+<text x="104" y="206.0" font-family="Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#142B45">PaaS 服务模式环境</text>
+<text x="1042" y="205.0" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#215B91">环境组成视图 · 本机部署待验证</text>
+<rect x="104" y="251" width="1592" height="210" fill="white" stroke="#7995B2" stroke-width="1.5"/>
+<rect x="105" y="252" width="268" height="208" fill="#F2F6FA"/>
+<line x1="373" y1="251" x2="373" y2="461" stroke="#7995B2" stroke-width="1"/>
+<text x="128" y="304.0" font-family="Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#142B45">中间件</text>
+<text x="128" y="351.0" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#4E6177">源码配置</text>
+<text x="128" y="383.5" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#4E6177">本机部署待核验</text>
+<text x="403" y="303.5" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">Tomcat 9.0.24：SaaS 门户  /  football-portal.war</text>
+<text x="403" y="351.5" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">WildFly 10.0.0.Final：PaaS 业务组件  /  football-paas.ear</text>
+<text x="403" y="399.5" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">配套数据资源：MySQL 5.7.44；由 WildFly 经 JNDI / JPA 访问</text>
+<text x="403" y="437.5" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#4E6177">项目端口约定：Tomcat 8088  ·  WildFly 8080  ·  MySQL 3306</text>
+<rect x="104" y="480" width="1592" height="164" fill="white" stroke="#7995B2" stroke-width="1.5"/>
+<rect x="105" y="481" width="268" height="162" fill="#F2F6FA"/>
+<line x1="373" y1="480" x2="373" y2="644" stroke="#7995B2" stroke-width="1"/>
+<text x="128" y="533.0" font-family="Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#142B45">软件开发平台</text>
+<text x="128" y="580.5" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#4E6177">课程基线 / 本机核验</text>
+<text x="403" y="532.5" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">MyEclipse 2017：Java / J2EE 开发与容器集成（课程基线）</text>
+<text x="403" y="580.5" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">Maven 3.9.x：八模块构建；本机已核验为 3.9.9</text>
+<text x="403" y="620.0" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#4E6177">IDE 安装、工程导入、JDK 8 构建及 IDE 发布操作待核验</text>
+<rect x="104" y="663" width="1592" height="176" fill="white" stroke="#7995B2" stroke-width="1.5"/>
+<rect x="105" y="664" width="268" height="174" fill="#F2F6FA"/>
+<line x1="373" y1="663" x2="373" y2="839" stroke="#7995B2" stroke-width="1"/>
+<text x="128" y="716.0" font-family="Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#142B45">运行时环境</text>
+<text x="128" y="763.0" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#4E6177">课程基线 / 源码目标</text>
+<text x="403" y="715.5" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">Java 8：JDK 1.8、JRE / JVM；源码与字节码目标均为 1.8</text>
+<text x="403" y="762.0" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">Java EE 7（javax）：Servlet 3.1  ·  EJB 3.2  ·  JPA 2.1  ·  JTA / JNDI</text>
+<text x="403" y="815.5" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#4E6177">Tomcat 与 WildFly 使用各自 JVM；当前 PATH 的 JDK 21 不能视为目标环境已验证</text>
+<rect x="104" y="858" width="1592" height="164" fill="white" stroke="#7995B2" stroke-width="1.5"/>
+<rect x="105" y="859" width="268" height="162" fill="#F2F6FA"/>
+<line x1="373" y1="858" x2="373" y2="1022" stroke="#7995B2" stroke-width="1"/>
+<text x="128" y="911.0" font-family="Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#142B45">设计环境</text>
+<text x="128" y="958.0" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#4E6177">课程基线</text>
+<text x="128" y="990.5" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#4E6177">原生模型 / 实操待核验</text>
+<text x="403" y="910.5" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">PowerDesigner 16.5：建立“足球云”云服务工程项目</text>
+<text x="403" y="958.5" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">需求、架构、流程与数据建模：RQM / EAM / BPM / CDM / PDM</text>
+<text x="403" y="998.5" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#4E6177">本图是可编辑布局参考；PowerDesigner 原生模型与真实操作截图另行取证</text>
+<rect x="104" y="1041" width="1592" height="280" fill="white" stroke="#7995B2" stroke-width="1.5"/>
+<rect x="105" y="1042" width="268" height="278" fill="#F2F6FA"/>
+<line x1="373" y1="1041" x2="373" y2="1321" stroke="#7995B2" stroke-width="1"/>
+<text x="128" y="1094.0" font-family="Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#142B45">基础设施</text>
+<text x="128" y="1141.5" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#4E6177">本机硬件只读核验</text>
+<text x="128" y="1173.5" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#4E6177">网络为工程约定</text>
+<text x="403" y="1093.5" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">开发主机：Windows x64；CPU：Intel Core i9-14900HX</text>
+<text x="403" y="1141.5" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">系统可见物理内存：15.6 GiB；项目盘 X:（逻辑卷）：476.9 GiB</text>
+<text x="403" y="1189.5" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">项目位置：X:\FootballCloud\FootballCloud</text>
+<text x="403" y="1237.5" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#142B45">网络：TCP/IP，本机回环 127.0.0.1（本地联调约定）</text>
+<text x="403" y="1297.5" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#4E6177">当前按单机本地联调描述；物理 / 虚拟部署属性、独立服务器及集群规模待核验</text>
+<text x="74" y="1402.0" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#4E6177">图例：课程基线＝教学目标；源码配置＝工程约定；本机核验＝本轮只读取证。</text>
+<text x="74" y="1443.0" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#4E6177">五类矩形表示环境组成；纵向排列沿用课程示例，不表示请求执行顺序。</text>
+<text x="74" y="1484.0" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#965B08">差异：本机 PATH 为 JDK 21.0.11；MySQL 5.7 替代早期 5.6 示例的口径待确认。</text>
+<text x="74" y="1525.0" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#4E6177">依据：制作清单 01、操作指导第 7 / 11 页、项目 POM 与配置；此图不是部署证明。</text>
+<text x="74" y="1569.0" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#4E6177">2026-10-15  ·  Football Cloud</text>
+<text x="1230" y="1570.0" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#4E6177">可编辑参考图 / 非软件窗口截图</text>
+</svg>

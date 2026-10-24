@@ -16,13 +16,16 @@ try:
     for name in ('足球云数据/英超2025-26真实数据.zip','球员球队联赛资源数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip'):
         f=tmp/name; f.parent.mkdir(exist_ok=True); f.write_bytes(b'PATH_CHECK_FIXTURE_ONLY')
     command=[sys.executable,str(project/'tools/configure_peer.py'),'--java',cfg['java'],
-             '--maven',r'D:\大学\移动软件开发\SoftwareDeveloping\apache-maven-3.9.16',
+             '--maven',cfg['maven'], '--mysql-port',str(cfg.get('mysqlPort',3306)),
              '--wildfly',cfg['wildflyHome'],'--tomcat',cfg['tomcatHome'],'--mysql',cfg['mysqlHome'],
              '--driver',str(Path(cfg['wildflyBase'])/'deployments/mysql-connector-java-5.1.49.jar')]
     first=subprocess.run(command,capture_output=True,text=True,encoding='utf-8')
     assert first.returncode==0, 'Isolated configuration generation failed'
     c=json.loads((project/'.local/runtime.json').read_text(encoding='utf-8'))
     assert c['wildflyBase']==str(project/'.runtime/wildfly')
+    assert c['mysqlPort']==cfg.get('mysqlPort',3306)
+    assert Path(c['mysqlDefaultsFile']).is_relative_to(project/'.runtime')
+    assert 'port='+str(c['mysqlPort']) in Path(c['mysqlDefaultsFile']).read_text()
     ET.parse(project/'.runtime/wildfly/configuration/standalone.xml')
     ET.parse(project/'.runtime/tomcat/conf/server.xml')
     sql=(project/'.local/peer-bootstrap.sql').read_text(encoding='utf-8')
@@ -39,6 +42,6 @@ try:
 finally:
     assert tmp.is_relative_to((root/'.local').resolve()) and tmp.name.startswith('peer-config-check-')
     shutil.rmtree(tmp)
-out=root/'audit/delivery-20260929'; out.mkdir(exist_ok=True)
+out=root/'audit/local-setup-20261016'; out.mkdir(exist_ok=True)
 (out/'peer-setup-verification.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result))

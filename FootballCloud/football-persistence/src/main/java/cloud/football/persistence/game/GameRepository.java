@@ -24,6 +24,7 @@ public class GameRepository {
  }
  public List<GamePlayerSnapshot> playerSnapshots(String snapshotId){return em.createQuery("select p from GamePlayerSnapshot p where p.snapshotId=:s order by p.gamePlayerId",GamePlayerSnapshot.class).setParameter("s",snapshotId).getResultList();}
  public List<GameTeamSnapshot> teamSnapshots(String snapshotId){return em.createQuery("select t from GameTeamSnapshot t where t.snapshotId=:s order by t.gameTeamId",GameTeamSnapshot.class).setParameter("s",snapshotId).getResultList();}
+ public List<GameRosterSnapshot> rosterSnapshots(String snapshotId){return em.createQuery("select r from GameRosterSnapshot r where r.snapshotId=:s order by r.gamePlayerId",GameRosterSnapshot.class).setParameter("s",snapshotId).getResultList();}
  public GameRosterSnapshot roster(String snapshotId,String playerId){
   List<GameRosterSnapshot> rows=em.createQuery("select r from GameRosterSnapshot r where r.snapshotId=:s and r.gamePlayerId=:p",GameRosterSnapshot.class).setParameter("s",snapshotId).setParameter("p",playerId).setMaxResults(1).getResultList();return rows.isEmpty()?null:rows.get(0);
  }
@@ -33,6 +34,7 @@ public class GameRepository {
   List<GameAttributeValue> rows=em.createQuery("select v from GameAttributeValue v where v.snapshotId=:s and v.gamePlayerId=:p and v.definitionId=:d",GameAttributeValue.class).setParameter("s",snapshotId).setParameter("p",playerId).setParameter("d",definitionId).setMaxResults(1).getResultList();return rows.isEmpty()?null:rows.get(0);
  }
  public List<PlayerIdentityMatch> matches(String playerId){return em.createQuery("select m from PlayerIdentityMatch m where m.gamePlayerId=:p order by m.id",PlayerIdentityMatch.class).setParameter("p",playerId).getResultList();}
+ public List<PlayerIdentityMatch> matchesForVersion(String mappingVersion){return em.createQuery("select m from PlayerIdentityMatch m where m.mappingVersion=:v and (m.status='CONFIRMED' or m.status='CANDIDATE') order by m.id",PlayerIdentityMatch.class).setParameter("v",mappingVersion).getResultList();}
  public List<PlayerIdentityMatch> confirmedByReal(String realId,String mappingVersion){return em.createQuery("select m from PlayerIdentityMatch m where m.realPlayerId=:r and m.mappingVersion=:v and m.status='CONFIRMED'",PlayerIdentityMatch.class).setParameter("r",realId).setParameter("v",mappingVersion).getResultList();}
  public List<PlayerIdentityMatch> confirmedForVersion(String mappingVersion){return em.createQuery("select m from PlayerIdentityMatch m where m.mappingVersion=:v and m.status='CONFIRMED'",PlayerIdentityMatch.class).setParameter("v",mappingVersion).getResultList();}
  public void lockMappingRegistry(){if(em.find(ActiveRelease.class,"active",javax.persistence.LockModeType.PESSIMISTIC_WRITE)==null)throw new IllegalStateException("active release lock row missing");}

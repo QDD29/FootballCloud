@@ -2,22 +2,71 @@ param([ValidateSet('mysql','wildfly','tomcat','status')][string]$Action='status'
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
 try { $config=Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $projectRoot '.local/runtime.json') | ConvertFrom-Json } catch { throw 'Private runtime configuration cannot be parsed.' }
-if($Action -eq 'status') { netstat -ano -p tcp | Select-String ':3306\s|:8088\s|:8080\s|:9990\s' | Select-String 'LISTENING'; exit 0 }
+function Read-ConfiguredPort($configuration,[string]$name,[int]$fallback) {
+ $port=$fallback
+ if($null -ne $configuration.$name -and (![int]::TryParse([string]$configuration.$name,[ref]$port) -or $port -lt 1 -or $port -gt 65535)) { throw "$name must be an integer between 1 and 65535." }
+ return $port
+}
+$wildflyHttpPort=Read-ConfiguredPort $config 'wildflyHttpPort' 8080
+$wildflyManagementPort=Read-ConfiguredPort $config 'wildflyManagementPort' 9990
+$tomcatHttpPort=Read-ConfiguredPort $config 'tomcatHttpPort' 8088
+$mysqlPort=3306
+if($null -ne $config.mysqlPort -and (![int]::TryParse([string]$config.mysqlPort,[ref]$mysqlPort) -or $mysqlPort -lt 1 -or $mysqlPort -gt 65535)) { throw 'mysqlPort must be an integer between 1 and 65535.' }
+$mysqlDefaultsFile=if([string]::IsNullOrWhiteSpace([string]$config.mysqlDefaultsFile)) { Join-Path $config.mysqlHome 'my.ini' } else { [string]$config.mysqlDefaultsFile }
+if(![IO.Path]::IsPathRooted($mysqlDefaultsFile)) { $mysqlDefaultsFile=Join-Path $projectRoot $mysqlDefaultsFile }
+$mysqlDefaultsFile=[IO.Path]::GetFullPath($mysqlDefaultsFile)
 $projectJava=Join-Path $config.java 'bin/java.exe'
+$services=@(
+ @{Name='mysql'; Ports=@($mysqlPort); Executable=(Join-Path $config.mysqlHome 'bin/mysqld.exe'); Marker=('--defaults-file="'+$mysqlDefaultsFile+'"')},
+ @{Name='wildfly'; Ports=@($wildflyHttpPort,$wildflyManagementPort); Executable=$projectJava; Marker=$config.wildflyBase},
+ @{Name='tomcat'; Ports=@($tomcatHttpPort); Executable=$projectJava; Marker=$config.tomcatBase}
+)
+function Get-PortOwners([int]$Port) {
+ $rows=& "$env:SystemRoot\System32\netstat.exe" -ano -p tcp
+ if($LASTEXITCODE -ne 0) { throw 'Cannot inspect listening ports.' }
+ @($rows | ForEach-Object {
+  if($_ -match ('^\s*TCP\s+\S+:'+$Port+'\s+\S+\s+LISTENING\s+(\d+)\s*$')) { [int]$Matches[1] }
+ } | Sort-Object -Unique)
+}
+function Assert-ServiceOwner($Service,[int]$OwnerId) {
+ $owner=Get-CimInstance Win32_Process -Filter "ProcessId=$OwnerId"
+ if(!$owner -or !$owner.ExecutablePath -or !$owner.CommandLine) { throw "Cannot verify ownership of PID $OwnerId. No process was stopped." }
+ if([IO.Path]::GetFullPath($owner.ExecutablePath) -ine [IO.Path]::GetFullPath($Service.Executable) -or
+  $owner.CommandLine.IndexOf($Service.Marker,[StringComparison]::OrdinalIgnoreCase) -lt 0) {
+  throw "Port conflict for $($Service.Name), PID $OwnerId. No process was stopped."
+ }
+}
+if($Action -eq 'status') {
+ foreach($service in $services) {
+  foreach($port in $service.Ports) {
+   $owners=@(Get-PortOwners $port)
+   if($owners.Count -eq 0) { Write-Output ($service.Name+' port '+$port+' is not listening') }
+   foreach($ownerId in $owners) {
+    Assert-ServiceOwner $service $ownerId
+    Write-Output ($service.Name+' port '+$port+' LISTENING PID '+$ownerId+' (verified)')
+   }
+  }
+ }
+ exit 0
+}
+$selectedService=$services | Where-Object { $_.Name -eq $Action }
+foreach($port in $selectedService.Ports) {
+ $owners=@(Get-PortOwners $port)
+ foreach($ownerId in $owners) { Assert-ServiceOwner $selectedService $ownerId }
+ if($owners.Count -gt 0) { throw "Port $port is occupied by the configured $Action process. Reuse tools/start_all.ps1." }
+}
 if($Action -eq 'mysql') {
- if((netstat -ano -p tcp | Select-String ':3306\s' | Select-String 'LISTENING')) { throw 'Port 3306 is occupied. Inspect ownership before starting.' }
- $process=Start-Process -FilePath (Join-Path $config.mysqlHome 'bin/mysqld.exe') -ArgumentList ('--defaults-file="'+(Join-Path $config.mysqlHome 'my.ini')+'"') -WorkingDirectory $config.mysqlHome -WindowStyle Hidden -PassThru
+ if(!(Test-Path -LiteralPath $mysqlDefaultsFile -PathType Leaf)) { throw 'MySQL defaults file does not exist. Check private runtime configuration.' }
+ $process=Start-Process -FilePath $selectedService.Executable -ArgumentList $selectedService.Marker -WorkingDirectory $config.mysqlHome -WindowStyle Hidden -PassThru
 }
 if($Action -eq 'wildfly') {
- if((netstat -ano -p tcp | Select-String ':8080\s' | Select-String 'LISTENING')) { throw 'Port 8080 is occupied.' }
- $properties=@{'jboss.home.dir'=$config.wildflyHome;'jboss.server.base.dir'=$config.wildflyBase;'football.bootstrap.passwordFile'=$config.adminPasswordFile;'football.uploads'=$config.uploads;'football.staging'=$config.staging;'football.real.directory'=$config.realDirectory;'football.real.zip'=$config.realZip;'football.game.zip'=$config.gameZip;'java.net.preferIPv4Stack'='true';'jboss.bind.address'='127.0.0.1';'jboss.bind.address.management'='127.0.0.1'}
+ $properties=@{'jboss.http.port'=$wildflyHttpPort;'jboss.management.http.port'=$wildflyManagementPort;'jboss.socket.binding.port-offset'='0';'jboss.home.dir'=$config.wildflyHome;'jboss.server.base.dir'=$config.wildflyBase;'football.bootstrap.passwordFile'=$config.adminPasswordFile;'football.uploads'=$config.uploads;'football.staging'=$config.staging;'football.real.directory'=$config.realDirectory;'football.real.zip'=$config.realZip;'football.game.zip'=$config.gameZip;'java.net.preferIPv4Stack'='true';'jboss.bind.address'='127.0.0.1';'jboss.bind.address.management'='127.0.0.1'}
  $jvmArgs=@('-Xms256m','-Xmx1536m','-Dfile.encoding=UTF-8')
  foreach($key in $properties.Keys){$jvmArgs+=('-D'+$key+'="'+$properties[$key]+'"')}
  $jvmArgs+=@('-jar',('"'+(Join-Path $config.wildflyHome 'jboss-modules.jar')+'"'),'-mp',('"'+(Join-Path $config.wildflyHome 'modules')+'"'),'org.jboss.as.standalone','-c','standalone.xml')
  $process=Start-Process -FilePath $projectJava -ArgumentList $jvmArgs -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $config.wildflyBase 'log/console.out') -RedirectStandardError (Join-Path $config.wildflyBase 'log/console.err') -PassThru
 }
 if($Action -eq 'tomcat') {
- if((netstat -ano -p tcp | Select-String ':8088\s' | Select-String 'LISTENING')) { throw 'Port 8088 is occupied.' }
  $jvmArgs=@('-Xms128m','-Xmx512m','-Dfile.encoding=UTF-8',('-Dcatalina.home="'+$config.tomcatHome+'"'),('-Dcatalina.base="'+$config.tomcatBase+'"'),('-Djava.io.tmpdir="'+(Join-Path $config.tomcatBase 'temp')+'"'),('-Dfootball.client.config="'+(Join-Path $projectRoot '.local/portal.properties')+'"'),'-cp',('"'+(Join-Path $config.tomcatHome 'bin/bootstrap.jar')+';'+(Join-Path $config.tomcatHome 'bin/tomcat-juli.jar')+'"'),'org.apache.catalina.startup.Bootstrap','start')
  $process=Start-Process -FilePath $projectJava -ArgumentList $jvmArgs -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $config.tomcatBase 'logs/console.out') -RedirectStandardError (Join-Path $config.tomcatBase 'logs/console.err') -PassThru
 }

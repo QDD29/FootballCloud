@@ -1,0 +1,18 @@
+{
+  "createdAt": "2026-10-22T14:53:39.154810",
+  "method": "single-transaction; InnoDB verified; no restore or initialization",
+  "backups": [
+    {
+      "target": "development",
+      "dump": ".runtime\\backups\\lineup-saves-pre-v013-20261022-145332\\development.sql",
+      "bytes": 71855370,
+      "sha256": "8ae15c0e52813097da6512b60809854939b289f29ab954ada8e50aaca96a4f1d"
+    },
+    {
+      "target": "test",
+      "dump": ".runtime\\backups\\lineup-saves-pre-v013-20261022-145332\\test.sql",
+      "bytes": 83961090,
+      "sha256": "d74f04119ee766ebbb80332d2a9b1ca6a694ee26a93d991c6ad84fe28138d418"
+    }
+  ]
+}

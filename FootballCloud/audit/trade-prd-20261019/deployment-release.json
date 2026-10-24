@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-10-20T09:45:43",
+  "services": {
+    "8088": {
+      "health": {
+        "status": "UP",
+        "layer": "WildFly EJB / JPA / MySQL",
+        "release": {
+          "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+          "realPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+          "catalogPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+          "gameSnapshotId": "game-743b779b-3cca-4a4c-8516-36629c645e06",
+          "identityMappingVersion": "UNMATCHED_V1",
+          "version": 1
+        }
+      },
+      "index.html": "b9114eed72ba5e17c0e6aaa39edc0e982cb08b602e24106363b89731315f9ae5",
+      "assets/simulation.js": "08f1baa97190a91c486273c7ab618e7ae118716479d2731de1195880b9092ae5",
+      "assets/personal.js": "b5d9cffb9f018e561da31e6e2129412c7bacdbee726b6caf41726ddae62c6572",
+      "assets/simulation-trade.css": "d3fb4dbea7c7da157ecb00c7c59ee63b6c318cd946aa0c6dbb72e2fd0c799eb1",
+      "football-portal.war": "70db4a45be9c3131b313f163bd39c819602e36ebbbf19195ff36b38b58f118c7",
+      "football-paas.ear": "4bc8742f0191c8d4b32d50ce5527a1394f39d42ede1b423f559c98458c06079c"
+    },
+    "8098": {
+      "health": {
+        "status": "UP",
+        "layer": "WildFly EJB / JPA / MySQL",
+        "release": {
+          "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+          "realPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+          "catalogPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+          "gameSnapshotId": "game-743b779b-3cca-4a4c-8516-36629c645e06",
+          "identityMappingVersion": "UNMATCHED_V1",
+          "version": 1
+        }
+      },
+      "index.html": "b9114eed72ba5e17c0e6aaa39edc0e982cb08b602e24106363b89731315f9ae5",
+      "assets/simulation.js": "08f1baa97190a91c486273c7ab618e7ae118716479d2731de1195880b9092ae5",
+      "assets/personal.js": "b5d9cffb9f018e561da31e6e2129412c7bacdbee726b6caf41726ddae62c6572",
+      "assets/simulation-trade.css": "d3fb4dbea7c7da157ecb00c7c59ee63b6c318cd946aa0c6dbb72e2fd0c799eb1",
+      "football-portal.war": "70db4a45be9c3131b313f163bd39c819602e36ebbbf19195ff36b38b58f118c7",
+      "football-paas.ear": "4bc8742f0191c8d4b32d50ce5527a1394f39d42ede1b423f559c98458c06079c"
+    }
+  },
+  "result": "PASS"
+}

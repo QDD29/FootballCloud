@@ -1,0 +1,102 @@
+{
+  "development": {
+    "tables": 51,
+    "verifiedMigrations": [
+      {
+        "file": "V001__initial.sql",
+        "sha256": "ba2d2dcc750658c0996f686b8420ef19aebd91a99fc815650f68df30a3b4dff2"
+      },
+      {
+        "file": "V002__simulation_initialization_evidence.sql",
+        "sha256": "2fb524cc57ab3de247c9f4073dbf0d08b38351d97cc12dae927d0c42d9da36e1"
+      },
+      {
+        "file": "V003__trade_finance_contracts.sql",
+        "sha256": "f16f2bc10f0b21a3b083b1665d955ea87e3db20c989e64f0fd6ad1508c67bb17"
+      },
+      {
+        "file": "V004__trade_audit_events.sql",
+        "sha256": "dd50d00dad4bdac0529b04f2f5deb1dacbf9fe0e12698d3c6b7d1c92371283f3"
+      },
+      {
+        "file": "V005__trade_exchange_clauses.sql",
+        "sha256": "333225e4c0cabcbc78211e62a6f39c9dd208924f4a820e7c1b2d85cb133f347d"
+      },
+      {
+        "file": "V006__trade_cash_direction.sql",
+        "sha256": "c72323fd0ba171aa7396fc6e697580f3c816f707d560c9b9ea24812887e1fc21"
+      },
+      {
+        "file": "V007__club_ai_personality.sql",
+        "sha256": "ee062aa9b7170daaac07e38efa1d1a477eee6df6110f14ffb8ca5046528bf2c4"
+      },
+      {
+        "file": "V008__loan_salary_share.sql",
+        "sha256": "ef9ec9a5d3834463a65d9de0a03b74ea585f8eeb3801dbe44ea7e7bfc81f8dcc"
+      },
+      {
+        "file": "V009__loan_contract_commitment.sql",
+        "sha256": "f484cefa959be5cc0f21b602887e9c7a438fa6b8c8c21fd74a54e495412ab701"
+      },
+      {
+        "file": "V010__simulation_player_contract_profile.sql",
+        "sha256": "43a04641cdfa9472a7399ccfd500ba8f67ffb71622ad4c1e686a2341d4510495"
+      },
+      {
+        "file": "V011__schema_migration_history.sql",
+        "sha256": "3a18512ac86137e901557a2565bc86e0a98088fb5210bbbca9a6f45aa18c7d82"
+      }
+    ],
+    "method": "baseline after schema column/index verification; no original data modified"
+  },
+  "test": {
+    "tables": 51,
+    "verifiedMigrations": [
+      {
+        "file": "V001__initial.sql",
+        "sha256": "ba2d2dcc750658c0996f686b8420ef19aebd91a99fc815650f68df30a3b4dff2"
+      },
+      {
+        "file": "V002__simulation_initialization_evidence.sql",
+        "sha256": "2fb524cc57ab3de247c9f4073dbf0d08b38351d97cc12dae927d0c42d9da36e1"
+      },
+      {
+        "file": "V003__trade_finance_contracts.sql",
+        "sha256": "f16f2bc10f0b21a3b083b1665d955ea87e3db20c989e64f0fd6ad1508c67bb17"
+      },
+      {
+        "file": "V004__trade_audit_events.sql",
+        "sha256": "dd50d00dad4bdac0529b04f2f5deb1dacbf9fe0e12698d3c6b7d1c92371283f3"
+      },
+      {
+        "file": "V005__trade_exchange_clauses.sql",
+        "sha256": "333225e4c0cabcbc78211e62a6f39c9dd208924f4a820e7c1b2d85cb133f347d"
+      },
+      {
+        "file": "V006__trade_cash_direction.sql",
+        "sha256": "c72323fd0ba171aa7396fc6e697580f3c816f707d560c9b9ea24812887e1fc21"
+      },
+      {
+        "file": "V007__club_ai_personality.sql",
+        "sha256": "ee062aa9b7170daaac07e38efa1d1a477eee6df6110f14ffb8ca5046528bf2c4"
+      },
+      {
+        "file": "V008__loan_salary_share.sql",
+        "sha256": "ef9ec9a5d3834463a65d9de0a03b74ea585f8eeb3801dbe44ea7e7bfc81f8dcc"
+      },
+      {
+        "file": "V009__loan_contract_commitment.sql",
+        "sha256": "f484cefa959be5cc0f21b602887e9c7a438fa6b8c8c21fd74a54e495412ab701"
+      },
+      {
+        "file": "V010__simulation_player_contract_profile.sql",
+        "sha256": "43a04641cdfa9472a7399ccfd500ba8f67ffb71622ad4c1e686a2341d4510495"
+      },
+      {
+        "file": "V011__schema_migration_history.sql",
+        "sha256": "3a18512ac86137e901557a2565bc86e0a98088fb5210bbbca9a6f45aa18c7d82"
+      }
+    ],
+    "method": "baseline after schema column/index verification; no original data modified"
+  }
+}

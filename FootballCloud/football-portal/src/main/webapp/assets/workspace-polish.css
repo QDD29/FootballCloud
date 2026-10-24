@@ -94,6 +94,43 @@ html.fc-design :is(#admin-view,#users-view) .personal-actions select { min-heigh
 html.fc-design :is(#admin-view,#users-view) .personal-actions { justify-content: flex-start; }
 html.fc-design :is(#admin-view,#users-view) .admin-form input[type="file"] { font-size: 14px; color: var(--fc-muted); }
 html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) [hidden] { display: none !important; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) :is(input:not([type="checkbox"]),select) { min-width: 0; min-height: 42px; width: 100%; font-size: 14px; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) :is(.form-status,.directory-status):empty { display: none; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .personal-entry { align-items: center; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .personal-entry > .entity-thumb { flex: 0 0 44px; width: 44px; min-width: 44px; max-width: 44px; height: 48px; margin: 0; }
+html.fc-design :is(#personal-view,#simulation-view) .personal-entry strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-height: 2.9em; overflow: hidden; line-height: 1.45; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .personal-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .personal-actions :is(button,select) { flex: 0 0 auto; width: auto; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) :is(button,input,select,textarea,summary):focus-visible { outline: 2px solid var(--fc-accent); outline-offset: 3px; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .table-scroll { max-width: 100%; overflow-x: auto; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .data-table :is(td,th) { vertical-align: middle; overflow-wrap: anywhere; }
+html.fc-design :is(#personal-view,#simulation-view,#admin-view,#users-view) .fc-page-jump input { flex: 0 0 78px; width: 78px; min-height: 36px; }
+html.fc-design #personal-view .lineup-directory-footer { flex-wrap: wrap; row-gap: 12px; }
+html.fc-design #personal-view .lineup-picker-tools input { flex: 1 1 160px; min-width: 0; }
+html.fc-design #personal-view .lineup-picker-tools button { flex: 0 0 auto; }
+html.fc-design #personal-view .lineup-choice .entity-thumb { flex: 0 0 44px; width: 44px; min-width: 44px; height: 48px; margin: 0; }
+html.fc-design #personal-view .lineup-selected-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-height: 2.8em; max-height: 2.8em; overflow: hidden; }
+html.fc-design #simulation-view :is(.market-filters,.transfer-filters,.offer-toolbar) { align-items: end; }
+html.fc-design #simulation-view .workspace-entity { display: flex; align-items: center; gap: 12px; min-width: 0; max-width: 100%; width: 100%; }
+html.fc-design #simulation-view .workspace-entity > .entity-thumb { flex: 0 0 44px; width: 44px; min-width: 44px; max-width: 44px; height: 48px; margin: 0; }
+html.fc-design #simulation-view .workspace-entity-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-width: 0; max-height: 2.9em; overflow: hidden; line-height: 1.45; overflow-wrap: anywhere; }
+html.fc-design #simulation-view .club-chip { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; min-height: 76px; }
+html.fc-design #simulation-view .club-chip .entity-thumb { flex-basis: 32px; width: 32px; min-width: 32px; max-width: 32px; height: 32px; }
+html.fc-design #simulation-view .club-chip small { white-space: nowrap; }
+html.fc-design #simulation-view .market-panel .data-table { min-width: 960px; table-layout: fixed; }
+html.fc-design #simulation-view .market-panel .data-table :is(th,td):first-child { width: 25%; }
+html.fc-design #simulation-view .market-panel .data-table :is(th,td):nth-child(2) { width: 11%; }
+html.fc-design #simulation-view .market-panel .data-table :is(th,td):nth-child(3) { width: 18%; }
+html.fc-design #simulation-view .market-panel .data-table :is(th,td):nth-child(4) { width: 12%; }
+html.fc-design #simulation-view .market-panel .data-table :is(th,td):nth-child(5) { width: 12%; }
+html.fc-design #simulation-view .market-panel .data-table :is(th,td):last-child { width: 22%; }
+html.fc-design #simulation-view .market-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+html.fc-design #simulation-view #market-rows td:last-child .small-action { margin: 0; white-space: nowrap; }
+html.fc-design #simulation-view .offer-actions { align-items: center; gap: 7px; }
+html.fc-design #simulation-view .pagination { padding: 0 24px 24px; }
+html.fc-design #simulation-view .workspace-source { margin-top: 8px; font-size: 14px; color: var(--fc-muted); }
+html.fc-design #simulation-view .workspace-source summary { width: fit-content; max-width: 100%; cursor: pointer; color: var(--fc-text); }
+html.fc-design #simulation-view .workspace-source p { margin: 8px 0 0; overflow-wrap: anywhere; }
 @media (max-width:1439px) {
   html.fc-design #personal-view .personal-grid { grid-template-columns: minmax(0,1fr); }
   html.fc-design #personal-view #favorites-content { max-height: 440px; overflow: auto; }

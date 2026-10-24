@@ -1,0 +1,71 @@
+{
+  "baseUrl": "http://127.0.0.1:8098/football-portal/api/v1",
+  "startedAt": "2026-10-20T09:10:53",
+  "checks": [
+    {
+      "name": "Isolated GAME scene with 20 clubs, explicit budget and one selected lineup",
+      "result": "PASS",
+      "detail": {
+        "scenarioId": "scenario-337e3b7e-3dbb-43d5-86e0-913757c551ad",
+        "players": 546,
+        "budget": "2000000000.00"
+      },
+      "seconds": 0.04
+    },
+    {
+      "name": "Counter, revised price, contract, atomic buy, exact retry and payload conflict",
+      "result": "PASS",
+      "detail": {
+        "offerId": "offer-b473990d-0f2c-43c6-b1e6-86519808ce97",
+        "playerId": "sim-player-9ddb8fa1-70c0-404d-bba5-f2ed1090e595",
+        "fee": "765325.00"
+      },
+      "seconds": 0.74
+    },
+    {
+      "name": "Sale credits cash and removes only selected lineup slot",
+      "result": "PASS",
+      "detail": {
+        "offerId": "offer-68d4e397-dbde-4428-ad7e-b340a8fbd08e",
+        "removedOnlyFrom": "lineup-2a68d2a9-6d7e-4616-9201-1a6b36ed2268"
+      },
+      "seconds": 0.31
+    },
+    {
+      "name": "Installment reserves future cost and manual payment occurs once",
+      "result": "PASS",
+      "detail": {
+        "offerId": "offer-bd1ec15b-14b5-4b94-8a34-6c545695c262",
+        "obligationId": "obligation-133bfc44-dea4-4add-9cf6-471be03a37b4"
+      },
+      "seconds": 0.35
+    },
+    {
+      "name": "Loan retains ownership, clock does not auto-return, explicit return is idempotent",
+      "result": "FAIL",
+      "error": "'version'",
+      "seconds": 0.28
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-337e3b7e-3dbb-43d5-86e0-913757c551ad",
+      "label": "core",
+      "clubId": "club-caae624a-f6fe-4ef8-9ae5-cb47513f176d",
+      "lineupId": "lineup-2a68d2a9-6d7e-4616-9201-1a6b36ed2268",
+      "untouchedLineupId": "lineup-a43f2b19-8ad5-4b60-9919-adc8e79118c6"
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-752f0251-f0ae-409f-ac99-8a28f0f82b39",
+      "username": "qa_trade_owner_1792458654"
+    },
+    {
+      "id": "usr-12ea49ef-30a5-4781-90c1-7e18480c0a9e",
+      "username": "qa_trade_stranger_1792458654"
+    }
+  ],
+  "result": "FAIL",
+  "finishedAt": "2026-10-20T09:11:13"
+}

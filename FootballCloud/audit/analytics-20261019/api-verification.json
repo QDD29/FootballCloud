@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "whole real cohort contains more than one directory page",
+    "REAL versions remain pinned",
+    "all coordinates have known values and satisfy minutes",
+    "eligible and excluded account for the whole directory",
+    "representatives refer to real full-cohort points",
+    "per90 matches same-source known-row numerator and denominator",
+    "per90 publishes its actual denominator",
+    "PL archive totals agree with independently served leaderboard",
+    "known zero-valued records are retained",
+    "FC analyses the complete 546-player snapshot",
+    "FC axes retain approved 0-100 values and GAME IDs",
+    "unverified FC positions are not guessed",
+    "three-dimensional coordinates preserve original X/Y",
+    "FC rejects fabricated per90 ratings",
+    "invalid minute thresholds are rejected",
+    "uninterpreted FC codes are rejected as coordinates",
+    "verification did not change the active release"
+  ],
+  "count": 17,
+  "realValid": 339,
+  "fcValid": 546,
+  "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61"
+}

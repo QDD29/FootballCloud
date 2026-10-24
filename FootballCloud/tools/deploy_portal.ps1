@@ -3,7 +3,7 @@ $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
 try { $config=Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $projectRoot '.local/runtime.json') | ConvertFrom-Json } catch { throw 'Private runtime configuration cannot be parsed; no changes applied.' }
 if(-not $SkipBuild) {
- & (Join-Path $PSScriptRoot 'build.ps1') -Goal package -PortalOnly
+ & (Join-Path $PSScriptRoot 'build_peer.ps1') -Goal package -PortalOnly
  if($LASTEXITCODE -ne 0){throw 'Build failed; running services unchanged.'}
 }
 $builtWar=Join-Path $projectRoot 'football-portal/target/football-portal.war'

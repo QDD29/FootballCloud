@@ -50,6 +50,8 @@ html.fc-design .brand-mark { color: var(--fc-accent); font-size: 36px; width: 48
 html.fc-design .brand strong { font-size: 21px; letter-spacing: .02em; }
 html.fc-design .brand small { display: block; color: var(--fc-muted); font-size: 10px; letter-spacing: .06em; }
 html.fc-design .main-nav { flex-shrink: 0; gap: 2px; padding: 4px; background: var(--fc-glass); border: 1px solid var(--fc-line); box-shadow: none; backdrop-filter: blur(12px); }
+html.fc-design .site-header .main-nav { min-width: 0; flex: 1 1 auto; justify-content: center; }
+html.fc-design .site-header .main-nav a { padding-inline: 12px; }
 html.fc-design .main-nav a { min-height: 38px; padding: 0 17px; color: var(--fc-muted); font-size: 15px; font-weight: 600; }
 html.fc-design .main-nav a.active { color: var(--fc-accent); }
 html.fc-design .main-nav.material-segments .material-indicator { background: var(--fc-accent-soft); border-color: transparent; box-shadow: none; }
@@ -61,7 +63,7 @@ html.fc-design .user-chip { font-size: 13px; color: var(--fc-text); }
 html.fc-design .user-avatar { background: var(--fc-accent-soft); border-color: var(--fc-line); color: var(--fc-accent); }
 html.fc-design .chevron, html.fc-design .market-link span { color: var(--fc-accent); }
 html.fc-design .main-content { max-width: 1600px; margin: auto; padding: 0 32px 48px; }
-html.fc-design .workspace-toolbar { min-height: 44px; border-top: 1px solid var(--fc-line); margin-bottom: 8px; gap: 12px; }
+html.fc-design .workspace-toolbar { min-height: 52px; border-top: 1px solid var(--fc-line); margin-bottom: 4px; gap: 12px; justify-content: flex-end; padding-block: 8px; }
 html.fc-design .crumbs strong, html.fc-design .utility-nav, html.fc-design .connection { color: var(--fc-muted); font-size: 12px; }
 html.fc-design .utility-nav { gap: 16px; }
 html.fc-design .mode-pill { color: var(--fc-accent); background: var(--fc-accent-soft); border: 0; font-size: 12px; }
@@ -102,6 +104,29 @@ html.fc-design .theme-toggle { padding: 5px 10px; min-height: 30px; font-size: 1
 html.fc-design .skip-link { position: fixed; left: 16px; top: 12px; z-index: 40; padding: 12px 18px; background: var(--fc-surface); color: var(--fc-accent); border-radius: 10px; clip-path: inset(50%); opacity: 0; pointer-events: none; }
 html.fc-design .skip-link:focus { clip-path: none; opacity: 1; pointer-events: auto; }
 html.fc-design .view-startup { color: var(--fc-muted); }
+/* Shared layout keeps intrinsic text widths from resizing media or the page. */
+html.fc-design :is(.app-shell,.site-header,.main-content,.view,.panel,.filter-panel,.filter-field,.panel-heading > div) { min-width: 0; }
+html.fc-design :is(input,select,textarea) { min-width: 0; max-width: 100%; }
+html.fc-design .page-heading.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+html.fc-design .panel-heading { flex-wrap: wrap; gap: 12px; }
+html.fc-design .directory-status:empty { display: none; }
+html.fc-design .utility-nav { flex-wrap: wrap; justify-content: flex-end; }
+html.fc-design .utility-nav .competitions-button { display: inline-flex; align-items: center; gap: 16px; color: var(--fc-on-accent); font-size: 14px; text-decoration: none; }
+html.fc-design .utility-nav .competitions-button.active { background: var(--fc-accent-hover); }
+html.fc-design .connection.error { color: var(--fc-danger); }
+html.fc-design .user-menu-wrap { position: relative; min-width: 0; }
+html.fc-design .user-chip { display: flex; align-items: center; min-height: 38px; padding: 3px 5px; border-radius: 10px; }
+html.fc-design #user-label { max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.fc-design .user-avatar, html.fc-design .chevron { flex-shrink: 0; }
+html.fc-design .user-menu { position: absolute; top: calc(100% + 10px); right: 0; z-index: 25; width: 252px; max-width: calc(100vw - 32px); display: grid; gap: 10px; padding: 16px; color: var(--fc-text); background: var(--fc-surface); border: 1px solid var(--fc-line); border-radius: 14px; box-shadow: 0 12px 32px rgba(30,20,50,.16); white-space: normal; }
+html.fc-design .user-menu-title { font-size: 14px; }
+html.fc-design .user-theme-field { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 12px; font-size: 13px; }
+html.fc-design .user-menu :is(button,a) { width: 100%; text-align: left; margin: 0; padding: 9px 12px; border-radius: 10px; box-shadow: none; }
+html.fc-design .user-menu a { color: var(--fc-text); border: 1px solid var(--fc-line); }
+html.fc-design .user-menu a:hover { background: var(--fc-accent-soft); }
+html.fc-design .fc-filter-help { color: var(--fc-muted); font-size: 12px; margin-block: 10px; }
+html.fc-design .fc-filter-help summary { width: fit-content; cursor: pointer; }
+html.fc-design .fc-filter-help p { margin: 8px 0 0; overflow-wrap: anywhere; }
 /* Preserve the original dark lettering on verified badges in dark mode. */
 html.fc-design[data-theme="dark"] :is(.real-league-mark,.real-score-crest,.real-fixture-crest,.real-team-card-crest,.real-standing-crest,.real-team-hero-crest,.real-player-association-crest,.fc-directory-crest,.fc-game-team-crest) { background: #f6f4f9; border-radius: 8px; padding: 4px; }
 @media (max-width:1279px) {
@@ -113,6 +138,11 @@ html.fc-design[data-theme="dark"] :is(.real-league-mark,.real-score-crest,.real-
   html.fc-design .brand strong { font-size: 18px; }
   html.fc-design .brand { gap: 8px; }
 }
+@media (min-width:1024px) and (max-width:1199px) {
+  html.fc-design .site-header { flex-wrap: wrap; }
+  html.fc-design .main-nav { order: 3; width: 100%; justify-content: space-around; }
+  html.fc-design .header-actions { margin-left: auto; }
+}
 @media (max-width:1023px) {
   html.fc-design .site-header { flex-wrap: wrap; gap: 12px; }
   html.fc-design .main-nav { order: 3; width: 100%; justify-content: space-around; }
@@ -120,13 +150,26 @@ html.fc-design[data-theme="dark"] :is(.real-league-mark,.real-score-crest,.real-
   html.fc-design .workspace-toolbar { flex-wrap: wrap; padding-block: 10px; }
   html.fc-design .filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+@media (max-width:767px) {
+  html.fc-design .site-header .main-nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; border-radius: 18px; }
+  html.fc-design .site-header .main-nav a { min-width: 0; padding-inline: 4px; }
+}
 @media (max-width:639px) {
   html.fc-design .site-header { padding-inline: 16px; }
   html.fc-design .main-content { padding-inline: 16px; }
   html.fc-design .brand small, html.fc-design .connection { display: none; }
   html.fc-design .main-nav a { padding-inline: 10px; font-size: 14px; }
   html.fc-design .header-actions { gap: 8px; }
-  html.fc-design .header-actions .user-avatar { display: none; }
+  html.fc-design .header-actions .user-avatar { display: grid; place-items: center; width: 28px; height: 28px; }
+  html.fc-design .user-chip .chevron { display: none; }
+  html.fc-design .site-header { gap: 10px 6px; }
+  html.fc-design .brand-mark { width: 32px; font-size: 28px; }
+  html.fc-design .brand strong { font-size: 17px; }
+  html.fc-design .header-actions { gap: 7px; font-size: 12px; }
+  html.fc-design .workspace-link { padding-left: 7px !important; }
+  html.fc-design #user-label { max-width: 56px; }
+  html.fc-design .main-nav { gap: 0; min-width: 0; padding-inline: 2px; }
+  html.fc-design .main-nav a { min-width: 0; padding-inline: 8px; font-size: 13px; }
   html.fc-design .filter-panel { padding: 16px; }
   html.fc-design .panel-heading { padding: 18px 16px; }
 }

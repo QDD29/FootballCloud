@@ -16,7 +16,7 @@
 flowchart LR
   B[桌面浏览器] -->|HTTP 8088| T[Tomcat 9\nfootball-portal.war]
   T -->|http-remoting 8080\n远程EJB| W[WildFly 10\nfootball-paas.ear]
-  W -->|JPA / JTA\njava:/jdbc/FootballDS| M[(MySQL 5.7\n3306)]
+  W -->|JPA / JTA\njava:/jdbc/FootballDS| M[(MySQL 5.7\nmysqlPort：本机3307)]
   D[现实数据 / FC ZIP] -->|只读导入| W
   I[PNG资源与展示映射] --> T
 ```

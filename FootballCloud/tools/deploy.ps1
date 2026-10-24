@@ -2,7 +2,7 @@ param([switch]$SkipBuild)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
 try { $config=Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $projectRoot '.local/runtime.json') | ConvertFrom-Json } catch { throw 'Private runtime configuration cannot be parsed; no changes applied.' }
-if(-not $SkipBuild){ & (Join-Path $PSScriptRoot 'build.ps1') -Goal package -RealData; if($LASTEXITCODE -ne 0){throw 'Build failed; running services unchanged.'} }
+if(-not $SkipBuild){ & (Join-Path $PSScriptRoot 'build_peer.ps1') -Goal package; if($LASTEXITCODE -ne 0){throw 'Build failed; running services unchanged.'} }
 $backup=Join-Path $projectRoot ('.runtime/backups/'+(Get-Date -Format yyyyMMdd-HHmmss))
 New-Item -ItemType Directory -Path $backup -Force | Out-Null
 foreach($service in @('tomcat','wildfly')) {
