@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "positiveAction": "browser final return confirmation",
+  "player": "Ahmed Abdullahi",
+  "actingRole": "OWNER",
+  "paymentGBP": "0",
+  "refundGBP": "0",
+  "cashAndAllFinancialRowsUnchanged": true,
+  "allExistingObligationsUnchanged": true,
+  "newTransfers": 0,
+  "registrationReturnedToOwner": true,
+  "contractResult": "RESTORE_PARENT_CONTRACT",
+  "annualSalaryCommitmentDeltaGBP": "20000000.0",
+  "optionalBuyoutLapsed": false,
+  "duplicateConfirmationHttpReplay": "no extra business changes",
+  "noBusinessWriteBeforeFinalConfirmation": true,
+  "modelTokens": 0
+}

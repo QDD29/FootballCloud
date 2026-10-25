@@ -56,7 +56,7 @@ import java.util.*;
  static ObjectNode negotiationGuide(JsonNode valuation){ObjectNode guide=Json.MAPPER.createObjectNode();java.math.BigDecimal amount=new java.math.BigDecimal(valuation.path("amount").asText());guide.put("source","SIMULATED_PROJECT_RULE").put("permanentReferenceGBP",amount).put("loanReferenceGBP",amount.multiply(TradeAiPolicy.SALARY_RATE).setScale(2,java.math.RoundingMode.HALF_UP));ObjectNode salaries=guide.putObject("minimumAnnualSalaryByRole");for(String role:new String[]{"CORE","STARTER","ROTATION","BENCH"})salaries.put(role,TradeMath.contractTarget(amount,role));guide.put("notice","全租借期费用参考与完整年薪不同；工资分担只影响我方承诺。参考不是预算或成交同意，必须核对实际报价及用户授权。");return guide;}
  public JsonNode explain(AgentRun run,Actor actor,JsonNode args){
   scope(run,actor,false);String mode=Requests.text(args,"mode");
-  if(!Arrays.asList("CONTEXT","OFFER","FOLLOWUPS").contains(mode)||!"OFFER".equals(mode)&&args.has("offerId")||!"FOLLOWUPS".equals(mode)&&(args.has("targetKind")||args.has("targetId")||args.has("page")||args.has("playerId")||args.has("status")))throw new DomainException("INVALID_INPUT","说明模式须为CONTEXT、OFFER或FOLLOWUPS；报价与后续事项参数不能混用");
+  if(!Arrays.asList("CONTEXT","OFFER","FOLLOWUPS").contains(mode)||!"OFFER".equals(mode)&&args.has("offerId")||!"FOLLOWUPS".equals(mode)&&(args.has("targetKind")||args.has("targetId")||args.has("page")||args.has("playerId")||args.has("status")||args.has("dueStatus")))throw new DomainException("INVALID_INPUT","说明模式须为CONTEXT、OFFER或FOLLOWUPS；报价与后续事项参数不能混用");
   JsonNode context=read(run,actor,node(Json.map("resource","context")));ObjectNode finance=Json.MAPPER.createObjectNode();for(String field:new String[]{"initialized","cashBalance","reservedObligations","availableBudget","annualSalaryCommitment","version","currency"})if(context.path("finance").has(field))finance.set(field,context.path("finance").get(field));
   ObjectNode fresh=object(Json.map("saveId",run.lineupId,"scenarioId",run.scenarioId,"clubId",run.clubId,"latestUserSequence",run.lastUserSequence,"readAt",System.currentTimeMillis(),"simulationClock",context.path("simulationClock"),"finance",finance,"requirements",context.path("requirements"),"requirementsCurrent",run.requirementsSequence==run.lastUserSequence));
   if("OFFER".equals(mode)){
@@ -66,10 +66,10 @@ import java.util.*;
     fresh.put("transferId",transfer.id);ArrayNode entries=fresh.putArray("entries");for(JsonNode e:context.path("finance").path("entries"))if(transfer.id.equals(e.path("transferId").asText()))entries.add(e);
    }
   }
-  if("FOLLOWUPS".equals(mode))fresh.set("followups",followups(run,args,context.path("finance").path("entries"),finance));
+  if("FOLLOWUPS".equals(mode))fresh.set("followups",followups(run,args,context.path("finance").path("entries"),finance,context.path("simulationClock")));
   return AgentTradeFacts.explain(fresh);
  }
- private ObjectNode followups(AgentRun run,JsonNode args,JsonNode entries,JsonNode finance){
+ private ObjectNode followups(AgentRun run,JsonNode args,JsonNode entries,JsonNode finance,JsonNode clock){
   ObjectNode filters=AgentFollowupCards.filters(args);String kind=filters.path("targetKind").asText(),target=args.has("targetId")?id(args,"targetId"):null;
   if(!Arrays.asList("ALL","OBLIGATION","CLAUSE","LOAN").contains(kind)||target!=null&&"ALL".equals(kind)||target!=null&&args.has("page"))throw new DomainException("INVALID_INPUT","后续事项类型或目标参数不一致");
   int page=args.path("page").asInt(1);if(args.has("page")&&(!args.path("page").isIntegralNumber()||page<1||page>1000000))throw new DomainException("INVALID_INPUT","页码须为1至1000000的整数");
@@ -82,7 +82,7 @@ import java.util.*;
   Map<String,String> playerNames=new TreeMap<String,String>();
   for(ObjectNode source:sources){String pid=source.path("transfer").path("playerId").asText();SimulationPlayer p=repo.player(pid);if(p!=null&&run.scenarioId.equals(p.scenarioId))playerNames.put(pid,p.displayName);}
   if(filters.has("playerId")&&!playerNames.containsKey(filters.path("playerId").asText()))throw new DomainException("NOT_FOUND","当前存档及球队权限内找不到该球员的后续事项");
-  List<ObjectNode> selected=new ArrayList<ObjectNode>();for(ObjectNode source:sources)if(AgentFollowupCards.matches(filters,source.path("item"),source.path("transfer").path("playerId").asText())&&("ALL".equals(kind)||kind.equals(source.path("kind").asText()))&&(target==null||target.equals(source.path("item").path("id").asText())))selected.add(source);
+  List<ObjectNode> selected=new ArrayList<ObjectNode>();for(ObjectNode source:sources)if(AgentFollowupDue.matches(filters,source,clock)&&AgentFollowupCards.matches(filters,source.path("item"),source.path("transfer").path("playerId").asText())&&("ALL".equals(kind)||kind.equals(source.path("kind").asText()))&&(target==null||target.equals(source.path("item").path("id").asText())))selected.add(source);
   if(target!=null&&selected.isEmpty())throw new DomainException("NOT_FOUND","当前存档及球队权限内找不到该后续事项");
   Collections.sort(selected,(a,b)->(a.path("kind").asText()+a.path("item").path("id").asText()).compareTo(b.path("kind").asText()+b.path("item").path("id").asText()));
   ObjectNode report=object(Json.map("version",AgentFollowupFacts.VERSION,"page",page,"pageSize",20,"total",selected.size(),"pendingAmountGBP",pending.toPlainString(),"pendingObligations",pendingCount,"totalPages",Math.max(1,(selected.size()+19)/20),"filters",filters));ArrayNode players=report.putArray("players");List<Map.Entry<String,String>> names=new ArrayList<Map.Entry<String,String>>(playerNames.entrySet());Collections.sort(names,(a,b)->(String.valueOf(a.getValue())+a.getKey()).compareTo(String.valueOf(b.getValue())+b.getKey()));for(Map.Entry<String,String> p:names)players.addObject().put("id",p.getKey()).put("name",p.getValue());ArrayNode rows=report.putArray("items");int start=Math.min((page-1)*20,selected.size());
@@ -91,7 +91,7 @@ import java.util.*;
    TradeClause clause=clauses.get("CLAUSE".equals(source.path("kind").asText())?item.path("id").asText():item.path("clauseId").asText());if("LOAN".equals(source.path("kind").asText()))for(TradeClause c:clauses.values())if(transferId.equals(c.transferId)&&"BUYOUT".equals(c.type))clause=c;source.set("clause",node(clause));
    ArrayNode obligations=source.putArray("obligations");if("OBLIGATION".equals(source.path("kind").asText()))obligations.add(item);else if(clause!=null&&clause.debtorClub!=null)for(TradeObligation o:repo.obligations(run.scenarioId,clause.debtorClub))if(run.scenarioId.equals(o.scenarioId)&&clause.id.equals(o.clauseId))obligations.add(node(o));
    Set<String> ids=new HashSet<String>();for(JsonNode o:obligations)ids.add(o.path("id").asText());ArrayNode ledger=source.putArray("ledger");for(JsonNode e:entries)if(e.hasNonNull("obligationId")&&ids.contains(e.path("obligationId").asText()))ledger.add(e);
-   rows.add(AgentFollowupFacts.row(source,run.clubId,finance));
+   ObjectNode row=AgentFollowupFacts.row(source,run.clubId,finance);AgentFollowupDue.decorate(row,clock);rows.add(row);
   }
   return report;
  }
@@ -142,6 +142,7 @@ import java.util.*;
    String payer=targetView.path("terms").path("cashPayerClub").asText(o.toClub);snap.put("cashDirection",run.clubId.equals(payer)?"PAY":"RECEIVE");
   }else if("return".equals(action)||"buyout".equals(action)){
    LoanAgreement l=loan(run,target);if(!"ACTIVE".equals(l.status))throw new DomainException("TRANSFER_STATE_CONFLICT","租借已经结束，不能重复归还或买断");player=l.playerId;targetView=node(l);operation="return".equals(action)?"RETURN":"BUYOUT";
+   if("return".equals(action)){TradeClause found=null;for(TradeClause c:repo.clauses(l.transferId))if("BUYOUT".equals(c.type))found=c;ObjectNode effect=AgentLoanReturn.effect(object(Json.map("item",l,"transfer",transfer(run,l.transferId),"registration",repo.registration(l.playerId),"contract",repo.contract(l.playerId),"clause",found)),run.clubId);if(!effect.path("eligible").asBoolean())throw new DomainException("TRANSFER_STATE_CONFLICT",effect.path("reason").asText());snap.set("returnEffect",effect);}
    if("buyout".equals(action)){if(!run.clubId.equals(l.borrowerClub)||l.buyoutAmount==null)throw new DomainException("INVALID_INPUT","没有可用买断条款");payment=l.buyoutAmount;TradeClause found=null;for(TradeClause c:repo.clauses(l.transferId))if("BUYOUT".equals(c.type))found=c;if(found==null)throw new DomainException("NOT_FOUND","买断条款不存在");payload.put("expectedVersion",found.version);snap.set("clause",node(found));}
   }else if("pay_obligation".equals(action)){
    TradeObligation o=repo.obligation(target,false);if(o==null||!s.id.equals(o.scenarioId)||!run.clubId.equals(o.clubId))throw new DomainException("NOT_FOUND","待付款项不存在");payableInstallment(o);Transfer t=transfer(run,o.transferId);player=t.playerId;snap.set("transfer",node(t));targetView=node(o);operation="PAY_INSTALLMENT";payment=o.amount;payload.put("expectedVersion",o.version);

@@ -6,7 +6,7 @@
  const button = (text, fn, cls) => { const b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', () => attempt(fn)); return b; };
  const uid = () => crypto.randomUUID();
  const state = { run: null, settings: null, saves: [], busy: false, generation: 0, selected: '', userId: null, needsSync: false, pendingCreate: null, pendingMessage: null, switchToken: null, localCommands: 0, peerDirty: false, identityEpoch: 0, sessionRevision: null };
- const followup = { view: false, data: null, detail: null, filters: { targetKind: 'ALL', status: 'ALL', playerId: '' }, page: 1, revision: 0, loading: false, pending: null, preparing: false, drafts: new Map() };
+ const followup = { view: false, data: null, detail: null, filters: { targetKind: 'ALL', status: 'ALL', dueStatus: 'ALL', playerId: '' }, page: 1, revision: 0, loading: false, pending: null, preparing: false, drafts: new Map() };
  const pendingApprovals = new Set();
  const channel = typeof window.BroadcastChannel === 'function' ? new window.BroadcastChannel('footballcloud-agent-sync-v1') : null;
  let peerReading = false, retryTimer = null;
@@ -183,7 +183,7 @@
   const current = run.status === 'COMPLETED' || Number(r.latestUserSequence) === latest;
   const card = el('section', null, 'agent-card');
   const followup={PAY_INSTALLMENT:'支付分期',PAY_CLAUSE:'结算条款',RETURN:'归还租借',EXERCISE_CLAUSE:'申请购买权',BUYOUT:'租借买断'}[r.operation];
-  const summary=followup ? `任务：${followup}。执行对象、金额和条件请核对最终确认卡；${r.operation==='BUYOUT'?'保留已同意的合同。':'现有合同保持不变。'}` : r.summary;
+  const summary=followup ? `任务：${followup}。执行对象、金额和条件请核对最终确认卡；${r.operation==='BUYOUT'?'保留已同意的合同。':r.operation==='RETURN'?'按存档恢复出借前合同或结束租借合同，既有付款义务保留。':'现有合同保持不变。'}` : r.summary;
   card.append(el('h3', !current ? '上次需求（等待更新）' : unresolved.length ? '需求澄清中' : '当前需求'), el('p', summary));
   if (!current) card.append(el('p', '你已补充或修改条件，以下记录尚未更新，不能用于执行。'));
   else if (unresolved.length) card.append(el('p', '条件尚未明确，当前记录不构成交易授权。待明确：' + unresolved.map(x=>conditionLabels[x]||x).join('；')));
@@ -199,11 +199,12 @@
  function approvalCard(a) {
   const snap = a.snapshot, target = snap.target || {}, terms = target.terms || {}, preview = terms.preview || {}, card = el('section', null, 'agent-card');
   card.append(el('h3', actionLabels[snap.action] || '最终执行确认'), el('p', '请核对以下实际方案。确认后将写入当前模拟存档。'));
+  if(snap.action==='return'){returnEffectText(card,snap.returnEffect||{});facts(card,[['租借约定截止',projectTime(target.endsAt)]]);}
   if(snap.action==='exercise_clause')card.append(el('p','本次仅记录权利申请，不付款、不改变球员归属。后续交易需要另行谈判与最终确认。'));
   const typeLabels = {INSTALLMENT:'分期付款',BONUS:'表现奖金',SELL_ON:'转售分成',BUYBACK:'回购权',FIRST_REFUSAL:'优先购买权',BUYOUT:'租借买断'};
   if (target.type === 'BONUS') facts(card, [['触发条件', {APPEARANCES:'出场',GOALS:'进球',ASSISTS:'助攻',HONOUR:'荣誉'}[target.conditionType]]]);
   if(snap.action==='buyout'){const contract=snap.contract||{};facts(card,[['沿用合同年薪',money(contract.annualSalary)],['沿用合同年限',contract.years==null?'未提供':contract.years+' 年']]);}
-  if (snap.action !== 'settle') facts(card, [['操作', actionLabels[snap.action]], ['条款或待办', typeLabels[target.type]], ['分期期数', target.sequenceNumber ? `第 ${target.sequenceNumber} 期` : null], ['条款比例', target.percentage != null ? `${target.percentage}%` : null], ['触发次数', target.threshold], ['买断费用', target.buyoutAmount != null ? money(target.buyoutAmount) : null]]);
+  if (snap.action !== 'settle') facts(card, [['操作', actionLabels[snap.action]], ['条款或待办', typeLabels[target.type]], ['分期期数', target.sequenceNumber ? `第 ${target.sequenceNumber} 期` : null], ['条款比例', target.percentage != null ? `${target.percentage}%` : null], ['触发次数', target.threshold], ['买断费用', snap.action === 'buyout' && target.buyoutAmount != null ? money(target.buyoutAmount) : null]]);
   facts(card, [['球员', target.playerName || (snap.player && snap.player.displayName)], ['转出球队', target.fromClubName], ['转入球队', target.toClubName], ['交易类型', target.type === 'LOAN' ? '租借' : target.type === 'PERMANENT' ? (terms.exchangeAssets || []).length ? '球员交换' : '永久转会' : (typeLabels[target.type] || actionLabels[snap.action])], ['固定费用', target.fee != null ? money(target.fee) : null], ['现金方向', snap.cashDirection === 'PAY' ? '我方支付' : snap.cashDirection === 'RECEIVE' ? '我方收取' : null], ['本次付款', snap.action !== 'settle' ? money(snap.payment) : null], ['首付款', terms.upfrontAmount != null ? money(terms.upfrontAmount) : null], ['后续分期', preview.futureInstallments != null ? money(preview.futureInstallments) : null], ['球员年薪', terms.annualSalary != null ? money(terms.annualSalary) : null], ['合同年限', terms.contractYears], ['签字费', terms.signingFee != null ? money(terms.signingFee) : null], ['经纪费', terms.agentFee != null ? money(terms.agentFee) : null], ['工资分担', terms.borrowerSalarySharePercent != null ? `${terms.borrowerSalarySharePercent}%（租入方）` : null], ['租借截止', target.loanEndAt], ['确认有效期', new Date(a.expiresAt).toLocaleString()]]);
   const exchangeAssets = terms.exchangeAssets || [], exchangePlayers = snap.exchangePlayers || [];
   const exchangeNamesMissing = exchangeAssets.some(asset => !exchangePlayers.some(p => p.id === asset.playerId && p.name));
@@ -321,7 +322,7 @@
   }
   if (scroll) messages.scrollTop = messages.scrollHeight;
  }
- function clearTasks(){followup.revision++;followup.data=followup.detail=null;followup.loading=false;followup.filters={targetKind:'ALL',status:'ALL',playerId:''};followup.page=1;followup.pending=null;followup.preparing=false;followup.drafts.clear();taskPane.replaceChildren();taskPane.hidden=true;}
+ function clearTasks(){followup.revision++;followup.data=followup.detail=null;followup.loading=false;followup.filters={targetKind:'ALL',status:'ALL',dueStatus:'ALL',playerId:''};followup.page=1;followup.pending=null;followup.preparing=false;followup.drafts.clear();taskPane.replaceChildren();taskPane.hidden=true;}
  async function switchTasks(enabled){if(followup.pending){throw new Error('请先恢复连接并核对正在创建的事项任务。');}await pauseOld();followup.view=enabled;settingsPane.hidden=true;scope.hidden=false;render();if(enabled)await loadTasks();}
  function taskQuery(extra={}){const params=new URLSearchParams({lineupId:state.selected,...followup.filters,...extra});if(!params.get('playerId'))params.delete('playerId');return params.toString();}
  async function loadTasks(){
@@ -341,6 +342,14 @@
   catch(error){if(epoch===state.identityEpoch){if(error.status>=400&&error.status<500){followup.pending=null;followup.detail=null;state.needsSync=false;}else state.needsSync=true;}throw error;}
   finally{if(epoch===state.identityEpoch){followup.preparing=false;render();}}
  }
+ function projectTime(value){if(value===undefined||value===null||String(value).trim()==='')return '待核对';const date=new Date(value);return Number.isFinite(date.getTime())?date.toISOString().replace('T',' ').replace('.000Z',' UTC'):'待核对';}
+ function returnEffectText(parent,effect){parent.append(el('p',effect.summary||'归还不付款、不退还已付租借费；既有付款义务保留。'));const contract=effect.parentContract;if(effect.restoreMode==='RESTORE_PARENT_CONTRACT'&&contract)parent.append(el('p',`恢复出借前合同：完整年薪 ${money(contract.annualSalary)}，期限 ${contract.years==null?'待核对':contract.years+' 年'}。`));}
+ function renderTaskAction(detail,row,action){
+  const form=el('form');form.append(el('h4',action.operation==='RETURN'?'归还租借':action.operation==='BUYOUT'?'租借买断':actionLabels[action.action]||'准备确认'));
+  if(action.operation==='RETURN'){returnEffectText(form,action.returnEffect||{});const submit=el('button','准备归还确认','primary');submit.type='submit';submit.disabled=followup.preparing||state.needsSync;form.append(submit);form.addEventListener('submit',event=>{event.preventDefault();attempt(()=>prepareTask(false,action,'0'));});detail.append(form);return;}
+  const label=el('label','本次现金预算上限（GBP）'),budget=el('input');budget.type='text';budget.inputMode='decimal';budget.setAttribute('aria-label','本次现金预算上限（GBP）');const draftKey=row.kind+':'+row.id+':'+action.action;budget.value=followup.drafts.has(draftKey)?followup.drafts.get(draftKey):action.paymentGBP;budget.addEventListener('input',()=>followup.drafts.set(draftKey,budget.value));label.append(budget);form.append(el('p',`本次实际支付：${money(action.paymentGBP)}`));
+  if(action.operation==='BUYOUT')form.append(el('p',`沿用已约定合同：完整年薪 ${money(action.retainedAnnualSalary)}，${action.retainedContractYears} 年。`));if(action.operation==='EXERCISE_CLAUSE')form.append(el('p','此入口仅申请权利，不付款、不改变归属；后续交易另行谈判和确认。'));const submit=el('button','以该预算准备确认','primary');submit.type='submit';submit.disabled=followup.preparing||state.needsSync;form.append(label,submit);form.addEventListener('submit',event=>{event.preventDefault();attempt(()=>prepareTask(false,action,budget.value.trim()));});detail.append(form);
+ }
  function renderTasks(){
   const visible=followup.view&&settingsPane.hidden;taskPane.hidden=!visible;historyRow.hidden=followup.view;messages.hidden=composer.hidden=visible||!settingsPane.hidden;chatTab.disabled=taskTab.disabled=!!followup.pending;
   saveSelect.disabled=historySelect.disabled=!!followup.pending||!!state.localCommands||!!state.switchToken;if(!visible)return;taskPane.replaceChildren();
@@ -348,16 +357,18 @@
   if(followup.pending){taskPane.append(el('p','事项请求正在核对，原目标和预算已保留。'),button('恢复事项请求',()=>prepareTask(true)));return;}
   const filters=el('div',null,'agent-task-filters');
   const select=(label,key,options)=>{const wrap=el('label',label),control=el('select');control.setAttribute('aria-label',label);for(const [value,name] of options)control.add(new Option(name,value));control.value=followup.filters[key];control.disabled=followup.loading||!state.selected;control.addEventListener('change',()=>attempt(async()=>{followup.filters[key]=control.value;followup.page=1;await loadTasks();}));wrap.append(control);filters.append(wrap);};
-  select('事项类型','targetKind',[['ALL','全部类型'],['OBLIGATION','付款义务'],['CLAUSE','附加条款'],['LOAN','租借买断']]);
+  select('事项类型','targetKind',[['ALL','全部类型'],['OBLIGATION','付款义务'],['CLAUSE','附加条款'],['LOAN','租借管理']]);
   select('事项状态','status',[['ALL','全部状态'],['PENDING','待支付'],['ACTIVE','进行中'],['SETTLED','已结算'],['BOUGHT_OUT','已买断'],['RETURNED','已归还'],['LAPSED','已失效'],['EXERCISE_REQUESTED','已申请购买权'],['EXERCISED','购买权已实现']]);
+  select('到期筛选','dueStatus',[['ALL','全部到期状态'],['DUE','已到期（模拟时间）'],['UPCOMING','未到期'],['UNKNOWN','日期待核对'],['CLOSED','已处理'],['NOT_APPLICABLE','不按日期到期']]);
   const players=(followup.data&&followup.data.players||[]).map(p=>[p.id,p.name]);if(followup.filters.playerId&&!players.some(p=>p[0]===followup.filters.playerId))players.push([followup.filters.playerId,'当前筛选球员']);select('事项球员','playerId',[['','全部球员'],...players]);taskPane.append(filters,button('刷新事项',loadTasks));
   if(followup.loading){taskPane.append(el('p','正在读取当前事项…'));return;}const data=followup.data;if(!data){taskPane.append(el('p',state.selected?'点击刷新读取事项。':'请先选择阵容存档。'));return;}
+  taskPane.append(el('p','存档模拟时间：'+projectTime(data.simulationClock)+'。到期不会自动归还或付款。','agent-hint'));
   taskPane.append(el('p',`筛选结果 ${data.total} 项 · 第 ${data.page}/${data.totalPages} 页`),el('p',`当前球队全部未付义务：${money(data.pendingAmountGBP)}（${data.pendingObligations} 笔）。租借、条款与义务可能关联同一付款。`,'agent-hint'));
   if(!data.items.length)taskPane.append(el('p','没有符合当前筛选的事项。'));
-  for(const row of data.items){const card=el('article',null,'agent-task-card');card.append(el('h3',row.playerName),el('p',`${({OBLIGATION:'付款义务',CLAUSE:'附加条款',LOAN:'租借买断'})[row.kind]} · ${row.type}${row.type==='INSTALLMENT'?' · 第 '+row.sequenceNumber+' 期':''} · ${row.statusLabel}`),el('p','记录金额：'+money(row.amount)),el('p',row.nextStep,'agent-hint'),button('查看详情',()=>taskDetail(row)));taskPane.append(card);}
+  for(const row of data.items){const card=el('article',null,'agent-task-card');card.append(el('h3',row.playerName),el('p',`${({OBLIGATION:'付款义务',CLAUSE:'附加条款',LOAN:'租借管理'})[row.kind]} · ${row.type}${row.type==='INSTALLMENT'?' · 第 '+row.sequenceNumber+' 期':''} · ${row.statusLabel}`),el('p','记录金额：'+money(row.amount)),el('p',`${row.dueStatusLabel||'日期待核对'}${row.dueAt?' · '+projectTime(row.dueAt):''}`,'agent-hint'),el('p',row.nextStep,'agent-hint'),button('查看详情',()=>taskDetail(row)));taskPane.append(card);}
   const nav=el('div',null,'agent-controls'),prev=button('上一页',async()=>{followup.page--;await loadTasks();}),next=button('下一页',async()=>{followup.page++;await loadTasks();});prev.disabled=data.page<=1;next.disabled=data.page>=data.totalPages;nav.append(prev,next);taskPane.append(nav);
   if(followup.detail){const row=followup.detail,detail=el('section',null,'agent-task-detail');detail.setAttribute('aria-label','事项详情');detail.append(el('h3','事项详情 · '+row.playerName),el('p',row.explanation,'agent-task-explanation'));
-   for(const action of row.nextActions||[]){const form=el('form'),label=el('label','本次现金预算上限（GBP）'),budget=el('input');budget.type='text';budget.inputMode='decimal';budget.setAttribute('aria-label','本次现金预算上限（GBP）');const draftKey=row.kind+':'+row.id+':'+action.action;budget.value=followup.drafts.has(draftKey)?followup.drafts.get(draftKey):action.paymentGBP;budget.addEventListener('input',()=>followup.drafts.set(draftKey,budget.value));label.append(budget);form.append(el('p',`本次实际支付：${money(action.paymentGBP)}`));if(action.operation==='BUYOUT')form.append(el('p',`沿用已约定合同：完整年薪 ${money(action.retainedAnnualSalary)}，${action.retainedContractYears} 年。`));if(action.operation==='EXERCISE_CLAUSE')form.append(el('p','此入口仅申请权利，不付款、不改变归属；后续交易另行谈判和确认。'));const submit=el('button','以该预算准备确认','primary');submit.type='submit';submit.disabled=followup.preparing||state.needsSync;form.append(label,submit);form.addEventListener('submit',event=>{event.preventDefault();attempt(()=>prepareTask(false,action,budget.value.trim()));});detail.append(form);}
+   for(const action of row.nextActions||[])renderTaskAction(detail,row,action);
    detail.append(button('关闭详情',()=>{followup.revision++;followup.detail=null;render();}));taskPane.append(detail);
   }
  }
