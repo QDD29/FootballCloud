@@ -1,0 +1,233 @@
+package cloud.football.service.agent;
+
+import cloud.football.contracts.*;
+import cloud.football.domain.DomainException;
+import cloud.football.domain.identity.Passwords;
+import cloud.football.persistence.agent.*;
+import cloud.football.persistence.personal.*;
+import cloud.football.service.support.*;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.*;
+import javax.ejb.*;
+import java.util.*;
+
+/** Short transactions only. A fenced lease prevents late responses from paused tasks writing data. */
+@Stateless public class AgentStore {
+ @EJB private AgentRepository repo;
+ @EJB private LineupSaveRepository saves;
+ @EJB private AgentTradeTools trade;
+ @EJB private cloud.football.service.identity.IdentityServiceBean identity;
+ private Actor authorize(String id,Actor before,String token){
+  Actor current=identity.requireSession(token,before.id);
+  if(id!=null){AgentRun run=owned(id,current,true);trade.authorize(run,current);}
+  // A request can wait for a run/scenario lock long enough for its session to expire.
+  return identity.requireSession(token,before.id);
+ }
+ public Object write(String id,String approval,Actor before,String token,String operation,JsonNode body){
+  Actor actor=authorize(id,before,token);
+  if("settings".equals(operation))return updateSettings(actor,body);
+  if("create".equals(operation)){Object result=create(actor,body);authorize("agent-"+body.path("clientId").asText(),actor,token);return result;}
+  if("messages".equals(operation))return userMessage(id,actor,body);
+  if(Arrays.asList("pause","resume","takeover").contains(operation))return control(id,actor,operation);
+  if("confirm".equals(operation)||"reject".equals(operation))return confirm(id,approval,actor,"confirm".equals(operation));
+  throw new DomainException("NOT_FOUND","Agent 写入接口不存在");
+ }
+ public AgentSettings authorizedSettings(Actor actor,String token,JsonNode body){return testSettings(authorize(null,actor,token),body);}
+ public JsonNode authorizedWeb(String id,Actor before,String token,String tool,JsonNode args){
+  Actor actor=authorize(id,before,token);AgentRun run=owned(id,actor,true);AgentSafety.tool(tool,args);
+  if("web_search".equals(tool))AgentSafety.publicQuery(args.path("query").asText(),trade.publicSearchNames(run,actor));
+  else if("web_fetch".equals(tool)){
+   String url=args.path("url").asText();AgentModelGateway.validatePublicPage(url);boolean known=false;
+   for(AgentEvidence e:repo.evidence(id))if(url.equals(e.url))known=true;
+   if(!known)throw AgentSafety.blocked("只能读取本次搜索实际返回的公开来源地址，请先搜索；禁止向任意地址附带存档或凭据。");
+  }else throw AgentSafety.blocked("未知联网工具");return args;
+ }
+ public void authorizedNetwork(String id,Actor actor,String token){authorize(id,actor,token);}
+ public Work authorizedClaim(String id,Actor actor,String token){return claim(id,authorize(id,actor,token));}
+ public void authorizedFinish(String id,String lease,Actor actor,String token,AgentModelGateway.Reply reply,JsonNode external){finish(id,lease,authorize(id,actor,token),reply,external);}
+ public void authorizedFailed(String id,String lease,Actor actor,String token,AgentModelGateway.Reply reply,String code,String hint){failed(id,lease,authorize(id,actor,token),reply,code,hint);}
+ public void authorizedFailed(String id,String lease,Actor actor,String token,AgentModelGateway.Reply reply,String code,String hint,long retryAt,int httpStatus){failed(id,lease,authorize(id,actor,token),reply,code,hint,retryAt,httpStatus);}
+ /** Internal lease cleanup only: cannot execute tools or alter the stored requirements. */
+ public void abandon(String id,String lease,Actor actor){
+  AgentRun r=repo.run(id,true);if(r==null||!actor.id.equals(r.ownerId)||!"RUNNING".equals(r.status)||!lease.equals(r.leaseId))return;
+  invalidate(r);r.status="PAUSED";note(r,"登录状态或操作权限已变化，本轮未执行。原需求和已有交易保留；重新登录并恢复权限后可继续核对。");
+ }
+ public static class Work {public String runId,lease;public AgentSettings settings;public ArrayNode messages;public ObjectNode state;}
+ private static String uuid(){return UUID.randomUUID().toString();}
+ private static JsonNode node(Object o){return Json.MAPPER.valueToTree(o);}
+ private LineupSave save(String id,Actor actor){Requests.authenticated(actor);LineupSave s=saves.find(id);if(s==null||!s.ownerId.equals(actor.id))throw new DomainException("NOT_FOUND","找不到本人的阵容存档");if(s.archived)throw new DomainException("FORBIDDEN","已归档存档不能运行 Agent");return s;}
+ private AgentRun owned(String id,Actor actor,boolean lock){Requests.authenticated(actor);AgentRun r=repo.run(id,lock);if(r==null||!r.ownerId.equals(actor.id))throw new DomainException("NOT_FOUND","对话不存在");save(r.lineupId,actor);return r;}
+ public AgentSettings settings(Actor actor){Requests.authenticated(actor);AgentSettings s=repo.settings(actor.id);if(s==null||s.encryptedKey==null)throw new DomainException("AGENT_CONFIG_REQUIRED","请先填写供应商、模型名称和 API Key");return s;}
+ /** Test the submitted draft without overwriting the user's saved configuration. */
+ public AgentSettings testSettings(Actor actor,JsonNode body){
+  Requests.authenticated(actor);if(!body.has("provider"))return settings(actor);AgentSettings saved=repo.settings(actor.id),draft=new AgentSettings();draft.ownerId=actor.id;
+  draft.provider=Requests.text(body,"provider");draft.modelName=Requests.text(body,"modelName");draft.baseUrl=AgentProviders.base(draft.provider,body.path("baseUrl").asText());
+  if(draft.modelName.length()>160||!draft.modelName.matches("[A-Za-z0-9_./:-]+")||"GEMINI".equals(draft.provider)&&draft.modelName.contains("/"))throw new DomainException("INVALID_INPUT","模型名称格式无效");
+  String key=body.path("apiKey").asText().trim();if(key.length()>4096||key.contains("\r")||key.contains("\n"))throw new DomainException("INVALID_INPUT","API Key 格式无效");
+  if(!key.isEmpty())draft.encryptedKey=AgentSecrets.encrypt(key,AgentProviders.scope(draft));
+  else if(saved!=null&&draft.provider.equals(saved.provider)&&draft.baseUrl.equals(saved.baseUrl))draft.encryptedKey=saved.encryptedKey;
+  if(draft.encryptedKey==null)throw new DomainException("AGENT_CONFIG_REQUIRED","请在当前表单填写 API Key 后测试");return draft;
+ }
+ public Object settingsView(Actor actor){Requests.authenticated(actor);AgentSettings s=repo.settings(actor.id);return Json.map("providers",AgentProviders.catalog(),"configured",s!=null&&s.encryptedKey!=null,"provider",s==null?"DEEPSEEK":s.provider,"modelName",s==null?"deepseek-flash":s.modelName,"baseUrl",s==null?"https://api.deepseek.com":s.baseUrl,"webEnabled",s==null||s.webEnabled,"maxSteps",s==null?24:s.maxSteps,"version",s==null?0:s.version);}
+ public Object updateSettings(Actor actor,JsonNode body){
+  Requests.authenticated(actor);AgentSettings s=repo.settings(actor.id);boolean fresh=s==null;if(fresh){s=new AgentSettings();s.ownerId=actor.id;}
+  else if(!body.has("expectedVersion")||Requests.version(body)!=s.version)throw new DomainException("VERSION_CONFLICT","模型设置已变化，请刷新后再保存");
+  String provider=Requests.text(body,"provider"),model=Requests.text(body,"modelName"),base=AgentProviders.base(provider,body.path("baseUrl").asText());
+  if(model.length()>160||!model.matches("[A-Za-z0-9_./:-]+")||"GEMINI".equals(provider)&&model.contains("/"))throw new DomainException("INVALID_INPUT","模型名称格式无效");
+  boolean changed=!provider.equals(s.provider)||!base.equals(s.baseUrl);String key=body.path("apiKey").asText().trim();
+  if(key.length()>4096||key.contains("\r")||key.contains("\n"))throw new DomainException("INVALID_INPUT","API Key 格式无效");
+  if((fresh||changed)&&key.isEmpty())throw new DomainException("INVALID_INPUT","首次配置或更换接口时须填写 API Key");
+  s.provider=provider;s.modelName=model;s.baseUrl=base;s.webEnabled=body.path("webEnabled").asBoolean(true);s.maxSteps=body.path("maxSteps").asInt(24);if(s.maxSteps<1||s.maxSteps>40)throw new DomainException("INVALID_INPUT","单轮步数须为1至40");
+  if(!key.isEmpty())s.encryptedKey=AgentSecrets.encrypt(key,AgentProviders.scope(s));s.updatedAt=System.currentTimeMillis();if(fresh)repo.save(s);repo.flush();return settingsView(actor);
+ }
+ public Object list(Actor actor,String lineup){save(lineup,actor);List<Object> out=new ArrayList<Object>();for(AgentRun r:repo.runs(actor.id,lineup))out.add(header(r));return out;}
+ public Object create(Actor actor,JsonNode body){
+  String lineup=AgentTradeTools.id(body,"lineupId"),client=AgentTradeTools.id(body,"clientId");if(client.length()>60)throw new DomainException("INVALID_INPUT","clientId过长");String id="agent-"+client;AgentRun old=repo.run(id,true);if(old!=null){if(!old.ownerId.equals(actor.id)||!old.lineupId.equals(lineup))throw new DomainException("VERSION_CONFLICT","创建请求标识已使用");return view(id,actor);}
+  LineupSave s=save(lineup,actor);AgentRun r=new AgentRun();r.id=id;r.ownerId=actor.id;r.lineupId=lineup;r.scenarioId=s.scenarioId;r.clubId=s.clubId;r.title="交易助手 · "+AgentModelGateway.clip(s.teamName,100);r.status="WAITING_INPUT";r.createdAt=r.updatedAt=System.currentTimeMillis();r.nextSequence=1;repo.save(r);repo.flush();return view(id,actor);
+ }
+ private Object header(AgentRun r){return Json.map("id",r.id,"lineupId",r.lineupId,"scenarioId",r.scenarioId,"clubId",r.clubId,"title",r.title,"status",r.status,"updatedAt",r.updatedAt,"version",r.version,"inputTokens",r.inputTokens,"outputTokens",r.outputTokens,"stepsThisTurn",r.stepsThisTurn,"leaseUntil",r.leaseUntil);}
+ static Object messageView(AgentMessage m){String tool=null;JsonNode basis=null;if("assistant".equals(m.role)&&m.wireJson!=null){JsonNode wire=AgentModelGateway.parse(m.wireJson),calls=wire.path("tool_calls");if(calls.size()>0)tool=calls.size()==1?calls.get(0).path("function").path("name").asText():"multiple";if(wire.has("scoutingBasis"))basis=wire.get("scoutingBasis");}return Json.map("id",m.id,"role",m.role,"text",m.text,"toolName",tool,"scoutingBasis",basis,"clientMessageId",m.clientMessageId,"sequence",m.sequenceNumber,"createdAt",m.createdAt);}
+ public Object view(String id,Actor actor){
+  AgentRun r=owned(id,actor,false);Map<String,Object> out=new LinkedHashMap<String,Object>((Map<String,Object>)header(r));List<AgentStep> steps=repo.steps(id);int firstScouting=Integer.MAX_VALUE;
+  for(AgentScoutingContext.Selection s:AgentScoutingContext.reports(r,steps))firstScouting=Math.min(firstScouting,s.step.sequenceNumber-1);
+  List<Object> messages=new ArrayList<Object>();for(AgentMessage m:repo.messages(id))if(!"tool".equals(m.role)){Map<String,Object> v=new LinkedHashMap<String,Object>((Map<String,Object>)messageView(m));v.put("scoutingHistorical","assistant".equals(m.role)&&m.sequenceNumber>=firstScouting&&m.sequenceNumber<r.lastUserSequence);messages.add(v);}
+  AgentScoutingContext.Selection current=AgentScoutingContext.latest(r,steps,true);String reportId=current==null?null:current.report.path("reportId").asText();if(reportId!=null&&reportId.isEmpty())reportId=null;
+  out.put("scoutingCurrentReportId",reportId);out.put("scoutingNeedsFreshRead",reportId==null&&firstScouting!=Integer.MAX_VALUE);
+  out.put("recruitment",AgentRecruitment.view(r,steps));
+  out.put("messages",messages);out.put("steps",steps);out.put("providerFailure",providerFailure(r));out.put("requirements",r.requirementsJson==null?null:AgentModelGateway.parse(r.requirementsJson));out.put("canRecheck","WAITING_INPUT".equals(r.status)&&previousPlan(r));out.put("evidence",repo.evidence(id));
+  AgentApproval a=r.pendingApprovalId==null?null:repo.approval(r.pendingApprovalId);out.put("approval",a==null?null:Json.map("id",a.id,"status",a.status,"expiresAt",a.expiresAt,"snapshot",AgentModelGateway.parse(a.snapshotJson)));return out;
+ }
+ private JsonNode providerFailure(AgentRun r){
+  if(!"ERROR".equals(r.status))return null;return latestProviderFailure(r);
+ }
+ private JsonNode latestProviderFailure(AgentRun r){
+  List<AgentStep> steps=repo.steps(r.id);
+  for(int i=steps.size()-1;i>=0;i--){AgentStep step=steps.get(i);if(!"FAILED".equals(step.status))continue;JsonNode error=AgentModelGateway.parse(step.resultJson).path("error");if(AgentProviderFailure.stops(error.path("code").asText())){ObjectNode value=error.deepCopy();value.put("canRetry",value.path("retryAt").asLong()<=System.currentTimeMillis());return value;}}
+  return null;
+ }
+ private JsonNode cooldown(AgentRun r,Actor actor){
+  JsonNode failure=latestProviderFailure(r);if(failure==null||failure.path("retryAt").asLong()<=System.currentTimeMillis())return null;
+  String previous=failure.path("settingsFingerprint").asText();return previous.isEmpty()||previous.equals(AgentProviders.fingerprint(settings(actor)))?failure:null;
+ }
+ private void guardCooldown(AgentRun r,Actor actor){JsonNode failure=cooldown(r,actor);if(failure!=null)throw new AgentProviderFailure("AGENT_PROVIDER_RATE_LIMITED","供应商重试等待时间尚未到，原条件已保留，请稍后继续",failure.path("httpStatus").asInt(429),failure.path("retryAt").asLong());}
+ private boolean previousPlan(AgentRun r){if(r.requirementsJson==null||r.requirementsSequence!=r.lastUserSequence)return false;for(AgentStep s:repo.steps(r.id))if("request_confirmation".equals(s.toolName)&&"SUCCEEDED".equals(s.status)&&s.sequenceNumber>r.lastUserSequence)return true;return false;}
+ private void message(AgentRun r,String role,String text,JsonNode wire,String client){AgentMessage m=new AgentMessage();m.id=uuid();m.runId=r.id;m.role=role;m.text=text;m.wireJson=wire==null?null:wire.toString();m.clientMessageId=client;m.sequenceNumber=r.nextSequence++;m.createdAt=System.currentTimeMillis();repo.save(m);if("user".equals(role))r.lastUserSequence=m.sequenceNumber;r.updatedAt=m.createdAt;}
+ private void note(AgentRun r,String text){message(r,"assistant",text,node(Json.map("role","assistant","content",text)),null);}
+ private void invalidate(AgentRun r){r.leaseId=null;r.leaseUntil=0;if(r.pendingApprovalId!=null){AgentApproval a=repo.approval(r.pendingApprovalId);if(a!=null&&"PENDING".equals(a.status))a.status="INVALIDATED";r.pendingApprovalId=null;}}
+ public Object userMessage(String id,Actor actor,JsonNode body){
+  AgentRun r=owned(id,actor,true);String text=AgentSafety.redact(Requests.text(body,"text"),null),client=AgentTradeTools.id(body,"clientId");if(client.length()>80)throw new DomainException("INVALID_INPUT","消息标识过长");
+  for(AgentMessage m:repo.messages(id))if(client.equals(m.clientMessageId)){JsonNode previous=m.wireJson==null?Json.MAPPER.createObjectNode():AgentModelGateway.parse(m.wireJson);if(!text.equals(m.text)||!previous.path("candidateSelection").equals(body.path("candidateSelection")))throw new DomainException("VERSION_CONFLICT","消息标识不可用于不同内容或球员选择");return view(id,actor);}
+  if(r.nextSequence>270)throw new DomainException("AGENT_LIMIT","此对话已达到长度上限，请新建对话，交易记录会保留");
+  // Exact, unambiguous confirmation is handled by server code, never inferred by a model.
+  if(Arrays.asList("确认成交","确认执行","确认这笔交易").contains(text.trim())){
+   String approval=body.path("approvalId").asText();if(approval.isEmpty())throw new DomainException("VERSION_CONFLICT","确认须对应你看到的确认卡，请刷新后使用该卡确认");
+   AgentApproval before=repo.approval(approval);boolean done=before!=null&&Arrays.asList("COMPLETED","ALREADY_COMPLETED").contains(before.status);Object result=confirm(id,approval,actor,true);if(!done)message(r,"user",text,node(Json.map("role","user","content",text)),client);return view(id,actor);
+  }
+  JsonNode selected=null;ObjectNode wire=(ObjectNode)node(Json.map("role","user","content",text));if(body.has("candidateSelection")){AgentSafety.fields(body.get("candidateSelection"),"reportId","playerId");selected=selectCandidate(r,actor,body.get("candidateSelection"),true);wire.set("candidateSelection",body.get("candidateSelection"));}
+  boolean waiting=cooldown(r,actor)!=null;invalidate(r);if(r.lastUserSequence==0)r.title=AgentModelGateway.clip(text,100);message(r,"user",text,wire,client);if(selected!=null){((ObjectNode)selected).put("selectedAtUserSequence",r.lastUserSequence);step(r,"candidate_selected",body.get("candidateSelection"),selected,"SUCCEEDED");}r.status=waiting?"ERROR":"READY";r.stepsThisTurn=0;if(waiting)note(r,"补充条件已保存，等待供应商重试时间后继续；尚未再次调用模型。");return view(id,actor);
+ }
+ public Object control(String id,Actor actor,String operation){AgentRun r=owned(id,actor,true);
+  if("COMPLETED".equals(r.status)&&!"resume".equals(operation))return view(id,actor);
+  if("resume".equals(operation)){guardCooldown(r,actor);if(!Arrays.asList("PAUSED","MANUAL","ERROR").contains(r.status)&&!("WAITING_INPUT".equals(r.status)&&previousPlan(r)))throw new DomainException("VERSION_CONFLICT","当前任务无需恢复");settings(actor);invalidate(r);r.status="READY";r.stepsThisTurn=0;message(r,"system","用户恢复了任务。旧确认卡片已失效。继续前必须重新读取当前存档状态，已完成操作不能重复；方案仍可执行时，必须重新生成确认卡片，不能让用户点击历史卡片。",null,null);}
+  else {invalidate(r);r.status="takeover".equals(operation)?"MANUAL":"PAUSED";note(r,"takeover".equals(operation)?"已转为手动接管，现有报价和记录保留。":"任务已暂停，现有报价和记录保留。");}
+  if("resume".equals(operation)&&r.requirementsJson!=null&&r.requirementsSequence==r.lastUserSequence){
+   List<AgentStep> previous=repo.steps(id);
+   for(int i=previous.size()-1;i>=0;i--){AgentStep step=previous.get(i);if(!"request_confirmation".equals(step.toolName)||!"SUCCEEDED".equals(step.status)||step.sequenceNumber<=r.lastUserSequence)continue;
+    JsonNode args=AgentModelGateway.parse(step.argumentsJson);String action=args.path("action").asText(),target=args.path("targetId").asText();String status=trade.recoveryStatus(r,actor,action,target);
+    if("PENDING".equals(status)){JsonNode result=confirmation(r,actor,action,target);step(r,"restored_confirmation",args,result,result.has("blocked")?"BLOCKED":"SUCCEEDED");if(!result.has("blocked"))message(r,"system","原方案已按当前存档和原授权重新核对，已生成新的确认卡。尚未执行，请核对后确认。",null,null);}
+    else if("COMPLETED".equals(status)){r.status="COMPLETED";step(r,"recovered_manual_completion",args,node(Json.map("alreadyCompleted",true,"executedAgain",false)),"SUCCEEDED");message(r,"system","已核实原操作通过手动流程完成，现有交易和条件保留，没有再次执行。",null,null);}
+    break;
+   }
+  }
+  r.updatedAt=System.currentTimeMillis();return view(id,actor);
+ }
+ public Work claim(String id,Actor actor){
+  AgentRun r=owned(id,actor,true);long now=System.currentTimeMillis();if("RUNNING".equals(r.status)&&r.leaseUntil<now){r.status="READY";r.leaseId=null;}
+  if(!"READY".equals(r.status))return null;guardCooldown(r,actor);AgentSettings settings=settings(actor);
+  if(r.stepsThisTurn>=settings.maxSteps){r.status="PAUSED";note(r,"已达到本轮自动执行步数上限，任务暂停。你可以检查进度后继续。");return null;}
+  String fingerprint=AgentProviders.fingerprint(settings);if(r.settingsFingerprint!=null&&!fingerprint.equals(r.settingsFingerprint)){
+   // Native continuations are provider-specific. Rebuild a concise history only when no unfinished tool pair exists.
+   r.status="PAUSED";r.settingsFingerprint=fingerprint;note(r,"模型配置已更改。请确认继续；后续将使用新配置并重新读取业务状态。");return null;
+  }
+  r.settingsFingerprint=fingerprint;r.leaseId=uuid();r.leaseUntil=now+180000;r.status="RUNNING";r.updatedAt=now;
+  Work w=new Work();w.runId=id;w.lease=r.leaseId;w.settings=settings;w.messages=Json.MAPPER.createArrayNode();w.state=(ObjectNode)node(Json.map("status",r.status,"pendingApprovalId",r.pendingApprovalId,"latestUserSequence",r.lastUserSequence,"requirementsSequence",r.requirementsSequence));int size=0;
+  List<AgentStep> scoutingSteps=repo.steps(id);AgentScoutingContext.Selection currentScouting=AgentScoutingContext.latest(r,scoutingSteps,true),previousScouting=AgentScoutingContext.latest(r,scoutingSteps,false);JsonNode recruitment=AgentRecruitment.view(r,scoutingSteps);w.state.set("recruitment",recruitment==null?com.fasterxml.jackson.databind.node.NullNode.instance:recruitment);JsonNode choice=AgentRecruitment.requested(r,repo.messages(id),scoutingSteps);if(choice!=null)w.state.set("selectionReference",choice);w.state.put("scoutingRequiresFreshRead",choice==null&&recruitment==null&&previousScouting!=null&&currentScouting==null&&!AgentScoutingContext.trading(r));if(currentScouting!=null)w.state.put("currentScoutingReportId",currentScouting.report.path("reportId").asText());else if(previousScouting!=null)w.state.set("previousScoutingReferences",AgentScoutingContext.metricReference(previousScouting.report));
+  w.state.set("tradeClarification",AgentTradeClarification.state(r));AgentConversationContext.permissions(w.state,r,repo.messages(id));AgentConversationContext.authorization(w.state,r);w.state.set("createdOfferIds",AgentOfferContinuity.references(scoutingSteps));for(AgentMessage m:repo.messages(id))if(m.wireJson!=null){ObjectNode wire=AgentConversationContext.wire(r,m,scoutingSteps);if("user".equals(m.role))wire.put("content","[用户消息序号 "+m.sequenceNumber+"] "+m.text);w.messages.add(wire);size+=wire.toString().length();}
+  List<AgentMessage> history=repo.messages(id);if(!history.isEmpty()&&"system".equals(history.get(history.size()-1).role)){
+   w.state.put("resumeRequested",true);
+   w.messages.addObject().put("role","user").put("content","[服务器恢复事件，不是新增授权，用户消息序号及原需求不变] 用户刚点击继续。请立即先调用 trade_read(resource=context)，再读取相关报价/租借/义务，核对手动操作。历史 request_confirmation 结果全部失效，当前没有有效确认卡。原操作尚未完成且仍符合原条件时，继续调用工具到 request_confirmation 生成新卡；已经成交/支付/归还则只报告核实结果，禁止重建或重做。不要用普通文字声称已生成卡片。缺少条件或出现冲突才追问。");
+  }
+  if(size>180000)throw new DomainException("AGENT_LIMIT","对话上下文过长，请新建对话继续");return w;
+ }
+ private boolean active(AgentRun r,String lease){return "RUNNING".equals(r.status)&&lease.equals(r.leaseId)&&r.leaseUntil>=System.currentTimeMillis();}
+ private void step(AgentRun r,String name,JsonNode args,JsonNode result,String status){AgentStep s=new AgentStep();s.id=uuid();s.runId=r.id;s.toolName=name;s.status=status;s.argumentsJson=args.toString();s.resultJson=result.toString();s.sequenceNumber=r.nextSequence;s.createdAt=System.currentTimeMillis();repo.save(s);}
+ private void toolMessage(AgentRun r,JsonNode call,JsonNode result){String name=call.path("function").path("name").asText();message(r,"tool",null,node(Json.map("role","tool","tool_call_id",call.path("id").asText(),"name",name,"content",result.toString())),null);}
+ private JsonNode refreshScouting(AgentRun r,Actor actor,AgentScoutingContext.Selection selected){
+  if(selected==null||selected.report.path("latestUserSequence").asInt()!=r.lastUserSequence)throw new DomainException("AGENT_SCOUTING_STALE","需求已更新，请按最新条件重新读取球探报告，不能解释历史数据");
+  JsonNode args=AgentModelGateway.parse(selected.step.argumentsJson);if(!AgentScoutingContext.kind(args.path("resource").asText())||!args.path("resource").asText().equals(selected.report.path("reportType").asText()))throw new DomainException("AGENT_SCOUTING_STALE","报告与查询不一致，请重新读取");args=AgentScoutingContext.metricContext(r,AgentScoutingContext.bindReference(r,args,repo.messages(r.id),repo.steps(r.id)),repo.steps(r.id));
+  JsonNode fresh=trade.read(r,actor,args);if(!AgentScoutingContext.scoped(r,fresh)||fresh.path("latestUserSequence").asInt()!=r.lastUserSequence)throw new DomainException("AGENT_SCOUTING_STALE","未取得本轮当前存档报告，不能发布解释");
+  step(r,"verified_scouting_read",args,fresh,"SUCCEEDED");return fresh;
+ }
+ private void scoutingNote(AgentRun r,JsonNode report){String text=AgentScoutingFacts.explain(report).path("text").asText();message(r,"assistant",text,AgentScoutingContext.canonical(text,report),null);}
+ private JsonNode selectCandidate(AgentRun r,Actor actor,JsonNode args,boolean userAction){JsonNode selected=AgentRecruitment.select(r,args,repo.messages(r.id),repo.steps(r.id),userAction);JsonNode player=trade.read(r,actor,node(Json.map("resource","player","id",selected.path("playerId").asText())));((ObjectNode)selected).put("direction",AgentRecruitment.eligible(r,player));return selected;}
+ private JsonNode confirmation(AgentRun r,Actor actor,String action,String target){ObjectNode snapshot=trade.snapshot(r,actor,action,target);if(snapshot.has("executionBlocker")){invalidate(r);r.status="WAITING_INPUT";note(r,"尚未生成确认卡，原交易条件保留。"+snapshot.path("executionBlocker").path("message").asText());return node(Json.map("status",r.status,"blocked",snapshot.path("executionBlocker")));}AgentApproval a=new AgentApproval();a.id=uuid();a.runId=r.id;a.ownerId=actor.id;a.action=action;a.targetId=target;a.status="PENDING";a.snapshotJson=snapshot.toString();a.snapshotHash=Passwords.digest(Json.canonical(snapshot));a.payloadJson=snapshot.path("command").toString();a.createdAt=System.currentTimeMillis();a.expiresAt=a.createdAt+15*60*1000;repo.save(a);r.pendingApprovalId=a.id;r.status="WAITING_CONFIRMATION";return node(Json.map("approvalId",a.id,"status",r.status,"expiresAt",a.expiresAt,"snapshot",snapshot));}
+ public void finish(String id,String lease,Actor actor,AgentModelGateway.Reply reply,JsonNode external){
+  AgentRun r=owned(id,actor,true);if(!active(r,lease))return;
+  if(!AgentProviders.fingerprint(settings(actor)).equals(r.settingsFingerprint)){invalidate(r);r.status="PAUSED";note(r,"模型配置发生变化，本轮回复未执行，请继续任务。");return;}
+  AgentSafety.reply(reply);ObjectNode assistant=reply.message;JsonNode calls=assistant.path("tool_calls");boolean handoff=AgentRecruitment.current(r,repo.steps(id))!=null,scouting=!handoff&&(AgentScoutingContext.active(r,repo.steps(id),calls)||AgentScoutingContext.requested(r,repo.messages(id)));JsonNode verified=null;
+  if(scouting){assistant=AgentScoutingContext.retext(assistant,"");if(calls.size()==0){AgentScoutingContext.Selection selected=AgentScoutingContext.latest(r,repo.steps(id),true);if(selected!=null){verified=refreshScouting(r,actor,selected);String text=AgentScoutingFacts.explain(verified).path("text").asText();assistant=AgentScoutingContext.canonical(text,verified);}else assistant.put("content","需求已更新，正在按本轮条件重新查询；旧报告不作为当前推荐或比较依据。");}}
+  if(handoff&&calls.size()==0&&AgentTradeClarification.gate(r,repo.messages(id))){
+   ObjectNode blocked=assistant.deepCopy();blocked.put("rejectedText",blocked.path("content").asText()).put("clarificationRejected",true).put("content","服务器已拦截无依据的普通文字结束。先set_requirements完整提取本轮条件，条件齐全则工具推进；确有缺失或冲突才clarify_trade。不要再次征求开始授权，不能自行改条件或跳过最终确认。");
+   message(r,"assistant",null,blocked,null);step(r,"clarification_gate",Json.MAPPER.createObjectNode(),node(Json.map("code","STRUCTURED_CLARIFICATION_REQUIRED","businessWrites",false)),"FAILED");r.inputTokens+=reply.inputTokens;r.outputTokens+=reply.outputTokens;r.stepsThisTurn++;
+   int rejected=0;for(AgentStep step:repo.steps(id))if(step.sequenceNumber>r.lastUserSequence&&"clarification_gate".equals(step.toolName))rejected++;
+   r.status=rejected>=3?"PAUSED":"READY";if(rejected>=3)note(r,"模型未能按已记录条件继续推进，任务已暂停；原条件保留，尚未成交。可以检查操作记录后继续。");r.leaseId=null;r.leaseUntil=0;return;
+  }
+  if(handoff&&calls.size()==0&&!AgentScoutingContext.trading(r))assistant.put("recruitmentQuestion",true);message(r,"assistant",assistant.path("content").asText(),assistant,null);r.inputTokens+=reply.inputTokens;r.outputTokens+=reply.outputTokens;r.stepsThisTurn++;
+  if(calls.size()==0&&scouting&&verified==null){r.status="READY";r.leaseId=null;r.leaseUntil=0;return;}
+  if(calls.size()==0){r.status="WAITING_INPUT";r.leaseId=null;r.leaseUntil=0;if(r.pendingApprovalId==null&&java.util.regex.Pattern.compile("(?:已经?|现已)[^。！？；.;!?未不无\\n]{0,12}(?:生成|准备|创建)[^。！？；.;!?未不无\\n]{0,10}(?:最终)?确认卡").matcher(assistant.path("content").asText()).find())note(r,"尚未生成有效确认卡，本轮没有成交或付款。需要执行时请先明确交易条件；只有你确认有效卡片后才会执行。");return;}
+  if(calls.size()!=1){for(JsonNode c:calls)toolMessage(r,c,node(Json.map("error","每轮只允许一个工具调用；本轮未执行任何动作")));r.status="READY";r.leaseId=null;return;}
+  JsonNode call=calls.get(0);String name=call.path("function").path("name").asText();JsonNode args=AgentModelGateway.parse(call.path("function").path("arguments").asText());JsonNode result,scoutingReport=null;String scoutingQuestion=null;
+  if("trade_read".equals(name)){args=AgentScoutingContext.metricContext(r,AgentScoutingContext.bindReference(r,args,repo.messages(id),repo.steps(id)),repo.steps(id));result=trade.read(r,actor,args);}
+  else if("recruitment_select".equals(name))result=selectCandidate(r,actor,args,false);
+  else if("clarify_trade".equals(name)){result=AgentTradeClarification.question(r,args,repo.messages(id),repo.steps(id));r.status="WAITING_INPUT";scoutingQuestion=result.path("text").asText();}
+  else if("scouting_reply".equals(name)){
+   if(handoff&&"CLARIFY".equals(args.path("mode").asText()))throw AgentMandate.denied("选定对象后请用clarify_trade核对具体缺失条件，不能用通用球探问题重复询问");
+   String mode=Requests.text(args,"mode");
+   if("CLARIFY".equals(mode)){if(args.has("reportId"))throw new DomainException("INVALID_INPUT","澄清问题不使用历史报告");String question=Requests.text(args,"questionKind");if("METRIC".equals(question))scoutingQuestion=AgentScoutingMetrics.clarify(Requests.text(args,"metricGroup"));else{if(args.has("metricGroup"))throw new DomainException("INVALID_INPUT","metricGroup仅用于METRIC澄清");scoutingQuestion=AgentScoutingFacts.clarify(question);}result=node(Json.map("clarification",true,"questionKind",question,"metricGroup",args.path("metricGroup"),"latestUserSequence",r.lastUserSequence));}
+   else if("EXPLAIN".equals(mode)){if(args.has("questionKind")||args.has("metricGroup"))throw new DomainException("INVALID_INPUT","解释报告不接受澄清问题");AgentScoutingContext.Selection selected=AgentScoutingContext.latest(r,repo.steps(id),true);String reportId=Requests.text(args,"reportId");if(selected==null||!reportId.equals(selected.report.path("reportId").asText()))throw new DomainException("AGENT_SCOUTING_STALE","只能解释本轮最新报告，请重新查询并使用其reportId");scoutingReport=refreshScouting(r,actor,selected);result=node(Json.map("verified",true,"reportId",scoutingReport.path("reportId"),"latestUserSequence",r.lastUserSequence,"explanation",AgentScoutingFacts.explain(scoutingReport)));}
+   else throw new DomainException("INVALID_INPUT","解释模式须为EXPLAIN或CLARIFY");r.status="WAITING_INPUT";
+  }
+  else if("set_requirements".equals(name)){AgentMandate.validate(args,r,repo.messages(id));AgentRecruitment.mandate(r,args,repo.steps(id));if(r.requirementsJson==null||r.requirementsSequence!=r.lastUserSequence||AgentModelGateway.parse(r.requirementsJson).path("unresolved").size()>0){r.requirementsJson=args.toString();r.requirementsSequence=r.lastUserSequence;}result=node(Json.map("recorded",true,"unresolved",args.path("unresolved")));}
+  else if("prepare_trade".equals(name)){AgentSafety.writable(r,repo.messages(id));AgentRecruitment.guard(r,repo.steps(id));if("create".equals(args.path("operation").asText()))for(AgentOfferContinuity.Created old:AgentOfferContinuity.created(repo.steps(id))){JsonNode existing=trade.read(r,actor,node(Json.map("resource","offer","id",old.id)));if(AgentOfferContinuity.active(existing.path("status").asText()))throw AgentRecruitment.clarify("本对话已有未结束报价"+old.id+"；同一对象应调整原报价，换人后先取消旧报价并释放占用，不能重复创建");AgentOfferContinuity.retry(r,args,old,repo.messages(id));}JsonNode previous=AgentOfferContinuity.cancellation(r,args,repo.steps(id));String key="agent-"+r.id.substring(6)+"-"+r.nextSequence;result=previous==null?trade.prepare(r,actor,args,key):trade.cancelSuperseded(r,actor,args,key,previous);}
+  else if("request_confirmation".equals(name)){
+   AgentSafety.writable(r,repo.messages(id));AgentRecruitment.guard(r,repo.steps(id));String action=Requests.text(args,"action"),target=AgentTradeTools.id(args,"targetId");result=confirmation(r,actor,action,target);
+  }else if("web_search".equals(name)||"web_fetch".equals(name)){
+   if(external==null)throw new DomainException("AGENT_PROVIDER_ERROR","搜索未返回结果");result=external;for(JsonNode e:external.path("evidence")){AgentEvidence evidence=new AgentEvidence();evidence.id=uuid();evidence.runId=id;evidence.sourceType="EXTERNAL_UNVERIFIED";evidence.url=e.path("url").asText();evidence.title=e.path("title").asText();evidence.publishedAt=AgentModelGateway.clip(e.path("publishedAt").asText(),80);evidence.content=e.path("content").asText();evidence.retrievedAt=System.currentTimeMillis();repo.save(evidence);}
+  }else throw new DomainException("FORBIDDEN","模型请求了未开放的能力");
+  step(r,name,args,result,"SUCCEEDED");toolMessage(r,call,result);if(scoutingReport!=null)scoutingNote(r,scoutingReport);if(scoutingQuestion!=null){ObjectNode wire=Json.MAPPER.createObjectNode();wire.put("role","assistant").put("content",scoutingQuestion).put("scoutingQuestion",args.path("questionKind").asText());message(r,"assistant",scoutingQuestion,wire,null);}if("RUNNING".equals(r.status))r.status="READY";r.leaseId=null;r.leaseUntil=0;r.updatedAt=System.currentTimeMillis();repo.flush();
+ }
+ public void failed(String id,String lease,Actor actor,AgentModelGateway.Reply reply,String code,String hint){failed(id,lease,actor,reply,code,hint,0,0);}
+ public void failed(String id,String lease,Actor actor,AgentModelGateway.Reply reply,String code,String hint,long retryAt,int httpStatus){
+  AgentRun r=owned(id,actor,true);if(!active(r,lease))return;JsonNode error=node(Json.map("error",Json.map("code",code,"message",hint,"retryAt",retryAt,"httpStatus",httpStatus,"settingsFingerprint",r.settingsFingerprint),"committed",false));
+  if(reply!=null&&reply.message.path("tool_calls").size()==1){ObjectNode assistant=AgentScoutingContext.active(r,repo.steps(id),reply.message.path("tool_calls"))||AgentScoutingContext.requested(r,repo.messages(id))?AgentScoutingContext.retext(reply.message,""):reply.message;message(r,"assistant",assistant.path("content").asText(),assistant,null);JsonNode c=reply.message.path("tool_calls").get(0);step(r,c.path("function").path("name").asText(),AgentModelGateway.parse(c.path("function").path("arguments").asText()),error,"FAILED");toolMessage(r,c,error);r.inputTokens+=reply.inputTokens;r.outputTokens+=reply.outputTokens;r.status="READY";r.stepsThisTurn++;}
+  else {r.status="ERROR";step(r,"provider_request",node(Json.map("phase","model")),error,"FAILED");note(r,hint+"。原交易条件和已有记录保留，处理后可手动继续。");}
+  if(AgentProviderFailure.stops(code)){r.status="ERROR";if(reply!=null)note(r,hint+"。本轮自动调用已停止，原条件保留，处理后可手动继续。");}
+  if("AGENT_SECURITY_BLOCKED".equals(code)){r.status="PAUSED";note(r,"安全检查已拦截本轮请求，交易未执行："+hint);}
+  r.leaseId=null;r.leaseUntil=0;r.updatedAt=System.currentTimeMillis();
+ }
+ public Object confirm(String id,String approval,Actor actor,boolean accept){
+  AgentRun r=owned(id,actor,true);AgentApproval a=repo.approval(approval);if(a==null||!id.equals(a.runId)||!actor.id.equals(a.ownerId))throw new DomainException("NOT_FOUND","确认请求不存在");
+  if(Arrays.asList("COMPLETED","ALREADY_COMPLETED").contains(a.status))return view(id,actor);
+  if(!approval.equals(r.pendingApprovalId)||!"PENDING".equals(a.status)||!"WAITING_CONFIRMATION".equals(r.status))throw new DomainException("VERSION_CONFLICT","该确认已失效，请生成新的确认");
+  if(!accept){a.status="REJECTED";invalidate(r);r.status="WAITING_INPUT";note(r,"已拒绝本次执行，现有报价保留。请告诉我需要如何调整。");return view(id,actor);}
+  if(a.expiresAt<System.currentTimeMillis()){a.status="EXPIRED";r.pendingApprovalId=null;r.status="WAITING_INPUT";note(r,"确认已过期，尚未执行。请让我重新核对当前方案。");return view(id,actor);}
+  String recovery=trade.recoveryStatus(r,actor,a.action,a.targetId);
+  if("COMPLETED".equals(recovery)){a.status="ALREADY_COMPLETED";r.pendingApprovalId=null;r.status="COMPLETED";r.leaseId=null;r.leaseUntil=0;step(r,"recovered_concurrent_completion",node(Json.map("approvalId",a.id,"targetId",a.targetId)),node(Json.map("alreadyCompleted",true,"executedAgain",false)),"SUCCEEDED");note(r,"该操作已在另一会话或手动流程完成，本次没有再次执行。交易和资金以当前存档记录为准。");return view(id,actor);}
+  if(!"PENDING".equals(recovery)){a.status="STALE";r.pendingApprovalId=null;r.status="WAITING_INPUT";note(r,"目标交易或待办状态已变化，旧确认失效，本次未执行。请重新核对方案。");return view(id,actor);}
+  ObjectNode current=trade.snapshot(r,actor,a.action,a.targetId);
+  if(current.has("executionBlocker")){a.status="STALE";r.pendingApprovalId=null;r.status="WAITING_INPUT";note(r,"旧确认已失效，本次未执行，原交易条件保留。"+current.path("executionBlocker").path("message").asText());return view(id,actor);}
+  if(!a.snapshotHash.equals(Passwords.digest(Json.canonical(current)))){a.status="STALE";r.pendingApprovalId=null;r.status="WAITING_INPUT";note(r,"条款、资金、归属或模拟时间发生变化，旧确认已失效，尚未执行。请让我重新核对。");return view(id,actor);}
+  JsonNode result=trade.commit(r,actor,a.action,a.targetId,current,"agent-confirm-"+a.id);a.status="COMPLETED";a.resultJson=result.toString();a.consumedAt=System.currentTimeMillis();r.pendingApprovalId=null;r.status="COMPLETED";r.leaseId=null;r.leaseUntil=0;
+  step(r,"confirmed_"+a.action,node(Json.map("approvalId",a.id,"targetId",a.targetId)),result,"SUCCEEDED");note(r,"exercise_clause".equals(a.action)?"购买权申请已记录。本次没有付款，也没有改变球员归属；后续仍须另行谈判、签约并确认成交。":Arrays.asList("pay_obligation","settle_clause").contains(a.action)?"这笔付款已完成，余额、预留义务和付款记录已更新。球员归属及合同保持不变。":"已按你确认的方案执行完成。交易、资金和归属结果已写入当前存档，可在交易页面查看。");repo.flush();return view(id,actor);
+ }
+}

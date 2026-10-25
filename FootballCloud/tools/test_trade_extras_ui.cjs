@@ -238,6 +238,7 @@ function read(options) { return context.readTradeExtras(extras(options),{}); }
    const ui={};for(const name of ['scenarioSelect','offerPlayer','targetClub','shortlistClub','actingClub'])ui[name]=new Element('select');for(const name of ['scenarioStatus','marketStatus','offersStatus','marketRows','offerRows','transfers','shortlistPlayer','shortlistContent','membershipHistory','clockTime','clockStatus','clockPreview','marketKeyword','marketClub','offerForm'])ui[name]=new Element('div');
    const h={state:entryState,calls,pending,feedback,tabs,saved,ui,lineups:ownLineups,canManage:true};
    const sandbox={state:entryState,els:ui,Map,Set,Number,Math,JSON,console,URLSearchParams,
+     CustomEvent:function(type,options){this.type=type;this.detail=options.detail;},window:{dispatchEvent(){}},
      selectedClubId:()=>entryState.selectedSave?.saveManaged===true?entryState.selectedSave.actingClub:'',currentScenarioPath:()=>`/scenarios/${entryState.scenario.id}`,
      $:node,array:data=>Array.isArray(data)?data:[],app:{failureMessage:error=>error.message},
      showStatus:(root,text,error)=>{root.textContent=text;feedback.push({text,error});},

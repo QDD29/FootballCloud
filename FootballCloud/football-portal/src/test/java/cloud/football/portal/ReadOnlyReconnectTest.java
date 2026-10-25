@@ -1,0 +1,10 @@
+package cloud.football.portal;
+import org.junit.Test;
+import java.util.concurrent.atomic.AtomicInteger;
+import static org.junit.Assert.*;
+public class ReadOnlyReconnectTest {
+ @Test public void readsReconnectOnceBeforeDispatch()throws Exception{for(String method:new String[]{"GET","HEAD"}){AtomicInteger calls=new AtomicInteger(),invalidations=new AtomicInteger();assertEquals("ok",ReadOnlyReconnect.execute(method,()->{if(calls.incrementAndGet()==1)throw new IllegalStateException("EJBCLIENT000025: No EJB receiver available");return "ok";},()->invalidations.incrementAndGet()));assertEquals(2,calls.get());assertEquals(1,invalidations.get());}}
+ @Test public void writesAndUnknownFailuresNeverReplay()throws Exception{for(String method:new String[]{"POST","PUT","DELETE","PATCH","GET"}){AtomicInteger calls=new AtomicInteger(),invalidations=new AtomicInteger();try{ReadOnlyReconnect.execute(method,()->{calls.incrementAndGet();throw new IllegalStateException("GET".equals(method)?"Unknown outcome":"EJBCLIENT000025: No EJB receiver available");},()->invalidations.incrementAndGet());fail();}catch(IllegalStateException expected){}assertEquals(1,calls.get());assertEquals(0,invalidations.get());}}
+ @Test public void aSecondFailureIsReturnedWithoutLooping()throws Exception{AtomicInteger calls=new AtomicInteger();try{ReadOnlyReconnect.execute("GET",()->{calls.incrementAndGet();throw new IllegalStateException("EJBCLIENT000025: No EJB receiver available");},()->{});fail();}catch(IllegalStateException expected){}assertEquals(2,calls.get());}
+ @Test public void closedChannelRetriesOnlyReads()throws Exception{for(String method:new String[]{"GET","POST"}){AtomicInteger calls=new AtomicInteger();try{String v=ReadOnlyReconnect.execute(method,()->{if(calls.incrementAndGet()==1)throw new javax.ejb.EJBException(new java.io.IOException("Channel abc of Remoting connection has been closed"));return "ok";},()->{});assertEquals("GET",method);assertEquals("ok",v);}catch(javax.ejb.EJBException e){assertEquals("POST",method);}assertEquals("GET".equals(method)?2:1,calls.get());}}
+}

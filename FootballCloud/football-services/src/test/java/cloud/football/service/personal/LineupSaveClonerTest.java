@@ -13,6 +13,20 @@ import java.util.*;
 import static org.junit.Assert.*;
 
 public class LineupSaveClonerTest {
+ @Test public void copiedBuyoutRemapsSyntheticUniqueOfferAndHistoricalReferences() throws Exception {
+  LoanAgreement loan=new LoanAgreement();loan.id="loan-1";loan.scenarioId="scene";loan.status="BOUGHT_OUT";
+  Transfer buyout=new Transfer();buyout.id="transfer-2";buyout.scenarioId="scene";buyout.offerId="buyout-loan-1";
+  FinanceEntry entry=new FinanceEntry();entry.id="entry";entry.scenarioId="scene";entry.offerId=buyout.offerId;entry.transferId=buyout.id;
+  CommandReceipt receipt=new CommandReceipt();receipt.id="receipt";receipt.scenarioId="scene";receipt.requestHash="hash";receipt.responseJson="{\"data\":{\"offerId\":\"buyout-loan-1\"}}";
+  List<Object> entities=Arrays.<Object>asList(loan,buyout,entry,receipt);Set<String> offerIds=new HashSet<String>();offerIds.add(buyout.offerId);
+  for(String scene:Arrays.asList("copy1","copy2")){
+   Map<String,String> ids=LineupSaveCloner.allocate(entities,"scene",scene,"plan","new-"+scene);
+   Transfer copied=(Transfer)LineupSaveCloner.copy(buyout,ids,scene);assertTrue(offerIds.add(copied.offerId));assertEquals("buyout-"+ids.get(loan.id),copied.offerId);
+   assertEquals(copied.offerId,((FinanceEntry)LineupSaveCloner.copy(entry,ids,scene)).offerId);
+   assertEquals(copied.offerId,Json.MAPPER.readTree(((CommandReceipt)LineupSaveCloner.copy(receipt,ids,scene)).responseJson).path("data").path("offerId").asText());
+  }
+  assertEquals("buyout-loan-1",buyout.offerId);
+ }
  @Test public void everySimulationEntityIsExplicitlyCovered() throws Exception {
   Set<Class<?>> covered=new HashSet<Class<?>>(LineupSaveCloner.SNAPSHOT_TYPES);covered.addAll(LineupSaveCloner.SPECIAL_TYPES);
   File directory=new File("../football-persistence/src/main/java/cloud/football/persistence/simulation");assertTrue(directory.isDirectory());

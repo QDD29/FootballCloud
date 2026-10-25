@@ -13,7 +13,7 @@ html.fc-design #simulation-view .trade-desk { margin-top: 24px; padding: 26px; o
 .trade-desk-steps li.is-active { color: var(--fc-accent); font-weight: 700; }
 .trade-desk-steps li.is-active::before { background: var(--fc-accent); border-color: var(--fc-accent); color: #fff; }
 .trade-desk-shelves { display: grid; grid-template-columns: minmax(0,1fr) 32px minmax(0,1fr); gap: 14px; align-items: stretch; }
-.trade-desk-direction { display: grid; place-items: center; font-size: 30px; color: var(--fc-accent); }
+.trade-desk-direction { display: grid; place-items: center; font-size: 30px; color: var(--fc-accent); pointer-events: none; }
 .trade-desk-club { min-width: 0; padding: 20px; border: 1px solid var(--fc-line); border-radius: 16px; background: var(--fc-surface-soft); }
 .trade-desk-club-head { display: flex; align-items: center; gap: 14px; min-height: 64px; margin-bottom: 18px; }
 .trade-desk-club-head > .entity-thumb { width: 48px !important; height: 48px !important; flex: 0 0 48px; object-fit: contain; border: 0; background: transparent; }
@@ -77,7 +77,7 @@ html.fc-design #simulation-view .trade-desk-picker .market-panel .data-table { m
   html.fc-design #simulation-view .trade-desk { padding: 16px; }
   .trade-desk-heading h2, .trade-desk-picker-head h2 { font-size: 21px; }
   .trade-desk-shelves, .trade-desk-offer-summary { grid-template-columns: minmax(0,1fr); }
-  .trade-desk-direction { height: 22px; transform: rotate(90deg); }
+  .trade-desk-direction { width: 22px; height: 22px; justify-self: center; transform: rotate(90deg); }
   .trade-desk-steps { gap: 12px; font-size: 11px; }
   .trade-desk-club-head { min-height: 48px; }
   .trade-desk-plus { min-height: 110px; }

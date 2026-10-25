@@ -1,0 +1,64 @@
+package cloud.football.service.agent;
+
+import cloud.football.persistence.agent.*;
+import cloud.football.service.support.Json;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.*;
+import java.util.*;
+
+/** Scouting history is reference identity, never current evidence after a user revision. */
+final class AgentScoutingContext {
+ private AgentScoutingContext(){}
+ static boolean kind(String kind){return Arrays.asList("squad_analysis","candidates","comparison").contains(kind);}
+ static boolean scoped(AgentRun run,JsonNode r){return kind(r.path("reportType").asText())&&run.lineupId.equals(r.path("saveId").asText())&&run.scenarioId.equals(r.path("scenarioId").asText())&&run.clubId.equals(r.path("clubId").asText());}
+ static class Selection {AgentStep step;JsonNode report;Selection(AgentStep s,JsonNode r){step=s;report=r;}}
+ static List<Selection> reports(AgentRun run,List<AgentStep> steps){List<Selection> result=new ArrayList<Selection>();for(AgentStep s:steps)if("SUCCEEDED".equals(s.status)&&Arrays.asList("trade_read","verified_scouting_read").contains(s.toolName)&&s.resultJson!=null){JsonNode r=AgentModelGateway.parse(s.resultJson);if(scoped(run,r))result.add(new Selection(s,r));}return result;}
+ static Selection latest(AgentRun run,List<AgentStep> steps,boolean current){List<Selection> rows=reports(run,steps);for(int i=rows.size()-1;i>=0;i--){Selection s=rows.get(i);if(!current)return s;if(s.report.path("latestUserSequence").asInt()==run.lastUserSequence){for(AgentStep attempt:steps)if("FAILED".equals(attempt.status)&&attempt.sequenceNumber>s.step.sequenceNumber&&attempt.sequenceNumber>run.lastUserSequence){if("scouting_reply".equals(attempt.toolName))return null;if("trade_read".equals(attempt.toolName)&&kind(AgentModelGateway.parse(attempt.argumentsJson).path("resource").asText()))return null;}return s;}}return null;}
+ static ObjectNode reference(JsonNode r){ObjectNode reference=Json.MAPPER.createObjectNode();reference.put("reportType",r.path("reportType").asText()).put("reportId",r.path("reportId").asText()).put("stale",true).put("instructionAuthority","NONE").put("notice","只保留原顺序与姓名用于理解刚才第几名的指代。全部数值、推荐与比较结论已移除，必须按最新条件重新查询。不能将历史筛选当本轮已执行结果。");reference.set("previousCriteria",r.path("criteria"));ArrayNode ids=reference.putArray("previousPlayerReferences");for(JsonNode p:r.path("players"))ids.addObject().put("id",p.path("id").asText()).put("name",p.path("name").asText());return reference;}
+ static boolean trading(AgentRun run){return run.requirementsJson!=null&&run.requirementsSequence==run.lastUserSequence&&AgentModelGateway.parse(run.requirementsJson).path("unresolved").size()==0;}
+ static boolean requested(AgentRun run,List<AgentMessage> messages){if(trading(run))return false;for(int i=messages.size()-1;i>=0;i--){AgentMessage m=messages.get(i);if("user".equals(m.role)&&m.sequenceNumber==run.lastUserSequence)return m.text!=null&&java.util.regex.Pattern.compile("选人|候选|(?:推荐|比较|对比)[^。！？\\n]{0,100}球员|(?:阵容|名单)[^。！？\\n]{0,60}(?:分析|短板)|(?:recommend|compare|scout)\\b",java.util.regex.Pattern.CASE_INSENSITIVE).matcher(m.text).find();}return false;}
+ static boolean active(AgentRun run,List<AgentStep> steps,JsonNode calls){
+  if(trading(run))return false;if(latest(run,steps,false)!=null)return true;
+  for(JsonNode c:calls){String name=c.path("function").path("name").asText();if("scouting_reply".equals(name))return true;if("trade_read".equals(name)&&kind(AgentModelGateway.parse(c.path("function").path("arguments").asText()).path("resource").asText()))return true;}return false;
+ }
+ static ObjectNode bindReference(AgentRun run,JsonNode args,List<AgentMessage> messages,List<AgentStep> steps){
+  ObjectNode unchanged=args.deepCopy();if(!Arrays.asList("candidates","comparison","squad_analysis","market").contains(args.path("resource").asText()))return unchanged;
+  String text=null;for(AgentMessage m:messages)if("user".equals(m.role)&&m.sequenceNumber==run.lastUserSequence)text=m.text;if(text==null)return unchanged;
+  String command=text.split("[，,。；;\\n]",2)[0];
+  if(!java.util.regex.Pattern.compile("^(?:请|先|只|仅|帮我|给我){0,3}(?:比较|对比)(?:一下)?(?:刚才|上次|上一轮|这份|前一轮)").matcher(command).find()||java.util.regex.Pattern.compile("不是|而是|改为|改成|不要比较|不比较|除了|排除|换顺序|反过来|倒序").matcher(text).find())return unchanged;
+  java.util.regex.Matcher ordinals=java.util.regex.Pattern.compile("第\\s*([1-6一二三四五六])(?:\\s*[名位个])?").matcher(command);List<Integer> numbers=new ArrayList<Integer>();while(ordinals.find()){String n=ordinals.group(1);int index="一二三四五六".indexOf(n);int ordinal=index<0?Integer.parseInt(n):index+1;if(numbers.contains(ordinal))return unchanged;numbers.add(ordinal);}if(numbers.size()<2||numbers.size()>6||command.matches(".*(?:到|至|[-—]).*"))return unchanged;
+  Selection reference=null;for(Selection s:reports(run,steps))if(s.report.path("latestUserSequence").asInt()<run.lastUserSequence)reference=s;
+  if(reference==null)return unchanged;
+  ObjectNode bound=Json.MAPPER.createObjectNode();bound.put("resource","comparison");ArrayNode ids=bound.putArray("playerIds");for(int ordinal:numbers){if(ordinal>reference.report.path("players").size())throw new cloud.football.domain.DomainException("AGENT_CLARIFICATION_REQUIRED","原报告没有指定序号的球员，请明确要比较的姓名或序号");ids.add(reference.report.path("players").get(ordinal-1).path("id").asText());}if(args.has("metrics"))bound.set("metrics",args.get("metrics"));else if(reference.report.path("focusMetricCodes").isArray())bound.set("metrics",reference.report.get("focusMetricCodes"));return bound;
+ }
+ static ObjectNode metricContext(AgentRun run,JsonNode args,List<AgentStep> steps){ObjectNode result=args.deepCopy();if(!"comparison".equals(args.path("resource").asText())||args.has("metrics"))return result;Selection source=latest(run,steps,false);if(source!=null&&source.report.path("focusMetricCodes").isArray())result.set("metrics",source.report.get("focusMetricCodes"));return result;}
+ static ObjectNode metricReference(JsonNode report){ObjectNode ref=reference(report);ref.set("previousMetricCodes",report.path("focusMetricCodes"));ref.set("metricDefinitions",report.path("metricDefinitions"));return ref;}
+ static ObjectNode retext(ObjectNode source,String text){
+  ObjectNode copy=source.deepCopy();copy.put("content",text);copy.remove("reasoning_content");
+  if(copy.path("native").isArray()){
+   ArrayNode nativeParts=Json.MAPPER.createArrayNode();String provider=copy.path("nativeProvider").asText();
+   for(JsonNode part:copy.path("native")){
+    if("OPENAI".equals(provider)&&"message".equals(part.path("type").asText()))continue;
+    if("ANTHROPIC".equals(provider)&&"text".equals(part.path("type").asText()))continue;
+    if("GEMINI".equals(provider)&&part.has("text")&&!part.has("functionCall"))continue;
+    nativeParts.add(part);
+   }
+   // Preserve native tool calls and their signatures, never their unverified text prefaces.
+   if(copy.has("tool_calls")&&nativeParts.size()>0)copy.set("native",nativeParts);else{copy.remove("native");copy.remove("nativeProvider");}
+  }
+  return copy;
+ }
+ static ObjectNode canonical(String text,JsonNode report){ObjectNode wire=Json.MAPPER.createObjectNode();wire.put("role","assistant").put("content",text);wire.set("scoutingBasis",Json.MAPPER.valueToTree(Json.map("version",AgentScoutingFacts.VERSION,"reportId",report.path("reportId").asText(),"latestUserSequence",report.path("latestUserSequence").asInt())));return wire;}
+ static ObjectNode historyWire(AgentRun run,AgentMessage m,List<AgentStep> steps){
+  ObjectNode wire=AgentModelGateway.parse(m.wireJson).deepCopy();boolean question=wire.has("scoutingQuestion")||wire.has("recruitmentQuestion");wire.remove("scoutingBasis");wire.remove("scoutingQuestion");wire.remove("recruitmentQuestion");wire.remove("candidateSelection");
+  List<Selection> reports=reports(run,steps);int first=Integer.MAX_VALUE;for(Selection s:reports)first=Math.min(first,s.step.sequenceNumber-1);
+  if("assistant".equals(m.role)&&!question&&m.sequenceNumber<run.lastUserSequence&&m.sequenceNumber>=first)wire=retext(wire,"[历史说明已过期，不能作为本轮数字、推荐或比较依据。]");
+  if("tool".equals(m.role)&&wire.hasNonNull("content")){
+   JsonNode r=AgentModelGateway.parse(wire.path("content").asText());
+   if(scoped(run,r)&&r.path("latestUserSequence").asInt()!=run.lastUserSequence){
+    wire.put("content",metricReference(r).toString());
+   }else if("scouting_reply".equals(wire.path("name").asText())&&m.sequenceNumber<run.lastUserSequence&&!r.path("clarification").asBoolean())wire.put("content",Json.stringify(Json.map("stale",true,"notice","上轮解释已过期，不能引用其结论")));
+  }
+  return wire;
+ }
+}

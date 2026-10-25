@@ -17,7 +17,24 @@ import cloud.football.service.catalog.CatalogSearch;
   if(p[3].equals("shortlist")){String acting="GET".equals(r.method)?r.parameter("actingClub"):Requests.text(b,"actingClub");access.manager(s,acting,actor);if("GET".equals(r.method))return Json.ok(r,repo.shortlists(s.id,acting));if("POST".equals(r.method)){String player=Requests.text(b,"playerId");access.player(s,player);String key=acting+"|"+player;ShortlistEntry e=repo.shortlist(key);if(e==null){e=new ShortlistEntry();e.id=key;e.scenarioId=s.id;e.actingClub=acting;e.playerId=player;repo.save(e);}e.note=b.path("note").asText("");if(e.note.length()>1000)throw new DomainException("INVALID_INPUT","备注过长");return Json.ok(r,e);}if("DELETE".equals(r.method)&&p.length==5){ShortlistEntry e=repo.shortlist(p[4]);if(e==null||!e.scenarioId.equals(s.id)||!e.actingClub.equals(acting))throw new DomainException("NOT_FOUND","候选不存在");repo.delete(e);return Json.ok(r,Json.map("deleted",true));}}
   throw new DomainException("NOT_FOUND","场景接口不存在");
  }
- private ApiResponse market(ApiRequest request,Scenario scenario,Actor actor){
+ /** Recruitment excludes our owned/playing players and unavailable registrations before pagination. */
+ public ApiResponse recruitmentMarket(ApiRequest request,Actor actor,String actingClub){
+  return scoutingMarket(request,actor,actingClub,Collections.<String>emptyList(),true);
+ }
+ /** Internal projection; does not change filters, eligibility, sorting or pagination. */
+ public ApiResponse scoutingMarket(ApiRequest request,Actor actor,String actingClub,Collection<String> projected,boolean recruitment){
+  Requests.method(request,"GET");String[] path=request.path.split("/");
+  if(path.length!=4||!"scenarios".equals(path[1])||!"market".equals(path[3]))throw new DomainException("INVALID_INPUT","球探查询路径无效");
+  Scenario s=access.scenario(path[2],actor,false);access.manager(s,actingClub,actor);
+  for(String code:projected)cloud.football.service.support.ApprovedAttributeRange.requireApproved(code);
+  return market(request,s,actor,recruitment?actingClub:null,projected);
+ }
+ static boolean recruitmentEligible(Registration reg,String club,String availability){return !club.equals(reg.owningClub)&&!club.equals(reg.playingClub)&&reg.activeLoanId==null&&reg.reservedOfferId==null&&Arrays.asList("AVAILABLE","FREE_AGENT").contains(availability);}
+ private ApiResponse market(ApiRequest request,Scenario scenario,Actor actor){return market(request,scenario,actor,null);}
+ private ApiResponse market(ApiRequest request,Scenario scenario,Actor actor,String excludedClub){
+  return market(request,scenario,actor,excludedClub,Collections.<String>emptyList());
+ }
+ private ApiResponse market(ApiRequest request,Scenario scenario,Actor actor,String excludedClub,Collection<String> projected){
   MarketFilters filters=new MarketFilters(request);
   if(filters.needsAttributes()&&scenario.gameSnapshotId==null)
    throw new DomainException("DATASET_INVALID","场景未固定FC快照，不能按能力筛选或排序");
@@ -55,6 +72,7 @@ import cloud.football.service.catalog.CatalogSearch;
    String availability=registration.reservedOfferId!=null?"NEGOTIATION_LOCKED"
     :registration.activeLoanId!=null?"LOANED_OUT"
     :registration.owningClub==null?profile!=null&&"FREE_AGENT".equals(profile.contractStatus)?"FREE_AGENT":"PENDING_REVIEW":"AVAILABLE";
+   if(excludedClub!=null&&!recruitmentEligible(registration,excludedClub,availability))continue;
    MarketFilters.Candidate candidate=new MarketFilters.Candidate(player.id,player.subjectRef,player.displayName,
     registration.playingClub,club==null?null:club.name,club==null?null:club.leagueId,
     player.originType,position,availability,values);
@@ -82,6 +100,7 @@ import cloud.football.service.catalog.CatalogSearch;
    for(String code:filters.codes())displayed.put(code,candidate.attributes.get(code));
    displayed.put("overallrating",candidate.attributes.get("overallrating"));
    displayed.put("potential",candidate.attributes.get("potential"));
+   for(String code:projected)displayed.put(code,candidate.attributes.get(code));
    if(!displayed.containsKey(filters.sortBy)&&candidate.attributes.containsKey(filters.sortBy))
     displayed.put(filters.sortBy,candidate.attributes.get(filters.sortBy));
    Map<String,Object> missing=Json.map("position",candidate.position==null,

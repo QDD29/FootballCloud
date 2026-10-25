@@ -1,0 +1,24 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync(require('node:path').join(__dirname, '../football-portal/src/main/webapp/assets/agent.js'), 'utf8');
+class Element { constructor(tag, text) { this.tag = tag; this.text = text || ''; this.children = []; } append(...nodes) { this.children.push(...nodes); } }
+const context = { toolLabels: { prepare_trade: '推进报价与谈判' }, el: (tag, text) => new Element(tag, text), details: title => new Element('details', title), facts(parent, rows) { parent.append(new Element('dl', rows.map(row => row.join(':')).join('|'))); } };
+vm.createContext(context);
+vm.runInContext(source.match(/ const conditionLabels=([^;]+);/)[0],context);
+vm.runInContext(source.slice(source.indexOf(' function money('), source.indexOf(' function approvalCard(')), context);
+const text = node => [node.text, ...node.children.map(text)].join(' ');
+const run = { status: 'WAITING_INPUT', messages: [{ role: 'user', sequence: 5 }], requirements: { summary: '预算300，单位未确认', latestUserSequence: 5, maxCashCommitment: '300', maxAnnualSalary: '', minIncome: '0', unresolved: ['金额单位', '年薪上限'] } };
+let result = text(context.requirementCard(run));
+assert.match(result, /需求澄清中/); assert.match(result, /不构成交易授权/); assert.doesNotMatch(result, /£300|£0/);
+run.requirements.unresolved=['signingFee','agentFee']; const named=text(context.requirementCard(run));assert.match(named,/签字费/);assert.match(named,/经纪费/);assert.doesNotMatch(named,/signingFee|agentFee/);
+run.messages.push({ role: 'user', sequence: 9 });
+result = text(context.requirementCard(run)); assert.match(result, /上次需求（等待更新）/); assert.match(result, /不能用于执行/); assert.doesNotMatch(result, /支出上限/);
+run.requirements.latestUserSequence = 9; run.requirements.unresolved = []; run.requirements.maxCashCommitment = '3000000'; run.requirements.maxAnnualSalary = '300000';
+result = text(context.requirementCard(run)); assert.match(result, /当前需求/); assert.match(result, /£3,000,000/); assert.match(result, /£300,000/); assert.match(result, /最低收入:£0/);
+for (const value of [null, undefined, '', ' ', 'not-a-number']) assert.equal(context.money(value), '未提供');
+assert.equal(context.money('0'), '£0');
+assert.equal(context.conversationText({role:'assistant',toolName:'prepare_trade',text:'已经买到错误球员'}), '操作请求：推进报价与谈判');
+assert.equal(context.conversationText({role:'assistant',text:'请明确预算单位'}), '请明确预算单位');
+run.status = 'COMPLETED'; run.messages.push({ role: 'user', sequence: 20 }); assert.match(text(context.requirementCard(run)), /当前需求/);
+console.log('PASS: unresolved and superseded requirements cannot look like current numeric authority; missing money differs from explicit zero');

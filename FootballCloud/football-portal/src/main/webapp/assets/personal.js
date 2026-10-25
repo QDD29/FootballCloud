@@ -469,6 +469,7 @@
       state.playerRequestSerial++; state.lineupListSerial++; state.mutationSerial++;
       state.editingLineup = null; state.lineupDirty = false; state.draftTouched = false; state.draftRelease = null;
       state.players = []; state.playerTotal = 0; state.playerPage = 1; state.lineups = []; state.favorites = [];
+      els.favorites.replaceChildren(); els.lineups.replaceChildren();
       state.slotValues.clear(); state.playerNames.clear(); state.playerMediaRefs.clear();
       state.commandKeys.clear(); state.busyItems.clear();
       resetLineupForm(); setFormBusy(false);

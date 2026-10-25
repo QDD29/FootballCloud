@@ -60,6 +60,8 @@ if($Action -eq 'stop') {
 if($null -eq $test.clone -or [int]$test.clone.testTables -eq 0 -or [int]$test.clone.testTables -ne [int]$test.clone.sourceTables){throw 'Verified acceptance clone metadata is missing or incomplete; test servers not started'}
 foreach($port in @($wildflyHttpPort,$wildflyManagementPort,$tomcatHttpPort)){if(IsListening $port){throw "Port $port is already occupied; no service started"}}
 if((TestPid 'wildfly' $test.wildflyBase) -or (TestPid 'tomcat' $test.tomcatBase)){throw 'Test PID already running; no service started'}
+& python (Join-Path $PSScriptRoot 'write_wildfly_config.py') --test
+if($LASTEXITCODE -ne 0){throw 'Test datasource recovery configuration failed; servers not started'}
 foreach($folder in @((Join-Path $test.wildflyBase 'log'),(Join-Path $test.tomcatBase 'logs'),(Join-Path $test.tomcatBase 'temp'))){New-Item -ItemType Directory -Path $folder -Force | Out-Null}
 $properties=@{
  'jboss.home.dir'=$dev.wildflyHome;

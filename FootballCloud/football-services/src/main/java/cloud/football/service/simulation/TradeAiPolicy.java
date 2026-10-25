@@ -58,7 +58,7 @@ public final class TradeAiPolicy {
     "缺少模拟年薪或规则估值，加盟兴趣暂按中性展示，不推测球员真实偏好。",factors);
   BigDecimal roleFactor="CORE".equals(role)?new BigDecimal("0.85"):"ROTATION".equals(role)?new BigDecimal("1.15"):
     "BENCH".equals(role)?new BigDecimal("1.30"):BigDecimal.ONE;
-  BigDecimal expected=valuation.multiply(SALARY_RATE).multiply(roleFactor);
+  BigDecimal expected=java.util.Arrays.asList("CORE","STARTER","ROTATION","BENCH").contains(role)?TradeMath.contractTarget(valuation,role):valuation.multiply(SALARY_RATE);
   BigDecimal salaryRatio=annualSalary.divide(expected,8,RoundingMode.HALF_UP);
   int durationAdjustment=years==null?0:(years-3)*2;
   factors.put("expectedAnnualSalary",expected.setScale(2,RoundingMode.HALF_UP));
@@ -97,7 +97,7 @@ public final class TradeAiPolicy {
   Map<String,Object> values=new LinkedHashMap<String,Object>();values.put("ruleVersion",RULE_VERSION);values.put("source",SOURCE);
   values.put("maxClubRounds",MAX_CLUB_ROUNDS);values.put("maxContractRounds",MAX_CONTRACT_ROUNDS);values.put("maxExchangePlayers",MAX_EXCHANGE_PLAYERS);values.put("maxInstallments",MAX_INSTALLMENTS);
   values.put("installmentDiscountRate",DISCOUNT_RATE);values.put("defaultBudget",DEFAULT_BUDGET);
-  values.put("expectedSalaryRate",SALARY_RATE);values.put("currency","GBP");
+  values.put("expectedSalaryRate",SALARY_RATE);Map<String,Object> roleFactors=new LinkedHashMap<String,Object>();for(String role:new String[]{"CORE","STARTER","ROTATION","BENCH"})roleFactors.put(role,playerInterest(BigDecimal.ONE,new BigDecimal("100"),role,null).factors.get("roleFactor"));values.put("contractRoleSalaryFactors",roleFactors);values.put("currency","GBP");
   values.put("automaticPayments",false);values.put("automaticOwnershipChanges",false);
   return Collections.unmodifiableMap(values);
  }

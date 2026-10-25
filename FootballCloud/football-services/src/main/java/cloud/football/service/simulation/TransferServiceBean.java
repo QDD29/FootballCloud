@@ -90,7 +90,9 @@ import java.util.*;
    }
    return paged(r,out);
   }
-  Requests.method(r,"POST");TransferOffer o=new TransferOffer();o.id=id("offer-");o.scenarioId=s.id;
+  Requests.method(r,"POST");
+  if(body.hasNonNull("idempotencyKey")){CommandReceipt cached=existing(r,s,actor,body,"offer:create");if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);}
+  TransferOffer o=new TransferOffer();o.id=id("offer-");o.scenarioId=s.id;
   o.playerId=Requests.text(body,"playerId");o.fromClub=Requests.text(body,"fromClub");o.toClub=Requests.text(body,"toClub");
   String acting=Requests.text(body,"actingClub");access.manager(s,acting,actor);
   access.club(s,o.fromClub);access.club(s,o.toClub);access.player(s,o.playerId);
@@ -101,7 +103,9 @@ import java.util.*;
   repo.save(o);OfferTerms extra=new OfferTerms();extra.offerId=o.id;extra.scenarioId=s.id;
   updateStructure(extra,o,body);repo.save(extra);
   event(s,o,actor,acting,null,"DRAFT","CREATE",null,null,r.requestId);
-  return Json.ok(r,offerView(o,acting.equals(o.fromClub),acting.equals(o.toClub)));
+  repo.flush();ApiResponse created=Json.ok(r,offerView(o,acting.equals(o.fromClub),acting.equals(o.toClub)));
+  if(body.hasNonNull("idempotencyKey"))saveReceipt(r,s,actor,body,"offer:create",created);
+  return created;
  }
 
  private ApiResponse transfers(ApiRequest r,Scenario s){
@@ -227,8 +231,12 @@ import java.util.*;
   if(sourceAction&&!isFrom||!sourceAction&&!isFrom&&!isTo)
    throw new DomainException("FORBIDDEN","代表球队不允许执行此报价操作");
   if("PUT".equals(action)){
-   Requests.method(r,"PUT");TransferRules.version(o.version,Requests.version(body));TransferRules.state(o.status,"DRAFT","COUNTERED");
-   terms(o,body);OfferTerms extra=requiredTerms(o);updateStructure(extra,o,body);repo.flush();return Json.ok(r,offerView(o,from,to));
+   Requests.method(r,"PUT");CommandReceipt cached=body.hasNonNull("idempotencyKey")?existing(r,s,actor,body,"offer:revise"):null;if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
+   TransferRules.version(o.version,Requests.version(body));TransferRules.state(o.status,"DRAFT","COUNTERED","ACCEPTED","READY_TO_SETTLE");String old=o.status;boolean reopen=Arrays.asList("ACCEPTED","READY_TO_SETTLE").contains(old);OfferTerms extra=requiredTerms(o);
+   if(reopen&&(extra.clubRound>=TradeAiPolicy.MAX_CLUB_ROUNDS||extra.contractRound>=TradeAiPolicy.MAX_CONTRACT_ROUNDS))throw new DomainException("NEGOTIATION_LIMIT","修改方案后仍需重新取得双方同意，剩余谈判轮次不足；不能重建报价绕过上限");
+   if(reopen)ownership(s,o,repo.registration(o.playerId));terms(o,body);updateStructure(extra,o,body);
+   if(reopen){o.status="DRAFT";extra.annualSalary=null;extra.contractYears=null;extra.squadRole=null;extra.signingFee=TradeMath.ZERO;extra.agentFee=TradeMath.ZERO;extra.aiResponse="REOPENED";event(s,o,actor,acting,old,o.status,"revise","用户修改已同意条款，原同意失效，需重新谈判",null,r.requestId);}
+   repo.flush();ApiResponse result=Json.ok(r,offerView(o,from,to));if(body.hasNonNull("idempotencyKey"))saveReceipt(r,s,actor,body,"offer:revise",result);return result;
   }
   if("DELETE".equals(action)){
    Requests.method(r,"DELETE");TransferRules.version(o.version,Requests.version(body));TransferRules.state(o.status,"DRAFT");
@@ -255,7 +263,7 @@ import java.util.*;
   else if("accept".equals(action)){TransferRules.state(o.status,"SUBMITTED");reg.reservedOfferId=o.id;o.status="ACCEPTED";}
   else if("reject".equals(action)){TransferRules.state(o.status,"SUBMITTED");o.status="REJECTED";reason=Requests.text(body,"reason");}
   else if("withdraw".equals(action)){TransferRules.state(o.status,"SUBMITTED","COUNTERED");o.status="WITHDRAWN";}
-  else if("cancel".equals(action)){TransferRules.state(o.status,"ACCEPTED","READY_TO_SETTLE");o.status="CANCELLED";reason=Requests.text(body,"reason");release(reg,o);}
+  else if("cancel".equals(action)){TransferRules.state(o.status,"DRAFT","SUBMITTED","COUNTERED","ACCEPTED","READY_TO_SETTLE");o.status="CANCELLED";reason=Requests.text(body,"reason");release(reg,o);}
   else if("contract".equals(action)){contract(s,o,extra,reg,body,actor);reason="个人合同第"+extra.contractRound+"轮，模拟回应"+extra.aiResponse;}
   else if("complete".equals(action)||"settle".equals(action)){
    TransferRules.state(o.status,"READY_TO_SETTLE");settle(s,o,extra,reg,actor,r,acting);
@@ -332,7 +340,7 @@ import java.util.*;
     String playerId=Requests.text(item,"playerId");
     if(o.playerId.equals(playerId)||!seen.add(playerId))throw invalid("交换球员不能重复或与目标球员相同");
     if(TradeMath.optional(item,"annualSalary",null)==null)throw invalid("交换球员年薪必填");
-    if(!item.has("contractYears")||!item.get("contractYears").canConvertToInt()
+    if(!item.has("contractYears")||!item.get("contractYears").isIntegralNumber()||!item.get("contractYears").canConvertToInt()
      ||item.get("contractYears").asInt()<1||item.get("contractYears").asInt()>5)throw invalid("交换球员合同年限须为1至5年");
     String role=Requests.text(item,"squadRole");
     if(!Arrays.asList("CORE","STARTER","ROTATION","BENCH").contains(role))throw invalid("交换球员球队定位无效");
@@ -440,12 +448,12 @@ import java.util.*;
  }
 
  private void contract(Scenario s,TransferOffer o,OfferTerms extra,Registration reg,JsonNode body,Actor actor){
-  TransferRules.state(o.status,"ACCEPTED");
+  TransferRules.state(o.status,"ACCEPTED","READY_TO_SETTLE");
   if(!o.id.equals(reg.reservedOfferId))throw new DomainException("TRANSFER_STATE_CONFLICT","球员交易占用已失效");
   if(extra.contractRound>=TradeAiPolicy.MAX_CONTRACT_ROUNDS)throw new DomainException("NEGOTIATION_LIMIT","球员合同谈判最多两轮");
   extra.annualSalary=TradeMath.optional(body,"annualSalary",null);
   if(extra.annualSalary==null)throw invalid("annualSalary必填");
-  if(!body.has("contractYears")||!body.get("contractYears").canConvertToInt())throw invalid("contractYears必填");
+  if(!body.has("contractYears")||!body.get("contractYears").isIntegralNumber()||!body.get("contractYears").canConvertToInt())throw invalid("contractYears须为1至5的整数");
   extra.contractYears=body.get("contractYears").asInt();
   if(extra.contractYears<1||extra.contractYears>5)throw invalid("合同年限须为1至5年");
   extra.squadRole=Requests.text(body,"squadRole");
@@ -457,12 +465,13 @@ import java.util.*;
   String response=TradeMath.playerDecision(extra.annualSalary,extra.valuationAmount,extra.squadRole,extra.contractRound);
   extra.aiResponse=response;
   if("ACCEPTED".equals(response))o.status="READY_TO_SETTLE";
+  else if("COUNTERED".equals(response))o.status="ACCEPTED";
   else if("REJECTED".equals(response)){o.status="PLAYER_REJECTED";release(reg,o);}
   revision(s,o,actor,"PLAYER_CONTRACT",extra.contractRound,response,
    Json.map("annualSalary",extra.annualSalary.toPlainString(),"contractYears",extra.contractYears,
     "squadRole",extra.squadRole,"signingFee",extra.signingFee.toPlainString(),"agentFee",extra.agentFee.toPlainString(),
     "currency","GBP","interestSource","SIMULATED_RULE"),extra.annualSalary,
-   extra.valuationAmount.multiply(new BigDecimal("0.08")).setScale(2,RoundingMode.HALF_UP));
+   TradeMath.contractTarget(extra.valuationAmount,extra.squadRole));
  }
 
  private String personality(String clubId){
@@ -624,10 +633,16 @@ import java.util.*;
  private ApiResponse obligations(ApiRequest r,Actor actor,JsonNode body,Scenario s,String[] parts){
   if(parts.length==4){
    Requests.method(r,"GET");String acting=r.parameter("actingClub");access.manager(s,acting,actor);
+   String status=r.parameter("status");
+   if(status!=null){status=status.trim().toUpperCase(Locale.ROOT);if(status.isEmpty()||"ALL".equals(status))status=null;else if(!Arrays.asList("PENDING","SETTLED").contains(status))throw new DomainException("INVALID_INPUT","义务状态须为ALL、PENDING或SETTLED");}
    List<Object> rows=new ArrayList<Object>();
    for(TradeObligation obligation:repo.obligations(s.id,acting)){
-    if(r.parameter("status")!=null&&!r.parameter("status").equals(obligation.status))continue;
-    rows.add(obligation);
+    if(status!=null&&!status.equals(obligation.status))continue;
+    com.fasterxml.jackson.databind.node.ObjectNode row=Json.MAPPER.valueToTree(obligation);
+    Transfer transfer=findTransfer(s,obligation.transferId);
+    if(r.parameter("playerId")!=null&&(transfer==null||!r.parameter("playerId").equals(transfer.playerId)))continue;
+    if(transfer!=null){SimulationPlayer player=repo.player(transfer.playerId);row.put("playerId",transfer.playerId);if(player!=null)row.put("playerName",player.displayName);}
+    rows.add(row);
    }
    return Json.ok(r,Json.map("items",rows,"currency","GBP","context","SIMULATION"));
   }

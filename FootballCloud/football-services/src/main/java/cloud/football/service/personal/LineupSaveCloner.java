@@ -35,6 +35,8 @@ public final class LineupSaveCloner {
   for(Object e:entities)if(!(e instanceof CommandReceipt)) {
    String old=entityId(e);if(!ids.containsKey(old))ids.put(old,"copy-"+UUID.randomUUID());
   }
+  // Buyout transfers have a synthetic unique offerId, without a TransferOffer row.
+  for(Object e:entities)if(e instanceof LoanAgreement){String old=entityId(e);ids.put("buyout-"+old,"buyout-"+reference(old,ids));}
   for(Object e:entities)if(e instanceof CommandReceipt)ids.put(entityId(e),Passwords.digest("COPY|"+newScenario+"|"+entityId(e)));
   for(Object e:entities)if(e instanceof ShortlistEntry) {ShortlistEntry shortlist=(ShortlistEntry)e;ids.put(shortlist.id,reference(shortlist.actingClub,ids)+"|"+reference(shortlist.playerId,ids));}
   return ids;

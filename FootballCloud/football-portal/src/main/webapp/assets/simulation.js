@@ -388,6 +388,8 @@
         state.draftGeneration = (state.draftGeneration || 0) + 1;
         state.savingOffer = false; state.offerSaveSerial = (state.offerSaveSerial || 0) + 1; els.offerForm.inert = false;
         els.offerForm.reset(); els.offerForm.elements.type.value = 'PERMANENT';
+        els.offerForm.elements.loanEndAt.required = false;
+        els.offerForm.elements.loanEndAt.closest('label').hidden = true;
         const clock = state.scenario && new Date(state.scenario.simulationClock).getTime();
         if (Number.isFinite(clock)) els.offerForm.elements.expiresAt.value = inputLocalTime(clock + 30 * 86400000);
         selectOfferPlayer(player, { fromDesk: true });
@@ -606,8 +608,8 @@
       const obligations = array(obligationResult.value.data); state.obligations = obligations; root.replaceChildren();
       obligations.filter(item => !item.clauseId).forEach(item => {
         const card = document.createElement('article'); card.className = 'trade-obligation';
-        const title = document.createElement('strong'); title.textContent = `${display(item.type || item.kind, '待处理义务')} · ${money(item.amount)}`;
-        const info = document.createElement('p'); info.textContent = [item.playerName || playerName(item.playerId), item.dueAt ? `到期 ${timestamp(item.dueAt)}` : '', item.status ? `状态 ${item.status}` : ''].filter(Boolean).join(' · ');
+        const title = document.createElement('strong'); title.textContent = `${item.type === 'INSTALLMENT' ? `分期付款 · 第 ${item.sequenceNumber} 期` : display(item.type || item.kind, '待处理义务')} · ${money(item.amount)}`;
+        const info = document.createElement('p'); info.textContent = [item.playerName || playerName(item.playerId), item.dueAt ? `到期 ${timestamp(item.dueAt)}` : '', item.status === 'SETTLED' ? '已支付' : item.status === 'PENDING' ? '待支付' : item.status ? `状态 ${item.status}` : ''].filter(Boolean).join(' · ');
         card.append(title, info);
         if (!item.clauseId && (item.status === 'PENDING' || item.status === 'TRIGGERED_PENDING_SETTLEMENT' || item.status === 'DUE')) {
           const button = document.createElement('button'); button.type = 'button'; button.className = 'small-action'; button.textContent = '确认结算';
@@ -650,7 +652,8 @@
     function card(row, target) {
       const clause=row.clause, article=document.createElement('article'); article.className='trade-obligation';
       const title=document.createElement('strong'); title.textContent=`${clauseLabels[clause.type] || clause.type} · ${row.player && row.player.displayName || playerName(row.transfer.playerId)}`;
-      const info=document.createElement('p'); info.textContent=[clause.amount ? money(clause.amount) : '',clause.percentage ? `${clause.percentage}%` : '',clause.conditionType ? `模拟${conditionLabels[clause.conditionType]}达到 ${clause.threshold} 次` : '',`受益方 ${clubName(clause.beneficiaryClub)}`, `付款方 ${clubName(clause.debtorClub)}`,({ACTIVE:'有效',TRIGGERED_PENDING_SETTLEMENT:'已触发，待手动结算',SETTLED:'已结算',EXERCISE_REQUESTED:'已申请，待另行谈判',LAPSED:'已失效'})[clause.status] || clause.status].filter(Boolean).join(' · ');
+      const right=['BUYBACK','FIRST_REFUSAL'].includes(clause.type);
+      const info=document.createElement('p'); info.textContent=[clause.amount ? money(clause.amount) : '',clause.percentage ? `${clause.percentage}%` : '',clause.conditionType ? `模拟${conditionLabels[clause.conditionType]}达到 ${clause.threshold} 次` : '',`${right ? '权利方' : '受益方'} ${clubName(clause.beneficiaryClub)}`, `${right ? '履约方' : '付款方'} ${clubName(clause.debtorClub)}`,({ACTIVE:'有效',TRIGGERED_PENDING_SETTLEMENT:'已触发，待手动结算',SETTLED:'已结算',EXERCISE_REQUESTED:'已申请，待另行谈判',EXERCISED:'已行使',LAPSED:'已失效'})[clause.status] || clause.status].filter(Boolean).join(' · ');
       article.append(title,info);
       if(clause.status==='TRIGGERED_PENDING_SETTLEMENT' && ['SELL_ON','BONUS'].includes(clause.type) && clause.debtorClub===selectedClubId()) {
         const button=document.createElement('button'); button.type='button'; button.className='small-action'; button.textContent='确认结算条款'; button.addEventListener('click',()=>executeExtra('clause-settle',row,clause,button)); article.append(button);
@@ -985,6 +988,7 @@
       if (!tradeEntryCurrent(navigation)) return false;
       if (!selected) throw new Error('无法读取当前存档，请更新后重试。');
       state.saveLoading = false; syncTradeDesk(); renderClubs(); renderScenarioSummary(); refreshOfferButton(); persistTradeSelection();
+      window.dispatchEvent(new CustomEvent('fc:agent-context', { detail: { lineupId: save.id } }));
       showStatus($('#trade-context-status'), ''); return true;
     } catch (error) {
       if (tradeEntryCurrent(navigation)) {
@@ -1486,7 +1490,7 @@
     if (previousUserId !== (state.user && state.user.id)) {
       cancelTradeEntry();
       state.serial++; state.scenario = null; state.rules = null; state.selectedOffer = null; state.dismissedSigningCards.clear();
-      state.saves = []; state.selectedSave = null; state.saveLoading = false;
+      state.saves = []; state.selectedSave = null; state.saveLoading = false; renderSavePicker();
       state.tradeContextKey = null; state.finance = state.context = state.roster = null;
       renderTradeFinance(); renderTradeRoster(); renderTradeWorkbench(null);
       state.savedSelection = readTradeSelection();
@@ -1558,6 +1562,9 @@
   els.offerForm.elements.type.addEventListener('change', () => { const isLoan = els.offerForm.elements.type.value === 'LOAN'; els.loanEnd.hidden = !isLoan; els.loanEnd.querySelector('input').required = isLoan; });
   window.addEventListener('fc:session', event => onSession(event.detail));
   window.addEventListener('fc:open-trade-lineup',event => openTradeLineup(event.detail));
+  window.addEventListener('fc:agent-trade-updated',event => {
+    if (state.selectedSave && event.detail && state.selectedSave.id === event.detail.lineupId) loadLineupSaves(state.selectedSave.id);
+  });
   window.addEventListener('fc:navigate', event => {
     if (event.detail && event.detail.view === 'simulation' && state.user) {
       loadLineupSaves(state.selectedSave && state.selectedSave.id || undefined);

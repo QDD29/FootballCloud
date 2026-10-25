@@ -10,6 +10,7 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class TradeAiPolicyTest {
+ @Test public void advertisedRoleSalaryFactorsMatchActualContractAcceptance(){java.util.Map<?,?> factors=(java.util.Map<?,?>)TradeAiPolicy.defaults().get("contractRoleSalaryFactors");for(String role:new String[]{"CORE","STARTER","ROTATION","BENCH"}){BigDecimal valuation=new BigDecimal("650000"),salary=valuation.multiply(TradeAiPolicy.SALARY_RATE).multiply((BigDecimal)factors.get(role));assertEquals("ACCEPTED",TradeMath.playerDecision(salary,valuation,role,1));assertNotEquals("ACCEPTED",TradeMath.playerDecision(salary.subtract(new BigDecimal("0.01")),valuation,role,1));}}
  private static BigDecimal n(String value){return new BigDecimal(value);}
 
  @Test public void missingInputsProduceExplicitNeutralSimulationScores(){

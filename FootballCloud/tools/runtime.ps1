@@ -1,6 +1,7 @@
 param([ValidateSet('mysql','wildfly','tomcat','status')][string]$Action='status')
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot 'runtime_ownership.ps1')
 try { $config=Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $projectRoot '.local/runtime.json') | ConvertFrom-Json } catch { throw 'Private runtime configuration cannot be parsed.' }
 function Read-ConfiguredPort($configuration,[string]$name,[int]$fallback) {
  $port=$fallback
@@ -29,12 +30,7 @@ function Get-PortOwners([int]$Port) {
  } | Sort-Object -Unique)
 }
 function Assert-ServiceOwner($Service,[int]$OwnerId) {
- $owner=Get-CimInstance Win32_Process -Filter "ProcessId=$OwnerId"
- if(!$owner -or !$owner.ExecutablePath -or !$owner.CommandLine) { throw "Cannot verify ownership of PID $OwnerId. No process was stopped." }
- if([IO.Path]::GetFullPath($owner.ExecutablePath) -ine [IO.Path]::GetFullPath($Service.Executable) -or
-  $owner.CommandLine.IndexOf($Service.Marker,[StringComparison]::OrdinalIgnoreCase) -lt 0) {
-  throw "Port conflict for $($Service.Name), PID $OwnerId. No process was stopped."
- }
+ Assert-FootballServiceOwner -Service $Service -OwnerId $OwnerId
 }
 if($Action -eq 'status') {
  foreach($service in $services) {

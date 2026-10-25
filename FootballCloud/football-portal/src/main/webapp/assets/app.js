@@ -21,7 +21,25 @@
     snapshotId: '', snapshots: [], players: [], page: 1, total: 0, selectedId: '',
     compared: [], playerNameById: new Map(), playerById: new Map(), teamNames: new Map(), attributeFilter: '', currentPlayer: null, attributes: [], warnings: [], requestSerial: 0, directorySerial: 0, definitions: []
   };
-  const session = { user: null, csrfToken: null, workspaces: [] };
+  const session = { user: null, csrfToken: null, workspaces: [], revision: 0 };
+  let sessionReadSerial = 0, sessionKnown = false;
+  const sessionChannel = typeof window.BroadcastChannel === 'function' ? new window.BroadcastChannel('footballcloud-session-sync-v1') : null;
+  function staleSession() { const error = new Error('登录状态已变化，旧请求已丢弃。'); error.stale = true; return error; }
+  function applySession(user, csrfToken, workspaces) {
+    const changed = !sessionKnown || JSON.stringify([session.user, session.csrfToken, session.workspaces]) !== JSON.stringify([user, csrfToken, workspaces]);
+    sessionKnown = true; if (!changed) return;
+    if (changed) session.revision++;
+    session.user = user; session.csrfToken = csrfToken; session.workspaces = workspaces;
+    els.userLabel.textContent = user ? safeText(user.displayName || user.username, '已登录') : '访客';
+    els.userLabel.title = els.userLabel.textContent;
+    $('#logout-button').hidden = !user; $('#account-action').hidden = Boolean(user); $('#account-action').textContent = '登录';
+    const role = user && user.role;
+    $('[data-nav="admin"]').hidden = !['ADMIN', 'MAINTAINER'].includes(role); $('[data-nav="users"]').hidden = role !== 'ADMIN';
+    window.dispatchEvent(new CustomEvent('fc:session', { detail: { user, workspaces, revision: session.revision } }));
+  }
+  function clearSession() { sessionReadSerial++; applySession(null, null, []); }
+  if (sessionChannel) sessionChannel.onmessage = event => { if (event.data && event.data.changed === true) { clearSession(); loadUser(); } };
+  window.addEventListener('focus', () => loadUser());
   let activeRelease = null;
   let releaseRefreshSerial = 0;
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -143,7 +161,8 @@
   function failureMessage(error) {
     let message = error.message || '请求未能完成。';
     if (error.status === 401 || error.code === 'UNAUTHENTICATED') message = '当前请求需要有效会话。请登录后重试。';
-    else if (error.status === 403 || error.code === 'FORBIDDEN') message = '当前账户没有权限查看这项数据。';
+    else if (error.code === 'CSRF_MISMATCH') message = '登录状态已变化，请重新登录并核对任务。';
+    else if (error.status === 403 || error.code === 'FORBIDDEN') message = '当前账户没有权限执行这项操作。';
     else if (error.status === 404 || error.code === 'NOT_FOUND') message = '服务尚未提供此资源，或资源不存在。';
     else if (error.status === 503 || error.code === 'SERVICE_UNAVAILABLE') message = '业务服务暂不可用，请稍后重试。';
     else if (error instanceof TypeError) message = '无法连接到 Football Cloud 服务，请检查服务状态后重试。';
@@ -153,14 +172,22 @@
 
   async function api(path, options = {}) {
     const method = String(options.method || 'GET').toUpperCase();
+    const revision = session.revision, owner = session.user && session.user.id;
+    const privateRequest = /^\/(agent\/|me(?:\/|$)|scenarios(?:\/|$)|offers\/|admin\/|workspaces\/)/.test(path);
+    const identityRequest = path === '/me' || path === '/session' || path === '/me/password';
+    const identityWrite = method !== 'GET' && (path === '/session' || path === '/me/password');
+    if (identityWrite) sessionReadSerial++;
     const isForm = typeof FormData !== 'undefined' && options.body instanceof FormData;
     const headers = { Accept: 'application/json', ...(options.body && !isForm ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) };
+    if (owner && privateRequest && path !== '/me') headers['X-Actor-Id'] = owner;
     if (!['GET', 'HEAD', 'OPTIONS'].includes(method) && session.csrfToken) headers['X-CSRF-Token'] = session.csrfToken;
     const response = await fetch(`${API_BASE}${path}`, { ...options, method, credentials: 'same-origin', headers });
     let body;
     try { body = await response.json(); } catch (_) { body = null; }
+    if (privateRequest && !identityRequest && revision !== session.revision) throw staleSession();
     if (!response.ok || !body) {
       const detail = body && (body.error || body);
+      if (path !== '/me' && !(path === '/session' && method === 'POST') && (response.status === 401 || detail && detail.code === 'CSRF_MISMATCH')) { clearSession(); Promise.resolve().then(loadUser); }
       throw new ApiFailure(
         safeText(detail && detail.message, `服务返回 HTTP ${response.status}`),
         response.status,
@@ -168,6 +195,7 @@
         (body && body.meta && body.meta.requestId) || (detail && detail.requestId)
       );
     }
+    if (identityWrite) { clearSession(); if (sessionChannel) sessionChannel.postMessage({ changed: true }); }
     setConnection('ready', '业务服务已连接');
     return body;
   }
@@ -1077,35 +1105,14 @@
   }
 
   async function loadUser() {
+    const serial = ++sessionReadSerial;
     try {
-      const response = await api('/me');
-      session.user = response.data && (response.data.user || response.data);
-      session.csrfToken = response.data && response.data.csrfToken;
-      session.workspaces = Array.isArray(response.data && response.data.workspaces) ? response.data.workspaces : [];
-      const user = session.user;
-      els.userLabel.textContent = user ? safeText(user.displayName || user.username, '已登录') : '访客';
-      $('#logout-button').hidden = !user;
-      $('#account-action').hidden = Boolean(user);
-      $('#account-action').textContent = '登录';
-      els.userLabel.title = els.userLabel.textContent;
-      const role = user && user.role;
-      const maintainer = role === 'ADMIN' || role === 'MAINTAINER';
-      $('[data-nav="admin"]').hidden = !maintainer;
-      $('[data-nav="users"]').hidden = role !== 'ADMIN';
-      window.dispatchEvent(new CustomEvent('fc:session', { detail: { user: session.user, workspaces: session.workspaces } }));
+      const response = await api('/me'); if (serial !== sessionReadSerial) return;
+      const data = response.data || {};
+      applySession(data.user || data, data.csrfToken, Array.isArray(data.workspaces) ? data.workspaces : []);
     } catch (error) {
-      if (error.status === 401 || error.code === 'UNAUTHENTICATED') {
-        session.user = null; session.csrfToken = null; session.workspaces = [];
-        els.userLabel.textContent = '访客';
-        $('#account-action').textContent = '登录';
-        $('#account-action').hidden = false;
-        els.userLabel.title = '访客';
-        $('#logout-button').hidden = true;
-        $('[data-nav="admin"]').hidden = true; $('[data-nav="users"]').hidden = true;
-        window.dispatchEvent(new CustomEvent('fc:session', { detail: { user: null, workspaces: [] } }));
-        return;
-      }
-      // Account status does not block public FC snapshot browsing.
+      if (serial !== sessionReadSerial) return;
+      if (error.status === 401 || error.code === 'UNAUTHENTICATED') { applySession(null, null, []); return; }
       console.info('Session status is unavailable.');
     }
   }
@@ -1204,7 +1211,7 @@
     positionLabel,
     getRelease: () => activeRelease,
     refreshRelease,
-    getSession: () => ({ user: session.user, csrfToken: session.csrfToken, workspaces: session.workspaces }),
+    getSession: () => ({ user: session.user, csrfToken: session.csrfToken, workspaces: session.workspaces, revision: session.revision }),
     refreshSession: loadUser,
     navigate,
     confirm: message => requestDialog('confirm', message),

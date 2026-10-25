@@ -15,7 +15,27 @@ import static org.junit.Assert.*;
 
 /** Service-level regression tests. Database locking and JTA rollback require integration tests. */
 public class TradeSettlementServiceTest {
+ @Test public void personalCounterAmountMatchesRoleAdjustedAcceptance()throws Exception{Fixture f=new Fixture();f.readyOffer("LOAN","10");f.repo.offer("offer").status="ACCEPTED";f.repo.terms("offer").valuationAmount=money("642500");f.repo.terms("offer").contractRound=0;f.transfers.handle(revisedContract(f,"counter-target","50000"),f.actor);assertEquals("COUNTERED",f.repo.terms("offer").aiResponse);assertEquals(money("59110"),f.repo.revisions.get(0).targetValue);f.transfers.handle(revisedContract(f,"accept-target","59110"),f.actor);assertEquals("READY_TO_SETTLE",f.repo.offer("offer").status);assertEquals(1,f.repo.offers.size());}
+ @Test public void agreedLoanCanReviseCoreTermsWithoutCreatingAnotherOffer()throws Exception{Fixture f=new Fixture();f.readyOffer("LOAN","10");f.repo.terms("offer").clubRound=1;f.repo.terms("offer").contractRound=1;ApiRequest r=f.command("/offers/offer","buyer","revise-loan");r.method="PUT";r.body="{\"actingClub\":\"buyer\",\"expectedVersion\":0,\"idempotencyKey\":\"revise-loan\",\"type\":\"LOAN\",\"fee\":\"9\",\"expiresAt\":\"1970-01-01T00:01:40Z\",\"loanEndAt\":\"1970-01-01T00:05:00Z\",\"borrowerSalarySharePercent\":\"40\"}";f.transfers.handle(r,f.actor);assertEquals("DRAFT",f.repo.offer("offer").status);assertEquals(1,f.repo.offers.size());assertEquals(1,f.repo.terms("offer").clubRound);assertEquals(1,f.repo.terms("offer").contractRound);assertNull(f.repo.terms("offer").contractYears);expect("TRANSFER_STATE_CONFLICT",()->f.transfers.handle(f.command("/offers/offer/settle","buyer","blocked-revision"),f.actor));assertTrue(f.repo.transfers.isEmpty());}
  private static BigDecimal money(String value){return new BigDecimal(value).setScale(2);}
+ private static ApiRequest revisedContract(Fixture f,String key,String salary){ApiRequest r=f.command("/offers/offer/contract","buyer",key);r.body="{\"actingClub\":\"buyer\",\"expectedVersion\":0,\"idempotencyKey\":\""+key+"\",\"annualSalary\":\""+salary+"\",\"contractYears\":1,\"squadRole\":\"ROTATION\",\"signingFee\":\"0\",\"agentFee\":\"0\"}";return r;}
+ @Test public void agreedContractCanBeRevisedOnSameOfferBeforeSettlement()throws Exception{Fixture f=new Fixture();f.readyOffer("PERMANENT","10");f.repo.terms("offer").valuationAmount=money("100");f.repo.terms("offer").contractRound=1;ApiRequest r=revisedContract(f,"revision","100");ApiResponse first=f.transfers.handle(r,f.actor);assertEquals("READY_TO_SETTLE",f.repo.offer("offer").status);assertEquals(1,f.repo.offers.size());assertEquals(1,f.repo.terms("offer").contractYears.intValue());assertEquals(2,f.repo.terms("offer").contractRound);assertEquals("offer",f.repo.registration("player").reservedOfferId);assertEquals("seller",f.repo.registration("player").owningClub);assertEquals(money("100"),f.repo.finance("buyer",true).cashBalance);assertTrue(f.repo.transfers.isEmpty());assertEquals(first.json,f.transfers.handle(r,f.actor).json);assertEquals(2,f.repo.terms("offer").contractRound);}
+ @Test public void counterToReopenedContractClearsReadyState()throws Exception{Fixture f=new Fixture();f.readyOffer("PERMANENT","10");f.repo.terms("offer").valuationAmount=money("100");f.repo.terms("offer").contractRound=0;f.transfers.handle(revisedContract(f,"counter-revision","8"),f.actor);assertEquals("ACCEPTED",f.repo.offer("offer").status);assertEquals("COUNTERED",f.repo.terms("offer").aiResponse);expect("TRANSFER_STATE_CONFLICT",()->f.transfers.handle(f.command("/offers/offer/settle","buyer","blocked-settle"),f.actor));assertTrue(f.repo.transfers.isEmpty());}
+ @Test public void contractRevisionCannotExceedRoundsOrOperateAfterSettlement()throws Exception{Fixture f=new Fixture();f.readyOffer("PERMANENT","10");f.repo.terms("offer").contractRound=2;expect("NEGOTIATION_LIMIT",()->f.transfers.handle(revisedContract(f,"too-many","100"),f.actor));f.repo.offer("offer").status="COMPLETED";expect("TRANSFER_STATE_CONFLICT",()->f.transfers.handle(revisedContract(f,"done","100"),f.actor));}
+
+ @Test public void obligationsAllStatusAndPlayerFilterPreserveActualSequence() throws Exception {
+  Fixture f=new Fixture();f.pendingInstallment("buyer","10");f.repo.obligations.get("obligation").sequenceNumber=3;
+  for(String status:new String[]{"all","ALL","","pending","PENDING"}){
+   ApiRequest r=new ApiRequest();r.method="GET";r.path="/scenarios/scene/obligations";r.query.put("actingClub","buyer");r.query.put("status",status);r.query.put("playerId","player");
+   com.fasterxml.jackson.databind.JsonNode rows=cloud.football.service.support.Json.MAPPER.readTree(f.transfers.handle(r,f.actor).json).path("data").path("items");
+   assertEquals(status,1,rows.size());assertEquals(3,rows.get(0).path("sequenceNumber").asInt());
+   r.query.put("playerId","another");assertEquals(0,cloud.football.service.support.Json.MAPPER.readTree(f.transfers.handle(r,f.actor).json).path("data").path("items").size());
+  }
+ }
+ @Test public void obligationsUnknownStatusIsAnErrorInsteadOfAnEmptyLedger() throws Exception {
+  final Fixture f=new Fixture();f.pendingInstallment("buyer","10");final ApiRequest r=new ApiRequest();r.method="GET";r.path="/scenarios/scene/obligations";r.query.put("actingClub","buyer");r.query.put("status","UNPAID");
+  expect("INVALID_INPUT",new Action(){public void run(){f.transfers.handle(r,f.actor);}});
+ }
 
  @Test public void historyTotalsUseSettledTradeCashAndExcludeBudgetAdjustments() throws Exception {
   Fixture f=new Fixture();
@@ -249,6 +269,57 @@ public class TradeSettlementServiceTest {
   assertEquals(money("100"),f.repo.accounts.get("original").cashBalance);
  }
 
+ @Test public void threeDifferentBonusesAccumulateIndependentlyAndPayExactPence() throws Exception {
+  Fixture f=new Fixture();f.readyOffer("PERMANENT","10");
+  f.repo.terms("offer").clausesJson="[{\"type\":\"BONUS\",\"conditionType\":\"GOALS\",\"threshold\":\"3\",\"amount\":\"0.01\"},{\"type\":\"BONUS\",\"conditionType\":\"ASSISTS\",\"threshold\":\"3\",\"amount\":\"12.34\"},{\"type\":\"BONUS\",\"conditionType\":\"HONOUR\",\"threshold\":\"1\",\"amount\":\"30\"}]";
+  f.transfers.handle(f.command("/offers/offer/settle","buyer","bonus-deal"),f.actor);
+  for(int i=0;i<2;i++)performance(f,"count-"+i,1);
+  assertTrue(f.repo.obligations.isEmpty());assertEquals(money("90"),f.repo.finance("buyer",true).cashBalance);
+  performance(f,"count-2",1);assertEquals(2,f.repo.obligations.size());assertEquals(money("12.35"),f.repo.finance("buyer",true).reservedObligations);
+  long seed=0;for(;seed<1000;seed++){Random r=new Random(seed);r.nextInt(4);r.nextInt(3);r.nextInt(3);if(r.nextInt(20)==0)break;}
+  performance(f,"honour",seed);assertEquals(3,f.repo.obligations.size());assertEquals(money("42.35"),f.repo.finance("buyer",true).reservedObligations);
+  for(TradeClause clause:new ArrayList<TradeClause>(f.repo.clauses.values())){
+   ApiRequest pay=f.command("/scenarios/scene/extras/clauses/"+clause.id+"/settle","buyer","pay-"+clause.id);ApiResponse first=f.extras.handle(pay,f.actor);assertEquals(first.json,f.extras.handle(pay,f.actor).json);
+  }
+  performance(f,"after-payment",seed);assertEquals(3,f.repo.obligations.size());
+  assertEquals(money("47.65"),f.repo.finance("buyer",true).cashBalance);assertEquals(money("0"),f.repo.finance("buyer",true).reservedObligations);
+  assertEquals(money("200"),f.repo.finance("buyer",true).cashBalance.add(f.repo.finance("seller",true).cashBalance));
+ }
+ @Test public void bonusIgnoresPerformanceBeforeTheSignedDeal() throws Exception {
+  Fixture f=new Fixture();f.repo.registration("player").playingClub="buyer";performance(f,"old",1);
+  f.repo.events.get(0).recordedAt=1;f.repo.registration("player").playingClub="seller";f.readyOffer("PERMANENT","10");
+  f.repo.terms("offer").clausesJson="[{\"type\":\"BONUS\",\"conditionType\":\"GOALS\",\"threshold\":\"2\",\"amount\":\"1\"}]";
+  f.transfers.handle(f.command("/offers/offer/settle","buyer","deal"),f.actor);performance(f,"new",1);assertTrue(f.repo.obligations.isEmpty());
+  performance(f,"new2",1);assertEquals(1,f.repo.obligations.size());
+ }
+ @Test public void fourInstallmentsAndMandatoryBuyoutSettleInEitherOrder() throws Exception {
+  for(boolean buyoutFirst:new boolean[]{false,true}){
+   Fixture f=new Fixture();f.readyOffer("LOAN","40");OfferTerms terms=f.repo.terms("offer");terms.upfrontAmount=money("0");terms.installmentsJson="[{\"amount\":\"10\"},{\"amount\":\"10\"},{\"amount\":\"10\"},{\"amount\":\"10\"}]";
+   terms.borrowerSalarySharePercent=money("100");terms.clausesJson="[{\"type\":\"BUYOUT\",\"buyoutType\":\"MANDATORY\",\"amount\":\"25\"}]";
+   f.transfers.handle(f.command("/offers/offer/settle","buyer","deal"),f.actor);assertEquals(money("65"),f.repo.finance("buyer",true).reservedObligations);assertEquals(5,f.repo.obligations.size());
+   String buyoutPath="/scenarios/scene/extras/loans/"+f.repo.loan.id+"/buyout";
+   if(buyoutFirst)f.extras.handle(f.command(buyoutPath,"buyer","buyout"),f.actor);
+   for(TradeObligation obligation:new ArrayList<TradeObligation>(f.repo.obligations.values()))if("INSTALLMENT".equals(obligation.type))f.transfers.handle(f.command("/scenarios/scene/obligations/"+obligation.id+"/settle","buyer","pay-"+obligation.id),f.actor);
+   if(!buyoutFirst)f.extras.handle(f.command(buyoutPath,"buyer","buyout"),f.actor);
+   assertEquals(money("35"),f.repo.finance("buyer",true).cashBalance);assertEquals(money("0"),f.repo.finance("buyer",true).reservedObligations);assertEquals("buyer",f.repo.registration("player").owningClub);
+  }
+ }
+ @Test public void optionalReturnLapsesBuyoutButKeepsUnpaidLoanFeeInstallments() throws Exception {
+  Fixture f=new Fixture();f.readyOffer("LOAN","20");OfferTerms terms=f.repo.terms("offer");terms.upfrontAmount=money("0");terms.installmentsJson="[{\"amount\":\"20\"}]";terms.borrowerSalarySharePercent=money("0");terms.clausesJson="[{\"type\":\"BUYOUT\",\"buyoutType\":\"OPTIONAL\",\"amount\":\"25\"}]";
+  f.transfers.handle(f.command("/offers/offer/settle","buyer","loan"),f.actor);f.transfers.handle(f.command("/scenarios/scene/loans/"+f.repo.loan.id+"/return","buyer","return"),f.actor);
+  assertEquals(money("20"),f.repo.finance("buyer",true).reservedObligations);assertEquals("LAPSED",f.repo.clauses.values().iterator().next().status);
+  TradeObligation installment=f.repo.obligations.values().iterator().next();f.transfers.handle(f.command("/scenarios/scene/obligations/"+installment.id+"/settle","buyer","pay"),f.actor);assertEquals(money("80"),f.repo.finance("buyer",true).cashBalance);assertEquals(money("0"),f.repo.finance("buyer",true).reservedObligations);
+ }
+ @Test public void futureInstallmentsAndMandatoryBuyoutCannotExceedBudgetByOnePenny() throws Exception {
+  Fixture f=new Fixture();f.readyOffer("LOAN","40");OfferTerms t=f.repo.terms("offer");t.upfrontAmount=money("0");t.installmentsJson="[{\"amount\":\"40\"}]";t.clausesJson="[{\"type\":\"BUYOUT\",\"buyoutType\":\"MANDATORY\",\"amount\":\"60.01\"}]";
+  expect("INSUFFICIENT_BUDGET",()->f.transfers.handle(f.command("/offers/offer/settle","buyer","over"),f.actor));assertTrue(f.repo.transfers.isEmpty());assertEquals(money("100"),f.repo.finance("buyer",true).cashBalance);
+ }
+ @Test public void fractionalContractYearsCannotBeSilentlyTruncated() throws Exception {
+  Fixture f=new Fixture();f.readyOffer("PERMANENT","10");f.repo.offer("offer").status="ACCEPTED";
+  ApiRequest r=f.command("/offers/offer/contract","buyer","fractional");r.body="{\"actingClub\":\"buyer\",\"expectedVersion\":0,\"idempotencyKey\":\"fractional\",\"annualSalary\":\"1000000\",\"contractYears\":2.5,\"squadRole\":\"CORE\",\"signingFee\":\"0\",\"agentFee\":\"0\"}";
+  expect("INVALID_INPUT",()->f.transfers.handle(r,f.actor));
+ }
+ private static ApiResponse performance(Fixture f,String key,long seed){ApiRequest r=f.command("/scenarios/scene/extras/events/simulate","buyer",key);r.body=r.body.substring(0,r.body.length()-1)+",\"playerId\":\"player\",\"seed\":"+seed+"}";return f.extras.handle(r,f.actor);}
  private interface Action {void run();}
  private static void expect(String code,Action action){
   try{action.run();fail("Expected "+code);}catch(DomainException exception){assertEquals(code,exception.code);}

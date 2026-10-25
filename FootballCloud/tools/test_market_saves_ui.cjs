@@ -18,7 +18,7 @@ function node() {
     add(option) { this.options.push(option); }, reset() {}, setAttribute() {}, removeAttribute() {} };
 }
 function fixture() {
-  const nodes = new Map(), calls = [], pending = [], messages = [], storage = new Map(), tabs = [];
+  const nodes = new Map(), calls = [], pending = [], messages = [], storage = new Map(), tabs = [], events = [];
   const $ = selector => { if (!nodes.has(selector)) nodes.set(selector, node()); return nodes.get(selector); };
   const saves = [
     { id: 'a', name: 'Save A', saveManaged: true, contextId: 'scene-a', actingClub: 'club-a' },
@@ -32,7 +32,8 @@ function fixture() {
     'targetClub', 'shortlistClub', 'clockTime', 'marketKeyword', 'marketClub', 'offerForm', 'membershipHistory', 'clockPreview', 'clockStatus'].map(key => [key, node()]));
   let hold, canManage = true, lineups = saves;
   const sandbox = { state, els, $, console, Number, String, JSON, Map, Set, URLSearchParams,
-    window: { localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) } },
+    CustomEvent: function(type, options) { this.type = type; this.detail = options.detail; },
+    window: { dispatchEvent: event => events.push(event), localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) } },
     Option: function(text, value) { this.textContent = text; this.value = value; },
     query: values => new URLSearchParams(values).toString(), array: value => Array.isArray(value) ? value : [],
     app: { failureMessage: error => error.message, confirm: async () => true },
@@ -62,7 +63,7 @@ function fixture() {
     loadOffers: async () => {}, loadTransfers: async () => {}, loadShortlist: async () => {}, loadObligations: async () => {},
     currentScenarioPath: () => `/scenarios/${state.scenario.id}`, showSimTab: tab => tabs.push(tab) };
   vm.createContext(sandbox); vm.runInContext(production, sandbox);
-  return { sandbox, state, calls, pending, messages, storage, tabs, saves,
+  return { sandbox, state, calls, pending, messages, storage, tabs, saves, events,
     hold: predicate => { hold = predicate; }, canManage: value => { canManage = value; }, lineups: value => { lineups = value; } };
 }
 (async () => {
@@ -82,6 +83,7 @@ function fixture() {
     assert.equal(binding.path, '/scenarios/scene-b/context'); assert.equal(binding.body.lineupId, 'b');
     assert.equal(binding.body.actingClub, 'club-b'); assert.equal(binding.body.expectedVersion, 2);
     assert.equal(h.state.context.lineupId, 'b'); assert.equal(h.state.saveLoading, false); assert.equal(h.tabs.at(-1), 'market');
+    assert.equal(h.events.at(-1).type, 'fc:agent-context'); assert.equal(h.events.at(-1).detail.lineupId, 'b');
     assert.deepEqual(JSON.parse(h.storage.get('fc-trade-save-v2:owner')), { lineupId: 'b' });
     const op = h.sandbox.tradeOperationContext(null); assert.equal(op.lineupId, 'b'); assert.equal(op.isContextCurrent(), true);
     h.state.selectedSave = { ...h.state.selectedSave, id: 'same-scene-other-plan' };

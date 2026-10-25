@@ -1,6 +1,7 @@
 param([ValidateRange(30,600)][int]$TimeoutSeconds = 180)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot 'runtime_ownership.ps1')
 $lock = New-Object System.Threading.Mutex($false, 'Local\FootballCloudDevelopmentStartup')
 $lockHeld = $false
 $result = 1
@@ -22,16 +23,7 @@ function Get-PortOwners([int]$Port) {
 }
 
 function Assert-ServiceOwner($Service, [int]$OwnerId) {
-    $process = Get-CimInstance Win32_Process -Filter "ProcessId=$OwnerId"
-    if (!$process -or !$process.ExecutablePath -or !$process.CommandLine) {
-        throw "Cannot verify ownership of PID $OwnerId. No process was stopped."
-    }
-    $expectedExe = [IO.Path]::GetFullPath($Service.Executable)
-    $actualExe = [IO.Path]::GetFullPath($process.ExecutablePath)
-    if ($actualExe -ine $expectedExe -or
-        $process.CommandLine.IndexOf($Service.Marker, [StringComparison]::OrdinalIgnoreCase) -lt 0) {
-        throw "Port conflict for $($Service.Name), PID $OwnerId. No process was stopped."
-    }
+    Assert-FootballServiceOwner -Service $Service -OwnerId $OwnerId
 }
 
 function Test-ServicePorts($Service) {

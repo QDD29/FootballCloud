@@ -9,8 +9,9 @@ public final class SimulationViews {
   if("DRAFT".equals(o.status)){if(from||to)actions.addAll(Arrays.asList("edit","negotiate","delete"));if(to)actions.add("submit");}
   if("SUBMITTED".equals(o.status)){if(from)actions.addAll(Arrays.asList("accept","reject"));if(to)actions.add("withdraw");if(from||to)actions.add("negotiate");}
   if("COUNTERED".equals(o.status)){if(from||to)actions.addAll(Arrays.asList("edit","negotiate","withdraw"));}
-  if("ACCEPTED".equals(o.status)){if(from||to)actions.addAll(Arrays.asList("contract","cancel"));}
-  if("READY_TO_SETTLE".equals(o.status)){if(from||to)actions.addAll(Arrays.asList("settle","cancel"));}
+  if("ACCEPTED".equals(o.status)){if(from||to)actions.addAll(Arrays.asList("edit","contract","cancel"));}
+  if("READY_TO_SETTLE".equals(o.status)){if(from||to)actions.addAll(Arrays.asList("edit","contract","settle","cancel"));}
+  if(Arrays.asList("DRAFT","SUBMITTED","COUNTERED").contains(o.status)&&(from||to))actions.add("cancel");
   return Json.map("id",o.id,"scenarioId",o.scenarioId,"playerId",o.playerId,"fromClub",o.fromClub,"toClub",o.toClub,
    "type",o.type,"status",o.status,"fee",o.fee==null?null:o.fee.toPlainString(),"currency","GBP",
    "feeBasis","LOAN".equals(o.type)?"全租借期模拟租借费":"固定模拟转会费","expiresAt",time(o.expiresAt),

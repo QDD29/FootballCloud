@@ -82,12 +82,11 @@ public final class TradeMath {
  public static String playerDecision(BigDecimal annualSalary,BigDecimal valuation,String role,int round){
   if(round<1||round>TradeAiPolicy.MAX_CONTRACT_ROUNDS)throw invalid("球员合同谈判最多两轮");
   if(annualSalary==null||annualSalary.signum()<0||valuation==null||valuation.signum()<=0)throw invalid("球员合同金额无效");
-  BigDecimal expected=valuation.multiply(TradeAiPolicy.SALARY_RATE).setScale(2,RoundingMode.HALF_UP);
-  BigDecimal roleFactor="CORE".equals(role)?new BigDecimal("0.85"):"STARTER".equals(role)?BigDecimal.ONE:"ROTATION".equals(role)?new BigDecimal("1.15"):new BigDecimal("1.30");
-  BigDecimal target=expected.multiply(roleFactor);
+  BigDecimal target=contractTarget(valuation,role);
   if(annualSalary.compareTo(target)>=0)return "ACCEPTED";
   if(round==2||annualSalary.compareTo(target.multiply(new BigDecimal("0.65")))<0)return "REJECTED";
   return "COUNTERED";
  }
+ public static BigDecimal contractTarget(BigDecimal valuation,String role){BigDecimal expected=valuation.multiply(TradeAiPolicy.SALARY_RATE).setScale(2,RoundingMode.HALF_UP);BigDecimal factor="CORE".equals(role)?new BigDecimal("0.85"):"STARTER".equals(role)?BigDecimal.ONE:"ROTATION".equals(role)?new BigDecimal("1.15"):new BigDecimal("1.30");return expected.multiply(factor).setScale(2,RoundingMode.CEILING);}
  private static DomainException invalid(String message){return new DomainException("INVALID_INPUT",message);}
 }
