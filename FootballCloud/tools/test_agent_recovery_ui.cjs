@@ -14,11 +14,11 @@ const data = status => ({ id: 'agent-r', lineupId: 'save', title: 'test', status
 const deferred = () => { let resolve, reject; const promise = new Promise((a, b) => { resolve = a; reject = b; }); return { promise, resolve, reject }; };
 function fixture(options = {}) {
  const calls = [], events = [], buttons = [], listeners = {}; let route = async () => { throw Error('unconfigured route'); }; let n = 0;
- const context = { console, crypto: { randomUUID: () => 'stable-' + ++n }, Option: function(text, value) { this.textContent = text; this.value = value; }, CustomEvent: function(type, value) { this.type = type; this.detail = value.detail; },
+ const context = { console, URLSearchParams, crypto: { randomUUID: () => 'stable-' + ++n }, Option: function(text, value) { this.textContent = text; this.value = value; }, CustomEvent: function(type, value) { this.type = type; this.detail = value.detail; },
   document: { createElement: tag => { const el = new Element(tag); if (tag === 'button') buttons.push(el); return el; }, createTextNode: text => new Element('text', text), body: new Element('body') },
   window: { ...(options.window || {}), addEventListener(name, fn) { (listeners[name] ||= []).push(fn); }, dispatchEvent: event => events.push(event), fcApp: { getSession: () => options.session || ({ user: { id: 'u' } }), failureMessage: error => error.message, request: async (path, options = {}) => { const call = { path, method: options.method || 'GET', body: options.body ? JSON.parse(options.body) : undefined }; calls.push(call); return { data: await route(call) }; }, navigate() {} } }
  };
- vm.createContext(context); vm.runInContext(source.replace(/\}\)\(\);\s*$/, 'window.testAgent = { state, root, input, composer, saveSelect, historySelect, settingsPane, showSettings, open, render, pump, control, continueRun, recover, approve, createRun, api, fail, chooseCandidate, submitMessage, recruitmentCard }; })();'), context);
+ vm.createContext(context); vm.runInContext(source.replace(/\}\)\(\);\s*$/, 'window.testAgent = { state, root, input, composer, saveSelect, historySelect, settingsPane, showSettings, open, render, pump, control, continueRun, recover, approve, createRun, api, fail, chooseCandidate, submitMessage, recruitmentCard, followup, taskPane, loadTasks, taskDetail, prepareTask, switchTasks, changeScope }; })();'), context);
  const t = context.window.testAgent; t.state.selected = 'save'; t.state.settings = { configured: true }; t.root.hidden = false;
  return { t, calls, events, buttons, emit: name => (listeners[name] || []).forEach(fn => fn()), setRoute: fn => { route = fn; } };
 }

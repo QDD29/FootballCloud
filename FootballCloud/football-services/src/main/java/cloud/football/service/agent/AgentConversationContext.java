@@ -18,7 +18,7 @@ final class AgentConversationContext {
    if(!value.isObject())return wire;
    ObjectNode current=value.deepCopy();
    if("trade_explain".equals(wire.path("name").asText())&&current.path("basis").path("followups").isObject()){
-    current.remove("text");for(JsonNode item:current.path("basis").path("followups").path("items"))((ObjectNode)item).remove("source");current.put("modelViewNotice","完整原始实体和已展示说明保留在审计中；此处保留本轮核验状态、金额、合同条件和入口。省略不是数据不存在，也不是新增授权。");wire.put("content",current.toString());
+    current.remove("text");((ObjectNode)current.path("basis").path("followups")).remove("players");for(JsonNode item:current.path("basis").path("followups").path("items"))((ObjectNode)item).remove("source");current.put("modelViewNotice","完整原始实体和已展示说明保留在审计中；此处保留本轮核验状态、金额、合同条件和入口。省略不是数据不存在，也不是新增授权。");wire.put("content",current.toString());
    }else if(own!=null&&"trade_read".equals(own.toolName)&&"context".equals(AgentModelGateway.parse(own.argumentsJson).path("resource").asText())&&current.path("finance").isObject()){
     ((ObjectNode)current.path("finance")).remove("entries");current.put("ledgerNotice","此模型上下文省略重复完整流水，不能据此推断未付款；具体状态与关联流水请用trade_explain FOLLOWUPS或OFFER核验。");wire.put("content",current.toString());
    }

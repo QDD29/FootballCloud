@@ -8,7 +8,7 @@ import java.util.*;
 
 /** Facts and possible routes are not authorization. Every final action uses the existing confirmation path. */
 final class AgentFollowupFacts {
- static final String VERSION="FOLLOWUP_FACTS_V1";
+ static final String VERSION="FOLLOWUP_FACTS_V2";
  private AgentFollowupFacts(){}
  static boolean requested(String text){return text.matches("(?s).*(分期|买断|条款|义务|待办|奖金|购买权|归还).*")&&text.matches("(?s).*(解释|说明|状态|哪些|没付|未付|付过|进度|查看|看看|是否|能否).*");}
  static String unconditional(String text){return text.replaceAll("(?:如果|若)?(?:已经|已)(?:结算|支付|买断|归还)(?:了)?(?:则|就)(?:不要|别|不)(?:再|继续)?(?:支付|结算|买断|归还)","");}
@@ -20,11 +20,11 @@ final class AgentFollowupFacts {
  static boolean collection(String text){String relevant=text.replaceAll("(?:不看|不(?:要|用|是)|无需)(?:全部|所有)","");return java.util.regex.Pattern.compile("全部|所有|各笔|各期|第\\s*[0-9一二三四五六七八九]+\\s*期.{0,120}第?\\s*[0-9一二三四五六七八九]+\\s*期").matcher(relevant).find();}
  static boolean statusRequested(String text){return requested(text)&&java.util.regex.Pattern.compile("状态|没付|未付|已付|已支付|已结算|待付|待办|义务|后续").matcher(text).find();}
  static ObjectNode continuation(cloud.football.persistence.agent.AgentRun run,List<cloud.football.persistence.agent.AgentStep> steps){
-  Map<String,Set<Integer>> seen=new HashMap<String,Set<Integer>>();Map<String,Integer> totals=new HashMap<String,Integer>();String last=null;
+  Map<String,Set<Integer>> seen=new HashMap<String,Set<Integer>>();Map<String,Integer> totals=new HashMap<String,Integer>();String last=null;ObjectNode lastFilters=null;
   for(cloud.football.persistence.agent.AgentStep step:steps)if(step.sequenceNumber>run.lastUserSequence&&"trade_explain".equals(step.toolName)&&"SUCCEEDED".equals(step.status)){
-   JsonNode report=AgentModelGateway.parse(step.resultJson).path("basis").path("followups"),args=AgentModelGateway.parse(step.argumentsJson);if(!report.isObject()||args.has("targetId"))continue;last=args.path("targetKind").asText("ALL");if(!seen.containsKey(last))seen.put(last,new HashSet<Integer>());seen.get(last).add(report.path("page").asInt());totals.put(last,report.path("total").asInt());
+   JsonNode report=AgentModelGateway.parse(step.resultJson).path("basis").path("followups"),args=AgentModelGateway.parse(step.argumentsJson);if(!report.isObject()||args.has("targetId"))continue;lastFilters=AgentFollowupCards.filters(args);last=Json.canonical(lastFilters);if(!seen.containsKey(last))seen.put(last,new HashSet<Integer>());seen.get(last).add(report.path("page").asInt());totals.put(last,report.path("total").asInt());
   }
-  if(last!=null)for(int page=1;page<=Math.max(1,(totals.get(last)+19)/20);page++)if(!seen.get(last).contains(page))return (ObjectNode)Json.MAPPER.valueToTree(Json.map("mode","FOLLOWUPS","targetKind",last,"page",page,"notice","清单还有未覆盖页，必须按此参数继续；不能用通用资金说明结束"));return null;
+  if(last!=null)for(int page=1;page<=Math.max(1,(totals.get(last)+19)/20);page++)if(!seen.get(last).contains(page)){ObjectNode next=lastFilters.deepCopy();next.put("mode","FOLLOWUPS").put("page",page).put("notice","清单还有未覆盖页，必须按此参数继续；不能用通用资金说明结束");return next;}return null;
  }
  static ObjectNode continuationAfter(cloud.football.persistence.agent.AgentRun run,List<cloud.football.persistence.agent.AgentStep> steps,JsonNode args,JsonNode result){
   List<cloud.football.persistence.agent.AgentStep> proposed=new ArrayList<cloud.football.persistence.agent.AgentStep>(steps);cloud.football.persistence.agent.AgentStep next=new cloud.football.persistence.agent.AgentStep();next.toolName="trade_explain";next.status="SUCCEEDED";next.sequenceNumber=run.nextSequence;next.argumentsJson=args.toString();next.resultJson=result.toString();proposed.add(next);return continuation(run,proposed);
@@ -91,10 +91,11 @@ final class AgentFollowupFacts {
    }
   }else blocked="未知后续记录类型";
   if(transfer.path("id").asText().isEmpty()||transfer.path("playerId").asText().isEmpty())blocked="缺少可核对的原交易或球员关联";
-  if(blocked==null&&action!=null){ObjectNode next=actions.addObject();next.put("action",action).put("operation",operation).put("targetId",target).put("paymentGBP",amount.toPlainString()).put("playerId",transfer.path("playerId").asText());if("buyout".equals(action)){next.set("retainedAnnualSalary",contract.path("annualSalary"));next.set("retainedContractYears",contract.path("years"));}}
+  if(blocked==null&&action!=null){ObjectNode next=actions.addObject();next.put("action",action).put("operation",operation).put("targetId",target).put("paymentGBP",amount.toPlainString()).put("playerId",transfer.path("playerId").asText());if("buyout".equals(action)){next.put("retainedAnnualSalary",number(contract.get("annualSalary")));next.set("retainedContractYears",contract.path("years"));}}
   row.put("nextStep",blocked==null?"可以按该入口准备最终确认；这不是付款授权或已经执行":blocked);return row;
  }
  static void append(StringBuilder text,JsonNode fresh){
+  JsonNode filters=fresh.path("followups").path("filters");if(filters.isObject()){String player="全部球员";if(filters.has("playerId")){player=filters.path("playerId").asText();for(JsonNode p:fresh.path("followups").path("players"))if(player.equals(p.path("id").asText())){player=p.path("name").asText();break;}}text.append("本次筛选：类型 ").append(filters.path("targetKind").asText()).append("；状态 ").append(filters.path("status").asText()).append("；球员 ").append(player).append("。清单数量按筛选统计，未付合计仍为当前球队全部义务。\n");}
   JsonNode report=fresh.path("followups");text.append("后续事项：本页 ").append(report.path("items").size()).append(" 项，共 ").append(report.path("total").asInt()).append(" 项；第 ").append(report.path("page").asInt()).append(" 页。状态按本次读取，不按现实时间推断触发、到期或付款。\n");
   text.append("当前我方未付义务合计 ").append(AgentTradeFacts.amount(report.get("pendingAmountGBP"))).append("（").append(report.path("pendingObligations").asInt()).append(" 笔唯一义务）。关联租借、条款和义务可能指向同一付款，不能重复相加。\n");
   for(JsonNode row:report.path("items")){

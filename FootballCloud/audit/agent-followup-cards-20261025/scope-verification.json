@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "originalSavesUnchanged": 33,
+  "everyScenarioScopedSimBusinessTableDigestUnchanged": true,
+  "modelSettingsUnchanged": true,
+  "newIsolatedCopies": 2,
+  "writesOnly": "8098/13307",
+  "fixtureSeed": "Normal HTTP APIs created two loans, triggered one bonus, and completed one sale retaining two purchasing rights in the new lifecycle copy before freezing its baseline.",
+  "secondInstallmentStillPending": true,
+  "developmentDatabaseAcceptanceWrites": 0
+}

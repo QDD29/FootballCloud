@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "finalStatus": "WAITING_INPUT",
+  "successfulTools": [
+    "trade_read",
+    "trade_read",
+    "trade_read",
+    "trade_explain"
+  ],
+  "usedPlayerAndPendingFilters": true,
+  "rows": 1,
+  "player": "Remy Rees-Dottin",
+  "pendingPeriod": 2,
+  "businessDataUnchanged": true,
+  "finalApproval": false,
+  "assistantText": [
+    "以下依据当前存档的模拟数据与项目交易规则，非现实合同或实时工资。\n当前资金：现金余额 448,720,604.32 GBP；已预留义务 735,250.00 GBP；可用预算 447,985,354.32 GBP；当前账本年度工资承诺 64,522,500.00 GBP。\n本次筛选：类型 OBLIGATION；状态 PENDING；球员 Remy Rees-Dottin。清单数量按筛选统计，未付合计仍为当前球队全部义务。\n后续事项：本页 1 项，共 1 项；第 1 页。状态按本次读取，不按现实时间推断触发、到期或付款。\n当前我方未付义务合计 735,250.00 GBP（2 笔唯一义务）。关联租借、条款和义务可能指向同一付款，不能重复相加。\n【付款义务】Remy Rees-Dottin · INSTALLMENT 第 2 期：待支付（PENDING），记录金额 306,250.00 GBP。\n没有按义务ID直接关联的我方付款流水；是否已触发或待支付以本次记录状态为准，不能按流水顺序猜测期数。\n下一步：可以按该入口准备最终确认；这不是付款授权或已经执行。\n只读说明不会触发事件、创建报价或付款；执行仍须明确目标、预算和条件，再使用原有最终确认卡。购买权申请本身不会付款或改变归属。\n"
+  ]
+}

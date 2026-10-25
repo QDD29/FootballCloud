@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "fixed": [
+    "Buyout authorization normalizes exact stored annual salary from scientific notation to plain decimal before existing money validation.",
+    "Known under-budget rejection now uses direct form language.",
+    "Per-item budget drafts survive rerender and fresh reads, and are cleared on save/account changes.",
+    "Task DOM is erased immediately on session changes.",
+    "Collection continuation is scoped by kind, player and status."
+  ],
+  "observedIntermediateFailures": [
+    "First buyout card rejected a stored scientific-notation annual salary; run, approval and business transaction all rolled back. Fixed and passed both buyout browser flows.",
+    "A private concurrent-test helper shadowed Python list after dispatch; resumed with the existing request ID and verified identical approval, then rejected without execution."
+  ],
+  "realModelSteps": 7,
+  "realModelFailedToolsBeforeCorrection": [
+    "trade_explanation_gate",
+    "trade_explanation_gate",
+    "trade_explain"
+  ],
+  "realModelEventuallyAppliedExactFilters": true,
+  "browserPositiveOperations": 6,
+  "browserFinancialWrites": 4,
+  "rightsApplicationsWithoutPayment": 2,
+  "duplicateReplayMethod": "HTTP, separate from browser positive actions",
+  "nodeConcurrencyScopeAndRecovery": "single flight, exact retry body, late filter/save results, logout DOM and draft retention",
+  "boundaries": [
+    "Finite DeepSeek inputs and controlled simulation data; other providers not tested live.",
+    "The new task cards offer installment payment, eligible clause settlement, loan buyout and purchasing-right application; loan return and new negotiation after a right application remain in existing manual/conversational flows.",
+    "No real network-loss injection for this new UI: response-loss recovery tested with Node fixtures; previous full agent recovery evidence remains historical.",
+    "Desktop browser acceptance; no separate narrow viewport acceptance capability was available."
+  ]
+}

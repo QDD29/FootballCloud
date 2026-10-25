@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "environment": "8098 / isolated database 13307",
+  "positiveFinalConfirmations": [
+    "installment period 1",
+    "optional buyout",
+    "mandatory buyout",
+    "triggered goal bonus",
+    "buyback application",
+    "first-refusal application"
+  ],
+  "underBudgetByGBP": "0.01",
+  "underBudgetRejectedBeforeRunCreation": true,
+  "otherTabDetailInvalidatedAfterPayment": true,
+  "exactBudgetDraftRetainedAfterRefresh": "400000.09",
+  "actualSecondPeriodPaymentDisplayed": "306250",
+  "secondPeriodConfirmationRejectedInBrowser": true,
+  "emptyFilterReturnedZeroInsteadOfAll": true,
+  "finalSettledPlayerFilter": {
+    "player": "Remy Rees-Dottin",
+    "kind": "OBLIGATION",
+    "status": "SETTLED",
+    "items": 1,
+    "period": 1,
+    "linkedOwnDebitEntries": 1
+  },
+  "terminalDetailHasNoPrepareButton": true,
+  "closingAndReopeningReadCurrentFacts": true,
+  "finalAgentAsset": "20261025-tasks3",
+  "finalPageConsoleWarningsOrErrors": [],
+  "desktopAcceptance": true,
+  "separateNarrowViewportAcceptance": false,
+  "duplicateConfirmationTests": "HTTP replay; Node single-flight click fixture; not described as repeated browser clicks",
+  "screenshots": [
+    "browser-budget-confirmation.png",
+    "browser-terminal.png"
+  ]
+}

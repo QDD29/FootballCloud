@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "positiveAction": "browser final confirmation",
+  "paymentGBP": "200000.02",
+  "newOwnDebitEntries": 1,
+  "noBusinessWriteBeforeFinalConfirmation": true,
+  "noModelTokens": true,
+  "duplicateConfirmHttpReplay": "no extra business writes",
+  "offersUnchanged": true,
+  "originalContractRetained": true,
+  "newTransfers": 1,
+  "ownershipUnchanged": false
+}
