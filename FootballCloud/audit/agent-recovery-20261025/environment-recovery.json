@@ -1,0 +1,379 @@
+{
+  "result": "PASS",
+  "causeObserved": "Temporary test data directory lost table definition files and 11 unopened data files; external deletion cause was not determined. Restart exposed missing definitions. Original files retained privately.",
+  "recovery": "Copied remaining physical data before recovery; 50 active tables salvaged from that copy, including all SIMULATION and usr_agent tables. 11 immutable published-source or empty legacy tables restored from unchanged development source. Imported into a fresh isolated instance at same test port in a stable user-profile directory.",
+  "tablesVerified": 61,
+  "rowsVerified": 150135,
+  "agentRunsRecovered": 47,
+  "checks": [
+    {
+      "table": "address",
+      "rows": 0,
+      "dataMatch": true,
+      "source": "unchanged published source data or empty legacy table"
+    },
+    {
+      "table": "addressoforganization",
+      "rows": 0,
+      "dataMatch": true,
+      "source": "unchanged published source data or empty legacy table"
+    },
+    {
+      "table": "catalog_entry",
+      "rows": 907,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "catalog_membership",
+      "rows": 2057,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "catalog_source",
+      "rows": 0,
+      "dataMatch": true,
+      "source": "unchanged published source data or empty legacy table"
+    },
+    {
+      "table": "game_attribute_definition",
+      "rows": 149,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "game_attribute_value",
+      "rows": 81354,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "game_player",
+      "rows": 546,
+      "dataMatch": true,
+      "source": "unchanged published source data or empty legacy table"
+    },
+    {
+      "table": "game_player_snapshot",
+      "rows": 546,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "game_roster_snapshot",
+      "rows": 546,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "game_snapshot",
+      "rows": 1,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "game_team",
+      "rows": 20,
+      "dataMatch": true,
+      "source": "unchanged published source data or empty legacy table"
+    },
+    {
+      "table": "game_team_snapshot",
+      "rows": 20,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "meta_active_release",
+      "rows": 1,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "meta_artifact",
+      "rows": 2,
+      "dataMatch": true,
+      "source": "unchanged published source data or empty legacy table"
+    },
+    {
+      "table": "meta_import_batch",
+      "rows": 2,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "meta_release",
+      "rows": 2,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "meta_release_receipt",
+      "rows": 2,
+      "dataMatch": true,
+      "source": "unchanged published source data or empty legacy table"
+    },
+    {
+      "table": "meta_schema_migration",
+      "rows": 14,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "meta_validation_issue",
+      "rows": 0,
+      "dataMatch": true,
+      "source": "unchanged published source data or empty legacy table"
+    },
+    {
+      "table": "organization",
+      "rows": 0,
+      "dataMatch": true,
+      "source": "unchanged published source data or empty legacy table"
+    },
+    {
+      "table": "player_identity_match",
+      "rows": 0,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "real_match",
+      "rows": 380,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "real_player_match",
+      "rows": 29747,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "real_player_season",
+      "rows": 665,
+      "dataMatch": true,
+      "source": "unchanged published source data or empty legacy table"
+    },
+    {
+      "table": "real_team_match",
+      "rows": 760,
+      "dataMatch": true,
+      "source": "unchanged published source data or empty legacy table"
+    },
+    {
+      "table": "sim_club",
+      "rows": 350,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_club_manager",
+      "rows": 17,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_command_receipt",
+      "rows": 550,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_event",
+      "rows": 536,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_finance_account",
+      "rows": 63,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_finance_entry",
+      "rows": 413,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_loan",
+      "rows": 36,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_membership_history",
+      "rows": 9411,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_obligation",
+      "rows": 108,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_offer",
+      "rows": 108,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_offer_asset",
+      "rows": 5,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_offer_revision",
+      "rows": 223,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_offer_terms",
+      "rows": 108,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_player",
+      "rows": 9282,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_player_contract",
+      "rows": 73,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_player_profile",
+      "rows": 44,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_registration",
+      "rows": 9282,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_scenario",
+      "rows": 17,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_shortlist",
+      "rows": 3,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_trade_clause",
+      "rows": 97,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_trade_context",
+      "rows": 17,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "sim_transfer",
+      "rows": 116,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_account",
+      "rows": 12,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_agent_approval",
+      "rows": 44,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_agent_evidence",
+      "rows": 11,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_agent_message",
+      "rows": 656,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_agent_run",
+      "rows": 47,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_agent_settings",
+      "rows": 4,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_agent_step",
+      "rows": 284,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_audit_event",
+      "rows": 251,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_favorite",
+      "rows": 0,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_lineup",
+      "rows": 24,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_lineup_save",
+      "rows": 10,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_session",
+      "rows": 199,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    },
+    {
+      "table": "usr_workspace_member",
+      "rows": 13,
+      "dataMatch": true,
+      "source": "physical recovery snapshot"
+    }
+  ],
+  "developmentDatabaseWrites": false,
+  "sqlAndCredentialsPublic": false,
+  "businessViewsAndLatestAgentTaskMatchPriorHttpSnapshot": true
+}

@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "isolatedIdleConnectionsClosed": 6,
+  "firstReadAfterResetSucceeded": true,
+  "serviceRestartRequired": false,
+  "businessUnchanged": true,
+  "policy": "SELECT 1 validation on borrow, background validation disabled, MySQL exception sorter"
+}

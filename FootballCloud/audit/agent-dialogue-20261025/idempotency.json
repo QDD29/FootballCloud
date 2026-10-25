@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "scope": "HTTP retries of the two browser-confirmed changed plans",
+  "confirmedRetries": 2,
+  "noBusinessChanges": true,
+  "originalAndPriorMatrixSavesUnchanged": true
+}

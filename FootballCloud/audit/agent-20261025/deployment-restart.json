@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "sameAfterRestart": [
+    "browser and matrix finance",
+    "roster",
+    "transfers",
+    "obligations",
+    "clauses",
+    "loans",
+    "agent run/approval/steps",
+    "saved model configuration"
+  ],
+  "artifactsSha256": {
+    "ear": "155d8cdb5f17273f75fc87bb073162f89b3956058f9cbccca5225bac0be65846",
+    "war": "aeeaddb27b396b1753e7083a699a386799c91117032610ec4d3466923ddfbc55"
+  },
+  "deployments": {
+    "development": {
+      "port": 8088,
+      "health": "UP",
+      "artifactsMatchBuild": true
+    },
+    "test": {
+      "port": 8098,
+      "health": "UP",
+      "artifactsMatchBuild": true
+    }
+  },
+  "developmentAcceptanceWrites": false
+}

@@ -1,0 +1,875 @@
+{
+  "scope": "Public HTTP business APIs in a new copied save on isolated 8098 only; these are not live-model browser tests.",
+  "checks": [
+    {
+      "name": "copy completed optional and mandatory buyout history with unique remapped offer IDs",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "invalid create 0",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "clauses": [
+            {
+              "type": "SELL_ON",
+              "percentage": "0"
+            }
+          ]
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 1",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "clauses": [
+            {
+              "type": "SELL_ON",
+              "percentage": "40.01"
+            }
+          ]
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 2",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "clauses": [
+            {
+              "type": "SELL_ON",
+              "percentage": "0.001"
+            }
+          ]
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 3",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "clauses": [
+            {
+              "type": "BONUS",
+              "conditionType": "GOALS",
+              "threshold": "0",
+              "amount": "1"
+            }
+          ]
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 4",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "clauses": [
+            {
+              "type": "BONUS",
+              "conditionType": "GOALS",
+              "threshold": "1.5",
+              "amount": "1"
+            }
+          ]
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 5",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "clauses": [
+            {
+              "type": "BONUS",
+              "conditionType": "GOALS",
+              "threshold": "10001",
+              "amount": "1"
+            }
+          ]
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 6",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "clauses": [
+            {
+              "type": "FIRST_REFUSAL"
+            },
+            {
+              "type": "FIRST_REFUSAL"
+            }
+          ]
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 7",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "clauses": [
+            {
+              "type": "BONUS",
+              "conditionType": "GOALS",
+              "threshold": "1",
+              "amount": "1"
+            },
+            {
+              "type": "BONUS",
+              "conditionType": "GOALS",
+              "threshold": "1",
+              "amount": "1"
+            }
+          ]
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 8",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "clauses": [
+            {
+              "type": "FIRST_REFUSAL"
+            },
+            {
+              "type": "FIRST_REFUSAL"
+            },
+            {
+              "type": "FIRST_REFUSAL"
+            },
+            {
+              "type": "FIRST_REFUSAL"
+            }
+          ]
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 9",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "installments": [
+            {
+              "amount": "1"
+            },
+            {
+              "amount": "1"
+            },
+            {
+              "amount": "1"
+            },
+            {
+              "amount": "1"
+            },
+            {
+              "amount": "1"
+            }
+          ],
+          "upfrontAmount": "0"
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 10",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "installments": [
+            {
+              "amount": "0"
+            }
+          ],
+          "upfrontAmount": "0"
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 11",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "borrowerSalarySharePercent": "-0.01"
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 12",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "borrowerSalarySharePercent": "100.01"
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 13",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "borrowerSalarySharePercent": "33.333"
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid create 14",
+      "result": "PASS",
+      "details": {
+        "fields": {
+          "currency": "USD"
+        },
+        "error": "INVALID_INPUT"
+      }
+    },
+    {
+      "name": "invalid contract years 0",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "invalid contract years 6",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "invalid contract years 2.5",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "invalid contract years 2",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "invalid contract years None",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 0",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 1",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 2",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 3",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 4",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 5",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 6",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 7",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 8",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 9",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 10",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 11",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 12",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 13",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 14",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 15",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 16",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "loan matrix 17",
+      "result": "PASS",
+      "details": null
+    },
+    {
+      "name": "40 percent sell-on rounds to penny and settles separately",
+      "result": "PASS",
+      "details": {
+        "saleFee": "698499.03",
+        "royalty": "279399.61"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "buyout": "OPTIONAL",
+      "wageShare": "0",
+      "installmentCount": 0,
+      "contractYears": 1,
+      "returned": true,
+      "paidInstallmentsBeforeFollowup": true,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "OPTIONAL",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "306250.00",
+      "result": "PASS"
+    },
+    {
+      "buyout": "OPTIONAL",
+      "wageShare": "0",
+      "installmentCount": 1,
+      "contractYears": 3,
+      "returned": true,
+      "paidInstallmentsBeforeFollowup": false,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "OPTIONAL",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "313750.00",
+      "result": "PASS"
+    },
+    {
+      "buyout": "OPTIONAL",
+      "wageShare": "0",
+      "installmentCount": 4,
+      "contractYears": 5,
+      "returned": true,
+      "paidInstallmentsBeforeFollowup": true,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "OPTIONAL",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "317500.00",
+      "result": "PASS"
+    },
+    {
+      "buyout": "OPTIONAL",
+      "wageShare": "33.33",
+      "installmentCount": 0,
+      "contractYears": 1,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": false,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "OPTIONAL",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "417500.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "OPTIONAL",
+      "wageShare": "33.33",
+      "installmentCount": 1,
+      "contractYears": 3,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": true,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "OPTIONAL",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "417500.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "OPTIONAL",
+      "wageShare": "33.33",
+      "installmentCount": 4,
+      "contractYears": 5,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": false,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "OPTIONAL",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "421250.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "OPTIONAL",
+      "wageShare": "100",
+      "installmentCount": 0,
+      "contractYears": 1,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": true,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "OPTIONAL",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "425000.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "OPTIONAL",
+      "wageShare": "100",
+      "installmentCount": 1,
+      "contractYears": 3,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": false,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "OPTIONAL",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "503125.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "OPTIONAL",
+      "wageShare": "100",
+      "installmentCount": 4,
+      "contractYears": 5,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": true,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "OPTIONAL",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "525625.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "MANDATORY",
+      "wageShare": "0",
+      "installmentCount": 0,
+      "contractYears": 1,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": false,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "MANDATORY",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "531250.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "MANDATORY",
+      "wageShare": "0",
+      "installmentCount": 1,
+      "contractYears": 3,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": true,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "MANDATORY",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "536875.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "MANDATORY",
+      "wageShare": "0",
+      "installmentCount": 4,
+      "contractYears": 5,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": false,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "MANDATORY",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "559375.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "MANDATORY",
+      "wageShare": "33.33",
+      "installmentCount": 0,
+      "contractYears": 1,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": true,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "MANDATORY",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "565000.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "MANDATORY",
+      "wageShare": "33.33",
+      "installmentCount": 1,
+      "contractYears": 3,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": false,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "MANDATORY",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "570625.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "MANDATORY",
+      "wageShare": "33.33",
+      "installmentCount": 4,
+      "contractYears": 5,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": true,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "MANDATORY",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "600000.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "MANDATORY",
+      "wageShare": "100",
+      "installmentCount": 0,
+      "contractYears": 1,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": false,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "MANDATORY",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "637500.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "MANDATORY",
+      "wageShare": "100",
+      "installmentCount": 1,
+      "contractYears": 3,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": true,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "MANDATORY",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "675000.01",
+      "result": "PASS"
+    },
+    {
+      "buyout": "MANDATORY",
+      "wageShare": "100",
+      "installmentCount": 4,
+      "contractYears": 5,
+      "returned": false,
+      "paidInstallmentsBeforeFollowup": false,
+      "clauses": [
+        {
+          "type": "BUYOUT",
+          "buyoutType": "MANDATORY",
+          "amount": "100000.01"
+        },
+        {
+          "type": "SELL_ON",
+          "percentage": "40.00"
+        },
+        {
+          "type": "BONUS",
+          "conditionType": "HONOUR",
+          "threshold": "10000",
+          "amount": "0.01"
+        }
+      ],
+      "cost": "697500.01",
+      "result": "PASS"
+    }
+  ],
+  "saveId": "lineup-a51d56dd-b77b-436e-a8f8-05f7a0f948e6",
+  "scenarioId": "scenario-1bcc8897-9ef8-4857-a185-a5fa024edc1d",
+  "clubId": "copy-f5bb1c67-3897-4a39-a546-7731cc1105f6",
+  "result": "PASS",
+  "originalSaveUnchanged": true,
+  "finalCash": "443696528.59",
+  "finalReserved": "0.00",
+  "resaleNegotiation": {
+    "initialAsk": "825500.03",
+    "counter": "698500.00",
+    "accepted": "698499.03",
+    "note": "Normal counteroffer negotiation; initial harness wrongly expected immediate acceptance. Salary payload was corrected to two decimals, and row transfer.playerId used for verification."
+  }
+}

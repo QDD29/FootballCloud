@@ -1,0 +1,14 @@
+Browser tab: 11, Title: "绿茵云 Football Cloud · 英超数据与球员", URL: "http://127.0.0.1:8098/football-portal/#market".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 309-310
++			380 container
++				381 button (expanded) 查看本次筛选条件, Secondary Actions: Collapse
++					382 text 查看本次筛选条件
++				383 definition list
++					384 container 模拟估值上限（GBP）
++						385 text 模拟估值上限（GBP）
++					386 text 10000000
++					387 container 短传
++						388 text 短传
++					389 text 至少 60，至多 75
+The focused UI element is 381 button (expanded) 查看本次筛选条件, Secondary Actions: Collapse

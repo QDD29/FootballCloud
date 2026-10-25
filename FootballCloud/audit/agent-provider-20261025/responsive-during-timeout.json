@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "case": "timeout",
+      "statusDuringRequest": "RUNNING",
+      "readSeconds": 0.031,
+      "conditionsRetained": true
+    },
+    {
+      "case": "drip",
+      "statusDuringRequest": "RUNNING",
+      "readSeconds": 0.047,
+      "conditionsRetained": true
+    }
+  ]
+}

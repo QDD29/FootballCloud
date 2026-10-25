@@ -1,0 +1,104 @@
+{
+  "result": "PASS",
+  "scope": "isolated 8098 / MySQL13307; actual provider call; no acceptance writes to development",
+  "checks": [
+    {
+      "case": "B denied GET runs?lineupId=lineup-c51e24ca-503d-40ae-b8aa-a9d0c129bb71",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "B denied GET agent-265dd757-fcb0-4d6d-a5bd-c4a4dcc4b18c",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "B denied GET lineup-c51e24ca-503d-40ae-b8aa-a9d0c129bb71",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "B denied POST confirm",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "B denied POST messages",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "B denied POST pause",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "B denied POST resume",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "B denied POST takeover",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "B denied POST step",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "stale tab actor header denied with B cookie",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "expired session final confirm returns 401",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "expired session cannot change requirements",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "revoked manager denied confirm",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "revoked manager denied step",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "revoked manager denied messages",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "revoked manager denied resume",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "session expires during real DeepSeek call",
+      "result": "PASS",
+      "httpStatus": 401,
+      "finalRunStatus": "PAUSED",
+      "requirementsAndUserMessagePreserved": true,
+      "lateReplyOrToolsPersisted": false,
+      "businessUnchanged": true
+    },
+    {
+      "case": "stale CSRF uses distinct CSRF_MISMATCH and cannot write",
+      "result": "PASS",
+      "httpStatus": 403,
+      "runUnchanged": true
+    }
+  ],
+  "secondAccountModelConfigured": false,
+  "conditionsSurvivedReauthentication": true,
+  "permissionFaultRestored": true
+}

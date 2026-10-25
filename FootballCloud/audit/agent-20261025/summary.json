@@ -1,0 +1,337 @@
+{
+  "date": "2026-10-25",
+  "result": "PASS",
+  "scope": "Browser + actual DeepSeek tool calls on isolated 8098; read-only HTTP financial verification. HTTP combination matrix uses a separate copied save. Development data not used for acceptance writes.",
+  "model": "deepseek-flash",
+  "browser": {
+    "purchaseFee": "8160000.00",
+    "upfront": "0.00",
+    "installments": 4,
+    "paymentOrder": [
+      4,
+      2,
+      1,
+      3
+    ],
+    "bonusConditions": {
+      "GOALS": {
+        "threshold": "3",
+        "amount": "0.01"
+      },
+      "ASSISTS": {
+        "threshold": "3",
+        "amount": "12345.67"
+      },
+      "HONOUR": {
+        "threshold": "1",
+        "amount": "30000.00"
+      }
+    },
+    "manualPerformanceSeeds": [
+      1,
+      38,
+      1,
+      38
+    ],
+    "steps": [
+      {
+        "tag": "matrix-bonus-ready",
+        "runId": "agent-ccae31b2-a604-4379-8da0-eca9285b3dfc",
+        "status": "WAITING_CONFIRMATION",
+        "cash": "460500400.00",
+        "reserved": "0.00"
+      },
+      {
+        "tag": "matrix-bonus-after",
+        "runId": "agent-ccae31b2-a604-4379-8da0-eca9285b3dfc",
+        "status": "COMPLETED",
+        "cash": "460500400.00",
+        "reserved": "8160000.00"
+      },
+      {
+        "tag": "matrix-bonus-below",
+        "runId": "agent-ccae31b2-a604-4379-8da0-eca9285b3dfc",
+        "status": "COMPLETED",
+        "cash": "460500400.00",
+        "reserved": "8160000.00"
+      },
+      {
+        "tag": "matrix-bonus-two",
+        "runId": "agent-ccae31b2-a604-4379-8da0-eca9285b3dfc",
+        "status": "COMPLETED",
+        "cash": "460500400.00",
+        "reserved": "8190000.01"
+      },
+      {
+        "tag": "matrix-bonus-three",
+        "runId": "agent-ccae31b2-a604-4379-8da0-eca9285b3dfc",
+        "status": "COMPLETED",
+        "cash": "460500400.00",
+        "reserved": "8202345.68"
+      },
+      {
+        "tag": "matrix-goals-after",
+        "runId": "agent-3bb343d0-c9c3-4a61-b874-8deb212af088",
+        "status": "COMPLETED",
+        "cash": "460500399.99",
+        "reserved": "8202345.67"
+      },
+      {
+        "tag": "matrix-assists-after",
+        "runId": "agent-4c73b22a-a4ce-499e-b8f7-fc7c12a3c1ad",
+        "status": "COMPLETED",
+        "cash": "460488054.32",
+        "reserved": "8190000.00"
+      },
+      {
+        "tag": "matrix-honour-after",
+        "runId": "agent-286830c0-8bbd-4b5a-b06b-631e74ea7976",
+        "status": "COMPLETED",
+        "cash": "460458054.32",
+        "reserved": "8160000.00"
+      },
+      {
+        "tag": "matrix-installment4-after",
+        "runId": "agent-dc877f38-fb75-44f9-918c-c3499dc10c67",
+        "status": "COMPLETED",
+        "cash": "458418054.32",
+        "reserved": "6120000.00"
+      },
+      {
+        "tag": "matrix-installment2-after",
+        "runId": "agent-f67b2a93-b9f1-48f7-9a27-75b4e211802f",
+        "status": "COMPLETED",
+        "cash": "456378054.32",
+        "reserved": "4080000.00"
+      },
+      {
+        "tag": "matrix-installment1-after",
+        "runId": "agent-ad87b00f-3c27-4ffc-bc27-7f858d51109a",
+        "status": "COMPLETED",
+        "cash": "454338054.32",
+        "reserved": "2040000.00"
+      },
+      {
+        "tag": "matrix-installment3-after",
+        "runId": "agent-b6d9da44-e8f0-49e2-b560-f129d2a02b9f",
+        "status": "COMPLETED",
+        "cash": "452298054.32",
+        "reserved": "0.00"
+      },
+      {
+        "tag": "matrix-no-retrigger",
+        "runId": "agent-b6d9da44-e8f0-49e2-b560-f129d2a02b9f",
+        "status": "COMPLETED",
+        "cash": "452298054.32",
+        "reserved": "0.00"
+      }
+    ],
+    "finalCash": "452298054.32",
+    "finalReserved": "0.00"
+  },
+  "verification": {
+    "tests": 2168,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "parameterizedSuites": [
+    {
+      "suite": "cloud.football.service.simulation.TradeClauseMatrixTest",
+      "tests": 1924
+    },
+    {
+      "suite": "cloud.football.service.simulation.TradePlanMatrixTest",
+      "tests": 46
+    }
+  ],
+  "checks": [
+    {
+      "check": "matrix-bonus-ready cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "matrix-bonus-after cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "matrix-bonus-below cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "matrix-bonus-two cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "matrix-bonus-three cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "matrix-goals-after cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "matrix-assists-after cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "matrix-honour-after cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "matrix-installment4-after cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "matrix-installment2-after cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "matrix-installment1-after cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "matrix-installment3-after cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "matrix-no-retrigger cash/reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "three distinct bonus conditions settled exactly once",
+      "result": "PASS"
+    },
+    {
+      "check": "four installments and three bonuses all settled",
+      "result": "PASS"
+    },
+    {
+      "check": "later performance event does not retrigger bonuses",
+      "result": "PASS"
+    },
+    {
+      "check": "confirmation targets actual installment 4",
+      "result": "PASS"
+    },
+    {
+      "check": "confirmation targets actual installment 2",
+      "result": "PASS"
+    },
+    {
+      "check": "confirmation targets actual installment 1",
+      "result": "PASS"
+    },
+    {
+      "check": "confirmation targets actual installment 3",
+      "result": "PASS"
+    },
+    {
+      "check": "contract and player ownership preserved by follow-up payments",
+      "result": "PASS"
+    },
+    {
+      "check": "total transaction including all conditional bonuses is exact",
+      "result": "PASS"
+    },
+    {
+      "check": "no pending approval",
+      "result": "PASS"
+    },
+    {
+      "check": "java verification has no failures errors or skips",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V001__initial.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V002__simulation_initialization_evidence.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V003__trade_finance_contracts.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V004__trade_audit_events.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V005__trade_exchange_clauses.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V006__trade_cash_direction.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V007__club_ai_personality.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V008__loan_salary_share.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V009__loan_contract_commitment.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V010__simulation_player_contract_profile.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V011__schema_migration_history.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V012__trade_engine_config_snapshot.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V013__lineup_saves.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "migration bytes unchanged V014__conversation_agent.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "public HTTP combination matrix passed",
+      "result": "PASS"
+    },
+    {
+      "check": "eight completed approvals replay without side effects",
+      "result": "PASS"
+    }
+  ],
+  "fixes": [
+    "BUYBACK amount is future income to the buyer and must not inflate buyer cash commitment; BONUS and BUYOUT remain expenses.",
+    "Reject fractional contract years instead of truncating; require integral mandate maximum.",
+    "Publish exact prepare_trade terms schema and bonus confirmation condition label.",
+    "Follow-up approval verifies authorized player.",
+    "Obligations status=all now means all; unknown status errors instead of silently hiding records; player filtering and exact sequence guidance.",
+    "Full save copy now remaps synthetic buyout offer IDs, preventing unique-key collisions while preserving original history."
+  ],
+  "boundaries": [
+    "Only DeepSeek has real-model browser acceptance.",
+    "Exhaustive ordered clause variant combinations up to three plus selected numeric boundaries; not every possible numeric value or natural-language prompt.",
+    "HTTP loan matrix is public business API acceptance, not 18 additional model conversations.",
+    "One model narration misread already-paid bonus status; authoritative confirmation and transaction state were checked. General recommendation/model quality remains unproven."
+  ],
+  "nodeRegression": {
+    "groups": 6,
+    "result": "PASS",
+    "evidence": "node-regression.json"
+  },
+  "httpMatrix": {
+    "cases": 18,
+    "invalidInputs": 20,
+    "checks": 40,
+    "evidence": "http-matrix.json"
+  },
+  "restartAndDeploy": "deployment-restart.json",
+  "screenshot": "browser-settled.png"
+}

@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "environment": "8098 isolated",
+  "finalOrdinalOrder": [
+    "Ezra Mayers",
+    "Remy Rees-Dottin"
+  ],
+  "selectedPlayersOnly": 2,
+  "potentialDifference": 3,
+  "valuationDifferenceGBP": 22500,
+  "unknownSalaryNotZero": true,
+  "verifiedProjectExplanationShown": true,
+  "historicalExplanationsCollapsed": true,
+  "historicalReportsCollapsed": true,
+  "consoleWarningsAndErrors": 0,
+  "screenshot": "browser-verified-comparison.png"
+}

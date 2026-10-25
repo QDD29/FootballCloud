@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "browser": "ChatGPT in-app browser",
+  "baseUrl": "http://127.0.0.1:8098/football-portal/",
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "cases": {
+    "loan": {
+      "operation": "LOAN_IN",
+      "selection": "Leo Shahar -> Sean Neave",
+      "revisions": [
+        "cash cap 100000 -> 90000 GBP",
+        "salary share 25 -> 40 percent",
+        "deadline 2027-03-31 -> 2027-04-30",
+        "GOALS 3 / BONUS 1000 GBP"
+      ],
+      "finalConfirmationClickedInBrowser": true,
+      "sameOfferForSameTargetRevisions": true
+    },
+    "swap": {
+      "operation": "SWAP",
+      "incoming": "Leo Shahar -> Sean Neave",
+      "outgoing": "Ahmed Abdullahi -> Harrison Jones",
+      "revisions": [
+        "cash cap 100000 -> 80000 GBP",
+        "outgoing new contract 60000 GBP / 2 years / ROTATION"
+      ],
+      "finalConfirmationClickedInBrowser": true,
+      "sameOfferForSameTargetRevisions": true,
+      "malformedModelJsonStoppedAndContinuedFromBrowser": true,
+      "newOutgoingNameVisibleInConfirmation": true,
+      "cardRejectedAndRecheckedAfterDisplayFixWithoutRenegotiation": true
+    },
+    "sell": {
+      "operation": "SELL",
+      "selection": "Ahmed Abdullahi -> Harrison Jones",
+      "counterparty": "Arsenal",
+      "revisions": [
+        "income floor 450000 -> 550000 GBP",
+        "SELL_ON 10 percent to own club"
+      ],
+      "finalConfirmationClickedInBrowser": true,
+      "sameOfferForSameTargetRevisions": true
+    }
+  },
+  "independentChecks": "API and MySQL validate exact cash, contracts, ownership, clauses and one transfer; old-card and duplicate-confirm replay use API plus full scoped sim snapshots. Eight Node suites separately cover repeat-click single flight and view fences.",
+  "screenshots": [
+    "browser-loan-final-card.png",
+    "browser-loan-completed.png",
+    "browser-swap-final-card.png",
+    "browser-swap-completed.png",
+    "browser-sell-final-card.png",
+    "browser-sell-completed.png"
+  ],
+  "warningsAndErrorsInCapturedConsole": 0,
+  "temporaryAgentTabClosedAfterEvidence": true,
+  "userOwnedTabUntouched": true
+}

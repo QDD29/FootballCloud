@@ -1,0 +1,104 @@
+{
+  "result": "PASS",
+  "scope": "Three live DeepSeek deepseek-flash browser conversations on copied Recovery QA FC save; one Agent purchase, one manual takeover purchase, one installment. Server restores and reconciles prior confirmation after resume as explicit lifecycle operations. Read-only HTTP verifies results; replay checks and unit fixtures are identified separately.",
+  "checks": [
+    {
+      "check": "in-flight pause has no tool write or financial change",
+      "result": "PASS"
+    },
+    {
+      "check": "pause at confirmation retains exact requirements and all business state",
+      "result": "PASS"
+    },
+    {
+      "check": "continue uses same offer and terms with a new confirmation",
+      "result": "PASS"
+    },
+    {
+      "check": "response-loss purchase committed only once",
+      "result": "PASS"
+    },
+    {
+      "check": "takeover response loss clears server approval without changing business state",
+      "result": "PASS"
+    },
+    {
+      "check": "server restores current card without asking model to recreate the transaction",
+      "result": "PASS"
+    },
+    {
+      "check": "manual settlement debits once at agreed terms",
+      "result": "PASS"
+    },
+    {
+      "check": "resume after manual completion does not repeat trade",
+      "result": "PASS"
+    },
+    {
+      "check": "lost create response recovers a new empty conversation",
+      "result": "PASS"
+    },
+    {
+      "check": "undelivered message has no server side effect",
+      "result": "PASS"
+    },
+    {
+      "check": "delivered message with lost acknowledgment exists exactly once",
+      "result": "PASS"
+    },
+    {
+      "check": "undelivered step has no effect",
+      "result": "PASS"
+    },
+    {
+      "check": "lost step response retains exactly one real completed read",
+      "result": "PASS"
+    },
+    {
+      "check": "restored dialogue prepares only installment one",
+      "result": "PASS"
+    },
+    {
+      "check": "lost payment response debits and releases reserve once",
+      "result": "PASS"
+    },
+    {
+      "check": "no extra offers or completed trades during payment recovery",
+      "result": "PASS"
+    },
+    {
+      "check": "second installment stays unpaid and original contract commitment remains",
+      "result": "PASS"
+    },
+    {
+      "check": "full Java verification passes",
+      "result": "PASS"
+    }
+  ],
+  "javaVerification": {
+    "tests": 2181,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nodeGroups": 8,
+  "finalCash": "449639554.32",
+  "finalReserved": "429000.00",
+  "finalAnnualSalaryCommitment": "64400000.00",
+  "newTransfers": 2,
+  "pendingInstallments": 1,
+  "networkFaultEvents": 11,
+  "fixes": [
+    "Unknown write outcomes hide stale confirmation and disable writes until read-only recovery; no automatic settlement retry.",
+    "Pending create/message IDs survive missing acknowledgments; recover completed messages without resending and retain undelivered draft.",
+    "Late responses after pause/context changes cannot overwrite current task. Continue first reads server truth.",
+    "Resume revalidates the previous plan and restores a new confirmation; manually completed actions are reconciled without replay. Model continues only when current authorization has no restorable prior plan.",
+    "A stale history selection after recovered create was corrected and covered in UI regression."
+  ],
+  "environmentRecovery": "Temporary test database files disappeared during this turn. Original remaining files were preserved; all active transaction and Agent tables were recovered; 11 unchanged published-source or empty tables came from unchanged development data. 61-table content verification and prior full HTTP snapshot comparison passed. Stable private test directory replaces the temporary data path. See environment-recovery.json.",
+  "limits": [
+    "Network browser tests use controlled portal request/response interruption, without disabling the computer network. Model-provider connection failure is covered by lifecycle regression, not a live DeepSeek outage.",
+    "Browser coverage is representative, not every possible pause timing, network delay or provider.",
+    "The second GBP429000 installment remains pending by explicit test instruction."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "selectedPlayer": "Sean Neave",
+  "sameOfferThroughoutRevision": true,
+  "createdOffers": 1,
+  "newTransfers": 1,
+  "contractYears": 1,
+  "annualSalaryGBP": "74620.00",
+  "feeGBP": "663000.00",
+  "signingFeeGBP": "200.00",
+  "agentFeeGBP": "100.00",
+  "cashDebitGBP": "663300.00",
+  "newCashEntries": 3,
+  "duplicateConfirmExtraWrites": 0,
+  "oldCardRejected": true,
+  "ownershipAndRosterCommitted": true,
+  "lineupSlotsUnchanged": true,
+  "noUnconfirmedSettlement": true
+}

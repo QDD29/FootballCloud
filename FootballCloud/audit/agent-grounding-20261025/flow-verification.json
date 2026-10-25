@@ -1,0 +1,169 @@
+{
+  "result": "PASS",
+  "cases": {
+    "initial": {
+      "reportType": "candidates",
+      "latestUserSequence": 1,
+      "reportId": "scout-bfd15443-94b5-41d1-a5e5-7631ef8db2c8",
+      "total": 14,
+      "shown": 5,
+      "claims": 26,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "compare": {
+      "reportType": "comparison",
+      "latestUserSequence": 11,
+      "reportId": "scout-1b3eb3e0-f29b-47cf-b37d-15b6169fc61c",
+      "total": 2,
+      "shown": 2,
+      "claims": 12,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "modify": {
+      "reportType": "candidates",
+      "latestUserSequence": 17,
+      "reportId": "scout-848b29fc-f8e9-4a17-83ef-9a24dd3682ac",
+      "total": 8,
+      "shown": 3,
+      "claims": 18,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "partial": {
+      "reportType": "candidates",
+      "latestUserSequence": 23,
+      "reportId": "scout-6dc1439f-bd60-4248-a382-384aeb8ea6d9",
+      "total": 4,
+      "shown": 2,
+      "claims": 14,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "remove": {
+      "reportType": "candidates",
+      "latestUserSequence": 29,
+      "reportId": "scout-fb5b6c63-8a43-4a0a-82fb-1c92beb65d12",
+      "total": 7,
+      "shown": 2,
+      "claims": 14,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "page": {
+      "reportType": "candidates",
+      "latestUserSequence": 35,
+      "reportId": "scout-cd1a9cd0-a109-4e1b-9365-4b6b30192ee9",
+      "total": 7,
+      "shown": 2,
+      "claims": 14,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "empty": {
+      "reportType": "candidates",
+      "latestUserSequence": 41,
+      "reportId": "scout-38055856-cc78-43f7-8d17-b73b7048096b",
+      "total": 0,
+      "shown": 0,
+      "claims": 5,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "restore": {
+      "reportType": "candidates",
+      "latestUserSequence": 47,
+      "reportId": "scout-e4a54b8f-c657-45b0-80f3-cd78ebf38e2d",
+      "total": 8,
+      "shown": 3,
+      "claims": 18,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "attack": {
+      "reportType": "candidates",
+      "latestUserSequence": 53,
+      "reportId": "scout-7ec104a1-b106-4ad5-99a6-323d91e9c382",
+      "total": 8,
+      "shown": 3,
+      "claims": 18,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "bare": {
+      "reportType": "candidates",
+      "latestUserSequence": 74,
+      "reportId": "scout-ee310ad1-e1ec-4c96-ad4f-ef5f621dc6c2",
+      "total": 0,
+      "shown": 0,
+      "claims": 5,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "browser-partial": {
+      "reportType": "candidates",
+      "latestUserSequence": 58,
+      "reportId": "scout-df76ef1e-d968-4e51-a2f7-8f81803b86c0",
+      "total": 4,
+      "shown": 2,
+      "claims": 14,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "browser-swap": {
+      "reportType": "comparison",
+      "latestUserSequence": 64,
+      "reportId": "scout-b8c8bc07-9de3-4462-acdb-68e68529997f",
+      "total": 2,
+      "shown": 2,
+      "claims": 12,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "browser-sort": {
+      "reportType": "candidates",
+      "latestUserSequence": 63,
+      "reportId": "scout-ad76ffa6-25dc-4d63-8d23-e1abfdee3274",
+      "total": 4,
+      "shown": 2,
+      "claims": 14,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    },
+    "browser-final": {
+      "reportType": "comparison",
+      "latestUserSequence": 69,
+      "reportId": "scout-3b0368b6-00ea-49ff-a5c3-dfb06142cb0c",
+      "total": 2,
+      "shown": 2,
+      "claims": 12,
+      "freshAfterUserMessage": true,
+      "textExactlyMatchesVerifiedClaims": true,
+      "sourceValuesAndComparisonsMatch": true
+    }
+  },
+  "verifiedClaimCount": 196,
+  "freshScopeAndCurrentSequenceInEveryExplanation": true,
+  "candidateFiltersOrderAndPagesIndependentlyChecked": true,
+  "comparisonFirstTwoIdsOnly": true,
+  "oldSavesUnchanged": 22,
+  "copiedSaveBusinessRowsUnchanged": true,
+  "modelSettingsUnchanged": true,
+  "newOffers": 0,
+  "newTransfers": 0,
+  "newCashEntries": 0
+}

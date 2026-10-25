@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "finishedAt": "2026-10-24T09:59:17.221Z",
+  "baseUrl": "http://127.0.0.1:8088/football-portal/",
+  "dedicatedUser": "qa_ui_trade_20261024_174641",
+  "saveName": "浏览器交易验收 20261024",
+  "teamName": "浏览器验收 FC",
+  "player": "Ahmed Abdullahi",
+  "fromClub": "Sunderland",
+  "userApprovedInternalBrowser": true,
+  "execution": "All save creation and trade writes performed through observed browser controls",
+  "initialBudget": "100000000.00",
+  "transferFee": "1200000.00",
+  "upfront": "700000.00",
+  "installment": "500000.00",
+  "annualSalary": "100000.00",
+  "contractYears": 3,
+  "signingFee": "10000.00",
+  "agentFee": "5000.00",
+  "afterSettlement": {
+    "cash": "99285000.00",
+    "reserved": "500000.00",
+    "available": "98785000.00",
+    "players": 12
+  },
+  "afterManualInstallment": {
+    "cash": "98785000.00",
+    "reserved": "0.00",
+    "available": "98785000.00",
+    "annualSalaryCommitment": "100000.00",
+    "settledExpenses": "1215000.00",
+    "completedTransfers": 1,
+    "players": 12
+  },
+  "checks": [
+    "Dedicated USER login",
+    "Create named managed save with eleven starters and fixed budget",
+    "Select external player through market picker",
+    "Club negotiation accepted",
+    "Three-year personal contract accepted",
+    "Acceptance and contract agreement do not move ownership or money before settlement",
+    "Confirmed buy changes roster and cash and reserves future installment",
+    "Manual installment pays once and releases reserve",
+    "Completed record and financial totals persist after page reload"
+  ],
+  "pageErrors": [],
+  "notes": [
+    "First short wait after reload expired while the page still displayed loading; later observed readback completed with unchanged persisted state."
+  ],
+  "notRun": [
+    "Browser sale, loan, exchange and recovery branches",
+    "Desktop viewport and prolonged load testing"
+  ],
+  "screenshots": [
+    "browser-buy-success.png",
+    "browser-final-history.png"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "recovery": "explicit confirmation after reconnect; no service restart",
+  "cashDebitGBP": "612700.00",
+  "futureInstallmentsGBP": "612500.00",
+  "newTransfers": 1,
+  "newCashEntries": 3,
+  "newInstallments": 2,
+  "newBonusClauses": 1,
+  "ownershipAndRosterCommitted": true,
+  "agentCompletedInSameTransaction": true,
+  "requirementsIdentical": true,
+  "oneReceipt": true,
+  "duplicateConfirmExtraWrites": 0
+}

@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "approvalId": "c0410e71-7e63-4752-a5ac-399118cbdb9f",
+  "status": 409,
+  "error": "VERSION_CONFLICT",
+  "cashAndCompletedTransfersUnchanged": true,
+  "offerEventsMayChangeDuringModelRenegotiation": true
+}

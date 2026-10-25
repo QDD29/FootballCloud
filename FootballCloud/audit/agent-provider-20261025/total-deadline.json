@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "mode": "one byte/second after valid headers; 65-second total response deadline",
+  "elapsedSeconds": 65.094,
+  "errorCode": "AGENT_PROVIDER_TIMEOUT",
+  "conditionsIdentical": true,
+  "leaseCleared": true,
+  "proxyRequests": 1,
+  "automaticRetries": 0
+}

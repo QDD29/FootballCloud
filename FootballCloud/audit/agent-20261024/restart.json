@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "runStatus": "COMPLETED",
+  "messages": 2,
+  "steps": 1,
+  "settingsPreserved": true,
+  "saveAndCashPreserved": true,
+  "realModelCalled": false
+}

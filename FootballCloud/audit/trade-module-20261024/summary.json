@@ -1,0 +1,80 @@
+{
+  "result": "PASS",
+  "finishedAt": "2026-10-24T17:36:12+0800",
+  "sourceRevision": "921483d7f3879ce52f310a856691b08b30bb00bf",
+  "branch": "chore/footballcloud-repository-cleanup",
+  "build": {
+    "command": "tools/build_peer.ps1 -Goal verify -Offline",
+    "result": "PASS",
+    "reports": 34,
+    "allJava": {
+      "tests": 146,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "simulationJava": {
+      "tests": 62,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "node": {
+    "result": "PASS",
+    "groups": [
+      "test_trade_desk.cjs",
+      "test_trade_desk_bridge.cjs",
+      "test_trade_extras_ui.cjs",
+      "test_market_saves_ui.cjs",
+      "test_lineup_saves_ui.cjs"
+    ],
+    "syntaxFiles": [
+      "assets/trade-desk.js",
+      "assets/simulation.js"
+    ]
+  },
+  "http": {
+    "api-acceptance.json": {
+      "result": "PASS",
+      "checks": 18
+    },
+    "lineup-acceptance.json": {
+      "result": "PASS",
+      "checks": 10
+    },
+    "deep-checks.json": {
+      "result": "PASS",
+      "checks": 2
+    }
+  },
+  "isolation": {
+    "mysqlVersion": "5.7.23",
+    "mysqlPort": 13307,
+    "portalPort": 8098,
+    "wildflyHttpPort": 8090,
+    "wildflyManagementPort": 10090,
+    "schema": "football_cloud_peer_test",
+    "sourceTables": 43,
+    "postMigrationTables": 55,
+    "cloneMigrations": "V003-V013",
+    "developmentDatabaseWrites": false,
+    "developmentTablesAfterTests": 43,
+    "developmentScenariosAfterTests": 0,
+    "testServicesStopped": true
+  },
+  "preparationNotes": [
+    "Initial offline run lacked surefire-junit4 3.5.2; fetched the locked dependency online.",
+    "Initial full run found catalog CSV checksum mismatch caused by CRLF checkout; restored six CSV files from exact HEAD blobs without changing expected checksums. Final full run passed.",
+    "Backed up private runtime configuration and updated three moved input paths.",
+    "MySQL 5.7 could not read a defaults file in the Chinese project path; used private ASCII temporary option files.",
+    "Test administrator fixture used lockedUntil=0 after an initial NOT NULL rejection; no development account changed.",
+    "Immediate test container restart initially refused a still-releasing port; waited until the test ports were free and retried successfully."
+  ],
+  "notRun": [
+    "Actual browser interaction and visual acceptance",
+    "High-load or prolonged multiuser performance",
+    "Full V013 database backup/restore disaster drill",
+    "Deployment or database migrations on the development instance"
+  ]
+}

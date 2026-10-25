@@ -1,0 +1,32 @@
+{
+  "scope": "HTTP negative checks against actual browser-generated trade state in isolated test environment.",
+  "checks": [
+    {
+      "check": "mandatory buyout loan cannot be returned",
+      "status": 409,
+      "error": {
+        "code": "TRANSFER_STATE_CONFLICT",
+        "message": "强制买断租借须先完成买断结算，不能直接归还"
+      },
+      "noBusinessChange": true
+    },
+    {
+      "check": "settled installment cannot be paid with new command key",
+      "status": 409,
+      "error": {
+        "code": "TRANSFER_STATE_CONFLICT",
+        "message": "该义务已处理"
+      },
+      "noBusinessChange": true
+    },
+    {
+      "check": "settled bonus cannot be paid with new command key",
+      "status": 409,
+      "error": {
+        "code": "TRANSFER_STATE_CONFLICT",
+        "message": "该条款尚不可手动结算"
+      },
+      "noBusinessChange": true
+    }
+  ]
+}

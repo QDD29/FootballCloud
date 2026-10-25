@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "cases": {
+    "enough": {
+      "twoRequestsOverlapped": true,
+      "firstCommittedOtherCardBecameStale": true,
+      "secondExplicitlyRecheckedAndConfirmed": true,
+      "conditionsPreserved": true
+    },
+    "occupied": {
+      "singleWinningReservation": true,
+      "oneTransfer": true,
+      "competingOfferInvalidated": true,
+      "retryRejected": {
+        "code": "OWNERSHIP_CHANGED",
+        "message": "模拟归属已变化"
+      },
+      "noPartialChanges": true
+    },
+    "scarce": {
+      "availableBudget": "1984199.00",
+      "shortfall": "2026036.00",
+      "recheckNoImpossibleCard": true,
+      "originalRequirementsUnchanged": true,
+      "manualSettlementAlsoBlocked": true,
+      "businessSqlUnchangedAfterDeniedAttempts": true
+    }
+  }
+}

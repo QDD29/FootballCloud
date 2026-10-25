@@ -1,0 +1,40 @@
+{
+  "result": "PASS",
+  "java": {
+    "tests": 2231,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nodeSuites": 20,
+  "pythonConfigTests": 4,
+  "artifactsSha256": {
+    "ear": "5f3549b877f31fb2a3c2642077076de2e012fa296b4b23e34f53994ba70afaa5",
+    "war": "e45190c173bd3b93c676c4cf99b15344fd08416b970472eacc5e4eae361f270d"
+  },
+  "deployments": {
+    "development": {
+      "port": 8088,
+      "health": "UP",
+      "artifactsMatch": true,
+      "validationOnMatch": true,
+      "backgroundValidation": false,
+      "mysqlExceptionSorter": true
+    },
+    "test": {
+      "port": 8098,
+      "health": "UP",
+      "artifactsMatch": true,
+      "validationOnMatch": true,
+      "backgroundValidation": false,
+      "mysqlExceptionSorter": true
+    }
+  },
+  "migrationChecksumsMatch": {
+    "development": 14,
+    "test": 14
+  },
+  "allSixCaseStatesIdenticalAfterFinalRestart": true,
+  "ninePriorSavesAndSettingsUnchanged": true,
+  "developmentAcceptanceWrites": false
+}

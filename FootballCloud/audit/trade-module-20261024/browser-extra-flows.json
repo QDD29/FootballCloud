@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-24",
+  "sourceHead": "921483d7f3879ce52f310a856691b08b30bb00bf",
+  "environment": "development localhost:8088, MySQL football_cloud_peer V013",
+  "scope": "Dedicated ordinary QA account and 浏览器交易验收 20261024 simulation save only; all business writes through visible browser controls",
+  "result": "BUSINESS_FLOWS_COMPLETED_WITH_UI_FINDINGS",
+  "sell": {
+    "player": "Aaron Hickey",
+    "from": "浏览器验收 FC",
+    "to": "AFC Bournemouth",
+    "feeGBP": 1000000,
+    "contractYears": 3,
+    "annualSalaryGBP": 3000000,
+    "clubRounds": 1,
+    "playerRounds": 1,
+    "cashBeforeGBP": 98785000,
+    "cashAfterGBP": 99785000,
+    "rosterBefore": 12,
+    "rosterAfter": 11,
+    "result": "PASS"
+  },
+  "loan": {
+    "player": "Harrison Jones",
+    "from": "Sunderland",
+    "to": "浏览器验收 FC",
+    "feeGBP": 300000,
+    "endLocal": "2027-06-30T12:00",
+    "annualSalaryGBP": 100000,
+    "borrowerSalaryPercent": 50,
+    "clubRounds": 1,
+    "playerRounds": 1,
+    "cashAfterGBP": 99485000,
+    "rosterAfter": 12,
+    "totalAnnualSalaryAfterGBP": 150000,
+    "manualReturn": {
+      "result": "PASS",
+      "cashAfterGBP": 99485000,
+      "rosterAfter": 11,
+      "totalAnnualSalaryAfterGBP": 100000,
+      "pendingItemsAfter": 0,
+      "returnedClub": "Sunderland"
+    },
+    "result": "PASS"
+  },
+  "exchange": {
+    "incoming": "Remy Rees-Dottin",
+    "outgoing": "Adam Smith",
+    "opponent": "AFC Bournemouth",
+    "cashFeeGBP": 0,
+    "incomingAnnualSalaryGBP": 100000,
+    "outgoingNewAnnualSalaryGBP": 3000000,
+    "contractYears": 3,
+    "clubRounds": 1,
+    "playerRounds": 1,
+    "cashAfterGBP": 99485000,
+    "rosterAfter": 11,
+    "totalAnnualSalaryAfterGBP": 200000,
+    "result": "PASS_AFTER_FORM_WORKAROUND"
+  },
+  "reload": {
+    "cashGBP": 99485000,
+    "reservedGBP": 0,
+    "annualSalaryGBP": 200000,
+    "rosterCount": 11,
+    "completedTransfersIncludingEarlierBuy": 4,
+    "incomeGBP": 1000000,
+    "expenseGBP": 1515000,
+    "netCashFlowGBP": -515000,
+    "ledgerRowsIncludingInitialBudget": 7,
+    "rosterEvidence": ["browser-final-roster.json", "browser-opponent-roster.json", "browser-returned-roster.json"],
+    "result": "PASS"
+  },
+  "uiFindings": [
+    {
+      "id": "UI-01",
+      "status": "OPEN",
+      "severity": "medium",
+      "steps": "Complete a loan, start another transaction, select a player. New form displays PERMANENT but loan end remains visible and required.",
+      "observed": "Attempt to save zero-cash exchange leaves form open and focuses blank loan end field; no draft created.",
+      "sourceEvidence": "simulation.js prepare resets form and sets type PERMANENT without synchronizing loan-end hidden/required. Type-change handler performs this synchronization only on change event.",
+      "workaroundUsed": "Switch type through LOAN/PERMANENT, cancel the exchange-clearing confirmation, remove and re-add outgoing asset, re-enter its contract; saving then succeeds.",
+      "businessSourceChanged": false
+    },
+    {
+      "id": "UI-02",
+      "status": "OPEN_UNATTRIBUTED",
+      "severity": "medium",
+      "observed": "Repeated semantic mouse click on enabled 添加我方球员 button produces no open dialog in the default narrow IAB viewport. Keyboard Enter opens picker normally; observed again after reload.",
+      "boundary": "Not yet attributed between application pointer handling and browser automation behavior; not established as failure on a manually controlled desktop browser.",
+      "workaroundUsed": "Keyboard Enter on visible controls",
+      "businessSourceChanged": false
+    }
+  ],
+  "consoleErrors": [],
+  "evidence": [
+    "browser-sell-dom.txt", "browser-sell-success.png",
+    "browser-loan-dom.txt", "browser-loan-success.png",
+    "browser-loan-return-dom.txt", "browser-loan-return.png",
+    "browser-exchange-dom.txt", "browser-exchange-success.png",
+    "browser-extra-final-dom.txt", "browser-extra-final-history.png"
+  ],
+  "notCovered": ["loan buyout in browser", "exchange cash adjustment variants", "desktop viewport", "load testing", "full V013 restore"]
+}

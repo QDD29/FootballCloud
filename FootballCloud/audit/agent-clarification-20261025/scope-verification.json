@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "originalSavesUnchanged": 29,
+  "newIsolatedCopies": 2,
+  "confirmedTransfersPerCopy": 1,
+  "modelSettingsUnchanged": true,
+  "acceptanceWritesOnlyTest8098Database13307": true,
+  "developmentAcceptanceWrites": false
+}

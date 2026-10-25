@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "case": "completed or reconciled approval retry",
+      "runId": "agent-0495f79b-1ae2-4323-8d78-56ee5f898830",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "completed or reconciled approval retry",
+      "runId": "agent-4be35fac-c61d-4d4e-9886-e864dc005918",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "completed or reconciled approval retry",
+      "runId": "agent-31b7d05e-b9c5-431a-8b31-34454dae841c",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "completed or reconciled approval retry",
+      "runId": "agent-c23f9ac2-ea15-47cc-b404-801f4bdcdc1a",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "completed bound text confirmation",
+      "result": "PASS",
+      "businessUnchanged": true
+    }
+  ],
+  "fourPriorSavesUnchanged": true
+}

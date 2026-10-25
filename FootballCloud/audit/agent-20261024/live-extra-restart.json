@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "sameAfterRestart": [
+    "finance",
+    "loans",
+    "clauses",
+    "obligations",
+    "transfers",
+    "memberships",
+    "model configuration available",
+    "completed agent run"
+  ],
+  "developmentDatabaseWrittenByAcceptance": false
+}

@@ -1,0 +1,23 @@
+{
+  "problem": "Free-text trade replies could repeatedly ask already answered questions without proving a missing or conflicting condition",
+  "changes": [
+    "clarify_trade asks only named absent fields after recording current known conditions; zero and false are known values",
+    "Current-message same-field contradictions require two different exact user excerpts; old contracts, earlier turns, model text and web data do not prove a current conflict",
+    "Real business blockers require a current failed prepare_trade step; stale errors and parameter mistakes do not justify re-asking",
+    "Unstructured negotiation-ending text is withheld and routed back to tools; three repeated noncompliant replies pause safely, never auto-confirm",
+    "New outgoing exchange contracts and receiving clubs are frozen alongside the mandate; actual terms are checked before confirmation",
+    "Established legacy frozen exchange mandates remain usable; new authorizations require outgoing contracts",
+    "Information-only requests including continue explaining block trade writes for that turn, while an explicit later continue negotiating may resume",
+    "Canonical missing-field names are displayed in Chinese"
+  ],
+  "verificationBoundaries": [
+    "Local DeepSeek deepseek-flash; two isolated browser dialogues with finite phrases and parameters",
+    "A rejected stale report registration and invalid clarification arguments were corrected by the model without exposing an extra user question",
+    "All final settlements require an actual browser confirmation; API replay independently checks no duplicate business writes"
+  ],
+  "fixtureCorrections": [
+    "Two legacy tests now use the structured tool while retaining their required-question, selection and no-write assertions",
+    "New step fixture uses the int sequence type rather than assigning long directly",
+    "Isolated Node function tests now load the real condition-label constant from the source closure"
+  ]
+}

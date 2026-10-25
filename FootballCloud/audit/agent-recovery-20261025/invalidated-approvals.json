@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "reason": "pause at pending confirmation",
+      "approvalId": "07b27d05-bea9-4f1a-b636-df31faf1f934",
+      "status": 409,
+      "code": "VERSION_CONFLICT"
+    }
+  ]
+}

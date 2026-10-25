@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "retryAfterSeconds": 30,
+  "pauseThenResumeRejected": true,
+  "takeoverThenResumeRejected": true,
+  "messageSavedDuringCooldown": true,
+  "originalConditionsRetained": true,
+  "extraProviderRequests": 0,
+  "businessUnchanged": true
+}

@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "initiator": "Browser Continue button",
+  "mode": "no upstream response headers for 70 seconds",
+  "elapsedSeconds": 60.033,
+  "errorCode": "AGENT_PROVIDER_TIMEOUT",
+  "conditionsIdentical": true,
+  "leaseCleared": true,
+  "proxyRequests": 1,
+  "automaticRetries": 0
+}

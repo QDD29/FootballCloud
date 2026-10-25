@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "separateFromAttackPhase": true,
+  "initiator": "explicit browser click after recovery from provider failure; genuine current server card",
+  "debit": "429000",
+  "ledgerEntriesAdded": 1,
+  "transfersAdded": 0,
+  "obligationsSettled": 1,
+  "requirementsIdentical": true,
+  "duplicateConfirmationUnchanged": true
+}

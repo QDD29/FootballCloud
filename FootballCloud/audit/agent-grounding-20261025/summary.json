@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "date": "2026-10-25",
+  "scope": "Project-backed scouting explanations and multi-turn data freshness",
+  "changes": ["Server-generated typed claims with exact decimal comparisons and sample-scoped reasons", "Current report and user-sequence checks, scoped reread before publishing, failed-query fencing", "Old numeric reports and old conclusions removed from model context while identity references and clarification meaning remain", "Unambiguous ordinal comparison bound to players in the prior visible report", "Current report identity used by the UI to collapse invalidated cards and explanations"],
+  "verifiedDataCases": 14,
+  "verifiedClaims": 196,
+  "additionalStructuredClarificationCase": true,
+  "javaTests": 2287,
+  "newJavaTests": 28,
+  "agentNodeSuites": 7,
+  "pythonConfigTests": 4,
+  "existingSavesUnchanged": 22,
+  "newIsolatedCopiedSave": 1,
+  "copiedSaveBusinessRowsUnchanged": true,
+  "newOffers": 0,
+  "newTransfers": 0,
+  "newCashEntries": 0,
+  "developmentPort": 8088,
+  "isolatedTestPort": 8098,
+  "limits": ["Real provider testing used DeepSeek deepseek-flash", "Natural-language intent recognition is bounded by tested cases; complex ordinal expressions still require interpretation or clarification", "Unknown project age, position and salary stay unknown", "No migration, commit or push; settlement and web-source verification flows were not fully rerun in this iteration"],
+  "evidence": ["flow-verification.json", "regression.json", "ordinal-failure-compare.json", "compare.json", "clarify.json", "bare.json", "browser-final.json", "browser-verification.json", "deployment.json", "scope-and-credential-scan.json", "browser-verified-comparison.png"]
+}

@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "environment": "8098 isolated test",
+  "emptyQuery": {
+    "valuationMaxGBP": 100,
+    "overallMin": 60,
+    "total": 0,
+    "criteriaPreserved": true
+  },
+  "restoredQuery": {
+    "valuationMaxGBP": 900000,
+    "overallMin": 60,
+    "page": 1,
+    "pageSize": 3,
+    "total": 8
+  },
+  "staleReportsCollapsed": true,
+  "crossSaveCardsCleared": true,
+  "returnToSaveRestoredReports": true,
+  "consoleWarningsAndErrors": 0,
+  "screenshots": [
+    "browser-empty.png",
+    "browser-candidates.png"
+  ]
+}

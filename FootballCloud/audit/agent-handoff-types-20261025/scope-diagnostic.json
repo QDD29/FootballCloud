@@ -1,0 +1,111 @@
+{
+  "result": "PASS",
+  "businessRowsUnchanged": true,
+  "onlyExpectedDerivedApiChanges": [
+    {
+      "saveName": "中断恢复交易模板",
+      "offerId": "offer-9be3cdd1-8519-4866-8a96-a1008d505255",
+      "field": "allowedActions",
+      "before": [
+        "settle",
+        "cancel"
+      ],
+      "after": [
+        "edit",
+        "contract",
+        "settle",
+        "cancel"
+      ]
+    },
+    {
+      "saveName": "多笔交易验收 exchange",
+      "offerId": "copy-be489eb0-af94-4e60-aea5-a8ae94600fc3",
+      "field": "allowedActions",
+      "before": [
+        "settle",
+        "cancel"
+      ],
+      "after": [
+        "edit",
+        "contract",
+        "settle",
+        "cancel"
+      ]
+    },
+    {
+      "saveName": "多笔交易验收 exchange",
+      "offerId": "copy-fa4be2c9-6275-4753-afb9-e0ac39a8ca7f",
+      "field": "allowedActions",
+      "before": [
+        "settle",
+        "cancel"
+      ],
+      "after": [
+        "edit",
+        "contract",
+        "settle",
+        "cancel"
+      ]
+    },
+    {
+      "saveName": "多笔交易验收 exchange",
+      "offerId": "offer-23175151-d60b-4039-b8f1-db0cb5e8eb8f",
+      "field": "allowedActions",
+      "before": [
+        "settle",
+        "cancel"
+      ],
+      "after": [
+        "edit",
+        "contract",
+        "settle",
+        "cancel"
+      ]
+    },
+    {
+      "saveName": "多笔交易验收 exchange_retest",
+      "offerId": "offer-fe557242-8c3f-44c9-97be-11a97c4c94d6",
+      "field": "allowedActions",
+      "before": [
+        "settle",
+        "cancel"
+      ],
+      "after": [
+        "edit",
+        "contract",
+        "settle",
+        "cancel"
+      ]
+    },
+    {
+      "saveName": "多笔交易验收 scarce",
+      "offerId": "offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c",
+      "field": "allowedActions",
+      "before": [
+        "settle",
+        "cancel"
+      ],
+      "after": [
+        "edit",
+        "contract",
+        "settle",
+        "cancel"
+      ]
+    },
+    {
+      "saveName": "选人到交易衔接验收 20261025",
+      "offerId": "offer-586690ed-f817-4976-8788-0c6f68ec21e0",
+      "field": "allowedActions",
+      "before": [
+        "settle",
+        "cancel"
+      ],
+      "after": [
+        "edit",
+        "contract",
+        "settle",
+        "cancel"
+      ]
+    }
+  ]
+}

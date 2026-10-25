@@ -1,0 +1,78 @@
+{
+  "A": {
+    "contract": {
+      "scenarioId": "scenario-25a911e7-4397-485a-a912-99d7697a0a05",
+      "clubId": "copy-7a281f33-92df-4e4d-bb71-4054fd240b45",
+      "annualSalary": "200000.00",
+      "salaryCommitment": "200000.00",
+      "years": 3,
+      "squadRole": "ROTATION",
+      "status": "ACTIVE"
+    },
+    "registration": {
+      "scenarioId": "scenario-25a911e7-4397-485a-a912-99d7697a0a05",
+      "owningClub": "copy-7a281f33-92df-4e4d-bb71-4054fd240b45",
+      "playingClub": "copy-7a281f33-92df-4e4d-bb71-4054fd240b45",
+      "activeLoanId": null
+    },
+    "settlementEntries": [
+      {
+        "type": "TRANSFER_FEE",
+        "amount": "-2120250.00",
+        "balanceBefore": "449639554.32",
+        "balanceAfter": "447519304.32"
+      }
+    ]
+  },
+  "B": {
+    "contract": {
+      "scenarioId": "scenario-d409377c-2d83-4bfd-b57c-4e8060a4d59c",
+      "clubId": "copy-fd7541a8-9ce4-486c-878f-32e85c15bcd8",
+      "annualSalary": "250000.00",
+      "salaryCommitment": "250000.00",
+      "years": 2,
+      "squadRole": "ROTATION",
+      "status": "ACTIVE"
+    },
+    "registration": {
+      "scenarioId": "scenario-d409377c-2d83-4bfd-b57c-4e8060a4d59c",
+      "owningClub": "copy-fd7541a8-9ce4-486c-878f-32e85c15bcd8",
+      "playingClub": "copy-fd7541a8-9ce4-486c-878f-32e85c15bcd8",
+      "activeLoanId": null
+    },
+    "settlementEntries": [
+      {
+        "type": "OBLIGATION_PAYMENT",
+        "amount": "-1500000.00",
+        "balanceBefore": "449639554.32",
+        "balanceAfter": "448139554.32"
+      }
+    ]
+  },
+  "paymentEntries": [
+    {
+      "type": "OBLIGATION_PAYMENT",
+      "amount": "-1500000.00",
+      "balanceBefore": "449639554.32",
+      "balanceAfter": "448139554.32",
+      "transferId": "transfer-1cc3629d-d5cb-4728-8ca3-35858ac42a62"
+    }
+  ],
+  "exactObligationReceipts": [
+    {
+      "commandType": "obligation:settle:obligation-39517fcf-b498-4a75-ad04-d6a51ee74f73",
+      "idempotencyKey": "agent-confirm-7c4b1999-a884-4275-922c-dbf11c973f5b",
+      "responseStatus": 200
+    }
+  ],
+  "paymentApprovalStates": [
+    {
+      "id": "5b409c9d-8ca8-4e16-9f2e-8726c5c33757",
+      "status": "ALREADY_COMPLETED"
+    },
+    {
+      "id": "7c4b1999-a884-4275-922c-dbf11c973f5b",
+      "status": "COMPLETED"
+    }
+  ]
+}

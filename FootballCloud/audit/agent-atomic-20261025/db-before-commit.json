@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "fault": "KILL only the isolated application MySQL connection while receipt insertion blocked after flushed business writes",
+  "uncommittedRowsModified": 19,
+  "allScenarioTablesExactlyRolledBack": true,
+  "conditionsAndPendingCardRetained": true,
+  "writeRequestAutomaticallyReplayed": false
+}

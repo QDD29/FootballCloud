@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "java": {
+    "tests": 2372,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newJavaTests": 16,
+  "agentNodeSuites": 8,
+  "pythonConfigTests": 4,
+  "artifactSha256": {
+    "ear": "6d3e074efa5e40751226c6e2c2c5335372605d63e995303ca0985bf75c6008c9",
+    "war": "e4f0cb48c22d4d7b136f2f2c21556b686c47fb19ea15678b19ef353c6c168b4f"
+  },
+  "deployments": {
+    "development": {
+      "port": 8088,
+      "health": "UP",
+      "earAndWarMatchBuild": true
+    },
+    "test": {
+      "port": 8098,
+      "health": "UP",
+      "earAndWarMatchBuild": true
+    }
+  },
+  "migrationChecksumsMatch": {
+    "development": 14,
+    "test": 14
+  }
+}

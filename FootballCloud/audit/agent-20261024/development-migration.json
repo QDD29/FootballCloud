@@ -1,0 +1,10 @@
+{
+  "database": "football_cloud_peer",
+  "migration": "V014__conversation_agent.sql",
+  "checksum": "0e8ae43b686a0c8d74d35f0e1ce2dc076cf19bd2543da96592a5f9863f9a5acf",
+  "originalMigrationsVerified": 13,
+  "tablesBefore": 55,
+  "tablesAfter": 61,
+  "originalBusinessRowCountsUnchanged": true,
+  "backupBytes": 72398744
+}

@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "fixed": [
+    "Grouped and leading conflict amounts; Chinese roles and contract-year order",
+    "Unrelated field changes no longer suppress genuine contract conflicts",
+    "Explicit buyer contract terms on a sale are frozen",
+    "Mobile rotated decoration no longer intercepts player-picker mouse clicks"
+  ],
+  "java": {
+    "tests": 2376,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newJavaTests": 4,
+  "nodeSuites": 22,
+  "pythonConfigurationTests": 4,
+  "pythonSyntaxFiles": 55,
+  "powershellSyntaxFiles": 11,
+  "existingSavesBusinessDataUnchanged": 31,
+  "newFixtures": 0,
+  "newMigrationInThisReview": false
+}

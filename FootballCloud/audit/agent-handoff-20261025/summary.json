@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "feature": "Scouting to candidate selection, clarification, automatic negotiation and final user confirmation",
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "realDialoguePhases": 6,
+  "newJavaTests": 29,
+  "javaTests": 2331,
+  "agentNodeSuites": 8,
+  "pythonConfigTests": 4,
+  "originalSavesUnchanged": 24,
+  "newIsolatedCopies": 2,
+  "confirmedTrades": 1,
+  "browserSelectionAdditionalBusinessWrites": 0,
+  "preFixOffersRetainedInPausedFailureFixture": true,
+  "newMigration": false,
+  "developmentUrl": "http://127.0.0.1:8088/football-portal/"
+}

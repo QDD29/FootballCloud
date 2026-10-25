@@ -1,0 +1,126 @@
+{
+  "result": "PASS",
+  "scope": "20 actual concurrent HTTP retries of the same real-model-prepared approval, released together with two browser requests. HTTP coverage is separate from browser actions.",
+  "requests": [
+    {
+      "request": 0,
+      "start": 1792892494.776882,
+      "end": 1792892494.8479102,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 1,
+      "start": 1792892494.776882,
+      "end": 1792892494.9036386,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 2,
+      "start": 1792892494.7943258,
+      "end": 1792892494.9104104,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 3,
+      "start": 1792892494.7754755,
+      "end": 1792892494.8589146,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 4,
+      "start": 1792892494.7508266,
+      "end": 1792892494.8104491,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 5,
+      "start": 1792892494.7520363,
+      "end": 1792892494.8078926,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 6,
+      "start": 1792892494.7537048,
+      "end": 1792892494.82287,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 7,
+      "start": 1792892494.781113,
+      "end": 1792892494.9026384,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 8,
+      "start": 1792892494.7665243,
+      "end": 1792892494.878946,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 9,
+      "start": 1792892494.7562158,
+      "end": 1792892494.8092754,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 10,
+      "start": 1792892494.7587605,
+      "end": 1792892494.8799658,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 11,
+      "start": 1792892494.7862227,
+      "end": 1792892494.8915076,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 12,
+      "start": 1792892494.7587605,
+      "end": 1792892494.8629146,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 13,
+      "start": 1792892494.7893038,
+      "end": 1792892494.9060595,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 14,
+      "start": 1792892494.7572205,
+      "end": 1792892494.8329751,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 15,
+      "start": 1792892494.7468643,
+      "end": 1792892494.8068383,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 16,
+      "start": 1792892494.7650127,
+      "end": 1792892494.8736198,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 17,
+      "start": 1792892494.7680378,
+      "end": 1792892494.8464828,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 18,
+      "start": 1792892494.7903035,
+      "end": 1792892494.9081638,
+      "status": "COMPLETED"
+    },
+    {
+      "request": 19,
+      "start": 1792892494.7665243,
+      "end": 1792892494.812796,
+      "status": "COMPLETED"
+    }
+  ]
+}

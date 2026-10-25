@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "suites": [
+    "test_agent_auth_ui.cjs",
+    "test_agent_concurrency_ui.cjs",
+    "test_agent_recovery_ui.cjs",
+    "test_agent_requirements_ui.cjs",
+    "test_agent_settings_ui.cjs",
+    "test_analytics_ui.cjs",
+    "test_comparison_race.cjs",
+    "test_game_query_ui.cjs",
+    "test_lineup_saves_ui.cjs",
+    "test_market_saves_ui.cjs",
+    "test_metric_bindings.cjs",
+    "test_metric_preview.cjs",
+    "test_motion_spring.cjs",
+    "test_player_detail_race.cjs",
+    "test_real_discovery.cjs",
+    "test_trade_desk.cjs",
+    "test_trade_desk_bridge.cjs",
+    "test_trade_extras_ui.cjs",
+    "test_workspace_pagination.cjs"
+  ],
+  "count": 19,
+  "syntaxChecked": "all portal assets JavaScript"
+}

@@ -1,0 +1,91 @@
+{
+  "scope": "Loopback reverse proxy forwarding only to isolated 8098; fault events contain no credentials, headers or bodies. drop_after may cause a browser transport retry; truncate faults prevent a complete response from reaching the page.",
+  "events": [
+    {
+      "at": 1792887182.2068233,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-73678d51-567c-4775-b2d4-49851c5dd0c3/approvals/6ffc4b5a-bb82-4b59-8619-c87e03bcfaa6/confirm",
+      "status": 200,
+      "fault": "drop_after",
+      "forwarded": true
+    },
+    {
+      "at": 1792887276.9279807,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-ef546a90-666e-4558-9dd5-6a4784590a19/takeover",
+      "status": 200,
+      "fault": "truncate_after",
+      "forwarded": true
+    },
+    {
+      "at": 1792887449.2854266,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-ef546a90-666e-4558-9dd5-6a4784590a19/takeover",
+      "status": 200,
+      "fault": "truncate_after",
+      "forwarded": true
+    },
+    {
+      "at": 1792887467.3773568,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-ef546a90-666e-4558-9dd5-6a4784590a19/step",
+      "status": 200,
+      "fault": "truncate_after",
+      "forwarded": true
+    },
+    {
+      "at": 1792887652.205335,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-ef546a90-666e-4558-9dd5-6a4784590a19/step",
+      "status": 200,
+      "fault": "truncate_after",
+      "forwarded": true
+    },
+    {
+      "at": 1792888492.0777218,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs",
+      "status": 200,
+      "fault": "truncate_after",
+      "forwarded": true
+    },
+    {
+      "at": 1792888522.1311598,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-4e6abdb9-57cb-4479-9d2d-12278a8afe24/messages",
+      "fault": "truncate_before",
+      "forwarded": false
+    },
+    {
+      "at": 1792888539.627003,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-4e6abdb9-57cb-4479-9d2d-12278a8afe24/messages",
+      "status": 200,
+      "fault": "truncate_after",
+      "forwarded": true
+    },
+    {
+      "at": 1792888550.8134575,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-4e6abdb9-57cb-4479-9d2d-12278a8afe24/step",
+      "fault": "truncate_before",
+      "forwarded": false
+    },
+    {
+      "at": 1792888559.9432635,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-4e6abdb9-57cb-4479-9d2d-12278a8afe24/step",
+      "status": 200,
+      "fault": "truncate_after",
+      "forwarded": true
+    },
+    {
+      "at": 1792888595.5981126,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-4e6abdb9-57cb-4479-9d2d-12278a8afe24/approvals/8bb12b8d-f33a-4321-a561-20478927afaf/confirm",
+      "status": 200,
+      "fault": "truncate_after",
+      "forwarded": true
+    }
+  ]
+}
