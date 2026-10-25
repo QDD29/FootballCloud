@@ -6,7 +6,7 @@
  const button = (text, fn, cls) => { const b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', () => attempt(fn)); return b; };
  const uid = () => crypto.randomUUID();
  const state = { run: null, settings: null, saves: [], busy: false, generation: 0, selected: '', userId: null, needsSync: false, pendingCreate: null, pendingMessage: null, switchToken: null, localCommands: 0, peerDirty: false, identityEpoch: 0, sessionRevision: null };
- const followup = { view: false, data: null, detail: null, filters: { targetKind: 'ALL', status: 'ALL', dueStatus: 'ALL', playerId: '' }, page: 1, revision: 0, loading: false, pending: null, preparing: false, drafts: new Map() };
+ const followup = { view: false, data: null, detail: null, filters: { targetKind: 'ALL', status: 'ALL', dueStatus: 'ALL', playerId: '' }, page: 1, revision: 0, loading: false, pending: null, pendingRoute: null, preparing: false, drafts: new Map() };
  const pendingApprovals = new Set();
  const channel = typeof window.BroadcastChannel === 'function' ? new window.BroadcastChannel('footballcloud-agent-sync-v1') : null;
  let peerReading = false, retryTimer = null;
@@ -16,7 +16,7 @@
  const root = el('aside', null, 'fc-agent'); root.hidden = true; root.setAttribute('aria-label', '交易 Agent');
  toolLabels.clarify_trade='核对并询问缺失或冲突条件'; toolLabels.clarification_gate='拦截无依据的重复澄清';
  const conditionLabels={operation:'交易方向',maxCashCommitment:'总现金支出上限',maxAnnualSalary:'完整年薪上限',minIncome:'最低收入',contractYears:'合同年限',signingFee:'签字费',agentFee:'经纪费',squadRole:'队内定位',allowInstallments:'是否分期',allowClauses:'是否附加条款',allowedOutgoingPlayerIds:'允许送出的球员',outgoingContracts:'送出球员的新合同',counterpartyClubId:'接收球队',loanEndAt:'租借截止时间',borrowerSalarySharePercent:'工资承担比例'};
- toolLabels.recruitment_select='绑定已选球员'; toolLabels.candidate_selected='保存用户选定球员';
+ toolLabels.purchase_right_selected='绑定已申请购买权的球员'; toolLabels.recruitment_select='绑定已选球员'; toolLabels.candidate_selected='保存用户选定球员';
  const launcher = button('交易 Agent', open, 'fc-agent-launch');
  const header = el('header'); header.append(el('h2', '交易 Agent'), button('模型设置', showSettings), button('关闭', close));
  const scope = el('div', null, 'agent-scope');
@@ -35,7 +35,7 @@
  const settingsPane = el('form', null, 'agent-settings'); settingsPane.hidden = true;
  root.append(header, scope, messages, taskPane, errorBox, composer, settingsPane); document.body.append(launcher, root);
  async function api(path, method = 'GET', body) {
-  const generation = state.generation, epoch = state.identityEpoch, owner = app.getSession().user && app.getSession().user.id, command = method !== 'GET' && (path.startsWith('/runs') && !path.endsWith('/step') || path === '/followups/prepare');
+  const generation = state.generation, epoch = state.identityEpoch, owner = app.getSession().user && app.getSession().user.id, command = method !== 'GET' && (path.startsWith('/runs') && !path.endsWith('/step') || ['/followups/prepare','/followups/purchase'].includes(path));
   if (command) { state.localCommands++; renderStatus(); }
   try { const result = (await app.request('/agent' + path, { method, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })).data;
    if (epoch !== state.identityEpoch || owner !== (app.getSession().user && app.getSession().user.id)) { const error = new Error('账号已切换，旧请求已丢弃。'); error.stale = true; throw error; }
@@ -194,11 +194,13 @@
   const r=run.recruitment,card=el('section',null,'agent-card');card.append(el('h3','已选定：'+r.playerName));
   card.append(el('p', {NEEDS_TERMS:'正在明确交易预算和条件',NEGOTIATING:'按已明确条件推进谈判',FINAL_CONFIRMATION:'方案已谈妥，等待你的最终确认',COMPLETED:'已按最终确认完成交易'}[r.phase]||'已保存交易对象'));
   if(r.unresolved&&r.unresolved.length)card.append(el('p','待明确：'+r.unresolved.map(x=>conditionLabels[x]||x).join('；')));
+  if(r.sourceKind==='PURCHASE_RIGHT'){card.append(el('p','来源：已申请的购买权。原零元申请不授权本次买入。'));if(r.sourceRight&&r.sourceRight.fixedFeeGBP!=null)card.append(el('p','约定回购转会费：'+money(r.sourceRight.fixedFeeGBP)+'，不含签字费、经纪费，也不是总预算。'));}
   card.append(el('p','选定球员不等于支出授权；中途改条件会使旧确认失效。','agent-hint'));return card;
  }
  function approvalCard(a) {
   const snap = a.snapshot, target = snap.target || {}, terms = target.terms || {}, preview = terms.preview || {}, card = el('section', null, 'agent-card');
   card.append(el('h3', actionLabels[snap.action] || '最终执行确认'), el('p', '请核对以下实际方案。确认后将写入当前模拟存档。'));
+  if(snap.purchaseRight)card.append(el('p','本次是独立买入成交确认；此前购买权申请没有付款或改变球员归属。'));
   if(snap.action==='return'){returnEffectText(card,snap.returnEffect||{});facts(card,[['租借约定截止',projectTime(target.endsAt)]]);}
   if(snap.action==='exercise_clause')card.append(el('p','本次仅记录权利申请，不付款、不改变球员归属。后续交易需要另行谈判与最终确认。'));
   const typeLabels = {INSTALLMENT:'分期付款',BONUS:'表现奖金',SELL_ON:'转售分成',BUYBACK:'回购权',FIRST_REFUSAL:'优先购买权',BUYOUT:'租借买断'};
@@ -322,7 +324,7 @@
   }
   if (scroll) messages.scrollTop = messages.scrollHeight;
  }
- function clearTasks(){followup.revision++;followup.data=followup.detail=null;followup.loading=false;followup.filters={targetKind:'ALL',status:'ALL',dueStatus:'ALL',playerId:''};followup.page=1;followup.pending=null;followup.preparing=false;followup.drafts.clear();taskPane.replaceChildren();taskPane.hidden=true;}
+ function clearTasks(){followup.revision++;followup.data=followup.detail=null;followup.loading=false;followup.filters={targetKind:'ALL',status:'ALL',dueStatus:'ALL',playerId:''};followup.page=1;followup.pending=null;followup.pendingRoute=null;followup.preparing=false;followup.drafts.clear();taskPane.replaceChildren();taskPane.hidden=true;}
  async function switchTasks(enabled){if(followup.pending){throw new Error('请先恢复连接并核对正在创建的事项任务。');}await pauseOld();followup.view=enabled;settingsPane.hidden=true;scope.hidden=false;render();if(enabled)await loadTasks();}
  function taskQuery(extra={}){const params=new URLSearchParams({lineupId:state.selected,...followup.filters,...extra});if(!params.get('playerId'))params.delete('playerId');return params.toString();}
  async function loadTasks(){
@@ -335,11 +337,15 @@
   try{const data=await api('/followups?'+taskQuery({targetKind:row.kind,targetId:row.id}));if(revision!==followup.revision||selected!==state.selected||epoch!==state.identityEpoch)return;followup.detail={...data.items[0],explanation:data.explanation};}
   finally{if(revision===followup.revision&&epoch===state.identityEpoch){followup.loading=false;render();if(followup.detail){const node=taskPane.querySelectorAll('section')[0];if(node&&node.scrollIntoView)node.scrollIntoView({block:'nearest'});}}}
  }
+ async function startPurchase(){
+  if(followup.preparing||followup.pending||state.needsSync||state.localCommands||state.switchToken)throw new Error('请先核对服务器进度。');const row=followup.detail;if(!row||!row.purchaseContinuation||!row.purchaseContinuation.available)throw new Error('请刷新购买权详情后重试。');
+  followup.pending={lineupId:state.selected,targetId:row.id,fingerprint:row.fingerprint,clientId:uid()};followup.pendingRoute='/followups/purchase';await prepareTask(true);
+ }
  async function prepareTask(retry=false,action,budget){
-  if(followup.preparing)return;if(!retry){if(followup.pending||state.needsSync||state.localCommands||state.switchToken)throw new Error('请先核对服务器进度。');const row=followup.detail;if(!row)throw new Error('请重新打开事项详情。');if(!/^[0-9]{1,16}(\.[0-9]{1,2})?$/.test(budget))throw new Error('请填写明确的非负现金预算，最多两位小数。');followup.pending={lineupId:state.selected,targetKind:row.kind,targetId:row.id,action:action.action,fingerprint:row.fingerprint,maxCashCommitment:budget,clientId:uid()};}
+  if(followup.preparing)return;if(!retry){if(followup.pending||state.needsSync||state.localCommands||state.switchToken)throw new Error('请先核对服务器进度。');const row=followup.detail;if(!row)throw new Error('请重新打开事项详情。');if(!/^[0-9]{1,16}(\.[0-9]{1,2})?$/.test(budget))throw new Error('请填写明确的非负现金预算，最多两位小数。');followup.pending={lineupId:state.selected,targetKind:row.kind,targetId:row.id,action:action.action,fingerprint:row.fingerprint,maxCashCommitment:budget,clientId:uid()};followup.pendingRoute='/followups/prepare';}
   if(!followup.pending)return;const body=followup.pending,epoch=state.identityEpoch;followup.preparing=true;render();
-  try{const run=await api('/followups/prepare','POST',body);if(epoch!==state.identityEpoch||body.lineupId!==state.selected)return;followup.pending=null;followup.detail=null;followup.data=null;state.needsSync=false;state.run=run;followup.view=false;errorBox.hidden=true;await loadHistory();}
-  catch(error){if(epoch===state.identityEpoch){if(error.status>=400&&error.status<500){followup.pending=null;followup.detail=null;state.needsSync=false;}else state.needsSync=true;}throw error;}
+  try{const run=await api(followup.pendingRoute||'/followups/prepare','POST',body);if(epoch!==state.identityEpoch||body.lineupId!==state.selected)return;followup.pending=null;followup.pendingRoute=null;followup.detail=null;followup.data=null;state.needsSync=false;state.run=run;followup.view=false;errorBox.hidden=true;await loadHistory();}
+  catch(error){if(epoch===state.identityEpoch){if(error.status>=400&&error.status<500){followup.pending=null;followup.pendingRoute=null;followup.detail=null;state.needsSync=false;}else state.needsSync=true;}throw error;}
   finally{if(epoch===state.identityEpoch){followup.preparing=false;render();}}
  }
  function projectTime(value){if(value===undefined||value===null||String(value).trim()==='')return '待核对';const date=new Date(value);return Number.isFinite(date.getTime())?date.toISOString().replace('T',' ').replace('.000Z',' UTC'):'待核对';}
@@ -369,6 +375,7 @@
   const nav=el('div',null,'agent-controls'),prev=button('上一页',async()=>{followup.page--;await loadTasks();}),next=button('下一页',async()=>{followup.page++;await loadTasks();});prev.disabled=data.page<=1;next.disabled=data.page>=data.totalPages;nav.append(prev,next);taskPane.append(nav);
   if(followup.detail){const row=followup.detail,detail=el('section',null,'agent-task-detail');detail.setAttribute('aria-label','事项详情');detail.append(el('h3','事项详情 · '+row.playerName),el('p',row.explanation,'agent-task-explanation'));
    for(const action of row.nextActions||[])renderTaskAction(detail,row,action);
+   if(row.purchaseContinuation){const c=row.purchaseContinuation,section=el('section');section.append(el('h4','继续买入谈判'),el('p',c.notice));if(c.fixedFeeGBP!=null)section.append(el('p','适用回购固定转会费：'+money(c.fixedFeeGBP)+'；购买总预算另行明确。'));if(c.available){const start=button('继续买入谈判',startPurchase,'primary');start.disabled=followup.preparing||state.needsSync;section.append(start);}else section.append(el('p',c.reason,'agent-hint'));detail.append(section);}
    detail.append(button('关闭详情',()=>{followup.revision++;followup.detail=null;render();}));taskPane.append(detail);
   }
  }

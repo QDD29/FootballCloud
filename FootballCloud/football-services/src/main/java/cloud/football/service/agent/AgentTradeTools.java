@@ -90,6 +90,8 @@ import java.util.*;
    JsonNode item=source.path("item"),transfer=source.path("transfer");String transferId=transfer.path("id").asText(),playerId=transfer.path("playerId").asText();source.set("player",node(repo.player(playerId)));source.set("registration",node(repo.registration(playerId)));source.set("contract",node(repo.contract(playerId)));source.set("loan",node(loans.get(transferId)));
    TradeClause clause=clauses.get("CLAUSE".equals(source.path("kind").asText())?item.path("id").asText():item.path("clauseId").asText());if("LOAN".equals(source.path("kind").asText()))for(TradeClause c:clauses.values())if(transferId.equals(c.transferId)&&"BUYOUT".equals(c.type))clause=c;source.set("clause",node(clause));
    ArrayNode obligations=source.putArray("obligations");if("OBLIGATION".equals(source.path("kind").asText()))obligations.add(item);else if(clause!=null&&clause.debtorClub!=null)for(TradeObligation o:repo.obligations(run.scenarioId,clause.debtorClub))if(run.scenarioId.equals(o.scenarioId)&&clause.id.equals(o.clauseId))obligations.add(node(o));
+   ArrayNode related=source.putArray("relatedPurchaseRights");for(TradeClause c:clauses.values()){Transfer original=transfers.get(c.transferId);if(original!=null&&playerId.equals(original.playerId)&&Arrays.asList("BUYBACK","FIRST_REFUSAL").contains(c.type))related.add(node(c));}
+   AgentPurchaseRight.sort(related);
    Set<String> ids=new HashSet<String>();for(JsonNode o:obligations)ids.add(o.path("id").asText());ArrayNode ledger=source.putArray("ledger");for(JsonNode e:entries)if(e.hasNonNull("obligationId")&&ids.contains(e.path("obligationId").asText()))ledger.add(e);
    ObjectNode row=AgentFollowupFacts.row(source,run.clubId,finance);AgentFollowupDue.decorate(row,clock);rows.add(row);
   }
@@ -120,6 +122,9 @@ import java.util.*;
  private Transfer transfer(AgentRun run,String id){for(Transfer t:repo.transfers(run.scenarioId))if(t.id.equals(id))return t;throw new DomainException("NOT_FOUND","后续操作对应的交易不存在");}
  static void payableInstallment(TradeObligation o){if(!"INSTALLMENT".equals(o.type)||!"PENDING".equals(o.status))throw new DomainException("TRANSFER_STATE_CONFLICT","只有尚未支付的分期才能生成付款确认");}
  static void payableClause(TradeClause c,String club){if(!club.equals(c.debtorClub)||!Arrays.asList("SELL_ON","BONUS").contains(c.type)||!"TRIGGERED_PENDING_SETTLEMENT".equals(c.status))throw new DomainException("TRANSFER_STATE_CONFLICT","条款未触发、已经结算或当前球队不是付款方，不能生成付款确认");}
+ public ObjectNode purchaseRightState(AgentRun run,Actor actor,JsonNode selection,String offerId){
+  scope(run,actor,true);TradeClause right=clause(run,selection.path("sourceRight").path("id").asText());Transfer original=transfer(run,right.transferId);ObjectNode source=object(Json.map("item",right,"transfer",original,"registration",repo.registration(original.playerId)));ArrayNode related=source.putArray("relatedPurchaseRights");for(Transfer t:repo.transfers(run.scenarioId))if(original.playerId.equals(t.playerId))for(TradeClause c:repo.clauses(t.id))if(Arrays.asList("BUYBACK","FIRST_REFUSAL").contains(c.type)&&(run.clubId.equals(c.beneficiaryClub)||run.clubId.equals(c.debtorClub)))related.add(node(c));return AgentPurchaseRight.validate(selection,AgentPurchaseRight.state(source,run.clubId,offerId));
+ }
  /** Snapshot binds the confirmation to all displayed terms, finance and target ownership. */
  public String recoveryStatus(AgentRun run,Actor actor,String action,String target){
   Scenario s=scope(run,actor,false);String status;

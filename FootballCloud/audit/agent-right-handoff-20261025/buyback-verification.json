@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "positiveFlow": "browser right application, identity-only purchase handoff, real model negotiation and final confirmation",
+  "rightType": "BUYBACK",
+  "player": "Ahmed Abdullahi",
+  "settledTransferFeeGBP": "1210000.01",
+  "rightFixedTransferFeeGBP": "1210000.01",
+  "signingFeeGBP": "100.01",
+  "agentFeeGBP": "0.00",
+  "totalCashDecreaseGBP": "1210100.02",
+  "authorizedCashCapGBP": "1250000",
+  "newTransfers": 1,
+  "rightCompletedByNewTransfer": true,
+  "newOwnerAndPlayingClubCorrect": true,
+  "originalReservedObligationsUnchanged": true,
+  "noCashWriteBeforeFinalConfirmation": true,
+  "startDidNotInheritZeroMoneyMandate": true,
+  "repeatConfirmAndStart": "HTTP replay, no extra business writes",
+  "offersCreatedByPurchaseTask": 1
+}

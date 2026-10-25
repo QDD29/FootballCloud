@@ -17,7 +17,7 @@ final class AgentRecruitment {
   for(AgentStep step:steps)if("SUCCEEDED".equals(step.status)&&step.resultJson!=null){
    JsonNode result=AgentModelGateway.parse(step.resultJson);
    if(AgentScoutingContext.scoped(run,result))selected=null;
-   if(Arrays.asList("recruitment_select","candidate_selected").contains(step.toolName)&&"RECRUITMENT_SELECTION".equals(result.path("kind").asText())&&run.lineupId.equals(result.path("saveId").asText())&&run.scenarioId.equals(result.path("scenarioId").asText())&&run.clubId.equals(result.path("clubId").asText()))selected=result;
+   if(Arrays.asList("recruitment_select","candidate_selected","purchase_right_selected").contains(step.toolName)&&"RECRUITMENT_SELECTION".equals(result.path("kind").asText())&&run.lineupId.equals(result.path("saveId").asText())&&run.scenarioId.equals(result.path("scenarioId").asText())&&run.clubId.equals(result.path("clubId").asText()))selected=result;
   }return selected;
  }
  static JsonNode source(AgentRun run,JsonNode args,List<AgentStep> steps){
@@ -51,7 +51,7 @@ final class AgentRecruitment {
  }
  static String eligible(AgentRun run,JsonNode player){JsonNode registration=player.path("registration");if(registration.isMissingNode()||registration.isNull()||registration.hasNonNull("activeLoanId")||registration.hasNonNull("reservedOfferId"))throw clarify("球员处于租借或被交易占用，请重新读取名单后选择");boolean owns=run.clubId.equals(registration.path("owningClub").asText()),plays=run.clubId.equals(registration.path("playingClub").asText());if(owns!=plays)throw clarify("球员归属与效力球队不一致，不能按普通转入或转出推进");return owns?"OUTGOING":"INCOMING";}
  static void mandate(AgentRun run,JsonNode mandate,List<AgentStep> steps){
-  String operation=mandate.path("operation").asText();if(!Arrays.asList("BUY","LOAN_IN","SWAP","SELL","LOAN_OUT").contains(operation)||mandate.path("unresolved").size()>0)return;
+  JsonNode bound=current(run,steps);String operation=mandate.path("operation").asText();if(AgentPurchaseRight.bound(bound)&&mandate.path("unresolved").size()==0&&!"BUY".equals(operation))throw clarify("购买权衔接只绑定该球员的买入；变更对象或方向请重新选择，不可沿用原权利");if(!Arrays.asList("BUY","LOAN_IN","SWAP","SELL","LOAN_OUT").contains(operation)||mandate.path("unresolved").size()>0)return;
   JsonNode selected=current(run,steps);if(selected==null){if(AgentScoutingContext.latest(run,steps,false)!=null)throw clarify("先从最新候选或比较报告明确选定球员，再登记交易授权");return;}
   if("OUTGOING".equals(selected.path("direction").asText())){JsonNode outgoing=mandate.path("allowedOutgoingPlayerIds");if(!Arrays.asList("SELL","LOAN_OUT").contains(operation)||mandate.path("allowSelection").asBoolean()||outgoing.size()!=1||!selected.path("playerId").asText().equals(outgoing.path(0).asText()))throw clarify("转出授权只能包含本轮已选定的本队球员，不能串用旧对象");return;}
   if(!Arrays.asList("BUY","LOAN_IN","SWAP").contains(operation))throw clarify("外队球员不能作为本队转出对象");
@@ -60,6 +60,6 @@ final class AgentRecruitment {
   if("SWAP".equals(operation)&&!establishedLegacy&&(!mandate.path("outgoingContracts").isArray()||mandate.path("outgoingContracts").size()!=mandate.path("allowedOutgoingPlayerIds").size()))throw clarify("交换须记录每名送出球员在接收球队的新合同，不能用旧合同替代明确条件");
   for(String field:new String[]{"contractYears","signingFee","agentFee","squadRole"})if(!mandate.hasNonNull(field))throw clarify("选人衔接交易还需明确并记录合同年限、定位、签字费和经纪费，不能默认免费");
  }
- static void guard(AgentRun run,List<AgentStep> steps){if(AgentScoutingContext.latest(run,steps,false)!=null)mandate(run,AgentMandate.ready(run),steps);}
+ static void guard(AgentRun run,List<AgentStep> steps){if(current(run,steps)!=null||AgentScoutingContext.latest(run,steps,false)!=null)mandate(run,AgentMandate.ready(run),steps);}
  static JsonNode view(AgentRun run,List<AgentStep> steps){JsonNode selected=current(run,steps);if(selected==null)return null;ObjectNode view=selected.deepCopy();boolean current=run.requirementsJson!=null&&run.requirementsSequence==run.lastUserSequence;JsonNode requirements=current?AgentModelGateway.parse(run.requirementsJson):Json.MAPPER.createObjectNode();String phase="COMPLETED".equals(run.status)?"COMPLETED":"WAITING_CONFIRMATION".equals(run.status)?"FINAL_CONFIRMATION":current&&requirements.path("unresolved").isArray()&&requirements.path("unresolved").size()==0?"NEGOTIATING":"NEEDS_TERMS";view.put("phase",phase).put("conditionsCurrent",current);view.set("unresolved",requirements.path("unresolved"));return view;}
 }

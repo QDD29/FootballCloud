@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "originalSavesUnchanged": 37,
+  "allOriginalScopedSimTableDigestsIdentical": true,
+  "modelSettingsUnchanged": true,
+  "newIsolatedCopies": 2,
+  "acceptanceWritesOnly": "8098/13307",
+  "privateBackupRetained": true,
+  "fixturePreparation": "Normal HTTP copied saves and sold one player per copy with a retained right before freezing the baseline; fixture sales were not Agent operations."
+}

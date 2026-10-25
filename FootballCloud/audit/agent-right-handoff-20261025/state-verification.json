@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "httpNegativeReplays": [
+    {
+      "case": "buyback",
+      "completedRightNewPurchase": "409",
+      "sameClientChangedTarget": "409",
+      "crossSaveTarget": "404",
+      "noAdditionalBusinessWrites": true
+    },
+    {
+      "case": "refusal",
+      "completedRightNewPurchase": "409",
+      "sameClientChangedTarget": "409",
+      "crossSaveTarget": "404",
+      "noAdditionalBusinessWrites": true
+    }
+  ],
+  "purchaseTaskStart": "WAITING_INPUT, null requirements and approval, zero model tokens, no SIM writes",
+  "startReplay": "same task, same messages and steps",
+  "insufficientBudget": "100 GBP recorded; fixed-fee guard rejected before quote creation, no SIM writes",
+  "budgetAndContractRevision": "same player and same quote, new approval, old approval HTTP 409, no debit before final confirmation",
+  "repeatFinalAndStart": "no extra business writes",
+  "unitOnly": [
+    "right/version/registration/reservation changes block approval or execution",
+    "cross-account authorization and session fences"
+  ],
+  "nodeOnly": [
+    "lost response retry uses retained purchase route and exact payload",
+    "late save/account responses fenced",
+    "single-flight double-click"
+  ]
+}

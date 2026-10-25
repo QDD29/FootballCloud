@@ -8,7 +8,7 @@ import java.util.*;
 
 /** Facts and possible routes are not authorization. Every final action uses the existing confirmation path. */
 final class AgentFollowupFacts {
- static final String VERSION="FOLLOWUP_FACTS_V3";
+ static final String VERSION="FOLLOWUP_FACTS_V4";
  private AgentFollowupFacts(){}
  static boolean requested(String text){return text.matches("(?s).*(分期|买断|条款|义务|待办|奖金|购买权|归还|租借|到期).*")&&text.matches("(?s).*(解释|说明|状态|哪些|没付|未付|付过|进度|查看|看看|是否|能否).*");}
  static String unconditional(String text){return text.replaceAll("(?:如果|若)?(?:已经|已)(?:结算|支付|买断|归还)(?:了)?(?:则|就)(?:不要|别|不)(?:再|继续)?(?:支付|结算|买断|归还)","");}
@@ -92,7 +92,7 @@ final class AgentFollowupFacts {
   }else blocked="未知后续记录类型";
   if(transfer.path("id").asText().isEmpty()||transfer.path("playerId").asText().isEmpty())blocked="缺少可核对的原交易或球员关联";
   if(blocked==null&&action!=null){ObjectNode next=actions.addObject();next.put("action",action).put("operation",operation).put("targetId",target).put("paymentGBP",amount.toPlainString()).put("playerId",transfer.path("playerId").asText());if("buyout".equals(action)){next.put("retainedAnnualSalary",number(contract.get("annualSalary")));next.set("retainedContractYears",contract.path("years"));}}
-  row.put("nextStep",blocked==null?"可以按该入口准备最终确认；这不是付款授权或已经执行":blocked);AgentLoanReturn.appendAction(row,club);return row;
+  row.put("nextStep",blocked==null?"可以按该入口准备最终确认；这不是付款授权或已经执行":blocked);AgentLoanReturn.appendAction(row,club);AgentPurchaseRight.decorate(row,club);return row;
  }
  static void append(StringBuilder text,JsonNode fresh){
   JsonNode filters=fresh.path("followups").path("filters");if(filters.isObject()){String player="全部球员";if(filters.has("playerId")){player=filters.path("playerId").asText();for(JsonNode p:fresh.path("followups").path("players"))if(player.equals(p.path("id").asText())){player=p.path("name").asText();break;}}text.append("本次筛选：类型 ").append(filters.path("targetKind").asText()).append("；状态 ").append(filters.path("status").asText()).append("；到期 ").append(filters.path("dueStatus").asText("ALL")).append("；球员 ").append(player).append("。清单数量按筛选统计，未付合计仍为当前球队全部义务。\n");}
@@ -101,6 +101,7 @@ final class AgentFollowupFacts {
   text.append("当前我方未付义务合计 ").append(AgentTradeFacts.amount(report.get("pendingAmountGBP"))).append("（").append(report.path("pendingObligations").asInt()).append(" 笔唯一义务）。关联租借、条款和义务可能指向同一付款，不能重复相加。\n");
   for(JsonNode row:report.path("items")){
    JsonNode item=row.path("source").path("item");String kind=row.path("kind").asText();text.append("【").append("OBLIGATION".equals(kind)?"付款义务":"CLAUSE".equals(kind)?"附加条款":"租借记录").append("】").append(row.path("playerName").asText()).append(" · ").append(row.path("type").asText());if("INSTALLMENT".equals(row.path("type").asText()))text.append(" 第 ").append(AgentTradeFacts.value(row.get("sequenceNumber"))).append(" 期");text.append("：").append(row.path("statusLabel").asText()).append("（").append(row.path("status").asText()).append("），记录金额 ").append(AgentTradeFacts.amount(row.get("amount"))).append("。\n");
+   if(row.has("purchaseContinuation")){JsonNode c=row.path("purchaseContinuation");text.append(c.path("available").asBoolean()?"可继续买入谈判。":"买入衔接："+c.path("reason").asText()+"。").append(c.path("notice").asText()).append("\n");if(c.has("fixedFeeGBP"))text.append("已申请回购权固定转会费 ").append(AgentTradeFacts.amount(c.get("fixedFeeGBP"))).append("；购买总预算及合同须另行明确。\n");}
    if(row.has("dueStatus"))text.append("到期状态：").append(row.path("dueStatusLabel").asText()).append("；约定日期 ").append(AgentTradeFacts.value(row.get("dueAt"))).append("。\n");
    for(JsonNode next:row.path("nextActions"))if("return".equals(next.path("action").asText())){JsonNode effect=next.path("returnEffect"),parent=effect.path("parentContract");text.append(effect.path("summary").asText()).append("\n");if(parent.isObject())text.append("归还后恢复出借前合同：完整年薪 ").append(AgentTradeFacts.amount(parent.get("annualSalary"))).append("，期限 ").append(AgentTradeFacts.value(parent.get("years"))).append(" 年，状态 ").append(AgentTradeFacts.value(parent.get("status"))).append("。\n");}
    if("CLAUSE".equals(kind)){if(item.hasNonNull("percentage"))text.append("约定比例 ").append(number(item.get("percentage"))).append("%；");if(item.hasNonNull("conditionType"))text.append("事件 ").append(item.path("conditionType").asText()).append("，阈值 ").append(number(item.get("threshold"))).append("；");text.append("我方为").append(fresh.path("clubId").asText().equals(item.path("debtorClub").asText())?"付款/义务方":"受益方").append("。\n");}

@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "java": {
+    "tests": 2494,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "archives": {
+    "ear": "f5bfbe54e9a04cb31c5a1d441069406fe010fa8f2b0e1536f83d7a5626e6a03e",
+    "war": "cbd99f0819111fe5cac1ee76ae798f3beeb3b08d2f8f905e489d9d7701cec463"
+  },
+  "environments": {
+    "development": {
+      "port": 8088,
+      "health": "UP",
+      "archivesMatchFinalBuild": true
+    },
+    "test": {
+      "port": 8098,
+      "health": "UP",
+      "archivesMatchFinalBuild": true
+    }
+  },
+  "migrationChecksumsMatchAll14LocalFiles": {
+    "development": 14,
+    "test": 14
+  },
+  "newMigration": false
+}
