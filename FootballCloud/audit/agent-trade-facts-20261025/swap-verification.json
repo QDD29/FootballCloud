@@ -1,0 +1,17 @@
+{
+  "case": "swap",
+  "runId": "agent-4bc397d0-be9e-430f-8b4d-02458ff0120c",
+  "saveId": "lineup-840f470b-d956-41a2-88da-9f7e61a78b17",
+  "offerId": "offer-760670f0-35e9-4e9b-9041-c61a21569b72",
+  "status": "WAITING_INPUT",
+  "freshFactsMatchIndependentAPI": true,
+  "actualExpensesGBP": "20300",
+  "actualIncomeGBP": "0",
+  "incomingContractAnnualCommitmentGBP": "59800",
+  "latestReportSequence": 20,
+  "successfulReadTools": 9,
+  "canonicalReports": 2,
+  "businessWrites": 0,
+  "newApproval": false,
+  "explanation": "以下依据当前存档的模拟数据与项目交易规则，非现实合同或实时工资。\n当前资金：现金余额 18,343,429.00 GBP；已预留义务 9,400,000.00 GBP；可用预算 8,943,429.00 GBP；当前账本年度工资承诺 659,800.00 GBP。\n报价对象：Sean Neave；状态 COMPLETED；Newcastle United → Swap Handoff QA FC。\n以下为该报价的方案拆分，不表示本次已付款：固定费用 20,000.00 GBP；首付 20,000.00 GBP；未来分期合计 0.00 GBP。\n我方是固定费用的付款方；签字费 200.00 GBP、经纪费 100.00 GBP由转入俱乐部承担，属于我方费用。\n该球员在转入俱乐部的新合同：完整年薪 59,800.00 GBP；期限 2 年；定位 轮换。\n该转入合同年度工资承诺 59,800.00 GBP；这是转入方的新合同金额，不能当作我方账本的净变化。\n交换送出球员 Harrison Jones：在接收方的新合同年薪 60,000.00 GBP，2 年，轮换；不是复制其旧合同。\n分期 0 笔；附加条款 0 项。未触发奖金或转售分成不能算成已付款，强制买断按实际义务预留，支付仍需单独确认。\n该笔交易我方实际已入账：收入 0.00 GBP；支出 20,300.00 GBP；共 3 条现金流水。这与未付款的未来义务分别核对。\n项目要求先明确合同年限和费用，再取得俱乐部及球员同意；合同期限为1至5年。接受报价不会直接改归属，最终成交、分期付款、归还、买断和条款支付均须有效确认。模拟合同、付款和事件不会随现实时间自动执行；未知条件不会按0补齐。"
+}

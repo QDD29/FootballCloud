@@ -1,0 +1,17 @@
+{
+  "case": "loan",
+  "runId": "agent-6c62ed28-be14-4ba7-99b7-0d2998524e4a",
+  "saveId": "lineup-54f01fbb-dfe7-49ff-a397-a6cf987b6ead",
+  "offerId": "offer-9fda1348-78fa-415d-a0d9-3a1768f71574",
+  "status": "WAITING_INPUT",
+  "freshFactsMatchIndependentAPI": true,
+  "actualExpensesGBP": "53340",
+  "actualIncomeGBP": "0",
+  "incomingContractAnnualCommitmentGBP": "23920",
+  "latestReportSequence": 1,
+  "successfulReadTools": 4,
+  "canonicalReports": 1,
+  "businessWrites": 0,
+  "newApproval": false,
+  "explanation": "以下依据当前存档的模拟数据与项目交易规则，非现实合同或实时工资。\n当前资金：现金余额 18,310,389.00 GBP；已预留义务 9,400,000.00 GBP；可用预算 8,910,389.00 GBP；当前账本年度工资承诺 873,920.00 GBP。\n报价对象：Sean Neave；状态 COMPLETED；Newcastle United → Loan Handoff QA FC。\n以下为该报价的方案拆分，不表示本次已付款：固定费用 53,040.00 GBP；首付 53,040.00 GBP；未来分期合计 0.00 GBP。\n我方是固定费用的付款方；签字费 200.00 GBP、经纪费 100.00 GBP由转入俱乐部承担，属于我方费用。\n该球员在转入俱乐部的新合同：完整年薪 59,800.00 GBP；期限 2 年；定位 轮换。\n租借截止 2027-04-30T00:00:00Z；借入方工资承担比例 40.00%；该借入合同年度工资承诺 23,920.00 GBP。完整年薪、工资分担与租借费是不同口径。\n分期 0 笔；附加条款 1 项。未触发奖金或转售分成不能算成已付款，强制买断按实际义务预留，支付仍需单独确认。\n方案条款 BONUS：事件 GOALS，阈值 3，金额 1,000.00 GBP；此处是约定内容，实际触发与支付须另查义务和流水。\n该笔交易我方实际已入账：收入 0.00 GBP；支出 53,340.00 GBP；共 3 条现金流水。这与未付款的未来义务分别核对。\n项目要求先明确合同年限和费用，再取得俱乐部及球员同意；合同期限为1至5年。接受报价不会直接改归属，最终成交、分期付款、归还、买断和条款支付均须有效确认。模拟合同、付款和事件不会随现实时间自动执行；未知条件不会按0补齐。"
+}

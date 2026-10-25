@@ -11,7 +11,7 @@
  let peerReading = false, retryTimer = null;
  const labels = { WAITING_INPUT: '等待你的回复', READY: '准备继续', RUNNING: '正在处理', WAITING_CONFIRMATION: '等待最终确认', PAUSED: '已暂停', MANUAL: '已手动接管', ERROR: '模型请求已停止', COMPLETED: '已完成' };
  const actionLabels = { settle: '确认成交', return: '确认归还', buyout: '确认买断', pay_obligation: '确认支付分期', settle_clause: '确认结算条款', exercise_clause: '确认申请行使权利' };
- const toolLabels = { trade_read: '读取项目数据', verified_scouting_read:'发布前复核选人数据', scouting_reply:'按项目数据解释或澄清', set_requirements: '整理需求与授权', prepare_trade: '推进报价与谈判', request_confirmation: '生成最终确认', restored_confirmation: '恢复时核对并更新确认', recovered_manual_completion: '核实手动完成记录', recovered_concurrent_completion: '核实其他会话完成记录', web_search: '检索外部资料', web_fetch: '核实来源原文', provider_request: '模型请求' };
+ const toolLabels = { trade_read: '读取项目数据', trade_explain:'按项目数据解释交易', verified_scouting_read:'发布前复核选人数据', scouting_reply:'按项目数据解释或澄清', set_requirements: '整理需求与授权', prepare_trade: '推进报价与谈判', request_confirmation: '生成最终确认', restored_confirmation: '恢复时核对并更新确认', recovered_manual_completion: '核实手动完成记录', recovered_concurrent_completion: '核实其他会话完成记录', web_search: '检索外部资料', web_fetch: '核实来源原文', provider_request: '模型请求' };
  const root = el('aside', null, 'fc-agent'); root.hidden = true; root.setAttribute('aria-label', '交易 Agent');
  toolLabels.clarify_trade='核对并询问缺失或冲突条件'; toolLabels.clarification_gate='拦截无依据的重复澄清';
  const conditionLabels={operation:'交易方向',maxCashCommitment:'总现金支出上限',maxAnnualSalary:'完整年薪上限',minIncome:'最低收入',contractYears:'合同年限',signingFee:'签字费',agentFee:'经纪费',squadRole:'队内定位',allowInstallments:'是否分期',allowClauses:'是否附加条款',allowedOutgoingPlayerIds:'允许送出的球员',outgoingContracts:'送出球员的新合同',counterpartyClubId:'接收球队',loanEndAt:'租借截止时间',borrowerSalarySharePercent:'工资承担比例'};
@@ -283,9 +283,9 @@
  }
  function messageBubble(m, latest, currentReportId) {
   const text=conversationText(m);if(!text)return null;
-  const stale=m.scoutingHistorical || m.scoutingBasis && (Number(m.scoutingBasis.latestUserSequence)!==latest || currentReportId!==undefined && m.scoutingBasis.reportId!==currentReportId);
+  const stale=m.tradeFactsBasis && Number(m.tradeFactsBasis.latestUserSequence)!==latest || m.scoutingHistorical || m.scoutingBasis && (Number(m.scoutingBasis.latestUserSequence)!==latest || currentReportId!==undefined && m.scoutingBasis.reportId!==currentReportId);
   if(stale && m.toolName)return null;
-  const bubble=el('div',null,'agent-message '+m.role);bubble.append(el('small',m.role==='user'?'你':m.scoutingBasis?'交易 Agent · 项目数据核验':'交易 Agent'),document.createTextNode(text));
+  const bubble=el('div',null,'agent-message '+m.role);bubble.append(el('small',m.role==='user'?'你':m.scoutingBasis||m.tradeFactsBasis?'交易 Agent · 项目数据核验':'交易 Agent'),document.createTextNode(text));
   if(!stale)return bubble;
   const previous=el('details',null,'agent-scouting-history');previous.append(el('summary','上轮解释（条件已更新，不能作为当前结论）'),bubble);return previous;
  }

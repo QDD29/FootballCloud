@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "originalSaveCount": 31,
+  "allScopedBusinessTablesAndAPIFactsUnchanged": true,
+  "modelSettingsUnchanged": true,
+  "onlyAcceptanceWrites": "Agent conversations and read-only tool audit in 8098/13307; no new mandate, offer, approval or settlement"
+}

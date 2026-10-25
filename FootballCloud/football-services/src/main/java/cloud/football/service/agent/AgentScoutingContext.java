@@ -50,9 +50,9 @@ final class AgentScoutingContext {
  }
  static ObjectNode canonical(String text,JsonNode report){ObjectNode wire=Json.MAPPER.createObjectNode();wire.put("role","assistant").put("content",text);wire.set("scoutingBasis",Json.MAPPER.valueToTree(Json.map("version",AgentScoutingFacts.VERSION,"reportId",report.path("reportId").asText(),"latestUserSequence",report.path("latestUserSequence").asInt())));return wire;}
  static ObjectNode historyWire(AgentRun run,AgentMessage m,List<AgentStep> steps){
-  ObjectNode wire=AgentModelGateway.parse(m.wireJson).deepCopy();boolean question=wire.has("scoutingQuestion")||wire.has("recruitmentQuestion");wire.remove("scoutingBasis");wire.remove("scoutingQuestion");wire.remove("recruitmentQuestion");wire.remove("candidateSelection");
+  ObjectNode wire=AgentModelGateway.parse(m.wireJson).deepCopy();boolean tradeFacts=wire.has("tradeFactsBasis");wire.remove("tradeFactsBasis");boolean question=wire.has("scoutingQuestion")||wire.has("recruitmentQuestion");wire.remove("scoutingBasis");wire.remove("scoutingQuestion");wire.remove("recruitmentQuestion");wire.remove("candidateSelection");
   List<Selection> reports=reports(run,steps);int first=Integer.MAX_VALUE;for(Selection s:reports)first=Math.min(first,s.step.sequenceNumber-1);
-  if("assistant".equals(m.role)&&!question&&m.sequenceNumber<run.lastUserSequence&&m.sequenceNumber>=first)wire=retext(wire,"[历史说明已过期，不能作为本轮数字、推荐或比较依据。]");
+  if("assistant".equals(m.role)&&!question&&m.sequenceNumber<run.lastUserSequence&&(tradeFacts||m.sequenceNumber>=first))wire=retext(wire,"[历史说明已过期，不能作为本轮数字、推荐或比较依据。]");
   if("tool".equals(m.role)&&wire.hasNonNull("content")){
    JsonNode r=AgentModelGateway.parse(wire.path("content").asText());
    if(scoped(run,r)&&r.path("latestUserSequence").asInt()!=run.lastUserSequence){

@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "browser": "Codex in-app browser, temporary background QA tab",
+  "environment": "8098 portal / 13307 isolated MySQL",
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "actions": "Signed in with existing QA credentials, selected four existing QA saves, created read-only conversations, sent explanation requests and a follow-up rule request through the actual browser UI.",
+  "checks": [
+    "BUY: 655350.00 fixed fee plus 200.00 signing fee plus 100.00 agent fee equals 655650.00 actual expenses.",
+    "Multi-turn BUY: follow-up requested only project rules; previous numeric explanation collapsed and the current response omitted the old offer.",
+    "LOAN: 59800.00 full annual salary and 40 percent share yield the existing 23920.00 annual commitment; 53340.00 actual expenses, 2027-04-30 end, GOALS threshold 3 bonus 1000.00.",
+    "SWAP: 20300.00 actual expenses; Sean annual salary 59800.00 and outgoing Harrison new salary 60000.00, two years, rotation. Initial incomplete explanation retained and corrected.",
+    "SELL: 665500.00 actual income, zero own expenses; buyer salary 60000.00 kept separate; SELL_ON 10 percent shown as a condition, not a new payment."
+  ],
+  "independentVerification": "Read-only API offer, finance and transfer records plus full scoped SQL snapshots of all 31 pre-existing saves.",
+  "consoleWarningsAndErrorsOnFinalTab": 0,
+  "temporaryTabClosed": true,
+  "userOriginalTabPreserved": true,
+  "viewportChanged": false,
+  "newSavesOffersApprovalsOrSettlements": 0
+}

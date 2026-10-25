@@ -54,6 +54,20 @@ import java.util.*;
   return AgentModelGateway.parse(response.json);
  }
  static ObjectNode negotiationGuide(JsonNode valuation){ObjectNode guide=Json.MAPPER.createObjectNode();java.math.BigDecimal amount=new java.math.BigDecimal(valuation.path("amount").asText());guide.put("source","SIMULATED_PROJECT_RULE").put("permanentReferenceGBP",amount).put("loanReferenceGBP",amount.multiply(TradeAiPolicy.SALARY_RATE).setScale(2,java.math.RoundingMode.HALF_UP));ObjectNode salaries=guide.putObject("minimumAnnualSalaryByRole");for(String role:new String[]{"CORE","STARTER","ROTATION","BENCH"})salaries.put(role,TradeMath.contractTarget(amount,role));guide.put("notice","全租借期费用参考与完整年薪不同；工资分担只影响我方承诺。参考不是预算或成交同意，必须核对实际报价及用户授权。");return guide;}
+ public JsonNode explain(AgentRun run,Actor actor,JsonNode args){
+  scope(run,actor,false);String mode=Requests.text(args,"mode");
+  if(!Arrays.asList("CONTEXT","OFFER").contains(mode)||"CONTEXT".equals(mode)&&args.has("offerId"))throw new DomainException("INVALID_INPUT","说明模式须为CONTEXT或OFFER；仅OFFER接受offerId");
+  JsonNode context=read(run,actor,node(Json.map("resource","context")));ObjectNode finance=Json.MAPPER.createObjectNode();for(String field:new String[]{"initialized","cashBalance","reservedObligations","availableBudget","annualSalaryCommitment","version","currency"})if(context.path("finance").has(field))finance.set(field,context.path("finance").get(field));
+  ObjectNode fresh=object(Json.map("saveId",run.lineupId,"scenarioId",run.scenarioId,"clubId",run.clubId,"latestUserSequence",run.lastUserSequence,"readAt",System.currentTimeMillis(),"simulationClock",context.path("simulationClock"),"finance",finance,"requirements",context.path("requirements"),"requirementsCurrent",run.requirementsSequence==run.lastUserSequence));
+  if("OFFER".equals(mode)){
+   String target=id(args,"offerId");ObjectNode view=(ObjectNode)offerView(run,actor,target);fresh.set("offer",view);
+   for(JsonNode asset:view.path("terms").path("exchangeAssets")){SimulationPlayer p=repo.player(asset.path("playerId").asText());((ObjectNode)asset).put("playerName",p==null?null:p.displayName);}
+   for(Transfer transfer:repo.transfers(run.scenarioId))if(target.equals(transfer.offerId)){
+    fresh.put("transferId",transfer.id);ArrayNode entries=fresh.putArray("entries");for(JsonNode e:context.path("finance").path("entries"))if(transfer.id.equals(e.path("transferId").asText()))entries.add(e);
+   }
+  }
+  return AgentTradeFacts.explain(fresh);
+ }
  public JsonNode prepare(AgentRun run,Actor actor,JsonNode args,String commandKey){
   return prepareScoped(run,actor,args,commandKey,null);
  }
