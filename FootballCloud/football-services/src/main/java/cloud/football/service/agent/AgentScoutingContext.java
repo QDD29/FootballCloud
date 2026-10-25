@@ -51,6 +51,8 @@ final class AgentScoutingContext {
  static ObjectNode canonical(String text,JsonNode report){ObjectNode wire=Json.MAPPER.createObjectNode();wire.put("role","assistant").put("content",text);wire.set("scoutingBasis",Json.MAPPER.valueToTree(Json.map("version",AgentScoutingFacts.VERSION,"reportId",report.path("reportId").asText(),"latestUserSequence",report.path("latestUserSequence").asInt())));return wire;}
  static ObjectNode historyWire(AgentRun run,AgentMessage m,List<AgentStep> steps){
   ObjectNode wire=AgentModelGateway.parse(m.wireJson).deepCopy();boolean tradeFacts=wire.has("tradeFactsBasis");wire.remove("tradeFactsBasis");boolean question=wire.has("scoutingQuestion")||wire.has("recruitmentQuestion");wire.remove("scoutingBasis");wire.remove("scoutingQuestion");wire.remove("recruitmentQuestion");wire.remove("candidateSelection");
+  if(tradeFacts&&m.sequenceNumber<AgentTradeFacts.lastRevision(steps))wire=retext(wire,"[历史说明已过期，交易状态或条件已变化，须重新读取。]");
+  else if(tradeFacts&&m.sequenceNumber>=run.lastUserSequence)for(AgentStep step:steps)if("trade_explain".equals(step.toolName)&&"SUCCEEDED".equals(step.status)&&step.sequenceNumber+1==m.sequenceNumber&&AgentModelGateway.parse(step.resultJson).path("basis").path("followups").isObject()){wire=retext(wire,"[服务端已向用户展示本轮核验的后续事项说明；数字、状态、合同和可用入口以本轮工具中的精简事实为准，最终执行仍须确认。]");break;}
   List<Selection> reports=reports(run,steps);int first=Integer.MAX_VALUE;for(Selection s:reports)first=Math.min(first,s.step.sequenceNumber-1);
   if("assistant".equals(m.role)&&!question&&m.sequenceNumber<run.lastUserSequence&&(tradeFacts||m.sequenceNumber>=first))wire=retext(wire,"[历史说明已过期，不能作为本轮数字、推荐或比较依据。]");
   if("tool".equals(m.role)&&wire.hasNonNull("content")){

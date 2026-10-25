@@ -506,6 +506,35 @@ Java8全模块离线verify共2376项（新增4项），0失败/错误/跳过；�
 
 证据：[汇总](../audit/agent-trade-facts-20261025/summary.json)、[浏览器验收](../audit/agent-trade-facts-20261025/browser-verification.json)、[交换缺口与修复](../audit/agent-trade-facts-20261025/regression.json)、[买入](../audit/agent-trade-facts-20261025/buy-verification.json)、[租借](../audit/agent-trade-facts-20261025/loan-verification.json)、[交换](../audit/agent-trade-facts-20261025/swap-verification.json)、[卖出](../audit/agent-trade-facts-20261025/sell-verification.json)、[存档隔离](../audit/agent-trade-facts-20261025/scope-verification.json)、[部署](../audit/agent-trade-facts-20261025/deployment.json)、[修复后截图](../audit/agent-trade-facts-20261025/browser-swap-fixed.png)。
 
+## 后续事项状态说明与最终确认衔接（2026-10-25）
+
+按上节计划继续完成FOLLOWUP_FACTS_V1，在同一trade_explain能力增加FOLLOWUPS模式。可按付款义务、附加条款、租借及具体目标查询，每页20项，汇总以唯一付款义务计算；同一买断的租借、条款与义务不得重复相加。说明读取当前项目状态、费用、完整合同、预留与直接关联流水，区分未触发、待支付、已结算、已归还、已买断、已失效及购买权申请/实现。未知金额不补0，未关联历史流水不按金额或出现顺序猜期数。
+
+后续报告的nextActions只表示当前可核对的入口，不是用户授权或已经付款。只有当前球队具备角色、状态可执行且相关合同、归属、金额和资金检查通过时才给出入口：普通分期走pay_obligation，奖金/分成走settle_clause，买断走关联loan.id的buyout，购买权仅申请不直接付款或改归属。用户明确目标、预算与条件后，Agent复用原有需求冻结、快照、最终确认、事务与幂等流程；说明本身不触发模拟事件、不创建报价、不支付。
+
+原loans查询仅返回ACTIVE，不能据此判断没有历史。新增按场景读取完整租借历史的方法，仅用于状态说明及恢复核对，保留原活跃租借业务入口。已归还或买断的手动完成记录可用于恢复判断，不再当作不存在或重做。普通分期的新支出和收入流水补齐已有obligationId关联，未新增迁移或回填历史数据。
+
+本轮实测并修复了以下问题：多期请求只解释一项、未完成分页却用通用资金说明结束；禁止归还误使明确买断授权整体失效，以及“准备按现有条款买断”等连接表达在解释后提前停下；同轮条件或执行变化后旧数字仍显示为当前说明；完整历史及重复实体使上下文超过限制。现按缺失页继续，后续状态不能被资金通用解释代替；否定约束针对具体动作，无条件停止付款仍有效；旧说明随条件或执行变化折叠。仅精简发送给模型的重复实体、完整流水及已展示文字，当前对象、状态、金额、合同与入口保留，原始审计和授权不变。付款摘要不再向用户展示合同字段占位说明，不相关的年薪/最低收入行省略。
+
+所有正向需求、继续恢复与最终确认均实际通过浏览器完成。两份新隔离复制档承载验收，确认前完整sim业务表逐项相同，确认后API和MySQL独立核对如下：
+
+| 流程 | 浏览器最终确认后的结果 |
+|---|---|
+| 分期 | Remy Rees-Dottin第1期仅付306250 GBP，预留同步释放306250；第2期及其他未付义务不变。新流水准确关联该义务，归属、合同和原转会不变 |
+| 可选买断 | Mohamadou Kanté仅付100000.01 GBP，不占用其他预留；完整年薪242000、2年及已同意定位保留；租借BOUGHT_OUT、条款/义务SETTLED，新增1笔买断转会 |
+| 奖金 | 已触发GOALS阈值1的奖金仅付125.25 GBP，预留同步释放125.25；不触发新事件，不改合同或归属；同轮执行前说明立即标为历史 |
+| 强制买断 | Caleb Kporha仅付200000.02 GBP，从既有预留释放同额，不重复预留或计费；完整年薪248000、2年及定位保留，新增1笔买断转会 |
+
+每项只新增1条我方支出流水；两次买断各新增1笔转会，没有在Agent后续流程新建或修改报价。重复确认使用API重放并比较完整存档范围sim业务表，零额外写入，不将其描述为浏览器重复点击。随后新对话只读核对全部151项后续记录，连续完成8页，逐项状态与SQL一致；实际包含ACTIVE、SETTLED、RETURNED、BOUGHT_OUT、LAPSED、EXERCISED，终态无可执行建议，没有再生成确认或写业务数据。
+
+验收保留真实中间失败：原分期说明曾漏第二期、分页曾被通用说明截断；可选买断被无关否定误拦截而安全暂停，修复后从原会话继续、原条件未扩大；强制买断在大上下文下中断，精简模型视图后保留原预算/合同从原进度到最终卡。模型仍有多工具调用、模式或参数错误后纠正，不声明模型从未出错。夹具初次金额多于两位小数被正常400拒绝，修正夹具后继续，未放宽金额校验。
+
+最终Java8全模块离线verify为2420项（新增29项），0失败/错误/跳过；22组Node、4项Python配置、JS语法、仓库及差异检查通过。8088与8098健康UP，实际安装EAR/WAR与最终构建哈希一致，两库各14份迁移校验一致，无新迁移。31份原有存档的全部sim业务表、API事实及模型设置保持不变；新增2份隔离复制档，仅8098/13307执行验收写入。夹具通过正常HTTP业务接口建立2笔租借并触发1笔奖金，随后冻结基线再验收Agent；开发8088/3306仅部署及只读核对。私有备份保留；实际凭据及其常见编码的发布前扫描无发现。临时浏览器页均关闭，原标签保留，最终新页面控制台无警告/错误。
+
+下一步优先把常用后续事项整理为可点选的任务卡，并增加按球员或状态筛选，让用户直接查看详情或准备确认，继续复用当前确认机制。其他供应商实网、任意自然语言组合、所有历史资料的流水补链，以及非交易业务域尚不属于本轮完成范围；整页清单仍受既有模型步骤与上下文上限约束，不能据有限实网推断无限记录均可一次完成。本轮按当前开发分支发布，远端HEAD以实际推送核对结果为准。
+
+证据：[汇总](../audit/agent-followups-20261025/summary.json)、[浏览器验收](../audit/agent-followups-20261025/browser-verification.json)、[修复与边界](../audit/agent-followups-20261025/regression.json)、[分期](../audit/agent-followups-20261025/installment-verification.json)、[可选买断](../audit/agent-followups-20261025/optional-verification.json)、[奖金](../audit/agent-followups-20261025/bonus-verification.json)、[强制买断](../audit/agent-followups-20261025/mandatory-verification.json)、[完整终态清单](../audit/agent-followups-20261025/terminal-verification.json)、[存档隔离](../audit/agent-followups-20261025/scope-verification.json)、[部署](../audit/agent-followups-20261025/deployment.json)、[最终截图](../audit/agent-followups-20261025/browser-terminal.png)。
+
 ## 历史验收依据
 
 | 日期 | 保存的结果 | 边界 |

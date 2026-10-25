@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "fixed": [
+    {
+      "issue": "A request for two installments initially explained only one; a subsequent multi-page request could escape into generic finance text.",
+      "fix": "Recognized collection requests require collection reads. Actual follow-up state questions require FOLLOWUPS. Server continuation tracks covered pages and supplies the next missing page, including out-of-order or repeated pages.",
+      "evidence": "browser-partial-before-fix.png; final terminal verification covers all 151 rows over eight pages."
+    },
+    {
+      "issue": "A returned or bought-out loan was invisible to the existing active-only loan query.",
+      "fix": "Add a scenario-scoped loan history read for facts and recovery. Existing active-loan business queries retain their original behavior. Terminal loans have no executable buyout suggestions."
+    },
+    {
+      "issue": "Do not return and repurchase incorrectly blocked an explicitly authorized buyout. A nonadjacent expression such as prepare according to the existing mandatory buyout terms could stop after explanation.",
+      "fix": "Interpret explicit preparation with bounded connecting words; apply negative follow-up constraints to the specified operation. Unconditional payment stops remain enforced, while conditional no-replay wording does not disable a valid unpaid operation.",
+      "evidence": "Original optional-buyout task resumed with unchanged conditions; the original mandatory-buyout wording was replayed."
+    },
+    {
+      "issue": "Explanation numbers could remain presented as current after a preparation change or a payment in the same user turn.",
+      "fix": "Mark preceding verified facts historical after mandate, offer, execution or recovery changes; collapse them in the UI and remove them as current model evidence. Same-turn bonus execution verified this behavior."
+    },
+    {
+      "issue": "Full fresh entities, ledger context and repeated explanation text exceeded the model context limit while preparing mandatory buyout.",
+      "fix": "Compact only the provider view. Keep current target IDs, status, money, contract terms and possible routes; retain original raw entities and displayed text in the audit. The same conversation resumed without changing its budget or contract.",
+      "evidence": "Final full-list browser run completed 151 rows over eight pages; unit tests preserve large original audit content."
+    },
+    {
+      "issue": "Ordinary installment payments did not populate the existing obligationId field on their ledger entries.",
+      "fix": "Link both new debit and credit entries to the exact obligation. Do not backfill old records or infer installment identity by amount or ledger order. New installment payment and duplicate replay checked independently."
+    },
+    {
+      "issue": "The model included technical contract-field placeholders in a payment requirement summary.",
+      "fix": "Render follow-up task summaries by operation and omit irrelevant annual-salary and income rows for non-contract follow-ups. The complete stored authorization remains available for review."
+    }
+  ],
+  "boundary": "Intermediate read-only failures and a safe pause are retained. Model multi-call or wrong-route attempts were corrected, not counted as zero model errors. Final validations use the full suite, scoped SQL, read-only APIs, actual browser confirmations and API duplicate replay."
+}

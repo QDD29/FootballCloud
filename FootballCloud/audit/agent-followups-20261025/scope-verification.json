@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "originalSavesUnchanged": 31,
+  "allOriginalScopedBusinessTablesAndAPIFactsIdentical": true,
+  "modelSettingsUnchanged": true,
+  "newIsolatedCopies": 2,
+  "acceptanceWritesOnly": "8098/13307",
+  "fixturePreparation": "Public business APIs created two active loans and triggered one bonus only in the new lifecycle copy; private backup retained. An initial invalid decimal scale was rejected without creating an offer."
+}

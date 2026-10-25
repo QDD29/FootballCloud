@@ -176,10 +176,12 @@
   const latest = Math.max(0, ...run.messages.filter(m => m.role === 'user').map(m => Number(m.sequence) || 0));
   const current = run.status === 'COMPLETED' || Number(r.latestUserSequence) === latest;
   const card = el('section', null, 'agent-card');
-  card.append(el('h3', !current ? '上次需求（等待更新）' : unresolved.length ? '需求澄清中' : '当前需求'), el('p', r.summary));
+  const followup={PAY_INSTALLMENT:'支付分期',PAY_CLAUSE:'结算条款',RETURN:'归还租借',EXERCISE_CLAUSE:'申请购买权',BUYOUT:'租借买断'}[r.operation];
+  const summary=followup ? `任务：${followup}。执行对象、金额和条件请核对最终确认卡；${r.operation==='BUYOUT'?'保留已同意的合同。':'现有合同保持不变。'}` : r.summary;
+  card.append(el('h3', !current ? '上次需求（等待更新）' : unresolved.length ? '需求澄清中' : '当前需求'), el('p', summary));
   if (!current) card.append(el('p', '你已补充或修改条件，以下记录尚未更新，不能用于执行。'));
   else if (unresolved.length) card.append(el('p', '条件尚未明确，当前记录不构成交易授权。待明确：' + unresolved.map(x=>conditionLabels[x]||x).join('；')));
-  else facts(card, [['支出上限', money(r.maxCashCommitment)], ['年薪上限', money(r.maxAnnualSalary)], ['最低收入', money(r.minIncome)]]);
+  else facts(card, followup&&r.operation!=='BUYOUT' ? [['支出上限', money(r.maxCashCommitment)]] : [['支出上限', money(r.maxCashCommitment)], ['年薪上限', money(r.maxAnnualSalary)], ['最低收入', money(r.minIncome)]]);
   card.append(details(current && !unresolved.length ? '完整授权条件' : '查看需求记录', r)); return card;
  }
  function recruitmentCard(run) {
@@ -283,11 +285,11 @@
  }
  function messageBubble(m, latest, currentReportId) {
   const text=conversationText(m);if(!text)return null;
-  const stale=m.tradeFactsBasis && Number(m.tradeFactsBasis.latestUserSequence)!==latest || m.scoutingHistorical || m.scoutingBasis && (Number(m.scoutingBasis.latestUserSequence)!==latest || currentReportId!==undefined && m.scoutingBasis.reportId!==currentReportId);
+  const stale=m.tradeFactsHistorical || m.tradeFactsBasis && Number(m.tradeFactsBasis.latestUserSequence)!==latest || m.scoutingHistorical || m.scoutingBasis && (Number(m.scoutingBasis.latestUserSequence)!==latest || currentReportId!==undefined && m.scoutingBasis.reportId!==currentReportId);
   if(stale && m.toolName)return null;
   const bubble=el('div',null,'agent-message '+m.role);bubble.append(el('small',m.role==='user'?'你':m.scoutingBasis||m.tradeFactsBasis?'交易 Agent · 项目数据核验':'交易 Agent'),document.createTextNode(text));
   if(!stale)return bubble;
-  const previous=el('details',null,'agent-scouting-history');previous.append(el('summary','上轮解释（条件已更新，不能作为当前结论）'),bubble);return previous;
+  const previous=el('details',null,'agent-scouting-history');previous.append(el('summary','历史说明（条件或交易状态已更新，不能作为当前结论）'),bubble);return previous;
  }
  async function approve(id, action) {
   if (state.needsSync || state.switchToken || !scopedRun()) throw new Error('请先完成存档切换或恢复连接。');

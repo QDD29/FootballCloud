@@ -58,6 +58,7 @@ public class TradeSettlementServiceTest {
   assertEquals(money("110"),f.repo.accounts.get("seller").cashBalance);
   assertEquals(money("0"),f.repo.accounts.get("buyer").reservedObligations);
   assertEquals("SETTLED",f.repo.obligations.get("obligation").status);
+  for(FinanceEntry entry:f.repo.entries)assertEquals("obligation",entry.obligationId);
   int ledgerSize=f.repo.entries.size();
   assertEquals(first.json,f.transfers.handle(request,f.actor).json);
   assertEquals(ledgerSize,f.repo.entries.size());

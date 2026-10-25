@@ -14,16 +14,17 @@ import java.util.regex.Pattern;
 final class AgentTradeFacts {
  static final String VERSION="TRADE_FACTS_V1";
  private AgentTradeFacts(){}
+ static int lastRevision(List<AgentStep> steps){int latest=0;for(AgentStep step:steps)if("SUCCEEDED".equals(step.status)&&(step.toolName.startsWith("confirmed_")||Arrays.asList("prepare_trade","set_requirements","recovered_manual_completion","recovered_concurrent_completion").contains(step.toolName)))latest=Math.max(latest,step.sequenceNumber);return latest;}
  static boolean requested(AgentRun run,List<AgentMessage> history){
   String text=AgentRecruitment.latestText(run,history);
-  return Pattern.compile("解释|说明|为什么|怎么算|费用构成|资金明细").matcher(text).find()
+  return AgentFollowupFacts.requested(text)||Pattern.compile("解释|说明|为什么|怎么算|费用构成|资金明细").matcher(text).find()
    &&Pattern.compile("合同|年限|费用|签字费|经纪费|预算|年薪|工资|现金|分期|买断|报价|付款|交易|资金|条款").matcher(text).find();
  }
  static boolean specific(AgentRun run,List<AgentMessage> history){return Pattern.compile("这笔|该笔|这份报价|刚完成|已完成|具体报价|该报价").matcher(AgentRecruitment.latestText(run,history)).find();}
  static boolean continueTrading(AgentRun run,List<AgentMessage> history){
   String text=AgentRecruitment.latestText(run,history);if(AgentTradeClarification.informationOnly(text))return false;
   try{AgentSafety.writable(run,history);}catch(cloud.football.domain.DomainException readOnly){return false;}
-  return Pattern.compile("(?:开始|继续|自动|直接)(?:买入|交换|租借|出售|卖出|租入|租出)?(?:谈判|报价|交易|推进)").matcher(text).find();
+  return AgentFollowupFacts.requestsExecution(text)||Pattern.compile("(?:开始|继续|自动|直接)(?:买入|交换|租借|出售|卖出|租入|租出)?(?:谈判|报价|交易|推进)").matcher(text).find();
  }
  static String amount(JsonNode n){
   if(n==null||n.isNull()||n.isMissingNode()||n.asText().isEmpty())return "尚未约定";
@@ -70,7 +71,8 @@ final class AgentTradeFacts {
     text.append("该笔交易我方实际已入账：收入 ").append(amount(new DecimalNode(income))).append("；支出 ").append(amount(new DecimalNode(expenses))).append("；共 ").append(count).append(" 条现金流水。这与未付款的未来义务分别核对。\n");
    }else text.append("尚无该报价的成交记录，以上方案金额不作为已成交或已扣款的证据。\n");
   }
-  text.append("项目要求先明确合同年限和费用，再取得俱乐部及球员同意；合同期限为1至5年。接受报价不会直接改归属，最终成交、分期付款、归还、买断和条款支付均须有效确认。模拟合同、付款和事件不会随现实时间自动执行；未知条件不会按0补齐。");
+  if(fresh.has("followups"))AgentFollowupFacts.append(text,fresh);
+  else text.append("项目要求先明确合同年限和费用，再取得俱乐部及球员同意；合同期限为1至5年。接受报价不会直接改归属，最终成交、分期付款、归还、买断和条款支付均须有效确认。模拟合同、付款和事件不会随现实时间自动执行；未知条件不会按0补齐。");
   ObjectNode result=Json.MAPPER.createObjectNode();result.put("version",VERSION).put("text",text.toString()).set("basis",fresh);return result;
  }
  static ObjectNode canonical(JsonNode report){ObjectNode wire=Json.MAPPER.createObjectNode();wire.put("role","assistant").put("content",report.path("text").asText());JsonNode b=report.path("basis");wire.set("tradeFactsBasis",Json.MAPPER.valueToTree(Json.map("version",VERSION,"latestUserSequence",b.path("latestUserSequence"),"saveId",b.path("saveId"),"offerId",b.path("offer").path("id"))));return wire;}

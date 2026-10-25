@@ -56,7 +56,7 @@ import java.util.*;
  static ObjectNode negotiationGuide(JsonNode valuation){ObjectNode guide=Json.MAPPER.createObjectNode();java.math.BigDecimal amount=new java.math.BigDecimal(valuation.path("amount").asText());guide.put("source","SIMULATED_PROJECT_RULE").put("permanentReferenceGBP",amount).put("loanReferenceGBP",amount.multiply(TradeAiPolicy.SALARY_RATE).setScale(2,java.math.RoundingMode.HALF_UP));ObjectNode salaries=guide.putObject("minimumAnnualSalaryByRole");for(String role:new String[]{"CORE","STARTER","ROTATION","BENCH"})salaries.put(role,TradeMath.contractTarget(amount,role));guide.put("notice","全租借期费用参考与完整年薪不同；工资分担只影响我方承诺。参考不是预算或成交同意，必须核对实际报价及用户授权。");return guide;}
  public JsonNode explain(AgentRun run,Actor actor,JsonNode args){
   scope(run,actor,false);String mode=Requests.text(args,"mode");
-  if(!Arrays.asList("CONTEXT","OFFER").contains(mode)||"CONTEXT".equals(mode)&&args.has("offerId"))throw new DomainException("INVALID_INPUT","说明模式须为CONTEXT或OFFER；仅OFFER接受offerId");
+  if(!Arrays.asList("CONTEXT","OFFER","FOLLOWUPS").contains(mode)||!"OFFER".equals(mode)&&args.has("offerId")||!"FOLLOWUPS".equals(mode)&&(args.has("targetKind")||args.has("targetId")||args.has("page")))throw new DomainException("INVALID_INPUT","说明模式须为CONTEXT、OFFER或FOLLOWUPS；报价与后续事项参数不能混用");
   JsonNode context=read(run,actor,node(Json.map("resource","context")));ObjectNode finance=Json.MAPPER.createObjectNode();for(String field:new String[]{"initialized","cashBalance","reservedObligations","availableBudget","annualSalaryCommitment","version","currency"})if(context.path("finance").has(field))finance.set(field,context.path("finance").get(field));
   ObjectNode fresh=object(Json.map("saveId",run.lineupId,"scenarioId",run.scenarioId,"clubId",run.clubId,"latestUserSequence",run.lastUserSequence,"readAt",System.currentTimeMillis(),"simulationClock",context.path("simulationClock"),"finance",finance,"requirements",context.path("requirements"),"requirementsCurrent",run.requirementsSequence==run.lastUserSequence));
   if("OFFER".equals(mode)){
@@ -66,7 +66,31 @@ import java.util.*;
     fresh.put("transferId",transfer.id);ArrayNode entries=fresh.putArray("entries");for(JsonNode e:context.path("finance").path("entries"))if(transfer.id.equals(e.path("transferId").asText()))entries.add(e);
    }
   }
+  if("FOLLOWUPS".equals(mode))fresh.set("followups",followups(run,args,context.path("finance").path("entries"),finance));
   return AgentTradeFacts.explain(fresh);
+ }
+ private ObjectNode followups(AgentRun run,JsonNode args,JsonNode entries,JsonNode finance){
+  String kind=args.path("targetKind").asText("ALL"),target=args.has("targetId")?id(args,"targetId"):null;
+  if(!Arrays.asList("ALL","OBLIGATION","CLAUSE","LOAN").contains(kind)||target!=null&&"ALL".equals(kind)||target!=null&&args.has("page"))throw new DomainException("INVALID_INPUT","后续事项类型或目标参数不一致");
+  int page=args.path("page").asInt(1);if(args.has("page")&&(!args.path("page").isIntegralNumber()||page<1||page>1000000))throw new DomainException("INVALID_INPUT","页码须为1至1000000的整数");
+  Map<String,Transfer> transfers=new HashMap<String,Transfer>();Map<String,TradeClause> clauses=new HashMap<String,TradeClause>();Map<String,LoanAgreement> loans=new HashMap<String,LoanAgreement>();List<ObjectNode> sources=new ArrayList<ObjectNode>();
+  for(Transfer t:repo.transfers(run.scenarioId))transfers.put(t.id,t);
+  for(Transfer t:transfers.values())for(TradeClause c:repo.clauses(t.id))if(run.scenarioId.equals(c.scenarioId)&&(run.clubId.equals(c.debtorClub)||run.clubId.equals(c.beneficiaryClub))){clauses.put(c.id,c);sources.add(object(Json.map("kind","CLAUSE","item",c,"transfer",t)));}
+  for(LoanAgreement l:repo.loanHistory(run.scenarioId))if(run.scenarioId.equals(l.scenarioId)&&(run.clubId.equals(l.ownerClub)||run.clubId.equals(l.borrowerClub))){loans.put(l.transferId,l);sources.add(object(Json.map("kind","LOAN","item",l,"transfer",transfers.get(l.transferId))));}
+  java.math.BigDecimal pending=java.math.BigDecimal.ZERO;int pendingCount=0;
+  for(TradeObligation o:repo.obligations(run.scenarioId,run.clubId))if(run.scenarioId.equals(o.scenarioId)&&run.clubId.equals(o.clubId)){sources.add(object(Json.map("kind","OBLIGATION","item",o,"transfer",transfers.get(o.transferId))));if("PENDING".equals(o.status)){pending=pending.add(o.amount);pendingCount++;}}
+  List<ObjectNode> selected=new ArrayList<ObjectNode>();for(ObjectNode source:sources)if(("ALL".equals(kind)||kind.equals(source.path("kind").asText()))&&(target==null||target.equals(source.path("item").path("id").asText())))selected.add(source);
+  if(target!=null&&selected.isEmpty())throw new DomainException("NOT_FOUND","当前存档及球队权限内找不到该后续事项");
+  Collections.sort(selected,(a,b)->(a.path("kind").asText()+a.path("item").path("id").asText()).compareTo(b.path("kind").asText()+b.path("item").path("id").asText()));
+  ObjectNode report=object(Json.map("version",AgentFollowupFacts.VERSION,"page",page,"pageSize",20,"total",selected.size(),"pendingAmountGBP",pending.toPlainString(),"pendingObligations",pendingCount));ArrayNode rows=report.putArray("items");int start=Math.min((page-1)*20,selected.size());
+  for(ObjectNode source:selected.subList(start,Math.min(start+20,selected.size()))){
+   JsonNode item=source.path("item"),transfer=source.path("transfer");String transferId=transfer.path("id").asText(),playerId=transfer.path("playerId").asText();source.set("player",node(repo.player(playerId)));source.set("registration",node(repo.registration(playerId)));source.set("contract",node(repo.contract(playerId)));source.set("loan",node(loans.get(transferId)));
+   TradeClause clause=clauses.get("CLAUSE".equals(source.path("kind").asText())?item.path("id").asText():item.path("clauseId").asText());if("LOAN".equals(source.path("kind").asText()))for(TradeClause c:clauses.values())if(transferId.equals(c.transferId)&&"BUYOUT".equals(c.type))clause=c;source.set("clause",node(clause));
+   ArrayNode obligations=source.putArray("obligations");if("OBLIGATION".equals(source.path("kind").asText()))obligations.add(item);else if(clause!=null&&clause.debtorClub!=null)for(TradeObligation o:repo.obligations(run.scenarioId,clause.debtorClub))if(run.scenarioId.equals(o.scenarioId)&&clause.id.equals(o.clauseId))obligations.add(node(o));
+   Set<String> ids=new HashSet<String>();for(JsonNode o:obligations)ids.add(o.path("id").asText());ArrayNode ledger=source.putArray("ledger");for(JsonNode e:entries)if(e.hasNonNull("obligationId")&&ids.contains(e.path("obligationId").asText()))ledger.add(e);
+   rows.add(AgentFollowupFacts.row(source,run.clubId,finance));
+  }
+  return report;
  }
  public JsonNode prepare(AgentRun run,Actor actor,JsonNode args,String commandKey){
   return prepareScoped(run,actor,args,commandKey,null);
@@ -88,7 +112,7 @@ import java.util.*;
   JsonNode result=data(transfers.handle(request(run,method,path,body),actor));JsonNode view=result.has("offer")?result.path("offer"):result;
   if(!Arrays.asList("cancel","withdraw").contains(operation))AgentMandate.offer(mandate,run.clubId,view);return result;
  }
- private LoanAgreement loan(AgentRun run,String id){for(LoanAgreement l:repo.loans(run.scenarioId))if(l.id.equals(id)&&(run.clubId.equals(l.ownerClub)||run.clubId.equals(l.borrowerClub)))return l;throw new DomainException("NOT_FOUND","当前存档中找不到活跃租借");}
+ private LoanAgreement loan(AgentRun run,String id){for(LoanAgreement l:repo.loanHistory(run.scenarioId))if(l.id.equals(id)&&(run.clubId.equals(l.ownerClub)||run.clubId.equals(l.borrowerClub)))return l;throw new DomainException("NOT_FOUND","当前存档中找不到活跃租借");}
  private TradeClause clause(AgentRun run,String id){for(Transfer t:repo.transfers(run.scenarioId))for(TradeClause c:repo.clauses(t.id))if(c.id.equals(id)&&(run.clubId.equals(c.debtorClub)||run.clubId.equals(c.beneficiaryClub)))return c;throw new DomainException("NOT_FOUND","当前存档中找不到条款");}
  private Transfer transfer(AgentRun run,String id){for(Transfer t:repo.transfers(run.scenarioId))if(t.id.equals(id))return t;throw new DomainException("NOT_FOUND","后续操作对应的交易不存在");}
  static void payableInstallment(TradeObligation o){if(!"INSTALLMENT".equals(o.type)||!"PENDING".equals(o.status))throw new DomainException("TRANSFER_STATE_CONFLICT","只有尚未支付的分期才能生成付款确认");}

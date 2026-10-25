@@ -623,11 +623,11 @@ import java.util.*;
   account.cashBalance=account.cashBalance.add(amount);
   financeEntry(s,account,o,t,actor,type,amount,"模拟交易出售收入",now);
  }
- private void financeEntry(Scenario s,FinanceAccount account,TransferOffer o,Transfer t,Actor actor,String type,BigDecimal amount,String reason,long now){
+ private FinanceEntry financeEntry(Scenario s,FinanceAccount account,TransferOffer o,Transfer t,Actor actor,String type,BigDecimal amount,String reason,long now){
   FinanceEntry entry=new FinanceEntry();entry.id=id("finance-");entry.scenarioId=s.id;entry.clubId=account.clubId;
   entry.offerId=o==null?null:o.id;entry.transferId=t==null?null:t.id;entry.actorId=actor==null?null:actor.id;
   entry.type=type;entry.amount=amount;entry.balanceAfter=account.cashBalance;
-  entry.balanceBefore=account.cashBalance.subtract(amount);entry.reason=reason;entry.recordedAt=now;repo.save(entry);
+  entry.balanceBefore=account.cashBalance.subtract(amount);entry.reason=reason;entry.recordedAt=now;repo.save(entry);return entry;
  }
 
  private ApiResponse obligations(ApiRequest r,Actor actor,JsonNode body,Scenario s,String[] parts){
@@ -665,8 +665,8 @@ import java.util.*;
   payer.reservedObligations=payer.reservedObligations.subtract(obligation.amount);
   payer.cashBalance=payer.cashBalance.subtract(obligation.amount);
   financeEntry(s,payer,repo.offer(transfer.offerId),transfer,actor,"OBLIGATION_PAYMENT",obligation.amount.negate(),
-   "手动结算"+obligation.type,now);
-  credit(s,receiver,obligation.amount,"OBLIGATION_INCOME",repo.offer(transfer.offerId),transfer,actor,now);
+   "手动结算"+obligation.type,now).obligationId=obligation.id;
+  receiver.cashBalance=receiver.cashBalance.add(obligation.amount);financeEntry(s,receiver,repo.offer(transfer.offerId),transfer,actor,"OBLIGATION_INCOME",obligation.amount,"模拟交易出售收入",now).obligationId=obligation.id;
   obligation.status="SETTLED";obligation.settledAt=now;repo.flush();
   ApiResponse result=Json.ok(r,Json.map("obligation",obligation,"payer",financeView(payer),"receiverClub",payee));
   saveReceipt(r,s,actor,body,command,result);return result;

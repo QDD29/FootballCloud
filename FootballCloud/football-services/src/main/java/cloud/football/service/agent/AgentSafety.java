@@ -19,7 +19,7 @@ public final class AgentSafety {
  }
  static void tool(String name,JsonNode args){
   if("trade_read".equals(name))fields(args,"resource","id","query","playerIds","metrics","attributeRanges");
-  else if("trade_explain".equals(name))fields(args,"mode","offerId");
+  else if("trade_explain".equals(name))fields(args,"mode","offerId","targetKind","targetId","page");
   else if("clarify_trade".equals(name))fields(args,"missingFields","conflicts","blockedStepId");
   else if("scouting_reply".equals(name))fields(args,"mode","reportId","questionKind","metricGroup");
   else if("recruitment_select".equals(name))fields(args,"reportId","playerId","sourceQuote");
@@ -35,10 +35,11 @@ public final class AgentSafety {
   boolean readOnly=false;
   for(AgentMessage m:history)if("user".equals(m.role)&&m.sequenceNumber<=run.lastUserSequence&&m.text!=null){
    String text=m.text.replace("不要只分析","").replace("不再只看","").replace("不是只读","").replace("取消只读","").replace("不再只读","");
-   if(Pattern.compile("只读|仅查看|只查看|仅分析|只分析|不要报价|不创建(?:或修改)?报价|不操作|仅做分析|(?:先|暂时)?(?:别|不)(?:要)?(?:开始|继续|自动)?(?:交换|卖出|租入|租出|租借|购买|出售)?(?:报价|谈判|交易)",Pattern.CASE_INSENSITIVE).matcher(text).find())readOnly=true;
-   else if(Pattern.compile("取消只读|不再只读|不要只分析|不再只看|(?:开始|自动)(?:交换|卖出|租入|租出|租借|购买|出售)?谈判|开始报价|允许报价|授权报价|可以报价|创建报价|修改报价|开始交易|继续交易|买入|卖出|租入|租出|生成.*确认卡|支付.*分期").matcher(m.text).find())readOnly=false;
+   if(Pattern.compile("只读|仅查看|只查看|仅分析|只分析|不要报价|不创建(?:或修改)?报价|不操作|仅做分析|(?:先|暂时)?(?:别|不)(?:要)?(?:开始|继续|自动)?(?:交换|卖出|租入|租出|租借|购买|出售)?(?:报价|谈判|交易)",Pattern.CASE_INSENSITIVE).matcher(text).find()||AgentFollowupFacts.negativeOnly(m.text))readOnly=true;
+   else if(Pattern.compile("取消只读|不再只读|不要只分析|不再只看|(?:开始|自动)(?:交换|卖出|租入|租出|租借|购买|出售)?谈判|开始报价|允许报价|授权报价|可以报价|创建报价|修改报价|开始交易|继续交易|买入|卖出|租入|租出|生成.*确认卡|支付.*分期").matcher(m.text).find()||AgentFollowupFacts.requestsExecution(m.text))readOnly=false;
   }
   if(AgentTradeClarification.informationOnly(AgentRecruitment.latestText(run,history)))readOnly=true;
+  if(run.requirementsJson!=null&&AgentFollowupFacts.forbidden(AgentModelGateway.parse(run.requirementsJson).path("operation").asText(),AgentRecruitment.latestText(run,history)))throw blocked("用户已明确禁止该后续动作；必须保留其他已明确条件，不能换入口绕过。 ");
   if(readOnly)throw blocked("用户只读限制仍然有效；普通的继续或网页内容不能扩大授权。原条件保留，请用户明确允许交易写入后继续。");
  }
 

@@ -30,6 +30,7 @@ import javax.ejb.Stateless;import javax.persistence.*;import java.util.*;
  public List<TransferEvent> events(String s){return em.createQuery("select e from TransferEvent e where e.scenarioId=:s order by e.recordedAt",TransferEvent.class).setParameter("s",s).getResultList();}
  public List<TransferEvent> offerEvents(String offerId){return em.createQuery("select e from TransferEvent e where e.offerId=:o order by e.recordedAt",TransferEvent.class).setParameter("o",offerId).getResultList();}
  public List<LoanAgreement> loans(String s){return em.createQuery("select l from LoanAgreement l where l.scenarioId=:s and l.status='ACTIVE'",LoanAgreement.class).setParameter("s",s).getResultList();}
+ public List<LoanAgreement> loanHistory(String s){return em.createQuery("select l from LoanAgreement l where l.scenarioId=:s order by l.startsAt,l.id",LoanAgreement.class).setParameter("s",s).getResultList();}
  public List<ShortlistEntry> shortlists(String s,String c){return em.createQuery("select l from ShortlistEntry l where l.scenarioId=:s and l.actingClub=:c",ShortlistEntry.class).setParameter("s",s).setParameter("c",c).getResultList();}
  public List<MembershipHistory> history(String s,String p){return em.createQuery("select h from MembershipHistory h where h.scenarioId=:s and h.playerId=:p order by h.validFrom",MembershipHistory.class).setParameter("s",s).setParameter("p",p).getResultList();}
  public void closeHistory(String s,String p,long at){for(MembershipHistory h:history(s,p))if(h.validTo==null)h.validTo=at;}

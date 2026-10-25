@@ -31,3 +31,5 @@ bubble=context.messageBubble({role:'assistant',text:'支出655650',tradeFactsBas
 bubble=context.messageBubble({role:'assistant',text:'旧预算999',tradeFactsBasis:{latestUserSequence:1}},10);assert.equal(bubble.tag,'details');assert.match(text(bubble),/不能作为当前结论/);
 bubble=context.messageBubble({role:'assistant',text:'<img onerror=alert(1)>',tradeFactsBasis:{latestUserSequence:10}},10);assert.ok(!tags(bubble).includes('img'));
 console.log('PASS: scoped scouting and trade facts, latest criteria, paging, unknown versus zero, no implicit trading, and literal unsafe names');
+
+bubble=context.messageBubble({role:'assistant',text:'已变更的同轮现金',tradeFactsBasis:{latestUserSequence:10},tradeFactsHistorical:true},10);assert.equal(bubble.tag,'details');assert.match(text(bubble),/交易状态已更新/);

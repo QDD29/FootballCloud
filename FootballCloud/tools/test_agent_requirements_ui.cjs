@@ -22,3 +22,5 @@ assert.equal(context.conversationText({role:'assistant',toolName:'prepare_trade'
 assert.equal(context.conversationText({role:'assistant',text:'请明确预算单位'}), '请明确预算单位');
 run.status = 'COMPLETED'; run.messages.push({ role: 'user', sequence: 20 }); assert.match(text(context.requirementCard(run)), /当前需求/);
 console.log('PASS: unresolved and superseded requirements cannot look like current numeric authority; missing money differs from explicit zero');
+
+run.requirements.operation="PAY_CLAUSE";run.requirements.summary="期限字段仅为工具必填占位";result=text(context.requirementCard(run));assert.match(result,/任务：结算条款/);assert.doesNotMatch(result,/占位|年薪上限|最低收入/);assert.match(result,/最终确认卡/);

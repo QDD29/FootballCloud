@@ -1,0 +1,71 @@
+{
+  "result": "PASS",
+  "capability": "FOLLOWUP_FACTS_V1",
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "java": {
+    "tests": 2420,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newJavaTests": 29,
+  "nodeSuites": 22,
+  "pythonConfigurationTests": 4,
+  "browserPayments": {
+    "installment": {
+      "action": "pay_obligation",
+      "runId": "agent-89672750-9dfb-4314-ba08-bf30abd780b0",
+      "targetId": "copy-2d1ca024-f150-402a-8cb6-b1e61ad24cde",
+      "cashDebitGBP": "306250.00",
+      "reservedReleaseGBP": "306250.00",
+      "newOwnCashEntries": 1,
+      "entryLinksExactObligation": true,
+      "newTransfers": 0,
+      "duplicateConfirmationExtraBusinessWrites": 0,
+      "requirementsUnchanged": true
+    },
+    "optional": {
+      "action": "buyout",
+      "runId": "agent-721407d0-9761-4a7e-a855-024e7af56089",
+      "targetId": "loan-bd303e9c-f194-4815-a321-0b472d63a3e9",
+      "cashDebitGBP": "100000.01",
+      "reservedReleaseGBP": "0",
+      "newOwnCashEntries": 1,
+      "entryLinksExactObligation": true,
+      "newTransfers": 1,
+      "duplicateConfirmationExtraBusinessWrites": 0,
+      "requirementsUnchanged": true
+    },
+    "bonus": {
+      "action": "settle_clause",
+      "runId": "agent-52b2c487-141e-4d0a-861e-643e6473a2b0",
+      "targetId": "clause-d6e51736-3cb3-45c0-aa14-cb195efcd807",
+      "cashDebitGBP": "125.25",
+      "reservedReleaseGBP": "125.25",
+      "newOwnCashEntries": 1,
+      "entryLinksExactObligation": true,
+      "newTransfers": 0,
+      "duplicateConfirmationExtraBusinessWrites": 0,
+      "requirementsUnchanged": true
+    },
+    "mandatory": {
+      "action": "buyout",
+      "runId": "agent-d363d168-eb1d-4568-9226-a51511734bae",
+      "targetId": "loan-6dad2636-b855-4b7d-b743-addd40f483a6",
+      "cashDebitGBP": "200000.02",
+      "reservedReleaseGBP": "200000.02",
+      "newOwnCashEntries": 1,
+      "entryLinksExactObligation": true,
+      "newTransfers": 1,
+      "duplicateConfirmationExtraBusinessWrites": 0,
+      "requirementsUnchanged": true
+    }
+  },
+  "sameTurnExplanationInvalidated": true,
+  "terminalStateExplanationMatchesSQL": true,
+  "existingSavesUnchanged": 31,
+  "newCopies": 2,
+  "noNewQuotesDuringAgentFollowupFlows": true,
+  "boundary": "Finite DeepSeek conversations and controlled local simulation data; other providers and arbitrary natural language are not exhaustively tested. Fixture preparation used public HTTP APIs, positive Agent requests and final confirmations used the browser, duplicate confirmations used API replay."
+}

@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "action": "settle_clause",
+  "runId": "agent-52b2c487-141e-4d0a-861e-643e6473a2b0",
+  "targetId": "clause-d6e51736-3cb3-45c0-aa14-cb195efcd807",
+  "cashDebitGBP": "125.25",
+  "reservedReleaseGBP": "125.25",
+  "newOwnCashEntries": 1,
+  "entryLinksExactObligation": true,
+  "newTransfers": 0,
+  "duplicateConfirmationExtraBusinessWrites": 0,
+  "requirementsUnchanged": true
+}
