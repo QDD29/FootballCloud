@@ -10,4 +10,79 @@
 .agent-task-card,.agent-task-detail{padding:12px;margin:10px 0;border:1px solid #dce2ed;border-radius:12px;background:#fff}
 .agent-task-card h3,.agent-task-detail h3{font-size:15px;margin:0 0 8px}.agent-task-card p{margin:6px 0}
 .agent-task-explanation{white-space:pre-wrap;font-size:13px;line-height:1.65}
+
+/* Conversation and current transaction remain visible together. */
+.fc-agent{width:min(1000px,calc(100vw - 32px));font-size:14px;line-height:1.6}
+.fc-agent .agent-scope{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;padding:10px 20px}
+.fc-agent .agent-scope>label{font-size:12px;color:#776786;display:flex;align-items:center;gap:8px;min-width:0}
+.fc-agent .agent-scope>label select{flex:1;min-width:0;font-size:13px;color:#252238}
+.fc-agent .agent-scope>.agent-controls{justify-content:flex-end}
+.fc-agent .agent-scope>.agent-controls button{padding:4px 12px;border-color:transparent}
+.fc-agent .agent-scope>.agent-controls button[aria-pressed=true]{background:#eee8f8;color:#4b2b8a}
+.fc-agent .agent-state{align-self:center}
+.fc-agent .agent-workspace{display:grid;grid-template-columns:minmax(0,1fr) 264px;flex:1;min-height:0}
+.fc-agent .agent-chat{display:flex;flex-direction:column;min-width:0;min-height:0}
+.fc-agent .agent-messages{min-height:0;padding:20px 24px;scrollbar-gutter:stable}
+.fc-agent .agent-message{background:#f6f5f8;padding:13px 16px;margin-bottom:16px;line-height:1.75}
+.fc-agent .agent-message.user{margin-left:40px;background:#f0eafa}
+.fc-agent .agent-message small{font-size:11px;margin-bottom:4px}
+.fc-agent .agent-trade-panel{min-width:0;overflow:auto;border-left:1px solid #e9e4ef;background:#faf9fc;padding:18px 16px}
+.fc-agent .agent-panel-title{font-size:15px;margin:0 0 3px}
+.fc-agent .agent-team{font-size:12px;color:#786b8d;margin:0 0 16px;overflow-wrap:anywhere}
+.fc-agent .agent-panel-empty{margin:24px 0 8px;color:#655874}
+.fc-agent .agent-panel-status{font-size:13px;border-top:1px solid #e8e1f0;padding-top:12px;color:#644b84}
+.fc-agent .agent-trade-panel .agent-card{padding:0;border:0;border-radius:0;background:none;margin:18px 0}
+.fc-agent .agent-trade-panel .agent-card h3{font-size:13px;color:#786b8d;font-weight:500;margin-bottom:8px}
+.fc-agent .agent-trade-panel dl{grid-template-columns:90px minmax(0,1fr);font-size:13px;gap:8px}
+.fc-agent .agent-trade-panel dd{font-weight:600}
+.fc-agent .agent-target{font-size:19px;overflow-wrap:anywhere;margin:16px 0 3px}
+.fc-agent .agent-operation{display:inline-block;border-radius:5px;background:#eee7f8;color:#6844a5;padding:2px 8px;margin:0;font-size:12px}
+.fc-agent .agent-next-step{font-size:13px;color:#7b5a36;background:#fff6e9;padding:10px;border-radius:8px}
+.fc-agent .agent-progress{display:flex;list-style:none;gap:5px;padding:0;margin:14px 0 20px}
+.fc-agent .agent-progress li{flex:1;border-top:3px solid #e4deed;padding-top:6px;color:#8c8297;font-size:10px;text-align:center;line-height:1.5}
+.fc-agent .agent-progress li.current{border-color:#7951c3;color:#5e359d;font-weight:600}
+.fc-agent .agent-progress li.done{border-color:#c7b4e8;color:#7a648d}
+.fc-agent .agent-activity{font-size:12px;margin-top:20px}
+.fc-agent .agent-step{font-size:12px;padding:6px 8px}
+.fc-agent .agent-quick-replies,.fc-agent .agent-candidate-actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.fc-agent .agent-quick-replies button{background:#f5efff;border-color:#d8c7f0}
+.fc-agent .agent-scouting-history{font-size:12px;color:#8b8099;border-left:2px solid #ece7f3;padding-left:12px;margin:14px 0}
+.fc-agent .agent-scouting-history>summary{color:#887a99}
+.fc-agent .agent-card{background:#fff;border-color:#e1d9eb;padding:16px}
+.fc-agent .agent-card h3{font-size:16px}
+.fc-agent .agent-candidate{padding:14px 0}
+.fc-agent .agent-candidate h4{font-size:16px}
+.fc-agent .agent-candidate details{font-size:12px}
+.fc-agent .agent-data-info{font-size:12px;border-top:1px solid #ece7f3;padding-top:10px}
+.fc-agent .agent-comparison{overflow:auto;margin:12px 0}
+.fc-agent .agent-comparison table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}
+.fc-agent .agent-comparison th,.fc-agent .agent-comparison td{padding:9px 10px;border-bottom:1px solid #eee8f3;min-width:85px;white-space:normal}
+.fc-agent .agent-comparison th{background:#faf8fd;font-weight:500}
+.fc-agent .agent-approval{border:1px solid #b99bdf;background:#fdfbff}
+.fc-agent .agent-approval-actions{position:sticky;bottom:0;background:#fdfbff;padding:10px 0 2px}
+.fc-agent .agent-composer{padding:12px 20px}
+.fc-agent .agent-composer textarea{min-height:72px}
+.fc-agent .agent-composer .agent-controls button:first-child{min-width:76px}
+.fc-agent .agent-composer .agent-hint{font-size:11px}
+.fc-agent .agent-settings{max-width:640px;width:100%;box-sizing:border-box;margin:0 auto}
+@media(max-width:760px){
+ .fc-agent{inset:0;width:100%;border-radius:0}
+ .fc-agent header{padding:12px 14px}
+ .fc-agent .agent-scope{padding:8px 12px;gap:6px 10px}
+ .fc-agent .agent-scope>label{display:grid;gap:3px}
+ .fc-agent .agent-row{align-self:end}
+ .fc-agent .agent-row select{width:100px}
+ .fc-agent .agent-workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .fc-agent .agent-trade-panel{grid-row:1;border-left:0;border-bottom:1px solid #e9e4ef;padding:10px 14px;max-height:172px}
+ .fc-agent .agent-trade-panel .agent-team{display:none}
+ .fc-agent .agent-progress{max-width:300px;margin:8px 0}
+ .fc-agent .agent-target{font-size:16px;margin:7px 0 2px}
+ .fc-agent .agent-trade-panel .agent-card{margin:8px 0}
+ .fc-agent .agent-panel-empty{margin:5px 0}
+ .fc-agent .agent-trade-panel dl{grid-template-columns:90px minmax(0,1fr);margin:5px 0}
+ .fc-agent .agent-chat{grid-row:2}
+ .fc-agent .agent-messages{padding:14px}
+ .fc-agent .agent-composer{padding:10px 14px}
+ .fc-agent .agent-composer textarea{min-height:58px}
+}
 .agent-task-detail form{display:grid;gap:10px;padding:10px 0}

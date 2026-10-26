@@ -8,6 +8,7 @@
  const state = { run: null, settings: null, saves: [], busy: false, generation: 0, selected: '', userId: null, needsSync: false, pendingCreate: null, pendingMessage: null, switchToken: null, localCommands: 0, peerDirty: false, identityEpoch: 0, sessionRevision: null };
  const followup = { view: false, data: null, detail: null, filters: { targetKind: 'ALL', status: 'ALL', dueStatus: 'ALL', playerId: '' }, page: 1, revision: 0, loading: false, pending: null, pendingRoute: null, preparing: false, drafts: new Map() };
  const pendingApprovals = new Set();
+ const operationLabels = {BUY:'买入',SELL:'卖出',LOAN_IN:'租入',LOAN_OUT:'租出',SWAP:'交换',PAY_INSTALLMENT:'支付分期',PAY_CLAUSE:'结算条款',RETURN:'归还租借',EXERCISE_CLAUSE:'申请购买权',BUYOUT:'租借买断'};
  const channel = typeof window.BroadcastChannel === 'function' ? new window.BroadcastChannel('footballcloud-agent-sync-v1') : null;
  let peerReading = false, retryTimer = null;
  const labels = { WAITING_INPUT: '等待你的回复', READY: '准备继续', RUNNING: '正在处理', WAITING_CONFIRMATION: '等待最终确认', PAUSED: '已暂停', MANUAL: '已手动接管', ERROR: '模型请求已停止', COMPLETED: '已完成' };
@@ -20,24 +21,25 @@
  const launcher = button('交易 Agent', open, 'fc-agent-launch');
  const header = el('header'); header.append(el('h2', '交易 Agent'), button('模型设置', showSettings), button('关闭', close));
  const scope = el('div', null, 'agent-scope');
- const saveLabel = el('label', '当前阵容存档'); const saveSelect = el('select'); saveSelect.setAttribute('aria-label', 'Agent 当前存档'); saveLabel.append(saveSelect);
+ const saveLabel = el('label', '当前存档'); const saveSelect = el('select'); saveSelect.setAttribute('aria-label', 'Agent 当前存档'); saveLabel.append(saveSelect);
  const historyRow = el('div', null, 'agent-row'); const historySelect = el('select'); historySelect.setAttribute('aria-label', '历史对话'); const newConversation = button('新对话', createRun); historyRow.append(historySelect, newConversation);
  const status = el('div', '先选择存档，再告诉我你的交易需求。', 'agent-state'); scope.append(saveLabel, historyRow, status);
  const taskNav = el('div', null, 'agent-controls'); const chatTab=button('对话',()=>switchTasks(false)), taskTab=button('后续事项',()=>switchTasks(true));taskNav.append(chatTab,taskTab);scope.append(taskNav);
  const taskPane=el('div',null,'agent-tasks');taskPane.hidden=true;
  const messages = el('div', null, 'agent-messages'); messages.setAttribute('aria-live', 'polite'); messages.setAttribute('aria-relevant', 'additions');
+ const workspace = el('div', null, 'agent-workspace'), chatColumn = el('div', null, 'agent-chat'), tradePanel = el('aside', null, 'agent-trade-panel'); tradePanel.setAttribute('aria-label','当前交易');
  const errorBox = el('div', null, 'agent-error'); errorBox.hidden = true; errorBox.setAttribute('role', 'alert');
  const composer = el('form', null, 'agent-composer'); const input = el('textarea'); input.placeholder = '例如：帮我找一名适合球队的年轻中场，先看看有什么选择。'; input.maxLength = 1000; input.setAttribute('aria-label', '向交易 Agent 描述需求');
  const controls = el('div', null, 'agent-controls'); const send = el('button', '发送', 'primary'); send.type = 'submit';
  const reconnect = button('恢复连接', recover); reconnect.hidden = true;
  const pause = button('暂停', () => control('pause')); const resume = button('继续', continueRun); const takeover = button('手动接管', async () => { const selected = state.selected, id = state.run && state.run.id; if (state.run) await control('takeover'); if (selected === state.selected && (!id || state.run && state.run.id === id)) openManual(); });
- controls.append(send, pause, resume, takeover, reconnect); composer.append(input, controls, el('p', '按授权条件推进，最终执行前确认一次。关闭面板会暂停任务。', 'agent-hint'));
+ controls.append(send, pause, resume, takeover, reconnect); composer.append(input, controls, el('p', '成交前由你确认 · Enter 发送，Shift+Enter 换行', 'agent-hint'));
  const settingsPane = el('form', null, 'agent-settings'); settingsPane.hidden = true;
- root.append(header, scope, messages, taskPane, errorBox, composer, settingsPane); document.body.append(launcher, root);
+ chatColumn.append(messages,taskPane,composer); workspace.append(chatColumn,tradePanel); root.append(header, scope, errorBox, workspace, settingsPane); document.body.append(launcher, root);
  function passwordRequired() { const user=app.getSession().user;return Boolean(user&&user.mustChangePassword); }
  function passwordError() { return Object.assign(new Error('当前账号须先修改初始密码，重新登录后再配置模型和使用交易 Agent。'),{status:403,code:'PASSWORD_CHANGE_REQUIRED'}); }
  function openPasswordChange() { invalidateView();root.hidden=true;launcher.hidden=false;app.navigate('users','users');const form=document.querySelector&&document.querySelector('#password-form');if(form&&form.scrollIntoView)form.scrollIntoView({block:'start'}); }
- function showPasswordRequirement() { settingsPane.hidden=scope.hidden=composer.hidden=taskPane.hidden=true;messages.hidden=false;errorBox.hidden=true;messages.replaceChildren(el('h3','请先修改初始密码'),el('p','当前账号仍使用初始密码。请先修改密码并重新登录，再测试、保存模型配置或推进交易。','agent-hint'),button('前往修改密码',openPasswordChange,'primary')); }
+ function showPasswordRequirement() { settingsPane.hidden=scope.hidden=composer.hidden=taskPane.hidden=tradePanel.hidden=true;workspace.hidden=messages.hidden=false;errorBox.hidden=true;messages.replaceChildren(el('h3','请先修改初始密码'),el('p','当前账号仍使用初始密码。请先修改密码并重新登录，再测试、保存模型配置或推进交易。','agent-hint'),button('前往修改密码',openPasswordChange,'primary')); }
  async function api(path, method = 'GET', body) {
   if(method!=='GET'&&passwordRequired())throw passwordError();
   const generation = state.generation, epoch = state.identityEpoch, owner = app.getSession().user && app.getSession().user.id, command = method !== 'GET' && (path.startsWith('/runs') && !path.endsWith('/step') || ['/followups/prepare','/followups/purchase'].includes(path));
@@ -133,6 +135,7 @@
  async function continueRun() { if (!scopedRun() || state.switchToken) return; const id = state.run.id, selected = state.selected; await recover(); if (!state.run || state.run.id !== id || selected !== state.selected) return; if (state.run.providerFailure && state.run.providerFailure.retryAt > Date.now()) throw new Error('供应商重试等待时间尚未到，原条件已保留。'); if (['PAUSED', 'MANUAL', 'ERROR'].includes(state.run.status) || state.run.canRecheck) await control('resume'); if (state.run && state.run.id === id && selected === state.selected) await pump(); }
  function openManual() { if (!state.selected) return; app.navigate('simulation', 'market'); window.dispatchEvent(new CustomEvent('fc:open-trade-lineup', { detail: { lineupId: state.selected } })); }
  composer.addEventListener('submit', event => { event.preventDefault(); attempt(() => submitMessage(input.value.trim())); });
+ input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing&&event.keyCode!==229){event.preventDefault();if(!send.disabled)attempt(()=>submitMessage(input.value.trim()));}});
  async function submitMessage(text, candidateSelection) {
   if (!text) return; if (state.needsSync || state.switchToken) throw new Error('请先完成存档切换或恢复连接。'); scopedRun(); if (!state.settings || !state.settings.configured) { await showSettings(); return; }
   const selected = state.selected;
@@ -142,14 +145,16 @@
    const exact = ['确认成交', '确认执行', '确认这笔交易'].includes(text); if (exact && !state.run.approval) throw new Error('当前没有有效确认卡，请先重新核对方案。');
    state.pendingMessage = { runId: id, text, clientId: uid(), ...(exact ? { approvalId: state.run.approval.id } : {}), ...(candidateSelection ? { candidateSelection } : {}) };
   }
+  render();
   const result = await api('/runs/' + id + '/messages', 'POST', { text, clientId: state.pendingMessage.clientId, ...(state.pendingMessage.approvalId ? { approvalId: state.pendingMessage.approvalId } : {}), ...(state.pendingMessage.candidateSelection ? { candidateSelection: state.pendingMessage.candidateSelection } : {}) });
   if (!inView(generation, selected, id)) return; state.pendingMessage = null; state.run = result; input.value = ''; render(); await pump();
  }
- async function chooseCandidate(run, report, player) {
+ async function chooseCandidate(run, report, player, operation) {
   if (!state.run || state.run.id !== run.id || state.selected !== run.lineupId || state.run.scoutingCurrentReportId !== report.reportId || state.busy || state.localCommands) throw new Error('候选或当前存档已更新，请读取最新结果后选择。');
   if (input.value.trim() && (!state.pendingMessage || input.value.trim() !== state.pendingMessage.text)) throw new Error('请先发送或清空正在编辑的需求，再选择球员。');
   const own=player.owningClub===report.clubId&&player.playingClub===report.clubId;
-  const text = own?`选定本队球员 ${player.name}，准备卖出或租出。请先明确交易方向和缺少的条件；条件完整后自动谈判到最终确认。`:`选定 ${player.name}，开始谈判。请保留我已明确的预算和条件，只询问尚未明确的部分；条件完整后自动推进到最终确认。`;
+  if(operation&&!((own?['SELL','LOAN_OUT']:['BUY','LOAN_IN','SWAP']).includes(operation)))throw new Error('交易方向与球员归属不一致。');
+  const text = operation?`选定${own?'本队球员 ':''}${player.name}，${operationLabels[operation]}。保留已明确的条件，缺少的再问我，条件齐全后开始谈判。`:own?`选定本队球员 ${player.name}，准备卖出或租出。请先明确交易方向和缺少的条件；条件完整后自动谈判到最终确认。`:`选定 ${player.name}，开始谈判。请保留我已明确的预算和条件，只询问尚未明确的部分；条件完整后自动推进到最终确认。`;
   input.value = text; await submitMessage(text, { reportId: report.reportId, playerId: player.id });
  }
  async function pump() {
@@ -164,13 +169,14 @@
  }
  function renderStatus() {
   if (retryTimer !== null) { window.clearTimeout(retryTimer); retryTimer = null; }
-  const s = state.run && state.run.status; status.textContent = state.busy ? '正在读取数据或推进任务…' : s ? `${labels[s] || s} · 本轮 ${state.run.stepsThisTurn} 步` : state.saves.length ? '选好存档后，直接描述你的需求。' : '请先在“我的空间”创建一个阵容存档。';
+  const s = state.run && state.run.status; status.textContent = state.busy ? '正在处理你的需求…' : s ? labels[s] || s : state.saves.length ? '直接说说你想做什么' : '请先在“我的空间”创建阵容存档';
   if (state.run && historySelect.value === state.run.id && historySelect.selectedOptions[0]) historySelect.selectedOptions[0].textContent = `${state.run.title} · ${labels[s] || s}`;
   if (state.needsSync) status.textContent = '连接中断，等待核对服务器进度';
   if (state.switchToken) status.textContent = '正在切换存档或会话…';
   reconnect.hidden = !state.needsSync; reconnect.disabled = !state.selected;
   send.disabled = state.needsSync || !state.selected || !app.getSession().user; pause.disabled = state.needsSync || !s || !['READY', 'RUNNING', 'WAITING_CONFIRMATION'].includes(s); resume.disabled = state.needsSync || !s || state.busy || !(['READY', 'RUNNING', 'PAUSED', 'MANUAL', 'ERROR'].includes(s) || state.run.canRecheck); takeover.disabled = state.needsSync || !state.selected;
   resume.textContent = state.run && state.run.canRecheck ? '重新核对' : '继续';
+  pause.hidden = !s || !['READY','RUNNING','WAITING_CONFIRMATION'].includes(s); resume.hidden = !s || !(['READY','RUNNING','PAUSED','MANUAL','ERROR'].includes(s) || state.run.canRecheck); takeover.hidden = !state.selected;
   const failure = state.run && state.run.providerFailure;
   if (s === 'ERROR' && failure && !state.needsSync && !state.switchToken) {
    const wait = Math.max(0, Number(failure.retryAt || 0) - Date.now()); status.textContent = failure.message + (wait ? ` · ${Math.ceil(wait / 1000)} 秒后可继续，条件已保留。` : ' · 原条件已保留，处理后点击继续。');
@@ -178,11 +184,12 @@
   }
   if (state.switchToken || state.localCommands) send.disabled = pause.disabled = resume.disabled = takeover.disabled = true;
   input.disabled = !!state.switchToken || !app.getSession().user; newConversation.disabled = !app.getSession().user || !state.selected || !!state.switchToken || !!state.localCommands;
+  renderTradePanel();
  }
  function details(title, object) { const d = el('details'); d.append(el('summary', title), el('pre', JSON.stringify(object, null, 2))); return d; }
  function facts(parent, values) { const list = el('dl'); for (const [key, value] of values) if (value !== null && value !== undefined) list.append(el('dt', key), el('dd', String(value))); parent.append(list); }
  function money(value) { return value === undefined || value === null || String(value).trim() === '' || !Number.isFinite(Number(value)) ? '未提供' : `£${Number(value).toLocaleString('en-GB', { maximumFractionDigits: 2 })}`; }
- function conversationText(message) { return message.role === 'assistant' && message.toolName ? '操作请求：' + (toolLabels[message.toolName] || '项目工具') : message.text; }
+ function conversationText(message) { return message.role === 'assistant' && message.toolName ? '' : message.text; }
  function requirementCard(run) {
   const r = run.requirements, unresolved = r.unresolved || [];
   const latest = Math.max(0, ...run.messages.filter(m => m.role === 'user').map(m => Number(m.sequence) || 0));
@@ -190,21 +197,59 @@
   const card = el('section', null, 'agent-card');
   const followup={PAY_INSTALLMENT:'支付分期',PAY_CLAUSE:'结算条款',RETURN:'归还租借',EXERCISE_CLAUSE:'申请购买权',BUYOUT:'租借买断'}[r.operation];
   const summary=followup ? `任务：${followup}。执行对象、金额和条件请核对最终确认卡；${r.operation==='BUYOUT'?'保留已同意的合同。':r.operation==='RETURN'?'按存档恢复出借前合同或结束租借合同，既有付款义务保留。':'现有合同保持不变。'}` : r.summary;
-  card.append(el('h3', !current ? '上次需求（等待更新）' : unresolved.length ? '需求澄清中' : '当前需求'), el('p', summary));
-  if (!current) card.append(el('p', '你已补充或修改条件，以下记录尚未更新，不能用于执行。'));
-  else if (unresolved.length) card.append(el('p', '条件尚未明确，当前记录不构成交易授权。待明确：' + unresolved.map(x=>conditionLabels[x]||x).join('；')));
-  else facts(card, followup&&r.operation!=='BUYOUT' ? [['支出上限', money(r.maxCashCommitment)]] : [['支出上限', money(r.maxCashCommitment)], ['年薪上限', money(r.maxAnnualSalary)], ['最低收入', money(r.minIncome)]]);
-  card.append(details(current && !unresolved.length ? '完整授权条件' : '查看需求记录', r)); return card;
+  card.append(el('h3', '交易条件'));
+  if (!current) { card.append(el('p','条件已修改，等待重新核对。','agent-hint'));return card; }
+  if(followup)card.append(el('p',summary,'agent-hint'));
+  const named=unresolved.every(x=>Object.prototype.hasOwnProperty.call(conditionLabels,x)), rows=[];
+  const allowed=field=>!unresolved.includes(field)&&named&&r[field]!==null&&r[field]!==undefined&&String(r[field]).trim()!=='';
+  const outgoing=['SELL','LOAN_OUT'].includes(r.operation);
+  for(const [field,label] of [['maxCashCommitment','支出上限'],['maxAnnualSalary','年薪上限'],['minIncome','最低收入']]){
+   if(followup&&field!=='maxCashCommitment'&&!(r.operation==='BUYOUT'&&field==='maxAnnualSalary'))continue;
+   if(r.operation&&(outgoing&&field==='maxAnnualSalary'||!outgoing&&field==='minIncome'))continue;
+   if(allowed(field))rows.push([label,money(r[field])]);
+  }
+  facts(card,rows);
+  if(unresolved.length)card.append(el('p',unresolved.includes('operation')?'先选择交易方向，再补充对应条件。':'还需补充：'+unresolved.map(x=>conditionLabels[x]||x).join('、'),'agent-next-step'));
+  const more=el('details');more.append(el('summary','合同与其他条件'));
+  const role={CORE:'核心',STARTER:'主力',ROTATION:'轮换',BENCH:'替补'},terms=[];
+  for(const [field,label] of [['contractYears','合同年限'],['signingFee','签字费'],['agentFee','经纪费'],['squadRole','队内定位'],['allowInstallments','分期'],['allowClauses','附加条款'],['loanEndAt','租借截止'],['borrowerSalarySharePercent','租入方工资承担']]){
+   if(!allowed(field))continue;let value=r[field];if(['signingFee','agentFee'].includes(field))value=money(value);else if(field==='contractYears')value+=' 年';else if(field==='squadRole')value=role[value]||value;else if(typeof value==='boolean')value=value?'允许':'不允许';else if(field==='borrowerSalarySharePercent')value+='%';terms.push([label,value]);
+  }
+  if(terms.length){facts(more,terms);card.append(more);}return card;
  }
  function recruitmentCard(run) {
   const r=run.recruitment,card=el('section',null,'agent-card');card.append(el('h3','已选定：'+r.playerName));
   card.append(el('p', {NEEDS_TERMS:'正在明确交易预算和条件',NEGOTIATING:'按已明确条件推进谈判',FINAL_CONFIRMATION:'方案已谈妥，等待你的最终确认',COMPLETED:'已按最终确认完成交易'}[r.phase]||'已保存交易对象'));
-  if(r.unresolved&&r.unresolved.length)card.append(el('p','待明确：'+r.unresolved.map(x=>conditionLabels[x]||x).join('；')));
   if(r.sourceKind==='PURCHASE_RIGHT'){card.append(el('p','来源：已申请的购买权。原零元申请不授权本次买入。'));if(r.sourceRight&&r.sourceRight.fixedFeeGBP!=null)card.append(el('p','约定回购转会费：'+money(r.sourceRight.fixedFeeGBP)+'，不含签字费、经纪费，也不是总预算。'));}
-  card.append(el('p','选定球员不等于支出授权；中途改条件会使旧确认失效。','agent-hint'));return card;
+  return card;
+ }
+ function renderTradePanel() {
+  tradePanel.replaceChildren();tradePanel.hidden=passwordRequired();
+  tradePanel.append(el('h3','当前交易','agent-panel-title'));
+  const save=state.saves.find(s=>s.id===state.selected);if(save)tradePanel.append(el('p',save.teamName||save.name,'agent-team'));
+  const run=state.run&&state.run.lineupId===state.selected?state.run:null;
+  if(state.pendingMessage&&run&&state.pendingMessage.runId===run.id){tradePanel.append(el('p','正在核对你的新消息，原方案暂不可确认。','agent-panel-status'));return;}
+  if(!run||(!run.recruitment&&!run.requirements&&!run.approval)){tradePanel.append(el('p','还没有交易方案','agent-panel-empty'),el('p','先聊需求、了解球队或比较球员。选定目标后，进度和条件会显示在这里。','agent-hint'));return;}
+  const isFollowup=run.requirements&&['PAY_INSTALLMENT','PAY_CLAUSE','RETURN','EXERCISE_CLAUSE','BUYOUT'].includes(run.requirements.operation),stageTitles=isFollowup?['核对事项','最终确认','执行完成']:['选定球员','明确条件','自动谈判','最终确认','交易完成'];
+  const phase=isFollowup?(run.status==='COMPLETED'?2:run.status==='WAITING_CONFIRMATION'?1:0):run.status==='COMPLETED'?4:run.status==='WAITING_CONFIRMATION'?3:run.recruitment&&run.recruitment.phase==='NEGOTIATING'?2:run.recruitment?1:0;
+  const stages=el('ol',null,'agent-progress');stageTitles.forEach((title,index)=>{const item=el('li',title,index===phase?'current':index<phase?'done':'');if(index===phase)item.setAttribute('aria-current','step');stages.append(item);});tradePanel.append(stages);
+  if(run.recruitment)tradePanel.append(el('h4',run.recruitment.playerName,'agent-target'));
+  if(run.requirements){const latest=Math.max(0,...run.messages.filter(m=>m.role==='user').map(m=>Number(m.sequence)||0)),current=run.status==='COMPLETED'||Number(run.requirements.latestUserSequence)===latest;const operation=current&&operationLabels[run.requirements.operation];if(operation)tradePanel.append(el('p',operation,'agent-operation'));tradePanel.append(requirementCard(run));}
+  const phaseText=state.needsSync?'连接中断，条件已保留':state.busy?'正在处理你的最新要求…':run.status==='COMPLETED'?'本次操作已完成':run.status==='WAITING_CONFIRMATION'?'方案已就绪，请在对话中核对后确认':run.status==='PAUSED'?'任务已暂停，点击“继续”恢复':run.status==='MANUAL'?'已交由你手动操作':run.status==='ERROR'?'处理暂时中断，原条件已保留':'在对话中补充或修改条件即可';
+  tradePanel.append(el('p',phaseText,'agent-panel-status'));
+  if(run.recruitment&&run.recruitment.sourceKind==='PURCHASE_RIGHT')tradePanel.append(el('p',run.recruitment.sourceRight&&run.recruitment.sourceRight.fixedFeeGBP!=null?'约定回购费 '+money(run.recruitment.sourceRight.fixedFeeGBP)+'，其他费用另计。':'购买权已申请，本次买入仍需谈判。','agent-hint'));
+  if(run.steps&&run.steps.length){const log=el('details',null,'agent-activity');log.append(el('summary','查看执行记录'));for(const s of run.steps){const entry=el('div',`${toolLabels[s.toolName]||'处理任务'} · ${s.status==='SUCCEEDED'?'完成':s.status==='FAILED'?'未完成':'处理中'}`,'agent-step');log.append(entry);}tradePanel.append(log);}
+ }
+ async function answerDirection(run,operation) {
+  if(!state.run||state.run.id!==run.id||state.selected!==run.lineupId||state.busy||state.localCommands||state.needsSync||state.switchToken)throw new Error('任务已变化，请查看当前对话。');
+  const r=state.run.requirements,latest=Math.max(0,...state.run.messages.filter(m=>m.role==='user').map(m=>Number(m.sequence)||0));
+  if(!r||Number(r.latestUserSequence)!==latest||!(r.unresolved||[]).includes('operation'))throw new Error('交易方向已更新，请查看当前条件。');
+  const choices=state.run.recruitment&&state.run.recruitment.direction==='OUTGOING'?['SELL','LOAN_OUT']:['BUY','LOAN_IN','SWAP'];if(!choices.includes(operation))throw new Error('交易方向与当前球员不一致。');
+  if(input.value.trim())throw new Error('输入框里还有未发送的内容，请先发送或清空。');
+  const text='我要'+operationLabels[operation]+'，其他已明确条件保持不变。';input.value=text;await submitMessage(text);
  }
  function approvalCard(a) {
-  const snap = a.snapshot, target = snap.target || {}, terms = target.terms || {}, preview = terms.preview || {}, card = el('section', null, 'agent-card');
+  const snap = a.snapshot, target = snap.target || {}, terms = target.terms || {}, preview = terms.preview || {}, card = el('section', null, 'agent-card agent-approval');
   card.append(el('h3', actionLabels[snap.action] || '最终执行确认'), el('p', '请核对以下实际方案。确认后将写入当前模拟存档。'));
   if(snap.purchaseRight)card.append(el('p','本次是独立买入成交确认；此前购买权申请没有付款或改变球员归属。'));
   if(snap.action==='return'){returnEffectText(card,snap.returnEffect||{});facts(card,[['租借约定截止',projectTime(target.endsAt)]]);}
@@ -213,7 +258,7 @@
   if (target.type === 'BONUS') facts(card, [['触发条件', {APPEARANCES:'出场',GOALS:'进球',ASSISTS:'助攻',HONOUR:'荣誉'}[target.conditionType]]]);
   if(snap.action==='buyout'){const contract=snap.contract||{};facts(card,[['沿用合同年薪',money(contract.annualSalary)],['沿用合同年限',contract.years==null?'未提供':contract.years+' 年']]);}
   if (snap.action !== 'settle') facts(card, [['操作', actionLabels[snap.action]], ['条款或待办', typeLabels[target.type]], ['分期期数', target.sequenceNumber ? `第 ${target.sequenceNumber} 期` : null], ['条款比例', target.percentage != null ? `${target.percentage}%` : null], ['触发次数', target.threshold], ['买断费用', snap.action === 'buyout' && target.buyoutAmount != null ? money(target.buyoutAmount) : null]]);
-  facts(card, [['球员', target.playerName || (snap.player && snap.player.displayName)], ['转出球队', target.fromClubName], ['转入球队', target.toClubName], ['交易类型', target.type === 'LOAN' ? '租借' : target.type === 'PERMANENT' ? (terms.exchangeAssets || []).length ? '球员交换' : '永久转会' : (typeLabels[target.type] || actionLabels[snap.action])], ['固定费用', target.fee != null ? money(target.fee) : null], ['现金方向', snap.cashDirection === 'PAY' ? '我方支付' : snap.cashDirection === 'RECEIVE' ? '我方收取' : null], ['本次付款', snap.action !== 'settle' ? money(snap.payment) : null], ['首付款', terms.upfrontAmount != null ? money(terms.upfrontAmount) : null], ['后续分期', preview.futureInstallments != null ? money(preview.futureInstallments) : null], ['球员年薪', terms.annualSalary != null ? money(terms.annualSalary) : null], ['合同年限', terms.contractYears], ['签字费', terms.signingFee != null ? money(terms.signingFee) : null], ['经纪费', terms.agentFee != null ? money(terms.agentFee) : null], ['工资分担', terms.borrowerSalarySharePercent != null ? `${terms.borrowerSalarySharePercent}%（租入方）` : null], ['租借截止', target.loanEndAt], ['确认有效期', new Date(a.expiresAt).toLocaleString()]]);
+  facts(card, [['球员', target.playerName || (snap.player && snap.player.displayName)], ['转出球队', target.fromClubName], ['转入球队', target.toClubName], ['交易类型', target.type === 'LOAN' ? '租借' : target.type === 'PERMANENT' ? (terms.exchangeAssets || []).length ? '球员交换' : '永久转会' : (typeLabels[target.type] || actionLabels[snap.action])], ['固定费用', target.fee != null ? money(target.fee) : null], ['现金方向', snap.cashDirection === 'PAY' ? '我方支付' : snap.cashDirection === 'RECEIVE' ? '我方收取' : null], ['本次付款', snap.action !== 'settle' ? money(snap.payment) : null], ['首付款', terms.upfrontAmount != null ? money(terms.upfrontAmount) : null], ['后续分期', preview.futureInstallments != null ? money(preview.futureInstallments) : null], ['球员年薪', terms.annualSalary != null ? money(terms.annualSalary) : null], ['合同年限', terms.contractYears == null ? null : terms.contractYears + ' 年'], ['队内定位', ({CORE:'核心',STARTER:'主力',ROTATION:'轮换',BENCH:'替补'})[terms.squadRole]], ['签字费（转入方支付）', terms.signingFee != null ? money(terms.signingFee) : null], ['经纪费（转入方支付）', terms.agentFee != null ? money(terms.agentFee) : null], ['工资分担', terms.borrowerSalarySharePercent != null ? `${terms.borrowerSalarySharePercent}%（租入方）` : null], ['租借截止', target.loanEndAt], ['确认有效期', new Date(a.expiresAt).toLocaleString()]]);
   const exchangeAssets = terms.exchangeAssets || [], exchangePlayers = snap.exchangePlayers || [];
   const exchangeNamesMissing = exchangeAssets.some(asset => !exchangePlayers.some(p => p.id === asset.playerId && p.name));
   if (exchangeAssets.length) {
@@ -233,7 +278,8 @@
    for (const c of terms.clauses) clauses.append(el('p', `${typeLabels[c.type] || c.type}：${c.type === 'SELL_ON' ? `${c.percentage}%` : c.type === 'FIRST_REFUSAL' ? '保留优先购买权，申请后仍需另行成交' : c.type === 'BONUS' ? `${conditions[c.conditionType] || c.conditionType}达到 ${c.threshold} 次，支付 ${money(c.amount)}` : c.type === 'BUYOUT' ? `${c.buyoutType === 'MANDATORY' ? '强制' : '可选'}买断 ${money(c.amount)}，须另行确认` : `${money(c.amount)}，申请后仍需另行成交`}`));
    card.append(clauses);
   }
-  card.append(details('查看完整条款、归属和资金快照', snap));
+  if((terms.installments||[]).length){const schedule=el('section');schedule.append(el('h4','后续付款'));for(const payment of terms.installments)schedule.append(el('p',`第 ${payment.sequenceNumber} 期：${money(payment.amount)}${payment.dueAt?' · '+projectTime(payment.dueAt):''}`));card.append(schedule);}
+  const finance=snap.finance||{},costs=el('details');costs.append(el('summary','查看当前资金'));facts(costs,[['现金余额',finance.cashBalance==null?null:money(finance.cashBalance)],['已预留',finance.reservedObligations==null?null:money(finance.reservedObligations)]]);if(finance.cashBalance!=null||finance.reservedObligations!=null)card.append(costs);
   const row = el('div', null, 'agent-approval-actions');
   const confirm = button(actionLabels[snap.action] || '确认执行', async () => { confirm.disabled = true; try { await approve(a.id, 'confirm'); } finally { confirm.disabled = state.needsSync; } }, 'primary');
   const reject = button('拒绝并调整', () => approve(a.id, 'reject')); reject.disabled = pendingApprovals.has(state.run.id + ':' + a.id); confirm.disabled = reject.disabled || exchangeNamesMissing; row.append(confirm, reject); card.append(row); return card;
@@ -254,10 +300,11 @@
   const card = el('section', null, 'agent-card agent-scouting'), kind = report.reportType, meta = report.meta || {};
   const title = {squad_analysis:'阵容资料分析', candidates:'候选球员', comparison:'球员对比'}[kind];
   card.append(el('h3', (current ? '' : '上次') + title));
-  if (!current) card.append(el('p', '你已补充或修改需求，这份报告尚未更新，不能沿用旧筛选结论。', 'agent-hint'));
-  card.append(el('p', report.scope, 'agent-hint'));
-  card.append(el('p', report.verifiedExplanation && ['SCOUTING_FACTS_V1','SCOUTING_FACTS_V2'].includes(report.verifiedExplanation.version) ? '推荐理由、数字和比较结论均根据本轮项目数据生成。' : '历史版本报告，请重新查询以生成按项目数据核验的解释。', 'agent-hint'));
-  if (report.generatedAt) card.append(el('p', '读取于 ' + new Date(report.generatedAt).toLocaleString() + '；状态为当时快照，提交交易前会重新核验。', 'agent-hint'));
+  if (!current) card.append(el('p', '旧条件下的结果，仅供回看。', 'agent-hint'));
+  const sourceInfo=el('details',null,'agent-data-info');sourceInfo.append(el('summary','数据说明'));
+  sourceInfo.append(el('p',report.scope,'agent-hint'));
+  sourceInfo.append(el('p', report.verifiedExplanation && ['SCOUTING_FACTS_V1','SCOUTING_FACTS_V2'].includes(report.verifiedExplanation.version) ? '依据项目数据生成。' : '历史版本数据，可重新查询。', 'agent-hint'));
+  if(report.generatedAt)sourceInfo.append(el('p','更新于 '+new Date(report.generatedAt).toLocaleString(),'agent-hint'));
   const shown = report.players.length, numeric = value => value === null || value === undefined || String(value).trim() === '' ? '未知' : String(value);
   const metricDefs=Array.isArray(report.metricDefinitions)?report.metricDefinitions:[], metricLabels=Object.fromEntries(metricDefs.map(d=>[d.code,d.label])), extraMetrics=metricDefs.filter(d=>d.focused&&!['overallrating','potential'].includes(d.code));
   if (kind === 'squad_analysis') {
@@ -283,34 +330,63 @@
   }
   const missing = report.missingCounts || {}, missingLabels = {position:'位置', age:'年龄', annualSalary:'年薪', overallrating:'总评', potential:'潜力'};
   const gaps = Object.entries(missingLabels).filter(([k]) => missing[k] > 0).map(([k, label]) => `${label} ${missing[k]} 人未知`);
-  if (gaps.length) card.append(el('p', '本次读取的资料缺口：' + gaps.join('；'), 'agent-hint'));
-  const metricGaps=extraMetrics.filter(d=>(report.metricMissingCounts||{})[d.code]>0).map(d=>`${d.label} ${report.metricMissingCounts[d.code]} 人未知`);if(metricGaps.length)card.append(el('p','关注指标的资料缺口：'+metricGaps.join('；'),'agent-hint'));
+  if (gaps.length) sourceInfo.append(el('p', '缺少资料：' + gaps.join('；'), 'agent-hint'));
+  const metricGaps=extraMetrics.filter(d=>(report.metricMissingCounts||{})[d.code]>0).map(d=>`${d.label} ${report.metricMissingCounts[d.code]} 人未知`);if(metricGaps.length)sourceInfo.append(el('p','关注指标的资料缺口：'+metricGaps.join('；'),'agent-hint'));
+  if(kind==='comparison'&&report.players.length){const wrap=el('div',null,'agent-comparison'),table=el('table');const head=el('tr');head.append(el('th','指标'));report.players.forEach(p=>head.append(el('th',p.name)));table.append(head);const rows=[['FC 总评',p=>numeric((p.gameAttributes||{}).overallrating)],['FC 潜力',p=>numeric((p.gameAttributes||{}).potential)],['模拟估值',p=>money(p.simulatedValuation)],...extraMetrics.map(d=>[d.label,p=>numeric((p.gameAttributes||{})[d.code])])];for(const [label,value] of rows){const row=el('tr');row.append(el('th',label));report.players.forEach(p=>row.append(el('td',value(p))));table.append(row);}wrap.append(table);card.append(wrap);}
   const list = el(kind === 'squad_analysis' ? 'details' : 'div', null, 'agent-candidate-list');
   if (kind === 'squad_analysis') list.append(el('summary', `查看 ${shown} 名球员的项目数据`));
   report.players.forEach((p, index) => {
    const row = el('article', null, 'agent-candidate');row.append(el('h4', `${index + 1}. ${p.name}`), el('p', p.clubName || (p.availability === 'FREE_AGENT' ? '模拟自由球员' : '所属球队未知'), 'agent-hint'));
    const attrs = p.gameAttributes || {}, status = {AVAILABLE:'读取时可谈判', FREE_AGENT:'已确认模拟自由球员', NEGOTIATION_LOCKED:'已被报价占用', LOANED_OUT:'租借中', PENDING_REVIEW:'归属待核对'};
-   facts(row, [['位置', p.position || '未知'], ['FC 总评 / 潜力', `${numeric(attrs.overallrating)} / ${numeric(attrs.potential)}`], ['模拟估值', money(p.simulatedValuation)], ['项目年薪', p.annualSalary == null ? '未知，需协商' : money(p.annualSalary)], ['年龄（模拟设定）', numeric(p.age)], ['状态', status[p.availability] || '未知']]);
-   if(extraMetrics.length){const metrics=el(extraMetrics.length>8?'details':'div');if(extraMetrics.length>8)metrics.append(el('summary',`查看 ${extraMetrics.length} 项关注能力`));else metrics.append(el('p','本轮关注能力','agent-hint'));facts(metrics,extraMetrics.map(d=>[d.label,numeric(attrs[d.code])]));row.append(metrics);}
-   row.append(el('p', '潜力减总评：' + numeric(p.ratingGap) + '（算术差，不是成长预测）', 'agent-hint'));
+   if(kind!=='comparison')facts(row, [['FC 总评 / 潜力', `${numeric(attrs.overallrating)} / ${numeric(attrs.potential)}`], ['模拟估值', money(p.simulatedValuation)]]);
+   if(extraMetrics.length&&kind!=='comparison'){const metrics=el(extraMetrics.length>5?'details':'div');if(extraMetrics.length>5)metrics.append(el('summary',`查看 ${extraMetrics.length} 项关注能力`));facts(metrics,extraMetrics.map(d=>[d.label,numeric(attrs[d.code])]));row.append(metrics);}
+   const playerInfo=el('details');playerInfo.append(el('summary','球员资料'));facts(playerInfo,[['位置',p.position||'未知'],['项目年薪',p.annualSalary==null?'未知，需协商':money(p.annualSalary)],['年龄（模拟设定）',numeric(p.age)],['状态',status[p.availability]||'未知']]);
+   playerInfo.append(el('p', '潜力减总评：' + numeric(p.ratingGap) + '（算术差，不是成长预测）', 'agent-hint'));
    const source = {SIMULATED_FROM_GAME_RATING:'根据游戏能力规则计算', SIMULATED_DEFAULT:'默认模拟规则估值', SIMULATED_USER:'用户模拟设定'};
-   row.append(el('p', source[p.valuationSource] || '项目模拟估值', 'agent-hint'));
+   playerInfo.append(el('p', source[p.valuationSource] || '项目模拟估值', 'agent-hint'));row.append(playerInfo);
    const owned=p.owningClub===report.clubId&&p.playingClub===report.clubId,external=p.owningClub!==report.clubId&&p.playingClub!==report.clubId;
-   if(current&&run&&run.id&&['AVAILABLE','FREE_AGENT'].includes(p.availability)&&(owned||external)){const choose=button(owned?'选定转出球员':'选定并谈判',()=>chooseCandidate(run,report,p));choose.disabled=state.busy||state.needsSync||!!state.switchToken||!!state.localCommands;row.append(choose);}
+   if(current&&run&&run.id&&['AVAILABLE','FREE_AGENT'].includes(p.availability)&&(owned||external)){const actions=el('div',null,'agent-candidate-actions');for(const operation of owned?['SELL','LOAN_OUT']:['BUY','LOAN_IN','SWAP']){const choose=button(operationLabels[operation],()=>chooseCandidate(run,report,p,operation));choose.disabled=state.busy||state.needsSync||!!state.switchToken||!!state.localCommands;actions.append(choose);}row.append(actions);}
    list.append(row);
-  });card.append(list, el('p', report.note, 'agent-hint'));if(report.metricNote)card.append(el('p',report.metricNote,'agent-hint'));return card;
+  });sourceInfo.append(el('p',report.note,'agent-hint'));if(report.metricNote)sourceInfo.append(el('p',report.metricNote,'agent-hint'));card.append(list,sourceInfo);return card;
  }
- function messageBubble(m, latest, currentReportId) {
+ function scoutingBrief(report) {
+  if(!report||!report.verifiedExplanation||!['SCOUTING_FACTS_V1','SCOUTING_FACTS_V2'].includes(report.verifiedExplanation.version))return null;
+  const players=report.players||[],kind=report.reportType;
+  if(kind==='squad_analysis'){const s=report.summary||{},f=report.finance||{};return `球队共有 ${s.totalPlayers} 人${s.complete?'':'，本次只读取其中 '+s.observedPlayers+' 人'}，已知总评均值 ${s.meanKnownOverall==null?'未知':s.meanKnownOverall}。\n可用预算 ${money(f.availableBudget)}。${Object.keys(s.knownPositions||{}).length?'':'\n缺少位置资料，暂时无法判断哪个位置需要补强。'}`;}
+  if(kind==='candidates')return players.length?`找到 ${report.meta&&report.meta.total!=null?report.meta.total:players.length} 名符合条件的球员，本次展示 ${players.length} 名。可以继续比较，或选择交易方向。`:'没有找到符合当前条件的球员。可以调整筛选条件后再找。';
+  if(kind!=='comparison')return null;
+  const labels=Object.fromEntries((report.metricDefinitions||[]).map(d=>[d.code,d.label]));labels.overallrating='总评';labels.potential='潜力';labels.simulatedValuation='模拟估值';labels.annualSalary='项目年薪';
+  const claims=(report.verifiedExplanation.claims||[]).filter(c=>c.kind==='comparison'),lines=[];
+  for(const c of claims.filter(c=>!['simulatedValuation','annualSalary'].includes(c.field)).slice(0,4)){
+   const left=players.find(p=>p.id===c.leftPlayerId),right=players.find(p=>p.id===c.rightPlayerId),label=labels[c.field];if(!left||!right||!label)continue;
+   if(c.relation==='EQ')lines.push(`${left.name} 与 ${right.name}的${label}相同（${c.leftValue}）。`);
+   else if(['GT','LT'].includes(c.relation))lines.push(`${c.relation==='GT'?left.name:right.name} 的${label}高 ${c.difference}（${left.name} ${c.leftValue} / ${right.name} ${c.rightValue}）。`);
+  }
+  const costs=claims.find(c=>c.field==='simulatedValuation');if(costs){const left=players.find(p=>p.id===costs.leftPlayerId),right=players.find(p=>p.id===costs.rightPlayerId);if(left&&right)lines.push(`模拟估值：${left.name} ${money(costs.leftValue)}，${right.name} ${money(costs.rightValue)}。`);}
+  if(!lines.length)return '已整理所选球员的已知数据。缺失的指标标为未知，不能据此比较高低。';
+  return lines.join('\n');
+ }
+ function reportForMessage(run,message){
+  if(!message.scoutingBasis||!message.scoutingBasis.reportId)return null;
+  for(let i=run.steps.length-1;i>=0;i--){const s=run.steps[i];if(s.status!=='SUCCEEDED'||!['trade_read','verified_scouting_read'].includes(s.toolName))continue;try{const r=JSON.parse(s.resultJson);if(r.saveId===run.lineupId&&r.reportId===message.scoutingBasis.reportId&&Number(r.latestUserSequence)===Number(message.scoutingBasis.latestUserSequence))return r;}catch(_){} }return null;
+ }
+ function messageBubble(m, latest, currentReportId, report) {
+  if(m.role==='tool'||m.role==='assistant'&&m.toolName)return null;
   const text=conversationText(m);if(!text)return null;
   const stale=m.tradeFactsHistorical || m.tradeFactsBasis && Number(m.tradeFactsBasis.latestUserSequence)!==latest || m.scoutingHistorical || m.scoutingBasis && (Number(m.scoutingBasis.latestUserSequence)!==latest || currentReportId!==undefined && m.scoutingBasis.reportId!==currentReportId);
   if(stale && m.toolName)return null;
-  const bubble=el('div',null,'agent-message '+m.role);bubble.append(el('small',m.role==='user'?'你':m.scoutingBasis||m.tradeFactsBasis?'交易 Agent · 项目数据核验':'交易 Agent'),document.createTextNode(text));
+  const brief=!stale&&m.scoutingBasis&&report&&report.reportId===m.scoutingBasis.reportId&&Number(report.latestUserSequence)===latest?scoutingBrief(report):null;
+  const bubble=el('div',null,'agent-message '+m.role);bubble.append(el('small',m.role==='user'?'你':'交易 Agent'),document.createTextNode(brief||text));
+  if(brief){const explanation=el('details',null,'agent-full-explanation');explanation.append(el('summary','查看完整分析'),el('p',text));bubble.append(explanation);}
   if(!stale)return bubble;
-  const previous=el('details',null,'agent-scouting-history');previous.append(el('summary','历史说明（条件或交易状态已更新，不能作为当前结论）'),bubble);return previous;
+  const previous=el('details',null,'agent-scouting-history');previous.append(el('summary','查看之前的回复（条件或交易状态已更新）'),bubble);return previous;
  }
  async function approve(id, action) {
   if (state.needsSync || state.switchToken || !scopedRun()) throw new Error('请先完成存档切换或恢复连接。');
-  const runId = state.run.id, selected = state.selected, key = runId + ':' + id; if (pendingApprovals.has(key)) return; pendingApprovals.add(key); invalidateView(); const generation = state.generation; render();
+  const runId = state.run.id, selected = state.selected, key = runId + ':' + id; if (pendingApprovals.has(key)) return;
+  if(state.localCommands||state.pendingMessage||state.pendingCreate)throw new Error('正在核对新消息或操作，请等待最新方案。');
+  if(input.value.trim())throw new Error('输入框里还有未发送的条件，请先发送或清空，再确认方案。');
+  pendingApprovals.add(key); invalidateView(); const generation = state.generation; render();
   try { const result = await api('/runs/' + runId + '/approvals/' + id + '/' + action, 'POST', {}); if (!inView(generation, selected, runId)) return; state.run = result; render(); window.dispatchEvent(new CustomEvent('fc:agent-trade-updated', { detail: { lineupId: selected } })); }
   finally { pendingApprovals.delete(key); if (selected === state.selected && state.run && state.run.id === runId) render(); }
  }
@@ -320,12 +396,11 @@
   renderStatus(); const scroll = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 100; messages.replaceChildren();
   if (!state.run || !state.run.messages.length) { const empty = el('div', null, 'agent-empty'); empty.append(el('h3', '告诉我你想怎么补强球队'), el('p', '我会结合当前存档、球队和预算查找选择。有不明确的条件会问你，谈妥后再请你确认。'), el('p', '例如：“我想租一名中场，预算不高，先帮我看看。”')); messages.append(empty); }
   if (state.run) {
-   const latest=Math.max(0,...state.run.messages.filter(m=>m.role==='user').map(m=>Number(m.sequence)||0));for (const m of state.run.messages) { const bubble=messageBubble(m,latest,state.run.scoutingCurrentReportId);if(bubble)messages.append(bubble); }
-   if (state.run.recruitment) messages.append(recruitmentCard(state.run));
-   if (state.run.requirements) messages.append(requirementCard(state.run));
+   const latest=Math.max(0,...state.run.messages.filter(m=>m.role==='user').map(m=>Number(m.sequence)||0));for (const m of state.run.messages) { const bubble=messageBubble(m,latest,state.run.scoutingCurrentReportId,reportForMessage(state.run,m));if(bubble)messages.append(bubble); }
+   const requirements=state.run.requirements;
+   if(state.run.status==='WAITING_INPUT'&&state.run.recruitment&&requirements&&Number(requirements.latestUserSequence)===latest&&(requirements.unresolved||[]).includes('operation')){const choices=el('div',null,'agent-quick-replies');for(const op of state.run.recruitment.direction==='OUTGOING'?['SELL','LOAN_OUT']:['BUY','LOAN_IN','SWAP']){const run=state.run,choice=button(operationLabels[op],()=>answerDirection(run,op));choice.disabled=state.busy||state.needsSync||!!state.switchToken||!!state.localCommands;choices.append(choice);}messages.append(choices);}
    for (const card of scoutingCards(state.run)) messages.append(card);
-   if (!state.needsSync && state.run.approval && state.run.approval.status === 'PENDING') messages.append(approvalCard(state.run.approval));
-   if (state.run.steps.length) { const log = el('details'); log.append(el('summary', `操作记录（${state.run.steps.length}）`)); for (const s of state.run.steps) { const entry = el('div', `${toolLabels[s.toolName] || s.toolName} · ${s.status === 'SUCCEEDED' ? '完成' : '失败'}`, 'agent-step ' + (s.status === 'FAILED' ? 'failed' : '')); entry.append(details('查看依据与结果', { arguments: JSON.parse(s.argumentsJson), result: JSON.parse(s.resultJson) })); log.append(entry); } messages.append(log); }
+   if (!state.needsSync && !state.pendingMessage && !state.localCommands && state.run.approval && state.run.approval.status === 'PENDING') messages.append(approvalCard(state.run.approval));
    if (state.run.evidence.length) { const sources = el('details', null, 'agent-evidence'); sources.append(el('summary', `外部参考来源（${state.run.evidence.length}，待核实）`)); for (const e of state.run.evidence) { const item = el('p'); try { const u = new URL(e.url); if (['http:', 'https:'].includes(u.protocol)) { const a = el('a', e.title || e.url); a.href = u.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; item.append(a); } } catch (_) {} item.append(el('small', ` · ${e.publishedAt || '发布日期未知'} · 读取于 ${new Date(e.retrievedAt).toLocaleString()}`)); sources.append(item); } messages.append(sources); }
   }
   if (scroll) messages.scrollTop = messages.scrollHeight;
@@ -363,9 +438,9 @@
   if(action.operation==='BUYOUT')form.append(el('p',`沿用已约定合同：完整年薪 ${money(action.retainedAnnualSalary)}，${action.retainedContractYears} 年。`));if(action.operation==='EXERCISE_CLAUSE')form.append(el('p','此入口仅申请权利，不付款、不改变归属；后续交易另行谈判和确认。'));const submit=el('button','以该预算准备确认','primary');submit.type='submit';submit.disabled=followup.preparing||state.needsSync;form.append(label,submit);form.addEventListener('submit',event=>{event.preventDefault();attempt(()=>prepareTask(false,action,budget.value.trim()));});detail.append(form);
  }
  function renderTasks(){
-  const visible=followup.view&&settingsPane.hidden;taskPane.hidden=!visible;historyRow.hidden=followup.view;messages.hidden=composer.hidden=visible||!settingsPane.hidden;chatTab.disabled=taskTab.disabled=!!followup.pending;
+  const visible=followup.view&&settingsPane.hidden;workspace.hidden=!settingsPane.hidden;taskPane.hidden=!visible;historyRow.hidden=followup.view;messages.hidden=composer.hidden=visible||!settingsPane.hidden;chatTab.disabled=taskTab.disabled=!!followup.pending;chatTab.setAttribute('aria-pressed',String(!followup.view));taskTab.setAttribute('aria-pressed',String(followup.view));
   saveSelect.disabled=historySelect.disabled=!!followup.pending||!!state.localCommands||!!state.switchToken;if(!visible)return;taskPane.replaceChildren();
-  taskPane.append(el('p','查看与筛选直接读取当前存档。准备确认只生成确认卡；最终确认后才执行。','agent-hint'));
+  taskPane.append(el('p','管理分期、租借和附加条款。付款与归还均需你确认。','agent-hint'));
   if(followup.pending){taskPane.append(el('p','事项请求正在核对，原目标和预算已保留。'),button('恢复事项请求',()=>prepareTask(true)));return;}
   const filters=el('div',null,'agent-task-filters');
   const select=(label,key,options)=>{const wrap=el('label',label),control=el('select');control.setAttribute('aria-label',label);for(const [value,name] of options)control.add(new Option(name,value));control.value=followup.filters[key];control.disabled=followup.loading||!state.selected;control.addEventListener('change',()=>attempt(async()=>{followup.filters[key]=control.value;followup.page=1;await loadTasks();}));wrap.append(control);filters.append(wrap);};
@@ -391,7 +466,7 @@
   if(passwordRequired()){showPasswordRequirement();return;}
   const guard = () => { if (epoch !== state.identityEpoch || settingsPane.hidden || !app.getSession().user) { const error = new Error('登录状态已变化，请重新打开模型设置。'); error.stale = true; throw error; } };
   state.settings = await api('/settings'); const s = state.settings;
-  settingsPane.replaceChildren(); settingsPane.hidden = false; taskPane.hidden=true; scope.hidden = messages.hidden = composer.hidden = true;
+  settingsPane.replaceChildren(); settingsPane.hidden = false; workspace.hidden=taskPane.hidden=true; scope.hidden = messages.hidden = composer.hidden = true;
   settingsPane.append(el('h3', '连接你的模型'), el('p', '模型将收到你在此对话中的内容及完成任务所需的存档数据。API Key 加密保存在服务器，不会显示或保存在浏览器中。', 'agent-hint'));
   const provider = el('select'), model = el('input'), key = el('input'), base = el('input'), web = el('input'); key.type = 'password'; key.autocomplete = 'new-password'; key.placeholder = s.configured ? '已保存；留空保留原 Key' : '填写 API Key'; model.required = true; model.maxLength = 160; key.maxLength = 4096; base.type = 'url'; web.type = 'checkbox'; web.checked = s.webEnabled;
   for (const p of s.providers) provider.add(new Option(p.name, p.id)); provider.value = s.provider; model.value = s.modelName; base.value = s.baseUrl;
@@ -411,7 +486,7 @@
    invalidateView(); state.identityEpoch++; state.sessionRevision = revision; state.run = null; state.settings = null; state.saves = []; state.selected = ''; state.needsSync = false;
    state.pendingCreate = state.pendingMessage = null; clearTasks();followup.view=false; state.switchToken = null; state.peerDirty = false; state.localCommands = 0; peerReading = false; pendingApprovals.clear(); state.userId = user && user.id;
    input.value = ''; settingsPane.querySelectorAll('input').forEach(n => { n.value = ''; }); settingsPane.onsubmit = null; settingsPane.replaceChildren(); settingsPane.hidden = true;
-   scope.hidden = messages.hidden = composer.hidden = false; saveSelect.replaceChildren(new Option('选择存档', '')); historySelect.replaceChildren(new Option('暂无对话', ''));
+   workspace.hidden=scope.hidden = messages.hidden = composer.hidden = false; tradePanel.replaceChildren();saveSelect.replaceChildren(new Option('选择存档', '')); historySelect.replaceChildren(new Option('暂无对话', ''));
    messages.replaceChildren(); errorBox.hidden = true; renderStatus(); if (!root.hidden) attempt(open);
   }
  });

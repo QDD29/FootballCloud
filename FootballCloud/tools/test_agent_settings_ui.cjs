@@ -17,7 +17,7 @@ class Element {
  const nodes = [], buttons = [], requests = [], state = {}, settingsPane = new Element('form');
  const saved = { configured: true, provider: 'DEEPSEEK', modelName: 'saved-model', baseUrl: 'https://api.deepseek.com', version: 3, maxSteps: 24, webEnabled: true,
   providers: [{ id: 'DEEPSEEK', name: 'DeepSeek', baseUrl: 'https://api.deepseek.com', suggestedModel: 'deepseek-flash', webSearch: true }, { id: 'COMPATIBLE', name: '自定义', baseUrl: '', customUrl: true }] };
- const sandbox = { state, settingsPane, taskPane: new Element(), scope: new Element(), messages: new Element(), composer: new Element(), render() {},
+ const sandbox = { state, settingsPane, workspace: new Element(), taskPane: new Element(), scope: new Element(), messages: new Element(), composer: new Element(), render() {},
   app: { getSession: () => ({ user: { id: 'user' } }) },
   Option: function(label, value) { this.label = label; this.value = value; },
   el: (tag, text) => { const node = new Element(tag, text); nodes.push(node); return node; },

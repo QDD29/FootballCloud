@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-26",
+  "baseline": "6e51b792ae7fb495f9c41c7240aca664dfd5220a",
+  "environment": {
+    "portal": 8098,
+    "mysql": 13307,
+    "productionBusinessWrites": false
+  },
+  "changes": [
+    "chat with persistent trade panel",
+    "concise verified scouting facts and comparison table",
+    "explicit transaction direction buttons",
+    "history and technical notes folded",
+    "IME-safe Enter submission",
+    "draft and in-flight-message confirmation fencing"
+  ],
+  "verification": {
+    "nodeSuites": 27,
+    "javascriptSyntaxFiles": 18,
+    "javaPortalTests": 4,
+    "fullJavaSuiteRerun": false,
+    "browserModel": "DeepSeek deepseek-flash",
+    "browserCases": [
+      "current comparison data",
+      "explicit sell direction",
+      "no redundant direction clarification",
+      "automatic negotiation to final confirmation",
+      "minimum receipt revisions 1000000 -> 2000000 -> 2500000",
+      "draft blocks old confirmation",
+      "old card disappears while message awaits acknowledgement",
+      "server restart retains latest terms",
+      "explicit final simulated sale",
+      "fresh comparison after changed ownership"
+    ]
+  },
+  "sale": {
+    "player": "Aaron Hickey",
+    "recipient": "Arsenal",
+    "feeGBP": "8480000",
+    "before": {
+      "cashBalance": "452298054.32",
+      "reservedObligations": "0.00",
+      "transferCount": 14,
+      "rosterCount": 17,
+      "ledgerCount": 25
+    },
+    "after": {
+      "cashBalance": "460778054.32",
+      "reservedObligations": "0.00",
+      "transferCount": 15,
+      "rosterCount": 16,
+      "ledgerCount": 26
+    }
+  },
+  "deployment": {
+    "earSha256": "dc421d1b829ef8a3be9a8a7bffd9da7a6fa29dd85b910eb6dd0425f52450c845",
+    "warSha256": "ecf8a3c806177d2da5d2f8f8af6e3d74c2ae6679c1a75baddac4f8de19421524",
+    "health": "UP"
+  },
+  "limits": [
+    "narrow viewport not browser-verified",
+    "only sale rerun end-to-end in this UX change",
+    "development 8088 not redeployed"
+  ],
+  "evidence": [
+    "confirmation.png",
+    "comparison.png"
+  ]
+}
