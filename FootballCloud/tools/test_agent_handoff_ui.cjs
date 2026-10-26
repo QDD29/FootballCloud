@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const {fixture,data,deferred}=require('./test_agent_recovery_ui.cjs');
 const report={reportId:'report',reportType:'candidates',saveId:'save',clubId:'mine',latestUserSequence:1,players:[{id:'a',name:'<unsafe>',availability:'AVAILABLE',owningClub:'other',playingClub:'other',gameAttributes:{}}],meta:{total:1,page:1},missingCounts:{}};
-const run=()=>({...data('WAITING_INPUT'),scoutingCurrentReportId:'report',steps:[{toolName:'trade_read',status:'SUCCEEDED',argumentsJson:'{}',resultJson:JSON.stringify(report)}],requirements:null});
+const run=()=>({...data('WAITING_INPUT'),messages:[{role:'user',text:'查看候选',sequence:1},{role:'assistant',text:'已查询候选',sequence:2,scoutingBasis:{reportId:'report',latestUserSequence:1}}],scoutingCurrentReportId:'report',steps:[{toolName:'trade_read',status:'SUCCEEDED',argumentsJson:'{}',resultJson:JSON.stringify(report)}],requirements:null});
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 (async()=>{
  {const f=fixture();f.t.state.run=run();f.t.render();assert.ok(f.buttons.some(b=>b.textContent==='买入'&&!b.disabled));let posted;f.setRoute(async c=>{posted=c.body;return {...run(),recruitment:{playerId:'a',playerName:'<unsafe>',phase:'NEEDS_TERMS',unresolved:[]}};});await f.t.chooseCandidate(f.t.state.run,report,report.players[0]);assert.deepEqual(posted.candidateSelection,{reportId:'report',playerId:'a'});assert.equal(f.calls.filter(c=>c.method==='POST').length,1);assert.ok(!f.calls.some(c=>c.path.endsWith('/confirm')));assert.equal(f.t.state.run.recruitment.playerId,'a');}

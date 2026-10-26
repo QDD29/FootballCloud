@@ -20,7 +20,7 @@ const unknown = {...report,reportType:'squad_analysis',summary:{totalPlayers:3,o
 run.steps.push({toolName:'trade_read',status:'SUCCEEDED',resultJson:'broken-json'});assert.equal(context.scoutingCards(run).length,1);
 run.steps.push(step({...report,reportType:'comparison',latestUserSequence:1}));cards=context.scoutingCards(run);assert.equal(cards[0].tag,'details');assert.equal(cards[1].tag,'section');assert.match(text(cards[1]),/展示 0 人/);
 let bubble=context.messageBubble({role:'assistant',text:'本轮总评60',scoutingBasis:{latestUserSequence:10}},10);assert.equal(bubble.tag,'div');assert.match(text(bubble),/交易 Agent/);
-bubble=context.messageBubble({role:'assistant',text:'旧总评99',scoutingBasis:{latestUserSequence:1}},10);assert.equal(bubble.tag,'details');assert.match(text(bubble),/条件或交易状态已更新/);
+bubble=context.messageBubble({role:'assistant',text:'旧总评99',scoutingBasis:{latestUserSequence:1}},10);assert.equal(bubble.tag,'details');assert.match(text(bubble),/查看之前的分析/);
 assert.equal(context.messageBubble({role:'assistant',text:'旧操作',toolName:'trade_read',scoutingHistorical:true},10),null);
 assert.equal(context.messageBubble({role:'assistant',text:'历史未核验解释',scoutingHistorical:true},10).tag,'details');
 run.steps.push({...step({...report,latestUserSequence:10,verifiedExplanation:{version:'SCOUTING_FACTS_V1'},players:[]}),toolName:'verified_scouting_read'});cards=context.scoutingCards(run);assert.match(text(cards[1]),/依据项目数据生成/);
@@ -28,11 +28,11 @@ run.scoutingCurrentReportId=null;cards=context.scoutingCards(run);assert.equal(c
 assert.equal(context.messageBubble({role:'assistant',text:'本轮旧解释',scoutingBasis:{latestUserSequence:10,reportId:'old'}},10,null).tag,'details');
 const detailed={...report,verifiedExplanation:{version:'SCOUTING_FACTS_V2'},metricDefinitions:[{code:'acceleration',label:'加速',focused:true},{code:'gkreflexes',label:'门将反应',focused:true}],metricMissingCounts:{acceleration:0,gkreflexes:1},meta:{total:2,page:1,sortBy:'acceleration',sortDirection:'desc'},criteria:{ranges:'[{"code":"acceleration","min":0,"max":90}]'},players:[{...report.players[0],gameAttributes:{overallrating:60,potential:70,acceleration:0,gkreflexes:null}}]};view=text(context.scoutingCard(detailed,true));assert.match(view,/加速，从高到低/);assert.match(view,/加速:0/);assert.match(view,/门将反应:未知/);assert.match(view,/至少 0，至多 90/);assert.doesNotMatch(view,/"code"/);assert.match(view,/依据项目数据生成/);
 bubble=context.messageBubble({role:'assistant',text:'支出655650',tradeFactsBasis:{latestUserSequence:10,version:'TRADE_FACTS_V1'}},10);assert.equal(bubble.tag,'div');assert.match(text(bubble),/交易 Agent/);
-bubble=context.messageBubble({role:'assistant',text:'旧预算999',tradeFactsBasis:{latestUserSequence:1}},10);assert.equal(bubble.tag,'details');assert.match(text(bubble),/条件或交易状态已更新/);
+bubble=context.messageBubble({role:'assistant',text:'旧预算999',tradeFactsBasis:{latestUserSequence:1}},10);assert.equal(bubble.tag,'details');assert.match(text(bubble),/查看之前的分析/);
 bubble=context.messageBubble({role:'assistant',text:'<img onerror=alert(1)>',tradeFactsBasis:{latestUserSequence:10}},10);assert.ok(!tags(bubble).includes('img'));
 console.log('PASS: scoped scouting and trade facts, latest criteria, paging, unknown versus zero, no implicit trading, and literal unsafe names');
 
-bubble=context.messageBubble({role:'assistant',text:'已变更的同轮现金',tradeFactsBasis:{latestUserSequence:10},tradeFactsHistorical:true},10);assert.equal(bubble.tag,'details');assert.match(text(bubble),/交易状态已更新/);
+bubble=context.messageBubble({role:'assistant',text:'已变更的同轮现金',tradeFactsBasis:{latestUserSequence:10},tradeFactsHistorical:true},10);assert.equal(bubble.tag,'details');assert.match(text(bubble),/查看之前的分析/);
 
 const concise={...detailed,reportId:'concise',latestUserSequence:10,reportType:'comparison',players:[{id:'a',name:'A'},{id:'b',name:'B'}],verifiedExplanation:{version:'SCOUTING_FACTS_V2',claims:[{kind:'comparison',field:'acceleration',leftPlayerId:'a',rightPlayerId:'b',leftValue:0,rightValue:79,difference:79,relation:'LT'},{kind:'comparison',field:'simulatedValuation',leftPlayerId:'a',rightPlayerId:'b',leftValue:100,rightValue:200,difference:100,relation:'LT'}]}};
 assert.match(context.scoutingBrief(concise),/B 的加速高 79（A 0 \/ B 79）/);assert.match(context.scoutingBrief(concise),/A £100，B £200/);
@@ -46,3 +46,12 @@ view=text(context.scoutingCard(squad,true));assert.match(view,/主位置:CB/);as
 bubble=context.messageBubble({role:'assistant',text:'旧结论',scoutingBasis:{latestUserSequence:1,reportId:'squad-new'}},10,'squad-new',squad);assert.equal(bubble.tag,'details');assert.doesNotMatch(text(bubble),/新数据|加速 80/);
 const passing={...squad,reportId:'passing-new',squadAssessment:{...squad.squadAssessment,recommendations:[{kind:'PASSING',text:'最新短传 A 50 / B 60'}]}};assert.match(context.scoutingBrief(passing),/最新短传/);assert.doesNotMatch(context.scoutingBrief(passing),/加速 80/);
 console.log('PASS: squad positions, numeric evidence, concise advice and stale multi-turn isolation');
+
+assert.equal(context.messageBubble({role:'assistant',internal:true,text:'internal recovery instructions'},10),null);
+assert.equal(context.messageBubble({role:'assistant',text:'需求已更新，正在按本轮条件重新查询；旧报告不作为当前推荐或比较依据。'},10),null);
+bubble=context.messageBubble({role:'assistant',text:'是，这两人都在你的球队。',questionBasis:{latestUserSequence:1}},10);assert.equal(bubble.tag,'div');assert.match(text(bubble),/都在你的球队/);assert.ok(!tags(bubble).includes('details'));
+console.log('PASS: internal correction and legacy progress hidden; short factual replies remain readable without a report');
+const questionRun={lineupId:'save-A',messages:[{role:'user',sequence:10,text:'这两人在我的球队吗'},{role:'assistant',sequence:14,text:'是，都在。',questionBasis:{latestUserSequence:10}}],steps:[step({...report,reportId:'internal-only',latestUserSequence:10})]};
+assert.equal(context.scoutingCards(questionRun).length,0,'Intermediate roster reads must not turn a short question into a report');
+questionRun.messages.push({role:'assistant',scoutingBasis:{reportId:'internal-only',latestUserSequence:10}});
+assert.equal(context.scoutingCards(questionRun).length,1,'An explicitly published analysis still has its report and selection controls');

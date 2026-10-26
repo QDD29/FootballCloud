@@ -1,0 +1,26 @@
+{
+  "sameOffer": true,
+  "newConfirmationAfterQuestion": true,
+  "oldConfirmationInvalidated": true,
+  "businessTermsPreserved": [
+    "operation",
+    "maxCashCommitment",
+    "maxAnnualSalary",
+    "minIncome",
+    "contractYears",
+    "maxContractYears",
+    "signingFee",
+    "agentFee",
+    "squadRole",
+    "allowSelection",
+    "allowInstallments",
+    "allowClauses",
+    "allowedPlayerIds",
+    "allowedOutgoingPlayerIds",
+    "protectedPlayerIds",
+    "counterpartyClubId",
+    "unresolved"
+  ],
+  "noPrepareTradeOnResume": true,
+  "finalSettlementNotInvoked": true
+}

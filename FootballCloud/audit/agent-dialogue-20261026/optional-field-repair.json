@@ -1,0 +1,7 @@
+{
+  "isolatedRun": "agent-d54cf868-5af7-4867-bd79-f967bf2263d7",
+  "recordsRepaired": 1,
+  "repair": "Omitted missing optional fields property in CLARIFY answer metadata; user-visible answer retained.",
+  "privateBackup": true,
+  "businessTablesChanged": false
+}

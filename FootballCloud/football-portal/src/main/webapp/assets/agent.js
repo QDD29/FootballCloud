@@ -13,7 +13,7 @@
  let peerReading = false, retryTimer = null;
  const labels = { WAITING_INPUT: '等待你的回复', READY: '准备继续', RUNNING: '正在处理', WAITING_CONFIRMATION: '等待最终确认', PAUSED: '已暂停', MANUAL: '已手动接管', ERROR: '模型请求已停止', COMPLETED: '已完成' };
  const actionLabels = { settle: '确认成交', return: '确认归还', buyout: '确认买断', pay_obligation: '确认支付分期', settle_clause: '确认结算条款', exercise_clause: '确认申请行使权利' };
- const toolLabels = { trade_read: '读取项目数据', trade_explain:'按项目数据解释交易', verified_scouting_read:'发布前复核选人数据', scouting_reply:'按项目数据解释或澄清', set_requirements: '整理需求与授权', prepare_trade: '推进报价与谈判', request_confirmation: '生成最终确认', restored_confirmation: '恢复时核对并更新确认', recovered_manual_completion: '核实手动完成记录', recovered_concurrent_completion: '核实其他会话完成记录', web_search: '检索外部资料', web_fetch: '核实来源原文', provider_request: '模型请求' };
+ const toolLabels = { answer_question: '回答项目问题', answer_gate: '核对回答依据', trade_read: '读取项目数据', trade_explain:'按项目数据解释交易', verified_scouting_read:'发布前复核选人数据', scouting_reply:'按项目数据解释或澄清', set_requirements: '整理需求与授权', prepare_trade: '推进报价与谈判', request_confirmation: '生成最终确认', restored_confirmation: '恢复时核对并更新确认', recovered_manual_completion: '核实手动完成记录', recovered_concurrent_completion: '核实其他会话完成记录', web_search: '检索外部资料', web_fetch: '核实来源原文', provider_request: '模型请求' };
  const root = el('aside', null, 'fc-agent'); root.hidden = true; root.setAttribute('aria-label', '交易 Agent');
  toolLabels.clarify_trade='核对并询问缺失或冲突条件'; toolLabels.clarification_gate='拦截无依据的重复澄清';
  const conditionLabels={operation:'交易方向',maxCashCommitment:'总现金支出上限',maxAnnualSalary:'完整年薪上限',minIncome:'最低收入',contractYears:'合同年限',signingFee:'签字费',agentFee:'经纪费',squadRole:'队内定位',allowInstallments:'是否分期',allowClauses:'是否附加条款',allowedOutgoingPlayerIds:'允许送出的球员',outgoingContracts:'送出球员的新合同',counterpartyClubId:'接收球队',loanEndAt:'租借截止时间',borrowerSalarySharePercent:'工资承担比例'};
@@ -198,7 +198,7 @@
   const followup={PAY_INSTALLMENT:'支付分期',PAY_CLAUSE:'结算条款',RETURN:'归还租借',EXERCISE_CLAUSE:'申请购买权',BUYOUT:'租借买断'}[r.operation];
   const summary=followup ? `任务：${followup}。执行对象、金额和条件请核对最终确认卡；${r.operation==='BUYOUT'?'保留已同意的合同。':r.operation==='RETURN'?'按存档恢复出借前合同或结束租借合同，既有付款义务保留。':'现有合同保持不变。'}` : r.summary;
   card.append(el('h3', '交易条件'));
-  if (!current) { card.append(el('p','条件已修改，等待重新核对。','agent-hint'));return card; }
+  if (!current) { card.append(el('p','已记录条件，等待重新核对。','agent-hint'));return card; }
   if(followup)card.append(el('p',summary,'agent-hint'));
   const named=unresolved.every(x=>Object.prototype.hasOwnProperty.call(conditionLabels,x)), rows=[];
   const allowed=field=>!unresolved.includes(field)&&named&&r[field]!==null&&r[field]!==undefined&&String(r[field]).trim()!=='';
@@ -286,14 +286,15 @@
  }
  function scoutingCards(run) {
   const latest = Math.max(0, ...run.messages.filter(m => m.role === 'user').map(m => Number(m.sequence) || 0)), reports = new Map();
+  const published=new Set(run.messages.filter(m=>m.scoutingBasis).map(m=>m.scoutingBasis.reportId));
   for (const step of run.steps || []) {
    if (!['trade_read','verified_scouting_read'].includes(step.toolName) || step.status !== 'SUCCEEDED') continue;
-   try { const report = JSON.parse(step.resultJson); if (report && report.saveId === run.lineupId && ['squad_analysis', 'candidates', 'comparison'].includes(report.reportType) && Array.isArray(report.players)) reports.set(report.reportType, report); } catch (_) {}
+   try { const report = JSON.parse(step.resultJson); if (report && (!report.reportId||published.has(report.reportId)) && report.saveId === run.lineupId && ['squad_analysis', 'candidates', 'comparison'].includes(report.reportType) && Array.isArray(report.players)) reports.set(report.reportType, report); } catch (_) {}
   }
   return Array.from(reports.values()).sort((a, b) => Number(a.latestUserSequence) - Number(b.latestUserSequence) || Number(a.generatedAt || 0) - Number(b.generatedAt || 0)).map(report => {
    const current = Number(report.latestUserSequence) === latest && (run.scoutingCurrentReportId === undefined || report.reportId === run.scoutingCurrentReportId), card = scoutingCard(report, current, run);
    if (current) return card;
-   const history = el('details', null, 'agent-scouting-history'); history.append(el('summary', '历史报告（需求已更新）：' + {squad_analysis:'阵容资料分析',candidates:'候选球员',comparison:'球员对比'}[report.reportType]), card); return history;
+   const history = el('details', null, 'agent-scouting-history'); history.append(el('summary', '历史报告：' + {squad_analysis:'阵容资料分析',candidates:'候选球员',comparison:'球员对比'}[report.reportType]), card); return history;
   });
  }
  function scoutingCard(report, current, run) {
@@ -377,7 +378,7 @@
   for(let i=run.steps.length-1;i>=0;i--){const s=run.steps[i];if(s.status!=='SUCCEEDED'||!['trade_read','verified_scouting_read'].includes(s.toolName))continue;try{const r=JSON.parse(s.resultJson);if(r.saveId===run.lineupId&&r.reportId===message.scoutingBasis.reportId&&Number(r.latestUserSequence)===Number(message.scoutingBasis.latestUserSequence))return r;}catch(_){} }return null;
  }
  function messageBubble(m, latest, currentReportId, report) {
-  if(m.role==='tool'||m.role==='assistant'&&m.toolName)return null;
+  if(m.internal||m.text==='需求已更新，正在按本轮条件重新查询；旧报告不作为当前推荐或比较依据。'||m.role==='tool'||m.role==='assistant'&&m.toolName)return null;
   const text=conversationText(m);if(!text)return null;
   const stale=m.tradeFactsHistorical || m.tradeFactsBasis && Number(m.tradeFactsBasis.latestUserSequence)!==latest || m.scoutingHistorical || m.scoutingBasis && (Number(m.scoutingBasis.latestUserSequence)!==latest || currentReportId!==undefined && m.scoutingBasis.reportId!==currentReportId);
   if(stale && m.toolName)return null;
@@ -385,7 +386,7 @@
   const bubble=el('div',null,'agent-message '+m.role);bubble.append(el('small',m.role==='user'?'你':'交易 Agent'),document.createTextNode(brief||text));
   if(brief){const explanation=el('details',null,'agent-full-explanation');explanation.append(el('summary','查看完整分析'),el('p',text));bubble.append(explanation);}
   if(!stale)return bubble;
-  const previous=el('details',null,'agent-scouting-history');previous.append(el('summary','查看之前的回复（条件或交易状态已更新）'),bubble);return previous;
+  const previous=el('details',null,'agent-scouting-history');previous.append(el('summary','查看之前的分析'),bubble);return previous;
  }
  async function approve(id, action) {
   if (state.needsSync || state.switchToken || !scopedRun()) throw new Error('请先完成存档切换或恢复连接。');

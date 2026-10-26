@@ -22,7 +22,7 @@ public final class AgentSafety {
  private static void queryFields(String tool,JsonNode args,String... names){
   if(args==null||!args.isObject()){fields(args,names);return;}
   Set<String> allowed=new HashSet<String>(Arrays.asList(names));
-  Set<String> misplaced=new HashSet<String>(Arrays.asList("resource","id","query","playerIds","metrics","attributeRanges","mode","reportId","questionKind","metricGroup","position","positions","sortBy","sortDirection","page","pageSize","limit","filters","q","keyword","attributeCode","minValue","maxValue"));
+  Set<String> misplaced=new HashSet<String>(Arrays.asList("resource","id","query","playerIds","metrics","attributeRanges","mode","reportId","questionKind","metricGroup","position","positions","sortBy","sortDirection","page","pageSize","limit","filters","q","keyword","attributeCode","minValue","maxValue","fields","topic","clarification"));
   List<String> unexpected=new ArrayList<String>();Iterator<String> keys=args.fieldNames();while(keys.hasNext()){String key=keys.next();if(allowed.contains(key))continue;if(!misplaced.contains(key))throw blocked("工具包含未开放参数，本轮未执行");unexpected.add(key);}
   if(!unexpected.isEmpty())throw new DomainException("AGENT_TOOL_ARGUMENTS",tool+"参数位置错误："+String.join("、",unexpected)+"。本次调用未执行；该工具只接受 "+String.join("、",names)+"。metrics和attributeRanges只能放在trade_read顶层；需要修改展示指标时先重新trade_read，再用scouting_reply(mode=EXPLAIN,reportId=最新报告ID)。保留原问题、筛选和授权，不得自行扩大条件。");
  }
@@ -30,6 +30,7 @@ public final class AgentSafety {
   if("trade_read".equals(name))queryFields(name,args,"resource","id","query","playerIds","metrics","attributeRanges");
   else if("trade_explain".equals(name))queryFields(name,args,"mode","offerId","targetKind","targetId","page","playerId","status","dueStatus");
   else if("clarify_trade".equals(name))fields(args,"missingFields","conflicts","blockedStepId");
+  else if("answer_question".equals(name))queryFields(name,args,"topic","playerIds","fields","clarification");
   else if("scouting_reply".equals(name))queryFields(name,args,"mode","reportId","questionKind","metricGroup");
   else if("recruitment_select".equals(name))fields(args,"reportId","playerId","sourceQuote");
   else if("set_requirements".equals(name))fields(args,"summary","latestUserSequence","sourceQuotes","operation","maxCashCommitment","maxAnnualSalary","minIncome","maxContractYears","contractYears","signingFee","agentFee","squadRole","allowSelection","allowInstallments","allowClauses","selectionCriteria","loanEndAt","borrowerSalarySharePercent","allowedPlayerIds","allowedOutgoingPlayerIds","protectedPlayerIds","unresolved","outgoingContracts","counterpartyClubId");

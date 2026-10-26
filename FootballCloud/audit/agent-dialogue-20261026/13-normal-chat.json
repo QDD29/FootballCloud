@@ -1,0 +1,26 @@
+{
+  "runId": "agent-f577a56d-7a79-4306-a94a-b745e04db64c",
+  "status": "WAITING_INPUT",
+  "messages": [
+    {
+      "sequence": 60,
+      "role": "user",
+      "text": "谢谢，先不交易",
+      "internal": false,
+      "scoutingBasis": null,
+      "questionBasis": null
+    },
+    {
+      "sequence": 61,
+      "role": "assistant",
+      "text": "好的，明白，我不会发起任何交易操作。祝你看球愉快，需要再聊球员或数据分析随时找我。",
+      "internal": false,
+      "scoutingBasis": null,
+      "questionBasis": null
+    }
+  ],
+  "steps": [],
+  "requirements": null,
+  "approval": null,
+  "recruitment": null
+}

@@ -24,6 +24,7 @@ final class AgentConversationContext {
    }
    return wire;
   }
+  if("PROJECT_ANSWER".equals(value.path("kind").asText())){ObjectNode ref=Json.MAPPER.createObjectNode();ref.put("historical",true).put("requiresFreshRead",true).put("topic",value.path("topic").asText());if(value.has("fields"))ref.set("fields",value.get("fields"));ArrayNode refs=ref.putArray("previousPlayerReferences");for(JsonNode player:value.path("players"))refs.addObject().put("id",player.path("id").asText()).put("name",player.path("name").asText());wire.put("content",ref.toString());return wire;}
   if(value.has("previousPlayerReferences")||value.has("reportType"))return wire;
   if("RECRUITMENT_SELECTION".equals(value.path("kind").asText()))return wire;
   ObjectNode compact=Json.MAPPER.createObjectNode();compact.put("historical",true).put("requiresFreshRead",true).put("notice","旧工具结果仅保留对象标识，不是当前费用、条件、状态或可执行依据；按服务器最新需求重新读取，不能重复已完成操作。");
