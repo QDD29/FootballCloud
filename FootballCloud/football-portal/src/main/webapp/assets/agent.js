@@ -310,9 +310,15 @@
   if (kind === 'squad_analysis') {
    const summary = report.summary || {}, finance = report.finance || {};
    facts(card, [['可用球员', `${summary.totalPlayers} 人（读取 ${summary.observedPlayers} 人）`], ['已知总评均值', summary.meanKnownOverall == null ? '未知' : `${summary.meanKnownOverall}（${summary.knownOverallCount} 人有数据）`], ['可用预算', money(finance.availableBudget)], ['已预留义务', money(finance.reservedObligations)]]);
-   const positions = Object.entries(summary.knownPositions || {}).map(([name, count]) => `${name} ${count} 人`);card.append(el('p', positions.length ? '项目已知位置：' + positions.join('、') : '项目未提供可核实的位置，当前不能判断哪个位置最薄弱。'));
+   const assessment=report.squadAssessment;
+   if(assessment&&assessment.version==='SQUAD_ASSESSMENT_V1'){
+    card.append(el('p',assessment.coverageText));const advice=el('ul',null,'agent-squad-advice');
+    for(const item of assessment.recommendations||[])advice.append(el('li',item.text));const adviceDetails=el('details');adviceDetails.append(el('summary',`查看完整补强建议（${(assessment.recommendations||[]).length} 条）`),advice);card.append(adviceDetails);
+    const coverage=el('details');coverage.append(el('summary','查看位置覆盖与能力依据'));
+    for(const group of assessment.positionGroups||[]){const row=el('section');row.append(el('h4',`${group.label} ${group.position} · 已知可踢 ${group.eligibleCount} 人`));facts(row,[['主位置人数',group.primaryCount],['当前阵型需求',group.requiredCount]]);if(group.depthNote)row.append(el('p',group.depthNote,'agent-hint'));facts(row,Object.entries(group.metrics||{}).map(([code,s])=>[metricLabels[code]||code,`已知 ${s.knownCount} 人 · 均值 ${numeric(s.mean)} · 最低 ${numeric(s.min)} / 最高 ${numeric(s.max)}`]));coverage.append(row);}card.append(coverage);sourceInfo.append(el('p',assessment.basis,'agent-hint'));
+   }else{const positions = Object.entries(summary.knownPositions || {}).map(([name, count]) => `${name} ${count} 人`);card.append(el('p', positions.length ? '项目已知位置：' + positions.join('、') : '项目未提供可核实的位置，当前不能判断哪个位置最薄弱。'));}
    if (!summary.complete) card.append(el('p', '本次名单未全部读取，统计仅代表当前样本。', 'agent-hint'));
-   if(extraMetrics.length)facts(card,extraMetrics.map(d=>{const s=(report.metricStatistics||{})[d.code]||{};return [d.label,`已知均值 ${numeric(s.mean)} · 已知 ${s.knownCount||0} 人 / 未知 ${s.missingCount||0} 人`];}));
+   if(extraMetrics.length){const statistics=el('details');statistics.append(el('summary','查看全队能力统计'));facts(statistics,extraMetrics.map(d=>{const s=(report.metricStatistics||{})[d.code]||{};return [d.label,`已知均值 ${numeric(s.mean)} · 已知 ${s.knownCount||0} 人 / 未知 ${s.missingCount||0} 人`];}));card.append(statistics);}
   } else {
    const sorts = {simulatedValue:'模拟估值', overallrating:'FC 总评', potential:'FC 潜力', age:'项目年龄', salary:'项目年薪', name:'姓名', club:'球队', requestedOrder:'指定球员顺序'};
    card.append(el('p', `展示 ${shown} 人 / 符合范围 ${meta.total == null ? '未知' : meta.total} 人${kind === 'candidates' ? ` · 第 ${meta.page || 1} 页` : ''}`));
@@ -340,7 +346,7 @@
    const attrs = p.gameAttributes || {}, status = {AVAILABLE:'读取时可谈判', FREE_AGENT:'已确认模拟自由球员', NEGOTIATION_LOCKED:'已被报价占用', LOANED_OUT:'租借中', PENDING_REVIEW:'归属待核对'};
    if(kind!=='comparison')facts(row, [['FC 总评 / 潜力', `${numeric(attrs.overallrating)} / ${numeric(attrs.potential)}`], ['模拟估值', money(p.simulatedValuation)]]);
    if(extraMetrics.length&&kind!=='comparison'){const metrics=el(extraMetrics.length>5?'details':'div');if(extraMetrics.length>5)metrics.append(el('summary',`查看 ${extraMetrics.length} 项关注能力`));facts(metrics,extraMetrics.map(d=>[d.label,numeric(attrs[d.code])]));row.append(metrics);}
-   const playerInfo=el('details');playerInfo.append(el('summary','球员资料'));facts(playerInfo,[['位置',p.position||'未知'],['项目年薪',p.annualSalary==null?'未知，需协商':money(p.annualSalary)],['年龄（模拟设定）',numeric(p.age)],['状态',status[p.availability]||'未知']]);
+   const playerInfo=el('details');playerInfo.append(el('summary','球员资料'));facts(playerInfo,[['位置',p.position||'未知'],...(p.positionOrigin==='GAME_FC26'?[['主位置',p.primaryPosition||'未知'],['兼任位置',(p.secondaryPositions||[]).join(' / ')||'无已知兼任'],['位置来源','FC26 游戏快照']]:[]),['项目年薪',p.annualSalary==null?'未知，需协商':money(p.annualSalary)],['年龄（模拟设定）',numeric(p.age)],['状态',status[p.availability]||'未知']]);
    playerInfo.append(el('p', '潜力减总评：' + numeric(p.ratingGap) + '（算术差，不是成长预测）', 'agent-hint'));
    const source = {SIMULATED_FROM_GAME_RATING:'根据游戏能力规则计算', SIMULATED_DEFAULT:'默认模拟规则估值', SIMULATED_USER:'用户模拟设定'};
    playerInfo.append(el('p', source[p.valuationSource] || '项目模拟估值', 'agent-hint'));row.append(playerInfo);
@@ -352,7 +358,7 @@
  function scoutingBrief(report) {
   if(!report||!report.verifiedExplanation||!['SCOUTING_FACTS_V1','SCOUTING_FACTS_V2'].includes(report.verifiedExplanation.version))return null;
   const players=report.players||[],kind=report.reportType;
-  if(kind==='squad_analysis'){const s=report.summary||{},f=report.finance||{};return `球队共有 ${s.totalPlayers} 人${s.complete?'':'，本次只读取其中 '+s.observedPlayers+' 人'}，已知总评均值 ${s.meanKnownOverall==null?'未知':s.meanKnownOverall}。\n可用预算 ${money(f.availableBudget)}。${Object.keys(s.knownPositions||{}).length?'':'\n缺少位置资料，暂时无法判断哪个位置需要补强。'}`;}
+  if(kind==='squad_analysis'){const s=report.summary||{},f=report.finance||{},a=report.squadAssessment;let text=`球队共有 ${s.totalPlayers} 人${s.complete?'':'，本次只读取其中 '+s.observedPlayers+' 人'}，已知总评均值 ${s.meanKnownOverall==null?'未知':s.meanKnownOverall}。\n可用预算 ${money(f.availableBudget)}。`;if(a&&a.version==='SQUAD_ASSESSMENT_V1'){text+='\n'+a.coverageText;const recommendations=a.recommendations||[],lines=[...recommendations.filter(r=>['POSITION_GAP','DEPTH'].includes(r.kind)).slice(0,1),...recommendations.filter(r=>!['COVERAGE','POSITION_GAP','DEPTH'].includes(r.kind)).slice(0,3)];for(const r of lines)text+='\n'+r.text;}else if(!Object.keys(s.knownPositions||{}).length)text+='\n缺少位置资料，暂时无法判断哪个位置需要补强。';return text;}
   if(kind==='candidates')return players.length?`找到 ${report.meta&&report.meta.total!=null?report.meta.total:players.length} 名符合条件的球员，本次展示 ${players.length} 名。可以继续比较，或选择交易方向。`:'没有找到符合当前条件的球员。可以调整筛选条件后再找。';
   if(kind!=='comparison')return null;
   const labels=Object.fromEntries((report.metricDefinitions||[]).map(d=>[d.code,d.label]));labels.overallrating='总评';labels.potential='潜力';labels.simulatedValuation='模拟估值';labels.annualSalary='项目年薪';

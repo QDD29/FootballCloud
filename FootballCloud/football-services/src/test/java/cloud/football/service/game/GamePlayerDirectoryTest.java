@@ -16,7 +16,7 @@ import static org.junit.Assert.*;
 
 public class GamePlayerDirectoryTest {
  private static final String SNAPSHOT="directory-snapshot",PREFIX="GAME:FC26:PLAYER:";
- private static final class DirectoryRepository extends GameRepository {
+ private static class DirectoryRepository extends GameRepository {
   int numericReads,rosterReads,teamReads,playerReads,mappingReads;
   @Override public GameSnapshot snapshot(String id){GameSnapshot snapshot=new GameSnapshot();snapshot.snapshotId=SNAPSHOT;snapshot.status="READY";snapshot.dictionaryVersion=GameFieldDictionary.VERSION;return snapshot;}
   @Override public List<GamePlayerSnapshot> playerSnapshots(String id){playerReads++;List<GamePlayerSnapshot> out=new ArrayList<GamePlayerSnapshot>();String[] names={"Álvaro Núñez","Bruno","Alvaro Nunez","Missing"};for(int index=0;index<names.length;index++){GamePlayerSnapshot player=new GamePlayerSnapshot();player.gamePlayerId=PREFIX+(index+1);player.rawJson="{\"player_name\":\""+names[index]+"\"}";out.add(player);}return out;}
@@ -60,6 +60,13 @@ public class GamePlayerDirectoryTest {
  }
  @Test public void mappingVersionUsesOneBatchAndConfirmedWins()throws Exception{
   DirectoryRepository repo=new DirectoryRepository();JsonNode data=response(repo,"mappingVersion","current");assertEquals(1,repo.mappingReads);assertEquals("CONFIRMED",data.path("items").get(0).path("matchStatus").asText());assertEquals("UNMATCHED",data.path("items").get(1).path("matchStatus").asText());
+ }
+ @Test public void positionsComeFromSameSnapshotAndFilterBeforePagination()throws Exception{
+  DirectoryRepository repo=new DirectoryRepository(){
+   @Override public GameSnapshot snapshot(String id){GameSnapshot s=super.snapshot(id);s.product="FC26";return s;}
+   @Override public List<GamePlayerSnapshot> playerSnapshots(String id){List<GamePlayerSnapshot> rows=super.playerSnapshots(id);rows.get(0).rawJson="{\"player_name\":\"Alpha\",\"preferredposition1\":\"3\",\"preferredposition2\":\"7\"}";rows.get(1).rawJson="{\"player_name\":\"Keeper\",\"preferredposition1\":\"0\"}";return rows;}
+  };
+  JsonNode data=response(repo,"position","LB","pageSize","1");assertEquals(1,data.path("total").asInt());JsonNode p=data.path("items").get(0);assertEquals("RB",p.path("primaryPosition").asText());assertEquals("LB",p.path("secondaryPositions").get(0).asText());assertEquals("GAME_FC26",p.path("positionOrigin").asText());assertEquals(1,response(repo,"position","GK").path("total").asInt());assertEquals(2,response(repo,"position","UNKNOWN").path("total").asInt());assertEquals(0,response(repo,"position","CB").path("total").asInt());
  }
  @Test public void invalidRangesAndUninterpretedFieldsAreRejectedBeforeDataQueries()throws Exception{
   String[] invalid={"broken","null","{}","[{}]","[{\"code\":\"acceleration\",\"min\":0}]","[{\"code\":\"acceleration\",\"min\":\"0\",\"max\":100}]","[{\"code\":\"acceleration\",\"min\":-1,\"max\":100}]","[{\"code\":\"acceleration\",\"min\":90,\"max\":80}]","[{\"code\":\"acceleration\",\"min\":0,\"max\":101}]"};

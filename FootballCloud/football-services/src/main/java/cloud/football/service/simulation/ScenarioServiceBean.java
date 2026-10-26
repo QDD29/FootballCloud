@@ -42,6 +42,7 @@ import cloud.football.service.catalog.CatalogSearch;
   Map<String,Map<String,BigDecimal>> attributeIndex=scenario.gameSnapshotId==null
    ?Collections.<String,Map<String,BigDecimal>>emptyMap()
    :game.marketAttributes(scenario.gameSnapshotId,scenario.identityMappingVersion);
+  Map<String,cloud.football.ingestion.game.GamePositionDictionary.Profile> positionIndex=scenario.gameSnapshotId==null?Collections.<String,cloud.football.ingestion.game.GamePositionDictionary.Profile>emptyMap():game.marketPositions(scenario.gameSnapshotId);
   Map<String,CatalogEntry> realPlayers=new HashMap<String,CatalogEntry>();
   Map<String,CatalogEntry> sourceClubs=new HashMap<String,CatalogEntry>();
   for(CatalogEntry entry:catalogRepository.entries(scenario.catalogPublicationId,"PLAYER",null,null,0,Integer.MAX_VALUE))
@@ -63,7 +64,8 @@ import cloud.football.service.catalog.CatalogSearch;
    if(registration==null)throw new DomainException("DATASET_INVALID","场景球员缺少模拟注册记录: "+player.id);
    SimulationClub club=clubs.get(registration.playingClub);
    CatalogEntry real="REAL".equals(player.originType)?realPlayers.get(player.subjectRef):null;
-   String position=real==null?null:real.position;
+   cloud.football.ingestion.game.GamePositionDictionary.Profile gamePosition="GAME".equals(player.originType)?positionIndex.get(player.subjectRef):null;
+   String position=real!=null?real.position:gamePosition==null?null:gamePosition.display();
    if(position==null||position.trim().isEmpty())availablePositions.add("UNKNOWN");
    else for(String raw:position.split("[,/;|]"))if(!raw.trim().isEmpty())availablePositions.add(raw.trim());
    Map<String,BigDecimal> values=attributeIndex.get(player.subjectRef);
@@ -109,10 +111,16 @@ import cloud.football.service.catalog.CatalogSearch;
     "contract","UNKNOWN".equals(candidate.contractStatus),"age",candidate.age==null,"marketValue",true,"wage",candidate.annualSalary==null);
    BigDecimal overall=candidate.attributes.get("overallrating"),potential=candidate.attributes.get("potential");
    BigDecimal simulatedValuation=candidate.simulatedValue;
+   cloud.football.ingestion.game.GamePositionDictionary.Profile gamePosition="GAME".equals(player.originType)?positionIndex.get(player.subjectRef):null;
    out.add(Json.map("id",player.id,"name",player.displayName,"subjectRef",player.subjectRef,
     "originType",player.originType,"owningClub",registration.owningClub,"playingClub",registration.playingClub,
     "clubName",candidate.clubName,"leagueId",candidate.leagueId,"position",candidate.position,
-    "positionOrigin",candidate.position==null?"UNKNOWN":"REAL_SOURCE",
+    "positionOrigin",candidate.position==null?"UNKNOWN":gamePosition==null?"REAL_SOURCE":"GAME_FC26",
+    "primaryPosition",gamePosition==null?null:gamePosition.primary,"secondaryPositions",gamePosition==null?Collections.emptyList():gamePosition.secondary,
+    "positionComplete",gamePosition==null?candidate.position!=null:gamePosition.complete,
+    "unresolvedPositionCodes",gamePosition==null?Collections.emptyMap():gamePosition.unresolved,
+    "positionDictionary",gamePosition==null?null:cloud.football.ingestion.game.GamePositionDictionary.VERSION,
+    "positionEvidence",gamePosition==null?null:cloud.football.ingestion.game.GamePositionDictionary.EVIDENCE,
     "activeLoanId",registration.activeLoanId,"reservedOfferId",registration.reservedOfferId,
     "version",registration.version,"availability",candidate.availability,
     "contractStatus",candidate.contractStatus,"contractSource",signedContracts.containsKey(player.id)&&signedContracts.get(player.id).clubId.equals(registration.playingClub)?"SIMULATED_SIGNED_CONTRACT":profile==null?"UNKNOWN":profile.source,

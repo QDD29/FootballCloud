@@ -1,0 +1,20 @@
+{
+  "positionDictionary": "FC26-POSITIONS-1",
+  "userSquadPlayers": 17,
+  "knownPositions": 17,
+  "unknownPositions": 0,
+  "goalkeepersInSnapshot": 64,
+  "sameSnapshot": "game-adcfbdb1-082c-4da5-a64f-411ad6db8607",
+  "primarySecondaryExample": {
+    "name": "Aaron Hickey",
+    "primary": "RB",
+    "secondary": [
+      "LB",
+      "RM"
+    ]
+  },
+  "positionFilterIncludesSecondary": true,
+  "sourceSaveBalance": "452298054.32",
+  "testSave": "lineup-2ae30dca-3145-4a79-9631-f5ce7c9aa3fc",
+  "noReimportOrMigration": true
+}

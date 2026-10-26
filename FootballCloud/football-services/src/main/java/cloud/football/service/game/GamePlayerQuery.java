@@ -2,6 +2,7 @@ package cloud.football.service.game;
 
 import cloud.football.contracts.ApiRequest;
 import cloud.football.domain.DomainException;
+import cloud.football.ingestion.game.GamePositionDictionary;
 import cloud.football.service.support.ApprovedAttributeRange;
 import java.math.BigDecimal;
 import java.text.Normalizer;
@@ -16,17 +17,19 @@ final class GamePlayerQuery {
  static final class Entry {
   final String id,name,teamId,teamName;
   final Map<String,BigDecimal> attributes;
-  Entry(String id,String name,String teamId,String teamName,Map<String,BigDecimal> attributes){this.id=id;this.name=name;this.teamId=teamId;this.teamName=teamName;this.attributes=attributes;}
+  final GamePositionDictionary.Profile positions;
+  Entry(String id,String name,String teamId,String teamName,Map<String,BigDecimal> attributes){this(id,name,teamId,teamName,attributes,GamePositionDictionary.decode(null,null,java.util.Collections.<String,String>emptyMap()));}
+  Entry(String id,String name,String teamId,String teamName,Map<String,BigDecimal> attributes,GamePositionDictionary.Profile positions){this.id=id;this.name=name;this.teamId=teamId;this.teamName=teamName;this.attributes=attributes;this.positions=positions;}
  }
  final String sortBy,sortDirection;
- private final String keyword,team;
+ private final String keyword,team,position;
  // Preserve the legacy game-directory ceiling; simulation market explicitly uses 99.
  private static final int ATTRIBUTE_CEILING=100;
  private final List<ApprovedAttributeRange> ranges=new ArrayList<ApprovedAttributeRange>();
  GamePlayerQuery(ApiRequest request){
   keyword=normalized(alias(request,"q","keyword"));team=alias(request,"teamId","gameTeamId");
-  String position=alias(request,"confirmedPosition","position");
-  if(position!=null&&!"UNKNOWN".equals(position))throw new DomainException("ATTRIBUTE_UNINTERPRETED","游戏位置编码未解释");
+  position=alias(request,"confirmedPosition","position");
+  if(position!=null&&!"UNKNOWN".equals(position)&&!GamePositionDictionary.positions().contains(position))throw invalid("不支持的位置；请使用已核实的FC26位置缩写或UNKNOWN");
   String attribute=request.parameter("attributeCode");
   if(attribute!=null)ApprovedAttributeRange.requireApproved(attribute);
   BigDecimal min=ApprovedAttributeRange.decimal(attribute==null?alias(request,"minRating","minOverall"):request.parameter("minValue"));
@@ -45,6 +48,7 @@ final class GamePlayerQuery {
   if(range.hasBounds())ranges.add(range);
  }
  boolean matches(Entry entry){
+  if(position!=null&&!("UNKNOWN".equals(position)?entry.positions.positions.isEmpty():entry.positions.positions.contains(position)))return false;
   if(team!=null&&!team.equals(entry.teamId))return false;
   if(!keyword.isEmpty()){
    String name=normalized(entry.name);

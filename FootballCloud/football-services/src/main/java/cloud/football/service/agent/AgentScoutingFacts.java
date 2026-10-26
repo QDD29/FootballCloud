@@ -65,9 +65,13 @@ public final class AgentScoutingFacts {
    line(out,"mean","已知总评的有"+summary.path("knownOverallCount").asInt()+"人，均值为"+amount(summary,"meanKnownOverall")+"。");
    List<String> contracts=new ArrayList<String>();Iterator<String> states=summary.path("contractCounts").fieldNames();while(states.hasNext()){String state=states.next();contracts.add(("CONTRACTED".equals(state)?"已签约":"UNKNOWN".equals(state)?"合同状态未知":state)+summary.path("contractCounts").path(state).asInt()+"人");}if(!contracts.isEmpty())line(out,"contracts",String.join("，",contracts)+"。");
    line(out,"finance","现金余额"+amount(finance,"cashBalance")+"，预留义务"+amount(finance,"reservedObligations")+"，可用预算"+amount(finance,"availableBudget")+"；账户余额不是支出授权。");
-   if(summary.path("knownPositions").size()==0)line(out,"position","本次读取的球员位置全部未知，无法判断具体位置短板；不按姓名或阵型补值。");
+   if(report.path("squadAssessment").isObject()){
+    JsonNode assessment=report.path("squadAssessment");line(out,"position",assessment.path("coverageText").asText());
+    for(JsonNode recommendation:assessment.path("recommendations")){ObjectNode claim=out.withArray("claims").addObject();claim.put("kind","squad_advice").put("text",recommendation.path("text").asText()).set("evidence",recommendation);}
+    line(out,"squad_basis",assessment.path("basis").asText());
+   }else if(summary.path("knownPositions").size()==0)line(out,"position","本次读取的球员位置全部未知，无法判断具体位置短板；不按姓名或阵型补值。");
    else line(out,"position","位置统计只涵盖项目已知资料，多位置球员可计入多组，不能据此推断未知球员的位置或整队短板。");
-   for(String code:fields.keySet())if(cloud.football.ingestion.game.GameFieldDictionary.approved().containsKey(code)&&!"overallrating".equals(code)){JsonNode stats=report.path("metricStatistics").path(code);if(stats.isObject()){line(out,"metric_mean",label(code)+"已知"+stats.path("knownCount").asInt()+"人、未知"+stats.path("missingCount").asInt()+"人，已知均值"+(stats.path("mean").isNull()?"未知":stats.path("mean").asText())+"。");extrema(out,rows,code,true);extrema(out,rows,code,false);}}
+   if(!report.path("squadAssessment").isObject())for(String code:fields.keySet())if(cloud.football.ingestion.game.GameFieldDictionary.approved().containsKey(code)&&!"overallrating".equals(code)){JsonNode stats=report.path("metricStatistics").path(code);if(stats.isObject()){line(out,"metric_mean",label(code)+"已知"+stats.path("knownCount").asInt()+"人、未知"+stats.path("missingCount").asInt()+"人，已知均值"+(stats.path("mean").isNull()?"未知":stats.path("mean").asText())+"。");extrema(out,rows,code,true);extrema(out,rows,code,false);}}
   }else{
    criteria(out,report);
    line(out,"pagination","本次展示"+rows.size()+"人，符合本次范围共"+meta.path("total").asInt()+"人"+("candidates".equals(kind)?"，第"+meta.path("page").asInt()+"页／共"+meta.path("totalPages").asInt()+"页，本页之后还剩"+meta.path("remainingAfterPage").asInt()+"人。":"；按指定球员顺序比较，不代表全市场排名。"));

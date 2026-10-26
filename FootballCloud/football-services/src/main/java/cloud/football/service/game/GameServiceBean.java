@@ -6,6 +6,7 @@ import cloud.football.contracts.ApiResponse;
 import cloud.football.domain.DomainException;
 import cloud.football.ingestion.game.Fc26SnapshotImporter;
 import cloud.football.ingestion.game.GameFieldDictionary;
+import cloud.football.ingestion.game.GamePositionDictionary;
 import cloud.football.ingestion.game.GameImportData;
 import cloud.football.persistence.game.*;
 import cloud.football.service.catalog.CatalogServiceBean;
@@ -75,6 +76,12 @@ public class GameServiceBean implements DomainEndpoint {
   }
   return out;
  }
+ public Map<String,GamePositionDictionary.Profile> marketPositions(String snapshotId){
+  GameSnapshot s=requiredSnapshot(snapshotId);Map<String,GamePositionDictionary.Profile> out=new HashMap<String,GamePositionDictionary.Profile>();
+  for(GamePlayerSnapshot p:repo.playerSnapshots(snapshotId))out.put(p.gamePlayerId,GamePositionDictionary.decode(s.product,s.dictionaryVersion,raw(p)));
+  return out;
+ }
+ private static Map<String,Object> positionMap(GamePositionDictionary.Profile p){return Json.map("primaryPosition",p.primary,"secondaryPositions",p.secondary,"positions",p.positions,"position",p.display(),"positionOrigin",p.positions.isEmpty()?"UNKNOWN":"GAME_FC26","positionComplete",p.complete,"unresolvedPositionCodes",p.unresolved,"positionDictionary",GamePositionDictionary.VERSION,"positionEvidence",GamePositionDictionary.EVIDENCE);}
  public boolean exists(String snapshotId,String gamePlayerId){GameSnapshot s=snapshotId==null?null:repo.snapshot(snapshotId);return s!=null&&"READY".equals(s.status)&&repo.playerSnapshot(snapshotId,gamePlayerId)!=null;}
  public List<Map<String,Object>> simulationPlayers(String snapshotId){
   requiredSnapshot(snapshotId);List<Map<String,Object>> out=new ArrayList<Map<String,Object>>();
@@ -215,14 +222,15 @@ public class GameServiceBean implements DomainEndpoint {
    if(roster==null)throw new IllegalStateException("roster missing for "+player.gamePlayerId);
    Map<String,BigDecimal> values=attributes.get(player.gamePlayerId);
    if(values==null)values=Collections.emptyMap();
-   GamePlayerQuery.Entry entry=new GamePlayerQuery.Entry(player.gamePlayerId,raw(player).get("player_name"),roster.gameTeamId,teams.get(roster.gameTeamId),values);
+   Map<String,String> source=raw(player);
+   GamePlayerQuery.Entry entry=new GamePlayerQuery.Entry(player.gamePlayerId,source.get("player_name"),roster.gameTeamId,teams.get(roster.gameTeamId),values,GamePositionDictionary.decode(s.product,s.dictionaryVersion,source));
    if(query.matches(entry))selected.add(entry);
   }
   Collections.sort(selected,query.comparator());
   List<Object> items=new ArrayList<Object>();int total=selected.size(),start=(page-1)*size;
   for(int index=start;index<total&&items.size()<size;index++){
    GamePlayerQuery.Entry entry=selected.get(index);String status=statuses.get(entry.id);
-   items.add(Json.map("gamePlayerId",entry.id,"name",entry.name,"gameTeamId",entry.teamId,"gameTeamName",entry.teamName,"overallrating",entry.attributes.get("overallrating"),"potential",entry.attributes.get("potential"),"numericAttributes",entry.attributes,"matchStatus",status==null?"UNMATCHED":status,"snapshotId",s.snapshotId));
+   Map<String,Object> item=Json.map("gamePlayerId",entry.id,"name",entry.name,"gameTeamId",entry.teamId,"gameTeamName",entry.teamName,"overallrating",entry.attributes.get("overallrating"),"potential",entry.attributes.get("potential"),"numericAttributes",entry.attributes,"matchStatus",status==null?"UNMATCHED":status,"snapshotId",s.snapshotId);item.putAll(positionMap(entry.positions));items.add(item);
   }
   return Json.ok(r,Json.map("items",items,"page",page,"pageSize",size,"total",total,"sortBy",query.sortBy,"sortDirection",query.sortDirection),Json.map("snapshotId",s.snapshotId,"dictionaryVersion",s.dictionaryVersion),Collections.emptyList());
  }
@@ -237,7 +245,7 @@ public class GameServiceBean implements DomainEndpoint {
    values.add(valueMap(v,d));
   }
   GameRosterSnapshot roster=repo.roster(s.snapshotId,id);Map<String,String> source=raw(p);
-  Object data=Json.map("gamePlayerId",id,"name",source.get("player_name"),"snapshotId",s.snapshotId,"gameDate",s.gameDate,"exportBatch",s.exportBatch,"gameTeamId",roster==null?null:roster.gameTeamId,"matchStatus",matchStatus(id,r.parameter("mappingVersion")),"attributes",values,"radarCodes",RADAR);
+  Map<String,Object> data=Json.map("gamePlayerId",id,"name",source.get("player_name"),"snapshotId",s.snapshotId,"gameDate",s.gameDate,"exportBatch",s.exportBatch,"gameTeamId",roster==null?null:roster.gameTeamId,"matchStatus",matchStatus(id,r.parameter("mappingVersion")),"attributes",values,"radarCodes",RADAR);data.putAll(positionMap(GamePositionDictionary.decode(s.product,s.dictionaryVersion,source)));
   return Json.ok(r,data,Json.map("snapshotId",s.snapshotId,"dictionaryVersion",s.dictionaryVersion),Collections.emptyList());
  }
  private Map<String,Object> valueMap(GameAttributeValue v,GameAttributeDefinition d){return Json.map("rawCode",d.rawCode,"label",d.displayName,"group",d.attributeGroup,"rawValue",v.rawValue,"numericValue",v.numericValue,"interpretationStatus",d.interpretationStatus,"quality",v.quality,"sourcePath",v.sourcePath,"sourceRowNumber",v.sourceRowNumber,"dictionaryVersion",d.dictionaryVersion);}

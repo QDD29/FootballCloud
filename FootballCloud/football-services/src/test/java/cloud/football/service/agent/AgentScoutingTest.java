@@ -19,6 +19,7 @@ public class AgentScoutingTest {
   int calls;ApiRequest last;String excluded;
   public ApiResponse handle(ApiRequest r,Actor a){calls++;last=r;return Json.ok(r,Arrays.asList(player(r.parameter("q")==null?"p1":r.parameter("q"))),Json.map("total",1,"page",1,"pageSize",5,"sortBy","potential","sortDirection","desc"),Collections.emptyList());}
   public ApiResponse recruitmentMarket(ApiRequest r,Actor a,String club){excluded=club;return handle(r,a);}
+  public ApiResponse scoutingMarket(ApiRequest r,Actor a,String club,Collection<String> codes,boolean recruitment){if(recruitment)excluded=club;return handle(r,a);}
  }
  static class Access extends SimulationAccess {
   int checks;boolean denied;

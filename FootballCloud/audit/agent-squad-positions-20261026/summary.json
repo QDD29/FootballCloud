@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-26",
+  "baseCommit": "9623ea7118ce80b57c006c348ef193be337f1c17",
+  "environment": "Isolated portal 8098 / MySQL 13307",
+  "model": "DeepSeek deepseek-flash",
+  "build": {"command":"tools/build_peer.ps1 -Goal verify -Offline","surefireReports":65,"tests":2509,"failures":0,"errors":0,"skipped":0},
+  "frontend": {"nodeSuites":27,"syntaxFiles":18},
+  "deployment": {"healthy":true,"earSha256":"f6f679605a51c6dabc4ff9dbb0c4e4a960c609175426a5318a55939cf935a5fb","warSha256":"74dc72f85eb9ede6c3a54716149647ef9879048110adcc0dc940cce8eb1ef01f","backupCreated":true},
+  "browserCases": [
+    "Comprehensive position/speed/passing/defense analysis; all 17 positions resolved and 11 unique simultaneous slots covered.",
+    "Initial advice over-prioritized striker long passing. Corrected metric-to-role advice policy and re-ran the comprehensive analysis; final midfield long-passing comparison is 59 versus 86.",
+    "Change to shortpassing/longpassing/vision only. New report contains PASSING advice and no SPEED/DEFENDING advice; historical answers collapsed.",
+    "Change again to defensiveawareness/interceptions/standingtackle only. New advice contains DEFENDING and no PASSING/SPEED; interceptions 35 versus 80 with mean 64.33.",
+    "Return to user's original save and create a fresh read-only generic shortboard analysis. Default twelve specific metrics read without needless clarification; original conversation retained.",
+    "Expand Hickey's player details: primary RB, secondary LB/RM, source FC26 snapshot. Collapse details and leave the latest analysis open."
+  ],
+  "verification": {"allReportedNumericEvidenceRecomputed":true,"noTradeWriteTools":true,"budgetUnchanged":"452298054.32","noSchemaMigrationOrRawDataReimport":true},
+  "limitations": ["Position mapping is verified from pinned community FC26 editor source, not an EA official specification.","Advice uses supported formation templates and within-squad position comparisons; it is not a league benchmark or full tactical model.","No re-run of every trade type, other providers, narrow-screen manual acceptance or development port 8088 deployment."]
+}

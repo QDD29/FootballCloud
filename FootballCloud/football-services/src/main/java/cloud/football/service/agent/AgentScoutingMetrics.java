@@ -13,6 +13,7 @@ import java.util.*;
 public final class AgentScoutingMetrics {
  private AgentScoutingMetrics(){}
  static final List<String> BASE=Arrays.asList("overallrating","potential");
+ static final List<String> SQUAD=Arrays.asList("acceleration","sprintspeed","shortpassing","longpassing","vision","defensiveawareness","interceptions","standingtackle","stamina","finishing","gkreflexes","gkpositioning");
  static DomainException invalid(String text){return new DomainException("INVALID_INPUT",text);}
  static String label(String code){GameFieldDictionary.Definition d=GameFieldDictionary.approved().get(code);if(d==null)throw invalid("未审批的FC指标："+code);return "overallrating".equals(code)?"FC总评":"potential".equals(code)?"FC潜力":"Goalkeeping".equals(d.group)?"门将"+d.label:d.label;}
  static String group(String code){return GameFieldDictionary.approved().get(code).group;}
@@ -39,6 +40,7 @@ public final class AgentScoutingMetrics {
   boolean onlyBase=BASE.containsAll(selected.focus);if(selected.focus.isEmpty()||!args.has("metrics")&&onlyBase){selected.focus.clear();selected.focus.addAll(BASE);}
   selected.projection.addAll(selected.focus);return selected;
  }
+ static Selection squad(ApiRequest r,JsonNode args){Selection selected=select(r,args);if(!args.has("metrics")||args.path("metrics").size()==0){selected.focus.clear();selected.focus.addAll(SQUAD);}selected.projection.addAll(SQUAD);selected.projection.addAll(selected.focus);return selected;}
  static void describe(ObjectNode report,Selection selection){
   report.set("metricCodes",Json.MAPPER.valueToTree(selection.projection));report.set("focusMetricCodes",Json.MAPPER.valueToTree(selection.focus));ArrayNode defs=report.putArray("metricDefinitions");ObjectNode missing=report.putObject("metricMissingCounts");
   ObjectNode statistics=report.putObject("metricStatistics");

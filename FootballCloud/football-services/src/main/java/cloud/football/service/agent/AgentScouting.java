@@ -54,10 +54,10 @@ import java.util.*;
    JsonNode result=response(metrics.baseOnly()?scenarios.recruitmentMarket(r,actor,run.clubId):scenarios.scoutingMarket(r,actor,run.clubId,metrics.projection,true));report.set("players",result.path("data"));report.set("meta",result.path("meta"));report.set("criteria",Json.MAPPER.valueToTree(r.query));report.put("scope","当前存档中非我方且未被租借或交易占用的可交易球员；总数为筛选后的数量，展示仅限当前页。");
   }else if("squad_analysis".equals(kind)){
    noFilters(args);if(args.has("playerIds"))throw invalid("阵容分析固定读取当前球队，不接受更换球队或筛选");
-   r.query.put("clubId",run.clubId);r.query.put("pageSize","100");r.query.put("sortBy","name");metrics=AgentScoutingMetrics.select(r,args);JsonNode result=response(metrics.baseOnly()?scenarios.handle(r,actor):scenarios.scoutingMarket(r,actor,run.clubId,metrics.projection,false));
+   r.query.put("clubId",run.clubId);r.query.put("pageSize","100");r.query.put("sortBy","name");metrics=AgentScoutingMetrics.squad(r,args);JsonNode result=response(scenarios.scoutingMarket(r,actor,run.clubId,metrics.projection,false));
    report.set("players",result.path("data"));report.set("meta",result.path("meta"));report.set("summary",summary(result.path("data"),result.path("meta").path("total").asInt()));
    report.set("finance",response(transfers.handle(request(run,"finance"),actor)).path("data"));report.set("lineup",response(roster.handle(request(run,"context"),actor)).path("data"));
-   report.put("scope","当前球队可用名单，最多展示100人；位置或能力未知时不能断言位置短板，阵型本身不能补全球员位置。");
+   report.put("scope","当前球队名单，最多读取100人；阵型用于核对位置覆盖，能力差异仅在本队同位置已知数据间比较。兼任位置不代表能同时占用多个名额。");
   }else if("comparison".equals(kind)){
    noFilters(args);List<String> ids=playerIds(args);metrics=AgentScoutingMetrics.select(r,args);
    // Validate every identifier before reading any comparison rows.
@@ -65,7 +65,7 @@ import java.util.*;
    for(String id:ids){ApiRequest one=request(run,"market");one.query.put("q",id);JsonNode rows=response(metrics.baseOnly()?scenarios.handle(one,actor):scenarios.scoutingMarket(one,actor,run.clubId,metrics.projection,false)).path("data");JsonNode found=null;for(JsonNode row:rows)if(id.equals(row.path("id").asText()))found=row;if(found==null)throw new DomainException("NOT_FOUND","当前存档中找不到对比球员");players.add(found);}
    report.set("meta",Json.MAPPER.valueToTree(Json.map("total",ids.size(),"page",1,"pageSize",ids.size(),"sortBy","requestedOrder","sortDirection","asc","attributeSnapshotId",s.gameSnapshotId,"attributeDictionary",cloud.football.ingestion.game.GameFieldDictionary.VERSION)));report.put("scope","仅比较用户或本对话选定的球员，顺序与playerIds一致；不代表全市场排名。");
   }else throw invalid("未知球探报告");
-  derived(report);report.set("missingCounts",missing(report.path("players")));AgentScoutingMetrics.describe(report,metrics);report.set("verifiedExplanation",AgentScoutingFacts.explain(report));return report;
+  derived(report);report.set("missingCounts",missing(report.path("players")));AgentScoutingMetrics.describe(report,metrics);if("squad_analysis".equals(kind))report.set("squadAssessment",AgentSquadAssessment.assess(report));report.set("verifiedExplanation",AgentScoutingFacts.explain(report));return report;
  }
  static ObjectNode missing(JsonNode rows){ObjectNode result=Json.MAPPER.createObjectNode();for(String field:new String[]{"position","age","annualSalary","overallrating","potential"}){int count=0;for(JsonNode p:rows){JsonNode v=("overallrating".equals(field)||"potential".equals(field))?p.path("gameAttributes").path(field):p.path(field);if(v.isNull()||v.isMissingNode()||v.isTextual()&&v.asText().trim().isEmpty())count++;}result.put(field,count);}return result;}
  static ObjectNode summary(JsonNode rows,int total){
