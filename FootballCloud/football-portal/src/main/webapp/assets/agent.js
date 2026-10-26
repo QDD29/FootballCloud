@@ -34,7 +34,12 @@
  controls.append(send, pause, resume, takeover, reconnect); composer.append(input, controls, el('p', '按授权条件推进，最终执行前确认一次。关闭面板会暂停任务。', 'agent-hint'));
  const settingsPane = el('form', null, 'agent-settings'); settingsPane.hidden = true;
  root.append(header, scope, messages, taskPane, errorBox, composer, settingsPane); document.body.append(launcher, root);
+ function passwordRequired() { const user=app.getSession().user;return Boolean(user&&user.mustChangePassword); }
+ function passwordError() { return Object.assign(new Error('当前账号须先修改初始密码，重新登录后再配置模型和使用交易 Agent。'),{status:403,code:'PASSWORD_CHANGE_REQUIRED'}); }
+ function openPasswordChange() { invalidateView();root.hidden=true;launcher.hidden=false;app.navigate('users','users');const form=document.querySelector&&document.querySelector('#password-form');if(form&&form.scrollIntoView)form.scrollIntoView({block:'start'}); }
+ function showPasswordRequirement() { settingsPane.hidden=scope.hidden=composer.hidden=taskPane.hidden=true;messages.hidden=false;errorBox.hidden=true;messages.replaceChildren(el('h3','请先修改初始密码'),el('p','当前账号仍使用初始密码。请先修改密码并重新登录，再测试、保存模型配置或推进交易。','agent-hint'),button('前往修改密码',openPasswordChange,'primary')); }
  async function api(path, method = 'GET', body) {
+  if(method!=='GET'&&passwordRequired())throw passwordError();
   const generation = state.generation, epoch = state.identityEpoch, owner = app.getSession().user && app.getSession().user.id, command = method !== 'GET' && (path.startsWith('/runs') && !path.endsWith('/step') || ['/followups/prepare','/followups/purchase'].includes(path));
   if (command) { state.localCommands++; renderStatus(); }
   try { const result = (await app.request('/agent' + path, { method, ...(body === undefined ? {} : { body: JSON.stringify(body) }) })).data;
@@ -46,7 +51,7 @@
   catch (e) { if (generation === state.generation && method !== 'GET' && path.startsWith('/runs') && e.status !== 403 && e.code !== 'AGENT_PROVIDER_RATE_LIMITED') { state.needsSync = true; render(); } throw e; }
   finally { if (command && epoch === state.identityEpoch) { state.localCommands--; renderStatus(); } if (state.peerDirty && !state.busy && !state.localCommands) Promise.resolve().then(syncPeer); }
  }
- function fail(e) { errorBox.textContent = state.needsSync ? '连接中断或请求结果未能核对。请点击“恢复连接”读取服务器进度；核对前不会再次执行交易。' : app.failureMessage ? app.failureMessage(e) : e.message; errorBox.hidden = false; }
+ function fail(e) { if(passwordRequired()){showPasswordRequirement();return;}errorBox.textContent = state.needsSync ? '连接中断或请求结果未能核对。请点击“恢复连接”读取服务器进度；核对前不会再次执行交易。' : app.failureMessage ? app.failureMessage(e) : e.message; errorBox.hidden = false; }
  async function attempt(fn) { const selected = state.selected; errorBox.hidden = true; try { await fn(); } catch (e) { if (!e.stale && (selected === state.selected || state.needsSync)) fail(e); } }
  function inView(generation, selected, id) { return generation === state.generation && selected === state.selected && (!id || state.run && state.run.id === id); }
  function scopedRun() { if (state.run && state.run.lineupId !== state.selected) throw new Error('会话与当前存档不一致，请重新选择会话。'); return state.run; }
@@ -70,6 +75,7 @@
  async function open() {
   root.hidden = false; launcher.hidden = true; input.focus(); const epoch = state.identityEpoch;
   if (!app.getSession().user) { renderStatus(); messages.replaceChildren(el('p', '请先登录，再配置模型和选择自己的阵容存档。', 'agent-empty')); send.disabled = true; return; }
+  if(passwordRequired()){showPasswordRequirement();return;}
   state.settings = await api('/settings'); await loadSaves(); if (epoch !== state.identityEpoch) return; render(); if(followup.view)await loadTasks();
   if (!state.settings.configured && !followup.view) await showSettings();
  }
@@ -382,6 +388,7 @@
  window.addEventListener('fc:agent-trade-updated',event=>{if(event.detail&&event.detail.lineupId===state.selected){followup.revision++;followup.detail=followup.data=null;if(followup.view&&!followup.preparing&&!followup.pending&&!root.hidden)attempt(loadTasks);}});
  async function showSettings() {
   if (!app.getSession().user) throw new Error('请先登录。'); const epoch = state.identityEpoch;
+  if(passwordRequired()){showPasswordRequirement();return;}
   const guard = () => { if (epoch !== state.identityEpoch || settingsPane.hidden || !app.getSession().user) { const error = new Error('登录状态已变化，请重新打开模型设置。'); error.stale = true; throw error; } };
   state.settings = await api('/settings'); const s = state.settings;
   settingsPane.replaceChildren(); settingsPane.hidden = false; taskPane.hidden=true; scope.hidden = messages.hidden = composer.hidden = true;

@@ -25,7 +25,8 @@ class Element {
   attempt: async fn => fn(),
   api: async (route, method = 'GET', body) => { requests.push({ route, method, body }); return route === '/settings/test' ? { connected: true, reply: '连接成功' } : method === 'PUT' ? { ...saved, version: 4 } : saved; }
  };
- vm.createContext(sandbox); vm.runInContext(source.slice(start, end), sandbox); await sandbox.showSettings();
+ const guardStart=source.indexOf(' function passwordRequired()'),guardEnd=source.indexOf('\n function passwordError()',guardStart);assert.ok(guardStart>=0&&guardEnd>guardStart);
+ vm.createContext(sandbox); vm.runInContext(source.slice(guardStart,guardEnd)+source.slice(start, end), sandbox); await sandbox.showSettings();
  const labels = settingsPane.children.filter(n => n.tag === 'label');
  const field = title => labels.find(n => n.textContent === title).children[0];
  field('模型名称').value = 'current-draft-model'; field('API Key').value = 'new-draft-fixture-key';

@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "rootCause": "Initial-password change required; role was already ADMIN. Generic 403 text hid the specific server reason.",
+  "fixed": [
+    "Agent and model settings show an initial-password prompt with direct navigation",
+    "Agent non-GET API calls stop locally while password change is required",
+    "Shared error formatter distinguishes initial-password 403 from ordinary permission errors",
+    "Asset version changed so browsers load the correction"
+  ],
+  "java": {
+    "tests": 2494,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nodeSuites": 26,
+  "newNodeSuite": "test_agent_initial_password_ui.cjs",
+  "jsSyntaxChecks": 18,
+  "existingSaveScopesUnchanged": 39,
+  "browserVerified": [
+    "Initial-password prompt",
+    "Settings guard",
+    "Password-page navigation",
+    "Development handoff"
+  ],
+  "boundary": "User must enter and submit a new password, then sign in and configure this account model; assistant did not remove the flag, change credentials, or test a newly entered provider key.",
+  "initialFixtureFailure": "Standalone settings test harness excluded the new real guard and failed ReferenceError; it now includes the actual helper and the original model/key assertions passed on retest.",
+  "initialProbeFailure": "A read-only baseline probe ran while test deployment was restarting and received connection refused; it was repeated only after test health UP."
+}

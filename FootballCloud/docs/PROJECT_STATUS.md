@@ -1,6 +1,6 @@
 # 当前状态
 
-更新：2026-10-26（Asia/Shanghai）。继续使用 `chore/footballcloud-repository-cleanup`，本轮基线 `f418112`，已完成购买权申请与独立买入谈判衔接；最新验证见下文同名章节。实际发布提交以当前分支Git记录为准。本文件是当前状态、验证边界和待办的唯一维护入口；旧阶段结果与冻结audit按各自范围追溯。
+更新：2026-10-26（Asia/Shanghai）。继续使用 `chore/footballcloud-repository-cleanup`，本轮基线 `a396611`，已补齐交易Agent首登改密引导；账号本人的密码修改及模型配置仍待用户完成。最新验证见下文同名章节。实际发布提交以当前分支Git记录为准。本文件是当前状态、验证边界和待办的唯一维护入口；旧阶段结果与冻结audit按各自范围追溯。
 
 ## 已实现范围
 
@@ -611,6 +611,20 @@ DeepSeek `deepseek-flash`实际只读查询“所有仍进行且已到期的租�
 当前计划中的选人、比较、买卖/租借/交换、后续事项及购买权衔接均已有各节限定范围的验收证据。后续优先扩充多供应商与更多实际需求语句的质量验收，再依据用户需求扩展其他业务域；没有加入后台自动成交、跨存档统一授权或任意语言正确性的保证。旧阶段故障矩阵保留其历史范围，本轮不重复声明已全部重跑。
 
 证据：[汇总](../audit/agent-right-handoff-20261025/summary.json)、[浏览器流程](../audit/agent-right-handoff-20261025/browser-verification.json)、[回购](../audit/agent-right-handoff-20261025/buyback-verification.json)、[优先购买权](../audit/agent-right-handoff-20261025/refusal-verification.json)、[状态与重放](../audit/agent-right-handoff-20261025/state-verification.json)、[真实模型](../audit/agent-right-handoff-20261025/model-verification.json)、[范围保护](../audit/agent-right-handoff-20261025/scope-verification.json)、[修复与回归](../audit/agent-right-handoff-20261025/regression.json)、[部署](../audit/agent-right-handoff-20261025/deployment.json)、[确认卡截图](../audit/agent-right-handoff-20261025/browser-buyback-confirmation.png)、[完成截图](../audit/agent-right-handoff-20261025/browser-completed.png)。
+
+## 交易Agent首登改密引导（2026-10-26）
+
+用户在8088登录Guardiola后测试模型出现403。只读核对表明账号已是启用的ADMIN，但mustChangePassword仍为true，原模型配置尚未保存；服务器按首登规则拒绝非GET写入。共享错误格式把“初始密码须先修改”覆盖成了笼统的“没有权限”，Agent又允许先填写、测试配置，导致原因难以识别。
+
+现在Agent打开及模型设置先显示具体的首登改密提示和“前往修改密码”按钮，导航到本人已有密码表单；首登状态下非GET Agent请求在页面端停止，不发送模型测试、配置保存或交易写入。共享错误格式准确识别服务端的首登拒绝，普通权限不足仍保持原提示。更新静态版本确保浏览器加载修复。后端密码规则、账号权限、会话、存档隔离及最终确认均未放宽；没有直接修改数据库标记或代用户设置新密码。
+
+新增Node回归覆盖首登提示、模型设置阻止、无配置/模型写入、改密导航、具体403与普通权限错误区分、正常会话请求。现有独立设置测试最初因仅抽取showSettings而缺少新增真实辅助函数失败，已补入实际函数并重测原模型/Key断言，没有放宽期望。最终26组Node通过，18个JS语法通过；Java8全模块离线verify仍为2494项，0失败/错误/跳过。
+
+8098隔离浏览器实际用仍需改密的同名管理员登录，Agent和模型设置均显示具体提示，点击入口到达空白当前密码/新密码表单，没有提交密码更改；控制台无警告或错误，临时页关闭。8088部署后重新登录并复核相同提示，已为用户打开密码表单。39份既有隔离存档全部sim业务表摘要不变。两环境健康UP，安装EAR/WAR与最终构建SHA256一致，无新迁移；发布前检查实际凭据及常见编码。
+
+尚待用户在页面亲自输入并提交不少于12位的新密码，随后重新登录、为Guardiola账号填写并保存模型配置，再验证连接。当前不能声明该账号已解除首登限制或新填API Key已验收；本轮完成的是原因诊断、准确提示和操作引导，账号本人的密码与模型设置留给用户确认。
+
+证据：[汇总](../audit/agent-first-login-20261026/summary.json)、[浏览器](../audit/agent-first-login-20261026/browser-verification.json)、[部署](../audit/agent-first-login-20261026/deployment.json)、[凭据扫描](../audit/agent-first-login-20261026/credential-scan.json)、[首登提示](../audit/agent-first-login-20261026/browser-guidance.png)、[密码入口](../audit/agent-first-login-20261026/browser-password-entry.png)。
 
 ## 历史验收依据
 

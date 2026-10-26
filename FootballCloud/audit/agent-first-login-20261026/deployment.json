@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "java": {
+    "tests": 2494,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "archives": {
+    "ear": "dc421d1b829ef8a3be9a8a7bffd9da7a6fa29dd85b910eb6dd0425f52450c845",
+    "war": "f8f61e3173f09b8b281ba56a3195853500162a69e53254196c1d519b6a39a997"
+  },
+  "environments": {
+    "development": {
+      "port": 8088,
+      "health": "UP",
+      "archivesMatchFinalBuild": true
+    },
+    "test": {
+      "port": 8098,
+      "health": "UP",
+      "archivesMatchFinalBuild": true
+    }
+  },
+  "newMigration": false,
+  "sourceScope": "Frontend only; backend first-login, session, permission and final-confirmation guards retained"
+}
