@@ -155,7 +155,7 @@ import java.util.*;
  }
  public Object control(String id,Actor actor,String operation){AgentRun r=owned(id,actor,true);
   if("COMPLETED".equals(r.status)&&!"resume".equals(operation))return view(id,actor);
-  if("resume".equals(operation)){guardCooldown(r,actor);if(!Arrays.asList("PAUSED","MANUAL","ERROR").contains(r.status)&&!("WAITING_INPUT".equals(r.status)&&previousPlan(r)))throw new DomainException("VERSION_CONFLICT","当前任务无需恢复");settings(actor);invalidate(r);r.status="READY";r.stepsThisTurn=0;message(r,"system","用户恢复了任务。旧确认卡片已失效。继续前必须重新读取当前存档状态，已完成操作不能重复；方案仍可执行时，必须重新生成确认卡片，不能让用户点击历史卡片。",null,null);}
+  if("resume".equals(operation)){guardCooldown(r,actor);if(!Arrays.asList("PAUSED","MANUAL","ERROR").contains(r.status)&&!("WAITING_INPUT".equals(r.status)&&previousPlan(r)))throw new DomainException("VERSION_CONFLICT","当前任务无需恢复");settings(actor);invalidate(r);r.status="READY";r.stepsThisTurn=0;message(r,"system","任务已恢复，正在核对当前进度。",null,null);}
   else {invalidate(r);r.status="takeover".equals(operation)?"MANUAL":"PAUSED";note(r,"takeover".equals(operation)?"已转为手动接管，现有报价和记录保留。":"任务已暂停，现有报价和记录保留。");}
   if("resume".equals(operation)&&r.requirementsJson!=null&&r.requirementsSequence==r.lastUserSequence){
    List<AgentStep> previous=repo.steps(id);
@@ -253,6 +253,11 @@ import java.util.*;
   if(reply!=null&&reply.message.path("tool_calls").size()==1){ObjectNode assistant=AgentTradeFacts.requested(r,repo.messages(id))||"trade_explain".equals(reply.message.path("tool_calls").path(0).path("function").path("name").asText())||AgentScoutingContext.active(r,repo.steps(id),reply.message.path("tool_calls"))||AgentScoutingContext.requested(r,repo.messages(id))?AgentScoutingContext.retext(reply.message,""):reply.message;message(r,"assistant",assistant.path("content").asText(),assistant,null);JsonNode c=reply.message.path("tool_calls").get(0);step(r,c.path("function").path("name").asText(),AgentModelGateway.parse(c.path("function").path("arguments").asText()),error,"FAILED");toolMessage(r,c,error);r.inputTokens+=reply.inputTokens;r.outputTokens+=reply.outputTokens;r.status="READY";r.stepsThisTurn++;}
   else {r.status="ERROR";step(r,"provider_request",node(Json.map("phase","model")),error,"FAILED");note(r,hint+"。原交易条件和已有记录保留，处理后可手动继续。");}
   if(AgentProviderFailure.stops(code)){r.status="ERROR";if(reply!=null)note(r,hint+"。本轮自动调用已停止，原条件保留，处理后可手动继续。");}
+  if("AGENT_TOOL_ARGUMENTS".equals(code)){
+   long since=r.lastUserSequence;for(AgentMessage m:repo.messages(id))if("system".equals(m.role))since=Math.max(since,m.sequenceNumber);
+   int attempts=0;for(AgentStep s:repo.steps(id))if(s.sequenceNumber>since&&"FAILED".equals(s.status)&&s.resultJson!=null&&code.equals(AgentModelGateway.parse(s.resultJson).path("error").path("code").asText()))attempts++;
+   if(attempts>=3){r.status="PAUSED";note(r,"查询参数连续整理失败，已暂停。你的问题和条件已保留，可以继续重试或补充说明。");}
+  }
   if("AGENT_SECURITY_BLOCKED".equals(code)){r.status="PAUSED";note(r,"安全检查已拦截本轮请求，交易未执行："+hint);}
   r.leaseId=null;r.leaseUntil=0;r.updatedAt=System.currentTimeMillis();
  }
