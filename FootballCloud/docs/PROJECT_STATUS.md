@@ -1,6 +1,18 @@
 # 当前状态
 
-更新：2026-10-27（Asia/Shanghai）。继续使用 `chore/footballcloud-repository-cleanup`，本轮基线 `a5a31d4`，补齐交易委托决策、多目标清单与逐笔确认，已部署8098独立测试环境。普通问答、FC26位置/短板分析、选人与交易衔接保留。当前试用使用已有模型配置的普通测试账号与独立存档。实际发布提交以当前分支Git记录为准。本文件是当前状态、验证边界和待办的唯一维护入口；旧阶段结果与冻结audit按各自范围追溯。
+更新：2026-10-27（Asia/Shanghai）。继续使用 `chore/footballcloud-repository-cleanup`，本轮基线 `4cdeb96`，修复用户原话触发的澄清协议死循环并恢复原暂停任务，已部署8098独立测试环境。交易委托决策、多目标清单、普通问答、FC26位置/短板分析和逐笔确认保留。当前试用使用已有模型配置的普通测试账号与独立存档。实际发布提交以当前分支Git记录为准。本文件是当前状态、验证边界和待办的唯一维护入口；旧阶段结果与冻结audit按各自范围追溯。
+
+## 原话交易衔接与暂停任务恢复（2026-10-27）
+
+用户按“最好的后腰是谁→范围不只是我的球队→我要买前三个”操作，三人清单已保存，但模型记录`maxContractYears=0`并将其列为未知字段；澄清接口却没有这个字段，因此拒绝提问，随后普通文字又触发三次纠错暂停。上一轮明确委托、完整条件案例通过，未覆盖这条无预算原话，不能作为此路径通过的证据。
+
+本轮统一条件记录、澄清schema、服务端状态和前端中文名称，支持合同期限上限的缺失、矛盾及明确修改；合同年限0为无效占位，金额0/布尔false仍是已知条件。模型可直接读取本轮缺失字段及有效字段清单。模型只返回普通文字时，服务器可依据当前已登记、适用且确实未知的字段生成一次只读提问，保留原条件并等待回复；委托项、已知项、缺失对象、旧条件、明确矛盾和只读要求不通过该兜底扩大授权。条件齐全时仍必须工具推进，成交仍须最终确认。
+
+DeepSeek `deepseek-flash`浏览器按上述三句话完整复测：保留Rodri、Declan Rice、Moisés Caicedo，仅出现一次整组预算提问，没有暂停。随后原话“你自己决定，合理即可”生成整组342,337,500 GBP有限方案并自动谈判到Rodri最终确认卡，条件3年/主力、费用0，尚未确认成交。用户原暂停任务通过页面“继续”恢复，保留Rodri、Moisés Caicedo、Declan Rice原顺序；一次服务端核验提问后为`WAITING_INPUT`，没有新报价或成交。原任务完整旧历史保留，不能将旧暂停提示当成当前状态。
+
+最终全模块`build_peer.ps1 -Goal verify -Offline`成功：68份报告、2567项Java测试，0失败/错误/跳过，新增5项澄清协议/兜底/授权边界/矛盾修改回归；条件卡、聊天面板及选人衔接3组Node回归与Agent脚本语法检查通过。部署前备份，8098健康UP，安装包和本轮构建哈希一致。原存档完整财务、名单、交易记录不变，仍17人、现金GBP452,298,054.32；独立副本仅谈判，没有扣款、名单变化或新增成交。本轮验收到最终确认，不把它表述为全部自然语言或所有交易类型重新通过。
+
+证据：[原失败](../audit/agent-clarification-recovery-20261027/01-original-failure.json)、[原话复测](../audit/agent-clarification-recovery-20261027/02-exact-three-messages.json)、[原任务恢复](../audit/agent-clarification-recovery-20261027/03-original-recovered.json)、[委托衔接](../audit/agent-clarification-recovery-20261027/04-delegated-to-confirmation.json)、[业务不变](../audit/agent-clarification-recovery-20261027/05-business-invariants.json)、[最终汇总](../audit/agent-clarification-recovery-20261027/summary.json)。
 
 ## 委托决策与多名球员连续交易（2026-10-27）
 

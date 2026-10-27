@@ -1,0 +1,72 @@
+{
+  "runId": "agent-884b5c71-45a6-4791-8ad5-719bb63197e3",
+  "status": "WAITING_CONFIRMATION",
+  "lastUserSequence": 23,
+  "users": [
+    "最好的后腰是谁",
+    "范围不只是我的球队",
+    "我要买前三个",
+    "你自己决定，合理即可"
+  ],
+  "replies": [
+    "我会按项目数据拟定并推进谈判。Rodri：支出上限 122,500,000.00 GBP，年薪上限 7,840,000.00 GBP；Declan Rice：支出上限 109,112,500.00 GBP，年薪上限 6,983,200.00 GBP；Moisés Caicedo：支出上限 110,725,000.00 GBP，年薪上限 7,086,400.00 GBP。整组剩余支出合计不超过 342,337,500.00 GBP，按清单逐笔办理。未指定的合同拟定3年、主力定位、签字费和经纪费0；已明确条件保持原值。每笔成交前都等你最终确认。"
+  ],
+  "steps": [
+    {
+      "name": "delegate_trade",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "trade_read",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "trade_read",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "prepare_trade",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "prepare_trade",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "prepare_trade",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "prepare_trade",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "request_confirmation",
+      "status": "SUCCEEDED",
+      "code": null
+    }
+  ],
+  "queue": [
+    [
+      "Rodri",
+      "PENDING"
+    ],
+    [
+      "Declan Rice",
+      "PENDING"
+    ],
+    [
+      "Moisés Caicedo",
+      "PENDING"
+    ]
+  ],
+  "unresolved": [],
+  "approvalPending": true
+}

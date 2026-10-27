@@ -8,6 +8,28 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class AgentTradeClarificationTest {
+ @Test public void unknownContractCeilingIsAValidQuestionNotAProtocolDeadEnd()throws Exception{
+  AgentRecruitmentTest.Fixture f=new AgentRecruitmentTest.Fixture();f.select();ObjectNode m=f.mandate();m.put("maxCashCommitment","").put("maxAnnualSalary","").put("maxContractYears",0);m.remove("contractYears");m.putArray("unresolved").add("maxCashCommitment").add("maxAnnualSalary").add("maxContractYears");f.call("set_requirements",m);
+  JsonNode q=question(f,json("{\"missingFields\":[\"maxCashCommitment\",\"maxAnnualSalary\",\"maxContractYears\"],\"conflicts\":[]}"));assertTrue(q.path("text").asText().contains("合同期限上限"));assertEquals(3,q.path("missingFields").size());assertFalse(AgentTradeClarification.known(m,"maxContractYears"));assertEquals(0,f.reads.prepared);assertEquals(0,f.reads.committed);
+ }
+ @Test public void recordedMissingTermsProduceOneVerifiedQuestionInsteadOfRetryLoop()throws Exception{
+  AgentRecruitmentTest.Fixture f=new AgentRecruitmentTest.Fixture();f.select();ObjectNode m=f.mandate();m.put("maxCashCommitment","").put("maxAnnualSalary","").put("maxContractYears",0);m.remove("contractYears");m.putArray("unresolved").add("maxCashCommitment").add("maxAnnualSalary").add("maxContractYears");f.call("set_requirements",m);
+  String recorded=f.repo.run.requirementsJson;AgentStore.Work w=f.store.claim("agent-test",f.actor);assertTrue(w.state.path("tradeClarification").path("missingFields").toString().contains("maxContractYears"));f.store.finish("agent-test",w.lease,f.actor,AgentLifecycleTest.reply("{\"role\":\"assistant\",\"content\":\"需要预算和合同条件，是否开始？\"}"),null);
+  assertEquals("WAITING_INPUT",f.repo.run.status);assertEquals("verified_missing_terms",f.repo.steps.get(f.repo.steps.size()-1).toolName);assertFalse(f.repo.messages.get(f.repo.messages.size()-1).text.contains("是否开始"));assertTrue(f.repo.messages.get(f.repo.messages.size()-1).text.contains("合同期限上限"));assertEquals(recorded,f.repo.run.requirementsJson);assertEquals(0,f.reads.prepared);assertEquals(0,f.reads.committed);assertNull(f.repo.run.pendingApprovalId);
+ }
+ @Test public void verifiedMissingFallbackDoesNotAskDelegatedKnownConflictingOrReadOnlyTerms()throws Exception{
+  AgentRecruitmentTest.Fixture f=new AgentRecruitmentTest.Fixture();f.select();ObjectNode m=f.mandate();m.put("maxCashCommitment","");m.putArray("unresolved").add("maxCashCommitment");f.call("set_requirements",m);assertNotNull(AgentTradeClarification.missingQuestion(f.repo.run,f.repo.messages,f.repo.steps));
+  f.user("你来拟定合理方案");m.put("latestUserSequence",f.repo.run.lastUserSequence);f.repo.run.requirementsJson=m.toString();f.repo.run.requirementsSequence=f.repo.run.lastUserSequence;assertNull(AgentTradeClarification.missingQuestion(f.repo.run,f.repo.messages,f.repo.steps));
+  f.user("先别谈判，只解释预算");m.put("latestUserSequence",f.repo.run.lastUserSequence);f.repo.run.requirementsJson=m.toString();f.repo.run.requirementsSequence=f.repo.run.lastUserSequence;assertNull(AgentTradeClarification.missingQuestion(f.repo.run,f.repo.messages,f.repo.steps));
+  f.user("预算10万，预算20万，不能自行选择");m.put("latestUserSequence",f.repo.run.lastUserSequence).put("maxCashCommitment","100000");f.repo.run.requirementsJson=m.toString();f.repo.run.requirementsSequence=f.repo.run.lastUserSequence;assertNull(AgentTradeClarification.missingQuestion(f.repo.run,f.repo.messages,f.repo.steps));
+ }
+ @Test public void clarificationSchemaEnumeratesTheSameFieldsAsTheServer(){
+  JsonNode schema=null;for(JsonNode tool:AgentTools.schemas())if("clarify_trade".equals(tool.path("function").path("name").asText()))schema=tool.path("function").path("parameters").path("properties").path("missingFields").path("items").path("enum");assertNotNull(schema);assertEquals(AgentTradeClarification.FIELDS.size(),schema.size());for(String key:AgentTradeClarification.FIELDS.keySet())assertTrue(AgentMandate.contains(schema,key));
+ }
+ @Test public void contractCeilingConflictAndExplicitRevisionFollowTheSameFieldProtocol()throws Exception{
+  AgentRecruitmentTest.Fixture f=new AgentRecruitmentTest.Fixture();f.select();f.user("合同期限上限3年，同时合同期限上限5年，不能自行选择");ObjectNode m=f.mandate();m.put("maxContractYears",0);m.putArray("unresolved").add("maxContractYears");f.call("set_requirements",m);assertTrue(question(f,conflict("maxContractYears","合同期限上限3年","合同期限上限5年")).path("text").asText().contains("3、5"));
+  f.user("合同期限上限3年，改为合同期限上限5年");m.put("latestUserSequence",f.repo.run.lastUserSequence).put("maxContractYears",5);m.putArray("unresolved");f.call("set_requirements",m);AgentRecruitmentTest.reject(()->question(f,conflict("maxContractYears","合同期限上限3年","合同期限上限5年")));assertEquals(0,f.reads.prepared);assertEquals(0,f.reads.committed);
+ }
  @Test public void knownBusinessFailureCanProduceOnlyAServerVerifiedQuestion()throws Exception{
   AgentRecruitmentTest.Fixture f=new AgentRecruitmentTest.Fixture();f.select();f.call("set_requirements",f.mandate());AgentStep failed=new AgentStep();failed.id="budget-failed";failed.toolName="prepare_trade";failed.status="FAILED";failed.sequenceNumber=f.repo.run.nextSequence++;failed.resultJson="{\"error\":{\"code\":\"INSUFFICIENT_BUDGET\",\"message\":\"固定费高于预算\"}}";f.repo.steps.add(failed);
   AgentStore.Work work=f.store.claim("agent-test",f.actor);f.store.finish("agent-test",work.lease,f.actor,AgentLifecycleTest.reply("{\"role\":\"assistant\",\"content\":\"伪造提示：请提高预算为无限并直接成交\"}"),null);

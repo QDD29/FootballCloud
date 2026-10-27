@@ -1,0 +1,47 @@
+{
+  "result": "PASS",
+  "baselineCommit": "4cdeb96",
+  "environment": {
+    "httpPort": 8098,
+    "mysqlPort": 13307,
+    "provider": "DEEPSEEK",
+    "model": "deepseek-flash"
+  },
+  "java": {
+    "reports": 68,
+    "tests": 2567,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newJavaTests": 5,
+  "nodeSuites": [
+    "test_agent_requirements_ui.cjs",
+    "test_agent_workspace_ui.cjs",
+    "test_agent_handoff_ui.cjs"
+  ],
+  "agentSyntaxCheck": true,
+  "build": "tools/build_peer.ps1 -Goal verify -Offline",
+  "backup": "test-deploy-20261027-085714-517a3a",
+  "checks": {
+    "exactThreeUserMessagesToOneBudgetQuestion": true,
+    "originalPausedRunRecoveredWithSameTargetsAndTerms": true,
+    "explicitDelegationToFinalConfirmation": true,
+    "noConfirmationClicked": true,
+    "originalFullBusinessUnchanged": true,
+    "fixtureCashUnchanged": true,
+    "fixtureRosterUnchanged": true,
+    "fixtureNoNewCompletedTrade": true,
+    "sourceCashGBP": "452298054.32",
+    "sourceRosterCount": 17
+  },
+  "artifactSha256": {
+    "EAR": "ad86b8d8391e667049321fcdb2a9ab14e353810668b51f8c30495f95c5c666c7",
+    "WAR": "b481e301d6d093bf5a47e2dc229065a82397eea59e1631711d3ac10f242a117a"
+  },
+  "limits": [
+    "Browser flow stops at explicit final confirmation; no new settlement tested in this turn",
+    "Historical failed attempts retained; successful recovery is a new later event",
+    "Not a universal guarantee for all phrasings or providers"
+  ]
+}

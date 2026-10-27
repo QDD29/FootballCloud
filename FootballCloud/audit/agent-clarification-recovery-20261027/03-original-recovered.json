@@ -1,0 +1,91 @@
+{
+  "runId": "agent-86610440-f17e-4291-a6aa-1dbbb4945341",
+  "status": "WAITING_INPUT",
+  "lastUserSequence": 15,
+  "users": [
+    "最好的后腰是谁",
+    "范围不只是我的球队",
+    "我要买前三个"
+  ],
+  "replies": [
+    "模型未能按已记录条件继续推进，任务已暂停；原条件保留，尚未成交。可以检查操作记录后继续。",
+    "还需确定我方总现金支出上限、我方完整年薪上限、合同期限上限。你可以指定这些条件，也可以说“你来拟定合理方案”，我会按当前项目数据提出方案并继续谈判，成交前再由你确认。"
+  ],
+  "steps": [
+    {
+      "name": "transfer_queue",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "queue_selected",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "trade_read",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "clarification_gate",
+      "status": "FAILED",
+      "code": null
+    },
+    {
+      "name": "set_requirements",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "clarify_trade",
+      "status": "FAILED",
+      "code": "AGENT_CLARIFICATION_REQUIRED"
+    },
+    {
+      "name": "clarification_gate",
+      "status": "FAILED",
+      "code": null
+    },
+    {
+      "name": "clarification_gate",
+      "status": "FAILED",
+      "code": null
+    },
+    {
+      "name": "trade_read",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "delegate_trade",
+      "status": "FAILED",
+      "code": "AGENT_CLARIFICATION_REQUIRED"
+    },
+    {
+      "name": "verified_missing_terms",
+      "status": "SUCCEEDED",
+      "code": null
+    }
+  ],
+  "queue": [
+    [
+      "Rodri",
+      "PENDING"
+    ],
+    [
+      "Moisés Caicedo",
+      "PENDING"
+    ],
+    [
+      "Declan Rice",
+      "PENDING"
+    ]
+  ],
+  "unresolved": [
+    "maxCashCommitment",
+    "maxAnnualSalary",
+    "maxContractYears"
+  ],
+  "approvalPending": false
+}

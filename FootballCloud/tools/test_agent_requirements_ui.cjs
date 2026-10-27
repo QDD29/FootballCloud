@@ -12,6 +12,7 @@ const run = { status: 'WAITING_INPUT', messages: [{ role: 'user', sequence: 5 }]
 let result = text(context.requirementCard(run));
 assert.match(result, /交易条件/); assert.match(result, /还需补充：金额单位、年薪上限/); assert.doesNotMatch(result, /£300|£0/);
 run.requirements.unresolved=['signingFee','agentFee']; const named=text(context.requirementCard(run));assert.match(named,/签字费/);assert.match(named,/经纪费/);assert.doesNotMatch(named,/signingFee|agentFee/);
+run.requirements.unresolved=['maxContractYears'];const ceiling=text(context.requirementCard(run));assert.match(ceiling,/合同期限上限/);assert.doesNotMatch(ceiling,/maxContractYears/);
 run.messages.push({ role: 'user', sequence: 9 });
 result = text(context.requirementCard(run)); assert.match(result, /已记录条件，等待重新核对/); assert.doesNotMatch(result, /条件已修改|支出上限|£300|£0/);
 run.requirements.latestUserSequence = 9; run.requirements.unresolved = []; run.requirements.maxCashCommitment = '3000000'; run.requirements.maxAnnualSalary = '300000';

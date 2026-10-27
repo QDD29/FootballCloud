@@ -253,6 +253,8 @@ import java.util.*;
   if(calls.size()==0&&(factualQuestion||scouting&&AgentScoutingContext.latest(r,repo.steps(id),true)==null)){answerGate(r,reply,factualQuestion);return;}
   if(scouting&&calls.size()==0){AgentScoutingContext.Selection selected=AgentScoutingContext.latest(r,repo.steps(id),true);verified=refreshScouting(r,actor,selected);assistant=AgentScoutingContext.canonical(AgentScoutingFacts.explain(verified).path("text").asText(),verified);}
   if(handoff&&calls.size()==0&&AgentTradeClarification.gate(r,repo.messages(id))){
+   ObjectNode missing=AgentTradeClarification.missingQuestion(r,repo.messages(id),repo.steps(id));
+   if(missing!=null){note(r,missing.path("text").asText());step(r,"verified_missing_terms",Json.MAPPER.createObjectNode(),missing,"SUCCEEDED");r.inputTokens+=reply.inputTokens;r.outputTokens+=reply.outputTokens;r.stepsThisTurn++;r.status="WAITING_INPUT";r.leaseId=null;r.leaseUntil=0;return;}
    JsonNode failed=AgentTradeClarification.state(r,repo.steps(id)).path("latestFailedTrade");
    if(failed.hasNonNull("blockedStepId")){
     ObjectNode args=Json.MAPPER.createObjectNode();args.putArray("missingFields");args.putArray("conflicts");args.put("blockedStepId",failed.path("blockedStepId").asText());JsonNode question=null;
