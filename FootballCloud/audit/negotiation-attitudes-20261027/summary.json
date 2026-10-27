@@ -1,0 +1,30 @@
+{
+  "attitudes": [
+    "咄咄逼人",
+    "平易近人",
+    "实事求是"
+  ],
+  "default": "FACTUAL",
+  "browserSwitchedAllThree": true,
+  "persistedAfterRefresh": "FACTUAL",
+  "newModelReplyForEachAttitude": true,
+  "replies": [
+    {
+      "attitude": "AGGRESSIVE",
+      "summary": "这份报价与我们的估值差距太大，完全不够诚意。作为主力级球员，条件必须显著上调，否则没有继续谈的基础。"
+    },
+    {
+      "attitude": "FRIENDLY",
+      "summary": "感谢你的这份正式报价，我们确实愿意认真谈。不过就目前的价位来看，和我们对该球员的估值还有一段距离，希望双方能在转会费上再靠近一些，找到一个彼此都能接受的位置。"
+    },
+    {
+      "attitude": "FACTUAL",
+      "summary": "当前报价低于我方对该球员的估值区间起点，尚不足以达成一致。如需推进，转会费需有小幅上调，结构可保持全额首付。"
+    }
+  ],
+  "quoteTermsAndRoundsUnchanged": true,
+  "originalAndCopyBusinessUnchanged": true,
+  "scope": "opponent explanation tone only; no financial-rule changes",
+  "javaTests": 2712,
+  "nodeGroups": 9
+}
