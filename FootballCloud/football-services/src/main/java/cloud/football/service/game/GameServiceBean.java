@@ -58,6 +58,11 @@ public class GameServiceBean implements DomainEndpoint {
    return approvedAttribute(snapshotId,match.gamePlayerId,rawCode);
   return null;
  }
+ public Map<String,String> confirmedRealPlayerLinks(String mappingVersion){
+  Map<String,String> out=new HashMap<String,String>();Set<String> ambiguous=new HashSet<String>();Map<String,Set<String>> reverse=new HashMap<String,Set<String>>();
+  for(PlayerIdentityMatch m:repo.confirmedForVersion(mappingVersion)){if(!"CONFIRMED".equals(m.status)||!mappingVersion.equals(m.mappingVersion))continue;if(out.containsKey(m.gamePlayerId)&&!out.get(m.gamePlayerId).equals(m.realPlayerId))ambiguous.add(m.gamePlayerId);else out.put(m.gamePlayerId,m.realPlayerId);Set<String> games=reverse.get(m.realPlayerId);if(games==null){games=new HashSet<String>();reverse.put(m.realPlayerId,games);}games.add(m.gamePlayerId);}
+  for(Set<String> games:reverse.values())if(games.size()>1)ambiguous.addAll(games);for(String id:ambiguous)out.remove(id);return out;
+ }
  public Map<String,Map<String,BigDecimal>> marketAttributes(String snapshotId,String mappingVersion){
   requiredSnapshot(snapshotId);
   if(mappingVersion==null||mappingVersion.isEmpty())throw new DomainException("INVALID_INPUT","mappingVersion必填");

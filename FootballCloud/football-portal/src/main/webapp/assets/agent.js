@@ -309,6 +309,18 @@
    const history = el('details', null, 'agent-scouting-history'); history.append(el('summary', '历史报告：' + {squad_analysis:'阵容资料分析',candidates:'候选球员',comparison:'球员对比'}[report.reportType]), card); return history;
   });
  }
+ function playerMiniCard(p, report, index) {
+  const profile=p.playerProfile||{},source=p.subjectRef||'',real=profile.realPlayerId||(p.originType==='REAL'&&source.startsWith('REAL:')?source:null),game=profile.gamePlayerId||(p.originType==='GAME'&&source.startsWith('GAME:FC26:PLAYER:')?source:null),snapshot=profile.gameSnapshotId||report&&report.meta&&report.meta.attributeSnapshotId;
+  const card=el('div',null,'agent-player-mini'),name=p.name||'未命名球员';
+  const portrait=profile.portraitId||real||game;
+  if(window.fcMedia&&window.fcMedia.image)card.append(window.fcMedia.image('player',portrait,name,'agent-player-photo'));else card.append(el('span','暂无头像','agent-player-photo agent-player-placeholder'));
+  const info=el('div',null,'agent-player-copy');info.append(el('h4',(index==null?'':(index+1)+'. ')+name));
+  const age=p.age!=null?p.age:p.values&&p.values.age,position=p.position||p.values&&p.values.position;
+  info.append(el('p',[p.clubName||(p.availability==='FREE_AGENT'?'模拟自由球员':'所属球队未知'),position||'位置未知',age==null?null:age+' 岁（项目）'].filter(Boolean).join(' · '),'agent-hint'));
+  const validReal=typeof real==='string'&&real.startsWith('REAL:'),validGame=typeof game==='string'&&game.startsWith('GAME:FC26:PLAYER:')&&snapshot;
+  if(validReal||validGame){const link=el('a',validReal?'查看球员详情 ↗':'查看 FC 资料 ↗','agent-player-detail');link.href=validReal?'#players':'#game';link.setAttribute('aria-label','查看 '+name+(validReal?' 的球员详情':' 的 FC 资料'));link.addEventListener('click',event=>{event.preventDefault();attempt(async()=>{await close();window.dispatchEvent(new CustomEvent(validReal?'fc:open-real-record':'fc:open-game-player',{detail:validReal?{type:'PLAYER',subjectId:real,seasonId:profile.seasonId||undefined}:{subjectId:game,version:snapshot}}));});});info.append(link);}else info.append(el('small','详情暂未关联','agent-hint'));
+  card.append(info);return card;
+ }
  function scoutingCard(report, current, run) {
   const card = el('section', null, 'agent-card agent-scouting'), kind = report.reportType, meta = report.meta || {};
   const title = {squad_analysis:'阵容资料分析', candidates:'候选球员', comparison:'球员对比'}[kind];
@@ -355,7 +367,7 @@
   const list = el(kind === 'squad_analysis' ? 'details' : 'div', null, 'agent-candidate-list');
   if (kind === 'squad_analysis') list.append(el('summary', `查看 ${shown} 名球员的项目数据`));
   report.players.forEach((p, index) => {
-   const row = el('article', null, 'agent-candidate');row.append(el('h4', `${index + 1}. ${p.name}`), el('p', p.clubName || (p.availability === 'FREE_AGENT' ? '模拟自由球员' : '所属球队未知'), 'agent-hint'));
+   const row = el('article', null, 'agent-candidate');row.append(playerMiniCard(p,report,index));
    const attrs = p.gameAttributes || {}, status = {AVAILABLE:'读取时可谈判', FREE_AGENT:'已确认模拟自由球员', NEGOTIATION_LOCKED:'已被报价占用', LOANED_OUT:'租借中', PENDING_REVIEW:'归属待核对'};
    if(kind!=='comparison')facts(row, [['FC 总评 / 潜力', `${numeric(attrs.overallrating)} / ${numeric(attrs.potential)}`], ['模拟估值', money(p.simulatedValuation)]]);
    if(extraMetrics.length&&kind!=='comparison'){const metrics=el(extraMetrics.length>5?'details':'div');if(extraMetrics.length>5)metrics.append(el('summary',`查看 ${extraMetrics.length} 项关注能力`));facts(metrics,extraMetrics.map(d=>[d.label,numeric(attrs[d.code])]));row.append(metrics);}
@@ -398,7 +410,8 @@
   const brief=!stale&&m.scoutingBasis&&report&&report.reportId===m.scoutingBasis.reportId&&Number(report.latestUserSequence)===latest?scoutingBrief(report):null;
   const bubble=el('div',null,'agent-message '+m.role);bubble.append(el('small',m.role==='user'?'你':'交易 Agent'),document.createTextNode(brief||text));
   if(brief){const explanation=el('details',null,'agent-full-explanation');explanation.append(el('summary','查看完整分析'),el('p',text));bubble.append(explanation);}
-  if(m.contractSearch&&m.questionBasis&&Number(m.questionBasis.latestUserSequence)===latest){const r=m.contractSearch;for(const [key,label] of [['exactPlayers','按精确日期符合'],['yearPlayers','按FC年份确定符合'],['possiblePlayers','边界待确认，可能符合']]){const rows=r[key]||[];if(!rows.length)continue;const group=el('details',null,'agent-contract-results');group.append(el('summary',`${label}（${rows.length} 人）`));const list=el('ol');let shown=0;const more=button('继续显示',()=>append());function append(){for(const p of rows.slice(shown,shown+20)){const item=el('li');item.append(el('strong',p.name),document.createTextNode(` · ${p.clubName||'球队未知'} · ${p.position||'位置未知'} · ${key==='exactPlayers'?`${projectTime(p.contractEndAt)}到期，剩${p.contractDaysRemaining}天`:`FC快照 ${p.gameContractEndYear} 年到期${key==='possiblePlayers'?'，具体月日待确认':''}`}`));list.append(item);}shown=Math.min(rows.length,shown+20);more.hidden=shown>=rows.length;more.textContent=`继续显示（还有 ${rows.length-shown} 人）`;}append();group.append(list,more);bubble.append(group);}}
+  if(m.contractSearch&&m.questionBasis&&Number(m.questionBasis.latestUserSequence)===latest){const r=m.contractSearch;for(const [key,label] of [['exactPlayers','按精确日期符合'],['yearPlayers','按FC年份确定符合'],['possiblePlayers','边界待确认，可能符合']]){const rows=r[key]||[];if(!rows.length)continue;const group=el('details',null,'agent-contract-results');group.append(el('summary',`${label}（${rows.length} 人）`));const list=el('ol');let shown=0;const more=button('继续显示',()=>append());function append(){for(const p of rows.slice(shown,shown+20)){const item=el('li');item.append(playerMiniCard(p,null,null),document.createTextNode(` · ${key==='exactPlayers'?`${projectTime(p.contractEndAt)}到期，剩${p.contractDaysRemaining}天`:`FC快照 ${p.gameContractEndYear} 年到期${key==='possiblePlayers'?'，具体月日待确认':''}`}`));list.append(item);}shown=Math.min(rows.length,shown+20);more.hidden=shown>=rows.length;more.textContent=`继续显示（还有 ${rows.length-shown} 人）`;}append();group.append(list,more);bubble.append(group);}}
+  if(Array.isArray(m.playerCards)&&m.playerCards.length){const cards=el('div',null,'agent-answer-players');for(const p of m.playerCards)cards.append(playerMiniCard(p,null,null));bubble.append(cards);}
   if(!stale)return bubble;
   const previous=el('details',null,'agent-scouting-history');previous.append(el('summary','查看之前的分析'),bubble);return previous;
  }

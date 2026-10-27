@@ -30,7 +30,7 @@ final class BuyNegotiationDialogue {
   return null;
  }
  static ArrayNode publicHistory(JsonNode dialogue){
-  ArrayNode result=Json.MAPPER.createArrayNode();for(int i=Math.max(0,dialogue.size()-16);i<dialogue.size();i++){JsonNode d=dialogue.path(i);if(Arrays.asList("buyer","club","player").contains(d.path("role").asText()))result.add(d);}return result;
+  ArrayNode result=Json.MAPPER.createArrayNode();for(int i=Math.max(0,dialogue.size()-16);i<dialogue.size();i++){JsonNode d=dialogue.path(i);if(Arrays.asList("buyer","club","player").contains(d.path("role").asText())){ObjectNode publicEntry=Json.MAPPER.createObjectNode();for(String key:new String[]{"role","text","at"})if(d.has(key))publicEntry.set(key,d.get(key));result.add(publicEntry);}}return result;
  }
  static ArrayNode userHistory(JsonNode dialogue){ArrayNode result=Json.MAPPER.createArrayNode();for(int i=Math.max(0,dialogue.size()-24);i<dialogue.size();i++){JsonNode d=dialogue.path(i);if("human".equals(d.path("role").asText()))result.add(d);}return result;}
  static JsonNode counter(String stage,JsonNode stored,JsonNode policy,JsonNode offer,JsonNode limits){

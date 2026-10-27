@@ -9,7 +9,7 @@ import java.util.*;
 final class AgentConversationContext {
  private AgentConversationContext(){}
  static ObjectNode wire(AgentRun run,AgentMessage message,List<AgentStep> steps){
-  ObjectNode wire=AgentScoutingContext.historyWire(run,message,steps);wire.remove("contractSearch");if(wire.path("clarificationRejected").asBoolean()){wire.remove("clarificationRejected");wire.remove("rejectedText");}if(!"tool".equals(message.role)||!wire.hasNonNull("content"))return wire;
+  ObjectNode wire=AgentScoutingContext.historyWire(run,message,steps);wire.remove("contractSearch");wire.remove("playerCards");if(wire.path("clarificationRejected").asBoolean()){wire.remove("clarificationRejected");wire.remove("rejectedText");}if(!"tool".equals(message.role)||!wire.hasNonNull("content"))return wire;
   AgentStep own=null;for(AgentStep step:steps)if(step.sequenceNumber==message.sequenceNumber)own=step;
   boolean old=message.sequenceNumber<run.lastUserSequence||"trade_explain".equals(wire.path("name").asText())&&message.sequenceNumber<AgentTradeFacts.lastRevision(steps);
   if(!old&&own!=null&&"trade_read".equals(own.toolName))for(AgentStep newer:steps)if(newer.sequenceNumber>own.sequenceNumber&&"trade_read".equals(newer.toolName)&&"SUCCEEDED".equals(newer.status)&&AgentModelGateway.parse(own.argumentsJson).equals(AgentModelGateway.parse(newer.argumentsJson)))old=true;

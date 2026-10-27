@@ -2,3 +2,6 @@
 
 .fc-buy-negotiation button{appearance:none;border:1px solid #ded4ef;border-radius:10px;background:white;color:#6240a0;padding:8px 12px;font:inherit;cursor:pointer}.fc-buy-negotiation button.primary{background:#7045c2;border-color:#7045c2;color:white;font-weight:600}.fc-buy-negotiation button:disabled{opacity:.45;cursor:default}.fc-buy-negotiation button:focus-visible{outline:3px solid #ad91e4;outline-offset:2px}
 .buy-pause-notice{padding:14px 18px;margin:12px 0 18px;background:#fff7e8;border:1px solid #edd7ac;border-radius:12px;color:#73521e}.buy-pause-notice p{margin:6px 0 0;line-height:1.6}.buy-message.assistant{background:#eef3fb;border-left:3px solid #8c9ec6}.fc-buy-negotiation button[aria-pressed=true]{background:#eee7f8;color:#553286;opacity:1}
+
+.buy-decision-reason{margin-top:9px;padding-top:8px;border-top:1px solid rgba(114,65,193,.14);font-size:12px;color:#65576f;line-height:1.6}
+.buy-decision-reason strong{font-size:11px;font-weight:600}.buy-decision-reason p{margin:3px 0!important}.buy-decision-reason small,.buy-reason-missing{font-size:10px;color:#91849c}

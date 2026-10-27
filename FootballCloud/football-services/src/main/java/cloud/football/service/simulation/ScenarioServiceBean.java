@@ -4,6 +4,7 @@ import javax.ejb.*;import com.fasterxml.jackson.databind.JsonNode;import java.ut
 import cloud.football.persistence.catalog.CatalogEntry;import cloud.football.persistence.catalog.CatalogRepository;
 import cloud.football.service.catalog.CatalogSearch;
 @Stateless @LocalBean public class ScenarioServiceBean implements DomainEndpoint {
+ @EJB private SimulationPlayerLinks playerLinks;
  @EJB private cloud.football.service.provenance.PublicationServiceBean publicationService;@EJB private cloud.football.service.game.GameServiceBean game;@EJB private SimulationRepository repo;@EJB private IdentityRepository identities;@EJB private IdentityServiceBean identity;@EJB private SimulationAccess access;@EJB private CatalogServiceBean catalog;@EJB private CatalogRepository catalogRepository;
  private String id(String prefix){return prefix+UUID.randomUUID();}
  public ApiResponse handle(ApiRequest r,Actor actor){Requests.authenticated(actor);JsonNode b=Json.body(r);
@@ -103,6 +104,7 @@ import cloud.football.service.catalog.CatalogSearch;
   long offset=((long)page-1L)*size;
   int from=(int)Math.min(offset,total),to=Math.min(total,from+size);
   List<Object> out=new ArrayList<Object>();
+  Map<String,String> confirmedLinks=playerLinks==null?Collections.<String,String>emptyMap():playerLinks.confirmed(scenario);
   for(MarketFilters.Candidate candidate:selected.subList(from,to)){
    SimulationPlayer player=playerIndex.get(candidate.id);
    Registration registration=registrationIndex.get(candidate.id);
@@ -122,7 +124,7 @@ import cloud.football.service.catalog.CatalogSearch;
    BigDecimal simulatedValuation=candidate.simulatedValue;
    cloud.football.ingestion.game.GamePositionDictionary.Profile gamePosition="GAME".equals(player.originType)?positionIndex.get(player.subjectRef):null;
    out.add(Json.map("id",player.id,"name",player.displayName,"subjectRef",player.subjectRef,
-    "originType",player.originType,"owningClub",registration.owningClub,"playingClub",registration.playingClub,
+    "playerProfile",SimulationPlayerLinks.profile(scenario,player,confirmedLinks),"originType",player.originType,"owningClub",registration.owningClub,"playingClub",registration.playingClub,
     "clubName",candidate.clubName,"leagueId",candidate.leagueId,"position",candidate.position,
     "positionOrigin",candidate.position==null?"UNKNOWN":gamePosition==null?"REAL_SOURCE":"GAME_FC26",
     "primaryPosition",gamePosition==null?null:gamePosition.primary,"secondaryPositions",gamePosition==null?Collections.emptyList():gamePosition.secondary,
