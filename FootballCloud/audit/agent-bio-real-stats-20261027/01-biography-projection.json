@@ -1,0 +1,13 @@
+[
+  {
+    "id": "copy-101cb7e8-c310-41e3-bd33-f224564ac659",
+    "name": "Erling Haaland",
+    "subjectRef": "GAME:FC26:PLAYER:239085",
+    "birthDate": "2000-07-21",
+    "gameJoinDate": "2022-07-01",
+    "preferredFoot": "LEFT",
+    "age": 26,
+    "ageSource": "GAME_BIRTH_DATE_AT_SIMULATION_CLOCK",
+    "biographyDictionary": "FC26-BIO-1"
+  }
+]

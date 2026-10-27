@@ -1,0 +1,68 @@
+{
+  "result": "PASS",
+  "testedAt": "2026-10-27 Asia/Shanghai",
+  "baseCommit": "c46485ab1254759d981633b5ba9195522eda7df0",
+  "providerModel": "deepseek-flash",
+  "environment": "isolated existing 8098/13307; no migration or reimport",
+  "java": {
+    "reports": 72,
+    "tests": 2613,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "newTestsSinceBase": 26,
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/build_peer.ps1 -Goal verify -Offline"
+  },
+  "javascript": {
+    "syntax": "agent.js PASS",
+    "regressions": [
+      "test_agent_scouting_ui.cjs PASS",
+      "test_agent_workspace_ui.cjs PASS",
+      "test_agent_requirements_ui.cjs PASS"
+    ]
+  },
+  "projection": {
+    "allProjectedPlayers": 546,
+    "pagesChecked": 6,
+    "allSourceBirthdaysJoinDatesAndFeetMatch": true,
+    "rawRows": 546,
+    "footCounts": {
+      "RIGHT": 399,
+      "LEFT": 147
+    },
+    "ageSourceCounts": {
+      "GAME_BIRTH_DATE_AT_SIMULATION_CLOCK": 546
+    }
+  },
+  "browser": {
+    "calendarFollowup": "150 days within -> two calendar years: 731, Ashley Barnes, ST/all preserved",
+    "biography": "Haaland 2000-07-21 / 2022-07-01 / LEFT / age26",
+    "combinedFilters": "LEFT/age<=23/birth>=2003-01-01/join>=2024-01-01 top3 Cherki/Savinho/Wharton; changing only RIGHT preserves others -> Wirtz/Simons/Kayode",
+    "factualComparison": "first two dates and foot, one fresh short answer",
+    "realRanking": "2025/26 FPL goals 27/22/17",
+    "realCompare": "PL/FPL assists separate, differences calculated on server",
+    "per90": "FPL >=900 minutes, same-source paired denominator; different top3",
+    "unknownAndZero": "Hickey FPL goals/assists0 vs PL unavailable; FPL minutes679 / PL685",
+    "unsupportedSeason": "2026/27 initially hit prose gate three times; fixed to one verified availability answer",
+    "identity": "initial model fell back from wrong simulation ID to same-name REAL query; fixed scoped identity requirement; unconfirmed simulation identity returns no statistics; explicit independent REAL query works",
+    "originalDialogueRestored": "Original save and original paused history retained; new two-year query returns Barnes731 days; user tab remains logged in"
+  },
+  "business": {
+    "sourceBusinessUnchanged": true,
+    "fixtureBusinessUnchanged": true,
+    "sourceCashGBP": "150317854.32",
+    "sourceRoster": 20
+  },
+  "deployment": {
+    "backup": "test-deploy-20261027-103244-9106a0",
+    "earSha256": "e8b845e708377c2b137a4cd9e5deee426bd22e05a48347a9667c2686c54cd275",
+    "warSha256": "a597d5a279304508b5d620715ee40b949aab7e0ec00919cbdab915bf60937bab"
+  },
+  "limits": [
+    "Only imported REAL season2025/26 is provided; 2026/27 is unavailable",
+    "FC biography is snapshot metadata, not independently verified REAL identity",
+    "Historical wrong messages retained for audit",
+    "No claim that all trading execution workflows were re-tested this turn",
+    "All SIM/REAL mappings require unique CONFIRMED links; independent lookup does not authorize trading"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "dictionary": "FC26-BIO-1",
+  "productGate": "FC26 / FC26-DIRECT-1",
+  "dateEpoch": "1582-10-14",
+  "fields": {
+    "birthdate": "birthDate ISO calendar date",
+    "playerjointeamdate": "gameJoinDate, historical GAME snapshot team joining date, never current SIM contract start",
+    "preferredfoot": {
+      "decodedCsv1": "RIGHT",
+      "decodedCsv2": "LEFT",
+      "packedBit0": "RIGHT before metadata range-low offset +1",
+      "packedBit1": "LEFT before metadata range-low offset +1",
+      "other": "UNKNOWN"
+    }
+  },
+  "rawRowCount": 546,
+  "preferredFootCounts": {
+    "1": 399,
+    "2": 147
+  },
+  "primarySources": [
+    {
+      "url": "https://github.com/Alexy-Lin/FC26-Squads-Editor/blob/33853b782c881ae9b5b652daccde74faeb16999d/services/birthdates.py",
+      "supports": "Lilian epoch and calendar-date conversion"
+    },
+    {
+      "url": "https://github.com/Alexy-Lin/FC26-Squads-Editor/blob/33853b782c881ae9b5b652daccde74faeb16999d/data/fifa_ng_db-meta.xml",
+      "supports": "preferredfoot bit depth 1, decoded range 1..2; date fields types"
+    },
+    {
+      "url": "https://github.com/mhirst1992/fc26-save-parser/blob/6c4e89a8ec15bf5aa23c11e58182500d8fb71f3d/src/fc26_extract.py",
+      "supports": "join date uses same epoch; packed foot bit1 left / bit0 right"
+    }
+  ],
+  "limitations": [
+    "Community parser and metadata evidence, not an EA official schema",
+    "No real identity merge without unique CONFIRMED mapping",
+    "Unknown dates, unsupported product/dictionary and foot codes stay null; raw archives are unchanged"
+  ],
+  "statistics": {
+    "season": "REAL:PL:SEASON:2025-26",
+    "sourceRegistry": "AnalyticsMetric REAL, 42 codes",
+    "aggregation": "Reuse RealAnalyticsLoader and AnalyticsPlayer.Cell",
+    "per90": "same-source paired metric/minute rows; unknown or zero denominator => null",
+    "zero": "known numeric 0, distinct from unknown",
+    "publication": "unique released tuple of catalog, GAME snapshot and identity version; no silent active-release fallback"
+  }
+}

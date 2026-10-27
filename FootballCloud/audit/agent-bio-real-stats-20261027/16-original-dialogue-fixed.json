@@ -1,0 +1,14 @@
+{
+  "runId": "agent-865daa95-a7d8-468b-b762-480de14840ee",
+  "status": "WAITING_INPUT",
+  "latestReply": [
+    "2026-10-24 至 2028-10-24（2个日历年，731天）。\n已核对当前存档83人，找到1名合同0至731天到期的球员。\nAshley Barnes：剩余731天，到期日 2028-10-24。\n另有81人缺少可按天计算的日期，未纳入匹配；其中81人仅有FC快照到期年份，不能判断具体还剩多少天。\n按当前存档模拟日期计算。"
+  ],
+  "originalWrongHistoryRetained": true,
+  "latestSteps": [
+    {
+      "name": "search_contracts",
+      "status": "SUCCEEDED"
+    }
+  ]
+}

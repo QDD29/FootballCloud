@@ -14,6 +14,18 @@ public class AnalyticsServiceBean implements DomainEndpoint {
     @EJB private CatalogRepository catalog;
     @EJB private RealRepository real;
     @EJB private GameRepository game;
+    /** Agent uses the same source-aligned accumulator as charts, preserving unknown cells. */
+    public Map<String,Object> realFacts(String publication,String catalogPublication,String season,List<String> codes,boolean per90) {
+        List<AnalyticsMetric> selected=new ArrayList<>();for(String code:codes){AnalyticsMetric m=AnalyticsMetric.require("REAL",code);if(per90&&!m.per90)throw new DomainException("UNSUPPORTED_METRIC",m.label+"不支持每90分钟");selected.add(m);}
+        List<Object> rows=new ArrayList<>(),definitions=new ArrayList<>();for(AnalyticsMetric m:selected)definitions.add(m.view());
+        for(AnalyticsPlayer p:load("REAL",publication,catalogPublication,season)){
+            Map<String,Object> values=new LinkedHashMap<>(),coverage=new LinkedHashMap<>(),minutes=new LinkedHashMap<>();
+            for(String code:Arrays.asList("minutes","plMinutes")){AnalyticsPlayer.Cell c=p.metrics.get(code);minutes.put(code,c==null?null:c.total);}
+            for(AnalyticsMetric m:selected){AnalyticsPlayer.Cell c=p.metrics.get(m.code);values.put(m.code,c==null?null:c.value(per90));coverage.put(m.code,c==null?Json.map("quality","UNKNOWN","knownRows",0,"totalRows",0,"minutes",null):c.coverage(per90));}
+            rows.add(Json.map("id",p.id,"name",p.name,"position",p.position,"teamIds",p.teamIds,"teamNames",p.teamNames,"values",values,"coverage",coverage,"sourceMinutes",minutes));
+        }
+        return Json.map("players",rows,"metrics",definitions,"realPublicationId",publication,"catalogPublicationId",catalogPublication,"seasonId",season,"valueMode",per90?"per90":"total");
+    }
     /** Publication injection validates visibility on every request before this read-only cache is consulted. */
     private static final Map<String,List<AnalyticsPlayer>> CACHE=new LinkedHashMap<String,List<AnalyticsPlayer>>(8,.75f,true) {
         @Override protected boolean removeEldestEntry(Map.Entry<String,List<AnalyticsPlayer>> eldest){return size()>4;}

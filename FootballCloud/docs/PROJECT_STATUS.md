@@ -1,6 +1,31 @@
 # 当前状态
 
-更新：2026-10-27（Asia/Shanghai）。继续使用 `chore/footballcloud-repository-cleanup`，本轮基线 `b15d1cf`，补齐交易Agent存量数据链路与合同到期查询，已部署8098独立测试环境。交易委托决策、多目标清单、普通问答、FC26位置/短板分析和逐笔确认保留。当前试用使用已有模型配置的普通测试账号与独立存档。实际发布提交以当前分支Git记录为准。本文件是当前状态、验证边界和待办的唯一维护入口；旧阶段结果与冻结audit按各自范围追溯。
+更新：2026-10-27（Asia/Shanghai）。继续使用 `chore/footballcloud-repository-cleanup`，本轮基线 `c46485a`。生日、原球队入队日期、惯用脚与现实赛季统计已接入交易Agent，并修复日历年合同查询及未导入赛季的循环纠错；部署8098独立测试环境。交易委托、多目标、逐笔最终确认和权限边界保留。实际发布提交以当前分支Git记录为准。本文件是当前状态、验证边界和待办的唯一维护入口。
+
+## 生日、惯用脚、入队日期与现实统计（2026-10-27）
+
+截图有两部分：150天内0人、81人日期未知符合当前资料；“两年”直接乘成730天错误。当前模拟日期2026-10-24到2028-10-24跨闰日，实际731天，Ashley Barnes恰在终点到期。现在日历年/月由服务端按UTC模拟日期加年/月计算，短追问继承前次已成功查询的位置、范围及其他未变条件，不允许模型缩成可交易名单；严格区分恰好到期和期限以内。浏览器原话“150天以内→两年呢”返回Barnes 1人、剩731天。旧错误历史保留。
+
+| 新资料 | 口径、映射和用法 |
+|---|---|
+| `birthDate` | FC26的birthdate日期码，以1582-10-14为纪元，输出ISO生日；未知、非法或未验证产品/字典保持空。未手工指定年龄时，按生日和当前存档UTC模拟日期计算age，标记来源；手工模拟年龄优先 |
+| `gameJoinDate` | 同纪元解码playerjointeamdate，仅表示FC快照原球队的入队日期；不能当作后来模拟转会的入队日或现实合同开始日 |
+| `preferredFoot` | FC26已解码CSV的1=RIGHT右脚、2=LEFT左脚；底层打包位0/1需先加元数据range-low=1，不能直接混用。其他编码未知，不推断双足。独立元数据，不增加已审批数值能力的34项 |
+| 查询、筛选和比较 | answer_question可读取/比较生日、原球队入队日、惯用脚；市场及候选支持birthDateMin/Max、gameJoinDateMin/Max、preferredFoot、日期/惯用脚排序，与年龄、能力等条件同时生效。简短的“生日和惯用脚”也须核验项目数据；修改条件重新读取，不沿用旧名单 |
+| 现实赛季统计 | 新只读query_real_statistics，METRICS读取42项指标和可用赛季，QUERY筛选/排序/分页，COMPARE比较1个赛季的明确对象。复用原AnalyticsMetric、RealAnalyticsLoader及AnalyticsPlayer.Cell，不另造统计公式 |
+| 来源与缺失值 | PL与FPL进球/助攻/分钟分别标记，空不补0；每90分钟使用同来源、可配对的指标与分钟，未知或零分母不计算。分钟阈值可指定FPL、PL，默认每项所属来源均达标；数值范围筛选在分页前执行，未知值排序始终在末尾 |
+| 赛季和身份 | 当前现实包仅2025/26，不等于模拟时钟所在2026/27。固定存档的目录、GAME及身份版本须匹配唯一已发布现实包，不静默换活动版本。同名独立查询仍是REAL资料，关联到模拟球员仅允许唯一CONFIRMED身份映射，不能把REAL ID直接用于模拟交易 |
+
+映射依据固定到社区FC26解析器/元数据提交，并非声称EA官方字典。原ZIP/CSV只读，546人的生日、入队日期和惯用脚已逐行对照6页市场投影：全部一致，399名右脚、147名左脚；本副本546人的年龄均从生日按模拟日期计算。来源与限制见[映射证据](../audit/agent-bio-real-stats-20261027/mapping-evidence.json)、[全量投影核对](../audit/agent-bio-real-stats-20261027/all-biography-projection-check.json)。
+
+浏览器使用原有DeepSeek配置和独立存档副本完成：哈兰德生日2000-07-21、FC入队日2022-07-01、左脚、模拟年龄26；左脚+23岁以内+生日自2003-01-01+入队日自2024-01-01按总评前三为Cherki/Savinho/Wharton；只改右脚保留其他条件，换成Wirtz/Simons/Kayode，前两人生日/入队日/惯用脚比较只返回所问字段。现实2025/26 FPL进球前三27/22/17；前两人比较明确PL/FPL来源；至少900分钟的每90分钟排名重新计算为Haaland/Kroupi/Sesko。取消旧筛选后Hickey的FPL进球/助攻为已知0，PL两项未知，FPL分钟679与PL分钟685分别保留。
+
+测试发现并修复：模型面对未导入2026/27想用普通文字解释，被原回答校验三次拦截，最后变成“换一种问法”。现在服务器核验当前存档发布包后一次说明仅有2025/26；用户明确的赛季优先，不能被模型默认值偷偷换回旧赛季。身份浏览器测试还发现：模型传错模拟ID后会退回同名现实查询。现由服务端约束当前存档问题必须使用模拟球员ID；只允许本轮同一存档中唯一且完整的候选结果恢复指代，仍重新核验身份，其他存档、旧页和一页多人的结果不能自动绑定；生日/惯用脚等模拟资料之后用“他”追问现实统计，也保留该身份边界并重新核验映射。未确认身份返回不能关联；只有用户明确切换独立现实查询才释放该范围，REAL结果仍不能直接选定模拟交易对象。用户可见回复保留PL/FPL口径，省去无关内部批次码与每次重复的通用尾注。
+
+最终全模块`build_peer.ps1 -Goal verify -Offline`通过：72份报告、2613项Java测试，0失败/错误/跳过，比基线新增26项，覆盖日期纪元、编码偏移、未知值、模拟年龄、闰日/月末、中文年数、范围保留、权限、发布版本、身份隔离、来源分钟阈值、分页、重查及未导入赛季回复。Agent脚本语法、选人/聊天面板/条件卡3组Node回归通过。部署前备份，仅部署8098/13307环境；原试用存档和验收副本的财务、名单、成交与业务事件均不因只读查询改变。本轮验证数据读取与聊天，不表述为所有买卖/租借/交换再次完成验收。
+
+证据：[两年查询](../audit/agent-bio-real-stats-20261027/02-calendar-two-years.json)、[日期与惯用脚比较](../audit/agent-bio-real-stats-20261027/05-biography-comparison.json)、[改右脚保留条件](../audit/agent-bio-real-stats-20261027/06-right-foot-change.json)、[现实排名](../audit/agent-bio-real-stats-20261027/07-real-fpl-ranking.json)、[来源比较](../audit/agent-bio-real-stats-20261027/08-real-source-comparison.json)、[每90分钟](../audit/agent-bio-real-stats-20261027/09-per90-minutes-filter.json)、[空值与0](../audit/agent-bio-real-stats-20261027/10-unknown-zero-and-sources.json)、[赛季缺失修复](../audit/agent-bio-real-stats-20261027/12-unavailable-season-fixed.json)、[身份边界修复](../audit/agent-bio-real-stats-20261027/14-unmatched-identity-fixed.json)、[明确独立查询](../audit/agent-bio-real-stats-20261027/15-independent-real-query.json)、[汇总](../audit/agent-bio-real-stats-20261027/summary.json)。
+
 
 ## 存量数据可用性与合同到期查询（2026-10-27）
 
@@ -23,7 +48,7 @@
 
 全模块`build_peer.ps1 -Goal verify -Offline`成功：70份报告、2587项Java测试，0失败/错误/跳过，新增20项日期/闰年/未知值/租借/交换/权限/分页/条件保留/工具schema/字段问答回归。Node选人、聊天面板、条件卡回归及JS语法检查通过。部署前备份，安装包与构建哈希一致；未改迁移、重建数据库、重导数据或修改8088。
 
-后续已明确的数据工作：验证生日、入队日期、惯用脚原码的字典和日期纪元；接入现实赛季进球、FPL助攻、分钟、出场等只读统计并明确赛季/数据源口径；只对CONFIRMED身份映射合并REAL/GAME，不靠同名补资料。现有FC已审批细项、位置、财务、租借及条款工具仍在，不能把本轮查询测试等同全部功能再次验收，也不能把其余原码或尚未接入的统计说成数据库没有。
+上述生日、入队日期、惯用脚和现实赛季统计的接入已在本文件上方本轮完成；后续增加赛季仍须导入并发布真实资料，身份挂接仍仅接受CONFIRMED，不靠同名补资料。现有FC已审批细项、位置、财务、租借及条款工具仍在，不能把本轮查询测试等同全部功能再次验收，也不能把其余原码或尚未接入的统计说成数据库没有。
 
 证据：[合同投影](../audit/agent-data-capability-20261027/01-market-projection.json)、[覆盖数量](../audit/agent-data-capability-20261027/02-contract-coverage.json)、[150天命中](../audit/agent-data-capability-20261027/04-exact-150-positive.json)、[时钟改变后重查](../audit/agent-data-capability-20261027/05-within-150-after-clock-change.json)、[细节问答](../audit/agent-data-capability-20261027/08-contract-detail-facts.json)、[原数据保护](../audit/agent-data-capability-20261027/business-invariants.json)、[汇总](../audit/agent-data-capability-20261027/summary.json)。
 

@@ -43,6 +43,7 @@ import cloud.football.service.catalog.CatalogSearch;
    ?Collections.<String,Map<String,BigDecimal>>emptyMap()
    :game.marketAttributes(scenario.gameSnapshotId,scenario.identityMappingVersion);
   Map<String,cloud.football.ingestion.game.GamePositionDictionary.Profile> positionIndex=scenario.gameSnapshotId==null?Collections.<String,cloud.football.ingestion.game.GamePositionDictionary.Profile>emptyMap():game.marketPositions(scenario.gameSnapshotId);
+  Map<String,cloud.football.ingestion.game.GameBioDictionary.Profile> biographies=scenario.gameSnapshotId==null?Collections.emptyMap():game.marketBiographies(scenario.gameSnapshotId,scenario.identityMappingVersion);
   Map<String,Integer> gameContractYears=scenario.gameSnapshotId==null?Collections.<String,Integer>emptyMap():game.marketContractYears(scenario.gameSnapshotId);
   Map<String,CatalogEntry> realPlayers=new HashMap<String,CatalogEntry>();
   Map<String,CatalogEntry> sourceClubs=new HashMap<String,CatalogEntry>();
@@ -80,7 +81,10 @@ import cloud.football.service.catalog.CatalogSearch;
    MarketFilters.Candidate candidate=new MarketFilters.Candidate(player.id,player.subjectRef,player.displayName,
     registration.playingClub,club==null?null:club.name,club==null?null:club.leagueId,
     player.originType,position,availability,values);
-   candidate.age=profile==null?null:profile.age;candidate.annualSalary=profile==null?null:profile.annualSalary;
+   cloud.football.ingestion.game.GameBioDictionary.Profile bio=biographies.get(player.subjectRef);
+   if(bio!=null){candidate.birthDate=bio.birthDate;candidate.gameJoinDate=bio.joinDate;candidate.preferredFoot=bio.preferredFoot;}
+   candidate.age=profile==null?null:profile.age;candidate.ageSource=candidate.age==null?"UNKNOWN":"SIMULATED";
+   if(candidate.age==null&&bio!=null){candidate.age=bio.ageAt(scenario.simulationClock);if(candidate.age!=null)candidate.ageSource="GAME_BIRTH_DATE_AT_SIMULATION_CLOCK";}candidate.annualSalary=profile==null?null:profile.annualSalary;
    candidate.contractStatus=profile==null?"UNKNOWN":profile.contractStatus;
    PlayerContract signed=signedContracts.get(player.id);
    candidate.gameContractEndYear="GAME".equals(player.originType)?gameContractYears.get(player.subjectRef):null;candidate.releaseClauseAmount=profile==null?null:profile.releaseClauseAmount;
@@ -131,7 +135,9 @@ import cloud.football.service.catalog.CatalogSearch;
     "contractStatus",candidate.contractStatus,"contractSource",signedContracts.containsKey(player.id)&&signedContracts.get(player.id).clubId.equals(registration.playingClub)?"SIMULATED_SIGNED_CONTRACT":profile==null?"UNKNOWN":profile.source,
     "contractStartAt",candidate.contractStartAt==null?null:java.time.Instant.ofEpochMilli(candidate.contractStartAt).toString(),"contractEndAt",candidate.contractEndAt==null?null:java.time.Instant.ofEpochMilli(candidate.contractEndAt).toString(),"contractDaysRemaining",candidate.contractDaysRemaining,"contractDateSource",candidate.contractDateSource,"contractDateEvidence",candidate.contractDateEvidence,"contractYears",candidate.contractYears,"squadRole",candidate.squadRole,"signingFee",candidate.signingFee,"agentFee",candidate.agentFee,
     "gameContractEndYear",candidate.gameContractEndYear,"gameContractYearSource",candidate.gameContractEndYear==null?"UNKNOWN":"GAME_FC26_SNAPSHOT_YEAR_ONLY",
-    "age",candidate.age,"ageSource",candidate.age==null?"UNKNOWN":"SIMULATED",
+    "age",candidate.age,"ageSource",candidate.ageSource,
+    "birthDate",candidate.birthDate==null?null:candidate.birthDate.toString(),"gameJoinDate",candidate.gameJoinDate==null?null:candidate.gameJoinDate.toString(),"preferredFoot",candidate.preferredFoot,
+    "biographySource",candidate.birthDate==null&&candidate.gameJoinDate==null&&candidate.preferredFoot==null?"UNKNOWN":"GAME_FC26_SNAPSHOT","biographyDictionary",cloud.football.ingestion.game.GameBioDictionary.VERSION,"biographyEvidence",cloud.football.ingestion.game.GameBioDictionary.EVIDENCE,
     "annualSalary",candidate.annualSalary,"releaseClauseAmount",profile==null?null:profile.releaseClauseAmount,
     "canEditSimulationProfile",scenario.ownerId.equals(actor.id),"evidenceRef",player.evidenceRef,
     "gameAttributes",displayed,"gameAttributeSource",scenario.gameSnapshotId,

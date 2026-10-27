@@ -13,7 +13,7 @@ final class MarketFilters {
  static final class Candidate {
   final String id,subjectRef,name,clubId,clubName,leagueId,originType,position,availability;
   final Map<String,BigDecimal> attributes;
-  Integer age;
+  Integer age;String ageSource="UNKNOWN",preferredFoot;java.time.LocalDate birthDate,gameJoinDate;
   BigDecimal simulatedValue,annualSalary;
   String contractStatus="UNKNOWN";
   Long contractStartAt,contractEndAt,contractDaysRemaining;Integer gameContractEndYear;String contractDateSource="UNKNOWN",contractDateEvidence;Integer contractYears;String squadRole;BigDecimal signingFee,agentFee,releaseClauseAmount;
@@ -30,7 +30,8 @@ final class MarketFilters {
   boolean includes(BigDecimal value){return ApprovedAttributeRange.includes(value,min,max);}
  }
  final String sortBy,sortDirection;
- private final String keyword,club,league,origin;
+ private final String keyword,club,league,origin,preferredFoot;
+ private final java.time.LocalDate birthMin,birthMax,joinMin,joinMax;
  private final Set<String> positions,availabilities;
  private final Set<String> contractStatuses;
  private final Range ageRange,valueRange,salaryRange,contractDaysRange,gameYearRange,releaseRange;
@@ -47,6 +48,9 @@ final class MarketFilters {
   for(String value:availabilities)if(!Arrays.asList("AVAILABLE","FREE_AGENT","PENDING_REVIEW","NEGOTIATION_LOCKED","LOANED_IN","LOANED_OUT").contains(value))throw invalid("可交易状态无效");
   contractStatuses=choices(trim(request.parameter("contractStatus")),"合同状态");
   for(String value:contractStatuses)if(!Arrays.asList("UNKNOWN","CONTRACTED","EXPIRING","FREE_AGENT").contains(value))throw invalid("合同状态无效");
+  preferredFoot=trim(request.parameter("preferredFoot"));if(preferredFoot!=null&&!Arrays.asList("LEFT","RIGHT","UNKNOWN").contains(preferredFoot))throw invalid("惯用脚须为LEFT、RIGHT或UNKNOWN");
+  birthMin=date(request,"birthDateMin");birthMax=date(request,"birthDateMax");joinMin=date(request,"gameJoinDateMin");joinMax=date(request,"gameJoinDateMax");
+  if(birthMin!=null&&birthMax!=null&&birthMin.isAfter(birthMax)||joinMin!=null&&joinMax!=null&&joinMin.isAfter(joinMax))throw invalid("日期下限不能晚于上限");
   ageRange=profileRange(request,"age",new BigDecimal("120"));
   valueRange=profileRange(request,"simulatedValue",new BigDecimal("9999999999999999.99"));
   salaryRange=profileRange(request,"salary",new BigDecimal("9999999999999999.99"));
@@ -59,12 +63,14 @@ final class MarketFilters {
   String encoded=trim(request.parameter("ranges"));
   if(encoded!=null)for(ApprovedAttributeRange range:ApprovedAttributeRange.parse(encoded,ATTRIBUTE_CEILING,false))addRange(range);
   String sort=alias(request,"sortBy","sort");sortBy=sort==null?"name":("ovr".equals(sort)?"overallrating":sort);
-  if(!Arrays.asList("name","club","age","simulatedValue","salary","contractDaysRemaining","gameContractEndYear","releaseClauseAmount").contains(sortBy))ApprovedAttributeRange.requireApproved(sortBy);
+  if(!Arrays.asList("name","club","age","simulatedValue","salary","contractDaysRemaining","gameContractEndYear","releaseClauseAmount","birthDate","gameJoinDate","preferredFoot").contains(sortBy))ApprovedAttributeRange.requireApproved(sortBy);
   String direction=alias(request,"sortDirection","order");sortDirection=direction==null?"asc":direction;
   if(!"asc".equals(sortDirection)&&!"desc".equals(sortDirection))throw invalid("排序方向须为asc或desc");
-  for(String unsupported:Arrays.asList("marketValueMin","marketValueMax","birthDateMin","birthDateMax"))
+  for(String unsupported:Arrays.asList("marketValueMin","marketValueMax"))
    if(trim(request.parameter(unsupported))!=null)throw new DomainException("FILTER_UNAVAILABLE",unsupported+"暂无可信来源，不能用于筛选");
  }
+ private static java.time.LocalDate date(ApiRequest r,String k){String v=trim(r.parameter(k));if(v==null)return null;try{if(!v.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}"))throw new IllegalArgumentException();return java.time.LocalDate.parse(v);}catch(RuntimeException e){throw invalid(k+"须为有效ISO日期YYYY-MM-DD");}}
+ private static boolean between(java.time.LocalDate d,java.time.LocalDate min,java.time.LocalDate max){return min==null&&max==null||d!=null&&(min==null||!d.isBefore(min))&&(max==null||!d.isAfter(max));}
  private static Range daysRange(ApiRequest request){String a=trim(request.parameter("contractDaysMin")),b=trim(request.parameter("contractDaysMax"));if(a==null&&b==null)return null;try{BigDecimal min=a==null?null:new BigDecimal(a),max=b==null?null:new BigDecimal(b);for(BigDecimal v:Arrays.asList(min,max))if(v!=null&&(v.stripTrailingZeros().scale()>0||v.abs().compareTo(new BigDecimal("36525"))>0))throw new NumberFormatException();if(min!=null&&max!=null&&min.compareTo(max)>0)throw new NumberFormatException();return new Range(min,max);}catch(NumberFormatException e){throw invalid("合同剩余天数须为整数区间");}}
  private static Range profileRange(ApiRequest request,String name,BigDecimal ceiling){
   String a=trim(request.parameter(name+"Min")),b=trim(request.parameter(name+"Max"));
@@ -113,6 +119,8 @@ final class MarketFilters {
   }
   if(!availabilities.isEmpty()&&!availabilities.contains(item.availability))return false;
   if(!contractStatuses.isEmpty()&&!contractStatuses.contains(item.contractStatus))return false;
+  if(preferredFoot!=null&&!preferredFoot.equals(item.preferredFoot==null?"UNKNOWN":item.preferredFoot))return false;
+  if(!between(item.birthDate,birthMin,birthMax)||!between(item.gameJoinDate,joinMin,joinMax))return false;
   if(ageRange!=null&&!ageRange.includes(item.age==null?null:BigDecimal.valueOf(item.age)))return false;
   if(valueRange!=null&&!valueRange.includes(item.simulatedValue))return false;
   if(salaryRange!=null&&!salaryRange.includes(item.annualSalary))return false;
@@ -135,7 +143,11 @@ final class MarketFilters {
  Comparator<Candidate> comparator(){return new Comparator<Candidate>(){
   public int compare(Candidate left,Candidate right){
    int result;
-   if("name".equals(sortBy)||"club".equals(sortBy)){
+   if(Arrays.asList("birthDate","gameJoinDate","preferredFoot").contains(sortBy)){
+    String a="birthDate".equals(sortBy)?left.birthDate==null?null:left.birthDate.toString():"gameJoinDate".equals(sortBy)?left.gameJoinDate==null?null:left.gameJoinDate.toString():left.preferredFoot;
+    String b="birthDate".equals(sortBy)?right.birthDate==null?null:right.birthDate.toString():"gameJoinDate".equals(sortBy)?right.gameJoinDate==null?null:right.gameJoinDate.toString():right.preferredFoot;
+    if(a==null||b==null)return missing(a,b,left.id,right.id);result=a.compareTo(b);
+   }else if("name".equals(sortBy)||"club".equals(sortBy)){
     String a="name".equals(sortBy)?left.name:left.clubName,b="name".equals(sortBy)?right.name:right.clubName;
     if(a==null||b==null)return missing(a,b,left.id,right.id);
     result=PlayerSearchAliases.normalize(a).compareTo(PlayerSearchAliases.normalize(b));

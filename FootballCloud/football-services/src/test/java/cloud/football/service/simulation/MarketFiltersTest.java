@@ -8,6 +8,8 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class MarketFiltersTest {
+ @Test public void biographyFiltersUseDecodedDatesAndUnknownIsNotEitherFoot(){MarketFilters.Candidate p=player("p","P","Club","ST",80,80,80);MarketFilters f=new MarketFilters(query("preferredFoot","LEFT","birthDateMin","2000-07-21","birthDateMax","2000-07-21","gameJoinDateMin","2022-07-01"));assertFalse(f.matches(p,false));p.preferredFoot="LEFT";p.birthDate=java.time.LocalDate.of(2000,7,21);p.gameJoinDate=java.time.LocalDate.of(2022,7,1);assertTrue(f.matches(p,false));p.preferredFoot="RIGHT";assertFalse(f.matches(p,false));p.preferredFoot=null;assertTrue(new MarketFilters(query("preferredFoot","UNKNOWN")).matches(p,false));}
+ @Test public void dateSortKeepsUnknownLastAndValidatesIsoStrictly(){MarketFilters.Candidate a=player("a","A","Club","ST",80,80,80),b=player("b","B","Club","ST",80,80,80);a.birthDate=java.time.LocalDate.of(2000,1,1);for(String direction:Arrays.asList("asc","desc"))assertTrue(new MarketFilters(query("sortBy","birthDate","sortDirection",direction)).comparator().compare(a,b)<0);for(String bad:Arrays.asList("2000-2-1","2000-02-30")){try{new MarketFilters(query("birthDateMin",bad));fail();}catch(DomainException expected){}}}
  @Test public void contractDaysFilterIsExactInclusiveAndNeverMatchesUnknownOrYearOnly(){MarketFilters.Candidate p=player("p","P","Club","ST",80,80,80);p.gameContractEndYear=2027;MarketFilters exact=new MarketFilters(query("contractDaysMin","150","contractDaysMax","150"));assertFalse(exact.matches(p,false));p.contractDaysRemaining=150L;assertTrue(exact.matches(p,false));p.contractDaysRemaining=149L;assertFalse(exact.matches(p,false));assertTrue(new MarketFilters(query("contractDaysMin","0","contractDaysMax","150")).matches(p,false));p.contractDaysRemaining=-1L;assertFalse(new MarketFilters(query("contractDaysMin","0","contractDaysMax","150")).matches(p,false));}
  @Test public void releaseClauseAndYearFiltersUseKnownSourceValues(){MarketFilters.Candidate p=player("p","P","Club","ST",80,80,80);MarketFilters f=new MarketFilters(query("gameContractEndYearMin","2027","gameContractEndYearMax","2027","releaseClauseMax","1000"));assertFalse(f.matches(p,false));p.gameContractEndYear=2027;p.releaseClauseAmount=new BigDecimal("1000");assertTrue(f.matches(p,false));p.releaseClauseAmount=new BigDecimal("1001");assertFalse(f.matches(p,false));}
  @Test public void invalidFractionalAndReversedContractDaysFail(){for(ApiRequest r:Arrays.asList(query("contractDaysMin","150.5"),query("contractDaysMin","151","contractDaysMax","150"))){try{new MarketFilters(r);fail();}catch(DomainException expected){assertEquals("INVALID_INPUT",expected.code);}}}
@@ -60,7 +62,7 @@ public class MarketFiltersTest {
   for(ApiRequest request:Arrays.asList(
    query("ranges","[{\"code\":\"unknown\",\"min\":1}]"),
    query("ranges","[{\"code\":\"stamina\",\"min\":90,\"max\":80}]"),
-   query("sortBy","preferredfoot"),query("birthDateMin","2000-01-01"))){
+   query("sortBy","preferredfoot"),query("birthDateMin","2000-02-30"))){
    try{new MarketFilters(request);fail("accepted invalid market filter");}
    catch(DomainException expected){assertTrue(Arrays.asList("INVALID_INPUT","ATTRIBUTE_UNINTERPRETED","FILTER_UNAVAILABLE").contains(expected.code));}
   }

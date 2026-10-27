@@ -1,0 +1,13 @@
+{
+  "allProjectedPlayers": 546,
+  "pagesChecked": 6,
+  "allSourceBirthdaysJoinDatesAndFeetMatch": true,
+  "rawRows": 546,
+  "footCounts": {
+    "RIGHT": 399,
+    "LEFT": 147
+  },
+  "ageSourceCounts": {
+    "GAME_BIRTH_DATE_AT_SIMULATION_CLOCK": 546
+  }
+}
