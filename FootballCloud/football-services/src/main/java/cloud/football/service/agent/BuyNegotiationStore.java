@@ -44,16 +44,36 @@ import java.util.*;
  private void clearWork(BuyNegotiation n){n.leaseId=null;n.leaseUntil=0;n.errorMessage=null;}
  private void invalidate(BuyNegotiation n){clearWork(n);n.approvalId=null;n.approvalHash=null;n.approvalUntil=0;}
  public Object start(Actor actor,String token,JsonNode body){identity.requireSession(token,actor.id);save(Requests.text(body,"lineupId"),actor);Object result=create(actor,body,null);identity.requireSession(token,actor.id);return result;}
- public boolean hasForRun(String id){return repo.negotiationForRun(id)!=null;}
+ private boolean sameScope(BuyNegotiation n,AgentRun r){return n!=null&&r.ownerId.equals(n.ownerId)&&r.lineupId.equals(n.lineupId)&&r.scenarioId.equals(n.scenarioId)&&r.clubId.equals(n.clubId);}
+ private BuyNegotiation forRun(AgentRun r){
+  BuyNegotiation direct=repo.negotiationForRun(r.id);if(direct!=null){if(!sameScope(direct,r))throw new DomainException("FORBIDDEN","谈判不属于当前任务");return direct;}
+  for(AgentStep s:repo.steps(r.id))if("buy_negotiation_link".equals(s.toolName)&&"SUCCEEDED".equals(s.status)){BuyNegotiation n=repo.negotiation(parse(s.resultJson).path("negotiationId").asText(),false);if(sameScope(n,r))return n;}
+  return null;
+ }
+ public boolean hasForRun(AgentRun r){return forRun(r)!=null;}
+ public Object reviewForAgent(AgentRun r,Actor actor,String offerId){reconnect(r,actor,obj(Json.map("offerId",offerId)));BuyNegotiation n=forRun(r);return n!=null&&offerId.equals(n.offerId)?view(n,actor):null;}
+ /** Reuse only an owned, same-save, explicitly selected target. Never replace its terms or source conversation. */
+ public boolean reconnect(AgentRun r,Actor actor,JsonNode args){
+  if(forRun(r)!=null)return false;
+  if(r.requirementsJson==null||r.requirementsSequence!=r.lastUserSequence)return false;
+  JsonNode m=parse(r.requirementsJson);if(m.path("unresolved").size()!=0||!"BUY".equals(m.path("operation").asText())||m.path("allowedPlayerIds").size()!=1)return false;
+  String player=m.path("allowedPlayerIds").get(0).asText();if(args!=null&&args.hasNonNull("playerId")&&!player.equals(args.path("playerId").asText()))return false;String offer=args==null?"":args.path("offerId").asText();
+  save(r.lineupId,actor);if(!actor.id.equals(r.ownerId))throw new DomainException("FORBIDDEN","任务不属于当前账户");
+  for(BuyNegotiation n:repo.negotiations(actor.id,r.lineupId))if(sameScope(n,r)&&player.equals(n.playerId)&&(offer.isEmpty()||offer.equals(n.offerId))&&!Arrays.asList("COMPLETED","CANCELLED","REJECTED").contains(n.status)){
+   AgentStep link=new AgentStep();link.id=UUID.randomUUID().toString();link.runId=r.id;link.sequenceNumber=r.nextSequence++;link.toolName="buy_negotiation_link";link.status="SUCCEEDED";link.argumentsJson="{}";link.resultJson=obj(Json.map("negotiationId",n.id)).toString();link.createdAt=System.currentTimeMillis();repo.save(link);repo.flush();return true;
+  }return false;
+ }
  public Object forwardFromAgent(AgentRun r,Actor actor,JsonNode args){
-  BuyNegotiation probe=repo.negotiationForRun(r.id);
+  boolean reconnected=reconnect(r,actor,args);BuyNegotiation probe=forRun(r);
+  if(reconnected)return view(probe,actor);
   if(probe!=null&&args.hasNonNull("offerId")&&!probe.offerId.equals(args.path("offerId").asText()))throw new DomainException("FORBIDDEN","不能使用这笔谈判操作其他报价");
   if(probe!=null&&java.util.Arrays.asList("cancel","withdraw").contains(args.path("operation").asText())){save(probe.lineupId,actor);BuyNegotiation n=repo.negotiation(probe.id,true);if(!java.util.Arrays.asList("COMPLETED","CANCELLED","REJECTED").contains(n.status)){JsonNode current=offer(n,actor);ObjectNode b=obj(Json.map("actingClub",n.clubId,"expectedVersion",current.path("version").asLong(),"idempotencyKey",n.id+"-cancel","reason","用户通过交易 Agent 取消谈判"));call(n,actor,"POST","/offers/"+n.offerId+"/cancel",b,new NegotiatedResponse("REJECTED"));invalidate(n);n.status="CANCELLED";}return view(n,actor);}
-  Object value=startFromAgent(r,actor);BuyNegotiation n=repo.negotiationForRun(r.id);if(n!=null&&!java.util.Arrays.asList("COMPLETED","CANCELLED","REJECTED","WAITING_CONFIRMATION").contains(n.status)){clearWork(n);n.control="AGENT";n.status="ACTIVE";repo.flush();return view(n,actor);}return value;
+  if(probe!=null&&!r.id.equals(probe.sourceRunId))return view(probe,actor);
+  Object value=startFromAgent(r,actor);BuyNegotiation n=forRun(r);if(n!=null&&!java.util.Arrays.asList("COMPLETED","CANCELLED","REJECTED","WAITING_CONFIRMATION").contains(n.status)){clearWork(n);n.control="AGENT";n.status="ACTIVE";repo.flush();return view(n,actor);}return value;
  }
  public Object startFromAgent(AgentRun r,Actor actor){
   JsonNode m=AgentMandate.ready(r);if(!"BUY".equals(m.path("operation").asText())||m.path("allowedPlayerIds").size()!=1)throw BuyNegotiationPolicy.bad("买入谈判首版须先选定一名球员");
-  BuyNegotiation existing=repo.negotiationForRun(r.id);
+  BuyNegotiation existing=forRun(r);
   if(existing!=null&&!Arrays.asList("COMPLETED","CANCELLED","REJECTED").contains(existing.status)){
    if(!existing.playerId.equals(m.path("allowedPlayerIds").get(0).asText()))throw BuyNegotiationPolicy.bad("请先取消当前谈判，再为新球员开始谈判");
    JsonNode next=BuyNegotiationPolicy.limits(m,existing.playerId);if(!next.equals(parse(existing.limitsJson)))revise(existing,actor,next);return view(existing,actor);
@@ -77,8 +97,9 @@ import java.util.*;
   n.proposalJson="{}";n.counterJson="{}";append(n,"system","已为 "+p.displayName+" 开始买入谈判。俱乐部和个人合同分阶段协商，成交前由你确认。");repo.save(n);repo.flush();return view(n,actor);
  }
  private BigDecimal rating(SimulationPlayer p){Scenario s=simulation.scenario(p.scenarioId,false);if(s.gameSnapshotId==null)return null;return "GAME".equals(p.originType)?game.approvedAttribute(s.gameSnapshotId,p.subjectRef,"overallrating"):"REAL".equals(p.originType)?game.approvedAttributeForReal(s.gameSnapshotId,p.subjectRef,s.identityMappingVersion,"overallrating"):null;}
- public Object currentForRun(AgentRun r,Actor actor){BuyNegotiation n=repo.negotiationForRun(r.id);return n==null?null:summary(n);}
- public void controlFromAgent(AgentRun r,Actor actor,String action){BuyNegotiation probe=repo.negotiationForRun(r.id);if(probe==null||"COMPLETED".equals(probe.status))return;save(probe.lineupId,actor);BuyNegotiation n=repo.negotiation(probe.id,true);clearWork(n);n.control="takeover".equals(action)?"HUMAN":"resume".equals(action)?"AGENT":"PAUSED";if("ERROR".equals(n.status))n.status="ACTIVE";}
+ public Object currentForRun(AgentRun r,Actor actor){BuyNegotiation n=forRun(r);if(n==null)return null;ObjectNode result=obj(summary(n));result.set("limits",parse(n.limitsJson));if("PAUSED".equals(n.control))result.put("pauseReason",pauseReason(n,actor));return result;}
+ public String continuationMessage(AgentRun r,Actor actor){BuyNegotiation n=forRun(r);String reason="PAUSED".equals(n.control)?pauseReason(n,actor):null;return "已接续这名球员原有的买入谈判，报价、预算和合同条件保持原值。"+(reason==null?"请打开谈判查看进度、调整条件或交给交易 Agent；尚未成交。":reason); }
+ public void controlFromAgent(AgentRun r,Actor actor,String action){BuyNegotiation probe=forRun(r);if(probe==null||"COMPLETED".equals(probe.status))return;save(probe.lineupId,actor);BuyNegotiation n=repo.negotiation(probe.id,true);clearWork(n);n.control="takeover".equals(action)?"HUMAN":"resume".equals(action)?"AGENT":"PAUSED";if("ERROR".equals(n.status))n.status="ACTIVE";}
  public Object list(Actor actor,String token,String lineup){identity.requireSession(token,actor.id);save(lineup,actor);List<Object> out=new ArrayList<Object>();for(BuyNegotiation n:repo.negotiations(actor.id,lineup))out.add(summary(n));return out;}
  public Object read(String id,Actor actor,String token){return view(owned(id,actor,token),actor);}
  private JsonNode currentCounter(BuyNegotiation n,JsonNode offer){return BuyNegotiationDialogue.counter(n.stage,parse(n.counterJson),parse(n.policyJson),offer,parse(n.limitsJson));}

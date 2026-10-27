@@ -5,7 +5,7 @@
  const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
  const button = (text, fn, cls) => { const b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', () => attempt(fn)); return b; };
  const uid = () => crypto.randomUUID();
- const state = { run: null, settings: null, saves: [], busy: false, generation: 0, selected: '', userId: null, needsSync: false, pendingCreate: null, pendingMessage: null, switchToken: null, localCommands: 0, peerDirty: false, identityEpoch: 0, sessionRevision: null };
+ const state = { run: null, settings: null, saves: [], busy: false, generation: 0, selected: '', userId: null, needsSync: false, pendingCreate: null, pendingMessage: null, submitting: null, switchToken: null, localCommands: 0, peerDirty: false, identityEpoch: 0, sessionRevision: null };
  const followup = { view: false, data: null, detail: null, filters: { targetKind: 'ALL', status: 'ALL', dueStatus: 'ALL', playerId: '' }, page: 1, revision: 0, loading: false, pending: null, pendingRoute: null, preparing: false, drafts: new Map() };
  const pendingApprovals = new Set();
  const operationLabels = {BUY:'买入',SELL:'卖出',LOAN_IN:'租入',LOAN_OUT:'租出',SWAP:'交换',PAY_INSTALLMENT:'支付分期',PAY_CLAUSE:'结算条款',RETURN:'归还租借',EXERCISE_CLAUSE:'申请购买权',BUYOUT:'租借买断'};
@@ -108,7 +108,7 @@
  async function changeScope(selected, historyId) {
   if(followup.pending){saveSelect.value=state.selected;historySelect.value=state.run?state.run.id:'';throw new Error('请先恢复连接并核对正在创建的事项任务。');}
   const previous = state.run, token = uid(); invalidateView(); const generation = state.generation;
-  state.selected = selected; state.run = null; state.needsSync = false; state.pendingCreate = state.pendingMessage = null; clearTasks(); state.peerDirty = false; state.switchToken = token; input.value = ''; render();
+  state.selected = selected; state.run = null; state.needsSync = false; state.pendingCreate = state.pendingMessage = state.submitting = null; clearTasks(); state.peerDirty = false; state.switchToken = token; input.value = ''; render();
   try {
    if (previous && ['READY', 'RUNNING'].includes(previous.status)) await api('/runs/' + previous.id + '/pause', 'POST', {});
    if (!inView(generation, selected)) return;
@@ -137,17 +137,25 @@
  composer.addEventListener('submit', event => { event.preventDefault(); attempt(() => submitMessage(input.value.trim())); });
  input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing&&event.keyCode!==229){event.preventDefault();if(!send.disabled)attempt(()=>submitMessage(input.value.trim()));}});
  async function submitMessage(text, candidateSelection) {
+  if (state.submitting) return;
+  const last = state.run && [...(state.run.messages || [])].reverse().find(m => m.role === 'user');
+  if (!candidateSelection && state.run && ['READY','RUNNING'].includes(state.run.status) && last && last.text.trim() === text.trim()) { input.value = ''; return; }
+  const submission = {}; state.submitting = submission; renderStatus();
+  try { await sendMessage(text, candidateSelection); }
+  finally { if (state.submitting === submission) { state.submitting = null; renderStatus(); } }
+ }
+ async function sendMessage(text, candidateSelection) {
   if (!text) return; if (state.needsSync || state.switchToken) throw new Error('请先完成存档切换或恢复连接。'); scopedRun(); if (!state.settings || !state.settings.configured) { await showSettings(); return; }
   const selected = state.selected;
   if (!state.run) { const created = await createRun(); if (!created || selected !== state.selected || !state.run || state.run.id !== created.id) return; }
   if (!state.run) return; const id = state.run.id; invalidateView(); const generation = state.generation;
-  if (!state.pendingMessage || state.pendingMessage.runId !== id || state.pendingMessage.text !== text) {
+  if (!state.pendingMessage || state.pendingMessage.runId !== id || state.pendingMessage.text !== text || JSON.stringify(state.pendingMessage.candidateSelection || null) !== JSON.stringify(candidateSelection || null)) {
    const exact = ['确认成交', '确认执行', '确认这笔交易'].includes(text); if (exact && !state.run.approval) throw new Error('当前没有有效确认卡，请先重新核对方案。');
    state.pendingMessage = { runId: id, text, clientId: uid(), ...(exact ? { approvalId: state.run.approval.id } : {}), ...(candidateSelection ? { candidateSelection } : {}) };
   }
   render();
   const result = await api('/runs/' + id + '/messages', 'POST', { text, clientId: state.pendingMessage.clientId, ...(state.pendingMessage.approvalId ? { approvalId: state.pendingMessage.approvalId } : {}), ...(state.pendingMessage.candidateSelection ? { candidateSelection: state.pendingMessage.candidateSelection } : {}) });
-  if (!inView(generation, selected, id)) return; state.pendingMessage = null; state.run = result; input.value = ''; render(); await pump();
+  if (!inView(generation, selected, id)) return; state.pendingMessage = null; state.run = result; input.value = ''; state.submitting = null; render(); await pump();
  }
  async function chooseCandidate(run, report, player, operation) {
   if (!state.run || state.run.id !== run.id || state.selected !== run.lineupId || state.run.scoutingCurrentReportId !== report.reportId || state.busy || state.localCommands) throw new Error('候选或当前存档已更新，请读取最新结果后选择。');
@@ -174,7 +182,7 @@
   if (state.needsSync) status.textContent = '连接中断，等待核对服务器进度';
   if (state.switchToken) status.textContent = '正在切换存档或会话…';
   reconnect.hidden = !state.needsSync; reconnect.disabled = !state.selected;
-  send.disabled = state.needsSync || !state.selected || !app.getSession().user; pause.disabled = state.needsSync || !s || !['READY', 'RUNNING', 'WAITING_CONFIRMATION'].includes(s); resume.disabled = state.needsSync || !s || state.busy || !(['READY', 'RUNNING', 'PAUSED', 'MANUAL', 'ERROR'].includes(s) || state.run.canRecheck); takeover.disabled = state.needsSync || !state.selected;
+  send.disabled = !!state.submitting || state.needsSync || !state.selected || !app.getSession().user; pause.disabled = state.needsSync || !s || !['READY', 'RUNNING', 'WAITING_CONFIRMATION'].includes(s); resume.disabled = state.needsSync || !s || state.busy || !(['READY', 'RUNNING', 'PAUSED', 'MANUAL', 'ERROR'].includes(s) || state.run.canRecheck); takeover.disabled = state.needsSync || !state.selected;
   resume.textContent = state.run && state.run.canRecheck ? '重新核对' : '继续';
   pause.hidden = !s || !['READY','RUNNING','WAITING_CONFIRMATION'].includes(s); resume.hidden = !s || !(['READY','RUNNING','PAUSED','MANUAL','ERROR'].includes(s) || state.run.canRecheck); takeover.hidden = !state.selected;
   const failure = state.run && state.run.providerFailure;
@@ -232,7 +240,7 @@
   const run=queueFinished?{...currentRun,status:'COMPLETED'}:currentRun;
   if(state.pendingMessage&&run&&state.pendingMessage.runId===run.id){tradePanel.append(el('p','正在核对你的新消息，原方案暂不可确认。','agent-panel-status'));return;}
   if(!run||(!run.recruitment&&!run.requirements&&!run.approval)){tradePanel.append(el('p','还没有交易方案','agent-panel-empty'),el('p','先聊需求、了解球队或比较球员。选定目标后，进度和条件会显示在这里。','agent-hint'));return;}
-  if(run.buyNegotiation){tradePanel.append(el('p',run.buyNegotiation.playerName+' · 买入谈判'),button('打开谈判与接管',()=>window.fcBuyNegotiation.open({id:run.buyNegotiation.id,lineupId:run.lineupId}),'primary'));return;}
+  if(run.buyNegotiation){const n=run.buyNegotiation,l=n.limits;tradePanel.append(el('p',n.playerName+' · 买入谈判'));if(l)tradePanel.append(el('p','现金上限 £'+Number(l.maxCashCommitment).toLocaleString('en-GB')+' · 年薪上限 £'+Number(l.maxAnnualSalary).toLocaleString('en-GB')+' · '+l.contractYears+' 年'));if(n.pauseReason)tradePanel.append(el('p',n.pauseReason,'agent-panel-status'));tradePanel.append(button('打开谈判与接管',()=>window.fcBuyNegotiation.open({id:run.buyNegotiation.id,lineupId:run.lineupId}),'primary'));return;}
   const isFollowup=run.requirements&&['PAY_INSTALLMENT','PAY_CLAUSE','RETURN','EXERCISE_CLAUSE','BUYOUT'].includes(run.requirements.operation),stageTitles=isFollowup?['核对事项','最终确认','执行完成']:['选定球员','明确条件','自动谈判','最终确认','交易完成'];
   const phase=isFollowup?(run.status==='COMPLETED'?2:run.status==='WAITING_CONFIRMATION'?1:0):run.status==='COMPLETED'?4:run.status==='WAITING_CONFIRMATION'?3:run.recruitment&&run.recruitment.phase==='NEGOTIATING'?2:run.recruitment?1:0;
   const stages=el('ol',null,'agent-progress');stageTitles.forEach((title,index)=>{const item=el('li',title,index===phase?'current':index<phase?'done':'');if(index===phase)item.setAttribute('aria-current','step');stages.append(item);});tradePanel.append(stages);
@@ -498,7 +506,7 @@
   const session = app.getSession(), user = session.user, revision = session.revision === undefined ? session.csrfToken : session.revision;
   if ((user && user.id) !== state.userId || revision !== state.sessionRevision) {
    invalidateView(); state.identityEpoch++; state.sessionRevision = revision; state.run = null; state.settings = null; state.saves = []; state.selected = ''; state.needsSync = false;
-   state.pendingCreate = state.pendingMessage = null; clearTasks();followup.view=false; state.switchToken = null; state.peerDirty = false; state.localCommands = 0; peerReading = false; pendingApprovals.clear(); state.userId = user && user.id;
+   state.pendingCreate = state.pendingMessage = state.submitting = null; clearTasks();followup.view=false; state.switchToken = null; state.peerDirty = false; state.localCommands = 0; peerReading = false; pendingApprovals.clear(); state.userId = user && user.id;
    input.value = ''; settingsPane.querySelectorAll('input').forEach(n => { n.value = ''; }); settingsPane.onsubmit = null; settingsPane.replaceChildren(); settingsPane.hidden = true;
    workspace.hidden=scope.hidden = messages.hidden = composer.hidden = false; tradePanel.replaceChildren();saveSelect.replaceChildren(new Option('选择存档', '')); historySelect.replaceChildren(new Option('暂无对话', ''));
    messages.replaceChildren(); errorBox.hidden = true; renderStatus(); if (!root.hidden) attempt(open);
