@@ -452,4 +452,7 @@ public class TradeSettlementServiceTest {
   @Override public void save(MembershipHistory value){}
   @Override public void flush(){}
  }
+ @Test public void dialogueManagedOfferCannotBypassItsControllerThroughLegacyCommands()throws Exception{
+  for(String action:new String[]{"negotiate","contract","settle","accept","cancel"}){Fixture f=new Fixture();f.readyOffer("PERMANENT","10");f.repo.terms("offer").engineConfigJson="{\"ruleVersion\":\"BUY_NEGOTIATION_V1\"}";try{f.transfers.handle(f.command("/offers/offer/"+action,"buyer","direct-"+action),f.actor);fail("legacy endpoint must not bypass negotiation controller");}catch(cloud.football.domain.DomainException e){assertEquals("FORBIDDEN",e.code);}assertEquals(0,f.repo.transfers.size());}
+ }
 }

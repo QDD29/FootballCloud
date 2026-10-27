@@ -11,11 +11,12 @@ import javax.ejb.*;
 /** Network calls never hold a database transaction or a scenario lock. */
 @Stateless @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED)
 public class AgentServiceBean {
+ @EJB private BuyNegotiationService negotiations;
  @EJB private AgentStore store;
  @EJB private AgentModelGateway model;
  @EJB private IdentityServiceBean identity;
  public ApiResponse handle(ApiRequest request,Actor actor){
-  Requests.authenticated(actor);JsonNode body=Json.body(request);String[] p=request.path.split("/");Object result;
+  Requests.authenticated(actor);if(request.path.startsWith("/agent/negotiations"))return negotiations.handle(request,actor);JsonNode body=Json.body(request);String[] p=request.path.split("/");Object result;
   if("/agent/settings".equals(request.path)){if("GET".equals(request.method))result=store.settingsView(actor);else{Requests.method(request,"PUT");result=store.write(null,null,actor,request.sessionToken,"settings",body);}}
   else if("/agent/settings/test".equals(request.path)){Requests.method(request,"POST");ArrayNode messages=Json.MAPPER.createArrayNode();messages.addObject().put("role","user").put("content","请只回复：连接成功");AgentModelGateway.Reply reply=model.complete(store.authorizedSettings(actor,request.sessionToken,body),"这是模型连接测试。不要调用工具。",messages,Json.MAPPER.createArrayNode());revalidate(actor,request.sessionToken);result=Json.map("connected",true,"reply",AgentModelGateway.clip(reply.message.path("content").asText(),300));}
   else if("/agent/followups".equals(request.path)){Requests.method(request,"GET");com.fasterxml.jackson.databind.node.ObjectNode args=Json.MAPPER.createObjectNode().put("mode","FOLLOWUPS");for(String key:new String[]{"targetKind","targetId","playerId","status","dueStatus"})if(request.parameter(key)!=null)args.put(key,request.parameter(key));String page=request.parameter("page");if(page!=null){try{args.put("page",Integer.parseInt(page));}catch(NumberFormatException bad){throw new DomainException("INVALID_INPUT","页码须为整数");}}result=store.followups(actor,request.parameter("lineupId"),args);}

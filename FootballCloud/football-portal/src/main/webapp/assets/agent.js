@@ -19,7 +19,7 @@
  const conditionLabels={operation:'交易方向',maxCashCommitment:'总现金支出上限',maxAnnualSalary:'完整年薪上限',minIncome:'最低收入',contractYears:'合同年限',maxContractYears:'合同期限上限',signingFee:'签字费',agentFee:'经纪费',squadRole:'队内定位',allowInstallments:'是否分期',allowClauses:'是否附加条款',allowedOutgoingPlayerIds:'允许送出的球员',outgoingContracts:'送出球员的新合同',counterpartyClubId:'接收球队',loanEndAt:'租借截止时间',borrowerSalarySharePercent:'工资承担比例'};
  toolLabels.delegate_trade='拟定整组谈判方案';toolLabels.transfer_queue='保存交易清单';toolLabels.queue_selected='处理清单目标';toolLabels.queue_advanced='更新清单进度';toolLabels.purchase_right_selected='绑定已申请购买权的球员'; toolLabels.recruitment_select='绑定已选球员'; toolLabels.candidate_selected='保存用户选定球员';
  const launcher = button('交易 Agent', open, 'fc-agent-launch');
- const header = el('header'); header.append(el('h2', '交易 Agent'), button('模型设置', showSettings), button('关闭', close));
+ const header = el('header'); header.append(el('h2', '交易 Agent'), button('买入谈判',()=>window.fcBuyNegotiation.open({lineupId:state.selected})), button('模型设置', showSettings), button('关闭', close));
  const scope = el('div', null, 'agent-scope');
  const saveLabel = el('label', '当前存档'); const saveSelect = el('select'); saveSelect.setAttribute('aria-label', 'Agent 当前存档'); saveLabel.append(saveSelect);
  const historyRow = el('div', null, 'agent-row'); const historySelect = el('select'); historySelect.setAttribute('aria-label', '历史对话'); const newConversation = button('新对话', createRun); historyRow.append(historySelect, newConversation);
@@ -32,7 +32,7 @@
  const composer = el('form', null, 'agent-composer'); const input = el('textarea'); input.placeholder = '例如：帮我找一名适合球队的年轻中场，先看看有什么选择。'; input.maxLength = 1000; input.setAttribute('aria-label', '向交易 Agent 描述需求');
  const controls = el('div', null, 'agent-controls'); const send = el('button', '发送', 'primary'); send.type = 'submit';
  const reconnect = button('恢复连接', recover); reconnect.hidden = true;
- const pause = button('暂停', () => control('pause')); const resume = button('继续', continueRun); const takeover = button('手动接管', async () => { const selected = state.selected, id = state.run && state.run.id; if (state.run) await control('takeover'); if (selected === state.selected && (!id || state.run && state.run.id === id)) openManual(); });
+ const pause = button('暂停', () => control('pause')); const resume = button('继续', continueRun); const takeover = button('手动接管', async () => { const selected = state.selected, id = state.run && state.run.id; if (state.run) await control('takeover'); if (selected === state.selected && (!id || state.run && state.run.id === id)) {if(state.run&&state.run.buyNegotiation)window.fcBuyNegotiation.open({id:state.run.buyNegotiation.id,lineupId:selected,takeover:true});else openManual();} });
  controls.append(send, pause, resume, takeover, reconnect); composer.append(input, controls, el('p', '成交前由你确认 · Enter 发送，Shift+Enter 换行', 'agent-hint'));
  const settingsPane = el('form', null, 'agent-settings'); settingsPane.hidden = true;
  chatColumn.append(messages,taskPane,composer); workspace.append(chatColumn,tradePanel); root.append(header, scope, errorBox, workspace, settingsPane); document.body.append(launcher, root);
@@ -161,7 +161,7 @@
   if (state.busy || !scopedRun() || state.switchToken) return; const id = state.run.id, generation = ++state.generation; state.busy = true; renderStatus();
   try {
    while (generation === state.generation && !root.hidden && ['READY', 'RUNNING'].includes(state.run.status)) {
-    const result = await api('/runs/' + id + '/step', 'POST', {}); if (generation !== state.generation) break; state.run = result; render();
+    const result = await api('/runs/' + id + '/step', 'POST', {}); if (generation !== state.generation) break; state.run = result; render(); if(result.buyNegotiation&&result.buyNegotiation.control==='AGENT'&&result.buyNegotiation.status==='ACTIVE'&&window.fcBuyNegotiation){window.fcBuyNegotiation.open({id:result.buyNegotiation.id,lineupId:result.lineupId});break;}
     if (result.status === 'RUNNING') { status.textContent = '另一页面正在处理此任务，稍后点击“继续”查看结果。'; break; }
    }
   } catch (e) { if (generation === state.generation) throw e; }
@@ -232,6 +232,7 @@
   const run=queueFinished?{...currentRun,status:'COMPLETED'}:currentRun;
   if(state.pendingMessage&&run&&state.pendingMessage.runId===run.id){tradePanel.append(el('p','正在核对你的新消息，原方案暂不可确认。','agent-panel-status'));return;}
   if(!run||(!run.recruitment&&!run.requirements&&!run.approval)){tradePanel.append(el('p','还没有交易方案','agent-panel-empty'),el('p','先聊需求、了解球队或比较球员。选定目标后，进度和条件会显示在这里。','agent-hint'));return;}
+  if(run.buyNegotiation){tradePanel.append(el('p',run.buyNegotiation.playerName+' · 买入谈判'),button('打开谈判与接管',()=>window.fcBuyNegotiation.open({id:run.buyNegotiation.id,lineupId:run.lineupId}),'primary'));return;}
   const isFollowup=run.requirements&&['PAY_INSTALLMENT','PAY_CLAUSE','RETURN','EXERCISE_CLAUSE','BUYOUT'].includes(run.requirements.operation),stageTitles=isFollowup?['核对事项','最终确认','执行完成']:['选定球员','明确条件','自动谈判','最终确认','交易完成'];
   const phase=isFollowup?(run.status==='COMPLETED'?2:run.status==='WAITING_CONFIRMATION'?1:0):run.status==='COMPLETED'?4:run.status==='WAITING_CONFIRMATION'?3:run.recruitment&&run.recruitment.phase==='NEGOTIATING'?2:run.recruitment?1:0;
   const stages=el('ol',null,'agent-progress');stageTitles.forEach((title,index)=>{const item=el('li',title,index===phase?'current':index<phase?'done':'');if(index===phase)item.setAttribute('aria-current','step');stages.append(item);});tradePanel.append(stages);

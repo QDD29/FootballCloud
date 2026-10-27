@@ -1,0 +1,339 @@
+{
+  "id": "neg-b637d460-13ba-4e8e-a89c-b50b2853ad0b",
+  "lineupId": "lineup-25002d3e-3f73-4bca-8c22-33d4a679a386",
+  "playerName": "Remy Rees-Dottin",
+  "status": "COMPLETED",
+  "stage": "READY",
+  "control": "AGENT",
+  "version": 27,
+  "kind": "BUY_NEGOTIATION",
+  "offerId": "offer-72d38f78-98ab-42ab-bb9a-336c4ef5626e",
+  "busy": false,
+  "limits": {
+    "maxCashCommitment": "850000.00",
+    "maxAnnualSalary": "100000.00",
+    "signingFee": "1000.00",
+    "agentFee": "500.00",
+    "operation": "BUY",
+    "summary": "买入指定球员并谈判，最终成交须人工确认",
+    "minIncome": "0",
+    "contractYears": 2,
+    "maxContractYears": 2,
+    "squadRole": "ROTATION",
+    "allowSelection": false,
+    "allowInstallments": false,
+    "allowClauses": false,
+    "allowedPlayerIds": [
+      "copy-df8f67b8-9ef5-4dea-a193-3e8f00e39e9b"
+    ],
+    "allowedOutgoingPlayerIds": [],
+    "protectedPlayerIds": [],
+    "unresolved": []
+  },
+  "dialogue": [
+    {
+      "role": "system",
+      "text": "已为 Remy Rees-Dottin 开始买入谈判。俱乐部和个人合同分阶段协商，成交前由你确认。",
+      "at": 1793075617781
+    },
+    {
+      "role": "system",
+      "text": "你已接管这笔谈判。",
+      "at": 1793075618010
+    },
+    {
+      "role": "human",
+      "text": "转会费60万英镑，全额首付，其他条件保持不变。",
+      "at": 1793075638398
+    },
+    {
+      "role": "buyer",
+      "text": "我方正式提案：转会费 £600000.00，首付 £600000.00。",
+      "at": 1793075640552
+    },
+    {
+      "role": "club",
+      "text": "俱乐部已同意这份转会方案。接下来协商球员个人合同，尚未成交。",
+      "at": 1793075640552
+    },
+    {
+      "role": "human",
+      "text": "完整年薪6万英镑，其他个人合同条件不变。",
+      "at": 1793075808838
+    },
+    {
+      "role": "system",
+      "text": "谈判条件已更新，原同意与确认失效；保留报价和已使用轮次，重新核对方案。",
+      "at": 1793075809530
+    },
+    {
+      "role": "club",
+      "text": "对方更看重转会费和首付。可以提出具体金额，也可以让我方交易 Agent 在你的条件内代谈。",
+      "at": 1793075813451
+    },
+    {
+      "role": "system",
+      "text": "交易 Agent 将在当前条件内代谈。",
+      "at": 1793075822643
+    },
+    {
+      "role": "buyer",
+      "text": "我方正式提案：转会费 £600000.00，首付 £600000.00。",
+      "at": 1793075824856
+    },
+    {
+      "role": "club",
+      "text": "俱乐部已同意这份转会方案。接下来协商球员个人合同，尚未成交。",
+      "at": 1793075824856
+    },
+    {
+      "role": "buyer",
+      "text": "我方正式提案：完整年薪 £56350.00。",
+      "at": 1793075827331
+    },
+    {
+      "role": "player",
+      "text": "球员已同意这份个人合同。完整方案已准备好，等待你最终确认；尚未扣款。",
+      "at": 1793075827331
+    },
+    {
+      "role": "system",
+      "text": "你已接管这笔谈判。",
+      "at": 1793076075913
+    },
+    {
+      "role": "system",
+      "text": "谈判条件已更新，原同意与确认失效；保留报价和已使用轮次，重新核对方案。",
+      "at": 1793076076554
+    },
+    {
+      "role": "system",
+      "text": "交易 Agent 将在当前条件内代谈。",
+      "at": 1793076092951
+    },
+    {
+      "role": "buyer",
+      "text": "我方正式提案：转会费 £600000.00，首付 £600000.00。",
+      "at": 1793076095257
+    },
+    {
+      "role": "club",
+      "text": "俱乐部已同意这份转会方案。接下来协商球员个人合同，尚未成交。",
+      "at": 1793076095257
+    },
+    {
+      "role": "buyer",
+      "text": "我方正式提案：完整年薪 £60000.00。",
+      "at": 1793076097161
+    },
+    {
+      "role": "player",
+      "text": "球员已同意这份个人合同。完整方案已准备好，等待你最终确认；尚未扣款。",
+      "at": 1793076097161
+    },
+    {
+      "role": "system",
+      "text": "已按你确认的完整方案成交，资金、合同与名单已更新。",
+      "at": 1793076131846
+    }
+  ],
+  "counter": {},
+  "lastProposal": {
+    "annualSalary": "60000.00",
+    "contractYears": 2,
+    "squadRole": "ROTATION",
+    "signingFee": "1000.00",
+    "agentFee": "500.00"
+  },
+  "offer": {
+    "id": "offer-72d38f78-98ab-42ab-bb9a-336c4ef5626e",
+    "scenarioId": "scenario-c4d39e6a-b220-446b-b915-99a23f144e55",
+    "playerId": "copy-df8f67b8-9ef5-4dea-a193-3e8f00e39e9b",
+    "fromClub": "copy-6cba3884-bd44-44aa-a613-4cc97f66c265",
+    "toClub": "copy-a98565a8-51ce-4201-ae63-482226aa6a37",
+    "type": "PERMANENT",
+    "status": "COMPLETED",
+    "fee": "600000.00",
+    "currency": "GBP",
+    "feeBasis": "固定模拟转会费",
+    "expiresAt": "2026-10-28T04:33:37.775Z",
+    "loanEndAt": null,
+    "version": 8,
+    "allowedActions": [],
+    "context": "SIMULATION",
+    "playerName": "Remy Rees-Dottin",
+    "fromClubName": "AFC Bournemouth",
+    "toClubName": "谈判 takeover FC",
+    "terms": {
+      "upfrontAmount": "600000.00",
+      "installments": [],
+      "exchangePlayerIds": [],
+      "exchangeAssets": [],
+      "clauses": [],
+      "cashPayerClub": "copy-a98565a8-51ce-4201-ae63-482226aa6a37",
+      "useReleaseClause": false,
+      "releaseClauseSnapshot": null,
+      "engineConfig": {
+        "ruleVersion": "BUY_NEGOTIATION_V1",
+        "source": "SIMULATED",
+        "maxClubRounds": 6,
+        "maxContractRounds": 4,
+        "automaticPayments": false
+      },
+      "borrowerSalarySharePercent": null,
+      "annualSalary": "60000.00",
+      "signingFee": "1000.00",
+      "agentFee": "500.00",
+      "contractYears": 2,
+      "squadRole": "ROTATION",
+      "valuationAmount": "612500.00",
+      "valuationSource": "SIMULATED_FROM_GAME_RATING",
+      "valuationRuleVersion": "SIM_VALUATION_V1",
+      "aiResponse": "ACCEPTED",
+      "clubRound": 3,
+      "contractRound": 2,
+      "version": 8,
+      "currency": "GBP",
+      "preview": {
+        "totalFixedFee": "600000.00",
+        "upfrontAmount": "600000.00",
+        "futureInstallments": "0.00",
+        "signingFee": "1000.00",
+        "agentFee": "500.00",
+        "immediateCost": "601500.00",
+        "newReservedObligations": "0.00",
+        "annualSalaryCommitment": "60000.00",
+        "cashPayerClub": "copy-a98565a8-51ce-4201-ae63-482226aa6a37",
+        "borrowerSalarySharePercent": null,
+        "currentPayerAvailableBudget": "8362229.00",
+        "projectedPayerAvailableBudget": "7760729.00",
+        "currency": "GBP",
+        "source": "SIMULATED"
+      }
+    },
+    "clubPersonality": "FINANCE_DRIVEN",
+    "revisions": [
+      {
+        "id": "revision-3c5939d4-40b3-4ddd-98d7-9635856447b0",
+        "stage": "CLUB",
+        "roundNumber": 1,
+        "responseType": "ACCEPTED",
+        "payload": {
+          "fee": "600000.00",
+          "upfrontAmount": "600000.00",
+          "installments": [],
+          "source": "NEGOTIATION_AGENT",
+          "engineConfig": {
+            "ruleVersion": "BUY_NEGOTIATION_V1",
+            "source": "SIMULATED",
+            "maxClubRounds": 6,
+            "maxContractRounds": 4,
+            "automaticPayments": false
+          }
+        },
+        "createdAt": 1793075640548
+      },
+      {
+        "id": "revision-46494c6c-aa99-4ccf-84f1-8002131326a0",
+        "stage": "CLUB",
+        "roundNumber": 2,
+        "responseType": "ACCEPTED",
+        "payload": {
+          "fee": "600000.00",
+          "upfrontAmount": "600000.00",
+          "installments": [],
+          "source": "NEGOTIATION_AGENT",
+          "engineConfig": {
+            "ruleVersion": "BUY_NEGOTIATION_V1",
+            "source": "SIMULATED",
+            "maxClubRounds": 6,
+            "maxContractRounds": 4,
+            "automaticPayments": false
+          }
+        },
+        "createdAt": 1793075824852
+      },
+      {
+        "id": "revision-8a248d09-9def-411c-9d34-029d13638346",
+        "stage": "PLAYER_CONTRACT",
+        "roundNumber": 1,
+        "responseType": "ACCEPTED",
+        "payload": {
+          "annualSalary": "56350.00",
+          "contractYears": 2,
+          "squadRole": "ROTATION",
+          "signingFee": "1000.00",
+          "agentFee": "500.00",
+          "currency": "GBP",
+          "interestSource": "SIMULATED_RULE",
+          "engineConfig": {
+            "ruleVersion": "BUY_NEGOTIATION_V1",
+            "source": "SIMULATED",
+            "maxClubRounds": 6,
+            "maxContractRounds": 4,
+            "automaticPayments": false
+          }
+        },
+        "createdAt": 1793075827326
+      },
+      {
+        "id": "revision-f974b17b-9038-4acd-b381-ec1bba435726",
+        "stage": "CLUB",
+        "roundNumber": 3,
+        "responseType": "ACCEPTED",
+        "payload": {
+          "fee": "600000.00",
+          "upfrontAmount": "600000.00",
+          "installments": [],
+          "source": "NEGOTIATION_AGENT",
+          "engineConfig": {
+            "ruleVersion": "BUY_NEGOTIATION_V1",
+            "source": "SIMULATED",
+            "maxClubRounds": 6,
+            "maxContractRounds": 4,
+            "automaticPayments": false
+          }
+        },
+        "createdAt": 1793076095254
+      },
+      {
+        "id": "revision-ff4cc2bb-617c-4220-8d05-b69f4d2cc7cd",
+        "stage": "PLAYER_CONTRACT",
+        "roundNumber": 2,
+        "responseType": "ACCEPTED",
+        "payload": {
+          "annualSalary": "60000.00",
+          "contractYears": 2,
+          "squadRole": "ROTATION",
+          "signingFee": "1000.00",
+          "agentFee": "500.00",
+          "currency": "GBP",
+          "interestSource": "SIMULATED_RULE",
+          "engineConfig": {
+            "ruleVersion": "BUY_NEGOTIATION_V1",
+            "source": "SIMULATED",
+            "maxClubRounds": 6,
+            "maxContractRounds": 4,
+            "automaticPayments": false
+          }
+        },
+        "createdAt": 1793076097157
+      }
+    ],
+    "marketEvents": []
+  },
+  "clubRounds": 3,
+  "playerRounds": 2,
+  "clubRoundLimit": 6,
+  "playerRoundLimit": 4,
+  "pendingInput": false,
+  "lastClientMessageId": "7cfb3e4c-efd9-4779-8ee6-df45a794c42b",
+  "error": null,
+  "systemTime": {
+    "currentTime": "2026-10-27T04:42:59.524Z",
+    "currentDate": "2026-10-27",
+    "localTime": "2026-10-27T12:42:59.524+08:00",
+    "timeZone": "Asia/Shanghai",
+    "timeSource": "SYSTEM"
+  }
+}

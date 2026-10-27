@@ -188,7 +188,7 @@ def run(baseline=None):
     counts['catalogChecksums'] = len(manifest['files'])
     migrations = sorted((PROJECT/'football-persistence/src/main/resources/db/migration').glob('V*.sql'))
     numbers = [int(p.name[1:4]) for p in migrations]
-    check(numbers==list(range(1,15)), 'Expected continuous V001–V014 migration chain')
+    check(numbers==list(range(1,16)), 'Expected continuous V001–V015 migration chain')
     counts['migrations'] = len(migrations)
 
     if baseline:

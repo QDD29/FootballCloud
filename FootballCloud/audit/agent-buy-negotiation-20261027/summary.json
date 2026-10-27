@@ -1,0 +1,112 @@
+{
+  "result": "PASS",
+  "baseCommit": "163b2590c40100073fce7bade8857b99f2d94194",
+  "runtime": "existing isolated 8098/13307; 8088 unchanged",
+  "model": {
+    "provider": "DEEPSEEK",
+    "model": "deepseek-flash",
+    "existingConnectionReused": true
+  },
+  "migration": {
+    "file": "V015__buy_negotiation.sql",
+    "previousMigrationsUnchanged": true,
+    "backupBeforeMigration": "before-buy-negotiation-20261027-120718.sql",
+    "backupBytes": 165112625
+  },
+  "features": [
+    "manual club and personal-contract dialogue",
+    "existing trade Agent enters the same buy negotiation",
+    "takeover and hand back on the same offer",
+    "system clock in both model contexts",
+    "fresh final confirmation; no autonomous settlement"
+  ],
+  "java": {
+    "reports": 77,
+    "tests": 2661,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "newTests": 32,
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/build_peer.ps1 -Goal verify -Offline"
+  },
+  "node": {
+    "syntax": [
+      "negotiation.js",
+      "agent.js"
+    ],
+    "regressions": [
+      "test_buy_negotiation_ui.cjs",
+      "test_agent_workspace_ui.cjs",
+      "test_agent_recovery_ui.cjs",
+      "test_agent_requirements_ui.cjs",
+      "test_agent_scouting_ui.cjs",
+      "test_agent_followup_cards_ui.cjs",
+      "test_agent_loan_tasks_ui.cjs",
+      "test_market_saves_ui.cjs",
+      "test_trade_desk.cjs",
+      "test_lineup_saves_ui.cjs"
+    ]
+  },
+  "business": {
+    "cases": {
+      "manual": {
+        "cashDeductionGBP": "650475.00",
+        "annualSalaryGBP": "56350.00",
+        "oneNewTransfer": true,
+        "oneNewRosterPlayer": true,
+        "duplicateConfirmationNoWrite": true,
+        "noCashChangeBeforeConfirm": true
+      },
+      "auto": {
+        "cashDeductionGBP": "612500.00",
+        "annualSalaryGBP": "70437.50",
+        "oneNewTransfer": true,
+        "oneNewRosterPlayer": true,
+        "duplicateConfirmationNoWrite": true,
+        "noCashChangeBeforeConfirm": true
+      },
+      "takeover": {
+        "cashDeductionGBP": "601500.00",
+        "annualSalaryGBP": "60000.00",
+        "oneNewTransfer": true,
+        "oneNewRosterPlayer": true,
+        "duplicateConfirmationNoWrite": true,
+        "noCashChangeBeforeConfirm": true
+      }
+    },
+    "originalBusinessUnchanged": true
+  },
+  "latestTakeoverCashCapGBP": "850000.00",
+  "latestTakeoverSalaryGBP": "60000.00",
+  "latestTakeoverFeesGBP": {
+    "signingFee": "1000.00",
+    "agentFee": "500.00"
+  },
+  "isolation": {
+    "buyerAndOpponentRequestsSeparatelyConstructed": true,
+    "buyerLimitsNotInOpponentInput": "Java lifecycle test",
+    "opponentPrivatePolicyNotInBuyerInput": "Java lifecycle test",
+    "publicResponsesExcludeInternalPolicyAndTargetValues": "all three HTTP captures inspected",
+    "publicApprovalDoesNotReturnCounterpartyFinance": true,
+    "legacyWriteEndpointsCannotBypassController": "Java service regression",
+    "manualInjectionQuestionNoFormalRoundOrTrade": true
+  },
+  "boundaries": [
+    "ordinary permanent BUY only for the new opponent; extra clauses explicitly unsupported",
+    "fixed installments validated by rule tests, not a live installment-negotiation scenario this turn",
+    "strict late-response/auth/fault interleavings validated by Java and Node; not all repeated through live network fault injection",
+    "no claim of globally optimal negotiated price"
+  ],
+  "deployment": {
+    "backup": "test-deploy-20261027-124016-e5c174",
+    "earSha256": "ce57302efc8b788d8e8f72576c6b9a4987f7990ca1233696516627f782b3dd43",
+    "warSha256": "d3763e195059ea3cd6cdc2e7fcbce19a8d58dcd33a23e2c218c6c0a044d1e964"
+  },
+  "browserHandoff": {
+    "originalTabRestored": true,
+    "selectedSave": "我的 Agent 试用 20261026",
+    "entryOpened": true,
+    "testTabClosed": true,
+    "screenshot": "07-user-entry.png"
+  }
+}

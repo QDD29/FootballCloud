@@ -32,6 +32,13 @@ final class AgentRecruitment {
   throw clarify("只能选择这份报告中的球员，请明确姓名或序号");
  }
  static String latestText(AgentRun run,List<AgentMessage> messages){for(AgentMessage m:messages)if("user".equals(m.role)&&m.sequenceNumber==run.lastUserSequence)return m.text;return "";}
+ /** A full-name purchase can bind a unique fresh lookup without asking the user to select it again. */
+ static JsonNode namedCurrent(AgentRun run,List<AgentMessage> messages,List<AgentStep> steps){
+  String text=latestText(run,messages);if(!Pattern.compile("买入|买下|签下|购买").matcher(text).find()||Pattern.compile("只看|只查|先看|不要报价|不买|别买|第[一二三四五六七八九十0-9]|前[一二三四五六七八九十0-9]").matcher(text).find())return null;
+  AgentScoutingContext.Selection latest=AgentScoutingContext.latest(run,steps,true);if(latest==null||latest.report.path("latestUserSequence").asLong()!=run.lastUserSequence||!"candidates".equals(latest.report.path("reportType").asText())||latest.report.path("players").size()!=1||latest.report.path("meta").path("total").asInt()!=1)return null;
+  JsonNode player=latest.report.path("players").get(0);String name=player.path("name").asText();if(name.length()<2||!text.toLowerCase(Locale.ROOT).contains(name.toLowerCase(Locale.ROOT)))return null;
+  try{return player.path("id").asText().equals(choice(latest.report,text))?player:null;}catch(DomainException ambiguous){return null;}
+ }
  static JsonNode requested(AgentRun run,List<AgentMessage> messages,List<AgentStep> steps){AgentScoutingContext.Selection report=reference(run,steps,false);if(report==null)return null;try{return Json.MAPPER.valueToTree(Json.map("playerId",choice(report.report,latestText(run,messages)),"sourceReportId",report.report.path("reportId").asText(),"notice","用户指代解析，仅用于绑定对象，不授予预算或允许成交"));}catch(DomainException ambiguous){return null;}}
  static String choice(JsonNode report,String text){
   if(text==null||Pattern.compile("还是|或者|二选一").matcher(text).find())throw clarify("请明确要交易哪一名球员；比较或否定表达不算选定");
@@ -44,9 +51,10 @@ final class AgentRecruitment {
  }
  static int ordinal(String text){if(text.matches("[0-9]+"))return Integer.parseInt(text);String digits="一二三四五六七八九";int tens=text.indexOf('十');if(tens<0)return text.length()==1?digits.indexOf(text)+1:0;if(text.length()>3)return 0;int high=tens==0?1:digits.indexOf(text.substring(0,tens))+1,low=tens==text.length()-1?0:digits.indexOf(text.substring(tens+1))+1;return high*10+low;}
  static JsonNode select(AgentRun run,JsonNode args,List<AgentMessage> messages,List<AgentStep> steps,boolean userAction){
-  if(!userAction&&!args.has("reportId")){AgentScoutingContext.Selection reference=reference(run,steps,false);if(reference==null)throw clarify("请先读取并展示候选，再明确选定球员");ObjectNode bound=args.deepCopy();bound.put("reportId",reference.report.path("reportId").asText());args=bound;}
-  JsonNode player=source(run,args,steps,userAction);
-  if(!userAction){String text=latestText(run,messages),quote=args.path("sourceQuote").asText();if(quote.trim().length()<2||!text.contains(quote))throw clarify("选定球员须引用本轮用户原话");AgentScoutingContext.Selection report=reference(run,steps,false);if(!player.path("id").asText().equals(choice(report.report,text)))throw clarify("选择与用户本轮明确的球员不一致");}
+  boolean named=!userAction&&namedCurrent(run,messages,steps)!=null;AgentScoutingContext.Selection chosen=named?AgentScoutingContext.latest(run,steps,true):reference(run,steps,userAction);
+  if(!userAction&&!args.has("reportId")){if(chosen==null)throw clarify("请先读取并展示候选，再明确选定球员");ObjectNode bound=args.deepCopy();bound.put("reportId",chosen.report.path("reportId").asText());args=bound;}
+  JsonNode player=source(run,args,steps,userAction||named);
+  if(!userAction){String text=latestText(run,messages),quote=args.path("sourceQuote").asText();if(quote.trim().length()<2||!text.contains(quote))throw clarify("选定球员须引用本轮用户原话");if(!player.path("id").asText().equals(choice(chosen.report,text)))throw clarify("选择与用户本轮明确的球员不一致");}
   ObjectNode result=Json.MAPPER.createObjectNode();result.put("kind","RECRUITMENT_SELECTION").put("saveId",run.lineupId).put("scenarioId",run.scenarioId).put("clubId",run.clubId).put("playerId",player.path("id").asText()).put("playerName",player.path("name").asText()).put("sourceReportId",args.path("reportId").asText()).put("selectedAtUserSequence",run.lastUserSequence).put("selectedAt",System.currentTimeMillis()).put("financialAuthorization",false).put("notice","只锁定交易对象，不把估值筛选或账户余额作为预算授权；补齐条件后再自动谈判，成交前仍须最终确认。");return result;
  }
  static String eligible(AgentRun run,JsonNode player){JsonNode registration=player.path("registration");if(registration.isMissingNode()||registration.isNull()||registration.hasNonNull("activeLoanId")||registration.hasNonNull("reservedOfferId"))throw clarify("球员处于租借或被交易占用，请重新读取名单后选择");boolean owns=run.clubId.equals(registration.path("owningClub").asText()),plays=run.clubId.equals(registration.path("playingClub").asText());if(owns!=plays)throw clarify("球员归属与效力球队不一致，不能按普通转入或转出推进");return owns?"OUTGOING":"INCOMING";}

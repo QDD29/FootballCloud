@@ -48,7 +48,7 @@ import java.util.*;
 
  @Override public ApiResponse handle(ApiRequest r,Actor actor){
   Requests.authenticated(actor);JsonNode body=Json.body(r);
-  if(r.path.startsWith("/offers/"))return offerCommand(r,actor,body);
+  if(r.path.startsWith("/offers/"))return offerCommand(r,actor,body,null);
   String[] parts=r.path.split("/");
   if(parts.length<4)throw new DomainException("NOT_FOUND","转会接口不存在");
   Scenario scenario=access.scenario(parts[2],actor,!"GET".equals(r.method));
@@ -200,6 +200,10 @@ import java.util.*;
   List<TransferEvent> marketEvents=new ArrayList<TransferEvent>();
   for(TransferEvent event:repo.offerEvents(o.id))if("SIMULATED_MARKET_EVENT".equals(event.operation))marketEvents.add(event);
   view.put("marketEvents",marketEvents);
+  if(dialogueOffer(terms)){
+   @SuppressWarnings("unchecked") Map<String,Object> visible=(Map<String,Object>)view.get("terms");visible.remove("aiTargetAmount");
+   List<Object> publicRevisions=new ArrayList<Object>();for(OfferRevision revision:revisions)publicRevisions.add(Json.map("id",revision.id,"stage",revision.stage,"roundNumber",revision.roundNumber,"responseType",revision.responseType,"payload",parseJson(revision.payloadJson),"createdAt",revision.createdAt));view.put("revisions",publicRevisions);view.remove("sellingWillingness");view.remove("playerInterest");
+  }
   return view;
  }
  private Map<String,Object> termsView(OfferTerms t,TransferOffer o){return Json.map("upfrontAmount",t.upfrontAmount.toPlainString(),
@@ -217,7 +221,9 @@ import java.util.*;
  private static String money(BigDecimal value){return value==null?null:value.toPlainString();}
  private Object parseJson(String value){try{return value==null?Collections.emptyList():Json.MAPPER.readTree(value);}catch(Exception e){throw new IllegalStateException("stored trade JSON invalid",e);}}
 
- private ApiResponse offerCommand(ApiRequest r,Actor actor,JsonNode body){
+ public ApiResponse handleNegotiated(ApiRequest r,Actor actor,NegotiatedResponse response){Requests.authenticated(actor);if(!r.path.startsWith("/offers/"))throw invalid("谈判内部接口只允许报价操作");boolean settling=r.path.endsWith("/settle")||r.path.endsWith("/complete");if(settling!= "SETTLE".equals(response.decision))throw new DomainException("FORBIDDEN","内部谈判决策不能替代最终成交确认");return offerCommand(r,actor,Json.body(r),response);}
+ private static boolean dialogueOffer(OfferTerms t){return t!=null&&t.engineConfigJson!=null&&t.engineConfigJson.contains("BUY_NEGOTIATION_V1");}
+ private ApiResponse offerCommand(ApiRequest r,Actor actor,JsonNode body,NegotiatedResponse response){
   String[] parts=r.path.split("/");if(parts.length<3||parts.length>4)throw invalid("报价路由无效");
   TransferOffer probe=repo.offer(parts[2]);if(probe==null)throw new DomainException("NOT_FOUND","报价不存在");
   Scenario s=access.scenario(probe.scenarioId,actor,!"GET".equals(r.method));
@@ -226,6 +232,7 @@ import java.util.*;
   boolean from=access.manages(o.fromClub,actor),to=access.manages(o.toClub,actor);
   if("GET".equals(r.method)){if(!from&&!to)throw new DomainException("FORBIDDEN","无权查看报价");return Json.ok(r,offerView(o,from,to));}
   String acting=Requests.text(body,"actingClub");access.manager(s,acting,actor);
+  if(dialogueOffer(repo.terms(o.id))&&response==null)throw new DomainException("FORBIDDEN","这笔报价由买入谈判管理，请在原谈判中操作和最终确认");
   boolean isFrom=acting.equals(o.fromClub),isTo=acting.equals(o.toClub);
   boolean sourceAction="accept".equals(action)||"reject".equals(action);
   if(sourceAction&&!isFrom||!sourceAction&&!isFrom&&!isTo)
@@ -233,7 +240,7 @@ import java.util.*;
   if("PUT".equals(action)){
    Requests.method(r,"PUT");CommandReceipt cached=body.hasNonNull("idempotencyKey")?existing(r,s,actor,body,"offer:revise"):null;if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
    TransferRules.version(o.version,Requests.version(body));TransferRules.state(o.status,"DRAFT","COUNTERED","ACCEPTED","READY_TO_SETTLE");String old=o.status;boolean reopen=Arrays.asList("ACCEPTED","READY_TO_SETTLE").contains(old);OfferTerms extra=requiredTerms(o);
-   if(reopen&&(extra.clubRound>=TradeAiPolicy.MAX_CLUB_ROUNDS||extra.contractRound>=TradeAiPolicy.MAX_CONTRACT_ROUNDS))throw new DomainException("NEGOTIATION_LIMIT","修改方案后仍需重新取得双方同意，剩余谈判轮次不足；不能重建报价绕过上限");
+   if(reopen&&(extra.clubRound>=(dialogueOffer(extra)?6:TradeAiPolicy.MAX_CLUB_ROUNDS)||extra.contractRound>=(dialogueOffer(extra)?4:TradeAiPolicy.MAX_CONTRACT_ROUNDS)))throw new DomainException("NEGOTIATION_LIMIT","修改方案后仍需重新取得双方同意，剩余谈判轮次不足；不能重建报价绕过上限");
    if(reopen)ownership(s,o,repo.registration(o.playerId));terms(o,body);updateStructure(extra,o,body);
    if(reopen){o.status="DRAFT";extra.annualSalary=null;extra.contractYears=null;extra.squadRole=null;extra.signingFee=TradeMath.ZERO;extra.agentFee=TradeMath.ZERO;extra.aiResponse="REOPENED";event(s,o,actor,acting,old,o.status,"revise","用户修改已同意条款，原同意失效，需重新谈判",null,r.requestId);}
    repo.flush();ApiResponse result=Json.ok(r,offerView(o,from,to));if(body.hasNonNull("idempotencyKey"))saveReceipt(r,s,actor,body,"offer:revise",result);return result;
@@ -259,12 +266,12 @@ import java.util.*;
   }
   String reason=body.path("reason").asText(null);
   if("submit".equals(action)){TransferRules.state(o.status,"DRAFT","COUNTERED");o.status="SUBMITTED";}
-  else if("negotiate".equals(action)){negotiate(s,o,extra,reg,actor,acting);reason="第"+extra.clubRound+"轮，目标价"+money(extra.aiTargetAmount)+"，模拟回应"+extra.aiResponse;}
+  else if("negotiate".equals(action)){negotiate(s,o,extra,reg,actor,acting,response);reason="第"+extra.clubRound+"轮，回应"+extra.aiResponse;}
   else if("accept".equals(action)){TransferRules.state(o.status,"SUBMITTED");reg.reservedOfferId=o.id;o.status="ACCEPTED";}
   else if("reject".equals(action)){TransferRules.state(o.status,"SUBMITTED");o.status="REJECTED";reason=Requests.text(body,"reason");}
   else if("withdraw".equals(action)){TransferRules.state(o.status,"SUBMITTED","COUNTERED");o.status="WITHDRAWN";}
   else if("cancel".equals(action)){TransferRules.state(o.status,"DRAFT","SUBMITTED","COUNTERED","ACCEPTED","READY_TO_SETTLE");o.status="CANCELLED";reason=Requests.text(body,"reason");release(reg,o);}
-  else if("contract".equals(action)){contract(s,o,extra,reg,body,actor);reason="个人合同第"+extra.contractRound+"轮，模拟回应"+extra.aiResponse;}
+  else if("contract".equals(action)){contract(s,o,extra,reg,body,actor,response);reason="个人合同第"+extra.contractRound+"轮，模拟回应"+extra.aiResponse;}
   else if("complete".equals(action)||"settle".equals(action)){
    TransferRules.state(o.status,"READY_TO_SETTLE");settle(s,o,extra,reg,actor,r,acting);
   }else throw invalid("未知报价操作");
@@ -398,7 +405,13 @@ import java.util.*;
   return extra.aiTargetAmount;
  }
 
- private void negotiate(Scenario s,TransferOffer o,OfferTerms extra,Registration reg,Actor actor,String acting){
+ private void negotiate(Scenario s,TransferOffer o,OfferTerms extra,Registration reg,Actor actor,String acting,NegotiatedResponse response){
+  if(response!=null&&dialogueOffer(extra)){
+   TransferRules.state(o.status,"DRAFT","SUBMITTED","COUNTERED");if(extra.clubRound>=6)throw new DomainException("NEGOTIATION_LIMIT","本次俱乐部谈判最多六轮");
+   TradeMath.Plan plan=storedPlan(o,extra);extra.clubRound++;extra.aiResponse=response.decision;extra.aiTargetAmount=null;
+   if("ACCEPTED".equals(response.decision)){reg.reservedOfferId=o.id;o.status="ACCEPTED";}else if("COUNTERED".equals(response.decision))o.status="COUNTERED";else if("REJECTED".equals(response.decision))o.status="REJECTED";else throw invalid("无效对手决定");
+   revision(s,o,actor,"CLUB",extra.clubRound,response.decision,Json.map("fee",money(o.fee),"upfrontAmount",money(plan.upfront),"installments",plan.installments,"source","NEGOTIATION_AGENT"),o.fee,null);return;
+  }
   TransferRules.state(o.status,"DRAFT","SUBMITTED","COUNTERED");
   if(extra.clubRound>=TradeAiPolicy.MAX_CLUB_ROUNDS)throw new DomainException("NEGOTIATION_LIMIT","俱乐部谈判最多三轮");
   if("PERMANENT".equals(o.type)&&o.fee.signum()==0&&!nonempty(extra.exchangeAssetsJson)&&!isFreeAgent(o))
@@ -447,10 +460,10 @@ import java.util.*;
     "clauses",parseJson(extra.clausesJson)),effective,target);
  }
 
- private void contract(Scenario s,TransferOffer o,OfferTerms extra,Registration reg,JsonNode body,Actor actor){
+ private void contract(Scenario s,TransferOffer o,OfferTerms extra,Registration reg,JsonNode body,Actor actor,NegotiatedResponse negotiated){
   TransferRules.state(o.status,"ACCEPTED","READY_TO_SETTLE");
   if(!o.id.equals(reg.reservedOfferId))throw new DomainException("TRANSFER_STATE_CONFLICT","球员交易占用已失效");
-  if(extra.contractRound>=TradeAiPolicy.MAX_CONTRACT_ROUNDS)throw new DomainException("NEGOTIATION_LIMIT","球员合同谈判最多两轮");
+  if(extra.contractRound>=(negotiated!=null&&dialogueOffer(extra)?4:TradeAiPolicy.MAX_CONTRACT_ROUNDS))throw new DomainException("NEGOTIATION_LIMIT","球员合同谈判最多两轮");
   extra.annualSalary=TradeMath.optional(body,"annualSalary",null);
   if(extra.annualSalary==null)throw invalid("annualSalary必填");
   if(!body.has("contractYears")||!body.get("contractYears").isIntegralNumber()||!body.get("contractYears").canConvertToInt())throw invalid("contractYears须为1至5的整数");
@@ -462,7 +475,7 @@ import java.util.*;
   extra.agentFee=TradeMath.optional(body,"agentFee",TradeMath.ZERO);
   if(extra.valuationAmount==null)targetPrice(s,o,extra);
   extra.contractRound++;
-  String response=TradeMath.playerDecision(extra.annualSalary,extra.valuationAmount,extra.squadRole,extra.contractRound);
+  String response=negotiated!=null&&dialogueOffer(extra)?negotiated.decision:TradeMath.playerDecision(extra.annualSalary,extra.valuationAmount,extra.squadRole,extra.contractRound);
   extra.aiResponse=response;
   if("ACCEPTED".equals(response))o.status="READY_TO_SETTLE";
   else if("COUNTERED".equals(response))o.status="ACCEPTED";
@@ -471,7 +484,7 @@ import java.util.*;
    Json.map("annualSalary",extra.annualSalary.toPlainString(),"contractYears",extra.contractYears,
     "squadRole",extra.squadRole,"signingFee",extra.signingFee.toPlainString(),"agentFee",extra.agentFee.toPlainString(),
     "currency","GBP","interestSource","SIMULATED_RULE"),extra.annualSalary,
-   TradeMath.contractTarget(extra.valuationAmount,extra.squadRole));
+   negotiated!=null?null:TradeMath.contractTarget(extra.valuationAmount,extra.squadRole));
  }
 
  private String personality(String clubId){

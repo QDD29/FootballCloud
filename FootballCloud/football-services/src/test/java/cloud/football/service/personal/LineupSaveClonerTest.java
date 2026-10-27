@@ -27,11 +27,17 @@ public class LineupSaveClonerTest {
   }
   assertEquals("buyout-loan-1",buyout.offerId);
  }
+ @Test public void copiedNegotiationRetainsTermsButCannotReplaySourceApprovalOrLease(){
+  cloud.football.persistence.agent.BuyNegotiation n=new cloud.football.persistence.agent.BuyNegotiation();n.id="neg";n.scenarioId="scene";n.lineupId="plan";n.playerId="player";n.offerId="offer";n.ownerId="owner";n.sourceRunId="run";n.leaseId="inflight";n.approvalId="approved";n.approvalHash="fingerprint";n.approvalUntil=100;n.status="WAITING_CONFIRMATION";n.stage="READY";n.control="AGENT";n.limitsJson="{\"allowedPlayerIds\":[\"player\"],\"maxCashCommitment\":\"2000\"}";
+  Map<String,String> ids=new HashMap<String,String>();ids.put("neg","neg-copy");ids.put("scene","scene-copy");ids.put("plan","plan-copy");ids.put("player","player-copy");ids.put("offer","offer-copy");
+  cloud.football.persistence.agent.BuyNegotiation c=(cloud.football.persistence.agent.BuyNegotiation)LineupSaveCloner.copy(n,ids,"scene-copy");assertEquals("offer-copy",c.offerId);assertEquals("plan-copy",c.lineupId);assertTrue(c.limitsJson.contains("player-copy"));assertTrue(c.limitsJson.contains("2000"));assertEquals("owner",c.ownerId);assertEquals("PAUSED",c.control);assertNull(c.sourceRunId);assertNull(c.leaseId);assertNull(c.approvalId);assertNull(c.approvalHash);assertEquals(0,c.approvalUntil);assertEquals("approved",n.approvalId);
+ }
  @Test public void everySimulationEntityIsExplicitlyCovered() throws Exception {
   Set<Class<?>> covered=new HashSet<Class<?>>(LineupSaveCloner.SNAPSHOT_TYPES);covered.addAll(LineupSaveCloner.SPECIAL_TYPES);
   File directory=new File("../football-persistence/src/main/java/cloud/football/persistence/simulation");assertTrue(directory.isDirectory());
   Set<Class<?>> actual=new HashSet<Class<?>>();
   for(File source:directory.listFiles())if(source.getName().endsWith(".java")){Class<?> type=Class.forName("cloud.football.persistence.simulation."+source.getName().replace(".java",""));if(type.isAnnotationPresent(Entity.class))actual.add(type);}
+  actual.add(cloud.football.persistence.agent.BuyNegotiation.class); // Private negotiation is a save-scoped graph outside the simulation package.
   assertEquals("A new simulation entity needs an explicit copy/security decision",actual,covered);
  }
  @Test public void clonesWholeGraphAndKeepsExternalFacts() throws Exception {

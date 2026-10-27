@@ -3,6 +3,7 @@ package cloud.football.service.personal;
 import cloud.football.domain.DomainException;
 import cloud.football.domain.identity.Passwords;
 import cloud.football.persistence.simulation.*;
+import cloud.football.persistence.agent.BuyNegotiation;
 import cloud.football.service.support.Json;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.*;
@@ -18,7 +19,7 @@ public final class LineupSaveCloner {
   TransferOffer.class,Transfer.class,LoanAgreement.class,TransferEvent.class,ShortlistEntry.class,
   CommandReceipt.class,FinanceAccount.class,FinanceEntry.class,TradeObligation.class,
   OfferTerms.class,SimulationPlayerProfile.class,OfferAsset.class,OfferRevision.class,
-  PlayerContract.class,TradeClause.class));
+  PlayerContract.class,TradeClause.class,BuyNegotiation.class));
  // Scenario is copied by the service. Permissions and selected context are recreated for the owner only.
  public static final List<Class<?>> SPECIAL_TYPES=Collections.unmodifiableList(Arrays.<Class<?>>asList(
   Scenario.class,ClubManager.class,TradeContext.class));
@@ -82,6 +83,7 @@ public final class LineupSaveCloner {
     // Retain history without making a copied receipt an executable command in the new branch.
     receipt.requestHash=Passwords.digest("ARCHIVED_COPY|"+newScenario+"|"+receipt.requestHash);
    }
+   if(target instanceof BuyNegotiation){BuyNegotiation n=(BuyNegotiation)target;n.sourceRunId=null;n.leaseId=null;n.leaseUntil=0;n.approvalId=null;n.approvalHash=null;n.approvalUntil=0;n.settingsFingerprint=null;n.control="PAUSED";n.requestHash=Passwords.digest("ARCHIVED_COPY|"+newScenario+"|"+n.requestHash);}
    return target;
   }catch(ReflectiveOperationException e){throw new IllegalStateException("Cannot copy "+source.getClass().getName(),e);}
  }
