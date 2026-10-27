@@ -1,0 +1,120 @@
+{
+  "originalFinanceRosterTransfersUnchanged": true,
+  "copyNoSettlementOrDeduction": true,
+  "cases": [
+    {
+      "playerName": "Remy Rees-Dottin",
+      "stage": "READY",
+      "status": "WAITING_CONFIRMATION",
+      "control": "AGENT",
+      "clubRounds": 2,
+      "playerRounds": 2,
+      "counter": {},
+      "pauseReason": null,
+      "error": null,
+      "fee": "600000.00",
+      "terms": {
+        "annualSalary": "56350.00",
+        "contractYears": 3,
+        "squadRole": "ROTATION",
+        "signingFee": "1000.00",
+        "agentFee": "0.00"
+      },
+      "recentDialogue": [
+        {
+          "role": "system",
+          "text": "交易 Agent 已接手，正在当前授权范围内协商。"
+        },
+        {
+          "role": "buyer",
+          "text": "我方正式提案：转会费 £600000.00，首付 £600000.00。"
+        },
+        {
+          "role": "club",
+          "text": "俱乐部已同意这份转会方案。接下来协商球员个人合同，尚未成交。"
+        },
+        {
+          "role": "buyer",
+          "text": "我方正式提案：完整年薪 £56350.00。"
+        },
+        {
+          "role": "player",
+          "text": "球员已同意这份个人合同。完整方案已准备好，等待你最终确认；尚未扣款。"
+        }
+      ],
+      "pendingInput": false,
+      "busy": false,
+      "hasFinalApproval": true
+    },
+    {
+      "playerName": "Erling Haaland",
+      "stage": "CLUB",
+      "status": "ACTIVE",
+      "control": "HUMAN",
+      "clubRounds": 1,
+      "playerRounds": 0,
+      "counter": {
+        "fee": "131840000.00",
+        "upfrontAmount": "131840000.00",
+        "installments": []
+      },
+      "pauseReason": null,
+      "error": null,
+      "fee": "100000000.00",
+      "terms": {
+        "annualSalary": null,
+        "contractYears": null,
+        "squadRole": null,
+        "signingFee": null,
+        "agentFee": null
+      },
+      "recentDialogue": [
+        {
+          "role": "human",
+          "text": "这个金额能接受吗老弟"
+        },
+        {
+          "role": "assistant",
+          "text": "这笔报价未发送给对方：你提出的转会费 £111,840,000.00 超过当前可用转会费额度 £100,000,000.00。本次总现金上限 £100,000,000.00，账户可用预算 £100,000,000.00；分期不会减少总承诺。原正式报价和对方反报价保留，请调整报价或先核对授权条件。"
+        },
+        {
+          "role": "human",
+          "text": "111840000"
+        },
+        {
+          "role": "human",
+          "text": "这个金额能接受吗老弟"
+        },
+        {
+          "role": "club",
+          "text": "你问的转会费是 £111,840,000.00。我们目前的公开转会费要价为 £131,840,000.00，尚未同意其他金额。这次询问没有修改正式报价，也没有接受或完成交易。"
+        }
+      ],
+      "pendingInput": false,
+      "busy": false,
+      "hasFinalApproval": false
+    }
+  ],
+  "takeoverCheckpoint": {
+    "control": "HUMAN",
+    "stage": "CLUB",
+    "rounds": [
+      1,
+      1
+    ],
+    "oldApprovalInvalidated": true,
+    "years": 3,
+    "signingFee": "1000.00",
+    "noSettlement": true
+  },
+  "model": {
+    "provider": "DEEPSEEK",
+    "modelName": "deepseek-flash"
+  },
+  "rapidMessagesReferenceResolvedWithoutQuote": true,
+  "firstHandoffReady": {
+    "status": "WAITING_CONFIRMATION",
+    "clubRounds": 1,
+    "playerRounds": 1
+  }
+}
