@@ -1,0 +1,13 @@
+{
+  "total": 1,
+  "players": [
+    {
+      "id": "copy-9454d9c7-286c-4f5d-8b2e-a25c9d2361f6",
+      "name": "Ashley Barnes",
+      "releaseClauseAmount": 1234567.0,
+      "contractEndAt": "2028-10-24T14:09:50.874Z",
+      "contractYears": 2,
+      "gameContractEndYear": 2026
+    }
+  ]
+}

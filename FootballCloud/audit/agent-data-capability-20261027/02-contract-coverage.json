@@ -1,0 +1,34 @@
+{
+  "page": 1,
+  "pageSize": 100,
+  "total": 83,
+  "sortBy": "name",
+  "sortDirection": "asc",
+  "contractDateCoverage": {
+    "totalBeforeDaysFilter": 83,
+    "knownDates": 2,
+    "unknownDates": 81,
+    "gameYearOnly": 81,
+    "simulationClock": "2026-10-24T14:09:50.874Z",
+    "dayBasis": "UTC_CALENDAR_DAYS",
+    "note": "模拟合同按成交模拟时间和合同年限计算；FC到期年份不是完整日期，不换算为6月30日或其他具体日，不自动到期执行。"
+  },
+  "availablePositions": [
+    "CAM",
+    "CB",
+    "CDM",
+    "CM",
+    "GK",
+    "LB",
+    "LM",
+    "LW",
+    "RB",
+    "RM",
+    "RW",
+    "ST"
+  ],
+  "attributeSnapshotId": "game-adcfbdb1-082c-4da5-a64f-411ad6db8607",
+  "attributeDictionary": "FC26-DIRECT-1",
+  "context": "SIMULATION",
+  "requestId": "bd78e14c-7632-4c6f-b76c-813c09dece29"
+}

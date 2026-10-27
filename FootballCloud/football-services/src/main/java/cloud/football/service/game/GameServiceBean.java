@@ -81,6 +81,9 @@ public class GameServiceBean implements DomainEndpoint {
   for(GamePlayerSnapshot p:repo.playerSnapshots(snapshotId))out.put(p.gamePlayerId,GamePositionDictionary.decode(s.product,s.dictionaryVersion,raw(p)));
   return out;
  }
+ /** Raw FC contractvaliduntil has year precision only, never an invented expiry date. */
+ public Map<String,Integer> marketContractYears(String snapshotId){GameSnapshot s=requiredSnapshot(snapshotId);Map<String,Integer> out=new HashMap<String,Integer>();if(!"FC26".equals(s.product)||!GameFieldDictionary.VERSION.equals(s.dictionaryVersion))return out;for(GamePlayerSnapshot p:repo.playerSnapshots(snapshotId)){Integer year=contractYear(raw(p).get("contractvaliduntil"));if(year!=null)out.put(p.gamePlayerId,year);}return out;}
+ static Integer contractYear(String value){if(value==null||!value.matches("[0-9]{4}"))return null;int year=Integer.parseInt(value);return year>=1900&&year<=2200?year:null;}
  private static Map<String,Object> positionMap(GamePositionDictionary.Profile p){return Json.map("primaryPosition",p.primary,"secondaryPositions",p.secondary,"positions",p.positions,"position",p.display(),"positionOrigin",p.positions.isEmpty()?"UNKNOWN":"GAME_FC26","positionComplete",p.complete,"unresolvedPositionCodes",p.unresolved,"positionDictionary",GamePositionDictionary.VERSION,"positionEvidence",GamePositionDictionary.EVIDENCE);}
  public boolean exists(String snapshotId,String gamePlayerId){GameSnapshot s=snapshotId==null?null:repo.snapshot(snapshotId);return s!=null&&"READY".equals(s.status)&&repo.playerSnapshot(snapshotId,gamePlayerId)!=null;}
  public List<Map<String,Object>> simulationPlayers(String snapshotId){

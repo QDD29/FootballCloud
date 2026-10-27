@@ -16,6 +16,7 @@ final class MarketFilters {
   Integer age;
   BigDecimal simulatedValue,annualSalary;
   String contractStatus="UNKNOWN";
+  Long contractStartAt,contractEndAt,contractDaysRemaining;Integer gameContractEndYear;String contractDateSource="UNKNOWN",contractDateEvidence;Integer contractYears;String squadRole;BigDecimal signingFee,agentFee,releaseClauseAmount;
   Candidate(String id,String subjectRef,String name,String clubId,String clubName,String leagueId,
     String originType,String position,String availability,Map<String,BigDecimal> attributes){
    this.id=id;this.subjectRef=subjectRef;this.name=name;this.clubId=clubId;this.clubName=clubName;
@@ -32,7 +33,7 @@ final class MarketFilters {
  private final String keyword,club,league,origin;
  private final Set<String> positions,availabilities;
  private final Set<String> contractStatuses;
- private final Range ageRange,valueRange,salaryRange;
+ private final Range ageRange,valueRange,salaryRange,contractDaysRange,gameYearRange,releaseRange;
  // Market attributes use source-valid 0..99; the older game endpoint retains 0..100.
  private static final int ATTRIBUTE_CEILING=99;
  private final Map<String,ApprovedAttributeRange> ranges=new LinkedHashMap<String,ApprovedAttributeRange>();
@@ -49,6 +50,7 @@ final class MarketFilters {
   ageRange=profileRange(request,"age",new BigDecimal("120"));
   valueRange=profileRange(request,"simulatedValue",new BigDecimal("9999999999999999.99"));
   salaryRange=profileRange(request,"salary",new BigDecimal("9999999999999999.99"));
+  contractDaysRange=daysRange(request);gameYearRange=profileRange(request,"gameContractEndYear",new BigDecimal("2200"));releaseRange=profileRange(request,"releaseClause",new BigDecimal("9999999999999999.99"));
   range("overallrating",alias(request,"overallMin","minOverall"),alias(request,"overallMax","maxOverall"));
   range("potential",alias(request,"potentialMin","minPotential"),alias(request,"potentialMax","maxPotential"));
   String code=alias(request,"attributeCode","attribute"),min=trim(request.parameter("minValue")),max=trim(request.parameter("maxValue"));
@@ -57,12 +59,13 @@ final class MarketFilters {
   String encoded=trim(request.parameter("ranges"));
   if(encoded!=null)for(ApprovedAttributeRange range:ApprovedAttributeRange.parse(encoded,ATTRIBUTE_CEILING,false))addRange(range);
   String sort=alias(request,"sortBy","sort");sortBy=sort==null?"name":("ovr".equals(sort)?"overallrating":sort);
-  if(!Arrays.asList("name","club","age","simulatedValue","salary").contains(sortBy))ApprovedAttributeRange.requireApproved(sortBy);
+  if(!Arrays.asList("name","club","age","simulatedValue","salary","contractDaysRemaining","gameContractEndYear","releaseClauseAmount").contains(sortBy))ApprovedAttributeRange.requireApproved(sortBy);
   String direction=alias(request,"sortDirection","order");sortDirection=direction==null?"asc":direction;
   if(!"asc".equals(sortDirection)&&!"desc".equals(sortDirection))throw invalid("排序方向须为asc或desc");
   for(String unsupported:Arrays.asList("marketValueMin","marketValueMax","birthDateMin","birthDateMax"))
    if(trim(request.parameter(unsupported))!=null)throw new DomainException("FILTER_UNAVAILABLE",unsupported+"暂无可信来源，不能用于筛选");
  }
+ private static Range daysRange(ApiRequest request){String a=trim(request.parameter("contractDaysMin")),b=trim(request.parameter("contractDaysMax"));if(a==null&&b==null)return null;try{BigDecimal min=a==null?null:new BigDecimal(a),max=b==null?null:new BigDecimal(b);for(BigDecimal v:Arrays.asList(min,max))if(v!=null&&(v.stripTrailingZeros().scale()>0||v.abs().compareTo(new BigDecimal("36525"))>0))throw new NumberFormatException();if(min!=null&&max!=null&&min.compareTo(max)>0)throw new NumberFormatException();return new Range(min,max);}catch(NumberFormatException e){throw invalid("合同剩余天数须为整数区间");}}
  private static Range profileRange(ApiRequest request,String name,BigDecimal ceiling){
   String a=trim(request.parameter(name+"Min")),b=trim(request.parameter(name+"Max"));
   if(a==null&&b==null)return null;
@@ -97,6 +100,10 @@ final class MarketFilters {
  Set<String> codes(){return ranges.keySet();}
  String keyword(){return keyword;}
  boolean matches(Candidate item,boolean sourceClubAliasMatches){
+  return matchesWithoutContractDays(item,sourceClubAliasMatches)&&matchesContractDays(item);
+ }
+ boolean matchesContractDays(Candidate item){return contractDaysRange==null||contractDaysRange.includes(item.contractDaysRemaining==null?null:BigDecimal.valueOf(item.contractDaysRemaining));}
+ boolean matchesWithoutContractDays(Candidate item,boolean sourceClubAliasMatches){
   if(club!=null&&!club.equals(item.clubId))return false;
   if(league!=null&&!league.equals(item.leagueId))return false;
   if(origin!=null&&!origin.equals(item.originType))return false;
@@ -109,6 +116,8 @@ final class MarketFilters {
   if(ageRange!=null&&!ageRange.includes(item.age==null?null:BigDecimal.valueOf(item.age)))return false;
   if(valueRange!=null&&!valueRange.includes(item.simulatedValue))return false;
   if(salaryRange!=null&&!salaryRange.includes(item.annualSalary))return false;
+  if(gameYearRange!=null&&!gameYearRange.includes(item.gameContractEndYear==null?null:BigDecimal.valueOf(item.gameContractEndYear)))return false;
+  if(releaseRange!=null&&!releaseRange.includes(item.releaseClauseAmount))return false;
   if(keyword!=null){
    String term=PlayerSearchAliases.normalize(keyword);
    if(term.isEmpty())return false;
@@ -138,6 +147,6 @@ final class MarketFilters {
    return result==0?left.id.compareTo(right.id):"desc".equals(sortDirection)?-result:result;
   }
  };}
- private static BigDecimal numeric(Candidate item,String code){return "age".equals(code)?item.age==null?null:BigDecimal.valueOf(item.age):"simulatedValue".equals(code)?item.simulatedValue:"salary".equals(code)?item.annualSalary:item.attributes.get(code);}
+ private static BigDecimal numeric(Candidate item,String code){return "contractDaysRemaining".equals(code)?item.contractDaysRemaining==null?null:BigDecimal.valueOf(item.contractDaysRemaining):"gameContractEndYear".equals(code)?item.gameContractEndYear==null?null:BigDecimal.valueOf(item.gameContractEndYear):"releaseClauseAmount".equals(code)?item.releaseClauseAmount:"age".equals(code)?item.age==null?null:BigDecimal.valueOf(item.age):"simulatedValue".equals(code)?item.simulatedValue:"salary".equals(code)?item.annualSalary:item.attributes.get(code);}
  private static int missing(Object a,Object b,String left,String right){return a==null?(b==null?left.compareTo(right):1):-1;}
 }

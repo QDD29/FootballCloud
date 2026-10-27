@@ -43,6 +43,7 @@ import cloud.football.service.catalog.CatalogSearch;
    ?Collections.<String,Map<String,BigDecimal>>emptyMap()
    :game.marketAttributes(scenario.gameSnapshotId,scenario.identityMappingVersion);
   Map<String,cloud.football.ingestion.game.GamePositionDictionary.Profile> positionIndex=scenario.gameSnapshotId==null?Collections.<String,cloud.football.ingestion.game.GamePositionDictionary.Profile>emptyMap():game.marketPositions(scenario.gameSnapshotId);
+  Map<String,Integer> gameContractYears=scenario.gameSnapshotId==null?Collections.<String,Integer>emptyMap():game.marketContractYears(scenario.gameSnapshotId);
   Map<String,CatalogEntry> realPlayers=new HashMap<String,CatalogEntry>();
   Map<String,CatalogEntry> sourceClubs=new HashMap<String,CatalogEntry>();
   for(CatalogEntry entry:catalogRepository.entries(scenario.catalogPublicationId,"PLAYER",null,null,0,Integer.MAX_VALUE))
@@ -56,6 +57,7 @@ import cloud.football.service.catalog.CatalogSearch;
   for(SimulationPlayerProfile profile:repo.profiles(scenario.id))profiles.put(profile.playerId,profile);
   Map<String,PlayerContract> signedContracts=new HashMap<String,PlayerContract>();
   for(PlayerContract contract:repo.contracts(scenario.id))if("ACTIVE".equals(contract.status))signedContracts.put(contract.playerId,contract);
+  List<Transfer> contractTransfers=signedContracts.isEmpty()?Collections.<Transfer>emptyList():repo.transfers(scenario.id);Map<String,List<OfferAsset>> contractAssets=new HashMap<String,List<OfferAsset>>();for(Transfer transfer:contractTransfers)contractAssets.put(transfer.id,repo.assets(transfer.id));List<LoanAgreement> contractLoans=signedContracts.isEmpty()?Collections.<LoanAgreement>emptyList():repo.loanHistory(scenario.id);int contractDateTotal=0,contractDateKnown=0,contractYearOnly=0;
   Map<String,Registration> registrationIndex=new HashMap<String,Registration>();
   List<MarketFilters.Candidate> selected=new ArrayList<MarketFilters.Candidate>();
   Set<String> availablePositions=new TreeSet<String>();
@@ -81,12 +83,15 @@ import cloud.football.service.catalog.CatalogSearch;
    candidate.age=profile==null?null:profile.age;candidate.annualSalary=profile==null?null:profile.annualSalary;
    candidate.contractStatus=profile==null?"UNKNOWN":profile.contractStatus;
    PlayerContract signed=signedContracts.get(player.id);
+   candidate.gameContractEndYear="GAME".equals(player.originType)?gameContractYears.get(player.subjectRef):null;candidate.releaseClauseAmount=profile==null?null:profile.releaseClauseAmount;
    if(signed!=null&&signed.clubId.equals(registration.playingClub)){
     candidate.contractStatus="CONTRACTED";candidate.annualSalary=signed.annualSalary;
+    candidate.contractYears=signed.years;candidate.squadRole=signed.squadRole;candidate.signingFee=signed.signingFee;candidate.agentFee=signed.agentFee;SimulationContractDates.Dates dates=SimulationContractDates.resolve(signed,registration.playingClub,scenario.simulationClock,contractTransfers,contractAssets,contractLoans);candidate.contractStartAt=dates.startAt;candidate.contractEndAt=dates.endAt;candidate.contractDaysRemaining=dates.daysRemaining;candidate.contractDateSource=dates.source;candidate.contractDateEvidence=dates.evidenceId;
    }
    candidate.simulatedValue=profile!=null&&profile.simulatedValue!=null?profile.simulatedValue:TradeMath.valuation(values.get("overallrating"),values.get("potential"));
    CatalogEntry sourceClub=club==null?null:sourceClubs.get(club.sourceTeamId);
-   if(!filters.matches(candidate,sourceClub!=null&&CatalogSearch.nameMatches(sourceClub,filters.keyword())))continue;
+   if(!filters.matchesWithoutContractDays(candidate,sourceClub!=null&&CatalogSearch.nameMatches(sourceClub,filters.keyword())))continue;
+   contractDateTotal++;if(candidate.contractEndAt!=null)contractDateKnown++;else if(candidate.gameContractEndYear!=null)contractYearOnly++;if(!filters.matchesContractDays(candidate))continue;
    selected.add(candidate);playerIndex.put(player.id,player);registrationIndex.put(player.id,registration);
   }
   Collections.sort(selected,filters.comparator());
@@ -124,6 +129,8 @@ import cloud.football.service.catalog.CatalogSearch;
     "activeLoanId",registration.activeLoanId,"reservedOfferId",registration.reservedOfferId,
     "version",registration.version,"availability",candidate.availability,
     "contractStatus",candidate.contractStatus,"contractSource",signedContracts.containsKey(player.id)&&signedContracts.get(player.id).clubId.equals(registration.playingClub)?"SIMULATED_SIGNED_CONTRACT":profile==null?"UNKNOWN":profile.source,
+    "contractStartAt",candidate.contractStartAt==null?null:java.time.Instant.ofEpochMilli(candidate.contractStartAt).toString(),"contractEndAt",candidate.contractEndAt==null?null:java.time.Instant.ofEpochMilli(candidate.contractEndAt).toString(),"contractDaysRemaining",candidate.contractDaysRemaining,"contractDateSource",candidate.contractDateSource,"contractDateEvidence",candidate.contractDateEvidence,"contractYears",candidate.contractYears,"squadRole",candidate.squadRole,"signingFee",candidate.signingFee,"agentFee",candidate.agentFee,
+    "gameContractEndYear",candidate.gameContractEndYear,"gameContractYearSource",candidate.gameContractEndYear==null?"UNKNOWN":"GAME_FC26_SNAPSHOT_YEAR_ONLY",
     "age",candidate.age,"ageSource",candidate.age==null?"UNKNOWN":"SIMULATED",
     "annualSalary",candidate.annualSalary,"releaseClauseAmount",profile==null?null:profile.releaseClauseAmount,
     "canEditSimulationProfile",scenario.ownerId.equals(actor.id),"evidenceRef",player.evidenceRef,
@@ -135,7 +142,7 @@ import cloud.football.service.catalog.CatalogSearch;
   }
   return Json.ok(request,out,Json.map("page",page,"pageSize",size,"total",total,
    "sortBy",filters.sortBy,"sortDirection",filters.sortDirection,
-   "availablePositions",availablePositions,"attributeSnapshotId",scenario.gameSnapshotId,
+   "contractDateCoverage",Json.map("totalBeforeDaysFilter",contractDateTotal,"knownDates",contractDateKnown,"unknownDates",contractDateTotal-contractDateKnown,"gameYearOnly",contractYearOnly,"simulationClock",java.time.Instant.ofEpochMilli(scenario.simulationClock).toString(),"dayBasis","UTC_CALENDAR_DAYS","note","模拟合同按成交模拟时间和合同年限计算；FC到期年份不是完整日期，不换算为6月30日或其他具体日，不自动到期执行。"),"availablePositions",availablePositions,"attributeSnapshotId",scenario.gameSnapshotId,
    "attributeDictionary","FC26-DIRECT-1","context","SIMULATION"),Collections.emptyList());
  }
  private ApiResponse create(ApiRequest r,Actor a,JsonNode b){publicationService.lockMappingRegistry();String sourceType=b.path("initializationSource").asText("REAL");if(!Arrays.asList("REAL","GAME").contains(sourceType))throw new DomainException("INVALID_INPUT","初始化来源须为REAL或GAME");String workspace=Requests.text(b,"workspaceId");identity.requireWorkspace(a,workspace);if(!b.path("confirmInitialMembership").asBoolean(false))throw new DomainException("INVALID_INPUT","须确认赛季资料仅用于设定模拟初始归属");String publication=r.parameter("catalogPublicationId");if(publication==null)throw new DomainException("DATASET_INVALID","尚无已发布目录");List<Map<String,Object>> teams=sourceType.equals("GAME")?game.simulationTeams(r.parameter("gameSnapshotId")):catalog.simulationTeams(publication);if(teams.isEmpty())throw new DomainException("DATASET_INVALID","目录无球队");Scenario s=new Scenario();s.id=id("scenario-");s.workspaceId=workspace;s.ownerId=a.id;s.name=Requests.text(b,"name");if(s.name.length()>150)throw new DomainException("INVALID_INPUT","名称过长");s.catalogPublicationId=publication;s.gameSnapshotId=r.parameter("gameSnapshotId");if(s.gameSnapshotId!=null){ApiRequest check=new ApiRequest();check.method="GET";check.path="/game/attribute-definitions";check.query.put("snapshotId",s.gameSnapshotId);check.requestId=r.requestId;game.handle(check,a);}s.identityMappingVersion=r.parameter("identityMappingVersion")==null?"UNMATCHED_V1":r.parameter("identityMappingVersion");s.simulationClock=TransferRules.instant(Requests.text(b,"initialTime"));repo.save(s);Map<String,String> clubMap=new HashMap<String,String>();

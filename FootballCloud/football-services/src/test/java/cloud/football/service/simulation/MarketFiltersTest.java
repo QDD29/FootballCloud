@@ -8,6 +8,9 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class MarketFiltersTest {
+ @Test public void contractDaysFilterIsExactInclusiveAndNeverMatchesUnknownOrYearOnly(){MarketFilters.Candidate p=player("p","P","Club","ST",80,80,80);p.gameContractEndYear=2027;MarketFilters exact=new MarketFilters(query("contractDaysMin","150","contractDaysMax","150"));assertFalse(exact.matches(p,false));p.contractDaysRemaining=150L;assertTrue(exact.matches(p,false));p.contractDaysRemaining=149L;assertFalse(exact.matches(p,false));assertTrue(new MarketFilters(query("contractDaysMin","0","contractDaysMax","150")).matches(p,false));p.contractDaysRemaining=-1L;assertFalse(new MarketFilters(query("contractDaysMin","0","contractDaysMax","150")).matches(p,false));}
+ @Test public void releaseClauseAndYearFiltersUseKnownSourceValues(){MarketFilters.Candidate p=player("p","P","Club","ST",80,80,80);MarketFilters f=new MarketFilters(query("gameContractEndYearMin","2027","gameContractEndYearMax","2027","releaseClauseMax","1000"));assertFalse(f.matches(p,false));p.gameContractEndYear=2027;p.releaseClauseAmount=new BigDecimal("1000");assertTrue(f.matches(p,false));p.releaseClauseAmount=new BigDecimal("1001");assertFalse(f.matches(p,false));}
+ @Test public void invalidFractionalAndReversedContractDaysFail(){for(ApiRequest r:Arrays.asList(query("contractDaysMin","150.5"),query("contractDaysMin","151","contractDaysMax","150"))){try{new MarketFilters(r);fail();}catch(DomainException expected){assertEquals("INVALID_INPUT",expected.code);}}}
  private static ApiRequest query(String... pairs){
   ApiRequest request=new ApiRequest();request.method="GET";request.path="/scenarios/test/market";
   for(int index=0;index<pairs.length;index+=2)request.query.put(pairs[index],pairs[index+1]);

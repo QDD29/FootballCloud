@@ -19,6 +19,7 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class GameServiceBeanTest {
+ @org.junit.Test public void rawContractYearHasOnlyYearPrecision(){org.junit.Assert.assertEquals(Integer.valueOf(2027),GameServiceBean.contractYear("2027"));for(String value:new String[]{null,"","0","2027-06-30","150469","9999"})org.junit.Assert.assertNull(GameServiceBean.contractYear(value));}
  private static final String SNAPSHOT="game-test-1";
  private static final String A="GAME:FC26:PLAYER:1",B="GAME:FC26:PLAYER:2";
  private static class FakeRepository extends GameRepository {

@@ -1,0 +1,64 @@
+{
+  "result": "PASS",
+  "baseline": "b15d1cf",
+  "environment": {
+    "httpPort": 8098,
+    "mysqlPort": 13307,
+    "provider": "DEEPSEEK",
+    "model": "deepseek-flash"
+  },
+  "buildCommand": "tools/build_peer.ps1 -Goal verify -Offline",
+  "java": {
+    "reports": 70,
+    "tests": 2587,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newJavaTests": 20,
+  "nodeSuites": [
+    "test_agent_requirements_ui.cjs",
+    "test_agent_workspace_ui.cjs",
+    "test_agent_scouting_ui.cjs"
+  ],
+  "syntaxChecked": [
+    "assets/agent.js"
+  ],
+  "deploymentBackup": "test-deploy-20261027-093331-653a82",
+  "artifactSha256": {
+    "EAR": "2bf3d5792000adf9e82cbc4ba6053e2d98027e60c5b0660882c5ad47bfbb25b8",
+    "WAR": "11969fda584f83c7a54f5efbe7f68c42f4b6ae9ca9b99392f13b8db73b2ca6ee"
+  },
+  "checks": {
+    "originalSTCount": 83,
+    "knownSimulationContractDates": 2,
+    "yearOnlyUnknownDates": 81,
+    "initialExact150Matches": 0,
+    "fixtureExact150Matches": 1,
+    "fixtureAdvancedClockDaysReturned": 149,
+    "within150Includes149": true,
+    "exact150Excludes149": true,
+    "releaseClauseExactFilterAndDirectAnswer": true,
+    "sourceDate2028DistinctFromFcYear2026": true,
+    "fcYear2027AllScopeCandidates": 11,
+    "fcYear2027ShownCandidates": 3,
+    "originalQuestionRecheckedWithVerifiedTool": true
+  },
+  "business": {
+    "sourceBusinessUnchanged": true,
+    "fixtureCashRosterAndTransfersUnchanged": true,
+    "fixtureIntentionalChanges": [
+      "simulation clock advanced in copy only",
+      "one SIMULATED release clause profile edit in copy only"
+    ],
+    "sourceCashGBP": "150317854.32",
+    "sourceRoster": 20
+  },
+  "limits": [
+    "FC contractvaliduntil has year precision only; it does not establish a real or simulation month/day",
+    "Unmatched signing events remain unknown; no wall-clock date is substituted",
+    "Raw birth/join date and preferred-foot mapping, and real season statistics tools remain planned",
+    "This is a trade-Agent data audit, not proof that every field of the whole application is connected",
+    "Contract search reads up to 100 pages of 100; larger results are explicitly marked incomplete"
+  ]
+}

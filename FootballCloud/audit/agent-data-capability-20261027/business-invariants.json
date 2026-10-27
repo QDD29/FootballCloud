@@ -1,0 +1,10 @@
+{
+  "sourceBusinessUnchanged": true,
+  "fixtureCashRosterAndTransfersUnchanged": true,
+  "fixtureIntentionalChanges": [
+    "simulation clock advanced in copy only",
+    "one SIMULATED release clause profile edit in copy only"
+  ],
+  "sourceCashGBP": "150317854.32",
+  "sourceRoster": 20
+}

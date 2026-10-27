@@ -32,6 +32,7 @@ public final class AgentSafety {
   else if("delegate_trade".equals(name))fields(args,"sourceQuote");
   else if("clarify_trade".equals(name))fields(args,"missingFields","conflicts","blockedStepId");
   else if("answer_question".equals(name))queryFields(name,args,"topic","playerIds","fields","clarification");
+  else if("search_contracts".equals(name))fields(args,"query");
   else if("scouting_reply".equals(name))queryFields(name,args,"mode","reportId","questionKind","metricGroup");
   else if("recruitment_select".equals(name))fields(args,"reportId","playerId","sourceQuote");
   else if("set_requirements".equals(name))fields(args,"summary","latestUserSequence","sourceQuotes","operation","maxCashCommitment","maxAnnualSalary","minIncome","maxContractYears","contractYears","signingFee","agentFee","squadRole","allowSelection","allowInstallments","allowClauses","selectionCriteria","loanEndAt","borrowerSalarySharePercent","allowedPlayerIds","allowedOutgoingPlayerIds","protectedPlayerIds","unresolved","outgoingContracts","counterpartyClubId");
