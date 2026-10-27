@@ -25,6 +25,7 @@ final class AgentScoutingContext {
  static ObjectNode bindReference(AgentRun run,JsonNode args,List<AgentMessage> messages,List<AgentStep> steps){
   ObjectNode unchanged=args.deepCopy();if(!Arrays.asList("candidates","comparison","squad_analysis","market").contains(args.path("resource").asText()))return unchanged;
   String text=null;for(AgentMessage m:messages)if("user".equals(m.role)&&m.sequenceNumber==run.lastUserSequence)text=m.text;if(text==null)return unchanged;
+  if("candidates".equals(args.path("resource").asText())){java.util.regex.Matcher count=java.util.regex.Pattern.compile("(?:最好(?:的)?|排名前|推荐(?:一下)?|找(?:出|到)?(?:一下)?|给我)(?:\\s*)([一二两三四五六1-6])(?:个|名|位)").matcher(text);if(count.find()){int n=AgentRecruitment.ordinal(count.group(1).replace("两","二"));unchanged.with("query").put("pageSize",n);return unchanged;}}
   String command=text.split("[，,。；;\\n]",2)[0];
   if(!java.util.regex.Pattern.compile("^(?:请|先|只|仅|帮我|给我){0,3}(?:比较|对比)(?:一下)?(?:刚才|上次|上一轮|这份|前一轮)").matcher(command).find()||java.util.regex.Pattern.compile("不是|而是|改为|改成|不要比较|不比较|除了|排除|换顺序|反过来|倒序").matcher(text).find())return unchanged;
   java.util.regex.Matcher ordinals=java.util.regex.Pattern.compile("第\\s*([1-6一二三四五六])(?:\\s*[名位个])?").matcher(command);List<Integer> numbers=new ArrayList<Integer>();while(ordinals.find()){String n=ordinals.group(1);int index="一二三四五六".indexOf(n);int ordinal=index<0?Integer.parseInt(n):index+1;if(numbers.contains(ordinal))return unchanged;numbers.add(ordinal);}if(numbers.size()<2||numbers.size()>6||command.matches(".*(?:到|至|[-—]).*"))return unchanged;

@@ -1,0 +1,49 @@
+{
+  "status": "PAUSED",
+  "originalUnchanged": true,
+  "newTransfers": 1,
+  "paidGBP": "101920000.00",
+  "rosterCount": 18,
+  "cashBalance": "350378054.32",
+  "queue": [
+    {
+      "name": "Rodri",
+      "status": "COMPLETED",
+      "cashCap": "107350202.65",
+      "salaryCap": "7840000.00"
+    },
+    {
+      "name": "Moisés Caicedo",
+      "status": "PENDING",
+      "cashCap": "97031438.27",
+      "salaryCap": "7086400.00"
+    },
+    {
+      "name": "Declan Rice",
+      "status": "PENDING",
+      "cashCap": "95618359.08",
+      "salaryCap": "6983200.00"
+    }
+  ],
+  "newTransferDetails": [
+    {
+      "id": "transfer-a126ef25-f791-492c-8a2b-ceaeedbd5e8f",
+      "offerId": "offer-650332ae-2d63-48d2-8862-9e1017a913bb",
+      "playerId": "copy-e8454f20-81de-42b7-b64f-51787730782f",
+      "playerName": "Rodri",
+      "fromClub": "copy-0dd8a5ef-c7f0-493e-abee-eb5a2ecf8b3c",
+      "fromClubName": "Manchester City",
+      "toClub": "copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725",
+      "toClubName": "委托最终验收 FC",
+      "fromLeague": null,
+      "toLeague": null,
+      "type": "PERMANENT",
+      "fee": "101920000.00",
+      "currency": "GBP",
+      "completedAt": "2026-10-24T14:09:50.874Z",
+      "recordedAt": "2026-10-26T14:58:15.159Z",
+      "context": "SIMULATION"
+    }
+  ],
+  "approval": null
+}

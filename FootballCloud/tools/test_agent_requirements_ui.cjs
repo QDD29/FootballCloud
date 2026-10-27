@@ -13,7 +13,7 @@ let result = text(context.requirementCard(run));
 assert.match(result, /交易条件/); assert.match(result, /还需补充：金额单位、年薪上限/); assert.doesNotMatch(result, /£300|£0/);
 run.requirements.unresolved=['signingFee','agentFee']; const named=text(context.requirementCard(run));assert.match(named,/签字费/);assert.match(named,/经纪费/);assert.doesNotMatch(named,/signingFee|agentFee/);
 run.messages.push({ role: 'user', sequence: 9 });
-result = text(context.requirementCard(run)); assert.match(result, /条件已修改，等待重新核对/); assert.doesNotMatch(result, /支出上限|£300|£0/);
+result = text(context.requirementCard(run)); assert.match(result, /已记录条件，等待重新核对/); assert.doesNotMatch(result, /条件已修改|支出上限|£300|£0/);
 run.requirements.latestUserSequence = 9; run.requirements.unresolved = []; run.requirements.maxCashCommitment = '3000000'; run.requirements.maxAnnualSalary = '300000';
 result = text(context.requirementCard(run)); assert.match(result, /交易条件/); assert.match(result, /£3,000,000/); assert.match(result, /£300,000/); assert.match(result, /最低收入:£0/);
 for (const value of [null, undefined, '', ' ', 'not-a-number']) assert.equal(context.money(value), '未提供');

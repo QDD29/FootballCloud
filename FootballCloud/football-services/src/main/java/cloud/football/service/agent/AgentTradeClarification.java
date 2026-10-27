@@ -58,7 +58,7 @@ final class AgentTradeClarification {
  static ObjectNode question(AgentRun run,JsonNode args,List<AgentMessage> messages,List<AgentStep> steps){
   JsonNode m=current(run);for(String field:new String[]{"missingFields","conflicts"})if(!args.path(field).isArray()||args.path(field).size()>16)throw AgentMandate.denied("澄清字段必须是最多16项的数组");ArrayNode missing=Json.MAPPER.createArrayNode(),conflicts=Json.MAPPER.createArrayNode();List<String> lines=new ArrayList<String>();Set<String> seen=new HashSet<String>();
   for(JsonNode f:args.path("missingFields")){
-   String field=f.asText();if(!FIELDS.containsKey(field)||!applicable(field,m)||!seen.add(field))throw AgentMandate.denied("澄清字段无效、重复或不适用于本次交易");
+   String field=f.asText();if(AgentDelegation.delegatedFields(AgentRecruitment.latestText(run,messages)).contains(field))throw AgentMandate.denied("用户已委托你拟定这些条件，请调用delegate_trade(sourceQuote=本轮委托原话)；保留明确限制，不要重复询问，成交前仍须确认");if(!FIELDS.containsKey(field)||!applicable(field,m)||!seen.add(field))throw AgentMandate.denied("澄清字段无效、重复或不适用于本次交易");
    if(known(m,field))throw AgentMandate.denied(FIELDS.get(field)+"已经明确，不能重复询问；登记并按原条件推进");
    if(!AgentMandate.contains(m.path("unresolved"),field))throw AgentMandate.denied("缺失字段须先记录在unresolved中");
    missing.add(field);lines.add("请明确"+FIELDS.get(field)+"。");
@@ -79,6 +79,8 @@ final class AgentTradeClarification {
    lines.add("当前交易规则未通过："+error.path("message").asText()+"。请明确是否调整条件；未获新授权前保持原条件。");
   }
   if(lines.isEmpty())throw AgentMandate.denied("没有核实到缺失条件或冲突，不能再问是否开始；请按已明确条件推进至最终确认");
+  ObjectNode queue=AgentTransferQueue.current(run,steps);if(queue!=null&&queue.path("entries").size()>1&&missing.size()==1&&"maxCashCommitment".equals(missing.get(0).asText())&&conflicts.size()==0&&!args.hasNonNull("blockedStepId")){lines.clear();lines.add("这组球员的总现金支出上限是多少？也可以让我按当前项目数据拟定合理方案，逐笔谈判，成交前再由你确认。");}
+  if(missing.size()>1&&conflicts.size()==0&&!args.hasNonNull("blockedStepId")){List<String> labels=new ArrayList<String>();for(JsonNode f:missing)labels.add(FIELDS.get(f.asText()));lines.clear();lines.add("还需确定"+String.join("、",labels)+"。你可以指定这些条件，也可以说“你来拟定合理方案”，我会按当前项目数据提出方案并继续谈判，成交前再由你确认。");}
   ObjectNode result=(ObjectNode)Json.MAPPER.valueToTree(Json.map("clarification",true,"latestUserSequence",run.lastUserSequence,"text",String.join("\n",lines),"changesAuthorization",false));result.set("missingFields",missing);result.set("conflictingFields",conflicts);return result;
  }
 }

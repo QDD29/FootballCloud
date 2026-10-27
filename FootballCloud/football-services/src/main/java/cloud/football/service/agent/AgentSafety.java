@@ -29,6 +29,7 @@ public final class AgentSafety {
  static void tool(String name,JsonNode args){
   if("trade_read".equals(name))queryFields(name,args,"resource","id","query","playerIds","metrics","attributeRanges");
   else if("trade_explain".equals(name))queryFields(name,args,"mode","offerId","targetKind","targetId","page","playerId","status","dueStatus");
+  else if("delegate_trade".equals(name))fields(args,"sourceQuote");
   else if("clarify_trade".equals(name))fields(args,"missingFields","conflicts","blockedStepId");
   else if("answer_question".equals(name))queryFields(name,args,"topic","playerIds","fields","clarification");
   else if("scouting_reply".equals(name))queryFields(name,args,"mode","reportId","questionKind","metricGroup");

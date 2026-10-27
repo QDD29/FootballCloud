@@ -1,0 +1,314 @@
+{
+  "status": "WAITING_CONFIRMATION",
+  "originalUnchanged": true,
+  "newTransfers": 2,
+  "paidGBP": "197156000.00",
+  "rosterCount": 19,
+  "cashBalance": "255142054.32",
+  "queue": [
+    {
+      "name": "Rodri",
+      "status": "COMPLETED",
+      "cashCap": "107350202.65",
+      "salaryCap": "7840000.00"
+    },
+    {
+      "name": "Moisés Caicedo",
+      "status": "COMPLETED",
+      "cashCap": "97031438.27",
+      "salaryCap": "7086400.00"
+    },
+    {
+      "name": "Declan Rice",
+      "status": "PENDING",
+      "cashCap": "95618359.08",
+      "salaryCap": "6983200.00"
+    }
+  ],
+  "newTransferDetails": [
+    {
+      "id": "transfer-7025d878-14f6-4985-b2a8-f452e52f127c",
+      "offerId": "offer-99d2910c-ab02-4206-b6fb-f7d250501b9c",
+      "playerId": "copy-2e4d25dc-4182-4850-934f-c9ed09a7868e",
+      "playerName": "Moisés Caicedo",
+      "fromClub": "copy-cbe6a5a5-7380-4398-a6c9-8f9e2ad1c6db",
+      "fromClubName": "Chelsea",
+      "toClub": "copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725",
+      "toClubName": "委托最终验收 FC",
+      "fromLeague": null,
+      "toLeague": null,
+      "type": "PERMANENT",
+      "fee": "95236000.00",
+      "currency": "GBP",
+      "completedAt": "2026-10-24T14:09:50.874Z",
+      "recordedAt": "2026-10-27T00:14:30.643Z",
+      "context": "SIMULATION"
+    },
+    {
+      "id": "transfer-a126ef25-f791-492c-8a2b-ceaeedbd5e8f",
+      "offerId": "offer-650332ae-2d63-48d2-8862-9e1017a913bb",
+      "playerId": "copy-e8454f20-81de-42b7-b64f-51787730782f",
+      "playerName": "Rodri",
+      "fromClub": "copy-0dd8a5ef-c7f0-493e-abee-eb5a2ecf8b3c",
+      "fromClubName": "Manchester City",
+      "toClub": "copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725",
+      "toClubName": "委托最终验收 FC",
+      "fromLeague": null,
+      "toLeague": null,
+      "type": "PERMANENT",
+      "fee": "101920000.00",
+      "currency": "GBP",
+      "completedAt": "2026-10-24T14:09:50.874Z",
+      "recordedAt": "2026-10-26T14:58:15.159Z",
+      "context": "SIMULATION"
+    }
+  ],
+  "approval": {
+    "id": "251c3f5d-37c2-40d0-92ba-1441a95c3861",
+    "status": "PENDING",
+    "expiresAt": 1793061246640,
+    "snapshot": {
+      "saveId": "lineup-185f8e0a-df07-4f4c-8ed0-375634ab56b2",
+      "clubId": "copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725",
+      "scenarioId": "scenario-6353f528-eb38-40de-9b1f-5d44c3ff7d34",
+      "simulationClock": 1792850990874,
+      "action": "settle",
+      "targetId": "offer-96b5b9b8-7d83-4de3-bd52-f6a7e230ce3a",
+      "requirements": {
+        "summary": "签入 Declan Rice；按用户委托拟定未指定条款，成交前确认",
+        "operation": "BUY",
+        "latestUserSequence": 30,
+        "sourceQuotes": [
+          "我要买前三个，你自己决定，合理即可。",
+          "整组总预算改为3亿英镑，其他条件不变，继续谈判。"
+        ],
+        "maxCashCommitment": "95618359.08",
+        "maxAnnualSalary": "6983200.00",
+        "minIncome": "0",
+        "maxContractYears": 5,
+        "allowSelection": false,
+        "allowInstallments": false,
+        "allowClauses": false,
+        "selectionCriteria": "已选定球员",
+        "allowedPlayerIds": [
+          "copy-abea5ee6-38e5-4bc5-a55e-d77ccbcf8069"
+        ],
+        "allowedOutgoingPlayerIds": [],
+        "protectedPlayerIds": [],
+        "unresolved": [],
+        "squadRole": "STARTER",
+        "contractYears": 3,
+        "signingFee": "0",
+        "agentFee": "0"
+      },
+      "currency": "GBP",
+      "finance": {
+        "clubId": "copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725",
+        "scenarioId": "scenario-6353f528-eb38-40de-9b1f-5d44c3ff7d34",
+        "cashBalance": 255142054.32,
+        "initialBalance": 500000000.0,
+        "reservedObligations": 0,
+        "initializedAt": 1792850990880,
+        "firstSettlementAt": 1792850995027,
+        "budgetOrigin": "LINEUP_SAVE_INITIAL",
+        "version": 2
+      },
+      "annualSalaryCommitment": "78926400.00",
+      "command": {
+        "actingClub": "copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725",
+        "expectedVersion": 3
+      },
+      "exchangeRegistrations": [],
+      "exchangePlayers": [],
+      "counterpartyFinance": null,
+      "cashDirection": "PAY",
+      "payment": "0",
+      "target": {
+        "id": "offer-96b5b9b8-7d83-4de3-bd52-f6a7e230ce3a",
+        "scenarioId": "scenario-6353f528-eb38-40de-9b1f-5d44c3ff7d34",
+        "playerId": "copy-abea5ee6-38e5-4bc5-a55e-d77ccbcf8069",
+        "fromClub": "copy-c20e672a-99c1-4be2-aab2-22d35cdb52f7",
+        "toClub": "copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725",
+        "type": "PERMANENT",
+        "status": "READY_TO_SETTLE",
+        "fee": "90800000.00",
+        "currency": "GBP",
+        "feeBasis": "固定模拟转会费",
+        "expiresAt": "2026-11-07T14:09:50Z",
+        "loanEndAt": null,
+        "version": 3,
+        "allowedActions": [
+          "edit",
+          "contract",
+          "settle",
+          "cancel"
+        ],
+        "context": "SIMULATION",
+        "playerName": "Declan Rice",
+        "fromClubName": "Arsenal",
+        "toClubName": "委托最终验收 FC",
+        "terms": {
+          "upfrontAmount": "90800000.00",
+          "installments": [],
+          "exchangePlayerIds": [],
+          "exchangeAssets": [],
+          "clauses": [],
+          "cashPayerClub": "copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725",
+          "useReleaseClause": false,
+          "releaseClauseSnapshot": null,
+          "engineConfig": {
+            "ruleVersion": "TRADE_AI_POLICY_V1",
+            "source": "SIMULATED",
+            "maxClubRounds": 3,
+            "maxContractRounds": 2,
+            "maxExchangePlayers": 2,
+            "maxInstallments": 4,
+            "installmentDiscountRate": 0.05,
+            "defaultBudget": 100000000.0,
+            "expectedSalaryRate": 0.08,
+            "contractRoleSalaryFactors": {
+              "CORE": 0.85,
+              "STARTER": 1,
+              "ROTATION": 1.15,
+              "BENCH": 1.3
+            },
+            "currency": "GBP",
+            "automaticPayments": false,
+            "automaticOwnershipChanges": false
+          },
+          "borrowerSalarySharePercent": null,
+          "annualSalary": "6983200.00",
+          "signingFee": "0.00",
+          "agentFee": "0.00",
+          "contractYears": 3,
+          "squadRole": "STARTER",
+          "valuationAmount": "87290000.00",
+          "valuationSource": "SIMULATED_FROM_GAME_RATING",
+          "valuationRuleVersion": "SIM_VALUATION_V1",
+          "aiTargetAmount": "94273200.00",
+          "aiResponse": "ACCEPTED",
+          "clubRound": 2,
+          "contractRound": 1,
+          "version": 3,
+          "currency": "GBP",
+          "preview": {
+            "totalFixedFee": "90800000.00",
+            "upfrontAmount": "90800000.00",
+            "futureInstallments": "0.00",
+            "signingFee": "0.00",
+            "agentFee": "0.00",
+            "immediateCost": "90800000.00",
+            "newReservedObligations": "0.00",
+            "annualSalaryCommitment": "6983200.00",
+            "cashPayerClub": "copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725",
+            "borrowerSalarySharePercent": null,
+            "currentPayerAvailableBudget": "255142054.32",
+            "projectedPayerAvailableBudget": "164342054.32",
+            "currency": "GBP",
+            "source": "SIMULATED"
+          }
+        },
+        "clubPersonality": "RELATIONSHIP_DRIVEN",
+        "revisions": [
+          {
+            "id": "revision-abd1f2a1-70ca-4984-a0a2-3aac7185bc17",
+            "scenarioId": "scenario-6353f528-eb38-40de-9b1f-5d44c3ff7d34",
+            "offerId": "offer-96b5b9b8-7d83-4de3-bd52-f6a7e230ce3a",
+            "stage": "CLUB",
+            "createdBy": "USER",
+            "responseType": "COUNTERED",
+            "roundNumber": 1,
+            "payloadJson": "{\"fee\":\"87290000.00\",\"upfrontAmount\":\"87290000.00\",\"futureInstallments\":\"0.00\",\"currency\":\"GBP\",\"clubPersonality\":\"RELATIONSHIP_DRIVEN\",\"cashPayerClub\":\"copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725\",\"exchangeAssets\":[],\"exchangeValuation\":\"0.00\",\"clauses\":[],\"engineConfig\":{\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"source\":\"SIMULATED\",\"maxClubRounds\":3,\"maxContractRounds\":2,\"maxExchangePlayers\":2,\"maxInstallments\":4,\"installmentDiscountRate\":0.05,\"defaultBudget\":1.0E8,\"expectedSalaryRate\":0.08,\"contractRoleSalaryFactors\":{\"CORE\":0.85,\"STARTER\":1,\"ROTATION\":1.15,\"BENCH\":1.3},\"currency\":\"GBP\",\"automaticPayments\":false,\"automaticOwnershipChanges\":false}}",
+            "effectiveValue": 87290000.0,
+            "targetValue": 94273200.0,
+            "ruleVersion": "TRADE_RULES_V1",
+            "randomSeed": 2046337282,
+            "createdAt": 1793060342353
+          },
+          {
+            "id": "revision-dba64af7-c5b5-4585-9597-c2ecbbdf784d",
+            "scenarioId": "scenario-6353f528-eb38-40de-9b1f-5d44c3ff7d34",
+            "offerId": "offer-96b5b9b8-7d83-4de3-bd52-f6a7e230ce3a",
+            "stage": "CLUB",
+            "createdBy": "USER",
+            "responseType": "ACCEPTED",
+            "roundNumber": 2,
+            "payloadJson": "{\"fee\":\"90800000.00\",\"upfrontAmount\":\"90800000.00\",\"futureInstallments\":\"0.00\",\"currency\":\"GBP\",\"clubPersonality\":\"RELATIONSHIP_DRIVEN\",\"cashPayerClub\":\"copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725\",\"exchangeAssets\":[],\"exchangeValuation\":\"0.00\",\"clauses\":[],\"engineConfig\":{\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"source\":\"SIMULATED\",\"maxClubRounds\":3,\"maxContractRounds\":2,\"maxExchangePlayers\":2,\"maxInstallments\":4,\"installmentDiscountRate\":0.05,\"defaultBudget\":1.0E8,\"expectedSalaryRate\":0.08,\"contractRoleSalaryFactors\":{\"CORE\":0.85,\"STARTER\":1,\"ROTATION\":1.15,\"BENCH\":1.3},\"currency\":\"GBP\",\"automaticPayments\":false,\"automaticOwnershipChanges\":false}}",
+            "effectiveValue": 90800000.0,
+            "targetValue": 94273200.0,
+            "ruleVersion": "TRADE_RULES_V1",
+            "randomSeed": 2046337283,
+            "createdAt": 1793060343769
+          },
+          {
+            "id": "revision-0ec2d962-91ac-4aab-bec8-4456d003db80",
+            "scenarioId": "scenario-6353f528-eb38-40de-9b1f-5d44c3ff7d34",
+            "offerId": "offer-96b5b9b8-7d83-4de3-bd52-f6a7e230ce3a",
+            "stage": "PLAYER_CONTRACT",
+            "createdBy": "USER",
+            "responseType": "ACCEPTED",
+            "roundNumber": 1,
+            "payloadJson": "{\"annualSalary\":\"6983200.00\",\"contractYears\":3,\"squadRole\":\"STARTER\",\"signingFee\":\"0.00\",\"agentFee\":\"0.00\",\"currency\":\"GBP\",\"interestSource\":\"SIMULATED_RULE\",\"engineConfig\":{\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"source\":\"SIMULATED\",\"maxClubRounds\":3,\"maxContractRounds\":2,\"maxExchangePlayers\":2,\"maxInstallments\":4,\"installmentDiscountRate\":0.05,\"defaultBudget\":1.0E8,\"expectedSalaryRate\":0.08,\"contractRoleSalaryFactors\":{\"CORE\":0.85,\"STARTER\":1,\"ROTATION\":1.15,\"BENCH\":1.3},\"currency\":\"GBP\",\"automaticPayments\":false,\"automaticOwnershipChanges\":false}}",
+            "effectiveValue": 6983200.0,
+            "targetValue": 6983200.0,
+            "ruleVersion": "TRADE_RULES_V1",
+            "randomSeed": -2070776594,
+            "createdAt": 1793060344957
+          }
+        ],
+        "sellingWillingness": {
+          "score": 69,
+          "label": "HIGH",
+          "labelZh": "较高",
+          "source": "SIMULATED",
+          "ruleVersion": "TRADE_AI_POLICY_V1",
+          "explanation": "模拟意愿按报价相对目标价（75%）、相对规则估值（25%）及俱乐部模拟性格计算，不代表真实出售意愿。",
+          "missingDefault": false,
+          "factors": {
+            "targetRatio": 0.96315814,
+            "valuationRatio": 1.04021079,
+            "personality": "RELATIONSHIP_DRIVEN",
+            "personalityAdjustment": 5
+          }
+        },
+        "playerInterest": {
+          "score": 65,
+          "label": "HIGH",
+          "labelZh": "较高",
+          "source": "SIMULATED",
+          "ruleVersion": "TRADE_AI_POLICY_V1",
+          "explanation": "模拟兴趣根据年薪相对规则预期、承诺角色及合同年限计算；年限仅作轻微规则调整，不代表真实球员偏好。",
+          "missingDefault": false,
+          "factors": {
+            "expectedAnnualSalary": 6983200.0,
+            "salaryRatio": 1.0,
+            "role": "STARTER",
+            "roleFactor": 1,
+            "contractYears": 3,
+            "durationAdjustment": 0
+          }
+        },
+        "marketEvents": []
+      },
+      "player": {
+        "id": "copy-abea5ee6-38e5-4bc5-a55e-d77ccbcf8069",
+        "scenarioId": "scenario-6353f528-eb38-40de-9b1f-5d44c3ff7d34",
+        "subjectRef": "GAME:FC26:PLAYER:234378",
+        "identityKey": "GAME:FC26:PLAYER:234378",
+        "displayName": "Declan Rice",
+        "originType": "GAME",
+        "evidenceRef": "game-adcfbdb1-082c-4da5-a64f-411ad6db8607"
+      },
+      "registration": {
+        "playerId": "copy-abea5ee6-38e5-4bc5-a55e-d77ccbcf8069",
+        "scenarioId": "scenario-6353f528-eb38-40de-9b1f-5d44c3ff7d34",
+        "owningClub": "copy-c20e672a-99c1-4be2-aab2-22d35cdb52f7",
+        "playingClub": "copy-c20e672a-99c1-4be2-aab2-22d35cdb52f7",
+        "activeLoanId": null,
+        "reservedOfferId": "offer-96b5b9b8-7d83-4de3-bd52-f6a7e230ce3a",
+        "version": 1
+      },
+      "contract": null
+    }
+  }
+}

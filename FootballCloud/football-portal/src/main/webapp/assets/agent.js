@@ -17,7 +17,7 @@
  const root = el('aside', null, 'fc-agent'); root.hidden = true; root.setAttribute('aria-label', '交易 Agent');
  toolLabels.clarify_trade='核对并询问缺失或冲突条件'; toolLabels.clarification_gate='拦截无依据的重复澄清';
  const conditionLabels={operation:'交易方向',maxCashCommitment:'总现金支出上限',maxAnnualSalary:'完整年薪上限',minIncome:'最低收入',contractYears:'合同年限',signingFee:'签字费',agentFee:'经纪费',squadRole:'队内定位',allowInstallments:'是否分期',allowClauses:'是否附加条款',allowedOutgoingPlayerIds:'允许送出的球员',outgoingContracts:'送出球员的新合同',counterpartyClubId:'接收球队',loanEndAt:'租借截止时间',borrowerSalarySharePercent:'工资承担比例'};
- toolLabels.purchase_right_selected='绑定已申请购买权的球员'; toolLabels.recruitment_select='绑定已选球员'; toolLabels.candidate_selected='保存用户选定球员';
+ toolLabels.delegate_trade='拟定整组谈判方案';toolLabels.transfer_queue='保存交易清单';toolLabels.queue_selected='处理清单目标';toolLabels.queue_advanced='更新清单进度';toolLabels.purchase_right_selected='绑定已申请购买权的球员'; toolLabels.recruitment_select='绑定已选球员'; toolLabels.candidate_selected='保存用户选定球员';
  const launcher = button('交易 Agent', open, 'fc-agent-launch');
  const header = el('header'); header.append(el('h2', '交易 Agent'), button('模型设置', showSettings), button('关闭', close));
  const scope = el('div', null, 'agent-scope');
@@ -227,15 +227,18 @@
   tradePanel.replaceChildren();tradePanel.hidden=passwordRequired();
   tradePanel.append(el('h3','当前交易','agent-panel-title'));
   const save=state.saves.find(s=>s.id===state.selected);if(save)tradePanel.append(el('p',save.teamName||save.name,'agent-team'));
-  const run=state.run&&state.run.lineupId===state.selected?state.run:null;
+  const currentRun=state.run&&state.run.lineupId===state.selected?state.run:null,entries=currentRun&&currentRun.transferQueue&&currentRun.transferQueue.entries;
+  const queueFinished=entries&&entries.length&&entries.every(e=>['COMPLETED','REMOVED'].includes(e.status))&&currentRun.recruitment&&entries.some(e=>e.playerId===currentRun.recruitment.playerId&&e.status==='COMPLETED')&&(!currentRun.requirements||currentRun.requirements.operation==='BUY')&&!currentRun.approval;
+  const run=queueFinished?{...currentRun,status:'COMPLETED'}:currentRun;
   if(state.pendingMessage&&run&&state.pendingMessage.runId===run.id){tradePanel.append(el('p','正在核对你的新消息，原方案暂不可确认。','agent-panel-status'));return;}
   if(!run||(!run.recruitment&&!run.requirements&&!run.approval)){tradePanel.append(el('p','还没有交易方案','agent-panel-empty'),el('p','先聊需求、了解球队或比较球员。选定目标后，进度和条件会显示在这里。','agent-hint'));return;}
   const isFollowup=run.requirements&&['PAY_INSTALLMENT','PAY_CLAUSE','RETURN','EXERCISE_CLAUSE','BUYOUT'].includes(run.requirements.operation),stageTitles=isFollowup?['核对事项','最终确认','执行完成']:['选定球员','明确条件','自动谈判','最终确认','交易完成'];
   const phase=isFollowup?(run.status==='COMPLETED'?2:run.status==='WAITING_CONFIRMATION'?1:0):run.status==='COMPLETED'?4:run.status==='WAITING_CONFIRMATION'?3:run.recruitment&&run.recruitment.phase==='NEGOTIATING'?2:run.recruitment?1:0;
   const stages=el('ol',null,'agent-progress');stageTitles.forEach((title,index)=>{const item=el('li',title,index===phase?'current':index<phase?'done':'');if(index===phase)item.setAttribute('aria-current','step');stages.append(item);});tradePanel.append(stages);
+  if(run.transferQueue&&run.transferQueue.entries){const queue=el('section',null,'agent-card');queue.append(el('h3','交易清单'));for(const entry of run.transferQueue.entries)queue.append(el('p',entry.playerName+' · '+({PENDING:'待处理',COMPLETED:'已成交',REMOVED:'已移除'}[entry.status]||entry.status)));if(run.transferQueue.remainingCashLimitGBP!=null)queue.append(el('p','剩余分配上限 '+money(run.transferQueue.remainingCashLimitGBP),'agent-hint'));tradePanel.append(queue);}
   if(run.recruitment)tradePanel.append(el('h4',run.recruitment.playerName,'agent-target'));
   if(run.requirements){const latest=Math.max(0,...run.messages.filter(m=>m.role==='user').map(m=>Number(m.sequence)||0)),current=run.status==='COMPLETED'||Number(run.requirements.latestUserSequence)===latest;const operation=current&&operationLabels[run.requirements.operation];if(operation)tradePanel.append(el('p',operation,'agent-operation'));tradePanel.append(requirementCard(run));}
-  const phaseText=state.needsSync?'连接中断，条件已保留':state.busy?'正在处理你的最新要求…':run.status==='COMPLETED'?'本次操作已完成':run.status==='WAITING_CONFIRMATION'?'方案已就绪，请在对话中核对后确认':run.status==='PAUSED'?'任务已暂停，点击“继续”恢复':run.status==='MANUAL'?'已交由你手动操作':run.status==='ERROR'?'处理暂时中断，原条件已保留':'在对话中补充或修改条件即可';
+  const phaseText=state.needsSync?'连接中断，条件已保留':run.status==='COMPLETED'?'本次操作已完成':state.busy?'正在处理你的最新要求…':run.status==='WAITING_CONFIRMATION'?'方案已就绪，请在对话中核对后确认':run.status==='PAUSED'?'任务已暂停，点击“继续”恢复':run.status==='MANUAL'?'已交由你手动操作':run.status==='ERROR'?'处理暂时中断，原条件已保留':'在对话中补充或修改条件即可';
   tradePanel.append(el('p',phaseText,'agent-panel-status'));
   if(run.recruitment&&run.recruitment.sourceKind==='PURCHASE_RIGHT')tradePanel.append(el('p',run.recruitment.sourceRight&&run.recruitment.sourceRight.fixedFeeGBP!=null?'约定回购费 '+money(run.recruitment.sourceRight.fixedFeeGBP)+'，其他费用另计。':'购买权已申请，本次买入仍需谈判。','agent-hint'));
   if(run.steps&&run.steps.length){const log=el('details',null,'agent-activity');log.append(el('summary','查看执行记录'));for(const s of run.steps){const entry=el('div',`${toolLabels[s.toolName]||'处理任务'} · ${s.status==='SUCCEEDED'?'完成':s.status==='FAILED'?'未完成':'处理中'}`,'agent-step');log.append(entry);}tradePanel.append(log);}
@@ -360,6 +363,7 @@
   if(!report||!report.verifiedExplanation||!['SCOUTING_FACTS_V1','SCOUTING_FACTS_V2'].includes(report.verifiedExplanation.version))return null;
   const players=report.players||[],kind=report.reportType;
   if(kind==='squad_analysis'){const s=report.summary||{},f=report.finance||{},a=report.squadAssessment;let text=`球队共有 ${s.totalPlayers} 人${s.complete?'':'，本次只读取其中 '+s.observedPlayers+' 人'}，已知总评均值 ${s.meanKnownOverall==null?'未知':s.meanKnownOverall}。\n可用预算 ${money(f.availableBudget)}。`;if(a&&a.version==='SQUAD_ASSESSMENT_V1'){text+='\n'+a.coverageText;const recommendations=a.recommendations||[],lines=[...recommendations.filter(r=>['POSITION_GAP','DEPTH'].includes(r.kind)).slice(0,1),...recommendations.filter(r=>!['COVERAGE','POSITION_GAP','DEPTH'].includes(r.kind)).slice(0,3)];for(const r of lines)text+='\n'+r.text;}else if(!Object.keys(s.knownPositions||{}).length)text+='\n缺少位置资料，暂时无法判断哪个位置需要补强。';return text;}
+  if(kind==='candidates'&&players.length&&report.criteria&&report.criteria.sortBy==='overallrating'&&report.criteria.sortDirection==='desc'){return (report.criteria.scope==='ALL_PLAYERS'?'在当前存档全部球员中':'在当前可交易候选中')+'，按总评降序：'+players.map(p=>p.name+'（'+(p.gameAttributes&&p.gameAttributes.overallrating!=null?p.gameAttributes.overallrating:'未知')+'）').join('、')+'。同分球员不分高下。';}
   if(kind==='candidates')return players.length?`找到 ${report.meta&&report.meta.total!=null?report.meta.total:players.length} 名符合条件的球员，本次展示 ${players.length} 名。可以继续比较，或选择交易方向。`:'没有找到符合当前条件的球员。可以调整筛选条件后再找。';
   if(kind!=='comparison')return null;
   const labels=Object.fromEntries((report.metricDefinitions||[]).map(d=>[d.code,d.label]));labels.overallrating='总评';labels.potential='潜力';labels.simulatedValuation='模拟估值';labels.annualSalary='项目年薪';
@@ -396,6 +400,7 @@
   pendingApprovals.add(key); invalidateView(); const generation = state.generation; render();
   try { const result = await api('/runs/' + runId + '/approvals/' + id + '/' + action, 'POST', {}); if (!inView(generation, selected, runId)) return; state.run = result; render(); window.dispatchEvent(new CustomEvent('fc:agent-trade-updated', { detail: { lineupId: selected } })); }
   finally { pendingApprovals.delete(key); if (selected === state.selected && state.run && state.run.id === runId) render(); }
+  if(selected===state.selected&&state.run&&state.run.id===runId&&state.run.status==='READY')await pump();
  }
  function render() {
   renderTasks();

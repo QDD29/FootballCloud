@@ -18,13 +18,13 @@ import java.util.*;
  @EJB private ScenarioServiceBean scenarios;
  @EJB private TransferServiceBean transfers;
  @EJB private TradeRosterServiceBean roster;
- static final Set<String> FILTERS=new HashSet<String>(Arrays.asList("q","keyword","position","positions","leagueId","clubId","originType","contractStatus","ageMin","ageMax","simulatedValueMin","simulatedValueMax","salaryMin","salaryMax","overallMin","overallMax","potentialMin","potentialMax","attributeCode","minValue","maxValue","ranges","sortBy","sortDirection","page","pageSize"));
+ static final Set<String> FILTERS=new HashSet<String>(Arrays.asList("scope","q","keyword","position","positions","leagueId","clubId","originType","contractStatus","ageMin","ageMax","simulatedValueMin","simulatedValueMax","salaryMin","salaryMax","overallMin","overallMax","potentialMin","potentialMax","attributeCode","minValue","maxValue","ranges","sortBy","sortDirection","page","pageSize"));
  private static DomainException invalid(String text){return new DomainException("INVALID_INPUT",text);}
  static ApiRequest request(AgentRun run,String route){ApiRequest r=new ApiRequest();r.method="GET";r.path="/scenarios/"+run.scenarioId+"/"+route;r.requestId="scout-"+UUID.randomUUID();r.query.put("actingClub",run.clubId);return r;}
  static JsonNode response(ApiResponse r){return AgentModelGateway.parse(r.json);}
  static void filters(ApiRequest r,JsonNode query){
   if(query.isMissingNode()||query.isNull())return;if(!query.isObject())throw invalid("筛选条件须为对象");
-  Iterator<String> keys=query.fieldNames();while(keys.hasNext()){String k=keys.next();JsonNode value=query.get(k);if(!FILTERS.contains(k)||!value.isValueNode()||value.isNull()||value.asText().length()>1500)throw invalid("不支持的球探筛选条件："+k);String text=value.asText();if("sortBy".equals(k)){if("overall".equalsIgnoreCase(text)||"overallrating".equalsIgnoreCase(text)||"ovr".equalsIgnoreCase(text))text="overallrating";if(!Arrays.asList("name","club","age","simulatedValue","salary").contains(text)&&!cloud.football.ingestion.game.GameFieldDictionary.approved().containsKey(text))throw invalid("未知排序字段；总评排序用overallrating，总评门槛用overallMin/overallMax。请保留用户原有筛选条件，不得换成其他指标。");}r.query.put(k,text);}
+  Iterator<String> keys=query.fieldNames();while(keys.hasNext()){String k=keys.next();JsonNode value=query.get(k);if(!FILTERS.contains(k)||!value.isValueNode()||value.isNull()||value.asText().length()>1500)throw invalid("不支持的球探筛选条件："+k);String text=value.asText();if("scope".equals(k)){if(!Arrays.asList("ALL_PLAYERS","TRADABLE").contains(text))throw invalid("名单范围须为ALL_PLAYERS或TRADABLE");continue;}if("sortBy".equals(k)){if("overall".equalsIgnoreCase(text)||"overallrating".equalsIgnoreCase(text)||"ovr".equalsIgnoreCase(text))text="overallrating";if(!Arrays.asList("name","club","age","simulatedValue","salary").contains(text)&&!cloud.football.ingestion.game.GameFieldDictionary.approved().containsKey(text))throw invalid("未知排序字段；总评排序用overallrating，总评门槛用overallMin/overallMax。请保留用户原有筛选条件，不得换成其他指标。");}r.query.put(k,text);}
  }
  static List<String> playerIds(JsonNode args){
   JsonNode ids=args.path("playerIds");if(!ids.isArray()||ids.size()<2||ids.size()>6)throw invalid("球员对比须提供2至6名当前存档球员");
@@ -51,7 +51,7 @@ import java.util.*;
    if(!r.query.containsKey("sortBy")){r.query.put("sortBy","simulatedValue");r.query.put("sortDirection","asc");}
    if(!r.query.containsKey("pageSize"))r.query.put("pageSize","5");if(Requests.size(r)>6)throw invalid("候选比较每页最多6名球员");
    AgentScoutingMetrics.typedRanges(r,args);metrics=AgentScoutingMetrics.select(r,args);
-   JsonNode result=response(metrics.baseOnly()?scenarios.recruitmentMarket(r,actor,run.clubId):scenarios.scoutingMarket(r,actor,run.clubId,metrics.projection,true));report.set("players",result.path("data"));report.set("meta",result.path("meta"));report.set("criteria",Json.MAPPER.valueToTree(r.query));report.put("scope","当前存档中非我方且未被租借或交易占用的可交易球员；总数为筛选后的数量，展示仅限当前页。");
+   boolean allPlayers="ALL_PLAYERS".equals(args.path("query").path("scope").asText());JsonNode result=response(scenarios.scoutingMarket(r,actor,run.clubId,metrics.projection,!allPlayers));report.set("players",result.path("data"));report.set("meta",result.path("meta"));report.set("criteria",Json.MAPPER.valueToTree(r.query));((ObjectNode)report.path("criteria")).put("scope",allPlayers?"ALL_PLAYERS":"TRADABLE");report.put("scope",allPlayers?"当前存档全部球员，包含本队、租借中和已占用者；是否可交易须另行核对。":"当前存档中非我方且未被租借或交易占用的可交易球员；总数为筛选后的数量，展示仅限当前页。");
   }else if("squad_analysis".equals(kind)){
    noFilters(args);if(args.has("playerIds"))throw invalid("阵容分析固定读取当前球队，不接受更换球队或筛选");
    r.query.put("clubId",run.clubId);r.query.put("pageSize","100");r.query.put("sortBy","name");metrics=AgentScoutingMetrics.squad(r,args);JsonNode result=response(scenarios.scoutingMarket(r,actor,run.clubId,metrics.projection,false));

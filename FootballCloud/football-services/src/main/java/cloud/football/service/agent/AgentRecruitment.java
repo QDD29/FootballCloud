@@ -17,7 +17,7 @@ final class AgentRecruitment {
   for(AgentStep step:steps)if("SUCCEEDED".equals(step.status)&&step.resultJson!=null){
    JsonNode result=AgentModelGateway.parse(step.resultJson);
    if(AgentScoutingContext.scoped(run,result))selected=null;
-   if(Arrays.asList("recruitment_select","candidate_selected","purchase_right_selected").contains(step.toolName)&&"RECRUITMENT_SELECTION".equals(result.path("kind").asText())&&run.lineupId.equals(result.path("saveId").asText())&&run.scenarioId.equals(result.path("scenarioId").asText())&&run.clubId.equals(result.path("clubId").asText()))selected=result;
+   if(Arrays.asList("recruitment_select","candidate_selected","purchase_right_selected","queue_selected").contains(step.toolName)&&"RECRUITMENT_SELECTION".equals(result.path("kind").asText())&&run.lineupId.equals(result.path("saveId").asText())&&run.scenarioId.equals(result.path("scenarioId").asText())&&run.clubId.equals(result.path("clubId").asText()))selected=result;
   }return selected;
  }
  static JsonNode source(AgentRun run,JsonNode args,List<AgentStep> steps){
