@@ -26,7 +26,7 @@ const setup=()=>{const f=fixture();f.t.followup.view=true;f.t.followup.data=list
   const f=setup();f.t.followup.detail.nextActions=[];f.t.followup.detail.status='RETURNED';f.t.render();assert.equal(all(f.t.taskPane).filter(n=>n.tag==='form').length,0,'Terminal loans cannot prepare a new action');
  }
  {
-  const f=setup();f.t.followup.data.simulationClock=null;f.t.render();assert.ok(all(f.t.taskPane).some(n=>n.textContent.includes('存档模拟时间：待核对')));assert.equal(f.calls.length,0,'Rendering never executes an action');
+  const f=setup();f.t.followup.data.simulationClock=null;f.t.render();assert.ok(all(f.t.taskPane).some(n=>n.textContent.includes('电脑系统时间：待核对')));assert.equal(f.calls.length,0,'Rendering never executes an action');
  }
- console.log('PASS: independent return/buyout forms, zero-payment return, exact parent contract preview, save clock, due-filter queries and stale results, terminal actions');
+ console.log('PASS: independent return/buyout forms, zero-payment return, exact parent contract preview, system clock, due-filter queries and stale results, terminal actions');
 })().catch(e=>{console.error(e);process.exitCode=1;});

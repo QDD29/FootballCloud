@@ -65,7 +65,7 @@ import java.util.*;
    return Json.ok(r,Json.map("registration",repo.registration(parts[4]),"history",repo.history(scenario.id,parts[4]),"context","SIMULATION"));
   }
   if("clock".equals(route)){
-   if("GET".equals(r.method))return Json.ok(r,Json.map("simulationClock",SimulationViews.time(scenario.simulationClock),"activeLoans",repo.loans(scenario.id),"openOffers",openOffers(scenario)));
+   if("GET".equals(r.method)){Map<String,Object> clock=cloud.football.service.support.SystemTime.facts(scenario);clock.put("simulationClock",clock.get("currentTime"));clock.put("activeLoans",repo.loans(scenario.id));clock.put("openOffers",openOffers(scenario));return Json.ok(r,clock);}
    Requests.method(r,"POST");access.owner(scenario,actor);return advance(r,scenario,actor,body);
   }
   if("commands".equals(route)&&parts.length==5){
@@ -253,7 +253,7 @@ import java.util.*;
   }
   if(Arrays.asList("submit","accept","complete","negotiate","contract","settle").contains(action)){
    ownership(s,o,reg);
-   TransferRules.terms(o.type,o.fee,o.expiresAt,o.loanEndAt,s.simulationClock);
+   TransferRules.terms(o.type,o.fee,o.expiresAt,o.loanEndAt,cloud.football.service.support.SystemTime.now(s));
    if("PERMANENT".equals(o.type)&&o.fee.signum()==0&&!nonempty(extra.exchangeAssetsJson)&&!isFreeAgent(o))
     throw invalid("合同状态未知时不能以零转会费视为自由球员");
   }
@@ -545,7 +545,7 @@ import java.util.*;
   long now=System.currentTimeMillis();Transfer transfer=new Transfer();transfer.id=id("transfer-");transfer.offerId=o.id;transfer.scenarioId=s.id;
   transfer.playerId=o.playerId;transfer.fromClub=o.fromClub;transfer.toClub=o.toClub;
   transfer.fromLeague=access.club(s,o.fromClub).leagueId;transfer.toLeague=access.club(s,o.toClub).leagueId;
-  transfer.type=o.type;transfer.fee=o.fee;transfer.completedAt=s.simulationClock;transfer.recordedAt=now;repo.save(transfer);
+  transfer.type=o.type;transfer.fee=o.fee;transfer.completedAt=cloud.football.service.support.SystemTime.now(s);transfer.recordedAt=now;repo.save(transfer);
   debit(s,payer,plan.upfront,"TRANSFER_FEE",o,transfer,actor,now);
   debit(s,signingPayer,signing,"SIGNING_FEE",o,transfer,actor,now);
   debit(s,signingPayer,agent,"AGENT_FEE",o,transfer,actor,now);
@@ -572,12 +572,12 @@ import java.util.*;
    profile.contractStatus="CONTRACTED";profile.annualSalary=extra.annualSalary;profile.releaseClauseAmount=null;
    profile.source="SIMULATED";profile.reason="模拟交易签约合同";profile.updatedAt=now;
   }
-  repo.closeHistory(s.id,o.playerId,s.simulationClock);
+  repo.closeHistory(s.id,o.playerId,cloud.football.service.support.SystemTime.now(s));
   if("PERMANENT".equals(o.type)){reg.owningClub=o.toClub;reg.playingClub=o.toClub;}
   else{
    LoanAgreement loan=new LoanAgreement();loan.id=id("loan-");loan.scenarioId=s.id;loan.playerId=o.playerId;
    loan.transferId=transfer.id;loan.ownerClub=o.fromClub;loan.borrowerClub=o.toClub;
-   loan.startsAt=s.simulationClock;loan.endsAt=o.loanEndAt;loan.status="ACTIVE";loan.parentContractJson=parentContractJson;repo.save(loan);
+   loan.startsAt=cloud.football.service.support.SystemTime.now(s);loan.endsAt=o.loanEndAt;loan.status="ACTIVE";loan.parentContractJson=parentContractJson;repo.save(loan);
    reg.playingClub=o.toClub;reg.activeLoanId=loan.id;
   }
   history(s,reg,o.type,transfer.id);
@@ -692,9 +692,9 @@ import java.util.*;
   extras.onLoanReturn(s,selected,actor,r);
   Registration reg=repo.registration(selected.playerId);
   if(reg==null||!selected.id.equals(reg.activeLoanId))throw new DomainException("TRANSFER_STATE_CONFLICT","租借注册状态已变化");
-  repo.closeHistory(s.id,reg.playerId,s.simulationClock);
+  repo.closeHistory(s.id,reg.playerId,cloud.football.service.support.SystemTime.now(s));
   reg.playingClub=reg.owningClub;reg.activeLoanId=null;
-  selected.status="RETURNED";selected.returnedAt=s.simulationClock;
+  selected.status="RETURNED";selected.returnedAt=cloud.football.service.support.SystemTime.now(s);
   restoreParentContract(selected);
   history(s,reg,"LOAN_RETURN",selected.transferId);
   TransferOffer reverse=new TransferOffer();reverse.playerId=selected.playerId;
@@ -703,7 +703,7 @@ import java.util.*;
   TransferEvent event=new TransferEvent();event.id=id("event-");event.scenarioId=s.id;event.playerId=selected.playerId;
   event.transferId=selected.transferId;event.actorId=actor.id;event.actingClub=acting;
   event.operation="LOAN_RETURN";event.beforeState="ACTIVE";event.afterState="RETURNED";
-  event.simulationTime=s.simulationClock;event.recordedAt=System.currentTimeMillis();event.requestId=r.requestId;repo.save(event);
+  event.simulationTime=cloud.football.service.support.SystemTime.now(s);event.recordedAt=System.currentTimeMillis();event.requestId=r.requestId;repo.save(event);
   repo.flush();ApiResponse result=Json.ok(r,Json.map("loan",selected,"registration",reg));
   saveReceipt(r,s,actor,body,command,result);return result;
  }
@@ -737,24 +737,18 @@ import java.util.*;
   return out;
  }
  private ApiResponse advance(ApiRequest r,Scenario s,Actor actor,JsonNode body){
-  String command="clock:advance";CommandReceipt cached=existing(r,s,actor,body,command);
-  if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
-  TransferRules.version(s.version,Requests.version(body));
-  long next=TransferRules.instant(Requests.text(body,"newTime"));TransferRules.clock(s.simulationClock,next);
-  s.simulationClock=next;
-  // Contract wages, installments and loan returns are deliberately manual.
-  repo.flush();ApiResponse result=Json.ok(r,Json.map("scenario",SimulationViews.scenario(s),"expiredOffers",0,"returnedLoans",0));
-  saveReceipt(r,s,actor,body,command,result);return result;
+  throw invalid("当前时间自动读取电脑系统时间，不支持手动推进或修改存档日期。");
  }
+
  private void history(Scenario s,Registration reg,String reason,String ref){
   MembershipHistory h=new MembershipHistory();h.id=id("membership-");h.scenarioId=s.id;h.playerId=reg.playerId;
-  h.owningClub=reg.owningClub;h.playingClub=reg.playingClub;h.validFrom=s.simulationClock;
+  h.owningClub=reg.owningClub;h.playingClub=reg.playingClub;h.validFrom=cloud.football.service.support.SystemTime.now(s);
   h.reason=reason;h.transferRef=ref;repo.save(h);
  }
  private void event(Scenario s,TransferOffer o,Actor actor,String club,String before,String after,String operation,String reason,String transfer,String request){
   TransferEvent e=new TransferEvent();e.id=id("event-");e.scenarioId=s.id;e.offerId=o.id;e.playerId=o.playerId;
   e.actorId=actor.id;e.actingClub=club;e.beforeState=before;e.afterState=after;e.operation=operation;
-  e.reason=reason;e.transferId=transfer;e.requestId=request;e.simulationTime=s.simulationClock;e.recordedAt=System.currentTimeMillis();repo.save(e);
+  e.reason=reason;e.transferId=transfer;e.requestId=request;e.simulationTime=cloud.football.service.support.SystemTime.now(s);e.recordedAt=System.currentTimeMillis();repo.save(e);
  }
  private String receiptId(String actor,String scenario,String command,String key){return Passwords.digest(actor+"|"+scenario+"|"+command+"|"+key);}
  private String hash(ApiRequest r){return Passwords.digest(r.method+"|"+r.path+"|"+Json.canonical(Json.body(r)));}

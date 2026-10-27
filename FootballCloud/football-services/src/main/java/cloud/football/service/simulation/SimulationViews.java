@@ -3,7 +3,7 @@ import cloud.football.persistence.simulation.*;import cloud.football.service.sup
 public final class SimulationViews {
  private SimulationViews(){}
  public static String time(long millis){return Instant.ofEpochMilli(millis).toString();}
- public static Map<String,Object> scenario(Scenario s){return Json.map("id",s.id,"name",s.name,"workspaceId",s.workspaceId,"ownerId",s.ownerId,"catalogPublicationId",s.catalogPublicationId,"gameSnapshotId",s.gameSnapshotId,"identityMappingVersion",s.identityMappingVersion,"ruleVersion",s.ruleVersion,"simulationClock",time(s.simulationClock),"version",s.version,"context","SIMULATION","initializationNote","依据固定现实赛季或游戏快照建立模拟初始归属，不代表该日现实合同");}
+ public static Map<String,Object> scenario(Scenario s){if(s.currentTimeMillis==null)cloud.football.service.support.SystemTime.capture(s);Map<String,Object> view=Json.map("id",s.id,"name",s.name,"workspaceId",s.workspaceId,"ownerId",s.ownerId,"catalogPublicationId",s.catalogPublicationId,"gameSnapshotId",s.gameSnapshotId,"identityMappingVersion",s.identityMappingVersion,"ruleVersion",s.ruleVersion,"simulationClock",time(cloud.football.service.support.SystemTime.now(s)),"version",s.version,"context","SIMULATION","initializationNote","依据固定现实赛季或游戏快照建立模拟初始归属，不代表该日现实合同");view.putAll(cloud.football.service.support.SystemTime.facts(s));return view;}
  public static Map<String,Object> offer(TransferOffer o,boolean from,boolean to){
   List<String> actions=new ArrayList<String>();
   if("DRAFT".equals(o.status)){if(from||to)actions.addAll(Arrays.asList("edit","negotiate","delete"));if(to)actions.add("submit");}

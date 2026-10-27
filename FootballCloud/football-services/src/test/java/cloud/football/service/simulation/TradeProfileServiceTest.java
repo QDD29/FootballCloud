@@ -125,7 +125,7 @@ public class TradeProfileServiceTest {
   final Scenario scene=new Scenario();final SimulationPlayer player=new SimulationPlayer();final Registration registration=new Registration();
   SimulationPlayerProfile profile;PlayerContract contract;int closedHistories;
   final List<MembershipHistory> history=new ArrayList<MembershipHistory>();final List<TransferEvent> events=new ArrayList<TransferEvent>();
-  MemoryRepository(){scene.id="scene";scene.ownerId="owner";scene.workspaceId="workspace";scene.simulationClock=1234;
+  MemoryRepository(){scene.id="scene";scene.ownerId="owner";scene.workspaceId="workspace";scene.simulationClock=1234;cloud.football.service.support.SystemTime.capture(scene,java.time.Clock.fixed(java.time.Instant.ofEpochMilli(scene.simulationClock),java.time.ZoneOffset.UTC));
    player.id="player";player.scenarioId="scene";registration.playerId="player";registration.scenarioId="scene";
    registration.owningClub="club";registration.playingClub="club";}
   @Override public SimulationPlayerProfile profile(String id){return profile;}

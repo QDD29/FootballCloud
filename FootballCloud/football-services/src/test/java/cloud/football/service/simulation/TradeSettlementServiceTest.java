@@ -15,6 +15,8 @@ import static org.junit.Assert.*;
 
 /** Service-level regression tests. Database locking and JTA rollback require integration tests. */
 public class TradeSettlementServiceTest {
+ @Test public void settlementUsesCapturedSystemTimeAndKeepsTheLegacySaveClockUntouched()throws Exception{Fixture f=new Fixture();f.readyOffer("PERMANENT","20");long now=java.time.Instant.parse("2026-10-27T03:00:00Z").toEpochMilli();cloud.football.service.support.SystemTime.capture(f.repo.scene,java.time.Clock.fixed(java.time.Instant.ofEpochMilli(now),java.time.ZoneId.of("Asia/Shanghai")));long old=f.repo.scene.simulationClock;f.repo.offer("offer").expiresAt=now+86400000L;f.transfers.handle(f.command("/offers/offer/settle","buyer","system-time-settle"),f.actor);assertEquals(now,f.repo.transfers.values().iterator().next().completedAt);assertEquals(old,f.repo.scene.simulationClock);assertEquals(money("80"),f.repo.accounts.get("buyer").cashBalance);}
+ @Test public void expiredOfferIsRejectedUsingSystemTimeRatherThanTheOldSaveDate()throws Exception{Fixture f=new Fixture();f.readyOffer("PERMANENT","20");long now=java.time.Instant.parse("2026-10-27T03:00:00Z").toEpochMilli();cloud.football.service.support.SystemTime.capture(f.repo.scene,java.time.Clock.fixed(java.time.Instant.ofEpochMilli(now),java.time.ZoneOffset.UTC));f.repo.offer("offer").expiresAt=now-1;try{f.transfers.handle(f.command("/offers/offer/settle","buyer","system-time-expired"),f.actor);fail();}catch(DomainException expected){assertEquals("TRANSFER_STATE_CONFLICT",expected.code);assertTrue(expected.getMessage().contains("到期"));}assertEquals(0,f.repo.transfers.size());assertEquals(money("100"),f.repo.accounts.get("buyer").cashBalance);}
  @Test public void personalCounterAmountMatchesRoleAdjustedAcceptance()throws Exception{Fixture f=new Fixture();f.readyOffer("LOAN","10");f.repo.offer("offer").status="ACCEPTED";f.repo.terms("offer").valuationAmount=money("642500");f.repo.terms("offer").contractRound=0;f.transfers.handle(revisedContract(f,"counter-target","50000"),f.actor);assertEquals("COUNTERED",f.repo.terms("offer").aiResponse);assertEquals(money("59110"),f.repo.revisions.get(0).targetValue);f.transfers.handle(revisedContract(f,"accept-target","59110"),f.actor);assertEquals("READY_TO_SETTLE",f.repo.offer("offer").status);assertEquals(1,f.repo.offers.size());}
  @Test public void agreedLoanCanReviseCoreTermsWithoutCreatingAnotherOffer()throws Exception{Fixture f=new Fixture();f.readyOffer("LOAN","10");f.repo.terms("offer").clubRound=1;f.repo.terms("offer").contractRound=1;ApiRequest r=f.command("/offers/offer","buyer","revise-loan");r.method="PUT";r.body="{\"actingClub\":\"buyer\",\"expectedVersion\":0,\"idempotencyKey\":\"revise-loan\",\"type\":\"LOAN\",\"fee\":\"9\",\"expiresAt\":\"1970-01-01T00:01:40Z\",\"loanEndAt\":\"1970-01-01T00:05:00Z\",\"borrowerSalarySharePercent\":\"40\"}";f.transfers.handle(r,f.actor);assertEquals("DRAFT",f.repo.offer("offer").status);assertEquals(1,f.repo.offers.size());assertEquals(1,f.repo.terms("offer").clubRound);assertEquals(1,f.repo.terms("offer").contractRound);assertNull(f.repo.terms("offer").contractYears);expect("TRANSFER_STATE_CONFLICT",()->f.transfers.handle(f.command("/offers/offer/settle","buyer","blocked-revision"),f.actor));assertTrue(f.repo.transfers.isEmpty());}
  private static BigDecimal money(String value){return new BigDecimal(value).setScale(2);}
@@ -138,11 +140,11 @@ public class TradeSettlementServiceTest {
   assertTrue(f.repo.entries.isEmpty());
  }
 
- @Test public void simulationClockDoesNotAutomaticallyPayOrReturnLoans() throws Exception {
+ @Test public void systemClockCannotBeManuallyAdvancedAndDoesNotAutomaticallyPayOrReturnLoans() throws Exception {
   Fixture f=new Fixture();f.loan("OPTIONAL","25");f.pendingInstallment("buyer","10");
   ApiRequest request=f.command("/scenarios/scene/clock","buyer","clock");
   request.body=request.body.substring(0,request.body.length()-1)+",\"newTime\":\"2030-01-01T00:00:00Z\"}";
-  f.transfers.handle(request,f.actor);
+  expect("INVALID_INPUT",new Action(){public void run(){f.transfers.handle(request,f.actor);}});
   assertEquals("ACTIVE",f.repo.loan.status);assertEquals("loan",f.repo.registration("player").activeLoanId);
   assertEquals("PENDING",f.repo.obligations.get("obligation").status);
   assertEquals(money("100"),f.repo.accounts.get("buyer").cashBalance);
@@ -335,7 +337,7 @@ public class TradeSettlementServiceTest {
   final Roster roster=new Roster();final TransferServiceBean transfers=new TransferServiceBean();
   final TradeExtrasServiceBean extras=new TradeExtrasServiceBean();
   Fixture() throws Exception {
-   repo.scene.id="scene";repo.scene.ownerId="user";repo.scene.workspaceId="workspace";repo.scene.simulationClock=1000L;
+   repo.scene.id="scene";repo.scene.ownerId="user";repo.scene.workspaceId="workspace";repo.scene.simulationClock=1000L;cloud.football.service.support.SystemTime.capture(repo.scene,java.time.Clock.fixed(java.time.Instant.ofEpochMilli(repo.scene.simulationClock),java.time.ZoneOffset.UTC));
    for(String clubId:Arrays.asList("buyer","seller")){
     SimulationClub club=new SimulationClub();club.id=clubId;club.scenarioId="scene";club.name=clubId;club.leagueId="league";
     repo.clubs.put(clubId,club);access.allowed.add(clubId);

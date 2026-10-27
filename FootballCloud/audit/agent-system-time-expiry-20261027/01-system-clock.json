@@ -1,0 +1,12 @@
+{
+  "apiClock": {
+    "currentTime": "2026-10-27T03:17:09.553Z",
+    "currentDate": "2026-10-27",
+    "localTime": "2026-10-27T11:17:09.553+08:00",
+    "timeZone": "Asia/Shanghai",
+    "timeSource": "SYSTEM"
+  },
+  "matchesComputerClock": true,
+  "manualClockOverrideRejected": true,
+  "legacyClockAndVersionUnchanged": true
+}

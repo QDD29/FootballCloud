@@ -1,0 +1,115 @@
+{
+  "result": "PASS",
+  "baseCommit": "af196be0a925bc9ad16a3b25dea02a74ed45a5c4",
+  "runtime": "existing isolated 8098/13307 only",
+  "currentTimeSource": "SYSTEM, server computer OS clock and system timezone",
+  "verifiedTimeZone": "Asia/Shanghai",
+  "originalBrowserConversation": {
+    "restoredSave": "选人到交易衔接验收 20261025",
+    "query": "两年以内",
+    "yearDefiniteMatches": 106,
+    "boundaryCandidates": 169,
+    "screenshot": "06-original-fixed.png",
+    "temporaryAcceptanceTabsClosed": true
+  },
+  "legacyDates": "existing database clocks and agreed contract/event dates retained; legacy clock is not used as today",
+  "agentTimeInput": "fresh system time/date/timezone in every model request and verified SYSTEM_TIME answer",
+  "contractQuery": {
+    "checked": 546,
+    "exactDateMatches": 0,
+    "yearDefiniteMatches": 106,
+    "boundaryCandidates": 169,
+    "definiteYears": [
+      2027
+    ],
+    "boundaryYears": [
+      2026,
+      2028
+    ],
+    "all106RowsExpandedInBrowser": true,
+    "candidateRowsDoNotInventContractEndAt": true,
+    "signedSimulationContractOverridesGameYear": true
+  },
+  "java": {
+    "reports": 75,
+    "tests": 2629,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "newSinceBase": 16,
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/build_peer.ps1 -Goal verify -Offline"
+  },
+  "node": {
+    "syntax": [
+      "agent.js PASS",
+      "simulation.js PASS"
+    ],
+    "regressions": [
+      "test_agent_contract_dates_ui.cjs PASS",
+      "test_agent_loan_tasks_ui.cjs PASS",
+      "test_agent_followup_cards_ui.cjs PASS",
+      "test_agent_scouting_ui.cjs PASS",
+      "test_agent_workspace_ui.cjs PASS",
+      "test_agent_requirements_ui.cjs PASS",
+      "test_market_saves_ui.cjs PASS",
+      "test_trade_desk.cjs PASS",
+      "test_lineup_saves_ui.cjs PASS"
+    ]
+  },
+  "clockOverride": "POST manual 2040 clock rejected, persisted clock and version unchanged",
+  "confirmationReplay": {
+    "status": "COMPLETED",
+    "cashDeductionGBP": "650000",
+    "oneNewTransfer": true,
+    "oneNewRosterPlayer": true,
+    "duplicateConfirmationNoSecondPayment": true,
+    "completedAtSystemTime": "2026-10-27T03:23:41.498000+00:00",
+    "systemDateInApproval": "2026-10-27",
+    "targetName": "Remy Rees-Dottin",
+    "unchangedTerms": {
+      "maxCashCommitment": "1000000",
+      "maxAnnualSalary": "500000",
+      "contractYears": 2,
+      "squadRole": "ROTATION",
+      "signingFee": "0",
+      "agentFee": "0"
+    },
+    "waitedBeforeConfirmSeconds": 97.415,
+    "confirmationCreatedAt": "2026-10-27T03:22:04.083000+00:00",
+    "verifiedUserTerms": {
+      "maxCashCommitment": "1000000",
+      "maxAnnualSalary": "500000",
+      "signingFee": "0",
+      "agentFee": "0",
+      "contractYears": 2,
+      "squadRole": "ROTATION",
+      "allowInstallments": false,
+      "allowClauses": false
+    },
+    "newContract": {
+      "name": "Remy Rees-Dottin",
+      "contractStartAt": "2026-10-27T03:23:41.498Z",
+      "contractEndAt": "2028-10-27T03:23:41.498Z",
+      "contractDaysRemaining": 731,
+      "contractYears": 2,
+      "gameContractEndYear": 2026,
+      "contractSource": "SIMULATED_SIGNED_CONTRACT"
+    }
+  },
+  "sourceProtection": {
+    "sourceBusinessUnchanged": true,
+    "sourceHistoricalClockUnchanged": true,
+    "fixtureBusinessAndHistoricalClockUnchanged": true
+  },
+  "deployment": {
+    "backup": "test-deploy-20261027-111627-66c441",
+    "earSha256": "8bbffd7f17a952545b8e7fbbf85e746d49e17b7bc4c6aa10a0b1bcc5161c42f5",
+    "warSha256": "26411c20996d0c5c418b3f08bafb471f8f067268a617f8cfee7f78acbac03498"
+  },
+  "limits": [
+    "year precision is FC snapshot evidence, not current independently verified REAL contracts",
+    "boundary candidates may already be expired or fall after the cutoff; not counted as definite",
+    "No automatic payment, buyout or loan return on clock passage",
+    "Live business execution validated for one isolated BUY; other operations covered by regression tests, not all repeated live"
+  ]
+}

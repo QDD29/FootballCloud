@@ -12,7 +12,8 @@ public final class GameBioDictionary {
  public static final class Profile {
   public final LocalDate birthDate,joinDate;public final String preferredFoot;
   Profile(LocalDate birth,LocalDate join,String foot){birthDate=birth;joinDate=join;preferredFoot=foot;}
-  public Integer ageAt(long clock){LocalDate today=Instant.ofEpochMilli(clock).atZone(ZoneOffset.UTC).toLocalDate();if(birthDate==null||birthDate.isAfter(today))return null;int years=Period.between(birthDate,today).getYears();return years<=120?years:null;}
+  public Integer ageAt(long clock){return ageAt(clock,ZoneOffset.UTC);}
+  public Integer ageAt(long clock,ZoneId zone){LocalDate today=Instant.ofEpochMilli(clock).atZone(zone).toLocalDate();if(birthDate==null||birthDate.isAfter(today))return null;int years=Period.between(birthDate,today).getYears();return years<=120?years:null;}
  }
  public static Profile decode(String product,String dictionary,Map<String,String> raw){
   if(!"FC26".equals(product)||!GameFieldDictionary.VERSION.equals(dictionary))return new Profile(null,null,null);

@@ -144,10 +144,7 @@
     const pending = document.createElement('section'); pending.className = 'panel trade-pending-panel'; pending.dataset.simSection = 'pending'; pending.hidden = true;
     pending.innerHTML = '<div class="panel-heading"><div><h2>待办结算</h2></div><button id="trade-pending-refresh" class="quiet-button" type="button">↻ 更新</button></div><div id="trade-pending-status" class="directory-status" role="status"></div><div id="trade-obligations" class="trade-obligations"></div>';
     tabs.parentNode.insertBefore(pending, $('.transfer-history-panel'));
-    const clock = document.createElement('details'); clock.className = 'trade-advanced';
-    const clockTitle = document.createElement('summary'); clockTitle.textContent = '推进模拟时间'; clock.append(clockTitle);
-    const clockRow = els.clockTime.closest('.clock-row');
-    clock.append(els.scenarioSummary, clockRow, els.clockStatus, els.clockPreview); pending.append(clock);
+    pending.append(els.scenarioSummary);
     oldManagement?.remove(); $('#save-clock-source')?.remove();
     const workbench = document.createElement('section'); workbench.className = 'panel trade-workbench'; workbench.dataset.simSection = 'offers'; workbench.hidden = true;
     workbench.innerHTML = '<div class="panel-heading"><div><h2>交易工作台</h2></div><span id="trade-stage" class="state-tag">选择报价</span></div><div id="trade-workbench-summary" class="trade-workbench-summary"></div><div class="trade-workbench-grid"><div id="trade-workbench-main"></div><aside id="trade-workbench-aside"></aside></div><div id="trade-workbench-status" class="form-status" role="status"></div>';
@@ -337,8 +334,8 @@
     }
   }
   function renderScenarioSummary() {
-    els.scenarioSummary.textContent = state.scenario ? `当前模拟时间：${display(state.scenario.simulationClock)}` : '选择阵容存档后可推进模拟时间。';
-    els.advanceClock.disabled = !state.scenario || state.saveLoading || !state.context || !state.context.lineupId;
+    els.scenarioSummary.textContent = state.scenario ? `电脑系统时间：${display(state.scenario.currentTime || state.scenario.simulationClock)} · ${state.scenario.timeZone || ''}` : '时间由服务器自动读取电脑系统时间。';
+    els.advanceClock.disabled = true;
   }
   function selectedClubId() { return state.selectedSave && state.selectedSave.saveManaged === true ? state.selectedSave.actingClub || '' : ''; }
   function renderClubs() {
@@ -1398,29 +1395,8 @@
       showStatus(els.transferStatus, `${matches.length} 笔模拟成交 · SIMULATION`);
     } catch (error) { if (current()) showStatus(els.transferStatus, app.failureMessage(error), true); }
   }
-  async function advanceClock() {
-    if (!state.scenario || !els.clockTime.value) { showStatus(els.clockStatus, '请选择新的模拟时间。', true); return; }
-    const operation = tradeOperationContext(null); if (!operation) return;
-    const newTime = localTimeToIso(els.clockTime.value);
-    const body = { newTime, expectedVersion: state.scenario.version, idempotencyKey: randomKey() };
-    showStatus(els.clockStatus, '检查模拟时间变更…');
-    try {
-      const previewResponse = await api(`/scenarios/${encodeURIComponent(state.scenario.id)}/clock`);
-      if (!operation.isContextCurrent()) return;
-      const preview = previewResponse.data || {}; const targetMs = new Date(newTime).getTime();
-      const activeOffers = Array.isArray(preview.openOffers) ? preview.openOffers : [];
-      const expires = activeOffers.filter(item => Number(item.expiresAt) <= targetMs);
-      els.clockPreview.textContent = `当前模拟时间 ${display(preview.simulationClock, state.scenario.simulationClock)} → ${new Date(targetMs).toLocaleString()}；预计过期报价 ${expires.length} 笔。租借归还在待办结算中手动处理。`;
-      if (!(await app.confirm(`推进模拟时间并处理 ${expires.length} 笔到期报价？租借归还需手动办理。`))) { showStatus(els.clockStatus, '已取消推进。'); return; }
-      if (!operation.isContextCurrent()) return;
-      showStatus(els.clockStatus, '正在推进模拟时间…');
-      const response = await api(`/scenarios/${encodeURIComponent(operation.scenarioId)}/clock/advance`, { method: 'POST', body: JSON.stringify(body) });
-      if (!operation.isContextCurrent()) return;
-      const data = response.data || {};
-      showStatus(els.clockStatus, `时间已推进。到期报价 ${display(data.expiredOffers, '0')} 条。`);
-      if (operation.isContextCurrent()) await loadLineupSaves(operation.lineupId);
-    } catch (error) { if (operation.isContextCurrent()) showStatus(els.clockStatus, app.failureMessage(error), true); }
-  }
+  async function advanceClock() { showStatus(els.clockStatus, '时间自动读取电脑系统时间，无需手动推进。'); }
+
   async function initializePlayer(player) {
     const clubId = els.initClub.value; const reason = els.initReason.value.trim();
     if (!clubId || !reason) { showStatus(els.marketStatus, '为未定归属球员指定已管理的初始代表队并填写模拟设定依据。', true); return; }

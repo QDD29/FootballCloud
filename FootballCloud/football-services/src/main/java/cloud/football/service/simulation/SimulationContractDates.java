@@ -10,8 +10,10 @@ public final class SimulationContractDates {
  private SimulationContractDates(){}
  public static final class Dates {
   public final Long startAt,endAt,daysRemaining;public final String source,evidenceId;
-  Dates(Long start,Long end,long clock,String source,String evidence){startAt=start;endAt=end;daysRemaining=end==null?null:ChronoUnit.DAYS.between(Instant.ofEpochMilli(clock).atZone(ZoneOffset.UTC).toLocalDate(),Instant.ofEpochMilli(end).atZone(ZoneOffset.UTC).toLocalDate());this.source=source;evidenceId=evidence;}
+  Dates(Long start,Long end,long clock,String source,String evidence){this(start,end,clock,source,evidence,ZoneOffset.UTC);}
+  Dates(Long start,Long end,long clock,String source,String evidence,ZoneId zone){startAt=start;endAt=end;daysRemaining=end==null?null:ChronoUnit.DAYS.between(Instant.ofEpochMilli(clock).atZone(zone).toLocalDate(),Instant.ofEpochMilli(end).atZone(zone).toLocalDate());this.source=source;evidenceId=evidence;}
  }
+ public static Dates resolve(PlayerContract contract,String playingClub,long clock,List<Transfer> transfers,Map<String,List<OfferAsset>> assets,List<LoanAgreement> loans,ZoneId zone){Dates dates=resolve(contract,playingClub,clock,transfers,assets,loans);return new Dates(dates.startAt,dates.endAt,clock,dates.source,dates.evidenceId,zone);}
  public static Dates resolve(PlayerContract contract,String playingClub,long clock,List<Transfer> transfers,Map<String,List<OfferAsset>> assets,List<LoanAgreement> loans){
   if(contract==null||!"ACTIVE".equals(contract.status)||!Objects.equals(contract.clubId,playingClub)||contract.years<1||contract.years>5||contract.signedAt<=0)return unknown(clock);
   Map<Long,Dates> matches=new HashMap<Long,Dates>();

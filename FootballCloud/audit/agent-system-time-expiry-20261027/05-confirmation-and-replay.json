@@ -1,0 +1,39 @@
+{
+  "status": "COMPLETED",
+  "cashDeductionGBP": "650000",
+  "oneNewTransfer": true,
+  "oneNewRosterPlayer": true,
+  "duplicateConfirmationNoSecondPayment": true,
+  "completedAtSystemTime": "2026-10-27T03:23:41.498000+00:00",
+  "systemDateInApproval": "2026-10-27",
+  "targetName": "Remy Rees-Dottin",
+  "unchangedTerms": {
+    "maxCashCommitment": "1000000",
+    "maxAnnualSalary": "500000",
+    "contractYears": 2,
+    "squadRole": "ROTATION",
+    "signingFee": "0",
+    "agentFee": "0"
+  },
+  "waitedBeforeConfirmSeconds": 97.415,
+  "confirmationCreatedAt": "2026-10-27T03:22:04.083000+00:00",
+  "verifiedUserTerms": {
+    "maxCashCommitment": "1000000",
+    "maxAnnualSalary": "500000",
+    "signingFee": "0",
+    "agentFee": "0",
+    "contractYears": 2,
+    "squadRole": "ROTATION",
+    "allowInstallments": false,
+    "allowClauses": false
+  },
+  "newContract": {
+    "name": "Remy Rees-Dottin",
+    "contractStartAt": "2026-10-27T03:23:41.498Z",
+    "contractEndAt": "2028-10-27T03:23:41.498Z",
+    "contractDaysRemaining": 731,
+    "contractYears": 2,
+    "gameContractEndYear": 2026,
+    "contractSource": "SIMULATED_SIGNED_CONTRACT"
+  }
+}

@@ -110,10 +110,10 @@ import java.util.*;
   profile.simulatedValue=value;profile.releaseClauseAmount=clause;
   profile.source="SIMULATED";profile.reason=reason;profile.updatedAt=System.currentTimeMillis();
   if(release){
-   repo.closeHistory(scenario.id,player.id,scenario.simulationClock);
+   repo.closeHistory(scenario.id,player.id,cloud.football.service.support.SystemTime.now(scenario));
    registration.owningClub=null;registration.playingClub=null;
    MembershipHistory history=new MembershipHistory();history.id="membership-"+UUID.randomUUID();
-   history.scenarioId=scenario.id;history.playerId=player.id;history.validFrom=scenario.simulationClock;
+   history.scenarioId=scenario.id;history.playerId=player.id;history.validFrom=cloud.football.service.support.SystemTime.now(scenario);
    history.reason="FREE_AGENT";history.initializationEvidence="SIMULATED: "+reason;repo.save(history);
    if(contract!=null){contract.status="RELEASED";contract.salaryCommitment=TradeMath.ZERO;}
    Set<String> formerClubs=new LinkedHashSet<String>(Arrays.asList(oldOwner,oldPlaying));formerClubs.remove(null);
@@ -125,7 +125,7 @@ import java.util.*;
   TransferEvent event=new TransferEvent();event.id="event-"+UUID.randomUUID();event.scenarioId=scenario.id;
   event.playerId=player.id;event.actorId=actor.id;event.requestId=request.requestId;
   event.operation=release?"PROFILE_RELEASE":"PROFILE_UPDATED";event.beforeState=before;event.afterState=status;
-  event.reason=reason;event.dataOrigin="SIMULATED";event.simulationTime=scenario.simulationClock;
+  event.reason=reason;event.dataOrigin="SIMULATED";event.simulationTime=cloud.football.service.support.SystemTime.now(scenario);
   event.recordedAt=profile.updatedAt;
   event.eventPayload=Json.stringify(Json.map("source","SIMULATED","oldOwningClub",oldOwner,
     "oldPlayingClub",oldPlaying,"releaseToFreeAgency",release,"profile",snapshot(profile)));

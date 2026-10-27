@@ -96,7 +96,7 @@ final class AgentFollowupFacts {
  }
  static void append(StringBuilder text,JsonNode fresh){
   JsonNode filters=fresh.path("followups").path("filters");if(filters.isObject()){String player="全部球员";if(filters.has("playerId")){player=filters.path("playerId").asText();for(JsonNode p:fresh.path("followups").path("players"))if(player.equals(p.path("id").asText())){player=p.path("name").asText();break;}}text.append("本次筛选：类型 ").append(filters.path("targetKind").asText()).append("；状态 ").append(filters.path("status").asText()).append("；到期 ").append(filters.path("dueStatus").asText("ALL")).append("；球员 ").append(player).append("。清单数量按筛选统计，未付合计仍为当前球队全部义务。\n");}
-  text.append("到期判断仅依据当前存档模拟时间 ").append(AgentTradeFacts.value(fresh.get("simulationClock"))).append("；到期不会自动归还、买断或付款，未约定日期不会按已到期处理。\n");
+  text.append("到期判断依据电脑系统时间 ").append(AgentTradeFacts.value(fresh.get("simulationClock"))).append("；到期不会自动归还、买断或付款，未约定日期不会按已到期处理。\n");
   JsonNode report=fresh.path("followups");text.append("后续事项：本页 ").append(report.path("items").size()).append(" 项，共 ").append(report.path("total").asInt()).append(" 项；第 ").append(report.path("page").asInt()).append(" 页。状态按本次读取，不按现实时间推断触发、到期或付款。\n");
   text.append("当前我方未付义务合计 ").append(AgentTradeFacts.amount(report.get("pendingAmountGBP"))).append("（").append(report.path("pendingObligations").asInt()).append(" 笔唯一义务）。关联租借、条款和义务可能指向同一付款，不能重复相加。\n");
   for(JsonNode row:report.path("items")){

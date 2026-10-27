@@ -33,7 +33,7 @@ import javax.ejb.Stateless;import javax.persistence.*;import java.util.*;
  public List<LoanAgreement> loanHistory(String s){return em.createQuery("select l from LoanAgreement l where l.scenarioId=:s order by l.startsAt,l.id",LoanAgreement.class).setParameter("s",s).getResultList();}
  public List<ShortlistEntry> shortlists(String s,String c){return em.createQuery("select l from ShortlistEntry l where l.scenarioId=:s and l.actingClub=:c",ShortlistEntry.class).setParameter("s",s).setParameter("c",c).getResultList();}
  public List<MembershipHistory> history(String s,String p){return em.createQuery("select h from MembershipHistory h where h.scenarioId=:s and h.playerId=:p order by h.validFrom",MembershipHistory.class).setParameter("s",s).setParameter("p",p).getResultList();}
- public void closeHistory(String s,String p,long at){for(MembershipHistory h:history(s,p))if(h.validTo==null)h.validTo=at;}
+ public void closeHistory(String s,String p,long at){for(MembershipHistory h:history(s,p))if(h.validTo==null){h.validTo=Math.max(at,h.validFrom);if(at<h.validFrom){String note="SYSTEM_CLOCK_CLOSURE:"+java.time.Instant.ofEpochMilli(at);String prior=h.initializationEvidence;String combined=prior==null||prior.isEmpty()?note:prior+" | "+note;if(combined.length()<=1000)h.initializationEvidence=combined;}}}
  public void delete(TransferOffer o){OfferTerms terms=em.find(OfferTerms.class,o.id);if(terms!=null)em.remove(terms);em.remove(o);}public void delete(ShortlistEntry s){em.remove(s);}public void flush(){em.flush();}
  public void save(Scenario value){em.persist(value);}
  public void save(SimulationClub value){em.persist(value);}

@@ -138,11 +138,11 @@ import java.util.*;
    String playerId=Requests.text(asset,"playerId");Registration registration=repo.registration(playerId);
    if(registration==null||!offer.toClub.equals(registration.owningClub)||registration.activeLoanId!=null)
     throw conflict("交换球员归属在结算前发生变化");
-   repo.closeHistory(s.id,playerId,s.simulationClock);
+   repo.closeHistory(s.id,playerId,cloud.football.service.support.SystemTime.now(s));
    registration.owningClub=offer.fromClub;registration.playingClub=offer.fromClub;
    MembershipHistory history=new MembershipHistory();history.id=id("membership-");history.scenarioId=s.id;
    history.playerId=playerId;history.owningClub=offer.fromClub;history.playingClub=offer.fromClub;
-   history.validFrom=s.simulationClock;history.reason="EXCHANGE";history.transferRef=transfer.id;repo.save(history);
+   history.validFrom=cloud.football.service.support.SystemTime.now(s);history.reason="EXCHANGE";history.transferRef=transfer.id;repo.save(history);
    OfferAsset snapshot=new OfferAsset();snapshot.id=id("asset-");snapshot.scenarioId=s.id;
    snapshot.offerId=offer.id;snapshot.transferId=transfer.id;snapshot.playerId=playerId;
    snapshot.fromClub=offer.toClub;snapshot.toClub=offer.fromClub;
@@ -274,7 +274,7 @@ import java.util.*;
   TransferEvent event=new TransferEvent();event.id=id("event-");event.scenarioId=s.id;
   event.playerId=playerId;event.actorId=actor.id;event.actingClub=club;
   event.requestId=request.requestId;event.operation="SIMULATED_PERFORMANCE";event.dataOrigin="SIMULATED";
-  event.randomSeed=seed;event.simulationTime=s.simulationClock;event.recordedAt=now;
+  event.randomSeed=seed;event.simulationTime=cloud.football.service.support.SystemTime.now(s);event.recordedAt=now;
   event.eventPayload=Json.stringify(Json.map("appearances",appearances,"goals",goals,"assists",assists,"honours",honours,
     "source","SIMULATED","ruleVersion","PERFORMANCE_V1"));repo.save(event);
   Map<String,Integer> cumulative=performance(s,playerId,0L);
@@ -312,7 +312,7 @@ import java.util.*;
   event.playerId=offer.playerId;event.actorId=actor.id;event.actingClub=acting;event.requestId=request.requestId;
   event.operation="SIMULATED_MARKET_EVENT";event.dataOrigin="SIMULATED";event.randomSeed=seed;
   event.eventPayload=Json.stringify(simulation);event.reason=simulation.explanation;
-  event.simulationTime=scenario.simulationClock;event.recordedAt=System.currentTimeMillis();repo.save(event);repo.flush();
+  event.simulationTime=cloud.football.service.support.SystemTime.now(scenario);event.recordedAt=System.currentTimeMillis();repo.save(event);repo.flush();
   ApiResponse result=Json.ok(request,Json.map("event",event,"simulation",simulation,"offerId",offerId,
     "negotiationImpact","NEXT_CLUB_PROPOSAL","ownershipChanged",false,"moneyMoved",false));
   saveReceipt(request,scenario,actor,body,command,result);return result;
@@ -393,17 +393,17 @@ import java.util.*;
    payer.reservedObligations=payer.reservedObligations.add(loan.buyoutAmount);
   }
   pay(s,payer,receiver,obligation,actor,request,"LOAN_BUYOUT");
-  repo.closeHistory(s.id,loan.playerId,s.simulationClock);
+  repo.closeHistory(s.id,loan.playerId,cloud.football.service.support.SystemTime.now(s));
   registration.owningClub=club;registration.playingClub=club;registration.activeLoanId=null;
   MembershipHistory history=new MembershipHistory();history.id=id("membership-");history.scenarioId=s.id;
   history.playerId=loan.playerId;history.owningClub=club;history.playingClub=club;
-  history.validFrom=s.simulationClock;history.reason="LOAN_BUYOUT";history.transferRef=loan.transferId;repo.save(history);
-  loan.status="BOUGHT_OUT";loan.returnedAt=s.simulationClock;
+  history.validFrom=cloud.football.service.support.SystemTime.now(s);history.reason="LOAN_BUYOUT";history.transferRef=loan.transferId;repo.save(history);
+  loan.status="BOUGHT_OUT";loan.returnedAt=cloud.football.service.support.SystemTime.now(s);
   contract.salaryCommitment=contract.annualSalary;
   Transfer purchase=new Transfer();purchase.id=id("transfer-");purchase.offerId="buyout-"+loan.id;
   purchase.scenarioId=s.id;purchase.playerId=loan.playerId;purchase.fromClub=loan.ownerClub;purchase.toClub=loan.borrowerClub;
   purchase.fromLeague=access.club(s,loan.ownerClub).leagueId;purchase.toLeague=access.club(s,loan.borrowerClub).leagueId;
-  purchase.type="PERMANENT";purchase.fee=loan.buyoutAmount;purchase.completedAt=s.simulationClock;purchase.recordedAt=System.currentTimeMillis();
+  purchase.type="PERMANENT";purchase.fee=loan.buyoutAmount;purchase.completedAt=cloud.football.service.support.SystemTime.now(s);purchase.recordedAt=System.currentTimeMillis();
   repo.save(purchase);triggerSellOn(s,purchase,purchase.recordedAt,actor);
   clause.status="SETTLED";clause.settledAt=System.currentTimeMillis();
   audit(s,loan.transferId,loan.playerId,actor,request,"LOAN_BUYOUT","COMPLETED",loan.id,null);
@@ -546,7 +546,7 @@ import java.util.*;
   event.transferId=transferId;event.playerId=playerId;event.actorId=actor.id;
   event.operation=operation;event.afterState=after;event.reason=reason;
   event.dataOrigin="SIMULATED";event.eventPayload=Json.stringify(Json.map("reference",reference,"source","SIMULATED"));
-  event.requestId=request.requestId;event.simulationTime=s.simulationClock;
+  event.requestId=request.requestId;event.simulationTime=cloud.football.service.support.SystemTime.now(s);
   event.recordedAt=System.currentTimeMillis();repo.save(event);
  }
  private String receiptId(String actor,String scenario,String command,String key){
