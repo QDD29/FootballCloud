@@ -24,6 +24,8 @@ import java.util.*;
  @EJB private SimulationRepository simulation;
  @EJB private PersonalRepository personal;
  @EJB private cloud.football.persistence.personal.LineupSaveRepository lineupSaves;
+ @EJB private TrainingRepository training;
+ @EJB private cloud.football.service.game.GameServiceBean game;
 
  private String key(Scenario s, Actor actor, String clubId) {
   return Passwords.digest(s.id+"|"+clubId+"|"+actor.id);
@@ -59,12 +61,16 @@ import java.util.*;
   if("roster".equals(parts[3])) {
    Requests.method(request,"GET");
    List<Object> rows=new ArrayList<Object>();
-   for(SimulationPlayer player:simulation.players(scenario.id)) {
+   List<SimulationPlayer> players=simulation.players(scenario.id);
+   Map<String,Map<String,java.math.BigDecimal>> bases=scenario.gameSnapshotId==null?Collections.emptyMap():game.marketAttributes(scenario.gameSnapshotId,scenario.identityMappingVersion);
+   Map<String,Map<String,java.math.BigDecimal>> simulated=cloud.football.service.training.TrainingAttributeOverlay.apply(bases,training.bonuses(scenario.id),players);
+   for(SimulationPlayer player:players) {
     Registration reg=simulation.registration(player.id);
     if(reg!=null&&clubId.equals(reg.playingClub))
      rows.add(Json.map("id",player.id,"name",player.displayName,"owningClub",reg.owningClub,
        "playingClub",reg.playingClub,"originType",player.originType,"source","SIMULATION",
-       "contractStatus",simulation.contract(player.id)==null?"UNKNOWN":simulation.contract(player.id).status));
+       "contractStatus",simulation.contract(player.id)==null?"UNKNOWN":simulation.contract(player.id).status,
+       "simulatedAttributes",simulated.get(player.id)));
    }
    int page=Requests.page(request),size=Requests.size(request),start=Math.min((page-1)*size,rows.size());
    return Json.ok(request,rows.subList(start,Math.min(start+size,rows.size())),

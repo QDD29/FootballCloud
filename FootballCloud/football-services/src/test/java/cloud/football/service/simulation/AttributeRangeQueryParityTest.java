@@ -65,7 +65,8 @@ public class AttributeRangeQueryParityTest {
  @Test public void legacyCeilingAndJsonBoundsContractsRemainExplicitlyDifferent(){
   ApiRequest hundred=query("attributeCode","stamina","maxValue","100");
   assertTrue(GameQueryProbe.matches(hundred,attributes(80,99)));
-  rejected(hundred,false,"INVALID_INPUT");
+  assertTrue(market(hundred,attributes(80,99)));
+  rejected(query("attributeCode","overallrating","maxValue","100"),false,"INVALID_INPUT");
   ApiRequest single=query("ranges","[{\"code\":\"stamina\",\"min\":80}]");
   assertTrue(market(single,attributes(80,80)));
   rejected(single,true,"INVALID_INPUT");

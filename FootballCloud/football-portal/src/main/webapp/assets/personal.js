@@ -154,6 +154,10 @@
         const actions = document.createElement('div'); actions.className = 'personal-actions';
         const action = (label, fn, className = 'small-action') => { const button = document.createElement('button'); button.type = 'button'; button.className = className; button.textContent = label; button.disabled = state.busyItems.has(item.id); button.addEventListener('click', () => fn(button)); actions.append(button); return button; };
         action('编辑', () => openLineup(item));
+        if (saveManaged(item) && item.contextType === 'SIMULATION') action('球员训练', () => {
+          app.navigate('personal', 'workspace');
+          window.dispatchEvent(new CustomEvent('fc:open-training', { detail: { saveId: item.id, name: item.name } }));
+        });
         if (item.contextType === 'SIMULATION' && item.contextId && item.actingClub) {
           action('进入模拟市场', button => runItemCommand(item, button, async current => {
             const selected = saveManaged(item) ? item : await activateSave(item, current);

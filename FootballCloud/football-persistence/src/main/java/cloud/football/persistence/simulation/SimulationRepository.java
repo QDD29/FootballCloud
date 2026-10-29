@@ -4,7 +4,7 @@ import javax.ejb.Stateless;import javax.persistence.*;import java.util.*;
  @PersistenceContext(unitName="FootballPU") private EntityManager em;
  public Scenario scenario(String id,boolean lock){return lock?em.find(Scenario.class,id,LockModeType.PESSIMISTIC_WRITE):em.find(Scenario.class,id);}
  public SimulationClub club(String id){return em.find(SimulationClub.class,id);}public SimulationPlayer player(String id){return em.find(SimulationPlayer.class,id);}
- public Registration registration(String id){return em.find(Registration.class,id);}public TransferOffer offer(String id){return em.find(TransferOffer.class,id);}
+ public Registration registration(String id){return em.find(Registration.class,id);} public Registration lockedRegistration(String id){return em.find(Registration.class,id,LockModeType.PESSIMISTIC_WRITE);}public TransferOffer offer(String id){return em.find(TransferOffer.class,id);}
  public TransferOffer lockedOffer(String id){TransferOffer offer=em.find(TransferOffer.class,id);if(offer!=null)em.refresh(offer,LockModeType.PESSIMISTIC_WRITE);return offer;}
  public ClubManager manager(String club,String user){return em.find(ClubManager.class,club+"|"+user);}public ShortlistEntry shortlist(String id){return em.find(ShortlistEntry.class,id);}
  public CommandReceipt receipt(String id){return em.find(CommandReceipt.class,id);}
@@ -35,6 +35,8 @@ import javax.ejb.Stateless;import javax.persistence.*;import java.util.*;
  public List<MembershipHistory> history(String s,String p){return em.createQuery("select h from MembershipHistory h where h.scenarioId=:s and h.playerId=:p order by h.validFrom",MembershipHistory.class).setParameter("s",s).setParameter("p",p).getResultList();}
  public void closeHistory(String s,String p,long at){for(MembershipHistory h:history(s,p))if(h.validTo==null){h.validTo=Math.max(at,h.validFrom);if(at<h.validFrom){String note="SYSTEM_CLOCK_CLOSURE:"+java.time.Instant.ofEpochMilli(at);String prior=h.initializationEvidence;String combined=prior==null||prior.isEmpty()?note:prior+" | "+note;if(combined.length()<=1000)h.initializationEvidence=combined;}}}
  public void delete(TransferOffer o){OfferTerms terms=em.find(OfferTerms.class,o.id);if(terms!=null)em.remove(terms);em.remove(o);}public void delete(ShortlistEntry s){em.remove(s);}public void flush(){em.flush();}
+ public void save(TrainingSession value){em.persist(value);}
+ public void save(TrainingBonus value){em.persist(value);}
  public void save(Scenario value){em.persist(value);}
  public void save(SimulationClub value){em.persist(value);}
  public void save(SimulationPlayer value){em.persist(value);}

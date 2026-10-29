@@ -74,6 +74,7 @@ public class TradeProfileServiceTest {
   assertEquals("RELEASED",f.repo.contract.status);assertEquals(TradeMath.ZERO,f.repo.contract.salaryCommitment);
   assertEquals(Collections.singletonList("club|owner"),f.roster.departures);
   assertEquals("PROFILE_RELEASE",f.repo.events.get(0).operation);assertEquals("SIMULATED",f.repo.events.get(0).dataOrigin);
+  assertEquals(Collections.singletonList("player|club|null"),f.interrupted);
   assertEquals("setting",f.repo.events.get(0).reason);
   f.service.handle(f.put(f.body("\"expectedVersion\":0,\"contractStatus\":\"FREE_AGENT\"")),f.actor);
   assertEquals("Editing an existing free profile must not duplicate membership history",1,f.repo.history.size());
@@ -106,7 +107,9 @@ public class TradeProfileServiceTest {
  private static class Fixture {
   final Actor actor=new Actor("owner","owner","USER",false);final MemoryRepository repo=new MemoryRepository();
   final Access access=new Access(repo);final Roster roster=new Roster();final TradeProfileServiceBean service=new TradeProfileServiceBean();
-  Fixture()throws Exception{inject(service,"repo",repo);inject(service,"access",access);inject(service,"roster",roster);}
+  final List<String> interrupted=new ArrayList<String>();
+  final TrainingRepository training=new TrainingRepository(){@Override public void interruptForDeparture(String scenario,String player,String oldClub,String newClub,long now){interrupted.add(player+"|"+oldClub+"|"+newClub);}};
+  Fixture()throws Exception{inject(service,"repo",repo);inject(service,"access",access);inject(service,"roster",roster);inject(service,"training",training);}
   ApiRequest get(){ApiRequest r=new ApiRequest();r.method="GET";r.path="/scenarios/scene/profiles/player";r.requestId="request";return r;}
   ApiRequest put(String body){ApiRequest r=get();r.method="PUT";r.body=body;return r;}
   String body(String extra){return "{\"confirmSimulationOnly\":true,\"reason\":\"setting\","+extra+"}";}

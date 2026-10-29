@@ -75,10 +75,7 @@ public class GameServiceBean implements DomainEndpoint {
    if(attributes==null){attributes=new HashMap<String,BigDecimal>();out.put(value.gamePlayerId,attributes);}
    attributes.put(code,value.numericValue);
   }
-  for(PlayerIdentityMatch match:repo.confirmedForVersion(mappingVersion)){
-   Map<String,BigDecimal> attributes=out.get(match.gamePlayerId);
-   if(attributes!=null)out.put(match.realPlayerId,new HashMap<String,BigDecimal>(attributes));
-  }
+  for(Map.Entry<String,String> match:confirmedRealPlayerLinks(mappingVersion).entrySet()){ Map<String,BigDecimal> attributes=out.get(match.getKey()); if(attributes!=null)out.put(match.getValue(),new HashMap<String,BigDecimal>(attributes)); }
   return out;
  }
  public Map<String,GamePositionDictionary.Profile> marketPositions(String snapshotId){

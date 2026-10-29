@@ -20,7 +20,7 @@ public class TrainingRecommendationTest {
         games.add(game("bad3", "2026-10-10T12:00:00Z", true, true, 0, 3, 3, 3, 3));
         games.add(game("bad4", "invalid", true, true, 90, 3, 3, 3, 3));
         List<Recommendation> result = recommend(positions("ST"), games);
-        assertEquals(1, result.size());
+        assertEquals(2, result.size());
         assertEquals(TrainingRules.Direction.SHOOTING, result.get(0).direction);
         assertEquals(5, result.get(0).knownCount);
         assertEquals(0, result.get(0).total);
@@ -35,6 +35,12 @@ public class TrainingRecommendationTest {
         assertEquals(TrainingRules.Direction.GOALKEEPING, result.get(3).direction);
         assertEquals(3, result.get(3).total);
     }
+    @Test public void attackingPlayersCanReceivePassingRecommendation() {
+        List<MatchSample> games=Arrays.asList(zero("1","2026-10-01T12:00:00Z"),zero("2","2026-10-02T12:00:00Z"),zero("3","2026-10-03T12:00:00Z"));
+        List<Recommendation> result=recommend(positions("ST"),games);
+        assertEquals(TrainingRules.Direction.SHOOTING,result.get(0).direction);
+        assertEquals(TrainingRules.Direction.PASSING,result.get(1).direction);
+    }
     @Test public void nullMetricsDoNotCountAsZero() {
         List<MatchSample> games = Arrays.asList(
             game("1","2026-10-01T12:00:00Z",true,true,90,0,0,0,0),
@@ -44,7 +50,7 @@ public class TrainingRecommendationTest {
     }
     @Test public void knownPositiveGoalsPreventShootingRecommendation() {
         List<MatchSample> games = Arrays.asList(zero("1","2026-10-01T12:00:00Z"),zero("2","2026-10-02T12:00:00Z"),game("3","2026-10-03T12:00:00Z",true,true,90,1,0,0,0));
-        assertTrue(recommend(positions("ST"), games).isEmpty());
+        for (Recommendation item : recommend(positions("ST"), games)) assertNotEquals(TrainingRules.Direction.SHOOTING, item.direction);
     }
     @Test public void tiedKickoffsUseMatchIdToSelectFive() {
         List<MatchSample> games = new ArrayList<MatchSample>();
@@ -53,6 +59,14 @@ public class TrainingRecommendationTest {
         assertEquals(1, result.size());
         assertEquals(5, result.get(0).knownCount);
     }
+    @Test public void recentEvidenceContainsExactlyTheSameFiveReliableAppearances() {
+        List<MatchSample> games = new ArrayList<MatchSample>();
+        for (int i=1; i<=6; i++) games.add(zero("m"+i, "2026-10-0"+i+"T12:00:00Z"));
+        games.add(game("invalid", "2026-10-07T12:00:00Z", true, false, 90, 0, 0, 0, 0));
+        List<MatchSample> recent = recentMatches(games);
+        assertEquals(5, recent.size());
+        assertEquals("m6", recent.get(0).id);
+        assertEquals("m2", recent.get(4).id);
+    }
 
 }
-

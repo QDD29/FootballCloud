@@ -1,5 +1,24 @@
 # 开发、构建与验证
 
+## 球员训练模块本机验收（2026-10-29）
+
+训练模块在 E 盘使用独立 `football_training_test_YYYYMMDDHHMMSS` 数据库、独立 `fc_train_...` 账号、WildFly `18090/19991` 与门户 `18098`。私有参数记录在忽略的 `.local/training-test-runtime.json`；测试库只包含从开发库只读复制的公开来源表及在测试库新建的账号/存档。现有开发库为 `football_cloud_jr_integ`、门户 `18088`。切勿把含测试账号、备份或本机路径的 `.local`、`.runtime` 加入 Git。
+
+```powershell
+# 从整合副本根目录执行；先完成测试数据库准备和 V016 迁移，再构建、复制公开来源并暂存测试容器。
+& '..\FootballCloud-environment\build.ps1' -ProjectRoot '.\FootballCloud' -Goal verify -Offline
+python FootballCloud\tools\seed_training_sources.py
+python FootballCloud\tools\prepare_training_runtime.py
+& 'FootballCloud\tools\test_training_runtime.ps1' -Action start
+python FootballCloud\tools\verify_training.py
+node FootballCloud\tools\test_training_ui.cjs
+& 'FootballCloud\tools\test_training_runtime.ps1' -Action stop
+& 'FootballCloud\tools\test_training_runtime.ps1' -Action start
+python FootballCloud\tools\verify_training_restart.py
+```
+
+准备器一次性运行，不覆盖已有测试库或容器。`verify_training.py` 在发请求或写库前核对 localhost、端口和测试 schema；只在隔离库中调整训练截止时刻以覆盖完成路径，生产接口没有改时功能。开发库应用 V016 前须用 `backup_training_dev.py` 在 E 盘生成完整备份并验证清单，再提供隔离验收报告调用 `migrate_training.py --target development`；仅新增表，不重建旧库。构建和测试临时目录须指向 `FootballCloud-environment/temp`，不要把默认缓存写入 C 盘。
+
 维护规则见 [AGENTS](../AGENTS.md)，模块定位见 [架构](ARCHITECTURE.md)。构建命令从 `FootballCloud/` 执行，Java版本和路径取本机私有配置。
 
 ## 构建

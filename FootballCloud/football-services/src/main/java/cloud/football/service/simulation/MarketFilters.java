@@ -2,6 +2,7 @@ package cloud.football.service.simulation;
 
 import cloud.football.contracts.ApiRequest;
 import cloud.football.domain.DomainException;
+import cloud.football.domain.training.TrainingRules;
 import cloud.football.ingestion.game.GameFieldDictionary;
 import cloud.football.persistence.catalog.PlayerSearchAliases;
 import cloud.football.service.support.ApprovedAttributeRange;
@@ -35,8 +36,12 @@ final class MarketFilters {
  private final Set<String> positions,availabilities;
  private final Set<String> contractStatuses;
  private final Range ageRange,valueRange,salaryRange,contractDaysRange,gameYearRange,releaseRange;
- // Market attributes use source-valid 0..99; the older game endpoint retains 0..100.
+ // Trainable simulated attributes may reach 100; other attributes remain source-valid 0..99.
  private static final int ATTRIBUTE_CEILING=99;
+ private static int ceiling(String code){
+  for(TrainingRules.Direction direction:TrainingRules.Direction.values())if(TrainingRules.codes(direction).contains(code))return 100;
+  return ATTRIBUTE_CEILING;
+ }
  private final Map<String,ApprovedAttributeRange> ranges=new LinkedHashMap<String,ApprovedAttributeRange>();
 
  MarketFilters(ApiRequest request){
@@ -61,7 +66,7 @@ final class MarketFilters {
   if(code==null&&(min!=null||max!=null))throw invalid("属性范围需指定attributeCode");
   if(code!=null){ApprovedAttributeRange.requireApproved(code);range(code,min,max);if(min==null&&max==null)ranges.put(code,ApprovedAttributeRange.of(code,null,null,ATTRIBUTE_CEILING,false));}
   String encoded=trim(request.parameter("ranges"));
-  if(encoded!=null)for(ApprovedAttributeRange range:ApprovedAttributeRange.parse(encoded,ATTRIBUTE_CEILING,false))addRange(range);
+  if(encoded!=null)for(ApprovedAttributeRange range:ApprovedAttributeRange.parse(encoded,100,false))addRange(ApprovedAttributeRange.of(range.code,range.min,range.max,ceiling(range.code),false));
   String sort=alias(request,"sortBy","sort");sortBy=sort==null?"name":("ovr".equals(sort)?"overallrating":sort);
   if(!Arrays.asList("name","club","age","simulatedValue","salary","contractDaysRemaining","gameContractEndYear","releaseClauseAmount","birthDate","gameJoinDate","preferredFoot").contains(sortBy))ApprovedAttributeRange.requireApproved(sortBy);
   String direction=alias(request,"sortDirection","order");sortDirection=direction==null?"asc":direction;
@@ -94,7 +99,7 @@ final class MarketFilters {
   if(out.size()>25)throw invalid(name+"选项过多");return out;
  }
  private void range(String code,String lower,String upper){
-  addRange(ApprovedAttributeRange.of(code,ApprovedAttributeRange.decimal(lower),ApprovedAttributeRange.decimal(upper),ATTRIBUTE_CEILING,false));
+  addRange(ApprovedAttributeRange.of(code,ApprovedAttributeRange.decimal(lower),ApprovedAttributeRange.decimal(upper),ceiling(code),false));
  }
  private void addRange(ApprovedAttributeRange range){
   if(!range.hasBounds())return;

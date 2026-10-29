@@ -1,5 +1,21 @@
 # API v1 详细契约
 
+## 2026-10-29 球员训练（SIMULATION）
+
+所有路径以 `/football-portal/api/v1` 为前缀，`{saveId}` 必须是当前登录用户拥有且未归档的托管模拟存档。训练归属于该存档的场景、球队和球员；写请求沿用会话 CSRF。服务端使用电脑系统时间，短、中、长分别为 24、72、168 小时。
+
+| 方法与路径 | 参数与结果 |
+|---|---|
+| `GET /me/lineup-saves/{saveId}/training/players` | 当前效力于本队的模拟球员，附活动训练摘要 |
+| `GET /me/lineup-saves/{saveId}/training/preview` | 查询参数 `playerId,direction,tier`；返回三个属性的基准、当前值、预计增益、预计值、`finishesAt` 和 `previewHash`，无业务写入 |
+| `GET /me/lineup-saves/{saveId}/training/players/{playerId}/recommendations` | 固定发布中最近 5 场可靠出场的推荐依据；身份或指标不足返回原因，仍可手动训练 |
+| `GET /me/lineup-saves/{saveId}/training/players/{playerId}/abilities` | 当前存档内模拟能力投影及独立增益，未知原始值仍为 `null` |
+| `GET /me/lineup-saves/{saveId}/training?playerId=...` | 该球员在此场景的训练历史和状态 |
+| `POST /me/lineup-saves/{saveId}/training` | `playerId,direction,tier,previewHash,idempotencyKey`；按服务端当前时间开始，每名球员同时最多一项 |
+| `POST /me/lineup-saves/{saveId}/training/{trainingId}/complete` | `expectedVersion,idempotencyKey`；到期后手动完成，恰好应用一次模拟增益 |
+
+方向为 `SHOOTING`、`PASSING`、`FITNESS`、`DEFENDING`、`GOALKEEPING`；时长为 `SHORT`、`MEDIUM`、`LONG`，每项申请 +1、+2、+3，已知值最多 100。未知基准不补 0，只累计独立模拟增益，不能用于数字筛选。GAME 到 REAL 的推荐只接受固定映射版本中唯一、双向无歧义的 `CONFIRMED` 关系。预览版本变化须重新预览；未到期返回 `TRAINING_NOT_READY`，重复或冲突使用版本和幂等键校验。球员实际离队时活动训练在同一交易事务中变为 `INTERRUPTED`；另存为复制训练与增益，但使用新 ID，之后各档独立推进。REAL、GAME 原发布和公开能力查询不被训练修改。
+
 ## 2026-10-24 阵容存档接口补充
 
 新增接口经原Tomcat → 远程EJB → JPA/JNDI链处理，只操作SIMULATION。个人权限域由后台关联，用户不再提交或选择工作空间。每个托管存档关联唯一scenario和本人club；旧场景接口继续服务既有数据，但不能绕过存档的预算、所有权和归档限制。

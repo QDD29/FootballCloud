@@ -25,6 +25,7 @@ import java.util.*;
  @EJB private SimulationAccess access;
  @EJB private TradeRosterServiceBean roster;
  @EJB private GameServiceBean game;
+ @EJB private TrainingRepository training;
 
  private static DomainException invalid(String message){return new DomainException("INVALID_INPUT",message);}
  private static DomainException conflict(String message){return new DomainException("TRANSFER_STATE_CONFLICT",message);}
@@ -138,6 +139,7 @@ import java.util.*;
    String playerId=Requests.text(asset,"playerId");Registration registration=repo.registration(playerId);
    if(registration==null||!offer.toClub.equals(registration.owningClub)||registration.activeLoanId!=null)
     throw conflict("交换球员归属在结算前发生变化");
+   training.interruptForDeparture(s.id,playerId,registration.playingClub,offer.fromClub,cloud.football.service.support.SystemTime.now());
    repo.closeHistory(s.id,playerId,cloud.football.service.support.SystemTime.now(s));
    registration.owningClub=offer.fromClub;registration.playingClub=offer.fromClub;
    MembershipHistory history=new MembershipHistory();history.id=id("membership-");history.scenarioId=s.id;
@@ -393,6 +395,7 @@ import java.util.*;
    payer.reservedObligations=payer.reservedObligations.add(loan.buyoutAmount);
   }
   pay(s,payer,receiver,obligation,actor,request,"LOAN_BUYOUT");
+  training.interruptForDeparture(s.id,loan.playerId,registration.playingClub,club,cloud.football.service.support.SystemTime.now());
   repo.closeHistory(s.id,loan.playerId,cloud.football.service.support.SystemTime.now(s));
   registration.owningClub=club;registration.playingClub=club;registration.activeLoanId=null;
   MembershipHistory history=new MembershipHistory();history.id=id("membership-");history.scenarioId=s.id;

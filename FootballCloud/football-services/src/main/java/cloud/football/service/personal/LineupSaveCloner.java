@@ -19,7 +19,7 @@ public final class LineupSaveCloner {
   TransferOffer.class,Transfer.class,LoanAgreement.class,TransferEvent.class,ShortlistEntry.class,
   CommandReceipt.class,FinanceAccount.class,FinanceEntry.class,TradeObligation.class,
   OfferTerms.class,SimulationPlayerProfile.class,OfferAsset.class,OfferRevision.class,
-  PlayerContract.class,TradeClause.class,BuyNegotiation.class));
+  PlayerContract.class,TradeClause.class,BuyNegotiation.class,TrainingSession.class,TrainingBonus.class));
  // Scenario is copied by the service. Permissions and selected context are recreated for the owner only.
  public static final List<Class<?>> SPECIAL_TYPES=Collections.unmodifiableList(Arrays.<Class<?>>asList(
   Scenario.class,ClubManager.class,TradeContext.class));
@@ -40,6 +40,7 @@ public final class LineupSaveCloner {
   for(Object e:entities)if(e instanceof LoanAgreement){String old=entityId(e);ids.put("buyout-"+old,"buyout-"+reference(old,ids));}
   for(Object e:entities)if(e instanceof CommandReceipt)ids.put(entityId(e),Passwords.digest("COPY|"+newScenario+"|"+entityId(e)));
   for(Object e:entities)if(e instanceof ShortlistEntry) {ShortlistEntry shortlist=(ShortlistEntry)e;ids.put(shortlist.id,reference(shortlist.actingClub,ids)+"|"+reference(shortlist.playerId,ids));}
+  for(Object e:entities)if(e instanceof TrainingBonus) {TrainingBonus bonus=(TrainingBonus)e;if(bonus.playerId!=null&&bonus.attributeCode!=null)ids.put(bonus.id,TrainingBonus.key(newScenario,reference(bonus.playerId,ids),bonus.attributeCode));}
   return ids;
  }
  public static String reference(String value,Map<String,String> ids) {return value==null?null:ids.containsKey(value)?ids.get(value):value;}
@@ -78,6 +79,7 @@ public final class LineupSaveCloner {
     }
     field.set(target,value);
    }
+   if(target instanceof TrainingSession){TrainingSession session=(TrainingSession)target;if(session.activeKey!=null)session.activeKey=session.scenarioId+"|"+session.playerId;}
    if(target instanceof CommandReceipt) {
     CommandReceipt receipt=(CommandReceipt)target;
     // Retain history without making a copied receipt an executable command in the new branch.

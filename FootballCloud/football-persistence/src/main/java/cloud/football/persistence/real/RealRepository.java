@@ -65,6 +65,7 @@ public class RealRepository {
         return em.createQuery("select s from RealPlayerMatch s where s.publicationId=:p and s.matchId=:m",RealPlayerMatch.class)
             .setParameter("p",publicationId).setParameter("m",matchId).getResultList();
     }
+    public List<RealMatch> playerMatchFacts(String publicationId,String playerId) { return em.createQuery("select m from RealMatch m, RealPlayerMatch p where m.publicationId=:pub and p.publicationId=:pub and p.playerId=:player and p.matchId=m.publicId order by m.kickoffUtc desc,m.publicId",RealMatch.class).setParameter("pub",publicationId).setParameter("player",playerId).setMaxResults(12).getResultList(); }
     public List<RealPlayerMatch> playerMatches(String publicationId,String playerId) {
         return em.createQuery("select s from RealPlayerMatch s where s.publicationId=:p and s.playerId=:id order by s.matchId",RealPlayerMatch.class)
             .setParameter("p",publicationId).setParameter("id",playerId).getResultList();

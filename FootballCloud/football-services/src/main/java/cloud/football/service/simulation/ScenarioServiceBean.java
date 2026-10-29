@@ -5,6 +5,7 @@ import cloud.football.persistence.catalog.CatalogEntry;import cloud.football.per
 import cloud.football.service.catalog.CatalogSearch;
 @Stateless @LocalBean public class ScenarioServiceBean implements DomainEndpoint {
  @EJB private SimulationPlayerLinks playerLinks;
+ @EJB private TrainingRepository training;
  @EJB private cloud.football.service.provenance.PublicationServiceBean publicationService;@EJB private cloud.football.service.game.GameServiceBean game;@EJB private SimulationRepository repo;@EJB private IdentityRepository identities;@EJB private IdentityServiceBean identity;@EJB private SimulationAccess access;@EJB private CatalogServiceBean catalog;@EJB private CatalogRepository catalogRepository;
  private String id(String prefix){return prefix+UUID.randomUUID();}
  public ApiResponse handle(ApiRequest r,Actor actor){Requests.authenticated(actor);JsonNode b=Json.body(r);
@@ -61,9 +62,11 @@ import cloud.football.service.catalog.CatalogSearch;
   for(PlayerContract contract:repo.contracts(scenario.id))if("ACTIVE".equals(contract.status))signedContracts.put(contract.playerId,contract);
   List<Transfer> contractTransfers=signedContracts.isEmpty()?Collections.<Transfer>emptyList():repo.transfers(scenario.id);Map<String,List<OfferAsset>> contractAssets=new HashMap<String,List<OfferAsset>>();for(Transfer transfer:contractTransfers)contractAssets.put(transfer.id,repo.assets(transfer.id));List<LoanAgreement> contractLoans=signedContracts.isEmpty()?Collections.<LoanAgreement>emptyList():repo.loanHistory(scenario.id);int contractDateTotal=0,contractDateKnown=0,contractYearOnly=0;
   Map<String,Registration> registrationIndex=new HashMap<String,Registration>();
+  List<SimulationPlayer> scenarioPlayers=repo.players(scenario.id);
+  Map<String,Map<String,BigDecimal>> simulatedValues=cloud.football.service.training.TrainingAttributeOverlay.apply(attributeIndex,training.bonuses(scenario.id),scenarioPlayers);
   List<MarketFilters.Candidate> selected=new ArrayList<MarketFilters.Candidate>();
   Set<String> availablePositions=new TreeSet<String>();
-  for(SimulationPlayer player:repo.players(scenario.id)){
+  for(SimulationPlayer player:scenarioPlayers){
    Registration registration=repo.registration(player.id);
    if(registration==null)throw new DomainException("DATASET_INVALID","场景球员缺少模拟注册记录: "+player.id);
    SimulationClub club=clubs.get(registration.playingClub);
@@ -72,7 +75,7 @@ import cloud.football.service.catalog.CatalogSearch;
    String position=real!=null?real.position:gamePosition==null?null:gamePosition.display();
    if(position==null||position.trim().isEmpty())availablePositions.add("UNKNOWN");
    else for(String raw:position.split("[,/;|]"))if(!raw.trim().isEmpty())availablePositions.add(raw.trim());
-   Map<String,BigDecimal> values=attributeIndex.get(player.subjectRef);
+   Map<String,BigDecimal> values=simulatedValues.get(player.id);
    if(values==null)values=Collections.emptyMap();
    SimulationPlayerProfile profile=profiles.get(player.id);
    String availability=registration.reservedOfferId!=null?"NEGOTIATION_LOCKED"
@@ -161,4 +164,3 @@ import cloud.football.service.catalog.CatalogSearch;
  }
  private ApiResponse paged(ApiRequest r,List<Object> list){int page=Requests.page(r),size=Requests.size(r),start=Math.min((page-1)*size,list.size());return Json.ok(r,list.subList(start,Math.min(start+size,list.size())),Json.map("page",page,"pageSize",size,"total",list.size(),"context","SIMULATION"),Collections.emptyList());}
 }
-

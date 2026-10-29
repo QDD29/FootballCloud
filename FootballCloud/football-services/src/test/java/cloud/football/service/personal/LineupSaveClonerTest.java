@@ -32,6 +32,18 @@ public class LineupSaveClonerTest {
   Map<String,String> ids=new HashMap<String,String>();ids.put("neg","neg-copy");ids.put("scene","scene-copy");ids.put("plan","plan-copy");ids.put("player","player-copy");ids.put("offer","offer-copy");
   cloud.football.persistence.agent.BuyNegotiation c=(cloud.football.persistence.agent.BuyNegotiation)LineupSaveCloner.copy(n,ids,"scene-copy");assertEquals("offer-copy",c.offerId);assertEquals("plan-copy",c.lineupId);assertTrue(c.limitsJson.contains("player-copy"));assertTrue(c.limitsJson.contains("2000"));assertEquals("owner",c.ownerId);assertEquals("PAUSED",c.control);assertNull(c.sourceRunId);assertNull(c.leaseId);assertNull(c.approvalId);assertNull(c.approvalHash);assertEquals(0,c.approvalUntil);assertEquals("approved",n.approvalId);
  }
+ @Test public void clonedTrainingHasIndependentKeysAndPreservesEndTime() {
+  SimulationPlayer player=new SimulationPlayer();player.id="player";player.scenarioId="scene";
+  SimulationClub club=new SimulationClub();club.id="club";club.scenarioId="scene";
+  TrainingSession session=new TrainingSession();session.id="training";session.scenarioId="scene";session.lineupId="plan";session.playerId="player";session.clubId="club";session.status="ACTIVE";session.activeKey="scene|player";session.finishesAt=1234567L;
+  TrainingBonus bonus=new TrainingBonus();bonus.id=TrainingBonus.key("scene","player","finishing");bonus.scenarioId="scene";bonus.playerId="player";bonus.attributeCode="finishing";bonus.bonus=new BigDecimal("2");
+  List<Object> source=Arrays.<Object>asList(player,club,session,bonus);
+  Map<String,String> ids=LineupSaveCloner.allocate(source,"scene","new-scene","plan","new-plan");
+  TrainingSession copied=(TrainingSession)LineupSaveCloner.copy(session,ids,"new-scene");
+  TrainingBonus copiedBonus=(TrainingBonus)LineupSaveCloner.copy(bonus,ids,"new-scene");
+  assertNotEquals(session.id,copied.id);assertEquals("new-scene",copied.scenarioId);assertEquals("new-plan",copied.lineupId);assertEquals(ids.get("player"),copied.playerId);assertEquals(ids.get("club"),copied.clubId);assertEquals("new-scene|"+copied.playerId,copied.activeKey);assertEquals(session.finishesAt,copied.finishesAt);
+  assertNotSame(bonus,copiedBonus);assertEquals(TrainingBonus.key("new-scene",copied.playerId,"finishing"),copiedBonus.id);assertEquals(bonus.bonus,copiedBonus.bonus);
+ }
  @Test public void everySimulationEntityIsExplicitlyCovered() throws Exception {
   Set<Class<?>> covered=new HashSet<Class<?>>(LineupSaveCloner.SNAPSHOT_TYPES);covered.addAll(LineupSaveCloner.SPECIAL_TYPES);
   File directory=new File("../football-persistence/src/main/java/cloud/football/persistence/simulation");assertTrue(directory.isDirectory());

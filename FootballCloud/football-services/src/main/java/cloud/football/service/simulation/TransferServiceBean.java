@@ -26,6 +26,7 @@ import java.util.*;
  @EJB private TradeRosterServiceBean roster;
  @EJB private TradeExtrasServiceBean extras;
  @EJB private GameServiceBean game;
+ @EJB private TrainingRepository training;
  @EJB private cloud.football.persistence.personal.LineupSaveRepository lineupSaves;
 
  private String id(String prefix){return prefix+UUID.randomUUID();}
@@ -585,6 +586,7 @@ import java.util.*;
    profile.contractStatus="CONTRACTED";profile.annualSalary=extra.annualSalary;profile.releaseClauseAmount=null;
    profile.source="SIMULATED";profile.reason="模拟交易签约合同";profile.updatedAt=now;
   }
+  training.interruptForDeparture(s.id,o.playerId,reg.playingClub,o.toClub,cloud.football.service.support.SystemTime.now());
   repo.closeHistory(s.id,o.playerId,cloud.football.service.support.SystemTime.now(s));
   if("PERMANENT".equals(o.type)){reg.owningClub=o.toClub;reg.playingClub=o.toClub;}
   else{
@@ -705,6 +707,7 @@ import java.util.*;
   extras.onLoanReturn(s,selected,actor,r);
   Registration reg=repo.registration(selected.playerId);
   if(reg==null||!selected.id.equals(reg.activeLoanId))throw new DomainException("TRANSFER_STATE_CONFLICT","租借注册状态已变化");
+  training.interruptForDeparture(s.id,reg.playerId,reg.playingClub,reg.owningClub,cloud.football.service.support.SystemTime.now());
   repo.closeHistory(s.id,reg.playerId,cloud.football.service.support.SystemTime.now(s));
   reg.playingClub=reg.owningClub;reg.activeLoanId=null;
   selected.status="RETURNED";selected.returnedAt=cloud.football.service.support.SystemTime.now(s);

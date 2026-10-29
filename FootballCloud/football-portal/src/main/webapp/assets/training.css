@@ -1,0 +1,14 @@
+.training-panel { margin-top: 24px; }
+.training-panel[hidden] { display: none; }
+.training-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 18px 24px; }
+.training-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0 24px 24px; }
+.training-columns h3 { margin: 18px 0 10px; font-size: 1.1rem; }
+.training-note { border: 1px solid var(--border, #383444); border-radius: 12px; padding: 14px; min-height: 56px; }
+.training-row { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid rgba(150, 140, 170, .15); }
+.training-row:last-child { border-bottom: 0; }
+.training-row span { text-align: right; }
+.training-history-item { padding: 12px 0; border-bottom: 1px solid rgba(150, 140, 170, .25); }
+.training-history-item:last-child { border-bottom: 0; }
+.training-history-item button { margin-top: 8px; }
+#training-start { margin-top: 16px; }
+@media (max-width: 760px) { .training-grid, .training-columns { grid-template-columns: 1fr; } .training-row { flex-wrap: wrap; } .training-row span { text-align: left; } }

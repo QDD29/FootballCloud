@@ -22,6 +22,7 @@ import java.util.*;
  @EJB private SimulationRepository repo;
  @EJB private SimulationAccess access;
  @EJB private TradeRosterServiceBean roster;
+ @EJB private TrainingRepository training;
  private static final Set<String> FIELDS=new HashSet<String>(Arrays.asList("contractStatus","age",
    "annualSalary","simulatedValue","releaseClauseAmount","source","reason","expectedVersion",
    "confirmSimulationOnly","releaseToFreeAgency","idempotencyKey"));
@@ -110,6 +111,7 @@ import java.util.*;
   profile.simulatedValue=value;profile.releaseClauseAmount=clause;
   profile.source="SIMULATED";profile.reason=reason;profile.updatedAt=System.currentTimeMillis();
   if(release){
+   training.interruptForDeparture(scenario.id,player.id,registration.playingClub,null,cloud.football.service.support.SystemTime.now());
    repo.closeHistory(scenario.id,player.id,cloud.football.service.support.SystemTime.now(scenario));
    registration.owningClub=null;registration.playingClub=null;
    MembershipHistory history=new MembershipHistory();history.id="membership-"+UUID.randomUUID();
