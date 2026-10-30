@@ -12,6 +12,8 @@ const text=node=>[node.textContent,...node.children.map(text)].join(' ');
  const source=fs.readFileSync(path.join(__dirname,'../football-portal/src/main/webapp/assets/app.js'),'utf8');
  const sandbox={TypeError};vm.createContext(sandbox);vm.runInContext(source.slice(source.indexOf('  function failureMessage('),source.indexOf('\n  async function api('))+'\nglobalThis.format=failureMessage;',sandbox);
  assert.match(sandbox.format({status:403,code:'FORBIDDEN',message:'初始密码须先修改',requestId:'request-1'}),/修改初始密码/);assert.match(sandbox.format({code:'PASSWORD_CHANGE_REQUIRED'}),/修改初始密码/);
+ assert.match(sandbox.format({status:401,code:'UNAUTHENTICATED',message:'账号或密码错误'},'login'),/账号或密码错误/);
+ assert.match(sandbox.format({status:401,code:'UNAUTHENTICATED',message:'登录已失效'}),/有效会话/);
  assert.match(sandbox.format({status:403,code:'FORBIDDEN',message:'当前密码不正确'}),/没有权限/);assert.match(sandbox.format({status:403,code:'FORBIDDEN',message:'无此空间权限'}),/没有权限/);
  session.user={id:'u',mustChangePassword:false};session.revision++;f.emit('fc:session');f.setRoute(async()=>({configured:true}));await f.t.api('/settings/test','POST',{});assert.equal(f.calls.at(-1).method,'POST','normal sessions retain the original API path and server checks');
  console.log('PASS: first-login guidance, no key/config/model write before password change, credential-entry handoff, precise 403 message and ordinary-session behavior');

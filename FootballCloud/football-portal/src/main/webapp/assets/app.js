@@ -158,9 +158,10 @@
     els.globalNotice.setAttribute('aria-live', isError ? 'assertive' : 'polite');
   }
 
-  function failureMessage(error) {
+  function failureMessage(error, action) {
     let message = error.message || '请求未能完成。';
-    if (error.status === 401 || error.code === 'UNAUTHENTICATED') message = '当前请求需要有效会话。请登录后重试。';
+    if (action === 'login' && error.status === 401) message = '账号或密码错误，或账号暂时锁定。请核对密码后重试。';
+    else if (error.status === 401 || error.code === 'UNAUTHENTICATED') message = '当前请求需要有效会话。请登录后重试。';
     else if (error.code === 'CSRF_MISMATCH') message = '登录状态已变化，请重新登录并核对任务。';
     else if (error.code === 'PASSWORD_CHANGE_REQUIRED' || (error.status === 403 && error.message === '初始密码须先修改')) message = '当前账号须先修改初始密码。请到“账号管理 → 修改密码”，修改后重新登录，再继续操作。';
     else if (error.status === 403 || error.code === 'FORBIDDEN') message = '当前账户没有权限执行这项操作。';

@@ -1483,7 +1483,7 @@
       await api('/session', { method: 'POST', body: JSON.stringify({ username: String(form.get('username')).trim(), password: String(form.get('password')) }) });
       els.loginForm.reset(); await app.refreshSession();
       showStatus(els.loginStatus, '登录成功。');
-    } catch (error) { showStatus(els.loginStatus, app.failureMessage(error), true); }
+    } catch (error) { showStatus(els.loginStatus, app.failureMessage(error, 'login'), true); }
     finally { submit.disabled = false; els.loginForm.setAttribute('aria-busy', 'false'); }
   });
   els.marketSearch.addEventListener('click', loadMarket);
