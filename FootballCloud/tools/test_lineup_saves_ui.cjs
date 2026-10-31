@@ -6,13 +6,15 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../football-portal/src/main/webapp/assets/personal.js'), 'utf8');
 function section(start, end) { const a = source.indexOf(start), b = source.indexOf(end, a); assert.ok(a >= 0 && b > a, start); return source.slice(a, b); }
 class Element {
-  constructor(tag = 'div') { this.tagName = tag; this.children = []; this.dataset = {}; this.value = ''; this.textContent = ''; this.listeners = {}; this.disabled = false; }
+  constructor(tag = 'div') { this.tagName = tag; this.children = []; this.dataset = {}; this.value = ''; this.textContent = ''; this.listeners = {}; this.disabled = false; this.style = {}; }
   append(...nodes) { this.children.push(...nodes); }
   replaceChildren(...nodes) { this.children = nodes; }
+  add(option) { this.children.push(option); }
+  get selectedOptions() { return this.children.filter(option => option.value === this.value); }
   addEventListener(name, fn) { this.listeners[name] = fn; }
   setAttribute(name, value) { this[name] = value; }
   closest() { return this; }
-  querySelectorAll(selector) { return this.children.flatMap(child => [child, ...child.querySelectorAll(selector)]).filter(child => selector === 'button' && child.tagName === 'button'); }
+  querySelectorAll(selector) { return this.children.flatMap(child => [child, ...(child.querySelectorAll ? child.querySelectorAll(selector) : [])]).filter(child => selector === 'button' && child.tagName === 'button' || selector === 'select' && child.tagName === 'select' || selector === 'select[data-starter="true"]' && child.tagName === 'select' && child.dataset.starter === 'true'); }
 }
 const tick = () => new Promise(resolve => setImmediate(resolve));
 function setup() {
@@ -21,20 +23,22 @@ function setup() {
   const starters = Array.from({ length: 11 }, (_, i) => ({ value: `GAME:FC26:PLAYER:${i}`, dataset: { slot: `S${i + 1}`, starter: 'true' } }));
   const c = {
     document: { createElement: tag => new Element(tag) }, Map, Set, URLSearchParams,
+    Option: function(text, value) { this.textContent = text; this.value = value; },
     window: { crypto: { randomUUID: (() => { let n = 0; return () => `key-${++n}`; })() } },
     FormData: function() { this.get = key => fields.get(key); },
     app: { getRelease: () => ({ catalogPublicationId: 'catalog' }), failureMessage: e => e.message, confirm: async () => true, prompt: async (_, initial) => initial, request: async (url, opts) => { requests.push({ url, opts }); return { data: [] }; } },
-    state: { user: { id: 'u1' }, commandKeys: new Map(), busyItems: new Set(), mutationSerial: 0, openLineupSerial: 1, lineups: [], lineupListSerial: 0, slotValues: new Map(), release: {} },
+    state: { user: { id: 'u1' }, commandKeys: new Map(), busyItems: new Set(), mutationSerial: 0, openLineupSerial: 1, lineups: [], lineupListSerial: 0, slotValues: new Map(), playerNames: new Map(), players: [], release: {} },
     els: { context: { value: 'GAME' }, snapshot: { value: 'snapshot' }, scenario: { value: 'scene' }, club: { value: 'club' }, teamName: { value: '我的球队' }, initialBudget: { value: '80000000' }, slots: { querySelectorAll: () => starters }, bench: { querySelectorAll: () => [] }, form: new Element('form'), saveButton: new Element('button'), lineups: new Element() },
     setStatus: (text, error = false) => statuses.push({ text, error }),
     resetLineupForm: () => { c.state.editingLineup = null; c.state.openLineupSerial++; c.resetCount = (c.resetCount || 0) + 1; },
     loadLineups: async () => { c.listCount = (c.listCount || 0) + 1; }, loadStructure: async () => {},
     list: data => Array.isArray(data) ? data : data?.items || [], openLineup() {},
+    saveManaged: () => false, display: text => text, media: () => new Element('img'), lineupMediaId: id => id,
     navigateEvents: [], CustomEvent: function(name, options) { this.name = name; this.detail = options.detail; }
   };
   c.window.dispatchEvent = event => c.navigateEvents.push(event); c.app.navigate = (...args) => c.navigateEvents.push(args);
   vm.createContext(c);
-  vm.runInContext(section('  function money(', '  function renderBudget(') + section('  async function runItemCommand(', '  async function loadStructure(') + section('  async function createLineup(', '  function onSession('), c);
+  vm.runInContext(section('  function money(', '  function renderBudget(') + section('  function slotCaption(', '  function renderSlots(') + section('  async function runItemCommand(', '  async function loadStructure(') + section('  async function createLineup(', '  function onSession('), c);
   return { c, requests, statuses, pending, fields, starters, submit: () => c.createLineup({ preventDefault() {} }) };
 }
 (async () => {
@@ -62,6 +66,19 @@ function setup() {
     assert.notEqual(JSON.parse(t.requests[0].opts.body).idempotencyKey, JSON.parse(t.requests[1].opts.body).idempotencyKey);
     for (const invalid of ['-1', '1e8', '100.001', '', 'Infinity']) { const count = t.requests.length; t.c.els.initialBudget.value = invalid; await t.submit(); assert.equal(t.requests.length, count); }
     t.c.els.initialBudget.value = '0'; t.starters[1].value = t.starters[0].value; const count = t.requests.length; await t.submit(); assert.equal(t.requests.length, count);
+    assert.match(t.statuses.at(-1).text, /首发 1.*首发 2/);
+  }
+  // A repeated player is rejected as soon as a second slot changes, including an optional bench slot.
+  {
+    const t = setup();
+    t.c.els.slots = new Element(); t.c.els.bench = new Element();
+    t.c.state.players = [{ id: 'p1', name: '测试球员' }]; t.c.state.playerNames.set('p1', '测试球员');
+    vm.runInContext(section('  function renderSlots(', '  function updateLineupContext('), t.c);
+    t.c.renderSlots();
+    const first = t.c.els.slots.querySelectorAll('select')[0], bench = t.c.els.bench.querySelectorAll('select')[0];
+    first.value = 'p1'; first.listeners.change(); bench.value = 'p1'; bench.listeners.change();
+    assert.equal(bench.value, ''); assert.equal(t.c.state.slotValues.has('B1'), false);
+    assert.match(t.statuses.at(-1).text, /测试球员.*首发 1.*替补 1/);
   }
   // Save updates cannot rewrite the initial budget, source snapshot, scene, or represented club.
   {

@@ -288,6 +288,15 @@
     } catch (error) { if (serial !== state.playerRequestSerial) return; state.players = []; state.playerTotal = 0; state.playerPage = 1; renderSlots(); els.playerCount.textContent = '目录不可用'; setStatus(app.failureMessage(error), true); }
     finally { if (serial === state.playerRequestSerial) renderPlayerPager(); }
   }
+  function slotCaption(slot) { return `${slot.startsWith('S') ? '首发' : '替补'} ${Number(slot.slice(1))}`; }
+  function duplicateSlot(slots) {
+    const seen = new Map();
+    for (const slot of slots) {
+      if (seen.has(slot.playerId)) return [seen.get(slot.playerId), slot];
+      seen.set(slot.playerId, slot);
+    }
+    return null;
+  }
   function renderSlots() {
     els.slots.replaceChildren(); els.bench.replaceChildren();
     const makeSlot = (slot, starter) => {
@@ -319,6 +328,14 @@
       choice.append(portrait, select);
       updatePortrait();
       select.addEventListener('change', () => {
+        const duplicate = select.value && [...state.slotValues].find(([otherSlot, id]) => otherSlot !== slot && id === select.value);
+        if (duplicate) {
+          const name = state.playerNames.get(select.value) || select.selectedOptions[0].textContent;
+          select.value = state.slotValues.get(slot) || '';
+          updatePortrait();
+          setStatus(`${name} 已在${slotCaption(duplicate[0])}，不能同时放在${slotCaption(slot)}。请先清空原位置。`, true);
+          return;
+        }
         if (select.value) state.slotValues.set(slot, select.value); else state.slotValues.delete(slot);
         updatePortrait();
         const selectedStarters = [...els.slots.querySelectorAll('select[data-starter="true"]')].filter(control => control.value).length;
@@ -431,7 +448,12 @@
     const slots = [...els.slots.querySelectorAll('select'), ...els.bench.querySelectorAll('select')].filter(select => select.value).map(select => ({ slot: select.dataset.slot, playerId: select.value, starter: select.dataset.starter === 'true' }));
     const starters = slots.filter(slot => slot.starter);
     if (starters.length !== 11 && !saveManaged(state.editingLineup)) { setStatus('请选择 11 名首发球员。', true); return; }
-    if (new Set(slots.map(slot => slot.playerId)).size !== slots.length) { setStatus('首发与替补球员不能重复。', true); return; }
+    const duplicate = duplicateSlot(slots);
+    if (duplicate) {
+      const name = state.playerNames.get(duplicate[0].playerId) || duplicate[0].playerId;
+      setStatus(`${name} 在${slotCaption(duplicate[0].slot)}与${slotCaption(duplicate[1].slot)}重复，请更换其中一个位置。`, true);
+      return;
+    }
     const contextId = kind === 'GAME' ? els.snapshot.value : kind === 'SIMULATION' ? els.scenario.value : (state.editingLineup && state.editingLineup.contextType === 'REAL' ? state.editingLineup.contextId : release.catalogPublicationId);
     if (!contextId) { setStatus('当前阵容上下文尚无有效版本或场景。', true); return; }
     const editing = state.editingLineup;
