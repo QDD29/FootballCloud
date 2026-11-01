@@ -13,7 +13,7 @@ class Node {
 }
 function fixture() {
   const handlers = {}, calls = [], host = new Node(), now = Date.now(), user = { id: 'alice' }; let timerCount = 0;
-  const app = { getSession: () => ({ user }), failureMessage: e => e.message, request: async (url, options) => {
+  const app = { navigate(view) { handlers['fc:navigate']?.({ detail: { view } }); }, confirm: async () => true, getSession: () => ({ user }), failureMessage: e => e.message, request: async (url, options) => {
     calls.push({ url, options });
     if (url.endsWith('/players')) return { data: [{ id: 'p1', name: '球员一' }] };
     if (url.includes('/preview?')) return { data: { playerId: 'p1', direction: 'SHOOTING', tier: 'SHORT', previewHash: 'hash1', finishesAt: now + 86400000, attributes: { finishing: { baselineKnown: false, plannedGain: 1 } } } };
@@ -50,6 +50,23 @@ function fixture() {
   t.user.id = 'bob'; t.handlers['fc:session']({ detail: { user: t.user } });
   assert.equal(t.panel.hidden, true);
   assert.equal(t.el('start').disabled, true);
+  const cancelled = fixture(); await cancelled.open(); cancelled.app.confirm = async () => false; await cancelled.el('start').listeners.click(); assert.equal(cancelled.calls.filter(c => c.options?.method === 'POST').length, 0);
+  const unavailable = fixture(), original = unavailable.app.request;
+  unavailable.app.request = url => url.includes('/training?') ? Promise.reject(new Error('history unavailable')) : original(url);
+  await unavailable.open(); assert.equal(unavailable.el('start').disabled, true);
+  const evidence = fixture(), evidenceRequest = evidence.app.request;
+  evidence.app.request = url => url.includes('/recommendations') ? Promise.resolve({ data: { source: 'REAL_FIXED_PUBLICATION', recommendations: [{ direction: 'PASSING', reasonCode: 'ZERO_FPL_ASSISTS', knownCount: 3, total: 0 }], matches: [] } }) : evidenceRequest(url);
+  await evidence.open(); assert.match(evidence.el('recommendations').children[0].children[1].textContent, /FPL.*0/);
+  const completed = fixture(), completedRequest = completed.app.request;
+  completed.app.request = url => url.includes('/training?') ? Promise.resolve({ data: [{ id: 'done', status: 'COMPLETED', direction: 'SHOOTING', tier: 'SHORT', finishesAt: Date.now(), actual: { finishing: { baselineKnown: true, gain: 1, value: 85 } } }] }) : completedRequest(url);
+  await completed.open(); assert.match(completed.el('history').children[0].children[2].children[1].textContent, /实际 \+1.*85/);
+  const race = fixture(); await race.open(); const raceRequest = race.app.request, posts = [];
+  race.app.request = (url, options) => options?.method === 'POST' ? new Promise(resolve => posts.push(resolve)) : raceRequest(url, options);
+  const oldStart = race.el('start').listeners.click(); await new Promise(resolve => setImmediate(resolve));
+  await race.open(); const newStart = race.el('start').listeners.click(); await new Promise(resolve => setImmediate(resolve));
+  posts[0]({ data: {} }); await oldStart; assert.equal(race.el('player').disabled, true); assert.equal(race.el('start').disabled, true);
+  posts[1]({ data: {} }); await newStart; assert.equal(race.el('player').disabled, false);
+  race.el('close').listeners.click(); assert.equal(race.panel.hidden, true);
   const late = fixture(); late.el('direction').value = 'SHOOTING'; late.el('tier').value = 'SHORT';
   let release; late.app.request = url => url.endsWith('/players') ? new Promise(resolve => { release = resolve; }) : Promise.reject(new Error('stale request must not continue'));
   const opening = late.open(); late.user.id = 'bob'; late.handlers['fc:session']({ detail: { user: late.user } });
