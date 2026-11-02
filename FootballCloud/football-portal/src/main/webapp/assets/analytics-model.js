@@ -54,5 +54,8 @@
     if(config.domain==='REAL'&&!config.seasonId)throw new Error('请选择现实赛季。');
     if(config.domain==='GAME'&&!config.snapshotId)throw new Error('请选择 FC 快照。');
   }
-  return Object.freeze({finite,normalize,matches,points,axes,coordinates,overlapping,sorted,pages,page,median,fingerprint,createGate,toggleLock,metricAllowed,validate});
+  function zoom2D({xRange,yRange},factor) { const range=v=>{const [a,b]=Array.isArray(v)&&v.length===2&&v.every(x=>finite(x)!==null)?v:[-1,1],center=(a+b)/2,half=Math.max(Math.abs(b-a)/2,0.000001)*factor;return [center-half,center+half];};return {xRange:range(xRange),yRange:range(yRange)}; }
+  function zoom3D(eye,factor) { let v=eye&&['x','y','z'].every(k=>finite(eye[k])!==null)?{...eye}:{x:1.5,y:1.5,z:1.2};let length=Math.hypot(v.x,v.y,v.z);if(length===0){v={x:1.5,y:1.5,z:1.2};length=Math.hypot(v.x,v.y,v.z);}const scale=Math.min(10,Math.max(0.2,length*factor))/length;return {x:v.x*scale,y:v.y*scale,z:v.z*scale}; }
+  function formulaText(meta,axes,valueMode) { const source=axes.map(a=>`${a.label}（${a.source||'来源未提供'}）`).join('，');return (meta.domain==='GAME'?'FC 原始快照直接读取，不合成新评分。':valueMode==='per90'?'每90分钟 = 同来源且指标与分钟均已知记录的指标总量 × 90 ÷ 对应分钟总量；分母未知或不为正时不计算。':'累计值 = 所选来源中已知指标之和；未知不补0，须同时查看覆盖率。')+'\n'+source+'\n分位数 = 100 ×（小于该值的样本数 + 相等样本数 ÷ 2）÷ 完整有效样本数。LOW指标的低数值可能更优，数值分位不等于能力评价。'; }
+  return Object.freeze({zoom2D,zoom3D,formulaText,finite,normalize,matches,points,axes,coordinates,overlapping,sorted,pages,page,median,fingerprint,createGate,toggleLock,metricAllowed,validate});
 });

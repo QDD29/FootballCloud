@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  let analysisDrawer=null;
   const app = window.fcApp, model = window.fcAnalyticsModel, root = document.getElementById('analytics-root');
   if (!app || !root) return;
   if (!model) { root.textContent = '分析模块未完整加载，请刷新页面。'; return; }
@@ -47,11 +48,12 @@
     const actions=node('div','analysis-actions');el.apply=button('应用筛选',()=>applyFilters(),'analysis-apply');actions.append(el.apply);
     const viewModes=node('div','analysis-view-mode');viewModes.setAttribute('aria-label','图表维度');el.modes={};[['2d','二维'],['3d','三维']].forEach(([mode,label])=>{const control=button(label,()=>setDimension(mode));el.modes[mode]=control;viewModes.append(control);});actions.append(viewModes);
     el.projections=node('div','analysis-projection');[['xy','XY'],['xz','XZ'],['yz','YZ']].forEach(([projection,label])=>{const control=button(label,()=>setProjection(projection));control.dataset.projection=projection;el.projections.append(control);});actions.append(el.projections);
-    el.reset=button('重置视角',()=>{state.camera=null;queuePlot(true);});actions.append(el.reset);toolbar.append(actions);
+    el.reset=button('重置视角',()=>{state.camera=null;state.dragMode=false;queuePlot(true);});actions.append(el.reset);toolbar.append(actions);
     el.status=node('div','analysis-status');el.status.setAttribute('role','status');toolbar.append(el.status);
     el.locks=node('div','analysis-locks');toolbar.append(el.locks);shell.append(toolbar);
     const main=node('div','analysis-main'), chartPanel=node('section','analysis-chart-panel'), chartHead=node('div','analysis-chart-head');
     el.summary=node('span','analysis-summary');chartHead.append(el.summary);
+    chartHead.append(button('放大',()=>zoomView(0.8)),button('缩小',()=>zoomView(1.25)),el.reset);el.rotate=button('旋转',()=>setDragMode('orbit'));chartHead.append(el.rotate);
     el.pan=button('平移',()=>setDragMode('pan'));el.box=button('框选',()=>setDragMode('select'));el.lasso=button('套索',()=>setDragMode('lasso'));el.clear=button('清除选择',()=>{state.selected.clear();state.page=1;renderList();queuePlot();});chartHead.append(el.pan,el.box,el.lasso,el.clear);chartPanel.append(chartHead);
     el.chart=node('div','analysis-chart');el.chart.id='analysis-plot';el.chart.setAttribute('role','img');el.chart.setAttribute('aria-label','球员指标散点图');chartPanel.append(el.chart);
     el.chart.addEventListener('webglcontextlost',event=>{event.preventDefault();if(config().dimension==='3d')fallback2D('三维图形上下文已丢失，已切换二维。');},true);
@@ -65,6 +67,16 @@
     el.exclusions=node('details','analysis-exclusions');el.exclusionTitle=node('summary');el.exclusionList=node('ul');el.exclusions.append(el.exclusionTitle,el.exclusionList);shell.append(el.exclusions);
     el.sources=node('details','analysis-source');el.sources.append(node('summary','','指标来源与口径'));el.sourceContent=node('div');el.sources.append(el.sourceContent);toolbar.append(el.sources);
     root.replaceChildren(shell);
+    if(window.fcWorkspaceControls){
+      const setting=button('指标设置',()=>analysisDrawer.open(),'workspace-tool-button');setting.setAttribute('aria-label','设置分析指标组合');chartHead.append(setting);top.append(el.contextField);el.search.closest('label').remove();top.append(field('高亮球员',el.search));
+      const keys=['x','y','z','mode','minutes','position','team','preset'];
+      const read=()=>Object.fromEntries(keys.map(k=>[k,el[k].value]));
+      analysisDrawer=window.fcWorkspaceControls.createDrawer({trigger:setting,title:'分析指标设置',readApplied:()=>({...config(),mode:config().valueMode,minutes:config().minMinutes,team:config().teamId,preset:config().x+'|'+config().y}),readDraft:read,writeDraft:value=>keys.forEach(k=>{el[k].value=value[k]||'';}),applyDraft:async value=>{const old={...config()},next={...old,x:value.x,y:value.y,z:value.z,valueMode:value.mode,minMinutes:state.domain==='GAME'?'0':value.minutes,position:value.position,teamId:value.team};model.validate(next,state.metrics);Object.assign(config(),next);await loadPoints();if(!state.data){Object.assign(config(),old);throw Error('分析数据读取失败，请重试。');}persist();}});
+      analysisDrawer.content.append(filters);el.apply.hidden=true;
+      filters.addEventListener('change',event=>{if(analysisDrawer.dialog.open){if(event.target===el.preset){const pair=el.preset.value.split('|');if(pair.length===2){el.x.value=pair[0];el.y.value=pair[1];}}event.stopPropagation();}},true);
+    }
+    el.sources.classList.add('analysis-formula');el.sources.querySelector('summary').textContent='计算公式与口径';chartHead.append(el.sources);
+
     el.context.addEventListener('change',()=>{const cfg=config();if(state.domain==='REAL')cfg.seasonId=el.context.value;else cfg.snapshotId=el.context.value;cfg.teamId='';persist();initializeContext();});
     [el.x,el.y,el.z,el.position,el.team,el.minutes].forEach(control=>control.addEventListener('change',()=>applyFilters()));
     el.mode.addEventListener('change',()=>{config().valueMode=el.mode.value;fillAxes();applyFilters();});
@@ -79,7 +91,7 @@
     el.contextField.firstChild.textContent=state.domain==='REAL'?'赛季':'FC 快照';el.mode.value=cfg.valueMode;el.mode.options[1].disabled=state.domain==='GAME';el.minutes.value=cfg.minMinutes;el.minutesField.hidden=state.domain==='GAME';el.minutes.disabled=state.domain==='GAME';
     el.zField.hidden=cfg.dimension!=='3d'&&cfg.projection==='xy';Object.entries(el.modes).forEach(([mode,control])=>control.setAttribute('aria-pressed',String(mode===cfg.dimension)));
     [...el.projections.children].forEach(control=>{control.setAttribute('aria-pressed',String(cfg.dimension==='2d'&&control.dataset.projection===cfg.projection));control.disabled=!cfg.z&&control.dataset.projection!=='xy';});
-    el.pan.disabled=el.box.disabled=el.lasso.disabled=cfg.dimension==='3d';el.box.title=el.lasso.title=cfg.dimension==='3d'?'切换 XY / XZ / YZ 投影后框选':'拖动选择球员';
+    el.pan.disabled=el.box.disabled=el.lasso.disabled=cfg.dimension==='3d';if(el.rotate)el.rotate.disabled=cfg.dimension!=='3d';el.box.title=el.lasso.title=cfg.dimension==='3d'?'切换 XY / XZ / YZ 投影后框选':'拖动选择球员';
   }
   function invalidate() { structureGate.invalidate();dataGate.invalidate();state.plotRevision++;state.ready=false;state.data=null;state.points=[];state.excluded=[];state.selected.clear();state.focusedId=null;state.camera=null;purge();renderDetail();renderList();renderExcluded();el.summary.textContent=''; }
   function purge() { if(window.Plotly&&typeof window.Plotly.purge==='function')window.Plotly.purge(el.chart); }
@@ -138,7 +150,7 @@
     } catch(error) { if(!dataGate.accepts(ticket,model.fingerprint(config(),state.releaseId))||!state.active)return;state.data=null;state.points=[];state.excluded=[];state.selected.clear();state.focusedId=null;purge();el.chart.textContent='分析未能完成，请检查筛选条件后重试。';el.summary.textContent='';status(failure(error),true);renderList();renderDetail();renderExcluded(); }
     finally { if(dataGate.accepts(ticket))el.apply.disabled=false; }
   }
-  function renderSources() { el.sourceContent.replaceChildren();const axes=model.axes(config().dimension,config().projection);axes.forEach(axis=>{const definition=metric(axis);if(!definition)return;el.sourceContent.append(node('p','',`${axis.toUpperCase()} · ${definition.label} · ${definition.source||'来源未提供'} · ${definition.unit||'数值'}${config().valueMode==='per90'?' · 每90分钟':''}`));});el.sourceContent.append(node('p','','分位数基于当前筛选样本；搜索与手动锁定不改变样本。缺失值保留缺失，重叠球员不移动坐标。')); }
+  function renderSources() { el.sourceContent.replaceChildren();el.sourceContent.append(node('p','',model.formulaText({...state.data,domain:state.domain},model.axes(config().dimension,config().projection).map(a=>metric(a)).filter(Boolean),config().valueMode)));const axes=model.axes(config().dimension,config().projection);axes.forEach(axis=>{const definition=metric(axis);if(!definition)return;el.sourceContent.append(node('p','',`${axis.toUpperCase()} · ${definition.label} · ${definition.source||'来源未提供'} · ${definition.unit||'数值'}${config().valueMode==='per90'?' · 每90分钟':''}`));});el.sourceContent.append(node('p','','分位数基于当前筛选样本；搜索与手动锁定不改变样本。缺失值保留缺失，重叠球员不移动坐标。')); }
   function renderExcluded() { el.exclusionTitle.textContent=`未纳入图表 ${state.excluded.length} 人`;el.exclusionList.replaceChildren();state.excluded.forEach(point=>{const item=node('li','',`${point.name||point.id||'球员'} · ${exclusionReason(point.reason)}`);item.title=point.reason||'';el.exclusionList.append(item);}); }
   async function openAnalysisFocus(detail) {
     if(!detail||!['REAL','GAME'].includes(detail.domain)||typeof detail.id!=='string')return;
@@ -188,7 +200,7 @@
   }
   function layout(reset) {
     const cfg=config(),colors=theme(),fields=model.axes(cfg.dimension,cfg.projection),axis=field=>({title:{text:escape(metricName(field)),font:{size:13}},color:colors.muted,gridcolor:colors.line,zerolinecolor:colors.line,automargin:true,showspikes:false,...(cfg.domain==='GAME'?{range:[0,100],autorange:false}:{})});
-    const options={autosize:true,paper_bgcolor:colors.surface,plot_bgcolor:colors.surface,font:{family:'Segoe UI, Microsoft YaHei, sans-serif',color:colors.text},margin:{l:62,r:30,t:32,b:62},hovermode:'closest',showlegend:false,uirevision:reset?Date.now():model.fingerprint(cfg,state.releaseId),dragmode:cfg.dimension==='3d'?'orbit':'pan'};
+    const options={autosize:true,paper_bgcolor:colors.surface,plot_bgcolor:colors.surface,font:{family:'Segoe UI, Microsoft YaHei, sans-serif',color:colors.text},margin:{l:62,r:30,t:32,b:62},hovermode:'closest',showlegend:false,uirevision:reset?Date.now():model.fingerprint(cfg,state.releaseId),dragmode:state.dragMode||false};
     if(cfg.dimension==='3d'){options.scene={xaxis:axis('x'),yaxis:axis('y'),zaxis:axis('z'),aspectmode:'cube',bgcolor:colors.surface,camera:state.camera||{eye:{x:1.5,y:1.5,z:1.2}}};return options;}
     options.xaxis=axis(fields[0]);options.yaxis=axis(fields[1]);const mx=model.median(state.points.map(point=>point[fields[0]])),my=model.median(state.points.map(point=>point[fields[1]]));options.shapes=[];
     if(mx!==null)options.shapes.push({type:'line',x0:mx,x1:mx,y0:0,y1:1,yref:'paper',line:{color:colors.line,width:1,dash:'dot'}});
@@ -197,7 +209,9 @@
     if(cfg.domain==='REAL'&&(pair.has('goals')&&pair.has('expectedGoals')||pair.has('fplAssists')&&pair.has('expectedAssists'))){const values=state.points.flatMap(point=>fields.map(field=>point[field])).filter(value=>model.finite(value)!==null);const high=Math.max(0,...values);if(high>0)options.shapes.push({type:'line',x0:0,y0:0,x1:high,y1:high,line:{color:colors.accent,width:1,dash:'dash'}});}
     return options;
   }
-  function setDragMode(mode) { if(!window.Plotly||config().dimension==='3d')return;window.Plotly.relayout(el.chart,{dragmode:mode}); }
+  function setDragMode(mode) { if(!window.Plotly)return;if(config().dimension==='3d'&&mode!=='orbit')return;state.dragMode=state.dragMode===mode?false:mode;[el.pan,el.box,el.lasso,el.rotate].forEach((control,i)=>control?.setAttribute('aria-pressed',String(state.dragMode===['pan','select','lasso','orbit'][i])));window.Plotly.relayout(el.chart,{dragmode:state.dragMode}); }
+  function zoomView(factor) { if(!window.Plotly||!state.data)return;const full=el.chart._fullLayout||el.chart.layout||{};if(config().dimension==='3d'){const camera=state.camera||full.scene?.camera||{eye:{x:1.5,y:1.5,z:1.2}};state.camera={...camera,eye:model.zoom3D(camera.eye,factor)};window.Plotly.relayout(el.chart,{'scene.camera':state.camera});}else{const ranges=model.zoom2D({xRange:full.xaxis?.range,yRange:full.yaxis?.range},factor);window.Plotly.relayout(el.chart,{'xaxis.range':ranges.xRange,'yaxis.range':ranges.yRange,'xaxis.autorange':false,'yaxis.autorange':false});} }
+
   function fallback2D(message) { config().dimension='2d';config().projection='xy';state.camera=null;syncControls();persist();status(message,true);queuePlot(true); }
   function webglAvailable() { if(webglSupport!==null)return webglSupport;const canvas=document.createElement('canvas');if(typeof canvas.getContext!=='function')return true;try{const context=canvas.getContext('webgl2')||canvas.getContext('webgl')||canvas.getContext('experimental-webgl');webglSupport=Boolean(context);if(context){const extension=context.getExtension('WEBGL_lose_context');if(extension)extension.loseContext();}return webglSupport;}catch(_){webglSupport=false;return false;} }
   function queuePlot(reset=false) {
@@ -207,7 +221,7 @@
       if(!state.points.length){purge();el.chart.textContent='当前筛选没有有效坐标。';return;}
       if(config().dimension==='3d'&&!webglAvailable()){fallback2D('当前浏览器不支持三维图形，已切换二维。');return;}
       try {
-        await window.Plotly.react(el.chart,traces(),layout(reset),{responsive:false,scrollZoom:true,displaylogo:false,displayModeBar:false,showTips:false});
+        await window.Plotly.react(el.chart,traces(),layout(reset),{responsive:false,scrollZoom:false,doubleClick:false,displaylogo:false,displayModeBar:false,showTips:false});
         if(revision!==state.plotRevision||!state.active){purge();return;}
         ['plotly_click','plotly_selected','plotly_deselect','plotly_relayout','plotly_webglcontextlost'].forEach(name=>{if(el.chart.removeAllListeners)el.chart.removeAllListeners(name);});
         el.chart.on('plotly_click',event=>{const item=event.points&&event.points[0];if(item&&typeof item.customdata==='string')focus(item.customdata);});

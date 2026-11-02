@@ -27,9 +27,10 @@ let locks=[];for(const point of points)locks=model.toggleLock(locks,point,cfg);a
 assert.equal(model.fingerprint({...cfg,search:'one'},'r'),model.fingerprint({...cfg,search:'two'},'r'));assert.notEqual(model.fingerprint(cfg,'r1'),model.fingerprint(cfg,'r2'));
 
 class Element {
- constructor(tag,registry){this.tagName=tag;this.registry=registry;this.children=[];this.listeners={};this.handlers={};this.attributes={};this.style={};this.dataset={};this._text='';this._value='';this.classList={toggle(){}};}
+ constructor(tag,registry){this.tagName=tag;this.registry=registry;this.children=[];this.listeners={};this.handlers={};this.attributes={};this.style={};this.dataset={};this._text='';this._value='';this.classList={toggle(){},add(){}};}
  set id(value){this._id=value;this.registry.set(value,this);}get id(){return this._id;}
  set textContent(value){this._text=String(value);this.children=[];}get textContent(){return this._text+this.children.map(node=>node.textContent).join('');}
+ querySelector(selector){return this.children.find(c=>c.tagName===selector)||null;}
  get firstChild(){return this.children[0]||null;}get options(){return this.children;}
  set value(value){this._value=String(value);}get value(){return this._value;}
  append(...children){for(const child of children){this.children.push(child);if(this.tagName==='select'&&this.children.length===1)this.value=child.value;}}
@@ -44,7 +45,7 @@ function setup(){
  const registry=new Map(),events={},requests=[],pending=[],plots=[],storage=new Map();let release={releaseId:'release-1',realPublicationId:'real-v1',gameSnapshotId:'game-v1'};
  const document={createElement:tag=>new Element(tag,registry),getElementById:id=>registry.get(id),documentElement:new Element('html',registry)};
  const root=new Element('div',registry);root.id='analytics-root';
- const Plotly={react:async(chart,data,layout)=>{chart.data=data;chart.layout=layout;plots.push({data,layout});},purge(chart){chart.data=null;chart.handlers={};},relayout:async()=>{},Plots:{resize(){}}};
+ const Plotly={react:async(chart,data,layout,config)=>{assert.equal(config.scrollZoom,false);assert.equal(config.doubleClick,false);chart.data=data;chart.layout=layout;plots.push({data,layout});},purge(chart){chart.data=null;chart.handlers={};},relayout:async()=>{},Plots:{resize(){}}};
  const window={fcAnalyticsModel:model,Plotly,fcApp:{getRelease:()=>release,positionLabel:value=>value,failureMessage:error=>error.message,navigate(){},request:async url=>{
    requests.push(url);const parsed=new URL(url,'http://local');let data;
    if(parsed.pathname==='/competitions')data=[{id:'REAL:PL:COMP:PL',name:'Premier League'}];
@@ -85,7 +86,7 @@ const response=(name='Álvaro Alpha')=>({data:{domain:'REAL',version:'real-v1',m
  // Opening an excluded player reports the actual reason rather than inserting a synthetic point.
  t.emit('fc:analysis-focus',{domain:'REAL',id:'REAL:PL:PLAYER:d',name:'Under limit',seasonId:'season-b'});await until(()=>t.pending.length===6,'focus request');t.pending[5].resolve(response());await until(()=>t.root.textContent.includes('Under limit：低于出场分钟下限'),'excluded focus');assert.deepEqual(Array.from(chart.data[0].x),[0,0,3]);
  // Failed WebGL must show an explicit fallback and preserve the 2D data.
- const originalReact=t.Plotly.react;t.Plotly.react=async(chart,data,layout)=>{if(data[0].type==='scatter3d')throw new Error('WebGL unavailable');return originalReact(chart,data,layout);};
+ const originalReact=t.Plotly.react;t.Plotly.react=async(chart,data,layout,config)=>{if(data[0].type==='scatter3d')throw new Error('WebGL unavailable');return originalReact(chart,data,layout,config);};
  t.all().find(node=>node.tagName==='button'&&node.textContent==='三维').dispatch('click');await until(()=>t.pending.length===7,'webgl request');t.pending[6].resolve(response());await until(()=>t.root.textContent.includes('已切换二维')&&chart.data&&chart.data[0].type==='scatter','webgl fallback');
  t.emit('fc:navigate',{view:'real'});assert.equal(chart.data,null,'navigation purges plot resources');
  // FC switches retain independent filters and every 2D/3D ability axis spans 0..100.
