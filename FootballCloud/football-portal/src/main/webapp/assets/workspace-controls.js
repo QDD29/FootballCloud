@@ -21,13 +21,14 @@
   const write=values=>values.forEach(v=>{if(v.id==='$extra'){writeExtra?.(v.extra);return;}const c=controls().find(c=>c.id===v.id);if(c){c.value=v.value;if(v.values)for(const o of c.options)o.selected=v.values.includes(o.value);if(typeof v.checked==='boolean')c.checked=v.checked;}});
   let applied=null,replaying=false;
   contextControls.forEach(c=>c?.addEventListener('change',()=>{applied=null;}));
-  function updateSummary(){summary.textContent=controls().filter(c=>c.value&&c.value!=='ALL').map(c=>{const label=c.closest('label')?.querySelector('span')?.textContent||'';return label+' '+(c.tagName==='SELECT'?c.selectedOptions[0]?.textContent:c.value);}).filter(Boolean).join(' · ')||'全部条件';}
+  function updateSummary(){summary.textContent=controls().filter(c=>!c.hidden&&!c.closest('[hidden]')&&c.value&&c.value!=='ALL').map(c=>{const label=c.closest('label')?.querySelector('span')?.textContent||'';return label+' '+(c.tagName==='SELECT'?c.selectedOptions[0]?.textContent:c.value);}).filter(Boolean).join(' · ')||'全部条件';}
   const drawer=createDrawer({trigger,title,readApplied:()=>{if(!applied)applied=copy(read());return applied;},readDraft:read,writeDraft:write,applyDraft:async values=>{if(controls().some(c=>c.checkValidity&&!c.checkValidity()))throw Error('请检查筛选条件中的数值或日期。');replaying=true;try{await apply?.();applied=copy(values);updateSummary();}finally{replaying=false;}}});
   drawer.content.append(panel);panel.classList.add('workspace-filter-content');
   ['input','change','keydown'].forEach(type=>drawer.content.addEventListener(type,event=>{if(!replaying&&drawer.dialog.open){if(type==='keydown'&&event.key==='Enter'){event.preventDefault();drawer.apply();}event.stopPropagation();}},true));
   panel.querySelectorAll('button').forEach(button=>{if(['real-apply','market-search'].includes(button.id))button.hidden=true;});
   clear.addEventListener('click',async()=>{controls().forEach(c=>{if(c.tagName==='SELECT')c.selectedIndex=0;else c.value='';});await apply?.();applied=read();updateSummary();});
-  updateSummary();return drawer;
+  const observer=typeof MutationObserver==='function'?new MutationObserver(updateSummary):null;observer?.observe(panel,{attributes:true,attributeFilter:['hidden'],subtree:true});
+  const destroy=drawer.destroy;drawer.destroy=()=>{observer?.disconnect();destroy();};updateSummary();return drawer;
  }
  return {createDrawer,mountFilters};
 });
