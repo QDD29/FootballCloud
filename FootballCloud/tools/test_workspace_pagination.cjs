@@ -53,6 +53,7 @@ function personalSetup() {
 }
 function simulationSetup() {
   const t = base(), { context } = t, selectors = new Map();
+  context.marketDrawer=null;context.marketFiltersApplying=false;
   context.$ = selector => { if(!selectors.has(selector)) selectors.set(selector,new Element()); return selectors.get(selector); };
   context.els = Object.fromEntries(['marketRows','marketStatus','offerRows','offersStatus','marketKeyword','marketLeague','marketClub','marketOrigin','marketAttribute','initClub','offerPlayer','marketCount','shortlistPlayer','shortlistForm','offerBox','offerStatusFilter'].map(key => [key,new Element()]));
   context.els.offerBox.value = 'outbox';
@@ -102,6 +103,7 @@ function offersResponse(total = 65, id = 'current') { return { data:[{id,playerI
     assert.equal(t.statuses.some(item=>item.text==='stale lineup response'),false);
   }
   {
+    const blocked=simulationSetup();blocked.context.marketDrawer={dialog:{open:true}};await blocked.context.loadMarket();assert.equal(blocked.pending.length,0);
     const t=simulationSetup();t.context.els.marketKeyword.value='Haaland';t.context.els.marketClub.value='club-filter';t.context.$('#market-overall-min').value='80';
     const first=t.context.loadMarket();t.pending[0].resolve(marketResponse());await first;
     const third=t.context.loadMarket(3);const query=new URL(t.pending[1].url,'http://local').searchParams;assert.equal(query.get('page'),'3');assert.equal(query.get('pageSize'),'30');assert.equal(query.get('keyword'),'Haaland');assert.equal(query.get('clubId'),'club-filter');assert.equal(query.get('overallMin'),'80');

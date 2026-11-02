@@ -12,20 +12,20 @@
   cancel.addEventListener('click',close);applyButton.addEventListener('click',apply);dialog.addEventListener('cancel',event=>{event.preventDefault();close();});dialog.addEventListener('close',()=>{trigger?.setAttribute('aria-expanded','false');trigger?.focus();});trigger?.setAttribute('aria-expanded','false');trigger?.addEventListener('click',open);
   return {open,close,apply,dialog,content,destroy(){revision++;dialog.remove();}};
  }
- function mountFilters(panel,{title='筛选条件',apply,contextControls=[]}={}){
+ function mountFilters(panel,{title='筛选条件',apply,contextControls=[],readExtra,writeExtra}={}){
   if(!panel||panel.dataset.drawerMounted)return null;panel.dataset.drawerMounted='true';
   const parent=panel.parentNode,tools=node('div','workspace-tools'),trigger=node('button','workspace-tool-button','筛选'),summary=node('span','workspace-filter-summary'),clear=node('button','quiet-button','清除条件');trigger.type=clear.type='button';trigger.setAttribute('aria-label',title);tools.append(trigger,summary,clear);parent.insertBefore(tools,panel);
   [...contextControls].reverse().forEach(control=>{if(control)tools.prepend(control.closest('label')||control);});
   const controls=()=>[...panel.querySelectorAll('input,select,textarea')];
-  const read=()=>controls().map(c=>({id:c.id,value:c.value,checked:c.checked}));
-  const write=values=>values.forEach(v=>{const c=controls().find(c=>c.id===v.id);if(c){c.value=v.value;if(typeof v.checked==='boolean')c.checked=v.checked;}});
+  const read=()=>[...controls().map(c=>({id:c.id,value:c.value,checked:c.checked,values:c.multiple?[...c.selectedOptions].map(o=>o.value):null})),{id:'$extra',extra:readExtra?.()}];
+  const write=values=>values.forEach(v=>{if(v.id==='$extra'){writeExtra?.(v.extra);return;}const c=controls().find(c=>c.id===v.id);if(c){c.value=v.value;if(v.values)for(const o of c.options)o.selected=v.values.includes(o.value);if(typeof v.checked==='boolean')c.checked=v.checked;}});
   let applied=null,replaying=false;
   contextControls.forEach(c=>c?.addEventListener('change',()=>{applied=null;}));
   function updateSummary(){summary.textContent=controls().filter(c=>c.value&&c.value!=='ALL').map(c=>{const label=c.closest('label')?.querySelector('span')?.textContent||'';return label+' '+(c.tagName==='SELECT'?c.selectedOptions[0]?.textContent:c.value);}).filter(Boolean).join(' · ')||'全部条件';}
   const drawer=createDrawer({trigger,title,readApplied:()=>applied||read(),readDraft:read,writeDraft:write,applyDraft:async values=>{if(controls().some(c=>c.checkValidity&&!c.checkValidity()))throw Error('请检查筛选条件中的数值或日期。');replaying=true;try{await apply?.();applied=copy(values);updateSummary();}finally{replaying=false;}}});
   drawer.content.append(panel);panel.classList.add('workspace-filter-content');
   ['input','change','keydown'].forEach(type=>drawer.content.addEventListener(type,event=>{if(!replaying&&drawer.dialog.open){if(type==='keydown'&&event.key==='Enter'){event.preventDefault();drawer.apply();}event.stopPropagation();}},true));
-  panel.querySelectorAll('button').forEach(button=>{button.hidden=true;});
+  panel.querySelectorAll('button').forEach(button=>{if(['real-apply','market-search'].includes(button.id))button.hidden=true;});
   clear.addEventListener('click',async()=>{controls().forEach(c=>{if(c.tagName==='SELECT')c.selectedIndex=0;else c.value='';});await apply?.();applied=read();updateSummary();});
   updateSummary();return drawer;
  }

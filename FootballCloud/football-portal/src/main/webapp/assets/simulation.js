@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  let marketDrawer = null, marketFiltersApplying = false;
   const app = window.fcApp;
   if (!app) return;
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -1144,6 +1145,7 @@
     } catch (error) { if (serial === state.serial) showStatus(els.marketStatus, `能力筛选定义不可用：${app.failureMessage(error)}`, true); }
   }
   async function loadMarket(page = state.marketPage) {
+    if (marketDrawer && marketDrawer.dialog.open && !marketFiltersApplying) return;
     const serial = ++state.marketSerial, scenarioSerial = state.serial;
     if (!validMarketRanges()) return;
     if (!state.scenario) { state.marketTotal = 0; state.marketPage = 1; marketPager.update(); return; }
@@ -1546,5 +1548,13 @@
       loadLineupSaves(state.selectedSave && state.selectedSave.id || undefined);
     }
   });
+  if (window.fcWorkspaceControls) {
+    const basic = document.querySelector('.market-filters');
+    if (basic) {
+      const settings = document.createElement('div'); settings.className = 'market-settings-fields'; basic.before(settings); settings.append(basic);
+      const advanced = document.querySelector('.trade-advanced'); if (advanced) {advanced.open = true; settings.append(advanced);}
+      marketDrawer = window.fcWorkspaceControls.mountFilters(settings, {title:'市场候选筛选',readExtra:()=>state.attributeRanges,writeExtra:value=>{if(value){state.attributeRanges=value;renderRangeChips();}},apply:async()=>{marketFiltersApplying=true;try{await loadMarket(1);}finally{marketFiltersApplying=false;}}});
+    }
+  }
   onSession(app.getSession());
 })();
