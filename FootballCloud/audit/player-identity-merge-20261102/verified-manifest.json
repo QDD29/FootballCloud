@@ -1,0 +1,770 @@
+{
+  "verified": [
+    {
+      "realPlayerId": "REAL:PL:PLAYER:472713",
+      "gamePlayerId": "GAME:FC26:PLAYER:248808",
+      "name": "Aaron Hickey",
+      "rawFcBirthDate": "2002-06-10",
+      "officialBirthDate": "2002-06-10",
+      "realTeams": [
+        "Brentford"
+      ],
+      "gameTeam": "Brentford",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/472713/aaron-hickey/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/aaron-hickey/248808"
+      ],
+      "officialTitles": [
+        "Aaron Hickey Brentford Defender, Profile & Stats | Premier League",
+        "Aaron Hickey EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "4b0fe3249ee83406d73e833c059e23397a5d49cb1f49ec23c92f274a099129ca",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:225321",
+      "gamePlayerId": "GAME:FC26:PLAYER:233934",
+      "name": "Aaron Ramsdale",
+      "rawFcBirthDate": "1998-05-14",
+      "officialBirthDate": "1998-05-14",
+      "realTeams": [
+        "Newcastle"
+      ],
+      "gameTeam": "Newcastle United",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/225321/aaron-ramsdale/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/aaron-ramsdale/233934"
+      ],
+      "officialTitles": [
+        "Aaron Ramsdale Southampton U21 Goalkeeper, Profile & Stats | Premier League",
+        "Aaron Ramsdale EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "c88a99e49c0f3bc3257c94a34c65f1779389a263f0b66a2db9a01d1b647fac57",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:214590",
+      "gamePlayerId": "GAME:FC26:PLAYER:229880",
+      "name": "Aaron Wan-Bissaka",
+      "rawFcBirthDate": "1997-11-26",
+      "officialBirthDate": "1997-11-26",
+      "realTeams": [
+        "West Ham"
+      ],
+      "gameTeam": "West Ham United",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/214590/aaron-wan-bissaka/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/aaron-wan-bissaka/229880"
+      ],
+      "officialTitles": [
+        "Aaron Wan-Bissaka Aston Villa Defender, Profile & Stats | Premier League",
+        "Aaron Wan-Bissaka EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "5d300fa9517d0a5efaf64b7de5bab6e853f649886801cbfadbaa9874fd34aa7e",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:477851",
+      "gamePlayerId": "GAME:FC26:PLAYER:262149",
+      "name": "Abdoullah Ba",
+      "rawFcBirthDate": "2003-07-31",
+      "officialBirthDate": "2003-07-31",
+      "realTeams": [
+        "Sunderland"
+      ],
+      "gameTeam": "Sunderland",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/477851/abdoullah-ba/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/abdoullah-ba/262149"
+      ],
+      "officialTitles": [
+        "Abdoullah Ba Sunderland U21 Midfielder, Profile & Stats | Premier League",
+        "Abdoullah Ba EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "b4efffb48f67faa5826a03dbd4206e36dd50814b9934c1990ac714e3b1828be3",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:578153",
+      "gamePlayerId": "GAME:FC26:PLAYER:277031",
+      "name": "Abdukodir Khusanov",
+      "rawFcBirthDate": "2004-02-29",
+      "officialBirthDate": "2004-02-29",
+      "realTeams": [
+        "Man City"
+      ],
+      "gameTeam": "Manchester City",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/578153/abdukodir-khusanov/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/abdukodir-khusanov/277031"
+      ],
+      "officialTitles": [
+        "Abdukodir Khusanov Manchester City Defender, Profile & Stats | Premier League",
+        "Abdukodir Khusanov EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "699a916042499e79379445fd4720d8ba0f6c2327688347f921dea9a30ccbb040",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:155511",
+      "gamePlayerId": "GAME:FC26:PLAYER:221841",
+      "name": "Adam Armstrong",
+      "rawFcBirthDate": "1997-02-10",
+      "officialBirthDate": "1997-02-10",
+      "realTeams": [
+        "Wolves"
+      ],
+      "gameTeam": "Wolverhampton Wanderers",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/155511/adam-armstrong/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/adam-armstrong/221841"
+      ],
+      "officialTitles": [
+        "Adam Armstrong Wolverhampton Wanderers Forward, Profile & Stats | Premier League",
+        "Adam Armstrong EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "3a04b5ccfb4d8a20b36cecabfce72d76cf49bcf19aa1900d17105cec21a257ac",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:54469",
+      "gamePlayerId": "GAME:FC26:PLAYER:190885",
+      "name": "Adam Smith",
+      "rawFcBirthDate": "1991-04-29",
+      "officialBirthDate": "1991-04-29",
+      "realTeams": [
+        "Bournemouth"
+      ],
+      "gameTeam": "AFC Bournemouth",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/54469/adam-smith/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/adam-smith/190885"
+      ],
+      "officialTitles": [
+        "Adam Smith Bournemouth Defender, Profile & Stats | Premier League",
+        "Adam Smith EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "90f7d41f590a4594ab3c3ea608efe57ae684fd2322b18547a6b2e7dce3c2cf15",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:496221",
+      "gamePlayerId": "GAME:FC26:PLAYER:259240",
+      "name": "Adam Wharton",
+      "rawFcBirthDate": "2004-02-06",
+      "officialBirthDate": "2004-02-06",
+      "realTeams": [
+        "Crystal Palace"
+      ],
+      "gameTeam": "Crystal Palace",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/496221/adam-wharton/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/adam-wharton/259240"
+      ],
+      "officialTitles": [
+        "Adam Wharton Crystal Palace Midfielder, Profile & Stats | Premier League",
+        "Adam Wharton EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "9277a4c26ee55a3e878a89380215866565f446ce6c5171c4687c2efd747dfc22",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:494521",
+      "gamePlayerId": "GAME:FC26:PLAYER:256769",
+      "name": "Adrien Truffert",
+      "rawFcBirthDate": "2001-11-20",
+      "officialBirthDate": "2001-11-20",
+      "realTeams": [
+        "Bournemouth"
+      ],
+      "gameTeam": "AFC Bournemouth",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/494521/adrien-truffert/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/adrien-truffert/256769"
+      ],
+      "officialTitles": [
+        "Adrien Truffert Bournemouth Defender, Profile & Stats | Premier League",
+        "Adrien Truffert EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "2e482b8baf9df7c369888e389987f80a4bcf86b606fbf77747ad192e9a8036c7",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:611975",
+      "gamePlayerId": "GAME:FC26:PLAYER:274219",
+      "name": "Ahmed Abdullahi",
+      "rawFcBirthDate": "2004-06-19",
+      "officialBirthDate": "2004-06-19",
+      "realTeams": [
+        "Sunderland"
+      ],
+      "gameTeam": "Sunderland",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/611975/ahmed-abdullahi/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/ahmed-abdullahi/274219"
+      ],
+      "officialTitles": [
+        "Ahmed Abdullahi Sunderland Forward, Profile & Stats | Premier League",
+        "Ahmed Abdullahi EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "2f328f2d5169051b3a62183e3b19019dbcaa7b8edc76434faa28100783c764c3",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:97846",
+      "gamePlayerId": "GAME:FC26:PLAYER:203215",
+      "name": "Alex Cairns",
+      "rawFcBirthDate": "1993-01-04",
+      "officialBirthDate": "1993-01-04",
+      "realTeams": [
+        "Leeds"
+      ],
+      "gameTeam": "Leeds United",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/97846/alex-cairns/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/alex-cairns/203215"
+      ],
+      "officialTitles": [
+        "Alex Cairns Leeds United U21 Goalkeeper, Profile & Stats | Premier League",
+        "Alex Cairns EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "900dc73438bab6b0456f5c6dba7551c3f762fcd6b3cdac63e7f6b877d452b458",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:153133",
+      "gamePlayerId": "GAME:FC26:PLAYER:213655",
+      "name": "Alex Iwobi",
+      "rawFcBirthDate": "1996-05-03",
+      "officialBirthDate": "1996-05-03",
+      "realTeams": [
+        "Fulham"
+      ],
+      "gameTeam": "Fulham",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/153133/alex-iwobi/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/alex-iwobi/213655"
+      ],
+      "officialTitles": [
+        "Alex Iwobi Fulham Forward, Profile & Stats | Premier League",
+        "Alex Iwobi EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "90c88e68b0edaa8570b0f7414ca9f490941273f800f3f3b99d10cf0d4f1e1c72",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:545477",
+      "gamePlayerId": "GAME:FC26:PLAYER:270617",
+      "name": "Alex Murphy",
+      "rawFcBirthDate": "2004-06-25",
+      "officialBirthDate": "2004-06-25",
+      "realTeams": [
+        "Newcastle"
+      ],
+      "gameTeam": "Newcastle United",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/545477/alex-murphy/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/alex-murphy/270617"
+      ],
+      "officialTitles": [
+        "Alex Murphy Newcastle United U21 Defender, Profile & Stats | Premier League",
+        "Alex Murphy EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "8e3fec661b533a30ca6badf5249a6efe31880c6d5a821d212ee01e6ff7649a49",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:503139",
+      "gamePlayerId": "GAME:FC26:PLAYER:261299",
+      "name": "Alex Scott",
+      "rawFcBirthDate": "2003-08-21",
+      "officialBirthDate": "2003-08-21",
+      "realTeams": [
+        "Bournemouth"
+      ],
+      "gameTeam": "AFC Bournemouth",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/503139/alex-scott/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/alex-scott/261299"
+      ],
+      "officialTitles": [
+        "Alex Scott Bournemouth Midfielder, Profile & Stats | Premier League",
+        "Alex Scott EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "b63ae8e7d86e77d1734254b2a3f71b0160250ad874c647fa2894bc5d3e702df2",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:614574",
+      "gamePlayerId": "GAME:FC26:PLAYER:70903",
+      "name": "Alex Tóth",
+      "rawFcBirthDate": "2005-10-23",
+      "officialBirthDate": "2005-10-23",
+      "realTeams": [
+        "Bournemouth"
+      ],
+      "gameTeam": "AFC Bournemouth",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/614574/alex-toth/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/alex-toth/70903"
+      ],
+      "officialTitles": [
+        "Alex Tóth Bournemouth Midfielder, Profile & Stats | Premier League",
+        "Alex Tóth EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "54b4a60b6596a1e6ae5ba5579c1b3d6ea5251804c0457b0d58ff81bafc343c94",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:219168",
+      "gamePlayerId": "GAME:FC26:PLAYER:233731",
+      "name": "Alexander Isak",
+      "rawFcBirthDate": "1999-09-21",
+      "officialBirthDate": "1999-09-21",
+      "realTeams": [
+        "Liverpool"
+      ],
+      "gameTeam": "Liverpool",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/219168/alexander-isak/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/alexander-isak/233731"
+      ],
+      "officialTitles": [
+        "Alexander Isak Liverpool Forward, Profile & Stats | Premier League",
+        "Alexander Isak EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "11de02812066195af5bd426f9c0d90631273d01ddfbd407ae94a1551a1e91092",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:243016",
+      "gamePlayerId": "GAME:FC26:PLAYER:239837",
+      "name": "Alexis Mac Allister",
+      "rawFcBirthDate": "1998-12-24",
+      "officialBirthDate": "1998-12-24",
+      "realTeams": [
+        "Liverpool"
+      ],
+      "gameTeam": "Liverpool",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/243016/alexis-mac-allister/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/alexis-mac-allister/239837"
+      ],
+      "officialTitles": [
+        "Alexis Mac Allister Liverpool Midfielder, Profile & Stats | Premier League",
+        "Alexis Mac Allister EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "5045c304992d6344f1a72ac96afb67e5aaa62d88d0ac7a3fe0bc7a7a2ddc18dd",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:84182",
+      "gamePlayerId": "GAME:FC26:PLAYER:193105",
+      "name": "Alphonse Areola",
+      "rawFcBirthDate": "1993-02-27",
+      "officialBirthDate": "1993-02-27",
+      "realTeams": [
+        "West Ham"
+      ],
+      "gameTeam": "West Ham United",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/84182/alphonse-areola/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/alphonse-areola/193105"
+      ],
+      "officialTitles": [
+        "Alphonse Areola West Ham United Goalkeeper, Profile & Stats | Premier League",
+        "Alphonse Areola EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "9776903bddc23b5866e8f6533f4c4af83d6301b55f86d8554f707c44e386fb88",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:449871",
+      "gamePlayerId": "GAME:FC26:PLAYER:257057",
+      "name": "Amadou Onana",
+      "rawFcBirthDate": "2001-08-16",
+      "officialBirthDate": "2001-08-16",
+      "realTeams": [
+        "Aston Villa"
+      ],
+      "gameTeam": "Aston Villa",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/449871/amadou-onana/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/amadou-onana/257057"
+      ],
+      "officialTitles": [
+        "Amadou Onana Aston Villa Midfielder, Profile & Stats | Premier League",
+        "Amadou Onana EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "d88a32464a2674978a757a2690d3b16eb3efbc01a432c6ea3e42c72ecba0d33e",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:489888",
+      "gamePlayerId": "GAME:FC26:PLAYER:255223",
+      "name": "Amine Adli",
+      "rawFcBirthDate": "2000-05-10",
+      "officialBirthDate": "2000-05-10",
+      "realTeams": [
+        "Bournemouth"
+      ],
+      "gameTeam": "AFC Bournemouth",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/489888/amine-adli/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/amine-adli/255223"
+      ],
+      "officialTitles": [
+        "Amine Adli Bournemouth Forward, Profile & Stats | Premier League",
+        "Amine Adli EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "4bbe34fc8215483a6d9f3b6febb4776bc9d60fa233aa7060360f603dcfad4601",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:606798",
+      "gamePlayerId": "GAME:FC26:PLAYER:275468",
+      "name": "Andrés García",
+      "rawFcBirthDate": "2003-02-07",
+      "officialBirthDate": "2003-02-07",
+      "realTeams": [
+        "Aston Villa"
+      ],
+      "gameTeam": "Aston Villa",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/606798/andres-garcia/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/andres-garcia/275468"
+      ],
+      "officialTitles": [
+        "Andrés García Aston Villa Defender, Profile & Stats | Premier League",
+        "Andrés García EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "d98865325a55acad2efcebf70350cfc2c13f5df1637284862ecb1e440d8cca98",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:209041",
+      "gamePlayerId": "GAME:FC26:PLAYER:240507",
+      "name": "Angel Gomes",
+      "rawFcBirthDate": "2000-08-31",
+      "officialBirthDate": "2000-08-31",
+      "realTeams": [
+        "Wolves"
+      ],
+      "gameTeam": "Wolverhampton Wanderers",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/209041/angel-gomes/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/angel-gomes/240507"
+      ],
+      "officialTitles": [
+        "Angel Gomes Marseille Midfielder, Profile & Stats | Premier League",
+        "Angel Gomes EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "e81cd1a4e2a9c6f2f56e35c17448cb7449a9b493970bb165b21a4c26aa1617b1",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:119471",
+      "gamePlayerId": "GAME:FC26:PLAYER:210047",
+      "name": "Fabian Schär",
+      "rawFcBirthDate": "1991-12-20",
+      "officialBirthDate": "1991-12-20",
+      "realTeams": [
+        "Newcastle"
+      ],
+      "gameTeam": "Newcastle United",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/119471/fabian-schar/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/fabian-schar/210047"
+      ],
+      "officialTitles": [
+        "Fabian Schär Newcastle United Defender, Profile & Stats | Premier League",
+        "Fabian Schär EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "af459883344f55f2035182cc70196a70dab15b206d6893ab96d270f72da215ee",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:536916",
+      "gamePlayerId": "GAME:FC26:PLAYER:269495",
+      "name": "Facundo Buonanotte",
+      "rawFcBirthDate": "2004-12-23",
+      "officialBirthDate": "2004-12-23",
+      "realTeams": [
+        "Leeds",
+        "Chelsea"
+      ],
+      "gameTeam": "Leeds United",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/536916/facundo-buonanotte/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/facundo-buonanotte/269495"
+      ],
+      "officialTitles": [
+        "Facundo Buonanotte Brighton and Hove Albion Midfielder, Profile & Stats | Premier League",
+        "Facundo Buonanotte EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "a1894f0e6f01715edc87ba194f0515cb3b475abf675e19b4eefecf00e413ac02",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:223541",
+      "gamePlayerId": "GAME:FC26:PLAYER:235805",
+      "name": "Federico Chiesa",
+      "rawFcBirthDate": "1997-10-25",
+      "officialBirthDate": "1997-10-25",
+      "realTeams": [
+        "Liverpool"
+      ],
+      "gameTeam": "Liverpool",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/223541/federico-chiesa/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/federico-chiesa/235805"
+      ],
+      "officialTitles": [
+        "Federico Chiesa Liverpool Forward, Profile & Stats | Premier League",
+        "Federico Chiesa EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "88d1839c21dc46d74a84d04b099268bfc8499b821d155159b9f4225125fd03aa",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:508479",
+      "gamePlayerId": "GAME:FC26:PLAYER:258485",
+      "name": "Filip Jörgensen",
+      "rawFcBirthDate": "2002-04-16",
+      "officialBirthDate": "2002-04-16",
+      "realTeams": [
+        "Chelsea"
+      ],
+      "gameTeam": "Chelsea",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/508479/filip-jorgensen/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/filip-jorgensen/258485"
+      ],
+      "officialTitles": [
+        "Filip Jörgensen Chelsea Goalkeeper, Profile & Stats | Premier League",
+        "Filip Jörgensen EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "920d64acf2237d866f0a9cda7df6e6588272b26320eda240f3c434c9f6861f3d",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:494595",
+      "gamePlayerId": "GAME:FC26:PLAYER:256630",
+      "name": "Florian Wirtz",
+      "rawFcBirthDate": "2003-05-03",
+      "officialBirthDate": "2003-05-03",
+      "realTeams": [
+        "Liverpool"
+      ],
+      "gameTeam": "Liverpool",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/494595/florian-wirtz/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/florian-wirtz/256630"
+      ],
+      "officialTitles": [
+        "Florian Wirtz Liverpool Midfielder, Profile & Stats | Premier League",
+        "Florian Wirtz EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "3f493ff9b20ef1c6f6684542ffeab911b8a7b8f5724ba5513b0e67755013b763",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:40383",
+      "gamePlayerId": "GAME:FC26:PLAYER:172203",
+      "name": "Fraser Forster",
+      "rawFcBirthDate": "1988-03-17",
+      "officialBirthDate": "1988-03-17",
+      "realTeams": [
+        "Bournemouth"
+      ],
+      "gameTeam": "AFC Bournemouth",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/40383/fraser-forster/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/fraser-forster/172203"
+      ],
+      "officialTitles": [
+        "Fraser Forster Bournemouth Goalkeeper, Profile & Stats | Premier League",
+        "Fraser Forster EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "a13e6d3f850c24c2c0b8833cb2d457022e0f520a6f763a2a93338bb7b22a6217",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:490142",
+      "gamePlayerId": "GAME:FC26:PLAYER:264579",
+      "name": "Freddie Potts",
+      "rawFcBirthDate": "2003-09-12",
+      "officialBirthDate": "2003-09-12",
+      "realTeams": [
+        "West Ham"
+      ],
+      "gameTeam": "West Ham United",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/490142/freddie-potts/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/freddie-potts/264579"
+      ],
+      "officialTitles": [
+        "Freddie Potts Club Brugge Midfielder, Profile & Stats | Premier League",
+        "Freddie Potts EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "bea87b583808ea9259b62cf5568ecd0cd8c3997a51e1c8f5dba6aa4069db29b6",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:155503",
+      "gamePlayerId": "GAME:FC26:PLAYER:222514",
+      "name": "Freddie Woodman",
+      "rawFcBirthDate": "1997-03-04",
+      "officialBirthDate": "1997-03-04",
+      "realTeams": [
+        "Liverpool"
+      ],
+      "gameTeam": "Liverpool",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/155503/freddie-woodman/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/freddie-woodman/222514"
+      ],
+      "officialTitles": [
+        "Freddie Woodman Liverpool Goalkeeper, Profile & Stats | Premier League",
+        "Freddie Woodman EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "99596e430a9389d5ea650e1f135b77107f2dba5f9c84fa94cac99fac59fc7009",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:243526",
+      "gamePlayerId": "GAME:FC26:PLAYER:236822",
+      "name": "Gabriel Gudmundsson",
+      "rawFcBirthDate": "1999-04-29",
+      "officialBirthDate": "1999-04-29",
+      "realTeams": [
+        "Leeds"
+      ],
+      "gameTeam": "Leeds United",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/243526/gabriel-gudmundsson/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/gabriel-gudmundsson/236822"
+      ],
+      "officialTitles": [
+        "Gabriel Gudmundsson Leeds United Defender, Profile & Stats | Premier League",
+        "Gabriel Gudmundsson EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "3fb86b440389153a87fc50001a42e4493adf82a7474a170fbcaff78709d2afb7",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:577285",
+      "gamePlayerId": "GAME:FC26:PLAYER:82350",
+      "name": "George Hemmings",
+      "rawFcBirthDate": "2007-03-04",
+      "officialBirthDate": "2007-03-04",
+      "realTeams": [
+        "Aston Villa"
+      ],
+      "gameTeam": "Aston Villa",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/577285/george-hemmings/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/george-hemmings/82350"
+      ],
+      "officialTitles": [
+        "George Hemmings Aston Villa U21 Midfielder, Profile & Stats | Premier League",
+        "George Hemmings EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "7c6156330c47d47153ae904d80d666bf2412d382fa68862b00ea9c768eeaf59b",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:463067",
+      "gamePlayerId": "GAME:FC26:PLAYER:245637",
+      "name": "Georginio Rutter",
+      "rawFcBirthDate": "2002-04-20",
+      "officialBirthDate": "2002-04-20",
+      "realTeams": [
+        "Brighton"
+      ],
+      "gameTeam": "Brighton & Hove Albion",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/463067/georginio-rutter/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/georginio-rutter/245637"
+      ],
+      "officialTitles": [
+        "Georginio Rutter Brighton and Hove Albion Forward, Profile & Stats | Premier League",
+        "Georginio Rutter EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "6f0ede755e6dd429a09823e6ac77049cc71926572d05aa407b96052946ac7673",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:204936",
+      "gamePlayerId": "GAME:FC26:PLAYER:230621",
+      "name": "Gianluigi Donnarumma",
+      "rawFcBirthDate": "1999-02-25",
+      "officialBirthDate": "1999-02-25",
+      "realTeams": [
+        "Man City"
+      ],
+      "gameTeam": "Manchester City",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/204936/gianluigi-donnarumma/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/gianluigi-donnarumma/230621"
+      ],
+      "officialTitles": [
+        "Gianluigi Donnarumma Manchester City Goalkeeper, Profile & Stats | Premier League",
+        "Gianluigi Donnarumma EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "2e4a57144ee36192a2444d432a304a8ac8901525e11fc648b8468ebb2c260998",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:449027",
+      "gamePlayerId": "GAME:FC26:PLAYER:262621",
+      "name": "Giorgi Mamardashvili",
+      "rawFcBirthDate": "2000-09-29",
+      "officialBirthDate": "2000-09-29",
+      "realTeams": [
+        "Liverpool"
+      ],
+      "gameTeam": "Liverpool",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/449027/giorgi-mamardashvili/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/giorgi-mamardashvili/262621"
+      ],
+      "officialTitles": [
+        "Giorgi Mamardashvili Liverpool Goalkeeper, Profile & Stats | Premier League",
+        "Giorgi Mamardashvili EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "4aca99f97fce8ee698dbae48bc70ea88b004d7ac81c8f4be950024d7b9850d22",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:647681",
+      "gamePlayerId": "GAME:FC26:PLAYER:70824",
+      "name": "Giovanni Leoni",
+      "rawFcBirthDate": "2006-12-21",
+      "officialBirthDate": "2006-12-21",
+      "realTeams": [
+        "Liverpool"
+      ],
+      "gameTeam": "Liverpool",
+      "officialSources": [
+        "https://www.premierleague.com/en/players/647681/giovanni-leoni/career",
+        "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/giovanni-leoni/70824"
+      ],
+      "officialTitles": [
+        "Giovanni Leoni Liverpool Defender, Profile & Stats | Premier League",
+        "Giovanni Leoni EA SPORTS FC™ 27 Player Ratings"
+      ],
+      "bodySha256": "c620eb1afa52e51bb6def798d81ede25fc0a2fcfd4c8c3e2630a36865db60638",
+      "review": "Author reviewed: unique full name, historical club, PL official ID page, EA structured ID/name and independently matching FC birthdate. No new ratings imported."
+    }
+  ],
+  "pending": [
+    {
+      "gamePlayerId": "GAME:FC26:PLAYER:216267",
+      "reason": "ValueError",
+      "httpStatus": null
+    }
+  ],
+  "notVerifiedByNameAlone": true,
+  "note": "No database writes. REAL birthdate is absent; birthday check is FC snapshot versus EA official record."
+}

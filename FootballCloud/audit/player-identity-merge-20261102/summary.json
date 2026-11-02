@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-02",
+  "confirmedReviewedPairs": 36,
+  "nameOnlyCandidates": 443,
+  "remainingNameOnlyCandidates": 407,
+  "identityEvidence": [
+    "Unique real/game full-name candidate in each source",
+    "Historical club labels checked; only reviewed club-name aliases used",
+    "Official PL ID profile names the real player",
+    "Official EA structured record ID and name match the FC source ID",
+    "EA structured birthdate matches decoded birthday from original FC26 archive"
+  ],
+  "notImported": "Current EA FC27 rating numbers and club changes are not imported into FC26 snapshots",
+  "validation": {
+    "pythonTests": 22,
+    "isolatedLinkedPairs": 37,
+    "dailyLinkedPairs": 36,
+    "checks": [
+      "unique manifest",
+      "existing confirmed preserved",
+      "single linked row per pair",
+      "both source details",
+      "fixed published sources",
+      "activation readback"
+    ]
+  },
+  "daily": {
+    "releaseId": "release-a6a5f2e6-7759-4a14-a663-4b6688ab0c43",
+    "mappingVersion": "VERIFIED_20261102_43e95d257ce5",
+    "manifestSha256": "c0bf2b57c312c9ed9ab67515824140afe30abc5beba5244b531f22f473fe7297"
+  },
+  "limits": [
+    "407 same-name candidates remain unconfirmed; official fetch failures and missing/conflicting evidence are not treated as confirmations",
+    "Full browser and mobile acceptance not performed in this data-publication step"
+  ],
+  "existingData": "Only new identity rows and release manifests created through authenticated APIs; old releases and simulation saves unchanged"
+}
