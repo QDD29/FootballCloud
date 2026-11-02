@@ -59,5 +59,14 @@
     "existingLineupCount": 1,
     "existingDataCheck": "SELECT counts only; no password changes or test writes in development"
   },
-  "merge": "Draft PR; no merge to main"
+  "merge": "Draft PR; no merge to main",
+  "delivery": {
+    "draft": true,
+    "mergeable": true,
+    "mergeableState": "clean",
+    "url": "https://github.com/QDD29/FootballCloud/pull/2",
+    "ciCheckRunsReported": 0,
+    "ciStatusContextsReported": 0,
+    "merged": false
+  }
 }
