@@ -21,6 +21,7 @@ const context = { $, closeUserMenu() {}, document: { querySelectorAll: () => lin
   CustomEvent: function(name, options) { this.detail = options.detail; } };
 vm.createContext(context);
 vm.runInContext(source.slice(source.indexOf('  const viewElements ='), source.indexOf('  window.fcApp =')), context);
+context.navigate('home', 'home'); assert.equal($('#home-view').hidden,false);
 context.navigate('game', 'game');
 assert.equal($('#game-view').hidden, false); assert.equal($('#real-view').hidden, true);
 assert.equal($('#player-mode-tabs').hidden, false); assert.equal(gameMode.attributes['aria-current'], 'page');

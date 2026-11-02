@@ -1013,6 +1013,7 @@
       if (!state.loaded) loadStructure(); else loadCurrentTab();
     }
   });
+  if (window.fcWorkspaceControls) window.fcWorkspaceControls.mountFilters(els.competition.closest('.filter-panel'), {title:'赛事筛选', contextControls:[els.competition,els.season,els.refresh], apply:()=>{applyFilters(true);}});
   const initialTabs = { home: 'home', schedule: 'matches', teams: 'teams', players: 'players', leaderboards: 'leaderboards', standings: 'standings', competitions: 'competitions' };
   setTab(initialTabs[location.hash.slice(1)] || 'home', false);
 })();

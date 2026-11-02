@@ -1184,7 +1184,7 @@
   }
 
   const viewElements = {
-    training: $('#training-view'), game: $('#game-view'), real: $('#real-view'), analytics: $('#analytics-view'), simulation: $('#simulation-view'), personal: $('#personal-view'), admin: $('#admin-view'), users: $('#users-view')
+    home: $('#home-view'), training: $('#training-view'), game: $('#game-view'), real: $('#real-view'), analytics: $('#analytics-view'), simulation: $('#simulation-view'), personal: $('#personal-view'), admin: $('#admin-view'), users: $('#users-view')
   };
   function navigate(view, fragment, realTab) {
     closeUserMenu();
@@ -1198,8 +1198,8 @@
       || links.find(link => link.dataset.nav === activeKey)
       || links.find(link => visible(link) && link.dataset.viewTarget === target);
     links.forEach(link => { const active = link === activeLink; link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
-    const viewLabels = { training: '球员训练', game: '能力', analytics: '球员分析', real: ({ home: '英超首页', competitions: '赛事中心', teams: '英超球队', players: '英超球员', schedule: '英超赛程', leaderboards: '英超榜单' }[activeKey] || '英超数据'), simulation: '模拟市场', personal: '我的空间', admin: '数据管理', users: '账号管理' };
-    const contextLabels = { training: '模拟训练', game: '球员能力', analytics: '综合分析', real: '足球数据', simulation: '模拟转会', personal: '个人空间', admin: '平台维护', users: '平台维护' };
+    const viewLabels = { home: '欢迎来到足球云', training: '球员训练', game: '能力', analytics: '球员分析', real: ({ home: '英超首页', competitions: '赛事中心', teams: '英超球队', players: '英超球员', schedule: '英超赛程', leaderboards: '英超榜单' }[activeKey] || '英超数据'), simulation: '模拟市场', personal: '我的空间', admin: '数据管理', users: '账号管理' };
+    const contextLabels = { home: '足球云', training: '模拟训练', game: '球员能力', analytics: '综合分析', real: '足球数据', simulation: '模拟转会', personal: '个人空间', admin: '平台维护', users: '平台维护' };
     const playerModes = $('#player-mode-tabs');
     playerModes.hidden = !(target === 'game' || target === 'real' && activeKey === 'players');
     playerModes.querySelectorAll('a').forEach(link => { const selected = link.dataset.playerMode === target; link.classList.toggle('active', selected); if (selected) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
@@ -1264,7 +1264,8 @@
     catch (error) { announce(failureMessage(error)); }
   });
   const initialFragment = location.hash.slice(1);
-  if (['home', 'competitions', 'teams', 'players', 'schedule', 'leaderboards', 'standings'].includes(initialFragment)) navigate('real', initialFragment, initialFragment === 'schedule' ? 'matches' : initialFragment);
+  if (['competitions', 'teams', 'players', 'schedule', 'leaderboards', 'standings'].includes(initialFragment)) navigate('real', initialFragment, initialFragment === 'schedule' ? 'matches' : initialFragment);
+  else if (initialFragment === 'home') navigate('home', 'home');
   else if (initialFragment === 'market') navigate('simulation', 'market');
   else if (initialFragment === 'training') navigate('training', 'training');
   else if (initialFragment === 'workspace') navigate('personal', 'workspace');
@@ -1272,15 +1273,15 @@
   else if (initialFragment === 'users') navigate('users', 'users');
   else if (initialFragment === 'game') navigate('game', 'game');
   else if (initialFragment === 'analysis') navigate('analytics', 'analysis');
-  else navigate('real', 'home', 'home');
+  else navigate('home', 'home');
 
   // Keep directly edited/bookmarked hash routes in sync without handling the skip link.
   window.addEventListener('hashchange', () => {
     const fragment = location.hash.slice(1);
-    if (['home', 'competitions', 'teams', 'players', 'schedule', 'leaderboards', 'standings'].includes(fragment)) {
+    if (['competitions', 'teams', 'players', 'schedule', 'leaderboards', 'standings'].includes(fragment)) {
       navigate('real', fragment, fragment === 'schedule' ? 'matches' : fragment);
     } else {
-      const targets = { training: 'training', market: 'simulation', workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics' };
+      const targets = { home: 'home', training: 'training', market: 'simulation', workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics' };
       if (targets[fragment]) navigate(targets[fragment], fragment);
     }
   });
