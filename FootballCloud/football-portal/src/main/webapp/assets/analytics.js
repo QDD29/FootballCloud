@@ -133,8 +133,8 @@
     const match=[...el.preset.options].find(option=>option.value===`${cfg.x}|${cfg.y}`);el.preset.value=match?match.value:'';
   }
   function applyFilters() { const cfg=config();['x','y','z'].forEach(axis=>cfg[axis]=el[axis].value);cfg.position=el.position.value;cfg.teamId=el.team.value;cfg.valueMode=el.mode.value;cfg.minMinutes=state.domain==='GAME'?'0':el.minutes.value.trim();state.camera=null;persist();loadPoints(); }
-  function setDimension(dimension) { const cfg=config();if(cfg.dimension===dimension)return;cfg.dimension=dimension;cfg.projection='xy';state.camera=null;syncControls();persist();loadPoints(); }
-  function setProjection(projection) { const cfg=config();cfg.dimension='2d';cfg.projection=projection;state.camera=null;syncControls();persist();loadPoints(); }
+  function setDimension(dimension) { const cfg=config();if(cfg.dimension===dimension)return;cfg.dimension=dimension;cfg.projection='xy';state.camera=null;state.dragMode=false;syncControls();persist();loadPoints(); }
+  function setProjection(projection) { const cfg=config();cfg.dimension='2d';cfg.projection=projection;state.camera=null;state.dragMode=false;syncControls();persist();loadPoints(); }
   async function loadPoints() {
     if(!state.active||!state.ready)return;const cfg={...config()},key=model.fingerprint(cfg,state.releaseId),ticket=dataGate.begin(key);state.plotRevision++;state.data=null;state.points=[];state.excluded=[];state.selected.clear();state.focusedId=null;purge();renderList();renderDetail();renderExcluded();renderLocks();status('正在计算分析样本…');el.apply.disabled=true;
     try {
@@ -201,7 +201,7 @@
   function layout(reset) {
     const cfg=config(),colors=theme(),fields=model.axes(cfg.dimension,cfg.projection),axis=field=>({title:{text:escape(metricName(field)),font:{size:13}},color:colors.muted,gridcolor:colors.line,zerolinecolor:colors.line,automargin:true,showspikes:false,...(cfg.domain==='GAME'?{range:[0,100],autorange:false}:{})});
     const options={autosize:true,paper_bgcolor:colors.surface,plot_bgcolor:colors.surface,font:{family:'Segoe UI, Microsoft YaHei, sans-serif',color:colors.text},margin:{l:62,r:30,t:32,b:62},hovermode:'closest',showlegend:false,uirevision:reset?Date.now():model.fingerprint(cfg,state.releaseId),dragmode:state.dragMode||false};
-    if(cfg.dimension==='3d'){options.scene={xaxis:axis('x'),yaxis:axis('y'),zaxis:axis('z'),aspectmode:'cube',bgcolor:colors.surface,camera:state.camera||{eye:{x:1.5,y:1.5,z:1.2}}};return options;}
+    if(cfg.dimension==='3d'){options.scene={dragmode:state.dragMode||false,xaxis:axis('x'),yaxis:axis('y'),zaxis:axis('z'),aspectmode:'cube',bgcolor:colors.surface,camera:state.camera||{eye:{x:1.5,y:1.5,z:1.2}}};return options;}
     options.xaxis=axis(fields[0]);options.yaxis=axis(fields[1]);const mx=model.median(state.points.map(point=>point[fields[0]])),my=model.median(state.points.map(point=>point[fields[1]]));options.shapes=[];
     if(mx!==null)options.shapes.push({type:'line',x0:mx,x1:mx,y0:0,y1:1,yref:'paper',line:{color:colors.line,width:1,dash:'dot'}});
     if(my!==null)options.shapes.push({type:'line',y0:my,y1:my,x0:0,x1:1,xref:'paper',line:{color:colors.line,width:1,dash:'dot'}});
@@ -209,7 +209,7 @@
     if(cfg.domain==='REAL'&&(pair.has('goals')&&pair.has('expectedGoals')||pair.has('fplAssists')&&pair.has('expectedAssists'))){const values=state.points.flatMap(point=>fields.map(field=>point[field])).filter(value=>model.finite(value)!==null);const high=Math.max(0,...values);if(high>0)options.shapes.push({type:'line',x0:0,y0:0,x1:high,y1:high,line:{color:colors.accent,width:1,dash:'dash'}});}
     return options;
   }
-  function setDragMode(mode) { if(!window.Plotly)return;if(config().dimension==='3d'&&mode!=='orbit')return;state.dragMode=state.dragMode===mode?false:mode;[el.pan,el.box,el.lasso,el.rotate].forEach((control,i)=>control?.setAttribute('aria-pressed',String(state.dragMode===['pan','select','lasso','orbit'][i])));window.Plotly.relayout(el.chart,{dragmode:state.dragMode}); }
+  function setDragMode(mode) { if(!window.Plotly)return;if(config().dimension==='3d'&&mode!=='orbit')return;state.dragMode=state.dragMode===mode?false:mode;[el.pan,el.box,el.lasso,el.rotate].forEach((control,i)=>control?.setAttribute('aria-pressed',String(state.dragMode===['pan','select','lasso','orbit'][i])));window.Plotly.relayout(el.chart,config().dimension==='3d'?{'scene.dragmode':state.dragMode}:{dragmode:state.dragMode}); }
   function zoomView(factor) { if(!window.Plotly||!state.data)return;const full=el.chart._fullLayout||el.chart.layout||{};if(config().dimension==='3d'){const camera=state.camera||full.scene?.camera||{eye:{x:1.5,y:1.5,z:1.2}};state.camera={...camera,eye:model.zoom3D(camera.eye,factor)};window.Plotly.relayout(el.chart,{'scene.camera':state.camera});}else{const ranges=model.zoom2D({xRange:full.xaxis?.range,yRange:full.yaxis?.range},factor);window.Plotly.relayout(el.chart,{'xaxis.range':ranges.xRange,'yaxis.range':ranges.yRange,'xaxis.autorange':false,'yaxis.autorange':false});} }
 
   function fallback2D(message) { config().dimension='2d';config().projection='xy';state.camera=null;syncControls();persist();status(message,true);queuePlot(true); }

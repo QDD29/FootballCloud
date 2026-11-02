@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-02",
+  "branch": "feature/player-training",
+  "java": {
+    "reports": 93,
+    "tests": 2745,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nodeSuites": 40,
+  "pythonTests": 18,
+  "http": {
+    "port": 18098,
+    "trainingChecks": [
+      "test service health and fixed release",
+      "save ownership and isolated rosters",
+      "short, medium and long previews are read-only",
+      "recommendation handles fixed publication and identity evidence",
+      "start persists one active session and replays the same command",
+      "copy gives active training an independent ID and deadline",
+      "early completion and conflicting repeat are rejected",
+      "due completion applies simulated abilities once",
+      "market filter and own roster display the same simulated ability",
+      "public game snapshot remains unchanged after simulated gain",
+      "copied save completes independently without double applying original gain",
+      "free-agent departure interrupts active training in the same transaction",
+      "another user and save retain independent training history",
+      "test service restart restores training and bonus"
+    ],
+    "workspaceChecks": [
+      "development port, database and path are rejected before writes",
+      "ability order is stable across pages and fixes one publication",
+      "confirmed identity merges once and unmatched FC remains independent",
+      "incompatible version tuple and public POST are rejected",
+      "original source favorites and eleven starters with empty bench persist",
+      "explicit REAL-only release returns source availability without changing active release",
+      "unknown REAL abilities remain unknown in a read-only training preview"
+    ]
+  },
+  "sourceChecks": {
+    "repository": "PASS",
+    "strictUtf8": "PASS",
+    "mojibakeWarnings": 0
+  },
+  "visual": {
+    "result": "NOT_EXECUTED",
+    "reason": "In-app browser navigation, AX/DOM inspection and screenshots fail with a browser component constraints error, including a user-opened tab. No alternative browser used after explicit in-app choice."
+  },
+  "review": "Author self-review; no independent reviewer",
+  "deployment": {
+    "state": "UP",
+    "port": 18088,
+    "verifiedAssetHashes": 19,
+    "publicPlayerCount": 1250,
+    "sourceErrors": 0,
+    "existingAccountCount": 1,
+    "existingSaveCount": 1,
+    "existingLineupCount": 1,
+    "existingDataCheck": "SELECT counts only; no password changes or test writes in development"
+  },
+  "merge": "Draft PR; no merge to main"
+}

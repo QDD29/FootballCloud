@@ -22,7 +22,7 @@
   let applied=null,replaying=false;
   contextControls.forEach(c=>c?.addEventListener('change',()=>{applied=null;}));
   function updateSummary(){summary.textContent=controls().filter(c=>c.value&&c.value!=='ALL').map(c=>{const label=c.closest('label')?.querySelector('span')?.textContent||'';return label+' '+(c.tagName==='SELECT'?c.selectedOptions[0]?.textContent:c.value);}).filter(Boolean).join(' · ')||'全部条件';}
-  const drawer=createDrawer({trigger,title,readApplied:()=>applied||read(),readDraft:read,writeDraft:write,applyDraft:async values=>{if(controls().some(c=>c.checkValidity&&!c.checkValidity()))throw Error('请检查筛选条件中的数值或日期。');replaying=true;try{await apply?.();applied=copy(values);updateSummary();}finally{replaying=false;}}});
+  const drawer=createDrawer({trigger,title,readApplied:()=>{if(!applied)applied=copy(read());return applied;},readDraft:read,writeDraft:write,applyDraft:async values=>{if(controls().some(c=>c.checkValidity&&!c.checkValidity()))throw Error('请检查筛选条件中的数值或日期。');replaying=true;try{await apply?.();applied=copy(values);updateSummary();}finally{replaying=false;}}});
   drawer.content.append(panel);panel.classList.add('workspace-filter-content');
   ['input','change','keydown'].forEach(type=>drawer.content.addEventListener(type,event=>{if(!replaying&&drawer.dialog.open){if(type==='keydown'&&event.key==='Enter'){event.preventDefault();drawer.apply();}event.stopPropagation();}},true));
   panel.querySelectorAll('button').forEach(button=>{if(['real-apply','market-search'].includes(button.id))button.hidden=true;});

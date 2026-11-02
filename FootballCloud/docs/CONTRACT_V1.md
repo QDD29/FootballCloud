@@ -6,7 +6,7 @@
 
 版本参数为releaseId、catalogPublicationId、realPublicationId、gameSnapshotId、mappingVersion，后两者兼容snapshotId、identityMappingVersion。显式参数必须属于同一清单；首次缺省取活动清单，响应sources返回完整版本；分页、详情沿用该组合，不混入新活动版本。查询keyword、source=ALL/REAL/GAME/LINKED（REAL/GAME含对应已关联记录）、seasonId、teamId+teamSource、position、ranges（最多12个审定能力区间）、sortBy=name/real.<code>/fc.<code>、sortDirection=asc/desc、page及pageSize。缺省姓名升序、每页20；能力未知排末尾、0保留，同值按主ID稳定排序。
 
-列表data包含items,total,page,pageSize,sources,availability,seasons,metricDefinitions。FC-only记录在所选现实赛季下保留；现实记录使用该赛季可核验名单。来源球队单独标注，不代表现实合同。POST及非法区间、未知排序字段、未发布/混搭版本拒绝；公开资料不叠加模拟训练结果。
+列表data包含items,total,page,pageSize,sources,availability,errors,seasons,teams,metricDefinitions,attributeDefinitions。availability按REAL/GAME返回AVAILABLE、UNAVAILABLE（清单缺少来源）或ERROR（读取失败）；errors提供不含底层异常信息的来源错误。单源读取失败不丢弃另一来源数据，页面提供重试。FC-only记录在所选现实赛季下保留；现实记录使用该赛季可核验名单。来源球队单独标注，不代表现实合同。POST及非法区间、未知排序字段、未发布/混搭版本拒绝；公开资料不叠加模拟训练结果。
 
 ## 2026-10-29 球员训练（SIMULATION）
 
@@ -17,7 +17,7 @@
 | `GET /me/lineup-saves/{saveId}/training/players` | 当前效力于本队的模拟球员，附活动训练摘要 |
 | `GET /me/lineup-saves/{saveId}/training/preview` | 查询参数 `playerId,direction,tier`；返回三个属性的基准、当前值、预计增益、预计值、`finishesAt` 和 `previewHash`，无业务写入 |
 | `GET /me/lineup-saves/{saveId}/training/players/{playerId}/recommendations` | 固定发布中最近 5 场可靠出场的推荐依据；身份或指标不足返回原因，仍可手动训练 |
-| `GET /me/lineup-saves/{saveId}/training/players/{playerId}/abilities` | 当前存档内模拟能力投影及独立增益，未知原始值仍为 `null` |
+| `GET /me/lineup-saves/{saveId}/training/players/{playerId}/abilities` | 当前存档内模拟能力投影及独立增益，每项含label、baselineKnown、baselineValue、value、simulationBonus；未知原始值仍为 `null`，封顶不会改变基准 |
 | `GET /me/lineup-saves/{saveId}/training?playerId=...` | 该球员在此场景的训练历史和状态 |
 | `POST /me/lineup-saves/{saveId}/training` | `playerId,direction,tier,previewHash,idempotencyKey`；按服务端当前时间开始，每名球员同时最多一项 |
 | `POST /me/lineup-saves/{saveId}/training/{trainingId}/complete` | `expectedVersion,idempotencyKey`；到期后手动完成，恰好应用一次模拟增益 |

@@ -5,6 +5,7 @@ import secrets
 import subprocess
 import time
 import uuid
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from http_client import Client, ROOT
@@ -13,9 +14,7 @@ META_PATH = ROOT / '.local/training-test-runtime.json'
 REPORT = ROOT / '.runtime/training-test/acceptance.json'
 
 
-def guard():
-    meta = json.loads(META_PATH.read_text(encoding='utf-8'))
-    dev = json.loads((ROOT / '.local/runtime.json').read_text(encoding='utf-8-sig'))
+def validate_runtime(meta, dev):
     address = urlsplit(meta['url'])
     if meta['state'] != 'server-staged' or meta['host'] != '127.0.0.1' or address.hostname != '127.0.0.1':
         raise ValueError('Training test server is not isolated on localhost')
@@ -25,7 +24,20 @@ def guard():
         raise ValueError('Training test database is not isolated')
     if Path(meta['testRoot']).resolve() != (ROOT / '.runtime/training-test').resolve():
         raise ValueError('Training test files are outside approved E: runtime')
+    for field, folder in (('wildflyBase', 'wildfly'), ('tomcatBase', 'tomcat')):
+        if Path(meta[field]).resolve() != (Path(meta['testRoot']) / folder).resolve():
+            raise ValueError('Training server base is outside the isolated runtime')
+    configuration = ET.parse(Path(meta['wildflyBase']) / 'configuration/standalone.xml')
+    urls = [n.text for n in configuration.iter() if n.tag.endswith('connection-url')]
+    expected = 'jdbc:mysql://127.0.0.1:' + str(meta['mysqlPort']) + '/' + meta['schema']
+    if not any(value and value.split('?')[0] == expected for value in urls):
+        raise ValueError('The staged server datasource does not match the isolated schema')
     return meta, dev
+
+
+def guard():
+    return validate_runtime(json.loads(META_PATH.read_text(encoding='utf-8')),
+                            json.loads((ROOT / '.local/runtime.json').read_text(encoding='utf-8-sig')))
 
 
 def rows(data):
@@ -148,6 +160,8 @@ def main():
 
     start_body = {'playerId': player, 'direction': 'SHOOTING', 'tier': 'SHORT',
                   'previewHash': previews['SHORT']['previewHash'], 'idempotencyKey': key()}
+    # Deliberately discard the first successful response, as after a lost connection.
+    data(owner, 'POST', train, start_body)
     started = data(owner, 'POST', train, start_body)
     assert started['status'] == 'ACTIVE'
     check('start persists one active session and replays the same command', lambda: {
@@ -166,6 +180,7 @@ def main():
     check('copy gives active training an independent ID and deadline', lambda: {'original': started['id'], 'copy': copy_session['id']})
     before = data(owner, 'GET', train + '/players/' + player + '/abilities')
     assert before['source'] == 'SIMULATED'
+    assert before['attributes']['finishing']['baselineValue'] == before['attributes']['finishing']['value']
     check('early completion and conflicting repeat are rejected', lambda: {'active': started['id']})
 
     # This mutation is confined to the test schema and is never exposed as an HTTP command.
@@ -183,6 +198,9 @@ def main():
         'before': before['attributes'].get('finishing'), 'after': after['attributes'].get('finishing')})
     trained_value = after['attributes']['finishing']['value']
     assert trained_value is not None
+    assert after['attributes']['finishing']['baselineValue'] == before['attributes']['finishing']['baselineValue']
+    assert after['attributes']['finishing']['simulationBonus'] == 1
+    assert len(rows(data(owner, 'GET', train + '?' + urlencode({'playerId': player})))) == 1
     market = data(owner, 'GET', '/scenarios/' + mine['contextId'] + '/market?' + urlencode({
         'q': 'Leandro Trossard', 'attributeCode': 'finishing', 'minValue': trained_value,
         'maxValue': trained_value, 'pageSize': 100}))

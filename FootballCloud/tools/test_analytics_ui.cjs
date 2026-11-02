@@ -45,7 +45,7 @@ function setup(){
  const registry=new Map(),events={},requests=[],pending=[],plots=[],storage=new Map();let release={releaseId:'release-1',realPublicationId:'real-v1',gameSnapshotId:'game-v1'};
  const document={createElement:tag=>new Element(tag,registry),getElementById:id=>registry.get(id),documentElement:new Element('html',registry)};
  const root=new Element('div',registry);root.id='analytics-root';
- const Plotly={react:async(chart,data,layout,config)=>{assert.equal(config.scrollZoom,false);assert.equal(config.doubleClick,false);chart.data=data;chart.layout=layout;plots.push({data,layout});},purge(chart){chart.data=null;chart.handlers={};},relayout:async()=>{},Plots:{resize(){}}};
+ const Plotly={react:async(chart,data,layout,config)=>{assert.equal(config.scrollZoom,false);assert.equal(config.doubleClick,false);if(layout.scene)assert.equal(layout.scene.dragmode,false,'3D scene must default to fixed interaction');chart.data=data;chart.layout=layout;plots.push({data,layout});},purge(chart){chart.data=null;chart.handlers={};},relayout:async()=>{},Plots:{resize(){}}};
  const window={fcAnalyticsModel:model,Plotly,fcApp:{getRelease:()=>release,positionLabel:value=>value,failureMessage:error=>error.message,navigate(){},request:async url=>{
    requests.push(url);const parsed=new URL(url,'http://local');let data;
    if(parsed.pathname==='/competitions')data=[{id:'REAL:PL:COMP:PL',name:'Premier League'}];

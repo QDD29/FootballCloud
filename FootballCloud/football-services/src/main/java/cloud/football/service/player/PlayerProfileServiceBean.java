@@ -9,7 +9,7 @@ public class PlayerProfileServiceBean implements DomainEndpoint {
  public ApiResponse handle(ApiRequest request,Actor actor){
   Requests.method(request,"GET");PlayerProfileLoader.Data data=loader.load(request);
   if("/player-profiles".equals(request.path)){PlayerProfileQuery.Query query=PlayerProfileQuery.parse(request.query,data.allowedRealMetrics,data.allowedFcCodes);PlayerProfileQuery.Page page=PlayerProfileQuery.select(PlayerProfileQuery.merge(data.realRows,data.gameRows,data.confirmedGameToReal),query);
-   return Json.ok(request,Json.map("items",page.items,"total",page.total,"page",page.page,"pageSize",page.pageSize,"sources",data.sources,"availability",data.availability,"teams",teams(data),"seasons",data.seasons,"metricDefinitions",data.metricDefinitions,"attributeDefinitions",data.attributeDefinitions));}
+   return Json.ok(request,Json.map("items",page.items,"total",page.total,"page",page.page,"pageSize",page.pageSize,"sources",data.sources,"availability",data.availability,"errors",data.errors,"teams",teams(data),"seasons",data.seasons,"metricDefinitions",data.metricDefinitions,"attributeDefinitions",data.attributeDefinitions));}
   if(request.path.startsWith("/player-profiles/")&&request.path.substring(17).indexOf('/')<0)return Json.ok(request,loader.detail(data,request.path.substring(17)));
   throw new DomainException("NOT_FOUND","球员资料接口不存在");
  }
