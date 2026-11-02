@@ -979,6 +979,7 @@
   window.addEventListener('fc:open-real-record', async event => {
     const record = event.detail || {}; const type = String(record.type || '').toUpperCase(); const id = record.subjectId;
     if (!id || !['TEAM', 'PLAYER', 'MATCH'].includes(type)) return;
+    if (type === 'PLAYER' && window.fcPlayerProfiles?.open) return window.fcPlayerProfiles.open({id,sources:record.version?{catalogPublicationId:record.version}:{},seasonId:record.seasonId});
     const tab = type === 'MATCH' ? 'matches' : type === 'TEAM' ? 'teams' : 'players';
     const fragment = type === 'MATCH' ? 'schedule' : tab;
     try {
@@ -1001,6 +1002,7 @@
   window.addEventListener('fc:analysis-open-real', event => {
     const detail = event.detail || {};
     if (!detail.id) return;
+    if (window.fcPlayerProfiles?.open) return window.fcPlayerProfiles.open({id:detail.id,sources:detail.version?{realPublicationId:detail.version}:{},seasonId:detail.seasonId});
     window.dispatchEvent(new CustomEvent('fc:open-real-record', { detail: { type: 'PLAYER', subjectId: detail.id,
       seasonId: detail.seasonId, version: detail.version || (app.getRelease() || {}).realPublicationId } }));
   });
@@ -1014,6 +1016,7 @@
     }
   });
   if (window.fcWorkspaceControls) window.fcWorkspaceControls.mountFilters(els.competition.closest('.filter-panel'), {title:'赛事筛选', contextControls:[els.competition,els.season,els.refresh], apply:()=>{applyFilters(true);}});
+  window.addEventListener('fc:open-real-performance', async event => { const d=event.detail||{};if(!d.id)return;if(!state.loaded)await loadStructure();state.openingRecord=true;try{app.navigate('real','schedule','matches');}finally{state.openingRecord=false;}await loadCurrentTab();await showPlayer(d.id,d.seasonId,d.version); });
   const initialTabs = { home: 'home', schedule: 'matches', teams: 'teams', players: 'players', leaderboards: 'leaderboards', standings: 'standings', competitions: 'competitions' };
   setTab(initialTabs[location.hash.slice(1)] || 'home', false);
 })();

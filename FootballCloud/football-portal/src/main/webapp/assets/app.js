@@ -1184,24 +1184,25 @@
   }
 
   const viewElements = {
-    home: $('#home-view'), training: $('#training-view'), game: $('#game-view'), real: $('#real-view'), analytics: $('#analytics-view'), simulation: $('#simulation-view'), personal: $('#personal-view'), admin: $('#admin-view'), users: $('#users-view')
+    players: $('#players-view'), home: $('#home-view'), training: $('#training-view'), game: $('#game-view'), real: $('#real-view'), analytics: $('#analytics-view'), simulation: $('#simulation-view'), personal: $('#personal-view'), admin: $('#admin-view'), users: $('#users-view')
   };
   function navigate(view, fragment, realTab) {
     closeUserMenu();
+    if (view === 'real' && (realTab === 'players' || fragment === 'players') || view === 'game' && fragment !== 'game-comparison') view = 'players';
     const target = viewElements[view] ? view : 'game';
     Object.entries(viewElements).forEach(([key, element]) => { element.hidden = key !== target; element.classList.toggle('active', key === target); });
     const resolvedRealTab = target === 'real' && fragment === 'home' ? 'home' : realTab;
-    const activeKey = target === 'training' ? 'workspace' : target === 'game' ? 'players' : target === 'real' ? (resolvedRealTab === 'standings' ? 'leaderboards' : fragment === 'schedule' ? 'schedule' : (resolvedRealTab || fragment || 'home')) : (target === 'personal' ? 'workspace' : target === 'simulation' ? 'market' : target === 'analytics' ? 'analysis' : target);
+    const activeKey = target === 'players' ? 'players' : target === 'training' ? 'workspace' : target === 'game' ? 'players' : target === 'real' ? (resolvedRealTab === 'standings' ? 'leaderboards' : fragment === 'schedule' ? 'schedule' : (resolvedRealTab || fragment || 'home')) : (target === 'personal' ? 'workspace' : target === 'simulation' ? 'market' : target === 'analytics' ? 'analysis' : target);
     const links = [...document.querySelectorAll('[data-view-target]')];
     const visible = link => !link.hidden && link.getClientRects().length > 0;
     const activeLink = links.find(link => visible(link) && link.dataset.nav === activeKey)
       || links.find(link => link.dataset.nav === activeKey)
       || links.find(link => visible(link) && link.dataset.viewTarget === target);
     links.forEach(link => { const active = link === activeLink; link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
-    const viewLabels = { home: '欢迎来到足球云', training: '球员训练', game: '能力', analytics: '球员分析', real: ({ home: '英超首页', competitions: '赛事中心', teams: '英超球队', players: '英超球员', schedule: '英超赛程', leaderboards: '英超榜单' }[activeKey] || '英超数据'), simulation: '模拟市场', personal: '我的空间', admin: '数据管理', users: '账号管理' };
-    const contextLabels = { home: '足球云', training: '模拟训练', game: '球员能力', analytics: '综合分析', real: '足球数据', simulation: '模拟转会', personal: '个人空间', admin: '平台维护', users: '平台维护' };
+    const viewLabels = { players: '球员', home: '欢迎来到足球云', training: '球员训练', game: '能力', analytics: '球员分析', real: ({ home: '英超首页', competitions: '赛事中心', teams: '英超球队', players: '英超球员', schedule: '英超赛程', leaderboards: '英超榜单' }[activeKey] || '英超数据'), simulation: '模拟市场', personal: '我的空间', admin: '数据管理', users: '账号管理' };
+    const contextLabels = { players: '统一球员资料', home: '足球云', training: '模拟训练', game: '球员能力', analytics: '综合分析', real: '足球数据', simulation: '模拟转会', personal: '个人空间', admin: '平台维护', users: '平台维护' };
     const playerModes = $('#player-mode-tabs');
-    playerModes.hidden = !(target === 'game' || target === 'real' && activeKey === 'players');
+    playerModes.hidden = true;
     playerModes.querySelectorAll('a').forEach(link => { const selected = link.dataset.playerMode === target; link.classList.toggle('active', selected); if (selected) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
     document.documentElement.dataset.workspaceView = target;
     $('#global-view-name').textContent = viewLabels[target];
@@ -1271,6 +1272,7 @@
   else if (initialFragment === 'workspace') navigate('personal', 'workspace');
   else if (initialFragment === 'admin') navigate('admin', 'admin');
   else if (initialFragment === 'users') navigate('users', 'users');
+  else if (initialFragment === 'game-comparison') navigate('game', 'game-comparison');
   else if (initialFragment === 'game') navigate('game', 'game');
   else if (initialFragment === 'analysis') navigate('analytics', 'analysis');
   else navigate('home', 'home');
@@ -1281,7 +1283,7 @@
     if (['competitions', 'teams', 'players', 'schedule', 'leaderboards', 'standings'].includes(fragment)) {
       navigate('real', fragment, fragment === 'schedule' ? 'matches' : fragment);
     } else {
-      const targets = { home: 'home', training: 'training', market: 'simulation', workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics' };
+      const targets = { 'game-comparison': 'game', home: 'home', training: 'training', market: 'simulation', workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics' };
       if (targets[fragment]) navigate(targets[fragment], fragment);
     }
   });
@@ -1307,6 +1309,7 @@
   window.addEventListener('fc:open-game-player', async event => {
     const { subjectId, version } = event.detail || {};
     if (!subjectId || !version) return;
+    if (window.fcPlayerProfiles?.open) return window.fcPlayerProfiles.open({id:subjectId,sources:{gameSnapshotId:version}});
     navigate('game', 'game');
     if (state.snapshotId !== version) {
       state.snapshotId = version;
@@ -1329,7 +1332,7 @@
     const ids = [...new Set(Array.isArray(detail.ids) ? detail.ids : [])].filter(id => typeof id === 'string' && /^GAME:FC26:PLAYER:\d+$/.test(id));
     if (!snapshotId || ids.length < 2 || ids.length > 3) { announce('请选择同一快照中的 2–3 名 FC 球员。'); return; }
     const serial = ++analysisComparisonSerial;
-    navigate('game', 'game');
+    navigate('game', 'game-comparison');
     try {
       if (state.snapshotId !== snapshotId) {
         state.snapshotId = snapshotId; ++state.directorySerial; resetPlayerDetail();

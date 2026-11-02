@@ -22,11 +22,11 @@ public class PlayerProfileLoader {
   public List<Map<String,Object>> realRows=new ArrayList<>(),gameRows=new ArrayList<>();
   public Map<String,String> confirmedGameToReal=new LinkedHashMap<>();
   public Set<String> allowedRealMetrics=new LinkedHashSet<>(),allowedFcCodes=new LinkedHashSet<>();
-  public List<Object> metricDefinitions=new ArrayList<>(),seasons=new ArrayList<>();
+  public List<Object> metricDefinitions=new ArrayList<>(),attributeDefinitions=new ArrayList<>(),seasons=new ArrayList<>();
  }
  @SuppressWarnings("unchecked") public Data load(ApiRequest request){
   Data d=new Data();d.sources.putAll(publication.resolveProfileSources(request));
-  for(AnalyticsMetric m:AnalyticsMetric.metrics("REAL")){d.allowedRealMetrics.add(m.code);d.metricDefinitions.add(m.view());}d.allowedFcCodes.addAll(GameFieldDictionary.approved().keySet());
+  for(AnalyticsMetric m:AnalyticsMetric.metrics("REAL")){d.allowedRealMetrics.add(m.code);d.metricDefinitions.add(m.view());}d.allowedFcCodes.addAll(GameFieldDictionary.approved().keySet());for(AnalyticsMetric m:AnalyticsMetric.metrics("GAME"))d.attributeDefinitions.add(m.view());
   String cat=request.parameter("catalogPublicationId"),real=request.parameter("realPublicationId"),snap=request.parameter("gameSnapshotId"),mapping=request.parameter("mappingVersion"),season=request.parameter("seasonId");
   if(cat!=null){List<CatalogEntry> seasons=catalog.entries(cat,"SEASON",null,null,0,Integer.MAX_VALUE);seasons.sort((a,b)->b.publicId.compareTo(a.publicId));
    for(CatalogEntry s:seasons)d.seasons.add(Json.map("id",s.publicId,"name",s.name));
@@ -51,7 +51,7 @@ public class PlayerProfileLoader {
  }
  public Map<String,Object> detail(Data data,String id){for(Map<String,Object> row:PlayerProfileQuery.merge(data.realRows,data.gameRows,data.confirmedGameToReal))if(id.equals(row.get("id"))||id.equals(row.get("gamePlayerId"))){
   Map<String,Object> real=null,fc=null;for(Map<String,Object> r:data.realRows)if(r.get("id").equals(row.get("realPlayerId")))real=r;for(Map<String,Object> r:data.gameRows)if(r.get("id").equals(row.get("gamePlayerId")))fc=r;
-  return Json.map("identity",row,"real",real,"game",fc,"sources",data.sources,"availability",data.availability,"metricDefinitions",data.metricDefinitions);
+  return Json.map("identity",row,"real",real,"game",fc,"sources",data.sources,"availability",data.availability,"metricDefinitions",data.metricDefinitions,"attributeDefinitions",data.attributeDefinitions);
  }throw new DomainException("NOT_FOUND","所选发布中没有此球员");}
  private static String text(String json,String key){try{return Json.MAPPER.readTree(json).path(key).asText(null);}catch(Exception e){throw new DomainException("DATASET_INVALID","球员来源记录无法解析");}}
 }
