@@ -1,5 +1,13 @@
 # API v1 详细契约
 
+## 2026-11-02 统一球员资料（只读）
+
+`GET /player-profiles`先按同一已发布清单中的唯一双向CONFIRMED身份合并REAL/GAME，再筛选、全结果排序和分页。`GET /player-profiles/{id}`接受统一主ID或原FC ID，返回identity、real、game、availability、sources；未关联来源为null。
+
+版本参数为releaseId、catalogPublicationId、realPublicationId、gameSnapshotId、mappingVersion，后两者兼容snapshotId、identityMappingVersion。显式参数必须属于同一清单；首次缺省取活动清单，响应sources返回完整版本；分页、详情沿用该组合，不混入新活动版本。查询keyword、source=ALL/REAL/GAME/LINKED（REAL/GAME含对应已关联记录）、seasonId、teamId+teamSource、position、ranges（最多12个审定能力区间）、sortBy=name/real.<code>/fc.<code>、sortDirection=asc/desc、page及pageSize。缺省姓名升序、每页20；能力未知排末尾、0保留，同值按主ID稳定排序。
+
+列表data包含items,total,page,pageSize,sources,availability,seasons,metricDefinitions。FC-only记录在所选现实赛季下保留；现实记录使用该赛季可核验名单。来源球队单独标注，不代表现实合同。POST及非法区间、未知排序字段、未发布/混搭版本拒绝；公开资料不叠加模拟训练结果。
+
 ## 2026-10-29 球员训练（SIMULATION）
 
 所有路径以 `/football-portal/api/v1` 为前缀，`{saveId}` 必须是当前登录用户拥有且未归档的托管模拟存档。训练归属于该存档的场景、球队和球员；写请求沿用会话 CSRF。服务端使用电脑系统时间，短、中、长分别为 24、72、168 小时。
