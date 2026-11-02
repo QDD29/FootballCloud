@@ -7,9 +7,9 @@
   panel.id = 'training-panel';
   panel.className = 'panel training-panel';
   panel.hidden = true;
-  panel.innerHTML = `<div class="panel-heading"><div><span class="section-kicker">当前模拟存档</span><h2 id="training-title">球员训练</h2></div><button id="training-close" type="button" class="quiet-button">返回我的空间</button></div>
+  panel.innerHTML = `<div class="panel-heading"><div class="workspace-illustrated-heading"><div><span class="section-kicker">当前模拟存档</span><h2 id="training-title">球员训练</h2></div><img class="workspace-heading-art" src="assets/artwork/football-workspace-tactics.png" alt="" width="72" height="72"></div><button id="training-close" type="button" class="quiet-button">返回我的空间</button></div>
     <div id="training-status" class="directory-status" role="status"></div>
-    <div class="training-grid"><label class="filter-field"><span>选择球员</span><select id="training-player"></select></label><label class="filter-field"><span>训练方向</span><select id="training-direction"><option value="SHOOTING">射门</option><option value="PASSING">传球</option><option value="FITNESS">体能与速度</option><option value="DEFENDING">防守</option><option value="GOALKEEPING">门将</option></select></label><label class="filter-field"><span>训练时长</span><select id="training-tier"><option value="SHORT">短期 · 1 天 · 每项 +1</option><option value="MEDIUM">中期 · 3 天 · 每项 +2</option><option value="LONG">长期 · 7 天 · 每项 +3</option></select></label></div>
+    <div class="training-grid"><div class="training-player-field"><select id="training-player" hidden aria-label="当前训练球员"></select><div id="training-player-choice"></div></div><fieldset class="training-choice-field"><legend>训练方向</legend><select id="training-direction" hidden aria-label="训练方向"><option value="SHOOTING">射门</option><option value="PASSING">传球</option><option value="FITNESS">体能与速度</option><option value="DEFENDING">防守</option><option value="GOALKEEPING">门将</option></select><div id="training-direction-buttons" class="training-choice-group"></div></fieldset><fieldset class="training-choice-field"><legend>训练时长 · 每项预计增益</legend><select id="training-tier" hidden aria-label="训练时长"><option value="SHORT">短期</option><option value="MEDIUM">中期</option><option value="LONG">长期</option></select><div id="training-tier-buttons" class="training-choice-group"></div></fieldset></div>
     <div class="training-columns"><div><h3>当前能力与训练后预计</h3><div id="training-abilities"></div><details><summary>原始基准与累计模拟增益</summary><div id="training-baselines"></div></details><h3>近期表现与推荐</h3><div id="training-recommendations" class="training-note"></div><h3>预览 · 模拟能力</h3><div id="training-preview" class="training-note"></div><button id="training-start" type="button" class="primary-button" disabled>开始训练</button><button id="training-retry" type="button" class="quiet-button" hidden>核实并重试原请求</button><p id="training-recovery" role="status"></p></div><div><h3>训练进度</h3><div id="training-history" class="training-note"></div></div></div>`;
   host.append(panel);
   const el = id => panel.querySelector(`#training-${id}`);
@@ -17,6 +17,10 @@
   const tiers = { SHORT: '短期 · 1 天', MEDIUM: '中期 · 3 天', LONG: '长期 · 7 天' };
   const reasons = { ZERO_GOALS: '进球合计', ZERO_FPL_ASSISTS: 'FPL 助攻合计', ZERO_FPL_CLEAN_SHEETS: 'FPL 零封合计（团队指标）', RECORDED_SAVES: '扑救记录合计' };
   const labels = { SHOOTING: '射门', PASSING: '传球', FITNESS: '体能与速度', DEFENDING: '防守', GOALKEEPING: '门将' };
+  const controls = window.fcSelectionControls;
+  const directionButtons = controls.group({ host: el('direction-buttons'), select: el('direction'), choices: Object.entries(labels) });
+  const tierButtons = controls.group({ host: el('tier-buttons'), select: el('tier'), choices: [['SHORT', '1 天 · +1'], ['MEDIUM', '3 天 · +2'], ['LONG', '7 天 · +3']] });
+  const playerChoice = controls.player({ host: el('player-choice'), select: el('player') });
   const state = { userId: null, saveId: null, generation: 0, busy: false, preview: null, history: [], timer: null, command: 0, commands: null, pendingError: null, abilityValues: {} };
   const path = suffix => `/me/lineup-saves/${encodeURIComponent(state.saveId)}/training${suffix}`;
   const current = generation => generation === state.generation && state.saveId && app.getSession().user && app.getSession().user.id === state.userId;
@@ -24,14 +28,15 @@
   const key = () => window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() : `training-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const request = (suffix, options) => app.request(path(suffix), options);
   function pendingCommand(){try{return state.commands?.pending()||null;}catch(e){state.pendingError=e.message;return {invalid:true};}}
-  function syncCommands(){const pending=pendingCommand(),blocked=state.busy||!!pending||!!state.pendingError;['player','direction','tier'].forEach(name=>{el(name).disabled=blocked;});el('start').disabled=blocked||!state.preview||state.history.some(row=>row.status==='ACTIVE');el('retry').hidden=!pending||Boolean(pending.invalid);el('retry').disabled=state.busy;el('recovery').textContent=state.pendingError||(pending?'上次请求结果待核实。请重试原请求，系统会使用相同请求标识核对结果。':state.commands&&!state.commands.persistent?'浏览器临时存储不可用，请在关闭页面前确认操作结果。':'');}
+  function syncCommands(){const pending=pendingCommand(),blocked=state.busy||!!pending||!!state.pendingError;['player','direction','tier'].forEach(name=>{el(name).disabled=blocked;});directionButtons.sync();tierButtons.sync();playerChoice.sync();el('start').disabled=blocked||!state.preview||state.history.some(row=>row.status==='ACTIVE');el('retry').hidden=!pending||Boolean(pending.invalid);el('retry').disabled=state.busy;el('recovery').textContent=state.pendingError||(pending?'上次请求结果待核实。请重试原请求，系统会使用相同请求标识核对结果。':state.commands&&!state.commands.persistent?'浏览器临时存储不可用，请在关闭页面前确认操作结果。':'');}
   function setBusy(value) { state.busy=value;syncCommands(); }
 
   function clear() {
-    state.generation++; state.command++; state.saveId = null; state.preview = null; state.history = []; state.commands=null;state.pendingError=null;state.abilityValues={};setBusy(false);
+    playerChoice.close(); state.generation++; state.command++; state.saveId = null; state.preview = null; state.history = []; state.commands=null;state.pendingError=null;state.abilityValues={};setBusy(false);
     if (state.timer) clearInterval(state.timer);
     state.timer = null; panel.hidden = true; el('start').disabled = true;
     ['player', 'preview', 'history', 'recommendations','abilities','baselines'].forEach(name => el(name).replaceChildren());
+    playerChoice.sync();
     const empty = document.querySelector('#training-empty'); if (empty) empty.hidden = false;
   }
   function line(target, title, detail) {
@@ -46,7 +51,8 @@
     if (!state.history.length) { target.textContent = '尚无训练记录。'; return; }
     state.history.forEach(item => {
       const remaining = Math.max(0, item.finishesAt - Date.now());
-      const status = item.status === 'ACTIVE' ? remaining ? `进行中 · 剩余 ${Math.floor(remaining / 86400000)} 天 ${Math.floor(remaining % 86400000 / 3600000)} 小时 ${Math.ceil(remaining % 3600000 / 60000)} 分钟` : '已到期，可完成' : item.status === 'COMPLETED' ? '已完成' : '已中断';
+      const minutes = Math.ceil(remaining / 60000);
+      const status = item.status === 'ACTIVE' ? remaining ? `进行中 · 剩余 ${Math.floor(minutes / 1440)} 天 ${Math.floor(minutes % 1440 / 60)} 小时 ${minutes % 60} 分钟` : '已到期，可完成' : item.status === 'COMPLETED' ? '已完成' : '已中断';
       const row = document.createElement('div'); row.className = 'training-history-item';
       line(row, `${labels[item.direction] || item.direction} · ${tiers[item.tier] || item.tier}`, status);
       line(row, '预计结束', date(item.finishesAt));

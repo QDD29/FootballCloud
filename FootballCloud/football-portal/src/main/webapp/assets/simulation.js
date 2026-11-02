@@ -382,6 +382,8 @@
         return media(team ? 'team' : 'player', record ? team ? originalTeamId(record) : originalPlayerId(record) : null, name);
       },
       canQuote: canQuotePlayer, isFree: explicitFreeAgent,
+      getDirectory: () => ({ players: state.candidates, page: state.marketPage, pageSize: state.marketPageSize, total: state.marketTotal }),
+      loadPage: page => loadMarket(page),
       prepare: player => {
         state.draftGeneration = (state.draftGeneration || 0) + 1;
         state.savingOffer = false; state.offerSaveSerial = (state.offerSaveSerial || 0) + 1; els.offerForm.inert = false;
@@ -1146,6 +1148,7 @@
   }
   async function loadMarket(page = state.marketPage) {
     if (marketDrawer && marketDrawer.dialog.open && !marketFiltersApplying) return;
+    state.desk?.setDirectoryLoading?.(true);
     const serial = ++state.marketSerial, scenarioSerial = state.serial;
     if (!validMarketRanges()) return;
     if (!state.scenario) { state.marketTotal = 0; state.marketPage = 1; marketPager.update(); return; }
@@ -1192,7 +1195,7 @@
         initialize.title = initialize.disabled ? '仅场景所有者可为待定球员初始化归属，并且须管理目标球队' : '';
         initialize.addEventListener('click', () => initializePlayer(player)); actions.append(initialize);
         const history = document.createElement('button'); history.type = 'button'; history.className = 'small-action'; history.textContent = '归属轨迹'; history.addEventListener('click', () => loadMembershipHistory(player)); actions.append(history); actionCell.append(actions);
-        row.append(actionCell); els.marketRows.append(row); 
+        row.append(actionCell); els.marketRows.append(row);
       });
       const previousShortlist = els.shortlistPlayer.value, previousShortlistOption = [...els.shortlistPlayer.options].find(option => option.value === previousShortlist);
       els.shortlistPlayer.replaceChildren(new Option('选择场景球员', ''));
@@ -1203,6 +1206,7 @@
       if (!state.candidates.length) { const row = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 11; td.textContent = '当前场景没有符合条件的候选。'; row.append(td); els.marketRows.append(row); }
       showStatus(els.marketStatus, '');
       refreshOfferButton();
+      state.desk?.setDirectoryLoading?.(false);
       if (state.desk) state.desk.refreshPicker();
     } catch (error) { if (serial !== state.marketSerial || scenarioSerial !== state.serial || !state.scenario || state.scenario.id !== scenarioId || key !== `${scenarioId}|${marketOptions(1)}`) return; showStatus(els.marketStatus, app.failureMessage(error), true); }
     finally { if (serial === state.marketSerial && scenarioSerial === state.serial) marketPager.update(); }

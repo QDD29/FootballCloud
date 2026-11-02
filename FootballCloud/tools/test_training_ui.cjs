@@ -8,6 +8,11 @@ class Node {
   append(...nodes) { this.children.push(...nodes); if (this.tagName === 'select' && !this.value && nodes.length) this.value = nodes[0].value; }
   replaceChildren(...nodes) { this.children = nodes; if (this.tagName === 'select') this.value = nodes[0]?.value || ''; }
   addEventListener(name, fn) { this.listeners[name] = fn; }
+  setAttribute(name, value) { (this.attributes ||= {})[name] = String(value); }
+  dispatchEvent(event) { return this.listeners[event.type]?.(event); }
+  showModal() { this.open = true; }
+  close() { this.open = false; this.listeners.close?.(); }
+  focus() {}
   scrollIntoView() {}
   querySelector(selector) { if (!this.nodes.has(selector)) this.nodes.set(selector, new Node(selector.endsWith('player') || selector.endsWith('direction') || selector.endsWith('tier') ? 'select' : 'div')); return this.nodes.get(selector); }
 }
@@ -24,7 +29,8 @@ function fixture() {
   } };
   const window = { fcTrainingCommand:require('../football-portal/src/main/webapp/assets/training-command.js'), fcApp: app, addEventListener: (name, fn) => { handlers[name] = fn; }, crypto: { randomUUID: () => 'key-1' } };
   const document = { querySelector: () => host, createElement: tag => new Node(tag) };
-  const context = { window, document, setInterval: () => ++timerCount, clearInterval() {}, Date, URLSearchParams, console };
+  const context = { window, document, Event: class { constructor(type) { this.type=type; } }, setInterval: () => ++timerCount, clearInterval() {}, Date, URLSearchParams, console };
+  vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname, '../football-portal/src/main/webapp/assets/selection-controls.js'), 'utf8'), context);
   host.nodes = new Map();
   const originalAppend = host.append.bind(host);
   host.append = (...nodes) => { nodes.forEach(node => { node.nodes = new Map(); }); originalAppend(...nodes); };
@@ -35,6 +41,10 @@ function fixture() {
 (async () => {
   const t = fixture(); t.el('direction').value = 'SHOOTING'; t.el('tier').value = 'SHORT'; await t.open();
   assert.equal(t.panel.hidden, false);
+  assert.equal(t.el('direction-buttons').children.length, 5, 'training directions are directly selectable buttons');
+  t.el('direction-buttons').children[1].listeners.click(); await new Promise(resolve => setImmediate(resolve));
+  assert.ok(t.calls.some(c=>c.url.includes('direction=PASSING')));
+  assert.equal(t.el('tier-buttons').children.length, 3);
   assert.ok(t.calls.some(c => c.url.includes('/me/lineup-saves/save-a/training/preview?')), JSON.stringify({calls:t.calls,status:t.el('status').textContent,player:t.el('player').value}));
   assert.match(t.el('preview').children[0].children[1].textContent, /原始值未知/);
   for (const tier of ['SHORT', 'MEDIUM', 'LONG']) {
@@ -58,6 +68,9 @@ function fixture() {
   evidence.app.request = url => url.includes('/recommendations') ? Promise.resolve({ data: { source: 'REAL_FIXED_PUBLICATION', recommendations: [{ direction: 'PASSING', reasonCode: 'ZERO_FPL_ASSISTS', knownCount: 3, total: 0 }], matches: [] } }) : evidenceRequest(url);
   await evidence.open(); assert.match(evidence.el('recommendations').children[0].children[1].textContent, /FPL.*0/);
   const completed = fixture(), completedRequest = completed.app.request;
+  const countdown = fixture(), countdownRequest = countdown.app.request;
+  countdown.app.request = url => url.includes('/training?') ? Promise.resolve({ data: [{ id:'active',status:'ACTIVE',direction:'PASSING',tier:'MEDIUM',finishesAt:Date.now()+3*86400000-1000 }] }) : countdownRequest(url);
+  await countdown.open(); assert.match(countdown.el('history').children[0].children[0].children[1].textContent,/剩余 3 天 0 小时 0 分钟/,'rounded minutes carry into hours and days');
   completed.app.request = url => url.includes('/training?') ? Promise.resolve({ data: [{ id: 'done', status: 'COMPLETED', direction: 'SHOOTING', tier: 'SHORT', finishesAt: Date.now(), actual: { finishing: { baselineKnown: true, gain: 1, value: 85 } } }] }) : completedRequest(url);
   await completed.open(); assert.match(completed.el('history').children[0].children[2].children[1].textContent, /实际 \+1.*85/);
   const race = fixture(); await race.open(); const raceRequest = race.app.request, posts = [];

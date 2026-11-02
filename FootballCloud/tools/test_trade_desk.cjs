@@ -79,6 +79,7 @@ function fixture() {
     configureTarget: club => calls.target.push(club), setCashPayer: () => {},
     syncExchange: async values => { calls.sync.push(Array.from(values, player => player.id)); if (sync) await sync(values); rows.replaceChildren(...values.map(player => { const row = el('div'), select = el('select'); select.dataset.extra = 'player'; select.value = player.id; row.append(field(select)); return row; })); },
     search: async club => { calls.search.push(club); if (search) await search(club); },
+    getDirectory: () => ({ players: [...players.values()], page: 1, pageSize: 25, total: players.size }),
     showTab: tab => calls.tabs.push(tab), confirm: async message => { calls.confirm.push(message); return confirm(message); }, status: () => {}, showDetail: () => {}
   };
   const desk = window.fcTradeDesk.create(adapter);
@@ -90,6 +91,23 @@ function fixture() {
 }
 
 (async () => {
+  const dropdown = fixture(), selectable = dropdown.player('dropdown-target', 'their');
+  await dropdown.click('找球员');
+  const quick = dropdown.host.querySelector('.trade-desk-player-select');
+  assert.ok(quick, 'market provides a player dropdown without requiring a name');
+  assert.ok(quick.children.some(option => option.value === selectable.id && option.textContent.includes('他队')));
+  quick.value = selectable.id; await quick.fire('change');
+  assert.equal(dropdown.calls.prepare.at(-1), selectable.id, 'dropdown enters the real quote flow');
+  const pages = fixture(); pages.player('own-only', 'my'); let requestedPage;
+  pages.adapter.getDirectory = () => ({ players: [], page: 1, pageSize: 25, total: 50 });
+  pages.adapter.loadPage = async page => { requestedPage = page; };
+  await pages.click('找球员');
+  assert.equal(pages.host.querySelector('.trade-desk-player-select').disabled, true);
+  await pages.click('下一页'); assert.equal(requestedPage, 2, 'empty eligible page must still allow browsing later players');
+  const loading = fixture(); const loadingPlayer = loading.player('during-load', 'their'); await loading.click('找球员');
+  assert.equal(typeof loading.desk.setDirectoryLoading, 'function'); loading.desk.setDirectoryLoading(true);
+  const loadingSelect = loading.host.querySelector('.trade-desk-player-select'); loadingSelect.value=loadingPlayer.id; await loadingSelect.fire('change');
+  assert.equal(loading.calls.prepare.length,0,'stale candidates cannot be selected while filters load');
   const f = fixture(), target = f.player('target', 'their'), a = f.player('a', 'my'), b = f.player('b', 'my'), third = f.player('third', 'my');
   assert.equal(f.host.querySelector('[data-sim-tab="desk"]').textContent, '发起交易');
   assert.equal(f.host.querySelector('.trade-desk-picker').querySelector('.market-panel'), f.adapter.marketPanel, 'one real directory is moved, not copied');

@@ -20,11 +20,13 @@
     const { host, tabs, marketPanel, shortlistPanel, composePanel, form } = adapter;
     if (!host || !tabs || !marketPanel || !composePanel || !form) return null;
     let contextKey = '', generation = 0, pickerGeneration = 0, busy = false, formError = false;
-    let primary = null, exchange = [], opponent = '', pickerRole = 'auto', pickerScope = '';
+    let primary = null, exchange = [], opponent = '', pickerRole = 'auto', pickerScope = '', directoryLoading = false;
     let lastType = form.elements.type.value, approvedTypeChange = false, editing = false;
     const desk = node('section', 'panel trade-desk'); desk.dataset.simSection = 'desk';
     const heading = node('div', 'trade-desk-heading');
     const headingText = node('div'); headingText.append(node('h2', '', '发起交易'));
+    const headingArt = node('img', 'workspace-heading-art'); headingArt.src = 'assets/artwork/football-workspace-tactics.png'; headingArt.alt = ''; headingArt.width = headingArt.height = 72;
+    headingText.append(headingArt); headingText.className = 'workspace-illustrated-heading';
     const headingActions = node('div', 'trade-desk-heading-actions');
     const browse = button('找球员', 'primary-button trade-desk-browse', () => openPicker('auto', ''));
     const newTrade = button('新交易', 'quiet-button', async () => {
@@ -55,8 +57,25 @@
     const pickerTitle = node('h2', '', '选择球员'); pickerTitle.id = 'trade-desk-picker-title';
     const pickerClose = button('关闭', 'quiet-button', closePicker, '关闭球员选择');
     pickerHead.append(pickerTitle, pickerClose);
+    const quick = node('div', 'trade-desk-quick-choice'), quickLabel = node('label', 'filter-field');
+    const quickSelect = node('select', 'trade-desk-player-select'); quickSelect.setAttribute('aria-label', '直接选择交易球员');
+    quickLabel.append(node('span', '', '选择球员 · 无需输入姓名'), quickSelect);
+    const quickPage = node('span', 'trade-desk-choice-page'); quickPage.setAttribute('role', 'status');
+    const pageButton = (text, step) => button(text, 'quiet-button', async () => {
+      if (!ready() || busy || directoryLoading || !adapter.loadPage) return;
+      const directory = adapter.getDirectory(), request = ++pickerGeneration, key = contextKey, token = generation;
+      quickSelect.disabled = quickPrev.disabled = quickNext.disabled = true;
+      await adapter.loadPage(directory.page + step);
+      if (request === pickerGeneration && current(key, token)) refreshPicker();
+    });
+    const quickPrev = pageButton('上一页', -1), quickNext = pageButton('下一页', 1);
+    quick.append(quickLabel, quickPrev, quickPage, quickNext);
+    quickSelect.addEventListener('change', async () => {
+      const player = adapter.getPlayer(quickSelect.value); quickSelect.value = '';
+      if (!quickSelect.disabled && canPick(player)) await choose(player);
+    });
     marketPanel.removeAttribute('data-sim-section'); marketPanel.hidden = false;
-    picker.append(pickerHead, marketPanel); host.append(picker);
+    picker.append(pickerHead, quick, marketPanel); host.append(picker);
     picker.addEventListener('cancel', closePicker);
     picker.addEventListener('click', event => { if (event.target === picker) closePicker(); });
     composePanel.removeAttribute('data-sim-section'); composePanel.hidden = true; desk.append(composePanel);
@@ -203,30 +222,48 @@
       picker.dataset.pickRole = role;
       if (!picker.open) picker.showModal();
       refreshPicker();
+      quickSelect.disabled = quickPrev.disabled = quickNext.disabled = true;
       try {
         await adapter.search(pickerScope);
         if (request !== pickerGeneration || !current(key, token)) return;
         refreshPicker();
-        const search = marketPanel.querySelector('#market-keyword'); if (search) search.focus();
+        quickSelect.focus();
       } catch (error) { if (request === pickerGeneration && current(key, token)) inform(error.message || '球员列表读取失败。', true); }
     }
     function refreshPicker() {
       if (!picker.open) return;
+      if (directoryLoading) { quickSelect.disabled = quickPrev.disabled = quickNext.disabled = true; return; }
       const scope = pickerRole === 'exchange' ? exchangeClub() : pickerScope;
       const clubSelect = marketPanel.querySelector('#market-club');
       if (clubSelect) { clubSelect.disabled = Boolean(scope); clubSelect.title = scope ? '当前货架限定本俱乐部；找球员可浏览全部' : ''; }
       marketPanel.dataset.deskScope = scope || '';
+      const directory = adapter.getDirectory ? adapter.getDirectory() : { players: [], page: 1, pageSize: 25, total: 0 };
+      quickSelect.replaceChildren();
+      const placeholder = node('option', '', '展开选择球员'); placeholder.value = ''; quickSelect.append(placeholder);
+      (directory.players || []).filter(canPick).forEach(player => {
+        const option = node('option', '', `${nameOf(player)} · ${player.clubName || adapter.clubName(player.owningClub)} · ${player.position || '位置未知'}`);
+        option.value = player.id; quickSelect.append(option);
+      });
+      quickSelect.value = ''; quickSelect.disabled = !ready() || busy || quickSelect.children.length <= 1;
+      const pages = Math.max(1, Math.ceil(directory.total / directory.pageSize));
+      quickPage.textContent = `${directory.page} / ${pages} 页 · 共 ${directory.total} 人`;
+      quickPrev.disabled = !adapter.loadPage || busy || directory.page <= 1;
+      quickNext.disabled = !adapter.loadPage || busy || directory.page >= pages;
       marketPanel.querySelectorAll('.desk-pick-player').forEach(action => {
         const player = adapter.getPlayer(action.dataset.playerId);
         const added = Boolean(player && (primary && primary.id === player.id || exchange.some(item => item.id === player.id)));
-        const owner = player && (free(player) ? FREE : player.owningClub);
-        let allowed = Boolean(player && ready() && !busy && adapter.canQuote(player) && !added);
-        if (scope) allowed = allowed && owner === scope;
-        if (pickerRole === 'exchange') allowed = allowed && canExchange() && owner === exchangeClub() && player.playingClub === owner && exchange.length < limit();
-        else if (owner === knownContext().actingClub) allowed = allowed && Boolean(opponent && opponent !== FREE);
+        const allowed = canPick(player);
         action.textContent = added ? '已添加' : '添加'; action.disabled = !allowed;
         action.title = allowed ? '' : added ? '球员已在当前交易中' : '当前货架不可添加此球员';
       });
+    }
+    function canPick(player) {
+      const scope = pickerRole === 'exchange' ? exchangeClub() : pickerScope;
+      if (directoryLoading || !player || !ready() || busy || !adapter.canQuote(player) || primary && primary.id === player.id || exchange.some(item => item.id === player.id)) return false;
+      const owner = free(player) ? FREE : player.owningClub;
+      if (scope && owner !== scope) return false;
+      if (pickerRole === 'exchange') return canExchange() && owner === exchangeClub() && player.playingClub === owner && exchange.length < limit();
+      return owner !== knownContext().actingClub || Boolean(opponent && opponent !== FREE);
     }
     async function changeOpponent(next) {
       if (next === opponent) return;
@@ -358,7 +395,7 @@
       editing = true; lastType = form.elements.type.value; render(); adapter.showTab('desk'); return true;
     }
     update();
-    return { update, choose, onSaved, showOffer, refreshPicker, edit };
+    return { update, choose, onSaved, showOffer, refreshPicker, edit, setDirectoryLoading(value) { directoryLoading=Boolean(value); refreshPicker(); } };
   }
   window.fcTradeDesk = Object.freeze({ create });
 })();

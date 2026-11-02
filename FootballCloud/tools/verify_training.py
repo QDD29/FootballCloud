@@ -44,6 +44,15 @@ def rows(data):
     return data if isinstance(data, list) else data.get('items', [])
 
 
+def validate_identity_fixture(matches, mapping, game_id, real_id):
+    current = [row for row in matches if row[0] == mapping]
+    if not current:
+        return False
+    if len(current) != 1 or tuple(current[0][1:]) != ('CONFIRMED', game_id, real_id):
+        raise AssertionError('Identity fixture is ambiguous')
+    return True
+
+
 def main():
     meta, dev = guard()
     base = meta['url'].rstrip('/') + '/api/v1'
@@ -103,7 +112,7 @@ def main():
     owner, owner_name, owner_password = create_user('owner')
     stranger, _, _ = create_user('stranger')
     release = data(owner, 'GET', '/releases/active')
-    # The single confirmed link is an explicit fixture inside the isolated test DB.
+    # Historical mappings are retained; only the fixed active release defines this fixture.
     game_id, real_id = 'GAME:FC26:PLAYER:207421', 'REAL:PL:PLAYER:116216'
     mapping = release['identityMappingVersion']
     if not re.fullmatch(r'[A-Za-z0-9_]{1,100}', mapping):
@@ -112,11 +121,10 @@ def main():
     real_name = sql("SELECT name FROM catalog_entry WHERE publicId='" + real_id + "' AND publicationId='" + release['catalogPublicationId'] + "' AND kind='PLAYER' LIMIT 1;")
     if source_name != 'Leandro Trossard' or source_name != real_name:
         raise AssertionError('Confirmed fixture identities do not match the fixed source')
-    existing = sql("SELECT COUNT(*) FROM player_identity_match WHERE game_player_id='" + game_id + "' OR real_player_id='" + real_id + "';")
-    if existing == '0':
-        sql("INSERT INTO player_identity_match(game_player_id,real_player_id,status,evidence,reviewer_id,mapping_version,reviewed_at,version) VALUES ('" + game_id + "','" + real_id + "','CONFIRMED','isolated QA fixture: manually checked same source name',NULL,'" + mapping + "',NULL,0);")
-    elif existing != '1':
-        raise AssertionError('Identity fixture is ambiguous')
+    existing = sql("SELECT mapping_version,status,game_player_id,real_player_id FROM player_identity_match WHERE game_player_id='" + game_id + "' OR real_player_id='" + real_id + "';")
+    matches = [line.split('\t') for line in existing.splitlines() if line]
+    if not validate_identity_fixture(matches, mapping, game_id, real_id):
+        raise AssertionError('Confirmed identity fixture is missing from the selected release; prepare it before acceptance')
     snapshot = release['gameSnapshotId']
     public_before = data(owner, 'GET', '/game/players/' + game_id + '/attributes?' + urlencode({'snapshotId': snapshot}))
     players = rows(data(owner, 'GET', '/game/players?' + urlencode({'snapshotId': snapshot, 'pageSize': 100})))

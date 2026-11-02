@@ -1,0 +1,58 @@
+/* Tactics motifs share the existing palette; decorative art never overlays controls. */
+.workspace-illustrated-heading { display:flex; align-items:center; gap:16px; min-width:0; }
+.workspace-illustrated-heading h2 { overflow-wrap:anywhere; }
+.workspace-heading-art { width:68px; height:68px; object-fit:contain; flex:none; pointer-events:none; }
+html.fc-design .personal-home { max-width:1120px; padding:12px 12px 24px; margin-inline:auto; }
+.personal-intro { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:12px 4px 22px; }
+.personal-intro-copy { max-width:580px; }
+.personal-intro h1 { margin:0 0 14px; }
+.personal-intro p { color:var(--fc-muted); line-height:1.8; margin:0; }
+.personal-tactics-art { width:220px; height:190px; object-fit:contain; flex:none; pointer-events:none; }
+.personal-entrances { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid var(--fc-line); }
+html.fc-design .personal-entrance { display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; width:100%; min-width:0; padding:24px; gap:12px; border:0; border-right:1px solid var(--fc-line); }
+html.fc-design .personal-entrance:last-child { border-right:0; }
+html.fc-design .personal-entrance:hover { background:var(--fc-accent-soft); }
+html.fc-design .personal-entrance .personal-entrance-motif { font-size:36px; line-height:1; color:var(--fc-success); }
+.personal-entrance-description { line-height:1.6; overflow-wrap:anywhere; }
+.trade-desk-quick-choice { display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap; padding:12px 18px; border-block:1px solid var(--fc-line); }
+.trade-desk-quick-choice .filter-field { flex:1 1 260px; min-width:0; max-width:100%; }
+.trade-desk-player-select { width:100%; max-width:100%; text-overflow:ellipsis; }
+.trade-desk-choice-page { color:var(--fc-muted); font-size:13px; align-self:center; }
+/* The inherited fixed percentages leave numeric columns no width after two columns are hidden. */
+html.fc-design #simulation-view .trade-desk-picker .market-panel .data-table { table-layout:auto; min-width:1160px; }
+html.fc-design #simulation-view .trade-desk-picker .market-panel .data-table :is(th,td) { width:auto; }
+html.fc-design #simulation-view .trade-desk-picker .market-panel .data-table :is(th,td):first-child { min-width:220px; }
+html.fc-design #simulation-view .trade-desk-picker .market-panel .data-table :is(th,td):nth-child(3) { min-width:140px; }
+html.fc-design #simulation-view .trade-desk-picker .market-panel .data-table :is(th,td):nth-child(9) { min-width:150px; }
+html.fc-design #simulation-view .trade-desk-picker .market-panel .data-table :is(th,td):last-child { min-width:200px; }
+html.fc-design #simulation-view .trade-desk-picker .market-panel .table-scroll { overflow-x:auto; }
+.training-choice-field { border:0; padding:0; margin:0; min-width:0; }
+.training-choice-field legend { color:var(--fc-muted); font-size:13px; margin-bottom:8px; }
+.training-choice-group { display:flex; flex-wrap:wrap; gap:6px; }
+html.fc-design .training-choice { background:transparent; color:var(--fc-text); border:1px solid var(--fc-line); border-radius:20px; padding:8px 12px; min-height:38px; font-size:14px; cursor:pointer; }
+html.fc-design .training-choice[aria-pressed="true"] { color:var(--fc-accent); border-color:var(--fc-accent); background:var(--fc-accent-soft); }
+html.fc-design .training-choice:disabled { opacity:.5; cursor:wait; }
+html.fc-design #training-view .training-grid { grid-template-columns:1fr 1fr; align-items:start; }
+.training-player-field { grid-column:1 / -1; min-width:0; }
+html.fc-design .training-player-trigger { max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:left; }
+.training-player-dialog { width:min(680px,calc(100vw - 28px)); max-height:calc(100dvh - 40px); overflow:auto; box-sizing:border-box; border:1px solid var(--fc-line); border-radius:20px; background:var(--fc-surface); color:var(--fc-text); padding:20px; }
+.training-player-dialog::backdrop { background:rgba(16,12,24,.48); }
+.training-picker-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.training-picker-heading h2 { margin:0; font-size:22px; }
+.training-player-dialog input { width:100%; box-sizing:border-box; }
+.training-player-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:16px; }
+html.fc-design .training-player-option { min-width:0; text-align:left; white-space:normal; overflow-wrap:anywhere; padding:12px; border-radius:10px; background:var(--fc-surface-soft); border:1px solid var(--fc-line); color:var(--fc-text); cursor:pointer; }
+html.fc-design .training-player-option[aria-pressed="true"] { border-color:var(--fc-accent); color:var(--fc-accent); }
+.selection-pager { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; }
+.selection-pager p { font-size:13px; color:var(--fc-muted); }
+@media(max-width:760px) {
+  .personal-intro { gap:12px; }
+  .personal-tactics-art { width:140px; height:140px; }
+  .personal-entrances { grid-template-columns:1fr; }
+  html.fc-design .personal-entrance { border-right:0; border-bottom:1px solid var(--fc-line); padding:20px 12px; }
+  html.fc-design .personal-entrance:last-child { border-bottom:0; }
+  html.fc-design #training-view .training-grid { grid-template-columns:1fr; }
+  .workspace-heading-art { width:48px; height:48px; }
+  .training-player-list { grid-template-columns:1fr; }
+}
+@media(max-width:420px) { .personal-tactics-art { width:100px; height:120px; } .personal-intro { align-items:flex-start; } }
