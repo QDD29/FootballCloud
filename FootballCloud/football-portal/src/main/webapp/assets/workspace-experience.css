@@ -56,3 +56,88 @@ html.fc-design .training-player-option[aria-pressed="true"] { border-color:var(-
   .training-player-list { grid-template-columns:1fr; }
 }
 @media(max-width:420px) { .personal-tactics-art { width:100px; height:120px; } .personal-intro { align-items:flex-start; } }
+
+/* The workspace spends its height on player data rather than repeated headings. */
+html.fc-design .workspace-toolbar { min-height:30px; padding-block:2px; margin:0; }
+html.fc-design .view { padding-top:6px; }
+html.fc-design #personal-view .personal-editor-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 12px 6px; }
+.personal-editor-head h2 { margin:0; font-size:20px; }
+.lineup-existing-selector { display:flex; align-items:center; gap:8px; font-size:13px; min-width:0; }
+.lineup-existing-selector select { min-width:0; width:220px; max-width:100%; }
+.lineup-basic-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.lineup-options-row { display:grid; grid-template-columns:1fr 1fr 1.4fr; align-items:start; gap:10px; }
+html.fc-design #personal-view #lineup-source-options { grid-column:auto; padding:6px 0; margin:0; }
+.lineup-options-row textarea { min-height:36px; height:36px; resize:none; }
+.lineup-editor-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.lineup-editor-actions .form-status { flex:1; margin:0; }
+html.fc-design #personal-view .lineup-save-entry { padding:10px 12px; gap:8px; }
+html.fc-design #personal-view .lineup-save-entry small { margin-top:3px; font-size:12px; line-height:1.4; }
+html.fc-design #personal-view .lineup-save-entry .personal-actions { gap:5px; }
+html.fc-design #personal-view .lineup-save-entry .personal-actions button { min-height:30px; padding:5px 8px; }
+.lineup-selected-tabs { display:flex; gap:6px; margin:4px 0; }
+.lineup-pick-columns select[data-pick="choice"] { width:100%; min-height:32px; margin-bottom:6px; }
+.analysis-main { position:relative; grid-template-columns:minmax(300px,420px) minmax(0,1fr); }
+.analysis-main:has(.analysis-detail[hidden]) { grid-template-columns:minmax(300px,420px) minmax(0,1fr); }
+.analysis-chart { aspect-ratio:1; height:auto; min-height:0; }
+.analysis-detail { position:absolute; z-index:35; right:12px; top:12px; width:min(350px,85%); max-height:85%; overflow:auto; box-shadow:var(--fc-shadow); }
+.analysis-workbench { gap:8px; }
+.analysis-toolbar { padding:8px 12px; }
+.analysis-topline { margin-bottom:6px; }
+.analysis-chart-panel,.analysis-table-panel { padding:10px; }
+@media(min-width:1100px) and (min-height:700px) {
+ html.fc-design .workspace-toolbar { min-height:30px; padding-block:2px; }
+ html.fc-design #personal-view:not([hidden]) { overflow:hidden; }
+ .personal-workspace,.personal-workspace > section:not([hidden]) { height:100%; min-height:0; }
+ .personal-workspace > section:not([hidden]) { display:flex; flex-direction:column; }
+ .personal-workspace .personal-home { overflow:auto; }
+ .personal-workspace .panel-heading { flex-shrink:0; }
+ html.fc-design #personal-view #lineups-content { flex:1; min-height:0; overflow:auto; align-content:start; grid-template-columns:repeat(3,minmax(0,1fr)); padding:6px 12px; }
+ html.fc-design #personal-view .lineup-form { display:flex; flex-direction:column; flex:1; min-height:0; padding:0 12px 6px; gap:6px; }
+ .personal-editor-head,.lineup-basic-fields,.lineup-options-row,.lineup-editor-actions { flex-shrink:0; }
+ .personal-workspace > section > .quiet-button { align-self:flex-start; margin:0 0 6px; }
+ .lineup-form .lineup-picker,#lineup-picker-modern { flex:1; min-height:0; display:flex; flex-direction:column; }
+ .lineup-pick-tools { padding:4px 0; gap:6px; flex-shrink:0; }
+ .lineup-pick-tools :is(input,select) { min-height:30px; padding:4px; }
+ .lineup-pick-tools > input { min-width:120px; }
+ [data-pick="status"] { margin:2px 0; flex-shrink:0; }
+ .lineup-pick-columns { flex:1; min-height:0; gap:14px; }
+ .lineup-pick-columns > section { display:flex; flex-direction:column; min-height:0; }
+ .lineup-pick-columns h3 { margin:3px 0; font-size:15px; }
+ .lineup-pick-columns > section > p { display:none; }
+ .lineup-candidates { flex:1; min-height:0; max-height:none; overflow:auto; }
+ .lineup-selected { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; gap:2px 8px; overflow:visible; max-height:none; min-height:0; }
+ .lineup-selected-row { padding:2px 0; gap:4px; }
+ .lineup-selected-row strong { font-size:12px; }
+ .lineup-selected-row select { width:74px; min-height:28px; padding:2px; font-size:12px; }
+ .lineup-selected-row button { padding:3px; font-size:12px; min-height:28px; }
+ .profiles-pager { flex-shrink:0; padding-block:3px; }
+ .analysis-workbench { grid-template-rows:auto minmax(0,1fr) auto; }
+ .analysis-main { min-height:0; }
+ .analysis-chart-panel { align-self:start; }
+ .analysis-chart { flex:none; width:100%; height:auto; aspect-ratio:1; }
+ .analysis-table-panel { min-height:0; height:100%; }
+}
+@media(max-width:1099px),(max-height:699px) {
+ .analysis-main,.analysis-main:has(.analysis-detail[hidden]) { grid-template-columns:minmax(0,1fr); }
+ .analysis-chart-panel { max-width:480px; width:100%; box-sizing:border-box; }
+ .analysis-chart { height:auto; aspect-ratio:1; }
+ .lineup-basic-fields,.lineup-options-row { grid-template-columns:1fr; }
+ .personal-editor-head { flex-wrap:wrap; }
+}
+
+@media(min-width:1100px) and (min-height:700px) {
+ html.fc-design #personal-view .lineup-form { align-items:stretch; }
+ .lineup-form .lineup-picker,#lineup-picker-modern { align-items:stretch; width:100%; box-sizing:border-box; }
+ .lineup-pick-tools { display:grid; grid-template-columns:minmax(150px,1fr) minmax(100px,.6fr) minmax(100px,.6fr) 100px auto; align-items:end; }
+ .lineup-pick-tools > :is(input,select) { width:100%; min-width:0; }
+ html.fc-design .lineup-form .lineup-editor-actions #lineup-save-button,html.fc-design .lineup-form .lineup-editor-actions #lineup-cancel-edit { width:auto; flex:none; }
+}
+
+html.fc-design[data-workspace-view="personal"] .workspace-toolbar,html.fc-design[data-workspace-view="analytics"] .workspace-toolbar { display:none; }
+.lineup-options-row .lineup-note { grid-column:auto; }
+.personal-editor-head .lineup-existing-selector { flex:0 0 290px; }
+@media(min-width:1100px) and (min-height:700px) {
+ html.fc-design #personal-view:not([hidden]) { display:flex; flex-direction:column; gap:4px; }
+ #personal-view > .personal-workspace { flex:1; min-height:0; height:auto; }
+ html.fc-design #personal-auth-message { flex-shrink:0; padding:8px 12px; margin:0; }
+}

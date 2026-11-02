@@ -144,6 +144,7 @@
       list(legacy.data).filter(item => !item.archived && !(item.contextType === 'SIMULATION' && (activated.has(item.id) || item.activatedTo))).forEach(item => merged.set(item.id, item));
       list(saves.data).filter(item => !item.archived).forEach(item => merged.set(item.id, item));
       state.lineups = [...merged.values()].sort((a, b) => Number(saveManaged(b)) - Number(saveManaged(a)));
+      state.workspace?.setLineups?.(state.lineups, state.editingLineup?.id);
       els.lineups.replaceChildren();
       state.lineups.forEach(item => {
         const entry = document.createElement('div'); entry.className = 'personal-entry lineup-save-entry'; entry.dataset.lineupId = item.id;
@@ -433,6 +434,7 @@
       renderSlots(); updateLineupContext();
       els.saveButton.textContent = lineup.saveManaged ? '更新存档' : '更新阵容'; els.cancelEdit.hidden = false;
       setStatus(`已打开“${lineup.name}”。`);
+      state.workspace?.setLineups?.(state.lineups, lineup.id);
       state.workspace?.open('create',true);
       els.form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) { if (current()) { state.editingLineup = previous.editing; state.slotValues = previous.slots; state.draftTouched = previous.draftTouched; state.draftRelease = previous.draftRelease; state.lineupDirty = previous.dirty; setStatus(app.failureMessage(error), true); } }
@@ -521,6 +523,11 @@
     els.saveButton.disabled = !state.user || state.saving;
     if (state.user) { loadFavorites(); loadLineups(); if (!state.editingLineup && !state.draftTouched) loadStructure().catch(error => setStatus(app.failureMessage(error), true)); } else { els.favorites.textContent = '请登录后读取收藏。'; els.lineups.textContent = '请登录后读取阵容。'; }
   }
+  function onPersonalNavigate(event) {
+    state.openLineupSerial = (state.openLineupSerial || 0) + 1;
+    if (event.detail && event.detail.view === 'personal') state.workspace?.reset();
+  }
+  window.addEventListener('fc:navigate', onPersonalNavigate);
   window.addEventListener('fc:session', onSession);
   window.addEventListener('fc:open-lineup', event => {
     const lineupId = event.detail && event.detail.lineupId;
@@ -562,7 +569,7 @@
   els.playerPrev.addEventListener('click', () => loadPlayers(state.playerPage - 1));
   els.playerNext.addEventListener('click', () => loadPlayers(state.playerPage + 1));
   if(window.fcPersonalWorkspace){
-    state.workspace=window.fcPersonalWorkspace.mount({host:$('#personal-view'),form:els.form,lineupsPanel:els.lineups.closest('.panel'),favoritesPanel:els.favorites.closest('.panel'),isDirty:()=>state.lineupDirty||state.draftTouched,confirm:message=>app.confirm(message),onCreate:async()=>{if(state.editingLineup){if(state.lineupDirty&&!await app.confirm('开始创建新阵容？当前编辑的未保存修改将被替换。'))return false;resetLineupForm();await loadStructure();}return true;}});
+    state.workspace=window.fcPersonalWorkspace.mount({host:$('#personal-view'),form:els.form,lineupsPanel:els.lineups.closest('.panel'),favoritesPanel:els.favorites.closest('.panel'),isDirty:()=>state.lineupDirty||state.draftTouched,confirm:message=>app.confirm(message),onEdit:async item=>{await openLineup(item);state.workspace.setLineups(state.lineups,state.editingLineup?.id);},onCreate:async()=>{if(state.editingLineup){if(state.lineupDirty&&!await app.confirm('开始创建新阵容？当前编辑的未保存修改将被替换。'))return false;resetLineupForm();await loadStructure();}return true;}});
     window.fcPersonalWorkspace.shouldConfirmLeave=()=>state.workspace.current()==='create'&&(state.lineupDirty||state.draftTouched);
     window.fcPersonalWorkspace.confirmLeave=()=>app.confirm('离开阵容编辑页面？草稿会保留，可从我的空间继续。');
     const tabs=document.createElement('div');tabs.className='personal-favorite-tabs';

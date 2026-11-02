@@ -48,7 +48,7 @@
     const actions=node('div','analysis-actions');el.apply=button('应用筛选',()=>applyFilters(),'analysis-apply');actions.append(el.apply);
     const viewModes=node('div','analysis-view-mode');viewModes.setAttribute('aria-label','图表维度');el.modes={};[['2d','二维'],['3d','三维']].forEach(([mode,label])=>{const control=button(label,()=>setDimension(mode));el.modes[mode]=control;viewModes.append(control);});actions.append(viewModes);
     el.projections=node('div','analysis-projection');[['xy','XY'],['xz','XZ'],['yz','YZ']].forEach(([projection,label])=>{const control=button(label,()=>setProjection(projection));control.dataset.projection=projection;el.projections.append(control);});actions.append(el.projections);
-    el.reset=button('重置视角',()=>{state.camera=null;state.dragMode=false;queuePlot(true);});actions.append(el.reset);toolbar.append(actions);
+    el.reset=button('重置视角',()=>{state.camera=null;state.dragMode=null;queuePlot(true);});actions.append(el.reset);toolbar.append(actions);
     el.status=node('div','analysis-status');el.status.setAttribute('role','status');toolbar.append(el.status);
     el.locks=node('div','analysis-locks');toolbar.append(el.locks);shell.append(toolbar);
     const main=node('div','analysis-main'), chartPanel=node('section','analysis-chart-panel'), chartHead=node('div','analysis-chart-head');
@@ -63,7 +63,7 @@
     el.order=select('analysis-order');el.order.append(new Option('从高到低','desc'),new Option('从低到高','asc'));listTools.append(field('顺序',el.order));listPanel.append(listTools);
     const tableWrap=node('div','analysis-table-scroll'), table=node('table','analysis-table');el.thead=node('thead');el.tbody=node('tbody');table.append(el.thead,el.tbody);tableWrap.append(table);listPanel.append(tableWrap);
     const pager=node('div','analysis-pager');el.pageText=node('span');el.prev=button('‹ 上页',()=>goPage(state.page-1));el.next=button('下页 ›',()=>goPage(state.page+1));
-    el.jump=node('input');el.jump.id='analysis-page-jump';el.jump.type='number';el.jump.min='1';el.jump.step='1';el.jump.setAttribute('aria-label','分析列表页码');const jumpLabel=node('label','','跳至 ');jumpLabel.append(el.jump);pager.append(el.pageText,el.prev,el.next,jumpLabel,button('跳转',()=>goPage(el.jump.value)));listPanel.append(pager);shell.append(listPanel);
+    el.jump=node('input');el.jump.id='analysis-page-jump';el.jump.type='number';el.jump.min='1';el.jump.step='1';el.jump.setAttribute('aria-label','分析列表页码');const jumpLabel=node('label','','跳至 ');jumpLabel.append(el.jump);pager.append(el.pageText,el.prev,el.next,jumpLabel,button('跳转',()=>goPage(el.jump.value)));listPanel.append(pager);main.append(listPanel);
     el.exclusions=node('details','analysis-exclusions');el.exclusionTitle=node('summary');el.exclusionList=node('ul');el.exclusions.append(el.exclusionTitle,el.exclusionList);shell.append(el.exclusions);
     el.sources=node('details','analysis-source');el.sources.append(node('summary','','指标来源与口径'));el.sourceContent=node('div');el.sources.append(el.sourceContent);toolbar.append(el.sources);
     root.replaceChildren(shell);
@@ -91,7 +91,7 @@
     el.contextField.firstChild.textContent=state.domain==='REAL'?'赛季':'FC 快照';el.mode.value=cfg.valueMode;el.mode.options[1].disabled=state.domain==='GAME';el.minutes.value=cfg.minMinutes;el.minutesField.hidden=state.domain==='GAME';el.minutes.disabled=state.domain==='GAME';
     el.zField.hidden=cfg.dimension!=='3d'&&cfg.projection==='xy';Object.entries(el.modes).forEach(([mode,control])=>control.setAttribute('aria-pressed',String(mode===cfg.dimension)));
     [...el.projections.children].forEach(control=>{control.setAttribute('aria-pressed',String(cfg.dimension==='2d'&&control.dataset.projection===cfg.projection));control.disabled=!cfg.z&&control.dataset.projection!=='xy';});
-    el.pan.disabled=el.box.disabled=el.lasso.disabled=cfg.dimension==='3d';if(el.rotate)el.rotate.disabled=cfg.dimension!=='3d';el.box.title=el.lasso.title=cfg.dimension==='3d'?'切换 XY / XZ / YZ 投影后框选':'拖动选择球员';
+    el.pan.disabled=false;el.box.disabled=el.lasso.disabled=cfg.dimension==='3d';if(el.rotate)el.rotate.disabled=cfg.dimension!=='3d';el.box.title=el.lasso.title=cfg.dimension==='3d'?'切换 XY / XZ / YZ 投影后框选':'拖动选择球员';
   }
   function invalidate() { structureGate.invalidate();dataGate.invalidate();state.plotRevision++;state.ready=false;state.data=null;state.points=[];state.excluded=[];state.selected.clear();state.focusedId=null;state.camera=null;purge();renderDetail();renderList();renderExcluded();el.summary.textContent=''; }
   function purge() { if(window.Plotly&&typeof window.Plotly.purge==='function')window.Plotly.purge(el.chart); }
@@ -133,8 +133,8 @@
     const match=[...el.preset.options].find(option=>option.value===`${cfg.x}|${cfg.y}`);el.preset.value=match?match.value:'';
   }
   function applyFilters() { const cfg=config();['x','y','z'].forEach(axis=>cfg[axis]=el[axis].value);cfg.position=el.position.value;cfg.teamId=el.team.value;cfg.valueMode=el.mode.value;cfg.minMinutes=state.domain==='GAME'?'0':el.minutes.value.trim();state.camera=null;persist();loadPoints(); }
-  function setDimension(dimension) { const cfg=config();if(cfg.dimension===dimension)return;cfg.dimension=dimension;cfg.projection='xy';state.camera=null;state.dragMode=false;syncControls();persist();loadPoints(); }
-  function setProjection(projection) { const cfg=config();cfg.dimension='2d';cfg.projection=projection;state.camera=null;state.dragMode=false;syncControls();persist();loadPoints(); }
+  function setDimension(dimension) { const cfg=config();if(cfg.dimension===dimension)return;cfg.dimension=dimension;cfg.projection='xy';state.camera=null;state.dragMode=null;syncControls();persist();loadPoints(); }
+  function setProjection(projection) { const cfg=config();cfg.dimension='2d';cfg.projection=projection;state.camera=null;state.dragMode=null;syncControls();persist();loadPoints(); }
   async function loadPoints() {
     if(!state.active||!state.ready)return;const cfg={...config()},key=model.fingerprint(cfg,state.releaseId),ticket=dataGate.begin(key);state.plotRevision++;state.data=null;state.points=[];state.excluded=[];state.selected.clear();state.focusedId=null;purge();renderList();renderDetail();renderExcluded();renderLocks();status('正在计算分析样本…');el.apply.disabled=true;
     try {
@@ -173,7 +173,7 @@
   }
   function focus(id) { state.focusedId=id;renderDetail();queuePlot(); }
   function renderDetail() {
-    const point=state.points.find(item=>item.id===state.focusedId);el.detail.hidden=!point;el.detail.replaceChildren();if(!point)return;el.detail.append(node('h2','','球员详情'));
+    const point=state.points.find(item=>item.id===state.focusedId);el.detail.hidden=!point;el.detail.replaceChildren();if(!point)return;el.detail.append(button('关闭详情',()=>{state.focusedId=null;renderDetail();}),node('h2','','球员详情'));
     const person=node('div','analysis-person'), copy=node('div');copy.append(node('h3','',point.name),node('p','',`${app.positionLabel(point.position||'UNKNOWN')} · ${point.teamNames.join(' / ')||'球队未提供'}`));person.append(media(point,'analysis-portrait'),copy);el.detail.append(person);
     const values=node('div','analysis-detail-values');model.axes(config().dimension,config().projection).forEach(axis=>{const row=node('div','analysis-detail-value');row.append(node('span','',metricName(axis)),node('strong','',number(point[axis])));values.append(row);const percentile=point[`percentile${axis.toUpperCase()}`];if(percentile!==null&&percentile!==undefined){const line=node('div','analysis-detail-value');line.append(node('span','',`${axis.toUpperCase()} 轴分位数`),node('strong','',`${number(percentile)}%`));values.append(line);}});el.detail.append(values);
     const actions=node('div','analysis-detail-actions'), locked=state.locks.some(lock=>lock.domain===state.domain&&lock.id===point.id);actions.append(button(locked?'取消锁定':'锁定球员',()=>lockPoint(point)),button('完整资料',()=>{if(state.domain==='REAL')window.dispatchEvent(new CustomEvent('fc:analysis-open-real',{detail:{id:point.id,seasonId:config().seasonId}}));else{app.navigate('game','game');window.dispatchEvent(new CustomEvent('fc:open-game-player',{detail:{subjectId:point.id,version:config().snapshotId}}));}}));el.detail.append(actions);
@@ -200,8 +200,8 @@
   }
   function layout(reset) {
     const cfg=config(),colors=theme(),fields=model.axes(cfg.dimension,cfg.projection),axis=field=>({title:{text:escape(metricName(field)),font:{size:13}},color:colors.muted,gridcolor:colors.line,zerolinecolor:colors.line,automargin:true,showspikes:false,...(cfg.domain==='GAME'?{range:[0,100],autorange:false}:{})});
-    const options={autosize:true,paper_bgcolor:colors.surface,plot_bgcolor:colors.surface,font:{family:'Segoe UI, Microsoft YaHei, sans-serif',color:colors.text},margin:{l:62,r:30,t:32,b:62},hovermode:'closest',showlegend:false,uirevision:reset?Date.now():model.fingerprint(cfg,state.releaseId),dragmode:state.dragMode||false};
-    if(cfg.dimension==='3d'){options.scene={dragmode:state.dragMode||false,xaxis:axis('x'),yaxis:axis('y'),zaxis:axis('z'),aspectmode:'cube',bgcolor:colors.surface,camera:state.camera||{eye:{x:1.5,y:1.5,z:1.2}}};return options;}
+    const options={autosize:true,paper_bgcolor:colors.surface,plot_bgcolor:colors.surface,font:{family:'Segoe UI, Microsoft YaHei, sans-serif',color:colors.text},margin:{l:62,r:30,t:32,b:62},hovermode:'closest',showlegend:false,uirevision:reset?Date.now():model.fingerprint(cfg,state.releaseId),dragmode:state.dragMode||(cfg.dimension==='3d'?'orbit':'pan')};
+    if(cfg.dimension==='3d'){options.scene={dragmode:state.dragMode||'orbit',xaxis:axis('x'),yaxis:axis('y'),zaxis:axis('z'),aspectmode:'cube',bgcolor:colors.surface,camera:state.camera||{eye:{x:1.5,y:1.5,z:1.2}}};return options;}
     options.xaxis=axis(fields[0]);options.yaxis=axis(fields[1]);const mx=model.median(state.points.map(point=>point[fields[0]])),my=model.median(state.points.map(point=>point[fields[1]]));options.shapes=[];
     if(mx!==null)options.shapes.push({type:'line',x0:mx,x1:mx,y0:0,y1:1,yref:'paper',line:{color:colors.line,width:1,dash:'dot'}});
     if(my!==null)options.shapes.push({type:'line',y0:my,y1:my,x0:0,x1:1,xref:'paper',line:{color:colors.line,width:1,dash:'dot'}});
@@ -209,7 +209,7 @@
     if(cfg.domain==='REAL'&&(pair.has('goals')&&pair.has('expectedGoals')||pair.has('fplAssists')&&pair.has('expectedAssists'))){const values=state.points.flatMap(point=>fields.map(field=>point[field])).filter(value=>model.finite(value)!==null);const high=Math.max(0,...values);if(high>0)options.shapes.push({type:'line',x0:0,y0:0,x1:high,y1:high,line:{color:colors.accent,width:1,dash:'dash'}});}
     return options;
   }
-  function setDragMode(mode) { if(!window.Plotly)return;if(config().dimension==='3d'&&mode!=='orbit')return;state.dragMode=state.dragMode===mode?false:mode;[el.pan,el.box,el.lasso,el.rotate].forEach((control,i)=>control?.setAttribute('aria-pressed',String(state.dragMode===['pan','select','lasso','orbit'][i])));window.Plotly.relayout(el.chart,config().dimension==='3d'?{'scene.dragmode':state.dragMode}:{dragmode:state.dragMode}); }
+  function setDragMode(mode) { if(!window.Plotly)return;if(config().dimension==='3d'&&!['orbit','pan'].includes(mode))return;state.dragMode=mode;[el.pan,el.box,el.lasso,el.rotate].forEach((control,i)=>control?.setAttribute('aria-pressed',String(state.dragMode===['pan','select','lasso','orbit'][i])));window.Plotly.relayout(el.chart,config().dimension==='3d'?{'scene.dragmode':state.dragMode}:{dragmode:state.dragMode}); }
   function zoomView(factor) { if(!window.Plotly||!state.data)return;const full=el.chart._fullLayout||el.chart.layout||{};if(config().dimension==='3d'){const camera=state.camera||full.scene?.camera||{eye:{x:1.5,y:1.5,z:1.2}};state.camera={...camera,eye:model.zoom3D(camera.eye,factor)};window.Plotly.relayout(el.chart,{'scene.camera':state.camera});}else{const ranges=model.zoom2D({xRange:full.xaxis?.range,yRange:full.yaxis?.range},factor);window.Plotly.relayout(el.chart,{'xaxis.range':ranges.xRange,'yaxis.range':ranges.yRange,'xaxis.autorange':false,'yaxis.autorange':false});} }
 
   function fallback2D(message) { config().dimension='2d';config().projection='xy';state.camera=null;syncControls();persist();status(message,true);queuePlot(true); }
