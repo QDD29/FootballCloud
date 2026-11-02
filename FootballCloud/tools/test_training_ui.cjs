@@ -22,7 +22,7 @@ function fixture() {
     if (options?.method === 'POST') return { data: { id: 'training-1' } };
     return { data: [] };
   } };
-  const window = { fcApp: app, addEventListener: (name, fn) => { handlers[name] = fn; }, crypto: { randomUUID: () => 'key-1' } };
+  const window = { fcTrainingCommand:require('../football-portal/src/main/webapp/assets/training-command.js'), fcApp: app, addEventListener: (name, fn) => { handlers[name] = fn; }, crypto: { randomUUID: () => 'key-1' } };
   const document = { querySelector: () => host, createElement: tag => new Node(tag) };
   const context = { window, document, setInterval: () => ++timerCount, clearInterval() {}, Date, URLSearchParams, console };
   host.nodes = new Map();
@@ -67,6 +67,7 @@ function fixture() {
   posts[0]({ data: {} }); await oldStart; assert.equal(race.el('player').disabled, true); assert.equal(race.el('start').disabled, true);
   posts[1]({ data: {} }); await newStart; assert.equal(race.el('player').disabled, false);
   race.el('close').listeners.click(); assert.equal(race.panel.hidden, true);
+  const lost=fixture(),lostRequest=lost.app.request;let dropped=false;lost.app.request=async(url,options)=>{const r=await lostRequest(url,options);if(options?.method==='POST'&&!dropped){dropped=true;throw Error('response lost');}return r;};await lost.open();await lost.el('start').listeners.click();assert.equal(lost.el('start').disabled,true);assert.equal(lost.el('retry').hidden,false);await lost.el('retry').listeners.click();const writes=lost.calls.filter(c=>c.options?.method==='POST');assert.equal(writes.length,2);assert.equal(writes[0].url,writes[1].url);assert.equal(writes[0].options.body,writes[1].options.body);
   const late = fixture(); late.el('direction').value = 'SHOOTING'; late.el('tier').value = 'SHORT';
   let release; late.app.request = url => url.endsWith('/players') ? new Promise(resolve => { release = resolve; }) : Promise.reject(new Error('stale request must not continue'));
   const opening = late.open(); late.user.id = 'bob'; late.handlers['fc:session']({ detail: { user: late.user } });

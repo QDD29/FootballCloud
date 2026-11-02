@@ -109,7 +109,7 @@ import java.util.*;
   if(parts.length==6&&"preview".equals(parts[5])){Requests.method(r,"GET");SimulationPlayer p=player(scope,r.parameter("playerId"),false);return Json.ok(r,preview(scope,p,direction(r.parameter("direction")),tier(r.parameter("tier"))));}
   if(parts.length==8&&"players".equals(parts[5])){
    Requests.method(r,"GET");SimulationPlayer p=player(scope,parts[6],false);
-   if("abilities".equals(parts[7])){Map<String,Object> values=new TreeMap<String,Object>();Map<String,BigDecimal> base=bases(scope,p);for(Map.Entry<String,BigDecimal> entry:base.entrySet())values.put(entry.getKey(),Json.map("baselineKnown",true,"value",entry.getValue(),"simulationBonus",BigDecimal.ZERO));for(TrainingBonus bonus:training.bonuses(scope.scenario.id,p.id)){BigDecimal original=base.get(bonus.attributeCode);values.put(bonus.attributeCode,Json.map("baselineKnown",original!=null,"value",original==null?null:original.add(bonus.bonus).min(BigDecimal.valueOf(100)),"simulationBonus",bonus.bonus));}return Json.ok(r,Json.map("playerId",p.id,"attributes",values,"source","SIMULATED"));}
+   if("abilities".equals(parts[7]))return Json.ok(r,Json.map("playerId",p.id,"attributes",TrainingAbilityView.attributes(bases(scope,p),training.bonuses(scope.scenario.id,p.id)),"source","SIMULATED"));
    if("recommendations".equals(parts[7]))return recommendations(r,scope,p);
   }
   if(parts.length==7&&"complete".equals(parts[6])){
