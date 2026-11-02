@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-02",
+  "reviewedRemaining": 407,
+  "newlyVerified": 404,
+  "previouslyVerified": 36,
+  "totalConfirmedPairs": 440,
+  "pending": [
+    {
+      "realPlayerId": "REAL:PL:PLAYER:547410",
+      "gamePlayerId": "GAME:FC26:PLAYER:71493",
+      "name": "Harrison Jones",
+      "reason": "OFFICIAL_ID_NAME_OR_BIRTH_CONFLICT",
+      "rawBirth": "2004-12-25",
+      "officialBirths": [
+        "2004-12-25",
+        "2005-02-13",
+        "Unknown"
+      ],
+      "officialNames": [
+        "Harrison Jones"
+      ]
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:503301",
+      "gamePlayerId": "GAME:FC26:PLAYER:260145",
+      "name": "Omari Hutchinson",
+      "reason": "OFFICIAL_ID_NAME_OR_BIRTH_CONFLICT",
+      "rawBirth": "2003-10-29",
+      "officialBirths": [
+        "2003-10-29",
+        "2003-10-30"
+      ],
+      "officialNames": [
+        "Omari Hutchinson"
+      ]
+    },
+    {
+      "realPlayerId": "REAL:PL:PLAYER:518906",
+      "gamePlayerId": "GAME:FC26:PLAYER:271235",
+      "name": "Owen Bevan",
+      "reason": "OFFICIAL_ID_NAME_OR_BIRTH_CONFLICT",
+      "rawBirth": "2003-10-26",
+      "officialBirths": [
+        "2003-04-20",
+        "2003-10-26"
+      ],
+      "officialNames": [
+        "Owen Bevan"
+      ]
+    }
+  ],
+  "method": "Official PL/FPL stable code + name or official alias + valid birthdate, compared to unique FC26 original ID/name/decoded birthdate. Unknown is missing; conflicting valid dates are never silently discarded.",
+  "test": {
+    "status": "VERIFIED_AND_ACTIVE",
+    "mergedPairs": 440,
+    "checks": [
+      "unique manifest",
+      "existing confirmed preserved",
+      "single linked row per pair across all pages",
+      "both source details",
+      "fixed published sources",
+      "activation readback"
+    ]
+  },
+  "officialSourceDiscovery": "FPL official public bootstrap includes birthdays; historical player profiles use the data endpoint linked by the public PL website script. EA current-season 404 does not imply identity mismatch.",
+  "publicSources": [
+    "https://fantasy.premierleague.com/api/bootstrap-static/",
+    "https://www.premierleague.com/en/players/110735/adam-webster/career",
+    "https://sdp-prem-prod.premier-league-prod.pulselive.com/api/v1/players/110735"
+  ],
+  "pythonTests": 27,
+  "dailyPublication": "VERIFIED_AND_ACTIVE",
+  "daily": {
+    "releaseId": "release-0224aa92-da4f-4f1f-b97e-52ef5fa4c5d6",
+    "mappingVersion": "VERIFIED_20261102_95bace004f1f",
+    "rowsBefore": 1214,
+    "rowsAfter": 810,
+    "linkedPairs": 440,
+    "unchangedFcPlayers": 546,
+    "unchangedRealPlayers": 704,
+    "existingSaveViewUnchanged": true
+  }
+}

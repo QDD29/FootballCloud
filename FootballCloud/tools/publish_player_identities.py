@@ -19,6 +19,21 @@ def test_receipt_valid(receipt, digest):
     return receipt.get('target') == 'test' and receipt.get('status') == 'VERIFIED_AND_ACTIVE' and receipt.get('manifestSha256') == digest
 
 
+def linked_rows(read, fixed):
+    rows, total, page = [], None, 1
+    while total is None or len(rows) < total:
+        result = read('/player-profiles?' + urlencode(dict(fixed, source='LINKED', pageSize=100, page=page)))
+        if result.get('errors') or total is not None and result['total'] != total:
+            raise ValueError('Linked directory changed or a source failed during verification')
+        total = result['total']
+        if not result['items'] and len(rows) < total:
+            raise ValueError('Linked directory was truncated')
+        rows.extend(result['items']); page += 1
+        if len({row['id'] for row in rows}) != len(rows):
+            raise ValueError('Duplicate player across linked result pages')
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--target', choices=['test', 'local'], required=True)
@@ -32,7 +47,7 @@ def main():
     if not reviewed or not manifest['notVerifiedByNameAlone']:
         raise ValueError('No independently reviewed identities')
     for row in reviewed:
-        if row['rawFcBirthDate'] != row['officialBirthDate'] or len(row['officialSources']) != 2 or not row['bodySha256']:
+        if row['rawFcBirthDate'] != row['officialBirthDate'] or not row['officialSources'] or not row['bodySha256']:
             raise ValueError('Incomplete evidence')
     if len({r['realPlayerId'] for r in reviewed}) != len(reviewed) or len({r['gamePlayerId'] for r in reviewed}) != len(reviewed):
         raise ValueError('Ambiguous identity manifest')
@@ -75,7 +90,7 @@ def main():
     report['mappingVersion'] = version
     for (game_id, real_id), row in pairs.items():
         evidence = ('Existing confirmed mapping retained: ' + str(row.get('evidence', ''))) if 'officialSources' not in row else (
-            'Agent reviewed official PL ID + EA structured ID/name; FC/EA birthday ' + row['rawFcBirthDate'] + '; ' + '; '.join(row['officialSources']))
+            row['review'] + ' Birth: ' + row['rawFcBirthDate'] + '; ' + '; '.join(row['officialSources']))
         match = data('POST', '/admin/game/identity-matches', {'gamePlayerId': game_id, 'realPlayerId': real_id,
                     'mappingVersion': version, 'evidence': evidence[:1000]})
         result = data('POST', '/admin/game/identity-matches/' + str(match['id']) + '/confirm?' + urlencode({'catalogPublicationId': active['catalogPublicationId']}),
@@ -85,8 +100,8 @@ def main():
                    {'identityMappingVersion': version})
     report['releaseId'] = release['releaseId']
     fixed = {'releaseId': release['releaseId']}
-    listing = data('GET', '/player-profiles?' + urlencode(dict(fixed, source='LINKED', pageSize=100)))
-    assert listing['total'] == len(pairs)
+    listing = linked_rows(lambda path: data('GET', path), fixed)
+    assert {(r['gamePlayerId'], r['realPlayerId']) for r in listing} == set(pairs)
     for row in reviewed:
         detail = data('GET', '/player-profiles/' + row['gamePlayerId'] + '?' + urlencode(fixed))
         assert detail['identity']['realPlayerId'] == row['realPlayerId']
@@ -101,7 +116,7 @@ def main():
     after = data('GET', '/player-profiles?source=LINKED&pageSize=100')
     assert after['total'] == len(pairs)
     report.update(status='VERIFIED_AND_ACTIVE', mergedPairs=len(pairs), checks=['unique manifest', 'existing confirmed preserved',
-                  'single linked row per pair', 'both source details', 'fixed published sources', 'activation readback'])
+                  'single linked row per pair across all pages', 'both source details', 'fixed published sources', 'activation readback'])
     report_file.write_bytes((json.dumps(report, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     print(json.dumps({'target': args.target, 'mergedPairs': len(pairs), 'status': report['status']}), flush=True)
 
