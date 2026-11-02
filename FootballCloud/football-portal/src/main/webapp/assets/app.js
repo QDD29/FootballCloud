@@ -1186,7 +1186,8 @@
   const viewElements = {
     players: $('#players-view'), home: $('#home-view'), training: $('#training-view'), game: $('#game-view'), real: $('#real-view'), analytics: $('#analytics-view'), simulation: $('#simulation-view'), personal: $('#personal-view'), admin: $('#admin-view'), users: $('#users-view')
   };
-  function navigate(view, fragment, realTab) {
+  function navigate(view, fragment, realTab, confirmedLeave = false) {
+    if (!confirmedLeave && view !== 'personal' && document.documentElement.dataset.workspaceView === 'personal' && window.fcPersonalWorkspace?.shouldConfirmLeave?.()) {window.fcPersonalWorkspace.confirmLeave().then(ok=>{if(ok)navigate(view,fragment,realTab,true);});return;}
     closeUserMenu();
     if (view === 'real' && (realTab === 'players' || fragment === 'players') || view === 'game' && fragment !== 'game-comparison') view = 'players';
     const target = viewElements[view] ? view : 'game';

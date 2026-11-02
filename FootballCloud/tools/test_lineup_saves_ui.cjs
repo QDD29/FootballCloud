@@ -50,6 +50,7 @@ function setup() {
     assert.equal(body.slots.length, 11); assert.equal(body.slots[0].playerId, 'GAME:FC26:PLAYER:0'); assert.equal(body.workspaceId, undefined); assert.equal(body.actingClub, undefined); assert.ok(body.idempotencyKey);
     assert.equal(t.c.resetCount, 1); assert.equal(t.c.els.form.inert, false);
   }
+  { const t=setup();const slots=t.starters.map(c=>({slot:c.dataset.slot,playerId:c.value,starter:true}));t.c.state.picker={getSlots:()=>slots};await t.submit();assert.equal(JSON.parse(t.requests[0].opts.body).slots[0].playerId,'GAME:FC26:PLAYER:0'); }
   // Double submits are single flight; failures retain the draft and reuse the creation key on retry.
   {
     const t = setup(); let reject; t.c.app.request = (url, opts) => { t.requests.push({ url, opts }); return new Promise((_, fail) => { reject = fail; }); };

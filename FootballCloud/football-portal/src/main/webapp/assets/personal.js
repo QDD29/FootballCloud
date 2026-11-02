@@ -85,7 +85,7 @@
       await Promise.all(state.favorites.map(async item => {
         const { title, detail } = await resolveFavorite(item);
         if (!current()) return;
-        const row = document.createElement('div'); row.className = 'personal-entry';
+        const row = document.createElement('div'); row.className = 'personal-entry';row.dataset.favoriteType=item.type;row.hidden=state.favoriteFilter&&state.favoriteFilter!=='all'&&window.fcPersonalWorkspace?.favoriteGroup(item.type)!==state.favoriteFilter;
         const mediaKind = item.type === 'TEAM' ? 'team' : 'player';
         const mediaId = ['GAME_PLAYER', 'PLAYER', 'TEAM'].includes(item.type) ? item.subjectId : null;
         row.append(media(mediaKind, mediaId, title));
@@ -286,7 +286,7 @@
       const selectedStarters = [...els.slots.querySelectorAll('select[data-starter="true"]')].filter(select => select.value).length;
       setStatus(`已选择 ${selectedStarters} / 11 名首发`);
     } catch (error) { if (serial !== state.playerRequestSerial) return; state.players = []; state.playerTotal = 0; state.playerPage = 1; renderSlots(); els.playerCount.textContent = '目录不可用'; setStatus(app.failureMessage(error), true); }
-    finally { if (serial === state.playerRequestSerial) renderPlayerPager(); }
+    finally { if (serial === state.playerRequestSerial) {renderPlayerPager();state.sourceControls=new Map([els.context,els.season,els.snapshot].map(c=>[c,c.value]));} }
   }
   function slotCaption(slot) { return `${slot.startsWith('S') ? '首发' : '替补'} ${Number(slot.slice(1))}`; }
   function duplicateSlot(slots) {
@@ -298,6 +298,20 @@
     return null;
   }
   function renderSlots() {
+    if (window.fcLineupPicker) {
+      const container=els.slots.closest('.lineup-picker');
+      if(container){
+        container.querySelectorAll('.lineup-picker-heading,.lineup-pitch,.lineup-bench-heading,.lineup-bench,.lineup-directory-footer').forEach(n=>{n.hidden=true;});
+        let host=container.querySelector('#lineup-picker-modern');if(!host){host=document.createElement('div');host.id='lineup-picker-modern';container.append(host);}
+        const release=state.draftRelease||state.release||app.getRelease()||{},source=els.context.value;
+        const sources=source==='SIMULATION'?{scenarioId:els.scenario.value,clubId:els.club.value}:source==='GAME'?{gameSnapshotId:els.snapshot.value,...(release.mappingVersion||release.identityMappingVersion?{mappingVersion:release.mappingVersion||release.identityMappingVersion}:{})}:{catalogPublicationId:state.editingLineup?.contextId||release.catalogPublicationId,seasonId:els.season.value};
+        if(!state.picker)state.picker=window.fcLineupPicker.create({host,source,sources,onChange:(slots,people)=>{state.slotValues=new Map(slots.map(s=>[s.slot,s.playerId]));people.forEach((p,id)=>{if(p.name)state.playerNames.set(id,p.name);});markDraftTouched();}});
+        else state.picker.setContext(source,sources);
+        state.picker.setSlots([...state.slotValues].map(([slot,playerId])=>({slot,playerId,starter:slot.startsWith('S'),name:state.playerNames.get(playerId)})));
+        return;
+      }
+    }
+
     els.slots.replaceChildren(); els.bench.replaceChildren();
     const makeSlot = (slot, starter) => {
       const label = document.createElement('label'); label.className = 'filter-field lineup-slot'; label.dataset.slot = slot;
@@ -419,12 +433,13 @@
       renderSlots(); updateLineupContext();
       els.saveButton.textContent = lineup.saveManaged ? '更新存档' : '更新阵容'; els.cancelEdit.hidden = false;
       setStatus(`已打开“${lineup.name}”。`);
+      state.workspace?.open('create',true);
       els.form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (error) { if (current()) { state.editingLineup = previous.editing; state.slotValues = previous.slots; state.draftTouched = previous.draftTouched; state.draftRelease = previous.draftRelease; state.lineupDirty = previous.dirty; setStatus(app.failureMessage(error), true); } }
   }
   function resetLineupForm() {
     state.openLineupSerial = (state.openLineupSerial || 0) + 1; state.lineupDirty = false;
-    state.editingLineup = null; state.slotValues.clear();
+    state.editingLineup = null; state.slotValues.clear();state.picker?.setSlots([]);
     state.draftTouched = false; state.draftRelease = null;
     els.form.elements.namedItem('name').value = ''; els.form.elements.namedItem('note').value = '';
     if (els.teamName) els.teamName.value = '';
@@ -445,7 +460,7 @@
     const release = state.draftRelease || state.release || app.getRelease() || {};
     const fields = new FormData(els.form);
     const kind = els.context.value;
-    const slots = [...els.slots.querySelectorAll('select'), ...els.bench.querySelectorAll('select')].filter(select => select.value).map(select => ({ slot: select.dataset.slot, playerId: select.value, starter: select.dataset.starter === 'true' }));
+    const slots = state.picker ? state.picker.getSlots() : [...els.slots.querySelectorAll('select'), ...els.bench.querySelectorAll('select')].filter(select => select.value).map(select => ({ slot: select.dataset.slot, playerId: select.value, starter: select.dataset.starter === 'true' }));
     const starters = slots.filter(slot => slot.starter);
     if (starters.length !== 11 && !saveManaged(state.editingLineup)) { setStatus('请选择 11 名首发球员。', true); return; }
     const duplicate = duplicateSlot(slots);
@@ -491,6 +506,7 @@
   function onSession(event) {
     const nextUser = event.detail && event.detail.user;
     if ((state.user && state.user.id) !== (nextUser && nextUser.id)) {
+      state.picker?.destroy();state.picker=null;state.workspace?.reset();state.favoriteFilter='all';
       state.openLineupSerial = (state.openLineupSerial || 0) + 1; state.structureSerial++;
       state.playerRequestSerial++; state.lineupListSerial++; state.mutationSerial++;
       state.editingLineup = null; state.lineupDirty = false; state.draftTouched = false; state.draftRelease = null;
@@ -540,11 +556,18 @@
   window.addEventListener('fc:add-favorite', event => addFavorite(event.detail || {}));
   els.loadFavorites.addEventListener('click', loadFavorites); els.loadLineups.addEventListener('click', loadLineups); els.form.addEventListener('submit', createLineup);
   els.cancelEdit.addEventListener('click', cancelLineupEdit);
-  [els.context, els.season, els.snapshot].forEach(el => el.addEventListener('change', async () => { state.playerRequestSerial++; state.playerPage = 1; state.slotValues.clear(); state.playerMediaRefs.clear(); updateLineupContext(); await loadPlayers(1); }));
+  [els.context, els.season, els.snapshot].forEach(el => el.addEventListener('change', async () => { if(state.slotValues.size&&!await app.confirm('切换球员来源或赛季将清空当前已选名单，是否继续？')){el.value=state.sourceControls?.get(el)||el.value;return;} state.playerRequestSerial++; state.playerPage = 1; state.slotValues.clear();state.picker?.setSlots([]); state.playerMediaRefs.clear(); updateLineupContext(); await loadPlayers(1); }));
   els.playerSearchButton.addEventListener('click', () => loadPlayers(1));
   els.playerSearch.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); loadPlayers(1); } });
   els.playerPrev.addEventListener('click', () => loadPlayers(state.playerPage - 1));
   els.playerNext.addEventListener('click', () => loadPlayers(state.playerPage + 1));
+  if(window.fcPersonalWorkspace){
+    state.workspace=window.fcPersonalWorkspace.mount({host:$('#personal-view'),form:els.form,lineupsPanel:els.lineups.closest('.panel'),favoritesPanel:els.favorites.closest('.panel'),isDirty:()=>state.lineupDirty||state.draftTouched,confirm:message=>app.confirm(message),onCreate:async()=>{if(state.editingLineup){if(state.lineupDirty&&!await app.confirm('开始创建新阵容？当前编辑的未保存修改将被替换。'))return false;resetLineupForm();await loadStructure();}return true;}});
+    window.fcPersonalWorkspace.shouldConfirmLeave=()=>state.workspace.current()==='create'&&(state.lineupDirty||state.draftTouched);
+    window.fcPersonalWorkspace.confirmLeave=()=>app.confirm('离开阵容编辑页面？草稿会保留，可从我的空间继续。');
+    const tabs=document.createElement('div');tabs.className='personal-favorite-tabs';
+    [['all','全部'],['players','球员'],['teams','球队'],['other','其他收藏']].forEach(([key,label])=>{const button=document.createElement('button');button.type='button';button.className='quiet-button';button.textContent=label;button.addEventListener('click',()=>{state.favoriteFilter=key;els.favorites.querySelectorAll('[data-favorite-type]').forEach(row=>{row.hidden=key!=='all'&&window.fcPersonalWorkspace.favoriteGroup(row.dataset.favoriteType)!==key;});tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));});tabs.append(button);});els.favorites.before(tabs);
+  }
   onSession({ detail: app.getSession() });
   updateLineupContext();
   state.release = app.getRelease();
