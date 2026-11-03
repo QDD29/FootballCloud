@@ -19,6 +19,7 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class GameServiceBeanTest {
+ @org.junit.Test public void rawContractYearHasOnlyYearPrecision(){org.junit.Assert.assertEquals(Integer.valueOf(2027),GameServiceBean.contractYear("2027"));for(String value:new String[]{null,"","0","2027-06-30","150469","9999"})org.junit.Assert.assertNull(GameServiceBean.contractYear(value));}
  private static final String SNAPSHOT="game-test-1";
  private static final String A="GAME:FC26:PLAYER:1",B="GAME:FC26:PLAYER:2";
  private static class FakeRepository extends GameRepository {
@@ -29,7 +30,7 @@ public class GameServiceBeanTest {
   @Override public GameAttributeValue value(String sid,String pid,String definitionId){if(B.equals(pid))return null;GameAttributeValue v=new GameAttributeValue();v.rawValue="88";v.numericValue=new BigDecimal("88");v.quality="PRESENT";return v;}
   @Override public List<PlayerIdentityMatch> confirmedByReal(String realId,String mappingVersion){PlayerIdentityMatch one=new PlayerIdentityMatch();one.gamePlayerId=A;one.realPlayerId=realId;one.mappingVersion=mappingVersion;one.status="REVOKED";PlayerIdentityMatch two=new PlayerIdentityMatch();two.gamePlayerId=B;two.realPlayerId=realId;two.mappingVersion=mappingVersion;two.status="CONFIRMED";return Arrays.asList(one,two);}
   @Override public List<GameAttributeValue> numericValues(String snapshotId){GameAttributeValue approved=new GameAttributeValue();approved.gamePlayerId=A;approved.definitionId=GameFieldDictionary.VERSION+":overallrating";approved.numericValue=new BigDecimal("88");GameAttributeValue pending=new GameAttributeValue();pending.gamePlayerId=A;pending.definitionId=GameFieldDictionary.VERSION+":preferredfoot";pending.numericValue=new BigDecimal("1");return Arrays.asList(approved,pending);}
-  @Override public List<PlayerIdentityMatch> confirmedForVersion(String mappingVersion){PlayerIdentityMatch match=new PlayerIdentityMatch();match.gamePlayerId=A;match.realPlayerId="REAL:PL:PLAYER:1";match.status="CONFIRMED";return Arrays.asList(match);}
+  @Override public List<PlayerIdentityMatch> confirmedForVersion(String mappingVersion){PlayerIdentityMatch match=new PlayerIdentityMatch();match.gamePlayerId=A;match.realPlayerId="REAL:PL:PLAYER:1";match.status="CONFIRMED";match.mappingVersion=mappingVersion;return Arrays.asList(match);}
   @Override public GamePlayer player(String id){GamePlayer p=new GamePlayer();p.gamePlayerId=id;p.name="Alpha";return p;}
   @Override public void lockMappingRegistry(){}
   @Override public boolean mappingVersionFrozen(String version){return "UNMATCHED_V1".equals(version);}
@@ -63,6 +64,16 @@ public class GameServiceBeanTest {
   assertEquals(new BigDecimal("88"),values.get(A).get("overallrating"));
   assertEquals(new BigDecimal("88"),values.get("REAL:PL:PLAYER:1").get("overallrating"));
   assertFalse(values.get(A).containsKey("preferredfoot"));
+ }
+ @Test public void marketNeverMapsAmbiguousGameIdentityToRealPlayer()throws Exception{
+  GameServiceBean bean=new GameServiceBean();Field f=GameServiceBean.class.getDeclaredField("repo");f.setAccessible(true);
+  f.set(bean,new FakeRepository(){@Override public List<PlayerIdentityMatch> confirmedForVersion(String version){
+   PlayerIdentityMatch one=new PlayerIdentityMatch();one.gamePlayerId=A;one.realPlayerId="real1";one.status="CONFIRMED";one.mappingVersion=version;
+   PlayerIdentityMatch two=new PlayerIdentityMatch();two.gamePlayerId=A;two.realPlayerId="real2";two.status="CONFIRMED";two.mappingVersion=version;
+   return Arrays.asList(one,two);
+  }});
+  Map<String,Map<String,BigDecimal>> values=bean.marketAttributes(SNAPSHOT,"v");
+  assertTrue(values.containsKey(A));assertFalse(values.containsKey("real1"));assertFalse(values.containsKey("real2"));
  }
  @Test public void publishedMappingVersionRejectsNewCandidate()throws Exception{
   ApiRequest r=new ApiRequest();r.method="POST";r.path="/admin/game/identity-matches";r.requestId="test";

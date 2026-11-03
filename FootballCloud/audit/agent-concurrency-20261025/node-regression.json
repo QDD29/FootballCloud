@@ -1,0 +1,47 @@
+[
+  {
+    "test": "test_trade_desk.cjs",
+    "pass": true,
+    "output": "PASS trade desk: buy/sell/free, 1 + 2 assets, canonical bridge, editing, picker, context and selection races\n"
+  },
+  {
+    "test": "test_trade_desk_bridge.cjs",
+    "pass": true,
+    "output": "PASS: trade desk canonical bridge, single-flight saves, 16 stale response cases, managed save binding, versions and lineup route\n"
+  },
+  {
+    "test": "test_market_saves_ui.cjs",
+    "pass": true,
+    "output": "PASS: managed save selection, server-verified deep entry, no legacy auto-entry, owner-isolated ID persistence, exact lineup binding and save/user/response races\n"
+  },
+  {
+    "test": "test_trade_extras_ui.cjs",
+    "pass": true,
+    "output": "PASS: trade/filter/financial races, managed save gates, personal-save validation, server binding and overlapping save/user/selection races\n"
+  },
+  {
+    "test": "test_lineup_saves_ui.cjs",
+    "pass": true,
+    "output": "PASS: lineup save creation, fixed budgets, full-progress copies, legacy preservation/activation, list merging, optimistic versions, idempotent retries, single-flight and stale-session/draft guards\n"
+  },
+  {
+    "test": "test_agent_settings_ui.cjs",
+    "pass": true,
+    "output": "PASS: connection test uses current model/key, does not save implicitly, explicit save clears key input\n"
+  },
+  {
+    "test": "test_agent_requirements_ui.cjs",
+    "pass": true,
+    "output": "PASS: unresolved and superseded requirements cannot look like current numeric authority; missing money differs from explicit zero\n"
+  },
+  {
+    "test": "test_agent_recovery_ui.cjs",
+    "pass": true,
+    "output": "PASS: read-only recovery, unknown outcomes, retained message/create IDs, authoritative continue, pause fences and stale responses\n"
+  },
+  {
+    "test": "test_agent_concurrency_ui.cjs",
+    "pass": true,
+    "output": "PASS: save/history races, captured continuation, repeated confirm single flight and cross-tab authoritative sync\n"
+  }
+]

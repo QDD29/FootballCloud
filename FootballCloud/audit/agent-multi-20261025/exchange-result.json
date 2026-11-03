@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "winner": "offer-92453e62-2703-4680-aa2d-4f43a46e1220",
+  "loser": "offer-23175151-d60b-4039-b8f1-db0cb5e8eb8f",
+  "singleOutgoingPlayer": "copy-ec6483ff-ff6d-42ad-b409-3b9e002f4f33",
+  "blockedRecheckNoCard": true,
+  "manualRouteAlsoRefusesReuse": true,
+  "rejectedAttemptsChangedNoBusinessRows": true,
+  "requirementsEachPreserved": true
+}

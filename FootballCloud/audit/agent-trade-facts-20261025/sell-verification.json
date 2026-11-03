@@ -1,0 +1,17 @@
+{
+  "case": "sell",
+  "runId": "agent-1e7edbc8-c0cc-471c-a069-d9c4f6e518b0",
+  "saveId": "lineup-5036900b-24bd-4784-bccb-0d96813e660c",
+  "offerId": "offer-5d428250-3a00-432a-a4f6-dfd461b7c1b0",
+  "status": "WAITING_INPUT",
+  "freshFactsMatchIndependentAPI": true,
+  "actualExpensesGBP": "0",
+  "actualIncomeGBP": "665500",
+  "incomingContractAnnualCommitmentGBP": "60000",
+  "latestReportSequence": 1,
+  "successfulReadTools": 2,
+  "canonicalReports": 1,
+  "businessWrites": 0,
+  "newApproval": false,
+  "explanation": "以下依据当前存档的模拟数据与项目交易规则，非现实合同或实时工资。\n当前资金：现金余额 19,029,229.00 GBP；已预留义务 9,400,000.00 GBP；可用预算 9,629,229.00 GBP；当前账本年度工资承诺 600,000.00 GBP。\n报价对象：Harrison Jones；状态 COMPLETED；Sell Handoff QA FC → Arsenal。\n以下为该报价的方案拆分，不表示本次已付款：固定费用 665,500.00 GBP；首付 665,500.00 GBP；未来分期合计 0.00 GBP。\n我方是固定费用的收款方；签字费 0.00 GBP、经纪费 0.00 GBP由转入俱乐部承担，不属于我方支出。\n该球员在转入俱乐部的新合同：完整年薪 60,000.00 GBP；期限 2 年；定位 轮换。\n该转入合同年度工资承诺 60,000.00 GBP；这是转入方的新合同金额，不能当作我方账本的净变化。\n分期 0 笔；附加条款 1 项。未触发奖金或转售分成不能算成已付款，强制买断按实际义务预留，支付仍需单独确认。\n方案条款 SELL_ON：转售分成 10%；此处是约定内容，实际触发与支付须另查义务和流水。\n该笔交易我方实际已入账：收入 665,500.00 GBP；支出 0.00 GBP；共 1 条现金流水。这与未付款的未来义务分别核对。\n项目要求先明确合同年限和费用，再取得俱乐部及球员同意；合同期限为1至5年。接受报价不会直接改归属，最终成交、分期付款、归还、买断和条款支付均须有效确认。模拟合同、付款和事件不会随现实时间自动执行；未知条件不会按0补齐。"
+}

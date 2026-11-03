@@ -1,0 +1,32 @@
+{
+  "realFailures": [
+    "Role salary factor was absent from the contract counter value, so an apparently matching salary was still rejected; counter, decision and negotiation guide now share the same role-adjusted cent-rounded rule",
+    "Model retried a rejected same-target proposal in the same turn; server now requires a later explicit new-proposal authorization and prevents multiple unfinished proposals in the same run",
+    "Money before its label could bind a following contract year or outgoing asset salary as the incoming ceiling; amounts now respect punctuation, units, party and label order",
+    "Accumulated old tool payloads exceeded the model context limit before confirmation; compact model context retains identity and conditions with fresh-read markers while persisted audit is unchanged",
+    "Compacting the expired scouting explanation could fail parsing during swap recovery; notices are serialized as JSON and opaque prior content is tolerated",
+    "Explicit start of swap negotiation did not release the earlier read-only phrase; enumerated negotiation directions now release it, while negated directions and plain continue do not",
+    "Model confused outgoing exchange new contract with its old contract; current tool rules explicitly distinguish them and expose recomputed current read-only intent",
+    "Exchange confirmation exposed internal player IDs without readable names; server snapshots now freeze the outgoing identities and UI matches each exact ID to its authoritative name, new contract and receiving club; missing names disable confirmation"
+  ],
+  "newBehavior": [
+    "Own-squad reports and comparisons support an explicit outgoing selection, limited to SELL or LOAN_OUT",
+    "Switching targets permits cancellation of offers created by this run under their historical authorization, only for cancellation and only after a complete new mandate",
+    "Pending ACCEPTED or READY_TO_SETTLE offers may be revised on their original ID, resetting consent without resetting negotiation counters",
+    "Scouting values, selection identity, spending authorization and final confirmation remain separate"
+  ],
+  "limits": [
+    "Single local DeepSeek provider/model; finite phrasing and parameter scenarios",
+    "Actual confirmed operations in this acceptance are loan-in, swap and sale; loan-out is not rerun in this handoff matrix",
+    "Negotiation counters remain bounded, and failed pre-fix proposals are retained without settlement"
+  ],
+  "fixtureCorrections": [
+    "Private checks parse ISO loan deadlines rather than assuming epoch milliseconds",
+    "Java test fixture compile issues were corrected without changing expected business outcomes",
+    "Python configuration tests must run directly so their sibling module is importable"
+  ],
+  "observedModelLimits": [
+    "The model still requested one extra confirmation of already explicit outgoing contract terms after the semantic clarification; the QA reply kept the original conditions unchanged",
+    "One malformed JSON tool response stopped execution before new writes; browser Continue recovered the current target and existing quotes, with old cards rejected"
+  ]
+}

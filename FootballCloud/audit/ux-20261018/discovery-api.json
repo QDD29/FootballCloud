@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Published data available",
+    "Extended player metrics available",
+    "Match search equals actual appearances",
+    "Minute-positive appearances counted consistently",
+    "Season player search includes multiple clubs",
+    "Chinese team alias search",
+    "Team standings enriched",
+    "Possession mean has coverage and scale",
+    "Global real-player metric sort before pagination",
+    "Sorted real players retain full catalog",
+    "Ranking search retains global rank",
+    "Ranking search provides original page",
+    "Full FC directory retained",
+    "FC sort applies across pages",
+    "Multiple attribute ranges use AND across entire dataset",
+    "Direct FC page returns correct sorted slice",
+    "Uninterpreted abilities rejected",
+    "Three-player comparison aligned by identity",
+    "Read-only checks preserve active release"
+  ],
+  "count": 19,
+  "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+  "dataWrites": 0,
+  "counts": {
+    "realPlayers": 884,
+    "gamePlayers": 546,
+    "searchedAppearances": 35,
+    "combinedRangePlayers": 142
+  }
+}

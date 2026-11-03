@@ -1,86 +1,84 @@
-# 本机运行与恢复
+# 部署、迁移、备份与恢复
 
-工程目录：`D:\云服务工程项目\FootballCloud`。源码使用 Java 8 / Java EE 7。MyEclipse 可导入现有 Maven 多模块工程；把项目 JRE 配置为下列 JDK8，不使用机器 PATH 中的 Java25。
+命令从 `FootballCloud/` 执行。已有配置优先复用，首次环境见[启动指南](GETTING_STARTED.md)。不向Git或报告复制本机凭据、数据库转储、会话和私有配置。
 
-## 已核验环境
+## 配置与启停
 
-|组件|实际路径|
-|---|---|
-|JDK8|`C:\Users\19148\Desktop\云服务器\runtime\jdk8u504-b01`|
-|Maven|`D:\大学\移动软件开发\SoftwareDeveloping\apache-maven-3.9.16\bin\mvn.cmd`|
-|Tomcat9|`C:\Users\19148\Desktop\云服务器\runtime\apache-tomcat-9.0.24`|
-|WildFly10|`C:\Users\19148\Desktop\云服务器\runtime\wildfly-10.0.0.Final`|
-|MyEclipse|`C:\Users\19148\AppData\Local\MyEclipse 2017 CI`|
+`.local/runtime.json`提供安装路径、容器base、数据库/schema/端口及数据路径；portal.properties提供远程EJB连接。`.runtime`包含容器、MySQL数据/日志、上传、staging和备份；`.m2`及模块target为可再生成缓存与产物。
 
-MySQL 5.7.44 位于本用户 TEMP 下的 `cloudlab-runtime/mysql-5.7.44-winx64`。准确路径在本机 `.local/runtime.json`。不要将该文件或其中的凭据复制到报告、提交或截图。
-
-## 访问与账号
-
-- 开发门户：<http://127.0.0.1:8088/football-portal/>。
-- 独立验收门户：<http://127.0.0.1:8098/football-portal/>，配置见 `TEST_ENVIRONMENT.md`。
-- 初始管理员用户名 `admin`，随机密码保存在 `.local/admin-password.txt`。管理台创建的新账号首次登录必须改密，改密后原会话全部吊销。
-- 平台 ADMIN 不自动取得其他人的私人空间或模拟球队管理权。空间所有者邀请成员；场景所有者分配球队管理者。创建场景时可明确选择自己管理全部球队。
-- 三种上下文分别标为 REAL、GAME、SIMULATION。模拟费用只接受用户填写的 GBP 定点金额，不发生支付，也不按能力值估价。
-
-## 构建和部署
-
-在工程目录的 PowerShell 7 运行：
-
-```powershell
-./tools/build.ps1 -Goal verify -RealData
-./tools/deploy.ps1
-```
-
-`-RealData` 实际读取本地原包进行 REAL 和 FC 导入回归。依赖缓存位于本用户 TEMP 下 `footballcloud-m2`。第一次离线使用前需要缓存已存在；`-Offline` 可要求全程离线构建。脚本仅设置当前进程 JAVA_HOME。
-
-产物：`football-portal/target/football-portal.war` 和 `football-paas/target/football-paas.ear`。部署脚本先构建成功，再核验 `.local/*.pid` 对应 Java 命令确属 `.runtime` 项目实例，备份现有产物到 `.runtime/backups/<时间>/`，然后替换并启动。脚本输出“启动”不代表健康，须再查：
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8088/football-portal/api/v1/health
-```
-
-门户只通过 `CloudServiceFactory → FootballRemote.execute` 访问 WildFly，不含 JPA/DAO。WildFly 的 `FootballPU` 通过 `java:/jdbc/FootballDS` 使用 MySQL，启动时仅 `validate`，不会自动删改表。事务隔离固定 READ_COMMITTED，场景命令保持悲观行锁与 @Version；幂等回执和业务修改处于同一事务。
-
-## 启停和故障定位
+启动顺序为MySQL → WildFly → Tomcat。`start_all.ps1`核对端口和PID归属，已运行则复用；占用不匹配时拒绝覆盖。端口读取私有配置和XML，默认或历史端口不能混写为通用要求。
 
 ```powershell
 ./tools/runtime.ps1 -Action status
+./tools/start_all.ps1
+./tools/stop_project_service.ps1 -Service tomcat
 ./tools/stop_project_service.ps1 -Service wildfly
-./tools/runtime.ps1 -Action wildfly
 ```
 
-同样支持 Tomcat。MySQL 3306 是已有本地实验实例，本项目不提供自动停止整个数据库的动作。已有进程占用端口时脚本拒绝覆盖。新启动均隐藏窗口。
+只停止属于本项目base的进程。不要结束所有Java/MySQL，也不要为端口冲突重装软件。
 
-门户日志 `.runtime/tomcat/logs/console.err`，业务日志 `.runtime/wildfly/log/server.log`。API 响应携带 `meta.requestId` 与 `X-Request-ID`，可在两层日志按请求号检索。依赖停止时返回明确 `503 SERVICE_UNAVAILABLE`，没有静态业务数据兜底。
-
-## 初始化、迁移和恢复
-
-已有本机不要重复初始化。`prepare_runtime.py` 拒绝覆盖已有配置；`database.py init` 拒绝重建已有库/用户。它们用于新的受控环境，路径需按目标机器先调整。JDBC 驱动为 `mysql-connector-java-5.1.49.jar`，置于项目 WildFly deployments；不要更换未知驱动后直接重装服务器。
-
-实际迁移顺序：V001 建立40张表，V002 增加模拟初始归属说明和同场景主体唯一索引。迁移脚本在 `football-persistence/src/main/resources/db/migration`，使用 `database.py migrate --sql-file <路径>`，每份只应用一次。脚本拒绝 DROP/TRUNCATE/DELETE；修复错误不能靠重新初始化清库。
-
-备份与恢复采用新空库：`mysqldump --single-transaction --skip-lock-tables --skip-add-drop-table --skip-add-locks`。验收实例准备脚本实际演示了只读源库、检查目标为空、导入新库并核对表数。不要把数据库备份提交 Git（含账号摘要及私人工作空间）。恢复至已有非空库需要另行明确方案。
-
-## 导入、发布与回退
-
-管理台上传 REAL/GAME/CATALOG ZIP，或用 `tools/publish_initial_data.py` 接入已授权本地两包。原包只读，上传按随机 UUID 保存。解压禁止路径穿越并限制条目及总解压大小。哈希+解析规则构成导入幂等键；显式 reprocess 会建立新批次和新版本。
-
-REAL 的303条球队归属异常保留原行、隔离不可靠球队字段，需维护人员审查后发布。GAME 保存149个原字段，其中34项直接数值通过解释白名单，其他编码仅显示原码。没有可靠人工确认的现实—游戏身份关联不会挂接现实页面。
-
-流程为 VALIDATING → IMPORTING → READY / REVIEW_REQUIRED / FAILED → PUBLISHED → ReleaseManifest → 激活。失败批次及未发布数据版本不能通过公开查询或比较请求读取。启动恢复将残留 VALIDATING/IMPORTING 标为 FAILED，并要求显式重新处理；不会猜测完整性而自动发布。迟到 worker 不能覆盖已终结状态。
-
-回退是重新激活历史发布清单，带 expectedVersion 和幂等键，不删除现实、游戏、用户或模拟记录。已经被发布清单或场景引用的身份匹配版本冻结；纠错建立新匹配版本。场景固定基准数据、身份规则和模拟时间，不随门户切版漂移。
-
-## 验收脚本
-
-`verify_real_api.py`、`verify_game_api.py`、`verify_simulation.py` 为实际 HTTP。默认8088，独立验收先设置：
+## 构建与部署
 
 ```powershell
-$env:FOOTBALL_API_BASE_URL='http://127.0.0.1:8098/football-portal/api/v1'
-python tools/verify_real_api.py
-python tools/verify_game_api.py
-python tools/verify_simulation.py
-python tools/verify_transfer_edges.py
+./tools/build_peer.ps1 -Goal verify
+./tools/deploy.ps1 -SkipBuild
 ```
 
-`verify_transfer_edges.py` 强制只在8098验收环境执行，其 QA 唯一键冲突夹具用于验证真实事务回滚。`verify_restart.py prepare/outage/check` 需要与受控停启脚本配合。发布回退脚本也拒绝在开发门户运行。实际结果保存 `audit/integration/`；完整进度与未完成门禁在交接包 `workflow/PROGRESS.md`，不要把脚本存在等同测试已通过。
+构建成功后再部署。EAR与WAR分别在 `football-paas/target/football-paas.ear` 和 `football-portal/target/football-portal.war`。仅前端修改可单独构建后使用 `deploy_portal.ps1 -SkipBuild`；测试部署用 `deploy_test.ps1`。
+
+部署备份旧产物到 `.runtime/backups/<时间>/`，核对PID归属再替换和启动。之后请求实际门户 `/api/v1/health`，要求data.status=UP，并检查活动发布和关键查询。进程启动、端口开放或容器欢迎页都不足以证明业务链成功。
+
+Tomcat日志见 `.runtime/tomcat/logs/console.err`；WildFly见 `.runtime/wildfly/log/server.log`。按requestId关联两层；驱动部署失败、JNDI、EJB认证和数据库错误应读取具体日志，不改成静态业务兜底。
+
+## 迁移链
+
+迁移目录为 `football-persistence/src/main/resources/db/migration/`，**V001–V013历史内容、名称和次序不可改写**。JPA仅validate，不自动迁移。
+
+| 范围 | 内容 |
+|---|---|
+| V001 / V002 | 初始40表、模拟初始化证据和唯一约束 |
+| V003–V010 | 模拟财务合同、审计、交换条款、现金方向、俱乐部策略、租借工资及资料 |
+| V011 / V012 | 文件名/SHA256迁移记录、交易规则配置快照 |
+| V013 | 独立阵容存档、一档一场景与创建幂等约束 |
+
+当前configure_peer生成的peer-bootstrap.sql包含完整V001–V013，并在每份执行后登记原文件SHA256。仅对新库执行一次，之后不重复迁移DDL。旧版本生成物可能只含V001/V002：先核对结构、原SQL摘要与已执行情况，登记基线历史，再依次应用缺失迁移。不能因V011使用IF NOT EXISTS创建记录表就重跑其他已执行迁移。
+
+每次明确指定一份迁移及目标：
+
+```powershell
+python tools/database.py migrate --target development --sql-file football-persistence/src/main/resources/db/migration/V003__trade_finance_contracts.sql
+```
+
+新空schema也可由database.py init显式创建开发/测试库，再从V001按序逐份migrate；这是另一条首次路径，不能与peer-bootstrap重复执行。init需要本机私有mysql-admin.ini和未使用的库/用户，不作为已有环境日常命令。
+
+database.py对已登记同SHA文件跳过、不同SHA拒绝，禁止DROP/TRUNCATE/DELETE。未登记的旧DDL不能直接重跑，先检查information_schema、旧日志和备份，核实后登记文件SHA；工具不自动判断结构等价或修复部分失败DDL。MySQL DDL非全事务，失败需停在具体迁移保留现场。
+
+## 数据导入与发布回退
+
+管理台登记REAL/GAME/CATALOG包 → 导入 → 审查 → 发布版本 → 创建清单 → 激活。publish_initial_data.py仅用于核对过的原包初始环境，遇到活动发布或待审问题会停止；未知包使用人工审查。原ZIP/CSV保持只读，重新导入不删除个人/模拟状态。
+
+回退发布只激活历史清单，带expectedVersion与幂等键。它不等于代码回滚或数据库恢复。账号改密后工具所读本机密码文件需与实际账号一致，密码不打印。
+
+## 备份与恢复
+
+一致性备份使用mysqldump的 `--single-transaction --skip-lock-tables --skip-add-locks --skip-add-drop-table`，凭据通过本机私有配置提供。保存时间、来源schema、版本、文件SHA256和迁移记录，备份不入Git。恢复先验证来源并使用新空隔离库，不能覆盖现有非空库。
+
+`recover_trade_backup.py`专门针对2026-10-19固定40表备份：默认离线核验和计划，`--self-test`仅纯逻辑；只有 `--restore-isolated`才写新隔离schema。它仅重放到V012、51表，**不含V013存档恢复**，也不切换运行配置、不停止服务或删除恢复库。当前实际恢复演练尚未完成，不能把它当作当前完整版本的一键恢复。
+
+代码回滚优先保留加性schema，核验配套EAR/WAR兼容。整库恢复会丢失备份后写入，实际切库前须另备当前数据并核对丢失范围，先在隔离环境验证。历史本机备份路径只是证据，不代表新电脑拥有该文件。
+
+## 历史Release与重新打包
+
+根目录 `release/20261013/`专门保留2026-10-13原始MANIFEST、PACKAGE_CONTENTS、UPLOAD_CONTENTS、parts-manifest和合并/校验工具；清单内容保持原样，不描述当前整理分支。
+
+1. 从私有Release下载part001、part002至同一新目录，将release/20261013下的merge_release.py和parts-manifest.json复制到该目录。
+2. 在下载目录运行 `python merge_release.py`，逐卷和完整ZIP哈希均须通过，已有输出拒绝覆盖。
+3. 解压到新目录，运行原包内 `python verify_package.py`；或用仓库历史校验器：
+
+```powershell
+python ../release/20261013/verify_package.py --root "<原Release解压根目录>"
+```
+
+源码ZIP不含所有历史Release大型参考与构建产物。当前源码校验使用 `tools/check_repository.py`，不能用旧包manifest校验新Git工作树。
+
+生成新的完整包用 `python tools/package_project.py --name <新包名>`，先完成本机配置、当前构建和驱动准备。它读取当前源码与课程输出、生成新清单并验证ZIP，不覆盖旧包；其本地Surefire摘要不代表异机部署通过。新包输出在仓库 `交付包/`，由Git忽略。

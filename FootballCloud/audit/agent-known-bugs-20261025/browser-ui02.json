@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "beforeFix": {
+    "defaultElementActivation": true,
+    "desktopCoordinateClick": true,
+    "mobile378ElementActivation": true,
+    "mobile378RealMouseCoordinateClick": false,
+    "mobileArrowHitBox": {
+      "width": 22,
+      "height": 297.33334,
+      "pointerEvents": "auto"
+    },
+    "centerHit": "decorative direction arrow"
+  },
+  "afterFix": {
+    "mobile378RealMouseCoordinateClick": true,
+    "desktop1280RealMouseCoordinateClick": true,
+    "mobileArrowHitBox": {
+      "width": 22,
+      "height": 22,
+      "pointerEvents": "none"
+    },
+    "centerHit": "add own player button"
+  },
+  "fix": "Constrain rotated decoration to a square and disable hit testing; update stylesheet resource version to avoid stale cached CSS",
+  "viewportOverrideRestored": true,
+  "writes": "No offer or settlement; existing save business tables/API facts unchanged"
+}

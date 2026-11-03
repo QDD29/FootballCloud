@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "mandatoryActiveDueReturnPrepare": "409 rejected",
+  "returnedLoanPrepare": "409 rejected",
+  "crossSaveTarget": "404 rejected",
+  "invalidDueFilter": "400 rejected",
+  "terminalLoansHaveNoActions": true,
+  "expiredSnapshotAfterClockChange": "browser confirmation invalidated, no return",
+  "restoredConfirmation": "same task, new approval, unchanged mandate, zero model tokens",
+  "allDuplicateAndAlternateBuyoutReplays": "no additional business writes",
+  "cashPaymentsDuringAllAgentReturns": 0
+}

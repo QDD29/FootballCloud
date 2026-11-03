@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "beforeFixReproductions": [
+    "web quota failure incorrectly returned READY and could pump again",
+    "syntactically complete tool call with finish_reason=length accepted",
+    "live pause then resume bypassed future Retry-After"
+  ],
+  "regressionTests": {
+    "AgentProviderFailureTest": 7,
+    "AgentHttpFaultTest": 6,
+    "ReadOnlyReconnectTest": 4,
+    "test_agent_provider_ui.cjs": 1
+  },
+  "readOnlyReconnect": "one GET/HEAD retry for missing EJB receiver or closed EJB channel; mutations and unknown failures never replayed",
+  "runtimeCleanup": {
+    "proxyListenerRemoved": true,
+    "testJvmCustomProxyAndTruststoreFlagsRemoved": true,
+    "standardArtifactsMatchOn8088And8098": true
+  }
+}

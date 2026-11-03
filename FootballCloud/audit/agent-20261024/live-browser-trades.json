@@ -1,0 +1,125 @@
+{
+  "date": "2026-10-24",
+  "environment": "isolated MySQL 13307 / portal 8098",
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "modelConnection": "PASS via browser saved configuration",
+  "cases": [
+    {
+      "flow": "buy",
+      "runId": "agent-900f2048-9461-49af-848c-4fc21dd0a86f",
+      "result": "PASS",
+      "realModel": true,
+      "browserSubmitted": true,
+      "waitedForHumanConfirmation": true,
+      "confirmedActions": 1,
+      "cashBefore": "496370000.0",
+      "cashAfter": "471570000.0",
+      "cashDelta": "-24800000",
+      "offerId": "offer-0f0baff9-f2c0-4003-bc07-ad3156059941",
+      "player": "Andrey Santos",
+      "modelInputTokens": 280965,
+      "modelOutputTokens": 3334,
+      "toolFailuresRecovered": [
+        {
+          "code": "ATTRIBUTE_UNINTERPRETED",
+          "message": "未知或尚未解释属性: overall"
+        }
+      ]
+    },
+    {
+      "flow": "sell",
+      "runId": "agent-accad548-327a-490b-9afd-1e42bf4e6d69",
+      "result": "PASS",
+      "realModel": true,
+      "browserSubmitted": true,
+      "waitedForHumanConfirmation": true,
+      "confirmedActions": 1,
+      "cashBefore": "471570000.0",
+      "cashAfter": "480050000.0",
+      "cashDelta": "8480000",
+      "offerId": "offer-a730fafc-131c-47fc-bd52-87f738d33249",
+      "player": "Aaron Hickey",
+      "modelInputTokens": 99432,
+      "modelOutputTokens": 2095,
+      "toolFailuresRecovered": []
+    },
+    {
+      "flow": "loan",
+      "runId": "agent-8d7362fa-bd62-40b4-8252-2ddd40f5e011",
+      "result": "PASS",
+      "realModel": true,
+      "browserSubmitted": true,
+      "waitedForHumanConfirmation": true,
+      "confirmedActions": 1,
+      "cashBefore": "480050000.0",
+      "cashAfter": "480550000.0",
+      "cashDelta": "500000",
+      "offerId": "offer-d9eb90fc-0291-48bb-be8d-f0e5208ba681",
+      "player": "Adam Smith",
+      "modelInputTokens": 87366,
+      "modelOutputTokens": 2479,
+      "toolFailuresRecovered": []
+    },
+    {
+      "flow": "return",
+      "runId": "agent-55cf4742-bb41-4374-8509-eae056597169",
+      "result": "PASS",
+      "realModel": true,
+      "browserSubmitted": true,
+      "waitedForHumanConfirmation": true,
+      "confirmedActions": 1,
+      "cashBefore": "480550000.0",
+      "cashAfter": "480550000.0",
+      "cashDelta": "0",
+      "offerId": null,
+      "player": "Adam Smith",
+      "modelInputTokens": 45983,
+      "modelOutputTokens": 895,
+      "toolFailuresRecovered": []
+    },
+    {
+      "flow": "swap",
+      "runId": "agent-1083e953-fd71-45ed-aeef-40ac57952d54",
+      "result": "PASS",
+      "realModel": true,
+      "browserSubmitted": true,
+      "waitedForHumanConfirmation": true,
+      "confirmedActions": 1,
+      "cashBefore": "480550000.0",
+      "cashAfter": "477900400.0",
+      "cashDelta": "-2649600",
+      "offerId": "offer-9fadcb67-6460-467c-9aa4-2ec9743a72d6",
+      "player": "Aaron Hickey",
+      "modelInputTokens": 246926,
+      "modelOutputTokens": 3659,
+      "toolFailuresRecovered": [
+        {
+          "code": "INVALID_INPUT",
+          "message": "交换资产存在未支持字段"
+        },
+        {
+          "code": "INVALID_INPUT",
+          "message": "交换球员年薪必填"
+        }
+      ]
+    }
+  ],
+  "finalCashBalance": "477900400.00",
+  "reservedObligations": "0.00",
+  "uniqueTransfersVerified": 4,
+  "membershipAndLoanReturnVerified": true,
+  "pauseTakeoverInvalidatesApproval": true,
+  "restartPreservesSettingsRunSaveAndFinance": true,
+  "resumedExistingOfferWithoutDuplicate": true,
+  "projectDataConflictStoppedBeforeMutation": true,
+  "totalTradeRunInputTokens": 760672,
+  "totalTradeRunOutputTokens": 12462,
+  "boundaries": [
+    "Other providers, web search, installment payments, loan buyouts and extra clauses have not had live-model browser acceptance in this run",
+    "Full trade success does not establish recommendation quality across arbitrary prompts",
+    "Confirmation details for outgoing exchange contracts still display structured internal fields"
+  ],
+  "result": "PASS",
+  "resumeAfterFixCreatedNewApproval": true
+}

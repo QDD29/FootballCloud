@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "commands": [
+    {
+      "command": "tools/build.ps1 -Goal verify -Offline",
+      "javaTests": 2356,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node tools/test_agent_*.cjs (each file)",
+      "suites": 8
+    },
+    {
+      "command": "python tools/test_wildfly_config.py",
+      "tests": 4
+    },
+    {
+      "command": "node --check football-portal/src/main/webapp/assets/agent.js",
+      "result": "PASS"
+    },
+    {
+      "command": "python tools/check_repository.py",
+      "localLinks": 231,
+      "migrations": 14
+    },
+    {
+      "command": "git -c core.whitespace=cr-at-eol diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "private browser-case capture/complete/finalize probes",
+      "originalSaves": 26,
+      "confirmedCases": 3,
+      "oldAndRepeatedConfirmationAdditionalBusinessWrites": 0
+    }
+  ],
+  "deployment": "Both local environments have verified UP health and installed EAR/WAR matching the guarded successful build",
+  "noCommitOrPush": true
+}

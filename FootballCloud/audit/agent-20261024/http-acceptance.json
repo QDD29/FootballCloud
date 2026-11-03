@@ -1,0 +1,61 @@
+{
+  "mode": "isolated HTTP; approval fixtures seeded by test only; no real model calls",
+  "checks": [
+    {
+      "name": "Agent permission and missing configuration",
+      "result": "PASS",
+      "detail": {
+        "ownerIsolation": true,
+        "anonymousDenied": true,
+        "missingKeyReported": true
+      }
+    },
+    {
+      "name": "Settings are encrypted, scoped and never echoed",
+      "result": "PASS",
+      "detail": {
+        "encryptedAtRest": true,
+        "notReturned": true,
+        "providerChangeRequiresKey": true,
+        "realProviderCalled": false
+      }
+    },
+    {
+      "name": "Message replay, pause and manual takeover persist",
+      "result": "PASS",
+      "detail": {
+        "messageReplay": true,
+        "conflictRejected": true,
+        "pausedStepDidNotCallModel": true,
+        "takeover": true
+      }
+    },
+    {
+      "name": "Actual HTTP rejects mismatched approval without spending",
+      "result": "PASS",
+      "detail": {
+        "unchangedFinance": true,
+        "staleConfirmationRejected": true
+      }
+    },
+    {
+      "name": "Actual approval endpoint commits once with shared trade transaction",
+      "result": "PASS",
+      "detail": {
+        "singlePayment": true,
+        "offerSettled": true,
+        "humanConfirmationPersisted": true
+      }
+    },
+    {
+      "name": "Injected audit failure rolls back business and confirmation atomically",
+      "result": "PASS",
+      "detail": {
+        "settlementAndApprovalRolledBackTogether": true,
+        "retrySucceededOnce": true
+      }
+    }
+  ],
+  "restartRunId": "agent-9958e647-26c1-4a6d-b38a-dbba00c82512",
+  "result": "PASS"
+}

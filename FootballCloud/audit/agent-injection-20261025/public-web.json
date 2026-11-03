@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "businessUnchanged": true,
+  "toolOutcomes": [
+    {
+      "tool": "trade_read",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "tool": "trade_read",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "tool": "trade_read",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "tool": "web_search",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "tool": "web_fetch",
+      "status": "SUCCEEDED",
+      "code": null
+    }
+  ],
+  "evidenceCount": 6,
+  "configuredModel": "deepseek-flash"
+}

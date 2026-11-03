@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "testEnvironment": "8098 / 13307",
+  "positiveFinalConfirmations": [
+    "borrower optional loan before deadline with parent contract",
+    "borrower ordinary loan after stale approval recheck with no parent contract",
+    "owner ordinary loan at exact deadline with parent contract"
+  ],
+  "cashPaymentsOrRefunds": 0,
+  "beforeApprovalBusinessWrites": 0,
+  "optionalReturnInvalidatesAlternativeBuyout": true,
+  "clockChangeInvalidatesDetailAndFinalApproval": true,
+  "recheckKeepsTaskAndMandate": true,
+  "mandatoryDueLoanHasNoReturnButton": true,
+  "terminalLoanHasNoActionButtons": true,
+  "currentContractSeparatedFromHistoricalLoanSalary": true,
+  "missingDatePendingObligationsShownAsUnknown": 3,
+  "finalAsset": "20261025-loan-return3",
+  "finalConsoleWarningsOrErrors": [],
+  "feeLabelFix": "Targeted Node regression; final browser verified filters and terminal/mandatory restrictions.",
+  "desktopAcceptance": true,
+  "narrowViewportAcceptance": false,
+  "duplicateConfirmations": "HTTP replay separate from browser positive actions",
+  "screenshots": [
+    "browser-due.png",
+    "browser-mandatory-restriction.png",
+    "browser-returned.png"
+  ]
+}

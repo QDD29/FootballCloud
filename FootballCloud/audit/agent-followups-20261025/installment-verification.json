@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "action": "pay_obligation",
+  "runId": "agent-89672750-9dfb-4314-ba08-bf30abd780b0",
+  "targetId": "copy-2d1ca024-f150-402a-8cb6-b1e61ad24cde",
+  "cashDebitGBP": "306250.00",
+  "reservedReleaseGBP": "306250.00",
+  "newOwnCashEntries": 1,
+  "entryLinksExactObligation": true,
+  "newTransfers": 0,
+  "duplicateConfirmationExtraBusinessWrites": 0,
+  "requirementsUnchanged": true
+}

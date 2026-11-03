@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "artifactsSha256": {
+    "ear": "99f84d276139603d3023f66d6c15dce2bf91e3760462d4a2462f370c70395934",
+    "war": "56016d4690ef2148d1432cb7d8087f777b683b6a179e5956fb435cee477eedfa"
+  },
+  "deployments": {
+    "development": {
+      "port": 8088,
+      "health": "UP",
+      "artifactsMatchBuild": true
+    },
+    "test": {
+      "port": 8098,
+      "health": "UP",
+      "artifactsMatchBuild": true
+    }
+  },
+  "migrationChecksumsMatch": {
+    "development": 14,
+    "test": 14
+  },
+  "tests": {
+    "tests": 2194,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nodeSuites": 19,
+  "testBusinessAndRunsUnchangedAfterDevelopmentDeployment": true,
+  "sixOriginalSavesUnchanged": true,
+  "developmentAcceptanceWrites": false
+}

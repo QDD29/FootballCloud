@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "capability": "FOLLOWUP_FACTS_V2 and deterministic task cards",
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "java": {
+    "tests": 2436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newJavaTests": 16,
+  "nodeSuites": 23,
+  "pythonConfigurationTests": 4,
+  "browserOperations": [
+    "installment",
+    "optional buyout",
+    "mandatory buyout",
+    "bonus settlement",
+    "buyback application",
+    "first-refusal application"
+  ],
+  "modelTokensForCardPreparation": 0,
+  "businessWritesBeforeFinalApproval": 0,
+  "originalSavesUnchanged": 33,
+  "newIsolatedSaves": 2,
+  "archivesAndHealthVerified": true,
+  "newMigration": false
+}

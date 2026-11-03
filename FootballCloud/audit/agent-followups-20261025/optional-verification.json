@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "action": "buyout",
+  "runId": "agent-721407d0-9761-4a7e-a855-024e7af56089",
+  "targetId": "loan-bd303e9c-f194-4815-a321-0b472d63a3e9",
+  "cashDebitGBP": "100000.01",
+  "reservedReleaseGBP": "0",
+  "newOwnCashEntries": 1,
+  "entryLinksExactObligation": true,
+  "newTransfers": 1,
+  "duplicateConfirmationExtraBusinessWrites": 0,
+  "requirementsUnchanged": true
+}

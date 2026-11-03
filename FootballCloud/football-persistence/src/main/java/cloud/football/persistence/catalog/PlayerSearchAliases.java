@@ -11,15 +11,15 @@ import java.util.Locale;
 import java.util.Map;
 
 /** Search-only names keyed by stable PL identity; never creates business identity links. */
-final class PlayerSearchAliases {
+public final class PlayerSearchAliases {
     private static final Map<String,String> NAMES=load();
     private PlayerSearchAliases() { }
-    static String normalize(String value) {
+    public static String normalize(String value) {
         if(value==null)return "";
         return Normalizer.normalize(value,Normalizer.Form.NFKD).replaceAll("\\p{M}","")
             .toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]","");
     }
-    static List<String> matchingIds(String keyword) {
+    public static List<String> matchingIds(String keyword) {
         List<String> ids=new ArrayList<>();
         String term=normalize(keyword);
         if(term.isEmpty())return ids;
@@ -29,6 +29,12 @@ final class PlayerSearchAliases {
             }
         }
         return ids;
+    }
+    public static boolean matches(String playerId,String keyword) {
+        String term=normalize(keyword),names=NAMES.get(playerId);
+        if(term.isEmpty()||names==null)return false;
+        for(String name:names.split("\\|"))if(normalize(name).contains(term))return true;
+        return false;
     }
     private static Map<String,String> load() {
         Map<String,String> result=new LinkedHashMap<>();

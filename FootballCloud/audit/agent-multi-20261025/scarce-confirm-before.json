@@ -1,0 +1,12 @@
+{
+  "http": 422,
+  "body": {
+    "error": {
+      "code": "INSUFFICIENT_BUDGET",
+      "message": "可用预算不足，无法覆盖即时支出与未来固定义务"
+    },
+    "meta": {
+      "requestId": "18536de2-3195-4602-8e93-572410ae1d13"
+    }
+  }
+}

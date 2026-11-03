@@ -1,0 +1,72 @@
+[
+  {
+    "test": "test_analytics_ui.cjs",
+    "exit": 0,
+    "output": "PASS: analytics zero/null, exact 2D/3D projections, overlaps, locks, filters, per90 validation, release/season gates, local search/selection, excluded focus and explicit WebGL fallback"
+  },
+  {
+    "test": "test_comparison_race.cjs",
+    "exit": 0,
+    "output": "PASS: comparison races, snapshot round-trip, stale errors, current success/error and button ownership"
+  },
+  {
+    "test": "test_game_query_ui.cjs",
+    "exit": 0,
+    "output": "PASS: combined range bounds, missing/duplicate/invalid conditions, stale preview and close races"
+  },
+  {
+    "test": "test_lineup_saves_ui.cjs",
+    "exit": 0,
+    "output": "PASS: lineup save creation, fixed budgets, full-progress copies, legacy preservation/activation, list merging, optimistic versions, idempotent retries, single-flight and stale-session/draft guards"
+  },
+  {
+    "test": "test_market_saves_ui.cjs",
+    "exit": 0,
+    "output": "PASS: managed save selection, server-verified deep entry, no legacy auto-entry, owner-isolated ID persistence, exact lineup binding and save/user/response races"
+  },
+  {
+    "test": "test_metric_bindings.cjs",
+    "exit": 0,
+    "output": "PASS: metric bindings keep real/catalog versions separate, sort matches, preserve null/zero/negative, pair same-source references and never invent archive trends"
+  },
+  {
+    "test": "test_metric_preview.cjs",
+    "exit": 0,
+    "output": "PASS: metric preview stationary timers, viewport boundaries, null/zero/negative values, interactive close/pin/focus, request races/retry, lifecycle and bounded version-isolated cache"
+  },
+  {
+    "test": "test_motion_spring.cjs",
+    "exit": 0,
+    "output": "motion spring tests passed: convergence, 60/120Hz consistency, velocity-preserving retarget, capped long pause, snap, and input validation"
+  },
+  {
+    "test": "test_player_detail_race.cjs",
+    "exit": 0,
+    "output": "PASS: detail continuity, stale success/error, reset, current failure and retry"
+  },
+  {
+    "test": "test_real_discovery.cjs",
+    "exit": 0,
+    "output": "PASS: real cross-directory search, full-result sorting, stale requests, page jumps, leaderboard global-rank location, detail pagination, season races"
+  },
+  {
+    "test": "test_trade_desk_bridge.cjs",
+    "exit": 0,
+    "output": "PASS: trade desk canonical bridge, single-flight saves, 16 stale response cases, managed save binding, versions and lineup route"
+  },
+  {
+    "test": "test_trade_desk.cjs",
+    "exit": 0,
+    "output": "PASS trade desk: buy/sell/free, 1 + 2 assets, canonical bridge, editing, picker, context and selection races"
+  },
+  {
+    "test": "test_trade_extras_ui.cjs",
+    "exit": 0,
+    "output": "PASS: trade/filter/financial races, managed save gates, personal-save validation, server binding and overlapping save/user/selection races"
+  },
+  {
+    "test": "test_workspace_pagination.cjs",
+    "exit": 0,
+    "output": "PASS: lineup safe jumps, paging races, market/offer global pagination, filter/context retention, Event callbacks, invalid pages and shrinking totals"
+  }
+]

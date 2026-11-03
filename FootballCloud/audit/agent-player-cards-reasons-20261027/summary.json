@@ -1,0 +1,39 @@
+{
+  "features": [
+    "player portrait/basic-information cards and source-correct profile navigation",
+    "per-message fresh AI decision summaries with model/time/call provenance"
+  ],
+  "browserCandidateCards": [
+    "David Raya",
+    "Emiliano Martínez",
+    "Jordan Pickford"
+  ],
+  "gameDetailNavigation": "David Raya #game with matching portrait and data",
+  "realCardNavigation": "Martin Dúbravka #players with portrait and 2025/26 real statistics",
+  "negotiation": {
+    "player": "David Raya",
+    "status": "WAITING_CONFIRMATION",
+    "feeGBP": "74800000.00",
+    "annualSalaryGBP": "5920000.00",
+    "contractYears": 3,
+    "clubRounds": 4,
+    "contractRounds": 1,
+    "decisionMessages": 10,
+    "uniqueModelInvocationIds": 10,
+    "summariesRetainedOnReread": true,
+    "finalConfirmationSubmitted": false
+  },
+  "model": "deepseek-flash",
+  "originalBusinessUnchanged": true,
+  "copyFinanceRosterCompletedTransfersUnchanged": true,
+  "javaReports": 82,
+  "java": {
+    "tests": 2709,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nodeGroups": 9,
+  "historyPolicy": "No invented reasons for legacy messages; direct human quotes are labelled user input.",
+  "dataBoundary": "Confirmed mappings only; unmapped GAME records open FC details. Explanations are excluded from both opponents public dialogue contexts."
+}

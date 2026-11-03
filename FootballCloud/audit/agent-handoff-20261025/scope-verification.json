@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "originalSavesUnchanged": 24,
+  "newIsolatedCopies": 2,
+  "failureEvidencePausedAndPreserved": true,
+  "successfulCopyOneConfirmedTrade": true,
+  "browserSelectionNoAdditionalBusinessWrites": true,
+  "modelSettingsUnchanged": true,
+  "developmentAcceptanceWrites": false
+}

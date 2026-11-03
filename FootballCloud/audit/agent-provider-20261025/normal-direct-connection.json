@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "connected": true,
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "faultProxyStopped": true,
+  "settingsUnchanged": true
+}

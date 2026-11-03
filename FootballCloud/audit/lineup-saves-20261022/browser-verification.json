@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-10-24T11:54:45.586279",
+  "environment": "Dedicated QA at 8098; development business data not modified",
+  "cases": [
+    "Login and restore selected save after container restart",
+    "Select one save; team, budget and available roster load automatically",
+    "Open My Space from market; no workspace member form",
+    "Copy complete progress in browser; new named save appears",
+    "Enter market directly from copied save card",
+    "Edit original saved team name through browser; existing eleven starters loaded; initial budget disabled and hidden",
+    "Desktop source-card buttons enabled; compact cards without inherited 200px text basis",
+    "Mobile My Space and market have no horizontal document overflow"
+  ],
+  "desktop": {
+    "requestedWidth": 1100,
+    "clientWidth": 1085,
+    "scrollWidth": 1085,
+    "visibleTopSelectors": [
+      "trade-save-select"
+    ],
+    "scenarioSetupExists": false,
+    "budgetEditFormExists": false,
+    "cardHeightRange": [
+      136.55,
+      158
+    ]
+  },
+  "mobile": {
+    "requestedWidth": 390,
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "cardWidth": 313.33,
+    "visibleTopSelectors": [
+      "trade-save-select"
+    ]
+  },
+  "consoleErrorsAndWarnings": [],
+  "copiedProgress": {
+    "cashBalance": "496380000.00",
+    "reservedObligations": "10000.00",
+    "availableBudget": "496370000.00",
+    "annualSalaryCommitment": "30000000.00",
+    "availablePlayers": 13
+  },
+  "screenshots": [
+    "market-save-desktop.png",
+    "lineup-saves-desktop.png",
+    "market-save-mobile.png",
+    "lineup-saves-mobile.png"
+  ],
+  "limitations": "Full-page screenshot API was unavailable in this browser session; viewport screenshots and rendered DOM dimensions were verified. Legacy activation/partial-lineup behavior is verified by service/controller tests, not claimed as an additional browser flow.",
+  "result": "PASS"
+}

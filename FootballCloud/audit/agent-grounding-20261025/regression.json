@@ -1,0 +1,24 @@
+{
+  "before": [
+    "Free-form AI text contradicted project numbers and comparisons",
+    "Old numeric reports and earlier conclusions were still present in later model context",
+    "Fresh final-flow rerun requested only prior players 1 and 2 but model returned the entire five-player page"
+  ],
+  "after": [
+    "Server-generated typed facts with Decimal arithmetic, ties, unknown values and sample scope; model text is never published as scouting conclusions",
+    "User-sequence and current-report fences, latest-id validation, same-condition reread before publication, and no fallback after a failed requery",
+    "Historical numeric data and conclusions are replaced with identity references; structured clarification questions retain their meaning",
+    "Explicit unambiguous previous-report ordinal comparisons bind player IDs on the server; final real-model rerun returns exactly two selected players",
+    "Old report cards and explanations collapse, including same-turn invalidated reports"
+  ],
+  "fixtureCorrections": [
+    "A test initially assumed every question ended at the question mark, excluding an explanatory suffix; corrected to test question presence and no invented digits",
+    "Ordinal test clientId initially contained Chinese text; fixed to a valid unique ASCII identifier without weakening input validation"
+  ],
+  "deploymentNote": "One intermediate isolated deployment reused the previous successful artifacts after a fixture test error; final deployments were gated on BUILD SUCCESS and independently verified against SHA256",
+  "limits": [
+    "Real model validation used DeepSeek deepseek-flash",
+    "Natural-language interpretation has bounded test coverage; explicit ordinal binding applies only to unambiguous supported phrases",
+    "Unknown project position, age and salary fields remain unknown; no growth or fit predictions"
+  ]
+}

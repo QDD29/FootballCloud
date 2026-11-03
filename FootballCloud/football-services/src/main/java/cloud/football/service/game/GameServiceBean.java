@@ -6,6 +6,7 @@ import cloud.football.contracts.ApiResponse;
 import cloud.football.domain.DomainException;
 import cloud.football.ingestion.game.Fc26SnapshotImporter;
 import cloud.football.ingestion.game.GameFieldDictionary;
+import cloud.football.ingestion.game.GamePositionDictionary;
 import cloud.football.ingestion.game.GameImportData;
 import cloud.football.persistence.game.*;
 import cloud.football.service.catalog.CatalogServiceBean;
@@ -26,7 +27,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import javax.ejb.EJB;
@@ -58,6 +58,11 @@ public class GameServiceBean implements DomainEndpoint {
    return approvedAttribute(snapshotId,match.gamePlayerId,rawCode);
   return null;
  }
+ public Map<String,String> confirmedRealPlayerLinks(String mappingVersion){
+  Map<String,String> out=new HashMap<String,String>();Set<String> ambiguous=new HashSet<String>();Map<String,Set<String>> reverse=new HashMap<String,Set<String>>();
+  for(PlayerIdentityMatch m:repo.confirmedForVersion(mappingVersion)){if(!"CONFIRMED".equals(m.status)||!mappingVersion.equals(m.mappingVersion))continue;if(out.containsKey(m.gamePlayerId)&&!out.get(m.gamePlayerId).equals(m.realPlayerId))ambiguous.add(m.gamePlayerId);else out.put(m.gamePlayerId,m.realPlayerId);Set<String> games=reverse.get(m.realPlayerId);if(games==null){games=new HashSet<String>();reverse.put(m.realPlayerId,games);}games.add(m.gamePlayerId);}
+  for(Set<String> games:reverse.values())if(games.size()>1)ambiguous.addAll(games);for(String id:ambiguous)out.remove(id);return out;
+ }
  public Map<String,Map<String,BigDecimal>> marketAttributes(String snapshotId,String mappingVersion){
   requiredSnapshot(snapshotId);
   if(mappingVersion==null||mappingVersion.isEmpty())throw new DomainException("INVALID_INPUT","mappingVersion必填");
@@ -70,12 +75,24 @@ public class GameServiceBean implements DomainEndpoint {
    if(attributes==null){attributes=new HashMap<String,BigDecimal>();out.put(value.gamePlayerId,attributes);}
    attributes.put(code,value.numericValue);
   }
-  for(PlayerIdentityMatch match:repo.confirmedForVersion(mappingVersion)){
-   Map<String,BigDecimal> attributes=out.get(match.gamePlayerId);
-   if(attributes!=null)out.put(match.realPlayerId,new HashMap<String,BigDecimal>(attributes));
-  }
+  for(Map.Entry<String,String> match:confirmedRealPlayerLinks(mappingVersion).entrySet()){ Map<String,BigDecimal> attributes=out.get(match.getKey()); if(attributes!=null)out.put(match.getValue(),new HashMap<String,BigDecimal>(attributes)); }
   return out;
  }
+ public Map<String,GamePositionDictionary.Profile> marketPositions(String snapshotId){
+  GameSnapshot s=requiredSnapshot(snapshotId);Map<String,GamePositionDictionary.Profile> out=new HashMap<String,GamePositionDictionary.Profile>();
+  for(GamePlayerSnapshot p:repo.playerSnapshots(snapshotId))out.put(p.gamePlayerId,GamePositionDictionary.decode(s.product,s.dictionaryVersion,raw(p)));
+  return out;
+ }
+ /** Raw FC contractvaliduntil has year precision only, never an invented expiry date. */
+ public Map<String,cloud.football.ingestion.game.GameBioDictionary.Profile> marketBiographies(String snapshotId,String mappingVersion){
+  GameSnapshot s=requiredSnapshot(snapshotId);Map<String,cloud.football.ingestion.game.GameBioDictionary.Profile> out=new HashMap<>();
+  for(GamePlayerSnapshot p:repo.playerSnapshots(snapshotId))out.put(p.gamePlayerId,cloud.football.ingestion.game.GameBioDictionary.decode(s.product,s.dictionaryVersion,raw(p)));
+  Set<String> seen=new HashSet<>(),ambiguous=new HashSet<>();for(PlayerIdentityMatch m:repo.confirmedForVersion(mappingVersion))if(out.containsKey(m.gamePlayerId)){if(!seen.add(m.realPlayerId)){ambiguous.add(m.realPlayerId);out.remove(m.realPlayerId);}else if(!ambiguous.contains(m.realPlayerId))out.put(m.realPlayerId,out.get(m.gamePlayerId));}
+  return out;
+ }
+ public Map<String,Integer> marketContractYears(String snapshotId){GameSnapshot s=requiredSnapshot(snapshotId);Map<String,Integer> out=new HashMap<String,Integer>();if(!"FC26".equals(s.product)||!GameFieldDictionary.VERSION.equals(s.dictionaryVersion))return out;for(GamePlayerSnapshot p:repo.playerSnapshots(snapshotId)){Integer year=contractYear(raw(p).get("contractvaliduntil"));if(year!=null)out.put(p.gamePlayerId,year);}return out;}
+ static Integer contractYear(String value){if(value==null||!value.matches("[0-9]{4}"))return null;int year=Integer.parseInt(value);return year>=1900&&year<=2200?year:null;}
+ private static Map<String,Object> positionMap(GamePositionDictionary.Profile p){return Json.map("primaryPosition",p.primary,"secondaryPositions",p.secondary,"positions",p.positions,"position",p.display(),"positionOrigin",p.positions.isEmpty()?"UNKNOWN":"GAME_FC26","positionComplete",p.complete,"unresolvedPositionCodes",p.unresolved,"positionDictionary",GamePositionDictionary.VERSION,"positionEvidence",GamePositionDictionary.EVIDENCE);}
  public boolean exists(String snapshotId,String gamePlayerId){GameSnapshot s=snapshotId==null?null:repo.snapshot(snapshotId);return s!=null&&"READY".equals(s.status)&&repo.playerSnapshot(snapshotId,gamePlayerId)!=null;}
  public List<Map<String,Object>> simulationPlayers(String snapshotId){
   requiredSnapshot(snapshotId);List<Map<String,Object>> out=new ArrayList<Map<String,Object>>();
@@ -188,36 +205,46 @@ public class GameServiceBean implements DomainEndpoint {
  private Map<String,String> raw(GamePlayerSnapshot p){try{return Json.MAPPER.readValue(p.rawJson,Json.MAPPER.getTypeFactory().constructMapType(LinkedHashMap.class,String.class,String.class));}catch(Exception e){throw new IllegalStateException("stored game row invalid",e);}}
  private ApiResponse players(ApiRequest r){
   GameSnapshot s=requiredSnapshot(r);int page=Requests.page(r),size=Requests.size(r);
-  String keyword=r.parameter("keyword"),team=r.parameter("gameTeamId"),position=r.parameter("position");
-  if(r.parameter("confirmedPosition")!=null)position=r.parameter("confirmedPosition");
-  if(position!=null&&!"UNKNOWN".equals(position))throw new DomainException("ATTRIBUTE_UNINTERPRETED","游戏位置编码未解释");
-  String attribute=r.parameter("attributeCode");
-  if(attribute!=null&&!GameFieldDictionary.approved().containsKey(attribute))throw new DomainException("ATTRIBUTE_UNINTERPRETED","属性不能用于筛选");
-  BigDecimal min=decimal(r.parameter(attribute==null?"minOverall":"minValue")),max=decimal(r.parameter(attribute==null?"maxOverall":"maxValue"));
-  BigDecimal minPotential=decimal(r.parameter("minPotential")),maxPotential=decimal(r.parameter("maxPotential"));
-  if(min!=null&&max!=null&&min.compareTo(max)>0)throw new DomainException("INVALID_INPUT","数值范围倒置");
-  if(minPotential!=null&&maxPotential!=null&&minPotential.compareTo(maxPotential)>0)throw new DomainException("INVALID_INPUT","潜力范围倒置");
-  List<Object> items=new ArrayList<Object>();int total=0;
-  for(GamePlayerSnapshot raw:repo.playerSnapshots(s.snapshotId)){
-   Map<String,String> row=raw(raw);String name=row.get("player_name");
-   if(keyword!=null&&!name.toLowerCase(Locale.ROOT).contains(keyword.toLowerCase(Locale.ROOT)))continue;
-   GameRosterSnapshot roster=repo.roster(s.snapshotId,raw.gamePlayerId);
-   if(roster==null)throw new IllegalStateException("roster missing for "+raw.gamePlayerId);
-   if(team!=null&&!team.equals(roster.gameTeamId))continue;
-   GameAttributeValue rating=repo.value(s.snapshotId,raw.gamePlayerId,DEF_PREFIX+"overallrating");
-   GameAttributeValue potential=repo.value(s.snapshotId,raw.gamePlayerId,DEF_PREFIX+"potential");
-   GameAttributeValue filter=attribute==null?rating:repo.value(s.snapshotId,raw.gamePlayerId,DEF_PREFIX+attribute);
-   if(minPotential!=null&&(potential==null||potential.numericValue==null||potential.numericValue.compareTo(minPotential)<0))continue;
-   if(maxPotential!=null&&(potential==null||potential.numericValue==null||potential.numericValue.compareTo(maxPotential)>0))continue;
-   if(min!=null&&(filter==null||filter.numericValue==null||filter.numericValue.compareTo(min)<0))continue;
-   if(max!=null&&(filter==null||filter.numericValue==null||filter.numericValue.compareTo(max)>0))continue;
-   total++;if(total<=(page-1)*size||items.size()>=size)continue;
-   items.add(Json.map("gamePlayerId",raw.gamePlayerId,"name",name,"gameTeamId",roster.gameTeamId,"overallrating",number(rating),"potential",number(potential),"matchStatus",matchStatus(raw.gamePlayerId,r.parameter("mappingVersion")),"snapshotId",s.snapshotId));
+  GamePlayerQuery query=new GamePlayerQuery(r);
+  Map<String,Map<String,BigDecimal>> attributes=new HashMap<String,Map<String,BigDecimal>>();
+  for(GameAttributeValue value:repo.numericValues(s.snapshotId)){
+   if(!value.definitionId.startsWith(DEF_PREFIX))continue;
+   String code=value.definitionId.substring(DEF_PREFIX.length());
+   if(!GameFieldDictionary.approved().containsKey(code))continue;
+   Map<String,BigDecimal> values=attributes.get(value.gamePlayerId);
+   if(values==null){values=new LinkedHashMap<String,BigDecimal>();attributes.put(value.gamePlayerId,values);}
+   values.put(code,value.numericValue);
   }
-  return Json.ok(r,Json.map("items",items,"page",page,"pageSize",size,"total",total),Json.map("snapshotId",s.snapshotId,"dictionaryVersion",s.dictionaryVersion),Collections.emptyList());
+  Map<String,String> teams=new HashMap<String,String>();
+  for(GameTeamSnapshot team:repo.teamSnapshots(s.snapshotId)){
+   try{teams.put(team.gameTeamId,Json.MAPPER.readTree(team.rawJson).path("teamname").asText(null));}
+   catch(Exception e){throw new IllegalStateException("stored game team row invalid",e);}
+  }
+  Map<String,GameRosterSnapshot> rosters=new HashMap<String,GameRosterSnapshot>();
+  for(GameRosterSnapshot roster:repo.rosterSnapshots(s.snapshotId))rosters.put(roster.gamePlayerId,roster);
+  Map<String,String> statuses=new HashMap<String,String>();
+  String mappingVersion=r.parameter("mappingVersion");
+  if(mappingVersion!=null)for(PlayerIdentityMatch match:repo.matchesForVersion(mappingVersion)){
+   if("CONFIRMED".equals(match.status)||!statuses.containsKey(match.gamePlayerId))statuses.put(match.gamePlayerId,match.status);
+  }
+  List<GamePlayerQuery.Entry> selected=new ArrayList<GamePlayerQuery.Entry>();
+  for(GamePlayerSnapshot player:repo.playerSnapshots(s.snapshotId)){
+   GameRosterSnapshot roster=rosters.get(player.gamePlayerId);
+   if(roster==null)throw new IllegalStateException("roster missing for "+player.gamePlayerId);
+   Map<String,BigDecimal> values=attributes.get(player.gamePlayerId);
+   if(values==null)values=Collections.emptyMap();
+   Map<String,String> source=raw(player);
+   GamePlayerQuery.Entry entry=new GamePlayerQuery.Entry(player.gamePlayerId,source.get("player_name"),roster.gameTeamId,teams.get(roster.gameTeamId),values,GamePositionDictionary.decode(s.product,s.dictionaryVersion,source));
+   if(query.matches(entry))selected.add(entry);
+  }
+  Collections.sort(selected,query.comparator());
+  List<Object> items=new ArrayList<Object>();int total=selected.size(),start=(page-1)*size;
+  for(int index=start;index<total&&items.size()<size;index++){
+   GamePlayerQuery.Entry entry=selected.get(index);String status=statuses.get(entry.id);
+   Map<String,Object> item=Json.map("gamePlayerId",entry.id,"name",entry.name,"gameTeamId",entry.teamId,"gameTeamName",entry.teamName,"overallrating",entry.attributes.get("overallrating"),"potential",entry.attributes.get("potential"),"numericAttributes",entry.attributes,"matchStatus",status==null?"UNMATCHED":status,"snapshotId",s.snapshotId);item.putAll(positionMap(entry.positions));items.add(item);
+  }
+  return Json.ok(r,Json.map("items",items,"page",page,"pageSize",size,"total",total,"sortBy",query.sortBy,"sortDirection",query.sortDirection),Json.map("snapshotId",s.snapshotId,"dictionaryVersion",s.dictionaryVersion),Collections.emptyList());
  }
- private static BigDecimal decimal(String text){if(text==null||text.isEmpty())return null;try{return new BigDecimal(text);}catch(NumberFormatException e){throw new DomainException("INVALID_INPUT","数值筛选无效");}}
- private static BigDecimal number(GameAttributeValue v){return v==null?null:v.numericValue;}
  private String matchStatus(String id,String mappingVersion){if(mappingVersion==null)return "UNMATCHED";for(PlayerIdentityMatch m:repo.matches(id))if(mappingVersion.equals(m.mappingVersion)&&"CONFIRMED".equals(m.status))return "CONFIRMED";for(PlayerIdentityMatch m:repo.matches(id))if(mappingVersion.equals(m.mappingVersion)&&"CANDIDATE".equals(m.status))return "CANDIDATE";return "UNMATCHED";}
  private ApiResponse attributes(ApiRequest r,String id){
   GameSnapshot s=requiredSnapshot(r);if(!id.startsWith(PLAYER_PREFIX))throw new DomainException("NOT_FOUND","游戏球员ID无效");
@@ -229,7 +256,7 @@ public class GameServiceBean implements DomainEndpoint {
    values.add(valueMap(v,d));
   }
   GameRosterSnapshot roster=repo.roster(s.snapshotId,id);Map<String,String> source=raw(p);
-  Object data=Json.map("gamePlayerId",id,"name",source.get("player_name"),"snapshotId",s.snapshotId,"gameDate",s.gameDate,"exportBatch",s.exportBatch,"gameTeamId",roster==null?null:roster.gameTeamId,"matchStatus",matchStatus(id,r.parameter("mappingVersion")),"attributes",values,"radarCodes",RADAR);
+  Map<String,Object> data=Json.map("gamePlayerId",id,"name",source.get("player_name"),"snapshotId",s.snapshotId,"gameDate",s.gameDate,"exportBatch",s.exportBatch,"gameTeamId",roster==null?null:roster.gameTeamId,"matchStatus",matchStatus(id,r.parameter("mappingVersion")),"attributes",values,"radarCodes",RADAR);data.putAll(positionMap(GamePositionDictionary.decode(s.product,s.dictionaryVersion,source)));
   return Json.ok(r,data,Json.map("snapshotId",s.snapshotId,"dictionaryVersion",s.dictionaryVersion),Collections.emptyList());
  }
  private Map<String,Object> valueMap(GameAttributeValue v,GameAttributeDefinition d){return Json.map("rawCode",d.rawCode,"label",d.displayName,"group",d.attributeGroup,"rawValue",v.rawValue,"numericValue",v.numericValue,"interpretationStatus",d.interpretationStatus,"quality",v.quality,"sourcePath",v.sourcePath,"sourceRowNumber",v.sourceRowNumber,"dictionaryVersion",d.dictionaryVersion);}

@@ -6,6 +6,7 @@ import javax.ejb.*;import java.nio.file.*;import java.util.*;import com.fasterxm
  public void lockMappingRegistry(){repo.active(true);}
  public Map<String,Object> active(){ActiveRelease active=repo.active(false);ReleaseManifest m=active==null?null:repo.release(active.releaseId);return m==null?Json.map("releaseId",null,"version",active==null?0:active.version):view(m,active.version);}
  public void inject(ApiRequest r,Actor actor){
+ if(r.path.equals("/player-profiles")||r.path.startsWith("/player-profiles/")){resolveProfileSources(r);return;}
  String explicitMapping=r.parameter("mappingVersion"),identityMapping=r.parameter("identityMappingVersion");
  if(explicitMapping!=null&&identityMapping!=null&&!explicitMapping.equals(identityMapping))throw new DomainException("INVALID_INPUT","身份映射版本参数冲突");
  if(explicitMapping==null)explicitMapping=identityMapping;
@@ -17,6 +18,24 @@ import javax.ejb.*;import java.nio.file.*;import java.util.*;import com.fasterxm
  // Maintainers may preview a draft; private scenarios must freeze a released mapping even for an administrator.
  if(actor==null||!actor.maintainer()||("/scenarios".equals(r.path)&&"POST".equals(r.method)))checkPublishedMapping(r.parameter("mappingVersion"));
  }}
+ public Map<String,Object> resolveProfileSources(ApiRequest r){
+  String mapping=r.parameter("mappingVersion"),identity=r.parameter("identityMappingVersion"),snapshot=r.parameter("gameSnapshotId"),legacy=r.parameter("snapshotId");
+  if(mapping!=null&&identity!=null&&!mapping.equals(identity)||snapshot!=null&&legacy!=null&&!snapshot.equals(legacy))throw new DomainException("INVALID_INPUT","发布版本参数冲突");
+  if(mapping==null)mapping=identity;if(snapshot==null)snapshot=legacy;
+  Map<String,String> supplied=new LinkedHashMap<>();supplied.put("catalogPublicationId",r.parameter("catalogPublicationId"));supplied.put("realPublicationId",r.parameter("realPublicationId"));supplied.put("gameSnapshotId",snapshot);supplied.put("identityMappingVersion",mapping);
+  ReleaseManifest chosen=null;String release=r.parameter("releaseId");
+  if(release!=null){chosen=repo.release(release);if(chosen==null)throw new DomainException("DATASET_INVALID","发布清单不存在");}
+  else if(supplied.values().stream().anyMatch(Objects::nonNull)){
+   for(ReleaseManifest item:repo.releases())if(profileMatches(item,supplied)){if(chosen!=null&&!sameProfileSources(chosen,item))throw new DomainException("INVALID_INPUT","版本组合不唯一，请指定releaseId");if(chosen==null||item.id.compareTo(chosen.id)<0)chosen=item;}
+  }else{ActiveRelease a=repo.active(false);chosen=a==null?null:repo.release(a.releaseId);}
+  if(chosen==null||!profileMatches(chosen,supplied))throw new DomainException("DATASET_INVALID","请选择同一发布清单中的球员资料版本");
+  checkPublished(chosen.realPublicationId,"REAL");checkPublished(chosen.catalogPublicationId,"REAL","CATALOG");checkPublished(chosen.gameSnapshotId,"GAME");
+  Map<String,Object> out=view(chosen,0);out.put("mappingVersion",chosen.identityMappingVersion);
+  for(Map.Entry<String,Object> e:out.entrySet())if(e.getValue()!=null&&!"version".equals(e.getKey()))r.query.put(e.getKey(),String.valueOf(e.getValue()));
+  if(chosen.gameSnapshotId!=null)r.query.put("snapshotId",chosen.gameSnapshotId);return out;
+ }
+ private static boolean profileMatches(ReleaseManifest m,Map<String,String> supplied){Map<String,String> actual=new LinkedHashMap<>();actual.put("catalogPublicationId",m.catalogPublicationId);actual.put("realPublicationId",m.realPublicationId);actual.put("gameSnapshotId",m.gameSnapshotId);actual.put("identityMappingVersion",m.identityMappingVersion);for(Map.Entry<String,String> e:supplied.entrySet())if(e.getValue()!=null&&!e.getValue().equals(actual.get(e.getKey())))return false;return true;}
+ private static boolean sameProfileSources(ReleaseManifest a,ReleaseManifest b){return Objects.equals(a.catalogPublicationId,b.catalogPublicationId)&&Objects.equals(a.realPublicationId,b.realPublicationId)&&Objects.equals(a.gameSnapshotId,b.gameSnapshotId)&&Objects.equals(a.identityMappingVersion,b.identityMappingVersion);}
  public void checkPublishedMapping(String version){if(version==null)return;for(ReleaseManifest release:repo.releases())if(version.equals(release.identityMappingVersion))return;throw new DomainException("DATASET_INVALID","身份映射版本尚未被发布清单固定");}
  public ApiResponse handle(ApiRequest r,Actor actor){if(r.path.equals("/releases/active")){Requests.method(r,"GET");return Json.ok(r,active());}Requests.maintainer(actor);JsonNode b=Json.body(r);
   if(r.path.equals("/admin/artifacts")){Requests.method(r,"POST");String type=Requests.text(b,"type");if(!Arrays.asList("REAL","GAME","CATALOG").contains(type))throw new DomainException("INVALID_INPUT","来源类型无效");Path path;String source=b.path("source").asText("");if(source.equals("BUNDLED_REAL")&&type.equals("REAL"))path=Paths.get(System.getProperty("football.real.zip"));else if(source.equals("BUNDLED_GAME")&&type.equals("GAME"))path=Paths.get(System.getProperty("football.game.zip"));else{String upload=Requests.text(b,"uploadId");if(!upload.matches("[a-f0-9-]{36}"))throw new DomainException("INVALID_INPUT","uploadId无效");path=Paths.get(System.getProperty("football.uploads")).resolve(upload+".zip");}try{long size=Files.size(path);if(size<=0||size>80L*1024*1024)throw new DomainException("DATASET_INVALID","包大小须在80MB以内");SourceArtifact a=new SourceArtifact();a.id="artifact-"+UUID.randomUUID();a.type=type;a.localPath=path.toString();a.packageHash=SafeArchives.hash(path);a.size=size;a.createdAt=System.currentTimeMillis();a.name=type+" ZIP";repo.save(a);return Json.ok(r,Json.map("id",a.id,"artifactId",a.id,"type",a.type,"packageHash",a.packageHash,"size",a.size));}catch(java.io.IOException e){throw new DomainException("DATASET_INVALID","上传文件不存在");}}

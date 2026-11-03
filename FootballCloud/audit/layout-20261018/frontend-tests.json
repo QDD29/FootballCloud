@@ -1,0 +1,32 @@
+[
+  {
+    "name": "test_real_discovery",
+    "result": "PASS",
+    "output": "PASS: real cross-directory search, full-result sorting, stale requests, page jumps, leaderboard global-rank location, detail pagination, season races"
+  },
+  {
+    "name": "test_game_query_ui",
+    "result": "PASS",
+    "output": "PASS: combined range bounds, missing/duplicate/invalid conditions, stale preview and close races"
+  },
+  {
+    "name": "test_comparison_race",
+    "result": "PASS",
+    "output": "PASS: comparison races, snapshot round-trip, stale errors, current success/error and button ownership"
+  },
+  {
+    "name": "test_player_detail_race",
+    "result": "PASS",
+    "output": "PASS: detail continuity, stale success/error, reset, current failure and retry"
+  },
+  {
+    "name": "test_workspace_pagination",
+    "result": "PASS",
+    "output": "PASS: lineup safe jumps, paging races, market/offer global pagination, filter/context retention, Event callbacks, invalid pages and shrinking totals"
+  },
+  {
+    "name": "test_motion_spring",
+    "result": "PASS",
+    "output": "motion spring tests passed: convergence, 60/120Hz consistency, velocity-preserving retarget, capped long pause, snap, and input validation"
+  }
+]

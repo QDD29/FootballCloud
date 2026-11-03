@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "scope": "Isolated 8098 and MySQL13307 only for writes, expiry and permission faults; read-only development verification after deployment",
+  "httpChecks": 18,
+  "browserChecks": 7,
+  "actualModel": "saved DeepSeek configuration, deepseek-flash",
+  "java": {
+    "tests": 2194,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nodeSuites": 19,
+  "financialResult": {
+    "debit": "5000000.00",
+    "newTransfers": 1,
+    "newLedgerEntries": 1,
+    "conditionsUnchanged": true,
+    "repeatedConfirmUnchanged": true
+  },
+  "priorSavesUnchanged": 6,
+  "modelSettingsUnchanged": true,
+  "deploymentPorts": [
+    8088,
+    8098
+  ],
+  "limitations": [
+    "Representative session/identity/permission interleavings; not exhaustive scheduler or sustained load coverage",
+    "Other browser engines, SSO and multi-node session stores not exercised"
+  ],
+  "evidence": [
+    "http-auth.json",
+    "browser-checks.json",
+    "settlement.json",
+    "deployment.json",
+    "fixture-cleanup.json",
+    "browser-expired.png",
+    "browser-account-b.png",
+    "browser-forbidden.png",
+    "browser-completed.png"
+  ]
+}

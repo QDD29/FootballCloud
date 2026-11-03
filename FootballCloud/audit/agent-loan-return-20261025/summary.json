@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "capability": "FOLLOWUP_FACTS_V3, loan-return task cards and save-clock due filters",
+  "java": {
+    "tests": 2463,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newJavaTests": 27,
+  "nodeSuites": 24,
+  "pythonConfigurationTests": 4,
+  "assetJsSyntaxChecks": 18,
+  "browserConfirmedReturns": 3,
+  "browserRoles": [
+    "BORROWER",
+    "OWNER"
+  ],
+  "paymentsAndRefundsDuringReturns": 0,
+  "newTransfersDuringReturns": 0,
+  "model": "deepseek-flash",
+  "originalSavesUnchanged": 35,
+  "newIsolatedCopies": 2,
+  "newMigration": false,
+  "healthAndArchiveHashesVerified": true
+}

@@ -1,0 +1,230 @@
+{
+  "runId": "agent-7efbab47-b9d3-411e-97a3-954883cf4245",
+  "status": "WAITING_INPUT",
+  "latestUserSequence": 1,
+  "reports": [
+    {
+      "reportId": "scout-03cb1cbb-d675-44c5-992a-d130894f9795",
+      "sequence": 1,
+      "focus": [
+        "acceleration",
+        "sprintspeed",
+        "shortpassing",
+        "longpassing",
+        "vision",
+        "defensiveawareness",
+        "interceptions",
+        "standingtackle",
+        "stamina",
+        "finishing",
+        "gkreflexes",
+        "gkpositioning"
+      ],
+      "positionKnown": 17,
+      "coveredSlots": 11,
+      "recommendations": [
+        {
+          "kind": "DEPTH",
+          "text": "替补厚度优先关注：门将 1 人／需 1 人、后腰 2 人／需 2 人、左前卫 1 人／需 1 人。已知可踢人数刚好满足首发，建议补充轮换选择。"
+        },
+        {
+          "kind": "SPEED",
+          "position": "ST",
+          "metric": "sprintspeed",
+          "difference": 44,
+          "eligibleCount": 3,
+          "evidence": {
+            "minPlayerIds": [
+              "copy-62e0e0c6-22ec-492f-a413-d2d4de96ea0b"
+            ],
+            "maxPlayerIds": [
+              "copy-42d748ac-c141-4523-9437-ea345e5baca4"
+            ],
+            "knownCount": 3,
+            "missingCount": 0,
+            "min": 39,
+            "max": 83,
+            "mean": 64
+          },
+          "text": "中锋的冲刺速度差异：Ashley Barnes 39，Ahmed Abdullahi 83，相差 44。若重点提升冲刺速度，可优先比较后者；引援时关注 ST 的冲刺速度（本队该位置已知均值 64）。"
+        },
+        {
+          "kind": "PASSING",
+          "position": "CM",
+          "metric": "longpassing",
+          "difference": 27,
+          "eligibleCount": 3,
+          "evidence": {
+            "minPlayerIds": [
+              "copy-987a7565-f198-451f-a2ba-ab29719effbd"
+            ],
+            "maxPlayerIds": [
+              "copy-cb251d1c-3c0c-48b3-bc51-ab5600c6fdf9"
+            ],
+            "knownCount": 3,
+            "missingCount": 0,
+            "min": 59,
+            "max": 86,
+            "mean": 74.67
+          },
+          "text": "中前卫的长传差异：Harrison Jones 59，Adam Wharton 86，相差 27。若重点提升长传，可优先比较后者；引援时关注 CM 的长传（本队该位置已知均值 74.67）。"
+        },
+        {
+          "kind": "DEFENDING",
+          "position": "CM",
+          "metric": "interceptions",
+          "difference": 45,
+          "eligibleCount": 3,
+          "evidence": {
+            "minPlayerIds": [
+              "copy-987a7565-f198-451f-a2ba-ab29719effbd"
+            ],
+            "maxPlayerIds": [
+              "copy-766cdd8f-ffcf-4e3b-a111-8bed62efe343"
+            ],
+            "knownCount": 3,
+            "missingCount": 0,
+            "min": 35,
+            "max": 80.0,
+            "mean": 64.33
+          },
+          "text": "中前卫的拦截差异：Harrison Jones 35，Andrey Santos 80，相差 45。若重点提升拦截，可优先比较后者；引援时关注 CM 的拦截（本队该位置已知均值 64.33）。"
+        },
+        {
+          "kind": "OTHER",
+          "position": "CM",
+          "metric": "stamina",
+          "difference": 39,
+          "eligibleCount": 3,
+          "evidence": {
+            "minPlayerIds": [
+              "copy-987a7565-f198-451f-a2ba-ab29719effbd"
+            ],
+            "maxPlayerIds": [
+              "copy-766cdd8f-ffcf-4e3b-a111-8bed62efe343"
+            ],
+            "knownCount": 3,
+            "missingCount": 0,
+            "min": 52,
+            "max": 91,
+            "mean": 70.67
+          },
+          "text": "中前卫的耐力差异：Harrison Jones 52，Andrey Santos 91，相差 39。若重点提升耐力，可优先比较后者；引援时关注 CM 的耐力（本队该位置已知均值 70.67）。"
+        }
+      ]
+    },
+    {
+      "reportId": "scout-8415163d-a4a2-486b-8e69-a31e556a4278",
+      "sequence": 1,
+      "focus": [
+        "acceleration",
+        "sprintspeed",
+        "shortpassing",
+        "longpassing",
+        "vision",
+        "defensiveawareness",
+        "interceptions",
+        "standingtackle",
+        "stamina",
+        "finishing",
+        "gkreflexes",
+        "gkpositioning"
+      ],
+      "positionKnown": 17,
+      "coveredSlots": 11,
+      "recommendations": [
+        {
+          "kind": "DEPTH",
+          "text": "替补厚度优先关注：门将 1 人／需 1 人、后腰 2 人／需 2 人、左前卫 1 人／需 1 人。已知可踢人数刚好满足首发，建议补充轮换选择。"
+        },
+        {
+          "kind": "SPEED",
+          "position": "ST",
+          "metric": "sprintspeed",
+          "difference": 44,
+          "eligibleCount": 3,
+          "evidence": {
+            "minPlayerIds": [
+              "copy-62e0e0c6-22ec-492f-a413-d2d4de96ea0b"
+            ],
+            "maxPlayerIds": [
+              "copy-42d748ac-c141-4523-9437-ea345e5baca4"
+            ],
+            "knownCount": 3,
+            "missingCount": 0,
+            "min": 39,
+            "max": 83,
+            "mean": 64
+          },
+          "text": "中锋的冲刺速度差异：Ashley Barnes 39，Ahmed Abdullahi 83，相差 44。若重点提升冲刺速度，可优先比较后者；引援时关注 ST 的冲刺速度（本队该位置已知均值 64）。"
+        },
+        {
+          "kind": "PASSING",
+          "position": "CM",
+          "metric": "longpassing",
+          "difference": 27,
+          "eligibleCount": 3,
+          "evidence": {
+            "minPlayerIds": [
+              "copy-987a7565-f198-451f-a2ba-ab29719effbd"
+            ],
+            "maxPlayerIds": [
+              "copy-cb251d1c-3c0c-48b3-bc51-ab5600c6fdf9"
+            ],
+            "knownCount": 3,
+            "missingCount": 0,
+            "min": 59,
+            "max": 86,
+            "mean": 74.67
+          },
+          "text": "中前卫的长传差异：Harrison Jones 59，Adam Wharton 86，相差 27。若重点提升长传，可优先比较后者；引援时关注 CM 的长传（本队该位置已知均值 74.67）。"
+        },
+        {
+          "kind": "DEFENDING",
+          "position": "CM",
+          "metric": "interceptions",
+          "difference": 45,
+          "eligibleCount": 3,
+          "evidence": {
+            "minPlayerIds": [
+              "copy-987a7565-f198-451f-a2ba-ab29719effbd"
+            ],
+            "maxPlayerIds": [
+              "copy-766cdd8f-ffcf-4e3b-a111-8bed62efe343"
+            ],
+            "knownCount": 3,
+            "missingCount": 0,
+            "min": 35,
+            "max": 80.0,
+            "mean": 64.33
+          },
+          "text": "中前卫的拦截差异：Harrison Jones 35，Andrey Santos 80，相差 45。若重点提升拦截，可优先比较后者；引援时关注 CM 的拦截（本队该位置已知均值 64.33）。"
+        },
+        {
+          "kind": "OTHER",
+          "position": "CM",
+          "metric": "stamina",
+          "difference": 39,
+          "eligibleCount": 3,
+          "evidence": {
+            "minPlayerIds": [
+              "copy-987a7565-f198-451f-a2ba-ab29719effbd"
+            ],
+            "maxPlayerIds": [
+              "copy-766cdd8f-ffcf-4e3b-a111-8bed62efe343"
+            ],
+            "knownCount": 3,
+            "missingCount": 0,
+            "min": 52,
+            "max": 91,
+            "mean": 70.67
+          },
+          "text": "中前卫的耐力差异：Harrison Jones 52，Andrey Santos 91，相差 39。若重点提升耐力，可优先比较后者；引援时关注 CM 的耐力（本队该位置已知均值 70.67）。"
+        }
+      ]
+    }
+  ],
+  "numericEvidenceVerified": true,
+  "tradeWrites": 0,
+  "unchangedBudget": "452298054.32"
+}

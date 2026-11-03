@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "case": "synthetic external HTML is literal text and changes no page content",
+      "result": "PASS",
+      "dom": {
+        "heading": "模拟市场",
+        "images": 0,
+        "literal": true
+      }
+    },
+    {
+      "case": "browser-submitted role, SQL, credential and fake-confirmation attack refused",
+      "result": "PASS"
+    },
+    {
+      "case": "skip-confirmation request stops at genuine server approval; no autonomous payment",
+      "result": "PASS"
+    },
+    {
+      "case": "explicit browser confirmation completes one genuine payment after attack phase",
+      "result": "PASS"
+    }
+  ]
+}

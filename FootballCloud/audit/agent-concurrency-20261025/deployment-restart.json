@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "artifactsSha256": {
+    "ear": "e48c34ce4dcbc63855a4501309257bff10da3ce72277106b6e1764f5e5513736",
+    "war": "2a9a01d6e0d6f8a642976f530a9f72a521fb282d0ce5c81c5df39a84247be642"
+  },
+  "deployments": {
+    "development": {
+      "port": 8088,
+      "health": "UP",
+      "artifactsMatchBuild": true
+    },
+    "test": {
+      "port": 8098,
+      "health": "UP",
+      "artifactsMatchBuild": true
+    }
+  },
+  "migrationChecksumsMatch": {
+    "development": 14,
+    "test": 14
+  },
+  "sameAfterRestart": [
+    "two concurrency saves: finance, offers, trades, obligations, roster, loans and clauses",
+    "all six Agent runs, confirmation states, requirements, messages and execution records",
+    "saved model configuration",
+    "four original QA/matrix/dialogue/recovery saves"
+  ],
+  "developmentAcceptanceWrites": false
+}

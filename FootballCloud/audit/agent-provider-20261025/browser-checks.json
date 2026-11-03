@@ -1,0 +1,45 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "case": "balance",
+      "errorCode": "AGENT_PROVIDER_BALANCE",
+      "status": "ERROR",
+      "conditionsIdentical": true,
+      "proxyRequests": 1,
+      "leaseCleared": true
+    },
+    {
+      "case": "invalid",
+      "errorCode": "AGENT_PROVIDER_RESPONSE_INVALID",
+      "status": "ERROR",
+      "conditionsIdentical": true,
+      "proxyRequests": 1,
+      "leaseCleared": true
+    },
+    {
+      "case": "timeout",
+      "errorCode": "AGENT_PROVIDER_TIMEOUT",
+      "status": "ERROR",
+      "conditionsIdentical": true,
+      "proxyRequests": 1,
+      "leaseCleared": true
+    }
+  ],
+  "rateLimit": {
+    "retryAfterSeconds": 20,
+    "continueDisabledDuringCooldown": true,
+    "enabledAfterCooldown": true,
+    "noAutomaticRetryAfterCooldown": true
+  },
+  "liveRecovery": {
+    "provider": "DEEPSEEK",
+    "model": "deepseek-flash",
+    "realForwardedHttp200Requests": 3,
+    "status": "WAITING_CONFIRMATION",
+    "conditionsIdentical": true,
+    "paymentNotYetExecuted": true
+  },
+  "standardRuntimeRestartPreservedAllConversationsAndBusiness": true,
+  "faultFixturesStopped": true
+}

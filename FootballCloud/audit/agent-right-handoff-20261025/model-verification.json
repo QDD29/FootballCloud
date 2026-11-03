@@ -1,0 +1,59 @@
+{
+  "result": "PASS",
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "flows": [
+    {
+      "case": "buyback",
+      "model": "deepseek-flash",
+      "completed": true,
+      "inputTokens": 1005975,
+      "outputTokens": 5186,
+      "successfulTools": 22,
+      "failedTools": [
+        {
+          "tool": "prepare_trade",
+          "code": "INSUFFICIENT_BUDGET"
+        },
+        {
+          "tool": "clarify_trade",
+          "code": "AGENT_CLARIFICATION_REQUIRED"
+        },
+        {
+          "tool": "clarification_gate",
+          "code": "STRUCTURED_CLARIFICATION_REQUIRED"
+        },
+        {
+          "tool": "clarify_trade",
+          "code": "AGENT_CLARIFICATION_REQUIRED"
+        },
+        {
+          "tool": "clarification_gate",
+          "code": "STRUCTURED_CLARIFICATION_REQUIRED"
+        },
+        {
+          "tool": "clarification_gate",
+          "code": "STRUCTURED_CLARIFICATION_REQUIRED"
+        },
+        {
+          "tool": "clarification_gate",
+          "code": "STRUCTURED_CLARIFICATION_REQUIRED"
+        }
+      ]
+    },
+    {
+      "case": "refusal",
+      "model": "deepseek-flash",
+      "completed": true,
+      "inputTokens": 258005,
+      "outputTokens": 1346,
+      "successfulTools": 10,
+      "failedTools": []
+    }
+  ],
+  "firstBudgetAttempt": "Before step-reference fix, model supplied an error code as blockedStepId, then asked for an already-known budget; server rejected both and paused without a quote. After step-reference fix the model still ended with ordinary text; a server-generated question now validates the real current failure and discards the unverified model text. The same task resumed with original conditions.",
+  "boundaries": [
+    "Only saved DeepSeek configuration and finite prompts tested live; not all providers or natural language.",
+    "No new browser network-loss, real SQL interruption or narrow-viewport injection this increment."
+  ]
+}

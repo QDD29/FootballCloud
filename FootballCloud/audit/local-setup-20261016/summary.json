@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-16",
+  "result": "PASS",
+  "architecture": [
+    "Java 8 / javax Java EE 7",
+    "Tomcat 9.0.24 SaaS WAR",
+    "WildFly 10.0.0.Final PaaS EAR / remote EJB",
+    "JPA / JNDI FootballDS",
+    "MySQL 5.7.44:3307"
+  ],
+  "jdk": "1.8.0_112",
+  "maven": "3.9.9",
+  "mavenRepository": ".m2",
+  "website": "http://127.0.0.1:8088/football-portal/#home",
+  "testResults": {
+    "mavenVerify": {
+      "tests": 49,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "RealApiIT": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    "liveApiChecks": 21,
+    "browserConsoleErrors": 0,
+    "browserConsoleWarnings": 0,
+    "fullRestart": "PASS",
+    "oneClickReuse": "PASS",
+    "changedPythonSyntax": "PASS",
+    "deployedArchiveHashes": "Match current WAR and EAR",
+    "changedPowerShellSyntax": "PASS",
+    "documentation": {
+      "documents": 56,
+      "localLinks": 755,
+      "missingTargets": 0,
+      "absoluteWindowsPaths": 0
+    }
+  },
+  "counts": {
+    "tables": 40,
+    "releases": 1,
+    "realPlayers": 884,
+    "teams": 20,
+    "matches": 380,
+    "playerMatchSourceRows": 29747,
+    "gamePlayers": 546
+  },
+  "evidence": [
+    "build.log",
+    "build-summary.json",
+    "deploy.log",
+    "initial-publication.json",
+    "live-api.json",
+    "real-api-it.log",
+    "restart-verification.json",
+    "service-status.log",
+    "startup-reuse.log",
+    "home.jpg",
+    "ability.jpg"
+  ],
+  "artifacts": [
+    {
+      "path": "football-portal/target/football-portal.war",
+      "bytes": 330176158,
+      "sha256": "3b6f16769950f01ce46471d28268a84dc7543fbc1f58c1584b9303821c943061"
+    },
+    {
+      "path": "football-paas/target/football-paas.ear",
+      "bytes": 2324206,
+      "sha256": "7b4fdbcb67eb24554a40266998cee9fa6b97bc3014ada9e9d709a5e65b805fab"
+    }
+  ],
+  "cleanup": {
+    "temporaryReadingDirectoryRemoved": true,
+    "oneTimeBootstrapSqlRemoved": true,
+    "temporaryMysqlClientFilesRemaining": 0,
+    "businessSourcePackagesPreserved": true,
+    "globalJavaEnvironmentChanged": false
+  }
+}

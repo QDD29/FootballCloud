@@ -1,0 +1,19 @@
+{
+  "before": [
+    "Comparison omitted the pinned FC snapshot id, causing a false missing-source warning despite correct values",
+    "One real-model call incorrectly included simulatedValue in the metrics array; runtime rejected it before reading rows, and the model corrected it"
+  ],
+  "after": [
+    "Comparison metadata now uses the authorized scenario pinned snapshot and dictionary version; regression failed before the fix and passes after",
+    "Model instructions explicitly keep valuation and salary outside the FC projection; fresh browser retest uses the original multi-metric request without a rejected tool call",
+    "Only approved numeric fields can be projected; range type, bounds, duplicates and unknown codes fail before reads; old formats cannot silently conflict",
+    "Comparison inherits chosen metrics; explicit replacement or empty projection takes precedence; historical context keeps metric metadata rather than stale player numbers"
+  ],
+  "fixtureCorrection": "The current pinned GAME data has no real zero or missing FC metrics. Replaced an invalid real-zero assumption with a low-versus-high real-model comparison; boundary coverage remains in Java/Node fixtures.",
+  "limits": [
+    "Real provider coverage is DeepSeek only",
+    "No synthetic pace/passing/defending totals, inferred positions or ages",
+    "No new transaction settlement flow was run in this read-only feature acceptance",
+    "No provider-wide or arbitrary-language guarantee"
+  ]
+}

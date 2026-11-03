@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-19",
+  "health": {
+    "data": {
+      "status": "UP",
+      "layer": "WildFly EJB / JPA / MySQL",
+      "release": {
+        "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+        "realPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+        "catalogPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+        "gameSnapshotId": "game-743b779b-3cca-4a4c-8516-36629c645e06",
+        "identityMappingVersion": "UNMATCHED_V1",
+        "version": 1
+      }
+    },
+    "meta": {
+      "requestId": "841858e6-1fe5-4a14-9d63-f5cef5964083"
+    },
+    "warnings": []
+  },
+  "files": [
+    {
+      "file": "index.html",
+      "warEqualsSource": true,
+      "deployedEqualsSource": true
+    },
+    {
+      "file": "assets/app.js",
+      "warEqualsSource": true,
+      "deployedEqualsSource": true
+    },
+    {
+      "file": "assets/real.js",
+      "warEqualsSource": true,
+      "deployedEqualsSource": true
+    },
+    {
+      "file": "assets/theme.js",
+      "warEqualsSource": true,
+      "deployedEqualsSource": true
+    },
+    {
+      "file": "assets/personal.js",
+      "warEqualsSource": true,
+      "deployedEqualsSource": true
+    },
+    {
+      "file": "assets/simulation.js",
+      "warEqualsSource": true,
+      "deployedEqualsSource": true
+    },
+    {
+      "file": "assets/design-system.css",
+      "warEqualsSource": true,
+      "deployedEqualsSource": true
+    },
+    {
+      "file": "assets/real-polish.css",
+      "warEqualsSource": true,
+      "deployedEqualsSource": true
+    },
+    {
+      "file": "assets/real-glass.css",
+      "warEqualsSource": true,
+      "deployedEqualsSource": true
+    },
+    {
+      "file": "assets/game-glass.css",
+      "warEqualsSource": true,
+      "deployedEqualsSource": true
+    },
+    {
+      "file": "assets/workspace-polish.css",
+      "warEqualsSource": true,
+      "deployedEqualsSource": true
+    }
+  ],
+  "warSha256": "dc65312572d06ebe91b7403f523e431ab2405ed52d5587a3e809efec6b9c7508",
+  "backendChanged": false,
+  "databaseReinitialized": false
+}

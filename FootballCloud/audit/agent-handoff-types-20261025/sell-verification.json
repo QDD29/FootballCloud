@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "selectedPlayer": "Harrison Jones",
+  "primaryMatchesLatestChoice": true,
+  "oldTargetUnchangedAndReleased": true,
+  "sameOfferOnConditionRevision": true,
+  "oneNewTransfer": true,
+  "cashChangeGBP": "665500.00",
+  "annualSalaryCommitmentChangeGBP": "-250000.00",
+  "finalCashGBP": "19029229.00",
+  "newContractYears": 2,
+  "oldCardsRejected": true,
+  "duplicateConfirmExtraWrites": 0,
+  "outgoingAssetMatchesLatestChoice": false,
+  "lineupOnlyRemovesDepartedPlayer": true
+}

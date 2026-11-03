@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "fixed": [
+    "Return and buyout are separate actions and confirmations; return uses explicit zero-payment authorization.",
+    "Final return snapshots capture saved parent contracts and optional buyout clause state.",
+    "Date filters use the save clock with inclusive equality; missing dates stay UNKNOWN, clauses are NOT_APPLICABLE and terminal loans are CLOSED.",
+    "Save clock is included in task-card fingerprints; old detail and final approval cannot silently survive a time change.",
+    "Return requirement text no longer says the contract stays unchanged; current contract and restored parent salary are separate facts.",
+    "Return confirmation hides buyout price as an execution fee (targeted Node regression); final browser rechecked filtering, factual explanations and terminal/mandatory restrictions."
+  ],
+  "initialFixtureFailure": "Two new real-snapshot unit cases initially lacked transferId and correctly failed NOT_FOUND; fixtures were completed with a valid association and full verify passed without weakening the scope check.",
+  "positiveBrowserReturns": 3,
+  "httpReplayTests": "duplicate confirmations, alternative buyout, stale detail, cross-save and forbidden return",
+  "realModel": "DeepSeek deepseek-flash; three successful tool steps, active-due loan only, no write",
+  "boundaries": [
+    "Finite controlled simulation cases and DeepSeek input; other providers not tested live.",
+    "No new real browser network-loss or narrow-viewport test this increment; existing and targeted Node recovery regressions ran.",
+    "Missing installment dates are not invented; current public installment creation leaves dueAt unagreed.",
+    "Historical loan salary is not inferred from the current contract.",
+    "Purchasing-right application to later negotiation remains a separate future increment."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "environment": "8098/13307 only",
+  "positiveInteraction": "CUA in-app browser, actual page controls and saved DeepSeek model",
+  "applicationFinalConfirmations": 2,
+  "purchaseFinalConfirmations": 2,
+  "buyback": [
+    "Zero-value application did not change finances or ownership",
+    "New purchase task waited for independent complete terms",
+    "Low budget blocked before offer creation",
+    "Same task resumed after clarification repair with conditions intact",
+    "New budget and then reduced fees updated the same quote",
+    "Final card explicitly distinguished purchase from prior application",
+    "One purchase completed after browser final confirmation"
+  ],
+  "firstRefusal": [
+    "Separate copied save and player IDs",
+    "No fixed purchase fee inherited from BUYBACK",
+    "Independent complete mandate",
+    "Ordinary negotiation settled 665500 GBP after browser final confirmation",
+    "Final followup filter showed FIRST_REFUSAL purchase right EXERCISED"
+  ],
+  "verificationOutsideBrowser": "API and SQL checked each phase; idempotent and negative HTTP replays separately labeled",
+  "finalConsoleWarningsAndErrors": 0,
+  "temporaryTabClosed": true,
+  "originalUserTabRetained": true,
+  "screenshots": [
+    "browser-buyback-confirmation.png",
+    "browser-completed.png"
+  ]
+}

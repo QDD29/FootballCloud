@@ -1,0 +1,23 @@
+{
+  "realFailures": [
+    "Model selected with a pre-refresh report id, then repeatedly queried again; published report identity is now resolved server-side from the list preceding the user message",
+    "READY_TO_SETTLE disallowed contract changes, so the model cancelled and recreated an offer despite a same-offer request; pending contracts can now be renegotiated on the original offer within the two-round limit",
+    "Initial proposals used the cash/salary ceilings; instructions now distinguish caps from bids and expose project role salary factors"
+  ],
+  "guards": [
+    "Selected target and current authorization are separate; no scouting filter becomes a spending limit",
+    "Complete handoff mandates require explicit contract years, role and both fees; frozen values are checked against final contract terms",
+    "New conditions invalidate old cards; a new report releases the prior selection; selected player cannot be silently replaced",
+    "UI selection binds current report, save and run; idempotent message ids preserve selection during response loss"
+  ],
+  "fixtureCorrections": [
+    "A private log print assumed null recruitment was a dict",
+    "Pre-confirm transfer history includes legitimate negotiation events; the no-settlement assertion now compares transfers and cash rather than incorrectly forbidding negotiation events",
+    "Initial Java test used a reassigned lambda variable; corrected the fixture without changing expected outcomes"
+  ],
+  "limits": [
+    "Single-node local DeepSeek deepseek-flash acceptance",
+    "One confirmed permanent purchase and one-year revision; other trade types retain previous acceptance and were not rerun here",
+    "Contract negotiation remains limited to two rounds; reaching a limit must stop or request a separately authorized new offer, never silently reset it"
+  ]
+}

@@ -1,0 +1,19 @@
+package cloud.football.service.simulation;
+import cloud.football.persistence.simulation.*;
+import java.time.*;
+import java.util.*;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class SimulationContractDatesTest {
+ static long at(String s){return Instant.parse(s).toEpochMilli();}
+ static PlayerContract contract(){PlayerContract c=new PlayerContract();c.playerId="p";c.scenarioId="s";c.clubId="club";c.status="ACTIVE";c.years=1;c.signedAt=at("2030-12-01T00:00:00Z");return c;}
+ static Transfer transfer(){Transfer t=new Transfer();t.id="t";t.playerId="p";t.scenarioId="s";t.toClub="club";t.type="PERMANENT";t.recordedAt=contract().signedAt;t.completedAt=at("2026-10-24T14:00:00Z");return t;}
+ static SimulationContractDates.Dates resolve(PlayerContract c,long clock,Transfer... t){return SimulationContractDates.resolve(c,"club",clock,Arrays.asList(t),Collections.<String,List<OfferAsset>>emptyMap(),Collections.<LoanAgreement>emptyList());}
+ @Test public void dateUsesSimulationSigningEventNotWallClockAndExactCalendarDays(){PlayerContract c=contract();SimulationContractDates.Dates d=resolve(c,at("2027-05-27T23:59:00Z"),transfer());assertEquals(Long.valueOf(at("2027-10-24T14:00:00Z")),d.endAt);assertEquals(Long.valueOf(150),d.daysRemaining);assertEquals("t",d.evidenceId);assertEquals("SIMULATED_TRANSFER_AND_TERM",d.source);assertEquals(2030,Instant.ofEpochMilli(c.signedAt).atZone(ZoneOffset.UTC).getYear());}
+ @Test public void leapYearSameDayAndExpiredAreExplicit(){Transfer t=transfer();t.completedAt=at("2024-02-29T12:00:00Z");assertEquals(Long.valueOf(at("2025-02-28T12:00:00Z")),resolve(contract(),at("2025-02-28T23:59:00Z"),t).endAt);assertEquals(Long.valueOf(0),resolve(contract(),at("2025-02-28T23:59:00Z"),t).daysRemaining);assertEquals(Long.valueOf(-1),resolve(contract(),at("2025-03-01T00:00:00Z"),t).daysRemaining);}
+ @Test public void absentMismatchedOrEndedEventsRemainUnknown(){PlayerContract c=contract();assertNull(resolve(c,at("2026-10-24T00:00:00Z")).endAt);Transfer t=transfer();t.recordedAt++;assertNull(resolve(c,at("2026-10-24T00:00:00Z"),t).endAt);t=transfer();t.scenarioId="foreign";assertNull(resolve(c,at("2026-10-24T00:00:00Z"),t).endAt);c.status="RELEASED";assertNull(resolve(c,at("2026-10-24T00:00:00Z"),transfer()).endAt);}
+ @Test public void wrongClubAndAmbiguousEventTimesCannotInventDates(){PlayerContract c=contract();Transfer a=transfer(),b=transfer();b.id="other";b.completedAt++;assertNull(resolve(c,at("2026-10-24T00:00:00Z"),a,b).endAt);c.clubId="other";assertNull(resolve(c,at("2026-10-24T00:00:00Z"),a).endAt);}
+ @Test public void temporaryLoanIsCappedButBuyoutKeepsAgreedContractTerm(){PlayerContract c=contract();c.years=3;Transfer t=transfer();t.type="LOAN";LoanAgreement l=new LoanAgreement();l.scenarioId="s";l.playerId="p";l.transferId="t";l.status="ACTIVE";l.endsAt=at("2027-01-01T00:00:00Z");SimulationContractDates.Dates d=SimulationContractDates.resolve(c,"club",t.completedAt,Arrays.asList(t),Collections.<String,List<OfferAsset>>emptyMap(),Arrays.asList(l));assertEquals(Long.valueOf(l.endsAt),d.endAt);assertEquals("SIMULATED_LOAN_END",d.source);l.status="BOUGHT_OUT";assertEquals(Long.valueOf(at("2029-10-24T14:00:00Z")),SimulationContractDates.resolve(c,"club",t.completedAt,Arrays.asList(t),Collections.<String,List<OfferAsset>>emptyMap(),Arrays.asList(l)).endAt);}
+ @Test public void exchangeAssetAndRestoredParentContractUseTheirOriginalSigningEvents(){PlayerContract c=contract();Transfer t=transfer();t.playerId="incoming";OfferAsset a=new OfferAsset();a.scenarioId="s";a.playerId="p";a.toClub="club";a.createdAt=c.signedAt;a.status="COMPLETED";Map<String,List<OfferAsset>> assets=Collections.singletonMap("t",Arrays.asList(a));assertNotNull(SimulationContractDates.resolve(c,"club",t.completedAt,Arrays.asList(t),assets,Collections.<LoanAgreement>emptyList()).endAt);assertNotNull(resolve(c,t.completedAt,transfer()).endAt);assertEquals(1,c.years);}
+}

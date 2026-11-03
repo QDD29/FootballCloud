@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "parallelSameClientPrepares": 2,
+  "createdDistinctRuns": 1,
+  "createdDistinctApprovals": 1,
+  "changedBudgetSameClient": "409 rejected",
+  "foreignSaveClause": "404 rejected",
+  "anonymousRead": "401 rejected",
+  "invalidStatus": "400 rejected",
+  "unknownPlayer": "404 rejected",
+  "approvalRejectedWithoutExecution": true,
+  "businessChanges": 0
+}

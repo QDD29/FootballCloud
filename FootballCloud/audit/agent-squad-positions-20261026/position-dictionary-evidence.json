@@ -1,0 +1,27 @@
+{
+  "reviewedAt": "2026-10-26",
+  "dictionaryVersion": "FC26-POSITIONS-1",
+  "product": "FC26",
+  "rawDictionaryVersion": "FC26-DIRECT-1",
+  "scope": "Read-only interpretation of preferredposition1 through preferredposition7. No real identity inference, numeric aggregate, raw rewrite or reimport.",
+  "sources": [
+    {
+      "url": "https://github.com/Alexy-Lin/FC26-Squads-Editor/blob/33853b782c881ae9b5b652daccde74faeb16999d/config/positions.txt",
+      "blobSha": "243af888fc4bebe428571af26542c88d29cfc531",
+      "supports": "The twelve FC26 categorical position codes used by this snapshot. Community FC26 editor source, not an EA specification."
+    },
+    {
+      "url": "https://github.com/Alexy-Lin/FC26-Squads-Editor/blob/33853b782c881ae9b5b652daccde74faeb16999d/core/mappings.py",
+      "blobSha": "735a2202679ee57baf3585c4c072e8fae057d7ea",
+      "supports": "preferredposition1 is primary; fields 2-7 are secondary; -1 marks no secondary choice."
+    },
+    {
+      "url": "https://github.com/xAranaktu/FC-26-Live-Editor/blob/c3bf99098e53f02b1c31f98c241525d3cbcd0df6/lua/find_teams_no_gk.lua",
+      "supports": "Independent FC26 Live Editor source confirms goalkeeper code zero and broad position groups. Read as text only; no Lua executed."
+    }
+  ],
+  "mapping": {"0":"GK","3":"RB","5":"CB","7":"LB","10":"CDM","12":"RM","14":"CM","16":"LM","18":"CAM","23":"RW","25":"ST","27":"LW"},
+  "observedRawCounts": {"-1":2729,"0":64,"3":75,"5":120,"7":63,"10":115,"12":110,"14":156,"16":94,"18":96,"23":66,"25":83,"27":51},
+  "unsupportedPolicy": "Unknown codes, unsupported products/dictionaries, nulls and missing primary positions remain unresolved. A known secondary position is never promoted to primary. Codes absent from this verified FC26 mapping are not decoded using older FIFA formation enums.",
+  "numericDictionary": "The existing 34 approved numeric fields are unchanged. Categorical interpretation is exposed separately with positionDictionary, positionEvidence, positionComplete and unresolvedPositionCodes."
+}

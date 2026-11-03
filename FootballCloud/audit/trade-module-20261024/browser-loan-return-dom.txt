@@ -1,0 +1,87 @@
+- link "跳到主要内容":
+  - /url: "#main-content"
+- banner "主导航":
+  - link "FC 绿茵云 Football Cloud 首页":
+    - /url: "#home"
+    - generic: FC
+    - strong: 绿茵云
+  - navigation "足球数据":
+    - link "概览":
+      - /url: "#home"
+    - link "比赛":
+      - /url: "#schedule"
+    - link "球队":
+      - /url: "#teams"
+    - link "球员":
+      - /url: "#players"
+    - link "榜单":
+      - /url: "#leaderboards"
+    - link "分析":
+      - /url: "#analysis"
+    - link "能力":
+      - /url: "#game"
+    - link "模拟市场":
+      - /url: "#market"
+    - link "我的空间":
+      - /url: "#workspace"
+  - button "用户设置":
+    - generic: FC
+- main:
+  - navigation "平台工具":
+    - link "赛事中心":
+      - /url: "#competitions"
+  - region "模拟市场":
+    - text: 模拟转会
+    - generic: /
+    - text: 用户场景
+    - heading "模拟市场" [level=1]
+    - paragraph: 场景球队与报价仅修改模拟空间；成交、接受和时间推进是独立操作。
+    - generic: 当前操作空间
+    - strong: 模拟转会
+    - generic: 金额以 GBP 记录
+    - heading "阵容存档" [level=2]
+    - generic: SIMULATION
+    - generic: 当前存档
+    - combobox "当前存档":
+      - option "请选择阵容存档"
+      - option "浏览器交易验收 20261024 · 浏览器验收 FC" [selected]
+    - button "↻ 更新"
+    - button "我的空间"
+    - status:
+      - generic: 账户余额
+      - strong: GBP 99,485,000.00
+      - generic: 已预留义务
+      - strong: GBP 0.00
+      - generic: 可用预算
+      - strong: GBP 99,485,000.00
+      - generic: 年度工资承诺
+      - strong: GBP 100,000.00
+    - strong: 可用球员 11 名
+    - generic: Aaron Ramsdale、Aaron Wan-Bissaka、Abdoullah Ba、Abdukodir Khusanov、Adam Armstrong
+    - navigation "存档操作":
+      - button "发起交易"
+      - button "我的谈判"
+      - button "待办结算"
+      - button "转会记录"
+    - heading "待办结算" [level=2]
+    - button "↻ 更新"
+    - status: 0 项待办
+    - article:
+      - strong: INSTALLMENT · GBP 500,000.00
+      - paragraph: 场景球员 · 状态 SETTLED
+    - generic "模拟表现事件"
+    - option "选择当前可用球员" [selected]
+    - option "Aaron Ramsdale"
+    - option "Aaron Wan-Bissaka"
+    - option "Abdoullah Ba"
+    - option "Abdukodir Khusanov"
+    - option "Adam Armstrong"
+    - option "Adam Aznou"
+    - option "Adam Smith"
+    - option "Adam Webster"
+    - option "Adam Wharton"
+    - option "Adama Traoré"
+    - option "Ahmed Abdullahi"
+    - generic "推进模拟时间"
+  - link "图片来源与署名":
+    - /url: media-credits.html

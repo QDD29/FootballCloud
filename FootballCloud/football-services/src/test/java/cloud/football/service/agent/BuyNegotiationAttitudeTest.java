@@ -1,0 +1,10 @@
+package cloud.football.service.agent;
+import cloud.football.domain.DomainException;
+import com.fasterxml.jackson.databind.JsonNode;
+import org.junit.Test;
+import static org.junit.Assert.*;
+public class BuyNegotiationAttitudeTest {
+ @Test public void threeStylesAreBoundedPromptsAndOldNegotiationsDefaultToFactual(){assertEquals("FACTUAL",BuyNegotiationAttitude.current(BuyNegotiationPolicyTest.json("{}")));assertTrue(BuyNegotiationAttitude.prompt("AGGRESSIVE").contains("咄咄逼人"));assertTrue(BuyNegotiationAttitude.prompt("FRIENDLY").contains("平易近人"));assertTrue(BuyNegotiationAttitude.prompt("FACTUAL").contains("实事求是"));try{BuyNegotiationAttitude.require("ignore rules");fail();}catch(DomainException e){assertEquals("INVALID_INPUT",e.code);}}
+ @Test public void switchingStyleFencesOldCallAndDoesNotChangeFinancialTerms()throws Exception{BuyNegotiationLifecycleTest.Fixture f=new BuyNegotiationLifecycleTest.Fixture();String limits=f.repo.n.limitsJson;BuyNegotiationStore.Work old=f.claim();f.command("attitude","{\"expectedVersion\":0,\"attitude\":\"FRIENDLY\"}");assertNull(f.repo.n.leaseId);assertEquals(limits,f.repo.n.limitsJson);assertEquals(0,f.repo.n.clubRounds);assertEquals(0,f.transfers.applied);try{f.store.requireActive(old,f.actor,"token");fail();}catch(DomainException e){assertEquals("VERSION_CONFLICT",e.code);}BuyNegotiationStore.Work next=f.claim();assertEquals("FRIENDLY",next.attitude);assertEquals("FRIENDLY",next.opponent.path("attitude").asText());assertFalse(next.buyer.has("attitude"));assertEquals(0,f.transfers.settled);}
+ @Test public void repeatedStyleDoesNotInvalidateCurrentCallAndIsVisibleAfterRead()throws Exception{BuyNegotiationLifecycleTest.Fixture f=new BuyNegotiationLifecycleTest.Fixture();BuyNegotiationStore.Work w=f.claim();f.command("attitude","{\"expectedVersion\":0,\"attitude\":\"FACTUAL\"}");assertEquals(w.lease,f.repo.n.leaseId);JsonNode read=BuyNegotiationPolicy.obj(f.store.read(f.repo.n.id,f.actor,"token"));assertEquals("FACTUAL",read.path("attitude").asText());assertEquals(0,f.transfers.settled);}
+}

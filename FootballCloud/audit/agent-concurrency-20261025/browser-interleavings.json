@@ -1,0 +1,59 @@
+{
+  "scope": "Loopback proxy captures request paths, outcomes and controlled delays only; no headers, tokens or bodies. Native double clicks in each page are counted by resulting requests.",
+  "confirmationRequests": [
+    {
+      "at": 1792892494.9118996,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-0495f79b-1ae2-4323-8d78-56ee5f898830/approvals/92634566-ec01-4838-bb1b-5221f7fac109/confirm",
+      "status": 200,
+      "fault": "hold_before",
+      "forwarded": true
+    },
+    {
+      "at": 1792892494.9140444,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-0495f79b-1ae2-4323-8d78-56ee5f898830/approvals/92634566-ec01-4838-bb1b-5221f7fac109/confirm",
+      "status": 200,
+      "fault": "hold_before",
+      "forwarded": true
+    },
+    {
+      "at": 1792892515.1261387,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-4be35fac-c61d-4d4e-9886-e864dc005918/approvals/b97777e7-f6b6-44f9-ad56-8fcae4188cc9/confirm",
+      "status": 200,
+      "fault": null,
+      "forwarded": true
+    },
+    {
+      "at": 1792892672.1957803,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-31b7d05e-b9c5-431a-8b31-34454dae841c/approvals/7c4b1999-a884-4275-922c-dbf11c973f5b/confirm",
+      "status": 200,
+      "fault": "hold_before",
+      "forwarded": true
+    },
+    {
+      "at": 1792892672.1967828,
+      "method": "POST",
+      "path": "/football-portal/api/v1/agent/runs/agent-c23f9ac2-ea15-47cc-b404-801f4bdcdc1a/approvals/5b409c9d-8ca8-4e16-9f2e-8726c5c33757/confirm",
+      "status": 200,
+      "fault": "hold_before",
+      "forwarded": true
+    }
+  ],
+  "heldReads": [
+    {
+      "at": 1792891970.911264,
+      "method": "GET",
+      "path": "/football-portal/api/v1/agent/runs/agent-0495f79b-1ae2-4323-8d78-56ee5f898830",
+      "holding": true
+    },
+    {
+      "at": 1792892366.9565883,
+      "method": "GET",
+      "path": "/football-portal/api/v1/agent/runs/agent-0495f79b-1ae2-4323-8d78-56ee5f898830",
+      "holding": true
+    }
+  ]
+}

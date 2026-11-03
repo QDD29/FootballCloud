@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-02",
+  "change": "Generated football illustration and aligned seven-entry welcome grid",
+  "generation": {
+    "tool": "built-in image_gen.imagegen",
+    "asset": "football-portal/src/main/webapp/assets/artwork/football-cloud-welcome.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "bytes": 1854743,
+    "provenance": "football-portal/src/main/webapp/assets/artwork/README.md"
+  },
+  "validation": {
+    "nodeSuites": 40,
+    "repository": "PASS",
+    "utf8AndMojibake": "PASS",
+    "portalPackageWithTests": "PASS",
+    "developmentHealth": "UP",
+    "matchingAssetHashes": [
+      "index.html",
+      "assets/home.css",
+      "assets/workspace-controls.css",
+      "assets/workspace-controls.js",
+      "assets/artwork/football-cloud-welcome.png"
+    ]
+  },
+  "quark": {
+    "observed": [
+      "Wide desktop four-column layout; personal workspace spans two columns",
+      "Two-column layout in restored browser window",
+      "Light and dark themes with transparent illustration",
+      "Match entry, loaded match results, filter drawer and Escape dismissal",
+      "200% browser zoom confirmed in Quark zoom popup; natural page scrolling",
+      "Player entry and real directory rows loaded after isolated services restored"
+    ],
+    "localScreenshot": ".runtime/home-art-qa/home-dark-desktop.png (not uploaded: browser chrome may include personal bookmarks)",
+    "notCompleted": [
+      "Exact 390x844 viewport",
+      "All seven routes and authenticated training workflow"
+    ]
+  },
+  "priorPlan": "Core functionality implemented; full browser acceptance remains open",
+  "merge": "Keep draft PR; no merge to main"
+}

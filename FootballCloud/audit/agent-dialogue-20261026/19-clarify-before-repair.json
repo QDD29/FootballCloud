@@ -1,0 +1,45 @@
+{
+  "runId": "agent-f6f51fb7-a8ec-4fc1-833e-149513f0f2a9",
+  "status": "WAITING_INPUT",
+  "messages": [
+    {
+      "sequence": 1,
+      "role": "user",
+      "text": "他现在属于哪个球队？",
+      "internal": false,
+      "scoutingBasis": null,
+      "questionBasis": null
+    },
+    {
+      "sequence": 5,
+      "role": "assistant",
+      "text": "这次没能查到可核对的结果。问题和已有条件已保留，请补充要查询的对象或换一种问法。",
+      "internal": false,
+      "scoutingBasis": null,
+      "questionBasis": null
+    }
+  ],
+  "steps": [
+    {
+      "tool": "answer_gate",
+      "status": "FAILED",
+      "args": {},
+      "result": null
+    },
+    {
+      "tool": "answer_gate",
+      "status": "FAILED",
+      "args": {},
+      "result": null
+    },
+    {
+      "tool": "answer_gate",
+      "status": "FAILED",
+      "args": {},
+      "result": null
+    }
+  ],
+  "requirements": null,
+  "approval": null,
+  "recruitment": null
+}

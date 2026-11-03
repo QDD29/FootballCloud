@@ -51,7 +51,7 @@ def require(checks, label, condition, **evidence):
 
 
 def fixture_truth(audit):
-    path = WORKSPACE / "足球云数据" / "英超2025-26真实数据" / audit["real"]["groups"]["r1"]["path"]
+    path = WORKSPACE / "原始数据/英超现实数据" / "英超2025-26真实数据" / audit["real"]["groups"]["r1"]["path"]
     with path.open(encoding="utf-8-sig", newline="") as stream:
         fixtures = list(csv.DictReader(stream))
     mapping = {key: values[0] for key, values in audit["real"]["team_mapping"]["r1_to_r3"].items()}
@@ -91,7 +91,7 @@ def standings_truth(fixtures, mapping):
 
 
 def discrepant_player(root):
-    data = root / "足球云数据" / "英超2025-26真实数据"
+    data = root / "原始数据/英超现实数据" / "英超2025-26真实数据"
     r2_path = next(data.rglob("2025-26_all_players_gw.csv"))
     r4_paths = list(data.rglob("2025-26_players_stats.csv"))
     fpl = collections.Counter()
@@ -168,7 +168,7 @@ def run(base_url=None):
         "accuratePass", "totalTackle", "expectedGoals", "totalYelCard", "totalRedCard", "saves")
     team_stat_differences = []
     for observed in detail.get("data", {}).get("teamStatistics", []):
-        source_file = WORKSPACE / "足球云数据" / "英超2025-26真实数据" / observed["sourcePath"]
+        source_file = WORKSPACE / "原始数据/英超现实数据" / "英超2025-26真实数据" / observed["sourcePath"]
         with source_file.open(encoding="utf-8-sig", newline="") as stream:
             source = next(row for row in csv.DictReader(stream) if row["matchId"] == first_id.split(":")[-1])
         if observed["rawFields"] != source:
@@ -193,7 +193,7 @@ def run(base_url=None):
     require(checks, "anomalous_player_row_retained_without_false_match_team", status == 200 and retained,
         matchId=anomaly_match, playerId="REAL:PL:PLAYER:" + anomaly["player_code"], logicalRow=anomaly["logical_row"],
         observed=candidates[:1])
-    r2_file = WORKSPACE / "足球云数据" / "英超2025-26真实数据" / audit["real"]["groups"]["r2"]["path"]
+    r2_file = WORKSPACE / "原始数据/英超现实数据" / "英超2025-26真实数据" / audit["real"]["groups"]["r2"]["path"]
     with r2_file.open(encoding="utf-8-sig", newline="") as stream:
         zero_card = next(row for row in csv.DictReader(stream) if row["minutes"] == "0" and
             (int(row["yellow_cards"] or 0) or int(row["red_cards"] or 0)))
@@ -242,7 +242,7 @@ def run(base_url=None):
     source_player_codes = set()
     with r2_file.open(encoding="utf-8-sig", newline="") as stream:
         source_player_codes.update(row["player_code"] for row in csv.DictReader(stream) if row["team_code"] == "3")
-    for path in (WORKSPACE / "足球云数据" / "英超2025-26真实数据").rglob("2025-26_players_stats.csv"):
+    for path in (WORKSPACE / "原始数据/英超现实数据" / "英超2025-26真实数据").rglob("2025-26_players_stats.csv"):
         with path.open(encoding="utf-8-sig", newline="") as stream:
             source_player_codes.update(row["playerId"] for row in csv.DictReader(stream) if row["team_id"] == "3")
     status, filtered_players = call(client, query("/players", teamId="REAL:PL:TEAM:3", pageSize=100))

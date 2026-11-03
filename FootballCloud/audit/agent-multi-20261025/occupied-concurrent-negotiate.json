@@ -1,0 +1,184 @@
+{
+  "requestsObservedInLockChain": 2,
+  "expectedRequests": 2,
+  "barrier": "scenario row; dependent account/scenario lock wait chain",
+  "requests": [
+    {
+      "index": 0,
+      "start": 1792903755.3011625,
+      "end": 1792903755.512743,
+      "http": 200,
+      "body": {
+        "data": {
+          "offer": {
+            "id": "offer-01633c83-c70e-443c-9bf8-8dc0d9b40daf",
+            "scenarioId": "scenario-9a8f7b79-7a01-45a9-8aea-6a8aa8e9e1e9",
+            "playerId": "sim-player-b9f14682-d511-4b8f-8281-764de6b3d188",
+            "fromClub": "club-281a18f0-183d-432a-aec4-c82d4b4c54aa",
+            "toClub": "club-2fff59f8-d46d-4195-b83b-e45402eba6aa",
+            "type": "PERMANENT",
+            "status": "ACCEPTED",
+            "fee": "3000000.00",
+            "currency": "GBP",
+            "feeBasis": "固定模拟转会费",
+            "expiresAt": "2027-12-31T00:00:00Z",
+            "loanEndAt": null,
+            "version": 1,
+            "allowedActions": [
+              "contract",
+              "cancel"
+            ],
+            "context": "SIMULATION",
+            "playerName": "Harrison Jones",
+            "fromClubName": "Sunderland",
+            "toClubName": "Multi occupied FC",
+            "terms": {
+              "upfrontAmount": "600000.00",
+              "installments": [
+                {
+                  "sequenceNumber": 1,
+                  "amount": "1200000.00"
+                },
+                {
+                  "sequenceNumber": 2,
+                  "amount": "1200000.00"
+                }
+              ],
+              "exchangePlayerIds": [],
+              "exchangeAssets": [],
+              "clauses": [
+                {
+                  "type": "BONUS",
+                  "conditionType": "GOALS",
+                  "threshold": "10",
+                  "amount": "5432"
+                }
+              ],
+              "cashPayerClub": "club-2fff59f8-d46d-4195-b83b-e45402eba6aa",
+              "useReleaseClause": false,
+              "releaseClauseSnapshot": null,
+              "engineConfig": {
+                "ruleVersion": "TRADE_AI_POLICY_V1",
+                "source": "SIMULATED",
+                "maxClubRounds": 3,
+                "maxContractRounds": 2,
+                "maxExchangePlayers": 2,
+                "maxInstallments": 4,
+                "installmentDiscountRate": 0.05,
+                "defaultBudget": 100000000.0,
+                "expectedSalaryRate": 0.08,
+                "currency": "GBP",
+                "automaticPayments": false,
+                "automaticOwnershipChanges": false
+              },
+              "borrowerSalarySharePercent": null,
+              "annualSalary": null,
+              "signingFee": null,
+              "agentFee": null,
+              "contractYears": null,
+              "squadRole": null,
+              "valuationAmount": "605000.00",
+              "valuationSource": "SIMULATED_FROM_GAME_RATING",
+              "valuationRuleVersion": "SIM_VALUATION_V1",
+              "aiTargetAmount": "695750.00",
+              "aiResponse": "ACCEPTED",
+              "clubRound": 1,
+              "contractRound": 0,
+              "version": 1,
+              "currency": "GBP",
+              "preview": {
+                "totalFixedFee": "3000000.00",
+                "upfrontAmount": "600000.00",
+                "futureInstallments": "2400000.00",
+                "signingFee": "0.00",
+                "agentFee": "0.00",
+                "immediateCost": "600000.00",
+                "newReservedObligations": "2400000.00",
+                "annualSalaryCommitment": null,
+                "cashPayerClub": "club-2fff59f8-d46d-4195-b83b-e45402eba6aa",
+                "borrowerSalarySharePercent": null,
+                "currentPayerAvailableBudget": "20000000.00",
+                "projectedPayerAvailableBudget": "17000000.00",
+                "currency": "GBP",
+                "source": "SIMULATED"
+              }
+            },
+            "clubPersonality": "TALENT_DEVELOPER",
+            "revisions": [
+              {
+                "id": "revision-580ab2d2-66f6-42d4-a575-ad1b14bc8a46",
+                "scenarioId": "scenario-9a8f7b79-7a01-45a9-8aea-6a8aa8e9e1e9",
+                "offerId": "offer-01633c83-c70e-443c-9bf8-8dc0d9b40daf",
+                "stage": "CLUB",
+                "createdBy": "USER",
+                "responseType": "ACCEPTED",
+                "roundNumber": 1,
+                "payloadJson": "{\"fee\":\"3000000.00\",\"upfrontAmount\":\"600000.00\",\"futureInstallments\":\"2400000.00\",\"currency\":\"GBP\",\"clubPersonality\":\"TALENT_DEVELOPER\",\"cashPayerClub\":\"club-2fff59f8-d46d-4195-b83b-e45402eba6aa\",\"exchangeAssets\":[],\"exchangeValuation\":\"0.00\",\"clauses\":[{\"type\":\"BONUS\",\"conditionType\":\"GOALS\",\"threshold\":\"10\",\"amount\":\"5432\"}],\"engineConfig\":{\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"source\":\"SIMULATED\",\"maxClubRounds\":3,\"maxContractRounds\":2,\"maxExchangePlayers\":2,\"maxInstallments\":4,\"installmentDiscountRate\":0.05,\"defaultBudget\":1.0E8,\"expectedSalaryRate\":0.08,\"currency\":\"GBP\",\"automaticPayments\":false,\"automaticOwnershipChanges\":false}}",
+                "effectiveValue": 2880000.0,
+                "targetValue": 695750.0,
+                "ruleVersion": "TRADE_RULES_V1",
+                "randomSeed": -333486008,
+                "createdAt": 1792903755497
+              }
+            ],
+            "sellingWillingness": {
+              "score": 100,
+              "label": "VERY_HIGH",
+              "labelZh": "很高",
+              "source": "SIMULATED",
+              "ruleVersion": "TRADE_AI_POLICY_V1",
+              "explanation": "模拟意愿按报价相对目标价（75%）、相对规则估值（25%）及俱乐部模拟性格计算，不代表真实出售意愿。",
+              "missingDefault": false,
+              "factors": {
+                "targetRatio": 4.13941789,
+                "valuationRatio": 4.76033058,
+                "personality": "TALENT_DEVELOPER",
+                "personalityAdjustment": -4
+              }
+            },
+            "playerInterest": {
+              "score": 50,
+              "label": "NEUTRAL",
+              "labelZh": "中等",
+              "source": "SIMULATED",
+              "ruleVersion": "TRADE_AI_POLICY_V1",
+              "explanation": "缺少模拟年薪或规则估值，加盟兴趣暂按中性展示，不推测球员真实偏好。",
+              "missingDefault": true,
+              "factors": {}
+            },
+            "marketEvents": []
+          },
+          "registration": {
+            "playerId": "sim-player-b9f14682-d511-4b8f-8281-764de6b3d188",
+            "scenarioId": "scenario-9a8f7b79-7a01-45a9-8aea-6a8aa8e9e1e9",
+            "owningClub": "club-281a18f0-183d-432a-aec4-c82d4b4c54aa",
+            "playingClub": "club-281a18f0-183d-432a-aec4-c82d4b4c54aa",
+            "activeLoanId": null,
+            "reservedOfferId": "offer-01633c83-c70e-443c-9bf8-8dc0d9b40daf",
+            "version": 1
+          },
+          "context": "SIMULATION"
+        },
+        "meta": {
+          "requestId": "6133856a-69fa-4917-85d2-6efd016af8ba"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "index": 1,
+      "start": 1792903755.3011625,
+      "end": 1792903755.5153186,
+      "http": 409,
+      "body": {
+        "error": {
+          "code": "PLAYER_RESERVED",
+          "message": "球员已被其他接受报价占用"
+        },
+        "meta": {
+          "requestId": "8584148c-3749-4ca4-aa47-1dbee76dd5a1"
+        }
+      }
+    }
+  ]
+}

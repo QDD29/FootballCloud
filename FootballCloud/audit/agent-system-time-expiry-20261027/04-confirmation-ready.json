@@ -1,0 +1,35 @@
+{
+  "status": "WAITING_CONFIRMATION",
+  "cashBeforeConfirmGBP": "18363729.00",
+  "snapshotKeys": [
+    "saveId",
+    "clubId",
+    "scenarioId",
+    "systemDate",
+    "timeZone",
+    "timeSource",
+    "action",
+    "targetId",
+    "requirements",
+    "currency",
+    "finance",
+    "annualSalaryCommitment",
+    "command",
+    "exchangeRegistrations",
+    "exchangePlayers",
+    "counterpartyFinance",
+    "cashDirection",
+    "payment",
+    "target",
+    "player",
+    "registration",
+    "contract"
+  ],
+  "systemDate": "2026-10-27",
+  "timeZone": "Asia/Shanghai",
+  "command": {
+    "actingClub": "copy-6a47d6d2-981e-4ac5-b173-f4b17819551e",
+    "expectedVersion": 2
+  },
+  "latestUserSequence": 1
+}

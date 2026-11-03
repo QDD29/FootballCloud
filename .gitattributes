@@ -1,0 +1,10 @@
+# These files carry byte-level provenance/checksums. Never convert their line endings.
+FootballCloud/data/** -text
+FootballCloud/football-persistence/src/main/resources/db/migration/** -text
+FootballCloud/football-services/src/main/resources/** -text
+FootballCloud/football-persistence/src/main/resources/catalog/** -text
+FootballCloud/football-portal/src/main/webapp/assets/vendor/** -text
+原始数据/英超现实数据/** -text
+原始数据/FC数据/** -text
+老师下发的参考资料和作业/** -text
+release/** -text

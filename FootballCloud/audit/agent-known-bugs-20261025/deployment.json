@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "archives": {
+    "ear": "243663703f77c5716bfa3e2e15234444cccda8db840aaeff8875643289e1bb06",
+    "war": "860db05bf64d51b7474806f2b4c58db1baa22a58a10084e7676100d837eaea37"
+  },
+  "environments": {
+    "development": {
+      "port": 8088,
+      "health": "UP",
+      "installedArchivesMatchBuild": true
+    },
+    "test": {
+      "port": 8098,
+      "health": "UP",
+      "installedArchivesMatchBuild": true
+    }
+  },
+  "executedMigrationChecksumsMatchWorkingFiles": {
+    "development": 14,
+    "test": 14
+  },
+  "historicalMigrationFilesNotEdited": true
+}

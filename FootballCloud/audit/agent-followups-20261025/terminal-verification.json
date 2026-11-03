@@ -1,0 +1,51 @@
+{
+  "result": "PASS",
+  "runId": "agent-339d3363-b5ee-44cc-b69f-d6062f0a411b",
+  "statusesObserved": [
+    "ACTIVE",
+    "BOUGHT_OUT",
+    "EXERCISED",
+    "LAPSED",
+    "RETURNED",
+    "SETTLED"
+  ],
+  "reportedItems": 151,
+  "pages": [
+    {
+      "page": 1,
+      "total": 151
+    },
+    {
+      "page": 2,
+      "total": 151
+    },
+    {
+      "page": 3,
+      "total": 151
+    },
+    {
+      "page": 4,
+      "total": 151
+    },
+    {
+      "page": 5,
+      "total": 151
+    },
+    {
+      "page": 6,
+      "total": 151
+    },
+    {
+      "page": 7,
+      "total": 151
+    },
+    {
+      "page": 8,
+      "total": 151
+    }
+  ],
+  "allReportedStatusesMatchSQL": true,
+  "terminalRecordsHaveNoExecutableNextActions": true,
+  "businessWrites": 0,
+  "newApproval": false
+}

@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "java": {
+    "tests": 2259,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "agentNodeSuites": 7,
+  "pythonConfigTests": 4,
+  "artifactsSha256": {
+    "ear": "fcacf3e7e175e4710195a38f0e9064ba1d14bab6eb5511cec973b89a2ce637f6",
+    "war": "656a69e48576d379a22f257f09f3d1dea206110153630c736840b2778ced7904"
+  },
+  "deployments": {
+    "development": {
+      "port": 8088,
+      "health": "UP",
+      "artifactsMatch": true
+    },
+    "test": {
+      "port": 8098,
+      "health": "UP",
+      "artifactsMatch": true
+    }
+  },
+  "migrationChecksumsMatch": {
+    "development": 14,
+    "test": 14
+  },
+  "previousSavesUnchanged": 21,
+  "newReadOnlyFixtureUnchanged": true,
+  "modelSettingsUnchanged": true,
+  "developmentAcceptanceWrites": false
+}

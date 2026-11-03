@@ -32,7 +32,7 @@ DESIGN_VARIANCE=6 / MOTION_INTENSITY=4 / VISUAL_DENSITY=5。
 前端无需安装或打包工具，直接编辑 webapp；用 PowerShell 7 (pwsh) 执行项目已有脚本，避免 Windows PowerShell 5.1 将无BOM中文脚本路径误读：
 
 ```powershell
-cd D:\云服务工程项目\FootballCloud
+cd FootballCloud
 node tools/test_comparison_race.cjs
 node tools/test_player_detail_race.cjs
 node tools/test_motion_spring.cjs

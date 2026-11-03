@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "environment": "Isolated portal 8098 / MySQL 13307",
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "positiveActions": "Read actual states, supply explicit target and budgets, resume preserved tasks and click the final confirmation through the browser.",
+  "cases": [
+    "Remy Rees-Dottin installment 1: 306250.00 GBP, installment 2 remains unpaid.",
+    "Mohamadou Kante optional buyout: 100000.01 GBP, retained annual salary 242000.00 GBP and two-year contract.",
+    "Mohamadou Kante triggered GOALS bonus: threshold 1, payment 125.25 GBP, no new performance event during Agent execution.",
+    "Caleb Kporha mandatory buyout: 200000.02 GBP from the existing reserved obligation, retained annual salary 248000.00 GBP and two-year contract."
+  ],
+  "preConfirmationBusinessTablesUnchangedForAllFourCases": true,
+  "sameTurnOldExplanationCollapsedAfterBonusPayment": true,
+  "terminalReadOnlyRun": {
+    "pages": 8,
+    "items": 151,
+    "allStatusesMatchSQL": true,
+    "noNewConfirmationOrBusinessWrites": true
+  },
+  "duplicateConfirmations": "Replayed via API with full scoped business-table comparison; no additional writes. These replays are not described as browser clicks.",
+  "finalPageConsoleWarningsAndErrors": 0,
+  "temporaryTabsClosed": true,
+  "userOriginalTabPreserved": true,
+  "viewportChanged": false
+}

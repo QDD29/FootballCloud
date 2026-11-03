@@ -1,0 +1,53 @@
+{
+  "scope": "HTTP retry of actual browser-confirmed actions in isolated test environment. No model-generated new instruction involved.",
+  "checks": [
+    {
+      "action": "pay_obligation",
+      "approvalId": "9c5e68a3-68e3-4e0f-8aab-a1572a19be87",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "pay_obligation",
+      "approvalId": "b1319879-7c72-476e-877a-505738d8624f",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "settle_clause",
+      "approvalId": "c6cc31ee-02e8-414a-be07-09844b9e9ba4",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "settle_clause",
+      "approvalId": "741807bc-0424-4635-9a76-06bd3a6a6cdf",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "exercise_clause",
+      "approvalId": "8aaace60-f95d-4cb1-9ba7-346bd9e6beff",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "exercise_clause",
+      "approvalId": "a2e989c2-7503-4b4c-a0ee-3e12cc2e5639",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "buyout",
+      "approvalId": "2df2f3c7-5cbc-49d1-a718-3b638008a98a",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "buyout",
+      "approvalId": "9d04a749-f71d-4e07-89b0-97db3ec25acb",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    }
+  ]
+}

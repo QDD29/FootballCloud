@@ -1,6 +1,6 @@
 # FC26 media assets
 
-Extracted from the read-only source package `球员球队联赛资源数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip`. The source archive was not modified. `tools/extract_media.py` reads only `image_link_index.csv`, `data/offline/pl_players_full_from_save.csv`, and indexed PNG members; it does not extract or execute Lua or other package files.
+Extracted from the read-only source package `原始数据/FC数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip`. The source archive was not modified. `tools/extract_media.py` reads only `image_link_index.csv`, `data/offline/pl_players_full_from_save.csv`, and indexed PNG members; it does not extract or execute Lua or other package files.
 
 The archive has 1,798 entries and the image index has 900 rows: 886 exported PNGs and 14 rows marked missing. The exported set contains 578 standard 180×180 player portraits, 160 team crest variants, 138 kit previews, and 10 league-logo variants. Exact extracted paths, dimensions, sizes, and SHA-256 hashes are in [extraction_manifest.csv](extraction_manifest.csv); aggregate counts are in [summary.json](summary.json).
 

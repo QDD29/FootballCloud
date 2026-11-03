@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "initialLoans": [
+    {
+      "role": "borrower",
+      "type": "optional",
+      "player": "Ahmed Abdullahi",
+      "dueStatus": "UPCOMING",
+      "actions": [
+        "buyout",
+        "return"
+      ]
+    },
+    {
+      "role": "borrower",
+      "type": "ordinary",
+      "player": "Julian Eyestone",
+      "dueStatus": "UPCOMING",
+      "actions": [
+        "return"
+      ]
+    },
+    {
+      "role": "borrower",
+      "type": "mandatory",
+      "player": "Ezra Mayers",
+      "dueStatus": "UPCOMING",
+      "actions": [
+        "buyout"
+      ]
+    },
+    {
+      "role": "owner",
+      "type": "outgoing",
+      "player": "Ahmed Abdullahi",
+      "dueStatus": "UPCOMING",
+      "actions": [
+        "return"
+      ]
+    }
+  ],
+  "noBusinessWrites": true,
+  "mandatoryReturnPrepare": "409 rejected",
+  "missingObligationDates": "UNKNOWN, not treated as due",
+  "alternativeBuyoutApprovalPreparedWithoutExecution": true
+}

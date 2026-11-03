@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "onlyCopiedSaveAclFaultUsed": true,
+  "originalAclRestored": true,
+  "disposableSecondAccountDisabledViaAdminApi": true,
+  "modelKeyCopiedToSecondAccount": false,
+  "developmentAcceptanceWrites": false
+}

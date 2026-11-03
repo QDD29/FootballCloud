@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-26",
+  "result": "PASS",
+  "scope": "8098 / MySQL 13307; read-only Agent conversations and audit, no trade writes",
+  "causes": [
+    "Model put metrics on scouting_reply instead of trade_read; ordinary query misuse was reported as a security violation",
+    "Repeated complete reports within one user turn exceeded model history limit"
+  ],
+  "fixes": [
+    "Reject recognized misplaced read-only query fields with bounded correction; security-sensitive or arbitrary fields still stop immediately",
+    "Keep only the latest valid complete scouting report in model context; stale numeric payloads and assistant explanations removed from model history, full stored audit retained",
+    "Clarify same-position comparison guidance and shorten user-facing resume note"
+  ],
+  "java": {
+    "reports": 66,
+    "tests": 2519,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "newTests": 10,
+    "command": "tools/build_peer.ps1 -Goal verify -Offline"
+  },
+  "frontend": "No frontend source changed; prior Node and syntax suites not rerun for this change",
+  "browserCases": [
+    "Original failed conversation resumed to WAITING_INPUT without security or context-length failure",
+    "Fresh identical question compared the two current squad CDMs",
+    "Follow-up restricted comparison to defensive awareness, interceptions, standing tackle and stamina"
+  ],
+  "allComparedNumbersMatchRawSnapshot": true,
+  "noTradeWrites": true,
+  "budgetUnchanged": true,
+  "latestBuildDeployed": true,
+  "health": "UP",
+  "archivesSHA256": {
+    "EAR": "92bcb079d7e1064b61a691b321e11b5cab6f226653ff871420d7b8f34a80adc7",
+    "WAR": "c36e2ca90bd236f7b08beaf2e93a7615e4c4b7ac49b3119f1bbfc11301baa7df"
+  },
+  "boundaries": [
+    "Specific local single-node DeepSeek acceptance cases, not all providers or exhaustive recommendation quality",
+    "The original general squad answer is recovery evidence only; position comparison evidence comes from a separate conversation",
+    "No comprehensive frontend error-message redesign or all-trade-type end-to-end rerun"
+  ],
+  "evidence": [
+    "browser-evidence.json",
+    "comparison-evidence.json",
+    "holding-midfielder.png",
+    "defending-comparison.png"
+  ]
+}

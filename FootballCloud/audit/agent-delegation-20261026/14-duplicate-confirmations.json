@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "duplicateConfirmedApprovals": [
+    {
+      "approvalId": "8395cea6-8814-4c21-9ffe-96bd4bc77406",
+      "status": "COMPLETED"
+    },
+    {
+      "approvalId": "1fb7a58d-0822-4235-af00-4528a87f508e",
+      "status": "COMPLETED"
+    },
+    {
+      "approvalId": "251c3f5d-37c2-40d0-92ba-1441a95c3861",
+      "status": "COMPLETED"
+    }
+  ],
+  "businessStateUnchanged": true
+}

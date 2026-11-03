@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "realModel": "deepseek-flash",
+  "newCases": 2,
+  "sameOriginalPromptTemplate": true,
+  "noExtraClarification": true,
+  "bothRecordedAs": "SWAP",
+  "bothWaitingHumanConfirmation": true,
+  "noBusinessEffectsBeforeConfirmation": true
+}

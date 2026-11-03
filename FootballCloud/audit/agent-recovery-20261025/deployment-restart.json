@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "sameAfterRestart": [
+    "recovery save finance, roster, offers, transfers, obligations, clauses, loans",
+    "all three Agent conversations and model configuration",
+    "original QA save, prior HTTP matrix save and dialogue save"
+  ],
+  "artifactsSha256": {
+    "ear": "e36caf00e9235de95b208ed0d73d26e4ff6199f3b7ccbc3f4d1b4f478107e603",
+    "war": "66f776340dd1f1d75edd98d8f6ab13660e4d992c282cc9e74d45a4e65be66a2a"
+  },
+  "deployments": {
+    "development": {
+      "port": 8088,
+      "health": "UP",
+      "artifactsMatchBuild": true
+    },
+    "test": {
+      "port": 8098,
+      "health": "UP",
+      "artifactsMatchBuild": true
+    }
+  },
+  "migrationChecksumsMatch": {
+    "development": 14,
+    "test": 14
+  },
+  "developmentAcceptanceWrites": false,
+  "testDatabaseUsesStableDirectory": true
+}

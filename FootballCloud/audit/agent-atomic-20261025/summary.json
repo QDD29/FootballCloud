@@ -1,0 +1,59 @@
+{
+  "result": "PASS",
+  "date": "2026-10-25",
+  "scope": "8098 / MySQL 13307 only for fault injection and writes; 8088 only deploy/read checks",
+  "recoveryScenarios": 6,
+  "scenarios": [
+    "MySQL session loss after flushed business writes, before commit",
+    "hard test JVM crash after flushed business writes, before commit",
+    "hard test JVM crash after commit with lost successful response",
+    "browser tab closed/reopened while waiting final confirmation",
+    "browser tab closed during uncommitted final confirmation",
+    "idle test pool connections closed then first read recovers"
+  ],
+  "uncommittedRowsAtEachBarrier": 19,
+  "fix": "validate JDBC connections on borrow, disable background-only validation, enable MySQL exception sorter; apply test policy on each normal start",
+  "completedFaultTransactions": 4,
+  "separateSetupControlTransactions": 2,
+  "perCompletedTrade": {
+    "cashDebitGBP": "612700.00",
+    "cashEntries": 3,
+    "transfers": 1,
+    "futureInstallments": 2,
+    "bonusClauses": 1,
+    "duplicateWrites": 0
+  },
+  "conditionsRetained": true,
+  "noPartialBusinessStateObserved": true,
+  "noDuplicateDebitsObserved": true,
+  "nineOriginalSavesAndModelSettingsUnchanged": true,
+  "finalRestartPreservedAllCaseData": true,
+  "build": {
+    "tests": 2231,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nodeSuites": 20,
+  "pythonConfigTests": 4,
+  "boundaries": [
+    "single-node local WildFly/MySQL course deployment",
+    "targeted real SQL connection termination; no complete MySQL host power loss or disk failure test",
+    "IAB tabs actually closed and reopened; whole desktop/browser process termination not exercised"
+  ],
+  "evidence": [
+    "db-before-commit.json",
+    "db-recovered.json",
+    "service-before-commit.json",
+    "service-recovered.json",
+    "service-after-commit.json",
+    "browser-pending-restored.json",
+    "browser-closed-during-commit.json",
+    "idle-pool-recovery.json",
+    "full-trade-invariants.json",
+    "secret-and-scope-scan.json",
+    "deployment.json",
+    "setup-positive-control.json",
+    "setup-positive-control-2.json"
+  ]
+}

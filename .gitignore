@@ -3,6 +3,35 @@
 **/.git/
 **/target/
 **/node_modules/
+**/.m2/
 **/__pycache__/
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
 *.pyc
 *.pid
+# Historical search captures can contain signed resource URLs.
+FootballCloud/audit/integrity-20261009/portraits_b/search-bulk-4.txt
+FootballCloud/audit/integrity-20261009/portraits_b/search-fallback-5.txt
+
+# Local output, secrets and private database dumps.
+*.log
+*.tmp
+*.bak
+*.sql.gz
+*.sql.zip
+**/.DS_Store
+**/Thumbs.db
+**/.idea/
+**/.vscode/
+**/.pytest_cache/
+**/data/staging/
+/交付包/
+
+# Additional signed resource search captures found during cleanup.
+FootballCloud/audit/integrity-20261009/portraits_b/search-fallback-0.txt
+FootballCloud/audit/integrity-20261009/portraits_b/search-fallback-1.txt
+FootballCloud/audit/integrity-20261009/portraits_b/search-more-6.txt

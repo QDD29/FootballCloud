@@ -1,12 +1,12 @@
 (() => {
   'use strict';
+  let marketDrawer = null, marketFiltersApplying = false;
   const app = window.fcApp;
   if (!app) return;
   const $ = (selector, root = document) => root.querySelector(selector);
   const els = {
     loginPanel: $('#login-panel'), loginForm: $('#login-form'), loginStatus: $('#login-status'), signedIn: $('#signed-in-panel'),
-    workspace: $('#workspace-select'), scenarioForm: $('#scenario-form'), scenarioStatus: $('#scenario-status'), scenarioSelect: $('#scenario-select'),
-    scenarioSummary: $('#scenario-summary'), loadScenarios: $('#load-scenarios'), clubs: $('#club-list'), clubCount: $('#club-count'),
+    scenarioSummary: $('#scenario-summary'),
     clockTime: $('#clock-new-time'), advanceClock: $('#advance-clock'), clockStatus: $('#clock-status'), clockPreview: $('#clock-preview'), marketKeyword: $('#market-keyword'),
     marketLeague: $('#market-league'), marketClub: $('#market-club'), marketOrigin: $('#market-origin'), marketSearch: $('#market-search'), marketRows: $('#market-rows'),
     marketAttribute: $('#market-attribute'), initClub: $('#market-init-club'), initReason: $('#market-init-reason'),
@@ -15,16 +15,37 @@
     offerBox: $('#offer-box'), offerStatusFilter: $('#offer-status-filter'), offerRows: $('#offer-rows'), offersStatus: $('#offers-status'),
     loadOffers: $('#load-offers'), transfers: $('#transfer-rows'), transferStatus: $('#transfer-status'), loadTransfers: $('#load-transfers'),
     transferPlayer: $('#transfer-player-filter'), transferClub: $('#transfer-club-filter'), transferType: $('#transfer-type-filter'), membershipHistory: $('#membership-history')
-    , managerForm: $('#manager-form'), managerClub: $('#manager-club'), managerStatus: $('#manager-status'),
-    shortlistForm: $('#shortlist-form'), shortlistClub: $('#shortlist-club'), shortlistPlayer: $('#shortlist-player'), shortlistContent: $('#shortlist-content'), shortlistStatus: $('#shortlist-status')
+    ,     shortlistForm: $('#shortlist-form'), shortlistClub: $('#shortlist-club'), shortlistPlayer: $('#shortlist-player'), shortlistContent: $('#shortlist-content'), shortlistStatus: $('#shortlist-status')
   };
-  const state = { user: null, workspaces: [], scenarios: [], scenario: null, clubs: [], candidates: [], offers: [], playerNames: new Map(), clubNames: new Map(), leagueNames: new Map(), serial: 0, membershipSerial: 0, editingOffer: null };
+  const state = { user: null, saves: [], selectedSave: null, saveLoading: false, scenario: null, clubs: [], candidates: [], offers: [], playerNames: new Map(), playerCandidates: new Map(), clubNames: new Map(), leagueNames: new Map(), serial: 0, membershipSerial: 0, editingOffer: null,
+    marketPage: 1, marketTotal: 0, marketPageSize: 25, marketSerial: 0, marketKey: '', offersPage: 1, offersTotal: 0, offersPageSize: 20, offersSerial: 0, offersKey: '',
+    finance: null, context: null, roster: null, obligations: [], selectedOffer: null, rules: null, savedSelection: null, dismissedSigningCards: new Set(), attributeRanges: [], tradeSerial: 0, pendingSerial: 0, commandKeys: new Map() };
+  function createDirectoryPager(kind, rows, status, load) {
+    const root = document.createElement('nav'); root.className = 'pagination'; root.style.cssText = 'display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:18px'; root.setAttribute('aria-label', kind === 'market' ? '模拟市场分页' : '模拟报价分页');
+    const prev = document.createElement('button'), next = document.createElement('button'), text = document.createElement('span');
+    prev.type = next.type = 'button'; prev.className = next.className = 'pager-button'; prev.textContent = '‹'; next.textContent = '›'; prev.setAttribute('aria-label', '上一页'); next.setAttribute('aria-label', '下一页');
+    const jump = document.createElement('div'); jump.className = 'fc-page-jump'; const label = document.createElement('label'); label.textContent = '跳至';
+    const input = document.createElement('input'); input.id = `${kind}-page-jump`; input.type = 'number'; input.min = '1'; input.step = '1'; input.setAttribute('aria-label', kind === 'market' ? '模拟市场页码' : '模拟报价页码');
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'quiet-button'; button.textContent = '跳转'; label.append(input); jump.append(label, button); root.append(prev, text, next, jump); rows.closest('.table-scroll').after(root);
+    function pages() { return Math.max(1, Math.ceil(state[`${kind}Total`] / state[`${kind}PageSize`])); }
+    function update(busy = false) { const page = state[`${kind}Page`], total = state[`${kind}Total`], count = pages(); text.textContent = `第 ${page} / ${count} 页 · 共 ${total} 项`; input.value = String(page); input.max = String(count); prev.disabled = busy || page <= 1; next.disabled = busy || page >= count; input.disabled = button.disabled = busy || total === 0; }
+    function go() { const page = Number(input.value); if (!/^\d+$/.test(input.value.trim()) || !Number.isSafeInteger(page) || page < 1 || page > pages()) { showStatus(status, `请输入 1 到 ${pages()} 之间的整数页码。`, true); return; } load(page); }
+    prev.addEventListener('click', () => load(state[`${kind}Page`] - 1)); next.addEventListener('click', () => load(state[`${kind}Page`] + 1)); button.addEventListener('click', go);
+    input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); go(); } }); update(); return { update };
+  }
+  const marketPager = createDirectoryPager('market', els.marketRows, els.marketStatus, loadMarket);
+  const offersPager = createDirectoryPager('offers', els.offerRows, els.offersStatus, loadOffers);
+  function directoryTotal(response, length) { const total = Number(response.meta && response.meta.total !== undefined ? response.meta.total : response.data && response.data.total !== undefined ? response.data.total : length); if (!Number.isSafeInteger(total) || total < 0) throw new Error('分页总数无效。'); return total; }
+  function invalidateDirectories() { state.marketSerial++; state.offersSerial++; state.marketPage = state.offersPage = 1; state.marketTotal = state.offersTotal = 0; state.marketKey = state.offersKey = ''; marketPager.update(); offersPager.update(); }
   function display(value, fallback = '未提供') { return value === null || value === undefined || value === '' ? fallback : String(value); }
   function array(data) { return Array.isArray(data) ? data : data && Array.isArray(data.items) ? data.items : []; }
   const typeLabels = { PERMANENT: '永久转会', LOAN: '租借' };
-  const statusLabels = { DRAFT: '草稿', SUBMITTED: '已提交', ACCEPTED: '已接受', COMPLETED: '已成交', REJECTED: '已拒绝', EXPIRED: '已过期', CANCELLED: '已取消', WITHDRAWN: '已撤回' };
-  const availabilityLabels = { AVAILABLE: '可报价', PENDING_REVIEW: '待核对归属', NOT_PROVIDED: '未提供', UNMATCHED: '未匹配', UNKNOWN: '待核对', UNAVAILABLE: '不可用' };
-  function clubName(id) { return state.clubNames.get(id) || '场景球队'; }
+  const statusLabels = { DRAFT: '草稿', SUBMITTED: '谈判中', COUNTERED: '对方还价', ACCEPTED: '俱乐部已接受', READY_TO_SETTLE: '待签约结算', PLAYER_REJECTED: '球员拒绝', COMPLETED: '已成交', REJECTED: '已拒绝', EXPIRED: '已过期', CANCELLED: '已取消', WITHDRAWN: '已撤回' };
+  const availabilityLabels = { AVAILABLE: '可报价', FREE_AGENT:'模拟自由球员', PENDING_REVIEW: '待核对归属', NOT_PROVIDED: '未提供', UNMATCHED: '未匹配', UNKNOWN: '待核对', UNAVAILABLE: '不可用' };
+  const contractLabels = { UNKNOWN:'未知', CONTRACTED:'合同有效', EXPIRING:'合同临近到期', FREE_AGENT:'模拟自由球员', ACTIVE:'已签模拟合同' };
+  function explicitFreeAgent(player) { return Boolean(player && player.contractStatus === 'FREE_AGENT' && !player.owningClub && player.availability === 'FREE_AGENT'); }
+  function canQuotePlayer(player) { return Boolean(player && player.id && (explicitFreeAgent(player) || player.owningClub && player.availability === 'AVAILABLE')); }
+  function clubName(id) { if (state.selectedSave && id === state.selectedSave.actingClub && state.selectedSave.teamName) return state.selectedSave.teamName; return id === 'SIMULATION:FREE_AGENT' ? '模拟自由球员' : state.clubNames.get(id) || '场景球队'; }
   function playerName(id) { return state.playerNames.get(id) || '场景球员'; }
   function media(kind, id, name) {
     if (window.fcMedia && typeof window.fcMedia.image === 'function') return window.fcMedia.image(kind, id, name, 'entity-thumb');
@@ -41,123 +62,994 @@
   }
   function showStatus(element, text, error = false) { element.textContent = text; element.classList.toggle('error', Boolean(error)); element.setAttribute('role', 'status'); element.setAttribute('aria-live', error ? 'assertive' : 'polite'); }
   function query(values) { const params = new URLSearchParams(); Object.entries(values).forEach(([key, value]) => { if (value !== undefined && value !== null && String(value).trim() !== '') params.set(key, String(value).trim()); }); return params.toString(); }
+  function money(value) { const number = Number(value); return value === null || value === undefined || value === '' || !Number.isFinite(number) ? '未提供' : `GBP ${number.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
+  function formNumber(value) { return /^[0-9]+(?:\.[0-9]{1,2})?$/.test(String(value || '').trim()); }
+  const profileRangeFilters = [
+    { key:'age', id:'trade-age', label:'模拟年龄', integer:true, ceiling:120 },
+    { key:'simulatedValue', id:'trade-value', label:'模拟身价（GBP）' },
+    { key:'salary', id:'trade-salary', label:'模拟年薪（GBP）' }
+  ];
+  function mountSimulationProfileFilters(root) {
+    profileRangeFilters.forEach(filter => ['min','max'].forEach(bound => {
+      const input = tradeInput('',filter.integer ? 'number' : 'text');
+      input.id = `${filter.id}-${bound}`; input.min = '0'; input.inputMode = filter.integer ? 'numeric' : 'decimal';
+      if (filter.integer) { input.step = '1'; input.max = String(filter.ceiling); }
+      input.placeholder = '不限';
+      input.addEventListener('change',() => loadMarket(1));
+      root.append(tradeField(`${filter.label}${bound === 'min' ? '下限' : '上限'}`,input));
+    }));
+    const contracts = tradeSelect([['UNKNOWN','未知'],['CONTRACTED','合同有效'],['EXPIRING','合同临近到期'],['FREE_AGENT','模拟自由球员']]);
+    contracts.id = 'trade-contract-status'; contracts.multiple = true; contracts.size = 4;
+    [...contracts.options].forEach(option => { option.selected = false; });
+    contracts.addEventListener('change',() => loadMarket(1));
+    root.append(tradeField('模拟合同状态（可多选）',contracts));
+  }
+  function simulationProfileOptions() {
+    const values = {};
+    profileRangeFilters.forEach(filter => ['min','max'].forEach(bound => {
+      values[`${filter.key}${bound === 'min' ? 'Min' : 'Max'}`] = $(`#${filter.id}-${bound}`).value.trim();
+    }));
+    values.contractStatus = [...$('#trade-contract-status').selectedOptions].map(option => option.value).join(',');
+    return values;
+  }
+  function tradeLimit(name, offer) {
+    const config = offer && offer.terms && offer.terms.engineConfig || state.rules || {};
+    const value = Number(config[name]);
+    return Number.isSafeInteger(value) && value >= 0 ? value : 0;
+  }
+  function selectionStorageKey() { return state.user && state.user.id ? `fc-trade-save-v2:${state.user.id}` : null; }
+  function readTradeSelection() {
+    try {
+      const key = selectionStorageKey(), value = key && JSON.parse(window.localStorage.getItem(key));
+      return value && typeof value.lineupId === 'string' && value.lineupId.length <= 160 ? { lineupId: value.lineupId } : null;
+    } catch (_) { return null; }
+  }
+  function persistTradeSelection() {
+    const key = selectionStorageKey(); if (!key) return;
+    const value = state.selectedSave ? { lineupId: state.selectedSave.id } : null;
+    state.savedSelection = value;
+    try { if (value) window.localStorage.setItem(key, JSON.stringify(value)); else window.localStorage.removeItem(key); } catch (_) { /* Server ownership is checked on every reload. */ }
+  }
+  async function restoreSelectedOffer() { /* A saved lineup is restored; no stale offer is replayed. */ }
+  async function refreshSelectedOffer(offerId) {
+    const serial = state.serial, selectionSerial = state.offerSelectionSerial || 0, scenarioId = state.scenario && state.scenario.id, actingClub = selectedClubId();
+    if (!scenarioId || !actingClub) return;
+    try {
+      const response = await api(`/offers/${encodeURIComponent(offerId)}?${query({ actingClub })}`);
+      if (serial !== state.serial || selectionSerial !== (state.offerSelectionSerial || 0) || !state.scenario || state.scenario.id !== scenarioId || selectedClubId() !== actingClub) return;
+      const offer = response.data;
+      if (offer && offer.id === offerId && offer.scenarioId === scenarioId && [offer.fromClub, offer.toClub].includes(actingClub)) renderTradeWorkbench(offer);
+    } catch (error) {
+      if (serial === state.serial && selectionSerial === (state.offerSelectionSerial || 0) && state.scenario && state.scenario.id === scenarioId && selectedClubId() === actingClub) {
+        renderTradeWorkbench(null); persistTradeSelection();
+        showStatus($('#trade-workbench-status'), `上次报价暂不可读取：${app.failureMessage(error)}`, true);
+      }
+    }
+  }
+  function tradeUI() {
+    const tabs = $('.simulation-tabs'), marketPanel = $('[data-sim-section="market"].market-panel'), offerPanel = $('.offer-compose-panel');
+    $('.panel-heading .subtle', offerPanel).textContent = '以当前代表球队发起买入或出售。';
+    $('[data-sim-tab="market"]').textContent = '球员市场';
+    $('[data-sim-tab="offers"]').textContent = '我的谈判';
+    $('[data-sim-tab="history"]').textContent = '转会记录';
+    const pendingTab = document.createElement('button'); pendingTab.type = 'button'; pendingTab.dataset.simTab = 'pending'; pendingTab.textContent = '待办结算';
+    tabs.insertBefore(pendingTab, $('[data-sim-tab="history"]'));
+    const bar = document.createElement('section'); bar.className = 'panel trade-context-panel';
+    bar.innerHTML = '<div class="panel-heading"><h2>阵容存档</h2><span class="state-tag">SIMULATION</span></div><div class="trade-scenario-row"><label class="filter-field"><span>当前存档</span><select id="trade-save-select"><option value="">请选择阵容存档</option></select></label><button id="trade-save-refresh" class="quiet-button" type="button">↻ 更新</button><button id="trade-save-personal" class="small-action" type="button">我的空间</button></div><select id="trade-lineup" hidden aria-hidden="true" tabindex="-1"></select><div class="trade-budget-readout" id="trade-budget-readout" role="status">选择存档后读取预算。</div><div id="trade-context-status" class="form-status" role="status"></div><div id="trade-roster-summary" class="trade-roster-summary"></div>';
+    tabs.before(bar);
+    // The legacy scenario controls are removed, while their internal clock state remains part of the save.
+    $('.scenario-create-panel')?.remove();
+    const oldManagement = $('.simulation-grid');
+    els.actingClub.closest('label').hidden = true; els.shortlistClub.closest('label').hidden = true;
+    els.offerBox.insertBefore(new Option('全部', 'all', true, true), els.offerBox.firstChild);
+    const pending = document.createElement('section'); pending.className = 'panel trade-pending-panel'; pending.dataset.simSection = 'pending'; pending.hidden = true;
+    pending.innerHTML = '<div class="panel-heading"><div><h2>待办结算</h2></div><button id="trade-pending-refresh" class="quiet-button" type="button">↻ 更新</button></div><div id="trade-pending-status" class="directory-status" role="status"></div><div id="trade-obligations" class="trade-obligations"></div>';
+    tabs.parentNode.insertBefore(pending, $('.transfer-history-panel'));
+    pending.append(els.scenarioSummary);
+    oldManagement?.remove(); $('#save-clock-source')?.remove();
+    const workbench = document.createElement('section'); workbench.className = 'panel trade-workbench'; workbench.dataset.simSection = 'offers'; workbench.hidden = true;
+    workbench.innerHTML = '<div class="panel-heading"><div><h2>交易工作台</h2></div><span id="trade-stage" class="state-tag">选择报价</span></div><div id="trade-workbench-summary" class="trade-workbench-summary"></div><div class="trade-workbench-grid"><div id="trade-workbench-main"></div><aside id="trade-workbench-aside"></aside></div><div id="trade-workbench-status" class="form-status" role="status"></div>';
+    offerPanel.parentNode.insertBefore(workbench, offerPanel.nextSibling);
+    const upfront = document.createElement('label'); upfront.className = 'filter-field'; upfront.innerHTML = '<span>立即支付（GBP）</span><input name="upfrontAmount" inputmode="decimal" pattern="[0-9]+(\\.[0-9]{1,2})?" placeholder="默认全额">';
+    const installments = document.createElement('label'); installments.className = 'filter-field'; installments.innerHTML = '<span>后续分期（每行一期金额）</span><textarea name="installments" rows="2" placeholder="例如：5000000.00"></textarea>';
+    els.offerForm.insertBefore(upfront, els.offerForm.querySelector('button[type="submit"]'));
+    els.offerForm.insertBefore(installments, els.offerForm.querySelector('button[type="submit"]'));
+    const filterRoot = $('.market-filters', marketPanel);
+    const advanced = document.createElement('details'); advanced.className = 'trade-advanced'; advanced.innerHTML = '<summary>高级筛选</summary><div class="trade-advanced-fields trade-base-filters"></div><section class="trade-advanced-group"><h3>FC 26 已审定能力</h3><div class="trade-advanced-fields trade-fc-filters"></div><div class="trade-range-actions"><button id="trade-add-attribute" class="small-action" type="button">添加能力范围</button></div><div id="trade-range-chips" class="trade-range-chips"></div></section><section class="trade-advanced-group"><h3>模拟资料</h3><div class="trade-advanced-fields trade-profile-filters"></div></section><div class="trade-range-actions"><button id="trade-clear-filters" class="quiet-button" type="button">清除全部</button></div>';
+    filterRoot.after(advanced);
+    ['#market-origin', '#market-potential-min', '#market-potential-max', '#market-attribute', '#market-attribute-min', '#market-attribute-max', '#market-init-club', '#market-init-reason'].forEach(selector => {
+      const field = $(selector).closest('.filter-field'); $(selector.startsWith('#market-potential') || selector.startsWith('#market-attribute') ? '.trade-fc-filters' : '.trade-base-filters', advanced).append(field);
+    });
+    mountSimulationProfileFilters($('.trade-profile-filters',advanced));
+    const position = $('#market-position'); position.multiple = true; position.size = 3;
+    position.setAttribute('aria-label', '位置，可选择多项');
+    const marketHead = marketPanel.querySelector('thead tr');
+    ['位置', 'FC 综合', '年龄', '模拟参考价', '合同'].forEach(label => {
+      const heading = document.createElement('th'); heading.textContent = label; marketHead.insertBefore(heading, marketHead.lastElementChild);
+    });
+    const sort = document.createElement('label'); sort.className = 'filter-field'; sort.innerHTML = '<span>排序</span><select id="trade-market-sort"><option value="name:asc">姓名 A–Z</option><option value="name:desc">姓名 Z–A</option><option value="club:asc">球队 A–Z</option><option value="club:desc">球队 Z–A</option></select>';
+    [['age','模拟年龄'],['simulatedValue','模拟身价'],['salary','模拟年薪']].forEach(([key,label]) => {
+      $('select',sort).add(new Option(`${label} 低→高`,`${key}:asc`));
+      $('select',sort).add(new Option(`${label} 高→低`,`${key}:desc`));
+    });
+    filterRoot.insertBefore(sort, els.marketSearch);
+    const size = document.createElement('label'); size.className = 'filter-field'; size.innerHTML = '<span>每页</span><select id="trade-market-size"><option>25</option><option>50</option><option>100</option></select>';
+    filterRoot.insertBefore(size, els.marketSearch);
+    const drawer = document.createElement('dialog'); drawer.id = 'trade-player-dialog'; drawer.className = 'trade-player-dialog'; drawer.innerHTML = '<div class="trade-dialog-head"><h2>球员资料</h2><button type="button" id="trade-player-close" class="quiet-button">关闭</button></div><div id="trade-player-detail"></div>';
+    document.body.append(drawer);
+    $('#trade-player-close').addEventListener('click', () => drawer.close());
+    $('#trade-add-attribute').addEventListener('click', addAttributeRange);
+    $('#trade-clear-filters').addEventListener('click', clearMarketFilters);
+    $('#trade-market-sort').addEventListener('change', () => loadMarket(1));
+    $('#trade-market-size').addEventListener('change', event => { state.marketPageSize = Number(event.target.value); loadMarket(1); });
+    $('#trade-save-select').addEventListener('change', event => loadLineupSaves(event.target.value));
+    $('#trade-save-refresh').addEventListener('click', () => loadLineupSaves(state.selectedSave && state.selectedSave.id));
+    $('#trade-save-personal').addEventListener('click', () => app.navigate('personal', 'workspace'));
+    $('#trade-pending-refresh').addEventListener('click', loadObligations);
+    const extras = document.createElement('div'); extras.className = 'trade-wide';
+    els.offerForm.insertBefore(extras, els.offerForm.querySelector('button[type="submit"]'));
+    els.offerForm.tradeExtrasHost = extras;
+    resetDraftExtras();
+    els.targetClub.addEventListener('change', () => resetDraftExtras());
+    els.offerForm.elements.type.addEventListener('change', () => resetDraftExtras());
+  }
+  const clauseLabels = { SELL_ON: '转售分成', BUYBACK: '回购权', FIRST_REFUSAL: '优先购买权', BONUS: '表现奖金', BUYOUT: '租借买断' };
+  const conditionLabels = { APPEARANCES: '出场', GOALS: '进球', ASSISTS: '助攻', HONOUR: '荣誉' };
+  function resetDraftExtras(offer) {
+    if (!els.offerForm.tradeExtrasHost) return;
+    const player = state.playerCandidates.get(els.offerPlayer.value);
+    const fromClub = offer ? offer.fromClub : explicitFreeAgent(player) ? 'SIMULATION:FREE_AGENT' : player && player.owningClub;
+    mountTradeExtras(els.offerForm.tradeExtrasHost, { type: els.offerForm.elements.type.value, fromClub, toClub: els.targetClub.value, playerId: els.offerPlayer.value, releaseClauseAmount: player && player.releaseClauseAmount, terms: offer && offer.terms || {} });
+  }
+  function tradeField(label, input) { const field = document.createElement('label'); field.className = 'filter-field'; const title = document.createElement('span'); title.textContent = label; field.append(title, input); return field; }
+  function tradeInput(value = '', kind = 'text') { const input = document.createElement('input'); input.type = kind; input.value = value; return input; }
+  function tradeSelect(options, value) { const select = document.createElement('select'); options.forEach(([id, name]) => select.add(new Option(name, id))); if (value !== undefined && value !== null) select.value = value; return select; }
+  function removeExtraRow(row) { const button = document.createElement('button'); button.type = 'button'; button.className = 'quiet-button'; button.textContent = '移除'; button.addEventListener('click', () => row.remove()); row.append(button); }
+  function mountTradeExtras(host, offer) {
+    host.replaceChildren(); host.classList.add('trade-extras'); host.tradeOffer = offer;
+    const details = document.createElement('details'); const summary = document.createElement('summary'); summary.textContent = '交换与附加条款'; details.append(summary); host.append(details);
+    const terms = offer.terms || {}, options = [[offer.toClub, `${clubName(offer.toClub)} 支付`], [offer.fromClub, `${clubName(offer.fromClub)} 支付`]].filter(([id]) => id && id !== 'SIMULATION:FREE_AGENT');
+    const payer = tradeSelect(options, terms.cashPayerClub || offer.toClub); payer.dataset.extra = 'payer';
+    details.append(tradeField('现金补差方向', payer));
+    const releaseAmount=offer.releaseClauseAmount || terms.releaseClauseSnapshot || (state.playerCandidates.get(offer.playerId) || {}).releaseClauseAmount;
+    if (releaseAmount && offer.type !== 'LOAN' && offer.fromClub !== 'SIMULATION:FREE_AGENT') {
+      const release=tradeInput('', 'checkbox'); release.dataset.extra='use-release'; release.checked=terms.useReleaseClause === true;
+      details.append(tradeField(`支付模拟解约金 ${money(releaseAmount)}`,release)); host.releaseAmount=releaseAmount;
+    }
+    if (offer.type === 'LOAN') {
+      const share = tradeInput(terms.borrowerSalarySharePercent || '0'); share.inputMode = 'decimal'; share.dataset.extra = 'salary-share'; details.append(tradeField('租入方工资承担（%）', share));
+    }
+    const assets = document.createElement('div'); assets.className = 'trade-extra-rows'; assets.dataset.extra = 'assets'; details.append(assets);
+    const addAsset = document.createElement('button'); addAsset.type = 'button'; addAsset.className = 'quiet-button'; addAsset.textContent = `添加交换球员（最多 ${tradeLimit('maxExchangePlayers', offer)} 名）`; addAsset.hidden = offer.type === 'LOAN' || offer.fromClub === 'SIMULATION:FREE_AGENT';
+    addAsset.addEventListener('click', () => { if (assets.children.length < tradeLimit('maxExchangePlayers', offer)) addExchangeRow(assets, offer); }); details.append(addAsset);
+    if (state.desk && host === els.offerForm.tradeExtrasHost) addAsset.hidden = true;
+    (terms.exchangeAssets || []).forEach(asset => {
+      addExchangeRow(assets, offer, asset).then(() => {
+        if (state.desk && host === els.offerForm.tradeExtrasHost && host.tradeOffer === offer) state.desk.update();
+      });
+    });
+    const clauses = document.createElement('div'); clauses.className = 'trade-extra-rows'; clauses.dataset.extra = 'clauses'; details.append(clauses);
+    const addClause = document.createElement('button'); addClause.type = 'button'; addClause.className = 'quiet-button'; addClause.textContent = '添加条款（最多 3 项）';
+    addClause.hidden = offer.fromClub === 'SIMULATION:FREE_AGENT';
+    addClause.addEventListener('click', () => { if (clauses.children.length < 3) addClauseRow(clauses, offer.type); }); details.append(addClause);
+    (terms.clauses || []).forEach(clause => addClauseRow(clauses, offer.type, clause));
+  }
+  async function addExchangeRow(root, offer, asset = {}) {
+    const row = document.createElement('div'); row.className = 'trade-extra-row'; root.append(row);
+    const picker = tradeSelect([['', '正在读取可交换球员…']]); picker.dataset.extra = 'player';
+    const salary = tradeInput(asset.annualSalary || ''); salary.dataset.extra = 'salary'; salary.inputMode = 'decimal';
+    const years = tradeInput(asset.contractYears || '3', 'number'); years.min = '1'; years.max = '5'; years.dataset.extra = 'years';
+    const role = tradeSelect([['CORE','核心'],['STARTER','首发'],['ROTATION','轮换'],['BENCH','替补']], asset.squadRole || 'STARTER'); role.dataset.extra = 'role';
+    row.append(tradeField('由转入方提供的球员', picker), tradeField('新年薪（GBP）', salary), tradeField('合同年限', years), tradeField('队内角色', role)); removeExtraRow(row);
+    if (!state.scenario || !offer.toClub) { picker.replaceChildren(new Option('请先选择交易双方', '')); return; }
+    const scenarioId = state.scenario.id; const path = currentScenarioPath();
+    try {
+      const players = []; let page = 1, total;
+      do {
+        const response = await api(`${path}/market?${query({ clubId: offer.toClub, page, pageSize: 100 })}`);
+        const batch = array(response.data); players.push(...batch); total = directoryTotal(response, batch.length); page++;
+        if (!batch.length) break;
+      } while (players.length < total);
+      if (!row.isConnected || !state.scenario || state.scenario.id !== scenarioId) return;
+      picker.replaceChildren(new Option('请选择交换球员', ''));
+      players.filter(player => player.id !== offer.playerId && player.owningClub === offer.toClub && player.playingClub === offer.toClub && player.availability === 'AVAILABLE')
+        .forEach(player => picker.add(new Option(player.name, player.id)));
+      if (asset.playerId && [...picker.options].some(option => option.value === asset.playerId)) picker.value = asset.playerId;
+    } catch (error) { picker.replaceChildren(new Option(`读取失败：${app.failureMessage(error)}`, '')); }
+  }
+  function addClauseRow(root, tradeType, clause = {}) {
+    const row = document.createElement('div'); row.className = 'trade-extra-row'; root.append(row);
+    const kinds = Object.entries(clauseLabels).filter(([id]) => tradeType === 'LOAN' || id !== 'BUYOUT');
+    const type = tradeSelect(kinds, clause.type || kinds[0][0]); type.dataset.extra = 'clause-type';
+    const fields = document.createElement('div'); fields.className = 'trade-clause-fields';
+    row.append(tradeField('附加条款', type), fields); removeExtraRow(row);
+    function render() {
+      fields.replaceChildren();
+      function input(label, key, value, kind) { const node = tradeInput(value, kind); node.dataset.extra = key; fields.append(tradeField(label,node)); return node; }
+      if (['BUYBACK','BONUS','BUYOUT'].includes(type.value)) input('金额（GBP）','amount',clause.amount || '');
+      if (type.value === 'SELL_ON') input('转售金额分成（0–40%）','percentage',clause.percentage || '');
+      if (type.value === 'BONUS') {
+        const condition = tradeSelect(Object.entries(conditionLabels),clause.conditionType || 'APPEARANCES'); condition.dataset.extra = 'condition'; fields.append(tradeField('模拟触发指标',condition));
+        const count = input('达到次数','threshold',clause.threshold || '1','number'); count.min='1'; count.max='10000';
+      }
+      if (type.value === 'BUYOUT') { const kind = tradeSelect([['OPTIONAL','可选买断'],['MANDATORY','强制买断']],clause.buyoutType || 'OPTIONAL'); kind.dataset.extra='buyout-type'; fields.append(tradeField('买断方式',kind)); }
+    }
+    type.addEventListener('change', render); render();
+  }
+  function readTradeExtras(host, status) {
+    const get = (root,key) => root.querySelector(`[data-extra="${key}"]`);
+    const text = (root,key) => get(root,key).value.trim(); const offer = host.tradeOffer;
+    try {
+      const exchangeAssets = [...get(host,'assets').children].map(row => ({ playerId:text(row,'player'), annualSalary:text(row,'salary'), contractYears:Number(text(row,'years')), squadRole:text(row,'role') }));
+      if (exchangeAssets.length > tradeLimit('maxExchangePlayers', offer) || (offer.type === 'LOAN' && exchangeAssets.length) || exchangeAssets.some(asset => !asset.playerId || asset.playerId === offer.playerId || !formNumber(asset.annualSalary) || !Number.isInteger(asset.contractYears) || asset.contractYears < 1 || asset.contractYears > 5 || !['CORE','STARTER','ROTATION','BENCH'].includes(asset.squadRole)) || new Set(exchangeAssets.map(asset => asset.playerId)).size !== exchangeAssets.length) throw new Error('请检查交换球员、年薪和 1–5 年合同，不能重复选择球员。');
+      const clauses = [...get(host,'clauses').children].map(row => {
+        const type = text(row,'clause-type'), result = { type };
+        if (!Object.hasOwn(clauseLabels,type) || (type === 'BUYOUT' && offer.type !== 'LOAN')) throw new Error('不支持此交易类型的附加条款。');
+        if (['BUYBACK','BONUS','BUYOUT'].includes(type)) { result.amount=text(row,'amount'); if (!formNumber(result.amount) || Number(result.amount)<=0) throw new Error('条款金额须为正数 GBP。'); }
+        if (type === 'SELL_ON') { result.percentage=text(row,'percentage'); if (!formNumber(result.percentage) || Number(result.percentage)<=0 || Number(result.percentage)>40) throw new Error('转售分成须大于 0 且不超过 40%。'); }
+        if (type === 'BONUS') { result.conditionType=text(row,'condition'); result.threshold=text(row,'threshold'); if (!Object.hasOwn(conditionLabels,result.conditionType) || !/^\d+$/.test(result.threshold) || Number(result.threshold)<1 || Number(result.threshold)>10000) throw new Error('奖金指标须有效，触发次数须为 1–10000 的整数。'); }
+        if (type === 'BUYOUT') { result.buyoutType=text(row,'buyout-type'); if (!['OPTIONAL','MANDATORY'].includes(result.buyoutType)) throw new Error('请选择有效买断方式。'); }
+        return result;
+      });
+      const keys = clauses.map(clause => clause.type === 'BONUS' ? `${clause.type}:${clause.conditionType}` : clause.type);
+      if (clauses.length>3 || new Set(keys).size!==keys.length) throw new Error('最多三项条款，同类条款不能重复。');
+      const cashPayerClub=text(host,'payer');
+      if (![offer.toClub,offer.fromClub].includes(cashPayerClub)) throw new Error('现金付款方必须是交易双方之一。');
+      if (cashPayerClub !== offer.toClub && !exchangeAssets.length) throw new Error('反向现金补差需要选择交换球员。');
+      const result={exchangeAssets,clauses,cashPayerClub,useReleaseClause:Boolean(get(host,'use-release') && get(host,'use-release').checked)};
+      if (offer.type==='LOAN') { result.borrowerSalarySharePercent=text(host,'salary-share'); if (!formNumber(result.borrowerSalarySharePercent) || Number(result.borrowerSalarySharePercent)>100) throw new Error('工资承担比例须为 0–100%。'); }
+      return result;
+    } catch(error) { showStatus(status,error.message,true); return null; }
+  }
   function iso(input) { return input ? new Date(input).toISOString() : ''; }
   function randomKey() { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : `fc-${Date.now()}-${Math.random().toString(16).slice(2)}`; }
+  function commandKey(action, id, version, payload) {
+    const key = `${action}|${id}|${version}|${JSON.stringify(payload)}`;
+    if (!state.commandKeys.has(key)) state.commandKeys.set(key, randomKey());
+    return { signature: key, idempotencyKey: state.commandKeys.get(key) };
+  }
   function api(path, options) { return app.request(path, options); }
-  function labelWorkspace(workspace) { return workspace.name || '我的工作空间'; }
-  function workspaceId(workspace) { return display(workspace.workspaceId, display(workspace.id, '')); }
+  function cancelTradeEntry() { state.tradeEntrySerial = (state.tradeEntrySerial || 0) + 1; }
+  function beginTradeEntry() {
+    cancelTradeEntry(); state.serial++; state.tradeSerial++;
+    return { serial:state.tradeEntrySerial, userId:state.user && state.user.id };
+  }
+  function tradeEntryCurrent(entry) { return Boolean(entry && state.user && state.user.id === entry.userId && state.tradeEntrySerial === entry.serial); }
+  function tradeOperationContext(offer, requireSelected = false) {
+    if (state.saveLoading || state.scenarioLoading || !state.selectedSave || state.selectedSave.saveManaged !== true || !state.context || state.context.lineupId !== state.selectedSave.id || !state.scenario || !selectedClubId() || offer && offer.scenarioId && offer.scenarioId !== state.scenario.id) return null;
+    const serial = state.serial, scenarioId = state.scenario.id, actingClub = selectedClubId(), lineupId = state.selectedSave.id;
+    const selectedOfferId = state.selectedOffer && state.selectedOffer.id || null, selectionSerial = state.offerSelectionSerial || 0;
+    if (requireSelected && (!offer || selectedOfferId !== offer.id)) return null;
+    const isContextCurrent = () => serial === state.serial && !state.saveLoading && state.selectedSave && state.selectedSave.id === lineupId && state.context && state.context.lineupId === lineupId && state.scenario && state.scenario.id === scenarioId && selectedClubId() === actingClub;
+    const isCurrent = () => isContextCurrent() && selectionSerial === (state.offerSelectionSerial || 0) && selectedOfferId === (state.selectedOffer && state.selectedOffer.id || null);
+    return { scenarioId, actingClub, lineupId, selectedOfferId, isCurrent, isContextCurrent };
+  }
   function showLoginState() {
     const signed = Boolean(state.user);
-    els.loginPanel.hidden = signed;
-    els.signedIn.hidden = !signed;
+    els.loginPanel.hidden = signed; els.signedIn.hidden = !signed;
     $('#personal-auth-message').hidden = signed;
-    if (signed) {
-      $('#personal-auth-message').firstChild.textContent = `已登录为 ${display(state.user.username, '用户')}。 `;
-      $('#workspace-label').textContent = `${state.workspaces.length} 个可用工作空间`;
-      els.workspace.replaceChildren();
-      state.workspaces.forEach(item => els.workspace.add(new Option(labelWorkspace(item), workspaceId(item))));
-      if (!state.workspaces.length) showStatus(els.scenarioStatus, '此账户没有可用工作空间。', true);
-      loadScenarios();
-    } else {
-      $('#personal-auth-message').firstChild.textContent = '请登录后查看收藏与阵容。 ';
-      state.scenarios = []; state.scenario = null; state.clubs = []; state.candidates = []; state.offers = [];
-      els.scenarioSelect.replaceChildren(new Option('登录后读取场景', ''));
-      els.marketRows.replaceChildren(); els.offerRows.replaceChildren(); els.transfers.replaceChildren(); els.clubs.replaceChildren();
-      els.marketSearch.disabled = true; els.loadOffers.disabled = true; els.loadTransfers.disabled = true; els.advanceClock.disabled = true;
-      els.offerForm.querySelector('button[type="submit"]').disabled = true;
-      els.marketStatus.textContent = '登录后读取场景候选。'; els.offersStatus.textContent = '登录后读取场景报价。';
+    if (signed) loadLineupSaves();
+    else {
+      state.saves = []; state.selectedSave = null; state.savedSelection = null;
+      resetSaveContext(); renderSavePicker();
     }
   }
   function renderScenarioSummary() {
-    if (!state.scenario) { els.scenarioSummary.textContent = '请先选择或创建模拟场景。'; els.advanceClock.disabled = true; return; }
-    els.scenarioSummary.replaceChildren();
-    const lines = [['场景', state.scenario.name], ['模拟时钟', state.scenario.simulationClock], ['起始阵容来源', state.scenario.initializationSource || '已发布资料']];
-    lines.forEach(([label, value]) => { const line = document.createElement('div'); const strong = document.createElement('strong'); strong.textContent = `${label}：`; line.append(strong, document.createTextNode(display(value))); els.scenarioSummary.append(line); });
-    const note = document.createElement('div'); note.className = 'muted'; note.textContent = display(state.scenario.initializationNote, '初始归属由版本化赛季资料设置。'); els.scenarioSummary.append(note);
-    els.advanceClock.disabled = !state.scenario;
+    els.scenarioSummary.textContent = state.scenario ? `电脑系统时间：${display(state.scenario.currentTime || state.scenario.simulationClock)} · ${state.scenario.timeZone || ''}` : '时间由服务器自动读取电脑系统时间。';
+    els.advanceClock.disabled = true;
   }
-  function selectedClubId() { return els.actingClub.value || ''; }
+  function selectedClubId() { return state.selectedSave && state.selectedSave.saveManaged === true ? state.selectedSave.actingClub || '' : ''; }
   function renderClubs() {
-    els.clubs.replaceChildren(); els.clubCount.textContent = String(state.clubs.length);
-    [els.targetClub, els.actingClub, els.managerClub, els.shortlistClub].forEach(select => select.replaceChildren());
+    [els.targetClub, els.actingClub, els.shortlistClub].forEach(select => select.replaceChildren());
     state.clubs.forEach(club => {
-      const canManage = club.canManage === true;
-      const chip = document.createElement('div'); chip.className = 'club-chip';
-      const name = document.createElement('span'); name.style.cssText = 'display:inline-flex;align-items:center;min-width:0'; name.textContent = `${display(club.name)} · ${state.leagueNames.get(club.leagueId) || '联赛资料'}`;
-      name.prepend(media('team', originalTeamId(club), display(club.name)));
-      const status = document.createElement('small'); status.textContent = canManage ? '可代表' : '只读'; chip.append(name, status); els.clubs.append(chip);
-      chip.title = `${display(club.name)} · ${canManage ? '可代表此球队' : '仅查看，无管理权'}`;
-      els.managerClub.add(new Option(club.name, club.id));
-      if (canManage) {
-        els.targetClub.add(new Option(club.name, club.id));
-        els.actingClub.add(new Option(club.name, club.id));
-        els.shortlistClub.add(new Option(club.name, club.id));
+      els.targetClub.add(new Option(club.name, club.id));
+      if (club.id === selectedClubId() && club.canManage === true) {
+        const name = state.selectedSave.teamName || club.name;
+        els.actingClub.add(new Option(name, club.id)); els.shortlistClub.add(new Option(name, club.id));
       }
     });
-    if (!state.clubs.length) els.clubs.textContent = '场景未返回球队。';
-    els.marketSearch.disabled = !state.scenario;
-    els.loadOffers.disabled = !state.scenario || els.actingClub.options.length === 0;
-    els.loadTransfers.disabled = !state.scenario;
-    $('#load-shortlist').disabled = !state.scenario || !els.shortlistClub.options.length;
-    refreshOfferButton();
+    const ready = Boolean(state.scenario && selectedClubId() && !state.saveLoading);
+    els.marketSearch.disabled = !ready; els.loadOffers.disabled = !ready; els.loadTransfers.disabled = !ready;
+    $('#load-shortlist').disabled = !ready; refreshOfferButton();
   }
   function refreshOfferButton() {
     const button = els.offerForm.querySelector('button[type="submit"]');
-    button.disabled = !state.scenario || !state.candidates.length || !state.clubs.some(club => club.canManage === true);
+    const selected = state.playerCandidates.get(els.offerPlayer.value);
+    button.disabled = state.saveLoading || state.scenarioLoading || !state.context || state.context.lineupId !== (state.selectedSave && state.selectedSave.id) || !state.scenario || !state.clubs.some(club => club.id === selectedClubId() && club.canManage === true)
+      || !(state.editingOffer || canQuotePlayer(selected)) || Boolean(state.savingOffer);
   }
-  async function loadScenarios(preferredId) {
-    if (!state.user) return;
-    showStatus(els.scenarioStatus, '读取有权访问的场景…');
+  function syncTradeDesk() {
+    if (!state.desk) return;
+    const key = `${state.user && state.user.id || ''}|${!state.scenarioLoading && state.scenario && state.scenario.id || ''}|${selectedClubId()}|${state.selectedSave && state.selectedSave.id || ''}`;
+    if (key !== state.deskContextKey) {
+      state.deskContextKey = key; state.draftGeneration = (state.draftGeneration || 0) + 1;
+      state.offerSaveSerial = (state.offerSaveSerial || 0) + 1; state.savingOffer = false; state.editingOffer = null; els.offerForm.inert = false;
+    }
+    state.desk.update();
+  }
+  function setupTradeDesk() {
+    if (!window.fcTradeDesk) throw new Error('交易台组件未加载，请刷新页面。');
+    state.desk = window.fcTradeDesk.create({
+      host: els.signedIn, tabs: $('.simulation-tabs'), marketPanel: $('.market-panel'), shortlistPanel: $('.shortlist-panel'),
+      composePanel: $('.offer-compose-panel'), form: els.offerForm,
+      getContext: () => ({ scenarioId: !state.scenarioLoading && !state.saveLoading && state.scenario && state.scenario.id, lineupId: state.selectedSave && state.selectedSave.id, userId: state.user && state.user.id,
+        actingClub: selectedClubId(), clubs: state.clubs.map(club => club.id === selectedClubId() && state.selectedSave.teamName ? { ...club, name: state.selectedSave.teamName } : club), finance: state.finance, rules: state.rules,
+        contextSelected: Boolean(!state.saveLoading && state.selectedSave && state.context && state.context.lineupId === state.selectedSave.id), simulationClock: state.scenario && state.scenario.simulationClock }),
+      getPlayer: id => state.playerCandidates.get(id), playerName, clubName, positionLabel: app.positionLabel,
+      media: (kind, item, name) => {
+        const team = kind === 'club' || kind === 'team';
+        const record = typeof item === 'string' ? team ? state.clubs.find(club => club.id === item) : state.playerCandidates.get(item) : item;
+        return media(team ? 'team' : 'player', record ? team ? originalTeamId(record) : originalPlayerId(record) : null, name);
+      },
+      canQuote: canQuotePlayer, isFree: explicitFreeAgent,
+      getDirectory: () => ({ players: state.candidates, page: state.marketPage, pageSize: state.marketPageSize, total: state.marketTotal }),
+      loadPage: page => loadMarket(page),
+      prepare: player => {
+        state.draftGeneration = (state.draftGeneration || 0) + 1;
+        state.savingOffer = false; state.offerSaveSerial = (state.offerSaveSerial || 0) + 1; els.offerForm.inert = false;
+        els.offerForm.reset(); els.offerForm.elements.type.value = 'PERMANENT';
+        els.offerForm.elements.loanEndAt.required = false;
+        els.offerForm.elements.loanEndAt.closest('label').hidden = true;
+        const clock = state.scenario && new Date(state.scenario.simulationClock).getTime();
+        if (Number.isFinite(clock)) els.offerForm.elements.expiresAt.value = inputLocalTime(clock + 30 * 86400000);
+        selectOfferPlayer(player, { fromDesk: true });
+        return els.offerPlayer.value === player.id;
+      },
+      configureTarget: clubId => { els.targetClub.value = clubId; resetDraftExtras(); refreshOfferButton(); },
+      setCashPayer: clubId => { const picker = els.offerForm.tradeExtrasHost.querySelector('[data-extra="payer"]'); if (picker) picker.value = clubId; },
+      syncExchange: async players => {
+        const host = els.offerForm.tradeExtrasHost, root = host && host.querySelector('[data-extra="assets"]');
+        if (!root) throw new Error('请先选择主交易球员。');
+        const serial = state.exchangeSyncSerial = (state.exchangeSyncSerial || 0) + 1;
+        const draft = state.draftGeneration, scenarioId = state.scenario && state.scenario.id, acting = selectedClubId();
+        const retained = new Map([...root.children].map(row => {
+          const field = key => row.querySelector(`[data-extra="${key}"]`).value;
+          return [field('player'), { annualSalary: field('salary'), contractYears: field('years'), squadRole: field('role') }];
+        }));
+        const current = () => serial === state.exchangeSyncSerial && draft === state.draftGeneration && state.scenario && state.scenario.id === scenarioId && selectedClubId() === acting && host === els.offerForm.tradeExtrasHost;
+        root.replaceChildren();
+        const offer = host.tradeOffer;
+        for (const player of players) {
+          if (!current()) return;
+          await addExchangeRow(root, offer, { playerId: player.id, annualSalary: player.annualSalary ?? '', contractYears: 3, squadRole: 'STARTER', ...(retained.get(player.id) || {}) });
+          if (!current()) return;
+        }
+        [...root.children].forEach(row => {
+          const picker = row.querySelector('[data-extra="player"]'); if (picker) picker.closest('label').hidden = true;
+          const remove = row.querySelector('button'); if (remove) remove.hidden = true;
+        });
+      },
+      search: async clubId => {
+        const scope = clubId || '';
+        if (state.deskSearchScope !== scope) {
+          els.marketKeyword.value = '';
+          state.deskSearchScope = scope;
+        }
+        els.marketRows.replaceChildren();
+        const contracts = $('#trade-contract-status');
+        if (state.deskFreeFilter) {
+          [...contracts.options].forEach(option => { option.selected = state.deskFreeFilter.includes(option.value); });
+          state.deskFreeFilter = null;
+        }
+        if (clubId === 'SIMULATION:FREE_AGENT') {
+          state.deskFreeFilter = [...contracts.selectedOptions].map(option => option.value);
+          [...contracts.options].forEach(option => { option.selected = option.value === 'FREE_AGENT'; });
+          els.marketClub.value = '';
+        } else els.marketClub.value = clubId || '';
+        await loadMarket(1);
+      },
+      showTab: showSimTab, confirm: message => app.confirm(message),
+      status: (message, error) => showStatus(els.offerStatus, message, error), showDetail: showPlayerDetail
+    });
+    resetDraftExtras(); syncTradeDesk();
+  }
+  function currentScenarioPath() { return `/scenarios/${encodeURIComponent(state.scenario.id)}`; }
+  function renderWorkbenchFinance() {
+    const line = $('#trade-workbench-aside .trade-current-budget'); if (!line) return;
+    line.textContent = state.finance && state.finance.initialized ? `当前可用预算 ${money(state.finance.availableBudget)}` : '请在我的空间创建并设定存档预算。';
+  }
+  function renderTradeFinance() {
+    syncTradeDesk();
+    const root = $('#trade-budget-readout'), finance = state.finance;
+    if (!root) return;
+    renderWorkbenchFinance();
+    root.replaceChildren();
+    if (!finance) { root.textContent = '预算尚未读取。'; return; }
+    if (!finance.initialized) { root.textContent = '该存档预算未就绪，请在我的空间完成创建。'; return; }
+    const fields = [['账户余额', finance.cashBalance], ['已预留义务', finance.reservedObligations], ['可用预算', finance.availableBudget], ['年度工资承诺', finance.annualSalaryCommitment]];
+    fields.forEach(([label, value]) => {
+      const item = document.createElement('div'); item.className = 'trade-budget-item';
+      const name = document.createElement('span'); name.textContent = label;
+      const number = document.createElement('strong'); number.textContent = money(value);
+      item.append(name, number); root.append(item);
+    });
+
+  }
+  function renderTradeRoster() {
+    syncTradeDesk();
+    const root = $('#trade-roster-summary'); if (!root) return;
+    root.replaceChildren();
+    if (!state.roster) { root.textContent = '阵容名单尚未读取。'; return; }
+    const data = state.roster, players = array(data);
+    const title = document.createElement('strong'); title.textContent = `可用球员 ${state.rosterTotal !== undefined ? state.rosterTotal : players.length} 名`;
+    const names = document.createElement('span'); names.textContent = players.slice(0, 5).map(player => player.name || playerName(player.playerId || player.id)).join('、');
+    root.append(title, names);
+  }
+  async function loadTradeContext() {
+    const serial = ++state.tradeSerial, save = state.selectedSave;
+    if (!save || save.saveManaged !== true || !state.scenario || !selectedClubId()) { state.finance = state.context = state.roster = null; renderTradeFinance(); renderTradeRoster(); return false; }
+    const scenarioId = state.scenario.id, actingClub = selectedClubId(), path = currentScenarioPath(), suffix = `?${query({ actingClub })}`;
+    const current = () => serial === state.tradeSerial && state.selectedSave && state.selectedSave.id === save.id && state.scenario && state.scenario.id === scenarioId && selectedClubId() === actingClub;
+    const results = await Promise.allSettled([api(`${path}/context${suffix}`), api(`${path}/finance${suffix}`), api(`${path}/roster${suffix}`)]);
+    if (!current()) return false;
+    const [context, finance, roster] = results;
+    const errors = results.filter(result => result.status === 'rejected').map(result => app.failureMessage(result.reason));
+    if (errors.length) { showStatus($('#trade-context-status'), errors.join('；'), true); return false; }
+    state.context = context.value.data || null;
+    if (!state.context || state.context.lineupId !== save.id) {
+      const response = await api(`${path}/context`, { method: 'POST', body: JSON.stringify({ actingClub, lineupId: save.id, ...(state.context && state.context.version !== undefined ? { expectedVersion: state.context.version } : {}) }) });
+      if (!current()) return false;
+      state.context = response.data || null;
+    }
+    if (!state.context || state.context.lineupId !== save.id) throw new Error('服务端未确认当前存档，请更新后重试。');
+    $('#trade-lineup').replaceChildren(new Option(save.name, save.id)); $('#trade-lineup').value = save.id;
+    state.finance = finance.value.data || null; state.roster = roster.value.data || null;
+    state.rosterTotal = roster.value.meta && roster.value.meta.total;
+    renderTradeFinance(); renderTradeRoster(); refreshOfferButton(); return true;
+  }
+  async function openTradeLineup(detail) {
+    if (!state.user || !state.user.id) { showStatus($('#trade-context-status'), '请先登录。', true); return false; }
+    if (!detail || typeof detail.lineupId !== 'string' || !detail.lineupId.trim() || detail.lineupId.length > 160) {
+      showStatus($('#trade-context-status'), '阵容存档入口无效。', true); return false;
+    }
+    // The ID is only a hint; the owned save and all context fields are re-read from the server.
+    const result = await loadLineupSaves(detail.lineupId);
+    if (result) showSimTab('market');
+    return result;
+  }
+  function showPlayerDetail(player) {
+    const root = $('#trade-player-detail'); root.replaceChildren(); root.dataset.playerId = player.id;
+    const heading = document.createElement('div'); heading.className = 'trade-player-heading';
+    const name = document.createElement('h3'); name.textContent = display(player.name); heading.append(media('player', originalPlayerId(player), display(player.name)), name); root.append(heading);
+    const facts = [
+      ['当前球队', player.clubName || (player.playingClub ? clubName(player.playingClub) : null)], ['位置', player.position],
+      ['FC 综合能力', player.gameAttributes && player.gameAttributes.overallrating], ['FC 潜力', player.gameAttributes && player.gameAttributes.potential],
+      ['年龄', player.age], ['模拟参考价', player.simulatedValuation === undefined || player.simulatedValuation === null ? '读取中…' : `${money(player.simulatedValuation)} · ${player.valuationSource === 'SIMULATED_FROM_GAME_RATING' ? '按 FC 能力' : '模拟默认值'}`],
+      ['合同状态', contractLabels[player.contractStatus] || player.contractStatus], ['工资', player.annualSalary === undefined || player.annualSalary === null ? null : `${money(player.annualSalary)}${player.contractSource ? ` · ${player.contractSource}` : ''}`],
+      ['数据来源', player.originType === 'GAME' ? 'FC 26 快照' : player.originType === 'REAL' ? '英超发布目录' : player.originType]
+    ];
+    const grid = document.createElement('dl'); grid.className = 'trade-player-facts';
+    facts.forEach(([label, value]) => { const term = document.createElement('dt'); term.textContent = label; const detail = document.createElement('dd'); detail.textContent = display(value, '未知'); grid.append(term, detail); });
+    root.append(grid);
+    const valuationCell = grid.querySelectorAll('dd')[5];
+    const action = document.createElement('button'); action.type = 'button'; action.className = 'primary-button'; action.textContent = '起草报价';
+    action.disabled = !canQuotePlayer(player);
+    action.addEventListener('click', () => { $('#trade-player-dialog').close(); selectOfferPlayer(player); });
+    root.append(action); $('#trade-player-dialog').showModal();
+    loadPlayerProfile(root,player,action);
+    if (state.scenario) api(`${currentScenarioPath()}/valuation?${query({ playerId: player.id })}`)
+      .then(response => { if (root.dataset.playerId !== player.id) return; const value = response.data || {}; valuationCell.textContent = `${money(value.amount)} · ${value.source === 'SIMULATED_FROM_GAME_RATING' ? '按已确认 FC 能力生成' : '模拟默认值'}`; })
+      .catch(error => { if (root.dataset.playerId === player.id) valuationCell.textContent = app.failureMessage(error); });
+  }
+  async function loadPlayerProfile(root,player,quoteButton) {
+    if (!state.scenario) return;
+    const scenarioId=state.scenario.id,path=`${currentScenarioPath()}/profiles/${encodeURIComponent(player.id)}`;
+    const section=document.createElement('details'); section.className='trade-profile-editor'; const summary=document.createElement('summary'); summary.textContent='模拟资料设定'; section.append(summary); root.append(section);
+    const note=document.createElement('p'); note.textContent='SIMULATED · 仅用于当前模拟场景，未知合同不会自动视作自由球员。'; section.append(note);
+    const status=document.createElement('p'); status.setAttribute('role','status'); section.append(status);
     try {
-      const response = await api('/scenarios');
-      state.scenarios = array(response.data);
-      els.scenarioSelect.replaceChildren();
-      state.scenarios.forEach(scenario => els.scenarioSelect.add(new Option(`${scenario.name} · ${scenario.simulationClock}`, scenario.id)));
-      const desired = preferredId || (state.scenario && state.scenario.id);
-      if (state.scenarios.length) {
-        els.scenarioSelect.value = state.scenarios.some(item => item.id === desired) ? desired : state.scenarios[0].id;
-        await selectScenario(els.scenarioSelect.value);
-        showStatus(els.scenarioStatus, `${state.scenarios.length} 个场景可用。`);
-      } else {
-        state.scenario = null; state.clubs = []; state.candidates = []; renderScenarioSummary(); renderClubs();
-        els.scenarioSelect.add(new Option('没有可用场景', ''));
-        showStatus(els.scenarioStatus, '尚无模拟场景；填写创建表单后开始。', false);
-        showStatus(els.marketStatus, '创建或选择模拟场景后查看市场球员。');
-        showStatus(els.offersStatus, '创建或选择模拟场景后查看报价。');
-      }
-    } catch (error) {
-      showStatus(els.scenarioStatus, app.failureMessage(error), true);
+      const response=await api(path); if (!state.scenario || state.scenario.id!==scenarioId || root.dataset.playerId!==player.id) return;
+      const profile=response.data && (response.data.profile || response.data) || {};
+      const info=document.createElement('p'); info.textContent=`合同：${contractLabels[profile.contractStatus] || '未知'} · 模拟身价：${money(profile.simulatedValue)} · 解约金：${money(profile.releaseClauseAmount)}`; section.insertBefore(info,status);
+      const owner=state.scenario.ownerId === (state.user && (state.user.id || state.user.userId));
+      if (!owner) return;
+      const form=document.createElement('form'); form.className='trade-profile-form';
+      const fields={ contractStatus:tradeSelect(Object.entries(contractLabels).filter(([id])=>id!=='ACTIVE'),profile.contractStatus || 'UNKNOWN'), age:tradeInput(profile.age ?? '', 'number'), annualSalary:tradeInput(profile.annualSalary ?? ''), simulatedValue:tradeInput(profile.simulatedValue ?? ''), releaseClauseAmount:tradeInput(profile.releaseClauseAmount ?? ''), reason:tradeInput(profile.reason || '') };
+      fields.age.min='16'; fields.age.max='55'; fields.reason.maxLength=500; fields.reason.required=true;
+      const labels={contractStatus:'模拟合同状态',age:'模拟年龄（可留空）',annualSalary:'模拟年薪（GBP，可留空）',simulatedValue:'模拟身价（GBP，可留空）',releaseClauseAmount:'模拟解约金（GBP，可留空）',reason:'设定依据'};
+      Object.entries(fields).forEach(([key,node])=>{node.name=key;form.append(tradeField(labels[key],node));});
+      const button=document.createElement('button'); button.type='submit'; button.className='small-action'; button.textContent='保存模拟资料'; form.append(button);section.insertBefore(form,status);
+      form.addEventListener('submit',async event=>{
+        event.preventDefault(); const body={contractStatus:fields.contractStatus.value,confirmSimulationOnly:true,reason:fields.reason.value.trim()};
+        if(!body.reason) {showStatus(status,'请填写模拟设定依据。',true);return;}
+        const age=fields.age.value.trim();if(age && (!/^\d+$/.test(age) || Number(age)<16 || Number(age)>55)) {showStatus(status,'模拟年龄须为 16–55 的整数。',true);return;} body.age=age?Number(age):null;
+        for(const name of ['annualSalary','simulatedValue','releaseClauseAmount']) {const text=fields[name].value.trim();if(text && !formNumber(text)) {showStatus(status,'金额须为非负 GBP 数值，最多两位小数。',true);return;}body[name]=text || null;}
+        if(profile.version!==undefined && profile.version!==null) body.expectedVersion=profile.version;
+        if(body.contractStatus==='FREE_AGENT' && player.owningClub) {
+          if(!(await app.confirm(`确认将 ${player.name} 设为模拟自由球员？这会解除其在当前模拟场景的球队归属，并移除当前选定阵容中的球员槽位。真实资料不受影响。`))) return;
+          body.releaseToFreeAgency=true;
+        }
+        if (!state.scenario || state.scenario.id!==scenarioId || root.dataset.playerId!==player.id) return;
+        const key=commandKey('profile',player.id,profile.version,body);button.disabled=true;
+        try {
+          const saved=await api(path,{method:'PUT',body:JSON.stringify({...body,idempotencyKey:key.idempotencyKey})});state.commandKeys.delete(key.signature);
+          if (!state.scenario || state.scenario.id!==scenarioId || root.dataset.playerId!==player.id) return;
+          Object.assign(profile,saved.data && (saved.data.profile || saved.data) || body);
+          Object.assign(player,{contractStatus:profile.contractStatus,annualSalary:profile.annualSalary,releaseClauseAmount:profile.releaseClauseAmount,simulatedValuation:profile.simulatedValue,contractSource:'SIMULATED',...(profile.contractStatus==='FREE_AGENT'?{owningClub:null,playingClub:null,availability:'FREE_AGENT'}:{})});
+          quoteButton.disabled=!canQuotePlayer(player);info.textContent=`合同：${contractLabels[profile.contractStatus] || '未知'} · 模拟身价：${money(profile.simulatedValue)} · 解约金：${money(profile.releaseClauseAmount)}`;
+          showStatus(status,'模拟资料已保存。');await Promise.all([loadMarket(1),loadTradeContext()]);button.disabled=false;
+        } catch(error) {showStatus(status,app.failureMessage(error),true);button.disabled=false;}
+      });
+    } catch(error) { if(root.dataset.playerId===player.id) showStatus(status,app.failureMessage(error),true); }
+  }
+  function renderHistoryFinance() {
+    const section = $('.transfer-history-panel');
+    let root = $('#trade-history-finance');
+    if (!root) { root = document.createElement('div'); root.id = 'trade-history-finance'; root.className = 'trade-history-finance'; section.insertBefore(root, $('.transfer-filters', section)); }
+    root.replaceChildren();
+    const finance = state.finance;
+    if (!finance || !finance.initialized) { root.textContent = '初始预算尚未设定。'; return; }
+    [['当前可用预算', finance.availableBudget], ['未来付款义务', finance.reservedObligations], ['交易已入账收入', finance.settledIncome], ['交易已入账支出', finance.settledExpenses], ['交易现金净流量', finance.netCashFlow]].forEach(([label, value]) => {
+      const card = document.createElement('div'); const title = document.createElement('span'); title.textContent = label; const amount = document.createElement('strong'); amount.textContent = money(value); card.append(title, amount); root.append(card);
+    });
+    if (Array.isArray(finance.entries) && finance.entries.length) {
+      const ledger = document.createElement('details'); const summary = document.createElement('summary'); summary.textContent = `财务流水 ${finance.entries.length} 条`;
+      ledger.append(summary); finance.entries.forEach(entry => {
+        const line = document.createElement('div'); line.className = 'trade-ledger-row';
+        line.textContent = `${timestamp(entry.recordedAt)} · ${display(entry.type)} · ${money(entry.amount)} · ${display(entry.reason, '')}`;
+        ledger.append(line);
+      }); root.append(ledger);
     }
   }
-  async function selectScenario(id) {
-    if (!id) return;
-    const serial = ++state.serial;
-    showStatus(els.scenarioStatus, '正在加载场景与球队…');
+  async function loadObligations() {
+    const root = $('#trade-obligations'); if (!root) return;
+    if (!state.scenario || !selectedClubId()) { root.textContent = '请先选择阵容存档。'; return; }
+    const scenarioId = state.scenario.id, clubId = selectedClubId(), serial = state.serial, requestSerial = ++state.pendingSerial;
+    root.textContent = '正在读取待办…';
     try {
-      const [scenarioResponse, clubResponse, clockResponse] = await Promise.all([
+      const [obligationResult, loanResult, clauseResult, rosterResult] = await Promise.allSettled([
+        api(`${currentScenarioPath()}/obligations?${query({ actingClub: clubId })}`),
+        api(`${currentScenarioPath()}/loans?${query({ actingClub: clubId })}`),
+        loadAllTradeRows(`${currentScenarioPath()}/extras/clauses`, { actingClub: clubId }),
+        loadAllTradeRows(`${currentScenarioPath()}/roster`, { actingClub: clubId })
+      ]);
+      if (serial !== state.serial || requestSerial !== state.pendingSerial || !state.scenario || state.scenario.id !== scenarioId || selectedClubId() !== clubId) return;
+      if (obligationResult.status === 'rejected') throw obligationResult.reason;
+      const obligations = array(obligationResult.value.data); state.obligations = obligations; root.replaceChildren();
+      obligations.filter(item => !item.clauseId).forEach(item => {
+        const card = document.createElement('article'); card.className = 'trade-obligation';
+        const title = document.createElement('strong'); title.textContent = `${item.type === 'INSTALLMENT' ? `分期付款 · 第 ${item.sequenceNumber} 期` : display(item.type || item.kind, '待处理义务')} · ${money(item.amount)}`;
+        const info = document.createElement('p'); info.textContent = [item.playerName || playerName(item.playerId), item.dueAt ? `到期 ${timestamp(item.dueAt)}` : '', item.status === 'SETTLED' ? '已支付' : item.status === 'PENDING' ? '待支付' : item.status ? `状态 ${item.status}` : ''].filter(Boolean).join(' · ');
+        card.append(title, info);
+        if (!item.clauseId && (item.status === 'PENDING' || item.status === 'TRIGGERED_PENDING_SETTLEMENT' || item.status === 'DUE')) {
+          const button = document.createElement('button'); button.type = 'button'; button.className = 'small-action'; button.textContent = '确认结算';
+          button.addEventListener('click', () => settleObligation(item, button)); card.append(button);
+        }
+        root.append(card);
+      });
+      const loans = loanResult.status === 'fulfilled' ? array(loanResult.value.data).filter(item => item.status === 'ACTIVE') : [];
+      loans.forEach(item => {
+        const card = document.createElement('article'); card.className = 'trade-obligation';
+        const title = document.createElement('strong'); title.textContent = `租借待办 · ${playerName(item.playerId)}`;
+        const info = document.createElement('p'); info.textContent = `${clubName(item.ownerClub)} → ${clubName(item.borrowerClub)} · 原定结束 ${timestamp(item.endsAt)} · 手动处理`;
+        card.append(title, info);
+        if (item.buyoutType !== 'MANDATORY') {
+          const button = document.createElement('button'); button.type = 'button'; button.className = 'small-action'; button.textContent = '手动归还';
+          button.addEventListener('click', () => returnLoan(item, button)); card.append(button);
+        }
+        if (item.borrowerClub === clubId && item.buyoutType && item.buyoutType !== 'NONE') {
+          const clauseRow = clauseResult.status === 'fulfilled' ? clauseResult.value.find(row => row.clause.type === 'BUYOUT' && row.clause.transferId === item.transferId) : null;
+          const amount = document.createElement('p'); amount.textContent = `${item.buyoutType === 'MANDATORY' ? '强制' : '可选'}买断 · ${money(item.buyoutAmount)}`; card.append(amount);
+          if (clauseRow) { const button = document.createElement('button'); button.type = 'button'; button.className = 'small-action'; button.textContent = '确认买断'; button.addEventListener('click', () => executeExtra('buyout', item, clauseRow.clause, button)); card.append(button); }
+        }
+        root.append(card);
+      });
+      if (!obligations.length && !loans.length) root.textContent = '当前没有待处理义务。';
+      if (clauseResult.status === 'fulfilled') renderSignedClauses(root, clauseResult.value);
+      if (rosterResult.status === 'fulfilled') renderPerformanceSimulator(root, rosterResult.value);
+      const errors = [loanResult,clauseResult,rosterResult].filter(result => result.status === 'rejected').map(result => app.failureMessage(result.reason));
+      showStatus($('#trade-pending-status'), errors.length ? `部分内容读取失败：${errors.join('；')}` : `${obligations.filter(item => item.status === 'PENDING').length + loans.length} 项待办`, errors.length > 0);
+    } catch (error) { if (serial !== state.serial || requestSerial !== state.pendingSerial || !state.scenario || state.scenario.id !== scenarioId || selectedClubId() !== clubId) return; root.replaceChildren(); showStatus($('#trade-pending-status'), app.failureMessage(error), true); }
+  }
+  async function loadAllTradeRows(path, filters) {
+    const rows=[]; let page=1,total;
+    do { const response=await api(`${path}?${query({...filters,page,pageSize:100})}`); const batch=array(response.data); rows.push(...batch); total=directoryTotal(response,batch.length); page++; if (!batch.length) break; } while(rows.length<total);
+    return rows;
+  }
+  function renderSignedClauses(root, rows) {
+    const pending = rows.filter(row => row.clause.status === 'TRIGGERED_PENDING_SETTLEMENT' && row.clause.type !== 'BUYOUT');
+    const rest = rows.filter(row => !pending.includes(row));
+    function card(row, target) {
+      const clause=row.clause, article=document.createElement('article'); article.className='trade-obligation';
+      const title=document.createElement('strong'); title.textContent=`${clauseLabels[clause.type] || clause.type} · ${row.player && row.player.displayName || playerName(row.transfer.playerId)}`;
+      const right=['BUYBACK','FIRST_REFUSAL'].includes(clause.type);
+      const info=document.createElement('p'); info.textContent=[clause.amount ? money(clause.amount) : '',clause.percentage ? `${clause.percentage}%` : '',clause.conditionType ? `模拟${conditionLabels[clause.conditionType]}达到 ${clause.threshold} 次` : '',`${right ? '权利方' : '受益方'} ${clubName(clause.beneficiaryClub)}`, `${right ? '履约方' : '付款方'} ${clubName(clause.debtorClub)}`,({ACTIVE:'有效',TRIGGERED_PENDING_SETTLEMENT:'已触发，待手动结算',SETTLED:'已结算',EXERCISE_REQUESTED:'已申请，待另行谈判',EXERCISED:'已行使',LAPSED:'已失效'})[clause.status] || clause.status].filter(Boolean).join(' · ');
+      article.append(title,info);
+      if(clause.status==='TRIGGERED_PENDING_SETTLEMENT' && ['SELL_ON','BONUS'].includes(clause.type) && clause.debtorClub===selectedClubId()) {
+        const button=document.createElement('button'); button.type='button'; button.className='small-action'; button.textContent='确认结算条款'; button.addEventListener('click',()=>executeExtra('clause-settle',row,clause,button)); article.append(button);
+      }
+      if(clause.status==='ACTIVE' && ['BUYBACK','FIRST_REFUSAL'].includes(clause.type) && clause.beneficiaryClub===selectedClubId()) {
+        const button=document.createElement('button'); button.type='button'; button.className='small-action'; button.textContent='申请行使权利'; button.addEventListener('click',()=>executeExtra('exercise',row,clause,button)); article.append(button);
+      }
+      target.append(article);
+    }
+    pending.forEach(row=>card(row,root));
+    if(rest.length) { const details=document.createElement('details'); details.className='trade-clause-overview'; const summary=document.createElement('summary'); summary.textContent=`已签条款 ${rest.length} 项`; details.append(summary); const grid=document.createElement('div'); grid.className='trade-clause-grid'; rest.forEach(row=>card(row,grid)); details.append(grid); root.append(details); }
+  }
+  function renderPerformanceSimulator(root, players) {
+    const details=document.createElement('details'); details.className='trade-performance'; const summary=document.createElement('summary'); summary.textContent='模拟表现事件'; details.append(summary);
+    const form=document.createElement('form'); form.className='trade-performance-form';
+    const picker=tradeSelect([['','选择当前可用球员'],...players.map(player=>[player.id,player.name])]); picker.required=true;
+    const seed=tradeInput(); seed.inputMode='numeric';
+    const button=document.createElement('button'); button.type='submit'; button.className='small-action'; button.textContent='生成模拟事件';
+    const output=document.createElement('p'); output.setAttribute('role','status');
+    form.append(tradeField('球员',picker),tradeField('随机种子（可选）',seed),button); details.append(form,output); root.append(details);
+    form.addEventListener('submit',async event=>{
+      event.preventDefault(); const seedText=seed.value.trim();
+      if(!picker.value || (seedText && (!/^-?\d+$/.test(seedText) || !Number.isSafeInteger(Number(seedText))))) { showStatus(output,'请选择球员，并填写有效整数种子。',true); return; }
+      const scenarioId=state.scenario.id,clubId=selectedClubId(),body={actingClub:clubId,playerId:picker.value,...(seedText?{seed:Number(seedText)}:{})};
+      const key=commandKey('performance',picker.value,state.tradeSerial,body); button.disabled=true;
+      try {
+        const response=await api(`${currentScenarioPath()}/extras/events/simulate`,{method:'POST',body:JSON.stringify({...body,idempotencyKey:key.idempotencyKey})}); state.commandKeys.delete(key.signature);
+        if(!state.scenario || scenarioId!==state.scenario.id || clubId!==selectedClubId()) return;
+        const data=response.data || {},totals=data.totals || {}; await loadObligations();
+        showStatus($('#trade-pending-status'),`已生成模拟事件：${Object.entries(conditionLabels).map(([name,label])=>`${label}累计 ${display(totals[name])}`).join(' · ')}；触发 ${(data.triggeredClauseIds || []).length} 项条款，待手动结算。`);
+      } catch(error) { showStatus(output,app.failureMessage(error),true); button.disabled=false; }
+    });
+  }
+  async function executeExtra(action,item,clause,button) {
+    if (!state.scenario) return;
+    const scenarioId=state.scenario.id,clubId=selectedClubId(),serial=state.tradeSerial;
+    const question=action==='buyout'?`确认支付 ${money(item.buyoutAmount)} 买断 ${playerName(item.playerId)}？`:action==='clause-settle'?`确认手动结算 ${money(clause.amount)}？`:'确认申请行使此权利？申请后仍须另行谈判、签约与结算。';
+    if(!(await app.confirm(question))) return;
+    if (!state.scenario || state.scenario.id!==scenarioId || selectedClubId()!==clubId || state.tradeSerial!==serial) return;
+    const body={actingClub:clubId,expectedVersion:clause.version},key=commandKey(action,clause.id,clause.version,body);
+    const suffix=action==='buyout'?`loans/${encodeURIComponent(item.id)}/buyout`:`clauses/${encodeURIComponent(clause.id)}/${action==='exercise'?'exercise':'settle'}`;
+    button.disabled=true;
+    try {
+      await api(`${currentScenarioPath()}/extras/${suffix}`,{method:'POST',body:JSON.stringify({...body,idempotencyKey:key.idempotencyKey})}); state.commandKeys.delete(key.signature);
+      if (!state.scenario || state.scenario.id!==scenarioId || selectedClubId()!==clubId || state.tradeSerial!==serial) return;
+      await Promise.all([loadObligations(),loadTradeContext(),loadMarket(1),loadTransfers()]);
+      showStatus($('#trade-pending-status'),action==='exercise'?'权利申请已记录。请从市场为该球员另建报价，继续谈判。':'服务器已确认结算。');
+    } catch(error) { if (!state.scenario || state.scenario.id!==scenarioId || selectedClubId()!==clubId || state.tradeSerial!==serial) return; showStatus($('#trade-pending-status'),app.failureMessage(error),true); button.disabled=false; }
+  }
+  async function settleObligation(item, button) {
+    const operation = tradeOperationContext(null); if (!operation) return;
+    if (!(await app.confirm(`确认手动结算 ${money(item.amount)}？`)) || !operation.isContextCurrent()) return;
+    button.disabled = true;
+    try {
+      const body = { actingClub: operation.actingClub, expectedVersion: item.version };
+      const key = commandKey('obligation-settle', item.id, item.version, body);
+      await api(`/scenarios/${encodeURIComponent(operation.scenarioId)}/obligations/${encodeURIComponent(item.id)}/settle`, { method: 'POST', body: JSON.stringify({ ...body, idempotencyKey: key.idempotencyKey }) });
+      state.commandKeys.delete(key.signature);
+      if (!operation.isContextCurrent()) return;
+      showStatus($('#trade-pending-status'), '结算已由服务端确认。');
+      await Promise.all([loadTradeContext(), loadObligations()]);
+      if (operation.isContextCurrent()) renderHistoryFinance();
+    } catch (error) { if (operation.isContextCurrent()) { showStatus($('#trade-pending-status'), app.failureMessage(error), true); button.disabled = false; } }
+  }
+  async function returnLoan(item, button) {
+    const operation = tradeOperationContext(null); if (!operation) return;
+    if (!(await app.confirm(`确认手动归还 ${playerName(item.playerId)}？此操作会更新当前模拟阵容。`)) || !operation.isContextCurrent()) return;
+    const body = { actingClub: operation.actingClub }, key = commandKey('loan-return', item.id, item.status, body);
+    button.disabled = true;
+    try {
+      await api(`/scenarios/${encodeURIComponent(operation.scenarioId)}/loans/${encodeURIComponent(item.id)}/return`, { method: 'POST', body: JSON.stringify({ ...body, idempotencyKey: key.idempotencyKey }) });
+      state.commandKeys.delete(key.signature);
+      if (!operation.isContextCurrent()) return;
+      showStatus($('#trade-pending-status'), '球员已按模拟租借协议手动归还。');
+      await Promise.all([loadObligations(), loadTradeContext(), loadMarket(1), loadTransfers()]);
+    } catch (error) { if (operation.isContextCurrent()) { showStatus($('#trade-pending-status'), app.failureMessage(error), true); button.disabled = false; } }
+  }
+  function tradePayload(value) {
+    if (value && typeof value === 'object') return value;
+    try { const parsed = JSON.parse(value); return parsed && typeof parsed === 'object' ? parsed : {}; } catch (_) { return {}; }
+  }
+  function revisionDifference(previous, current) {
+    if (!previous || previous.stage !== current.stage) return '';
+    const before = tradePayload(previous.payloadJson), after = tradePayload(current.payloadJson), changes = [];
+    const fields = current.stage === 'CLUB' ? [['fee','总价',money],['upfrontAmount','立即支付',money],['futureInstallments','后续分期总额',money],['cashPayerClub','补差支付方',clubName]] :
+      [['annualSalary','年薪',money],['contractYears','年限',value => `${value} 年`],['squadRole','角色',value => ({CORE:'核心',STARTER:'首发',ROTATION:'轮换',BENCH:'替补'})[value] || value],['signingFee','签字费',money],['agentFee','经纪人费',money]];
+    fields.forEach(([key,label,format]) => {
+      if (before[key] !== undefined && after[key] !== undefined && String(before[key]) !== String(after[key])) changes.push(`${label} ${format(before[key])} → ${format(after[key])}`);
+    });
+    if (current.stage === 'CLUB' && Array.isArray(before.installments) && Array.isArray(after.installments) && JSON.stringify(before.installments) !== JSON.stringify(after.installments)) changes.push(`分期 ${before.installments.length} → ${after.installments.length} 期`);
+    if (current.stage === 'CLUB') [['exchangeAssets','交换球员'],['clauses','附加条款']].forEach(([key,label]) => {
+      if (Array.isArray(before[key]) && Array.isArray(after[key]) && JSON.stringify(before[key]) !== JSON.stringify(after[key])) changes.push(`${label}已调整`);
+    });
+    return changes.length ? changes.join('；') : '本轮主要条件与上一轮相同';
+  }
+  function renderTradeSignals(panel, offer) {
+    const root = document.createElement('div'); root.className = 'trade-signals';
+    [['出售意愿',offer.sellingWillingness],['加盟兴趣',offer.playerInterest]].forEach(([label, signal]) => {
+      if (!signal || !signal.labelZh) return;
+      const item = document.createElement('details'), title = document.createElement('summary'), note = document.createElement('p');
+      title.textContent = `${label} · ${signal.labelZh}`;
+      note.textContent = [signal.explanation, signal.source ? `来源 ${signal.source}` : ''].filter(Boolean).join(' · ');
+      item.append(title,note); root.append(item);
+    });
+    if (root.children.length) panel.append(root);
+  }
+  function renderMarketEvents(panel, offer) {
+    const events = Array.isArray(offer.marketEvents) ? offer.marketEvents : [], eligible = ['DRAFT','SUBMITTED','COUNTERED'].includes(offer.status) && offer.fromClub !== 'SIMULATION:FREE_AGENT';
+    if (!events.length && !eligible) return;
+    const details = document.createElement('details'); details.className = 'trade-market-events';
+    const title = document.createElement('summary'); title.textContent = events.length ? '模拟事件 · 已生成' : '模拟事件'; details.append(title);
+    events.forEach(event => {
+      const data = tradePayload(event.eventPayload), line = document.createElement('p');
+      line.textContent = data.explanation || event.reason || '已记录模拟市场事件'; details.append(line);
+    });
+    if (eligible && !events.length) {
+      const note = document.createElement('p'); note.textContent = '每笔交易可生成一次。竞争与意愿变化作用于下一轮报价；经纪人建议费由你填入合同。';
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'quiet-button'; button.textContent = '生成模拟事件';
+      button.addEventListener('click', () => generateMarketEvent(offer, button)); details.append(note,button);
+    }
+    panel.append(details);
+  }
+  async function generateMarketEvent(offer, button) {
+    const scenarioId = state.scenario && state.scenario.id, actingClub = selectedClubId(), serial = state.serial;
+    if (!scenarioId || !actingClub || offer.fromClub === 'SIMULATION:FREE_AGENT' || !['DRAFT','SUBMITTED','COUNTERED'].includes(offer.status) || (offer.marketEvents || []).length) return;
+    const body = { actingClub, offerId: offer.id }, key = commandKey('market-event',offer.id,'once',body); button.disabled = true;
+    const current = () => serial === state.serial && state.scenario && state.scenario.id === scenarioId && selectedClubId() === actingClub;
+    try {
+      const response = await api(`/scenarios/${encodeURIComponent(scenarioId)}/extras/events/market`, { method:'POST', body:JSON.stringify({...body,idempotencyKey:key.idempotencyKey}) });
+      state.commandKeys.delete(key.signature);
+      if (!current()) return;
+      if (state.selectedOffer && state.selectedOffer.id === offer.id) await refreshSelectedOffer(offer.id);
+      if (current() && state.selectedOffer && state.selectedOffer.id === offer.id) showStatus($('#trade-workbench-status'), response.data && response.data.simulation && response.data.simulation.explanation || '模拟事件已记录。');
+    } catch (error) { if (current()) { showStatus($('#trade-workbench-status'),app.failureMessage(error),true); button.disabled=false; } }
+  }
+  function renderSigningCard(root, offer) {
+    if (offer.status !== 'COMPLETED' || state.dismissedSigningCards.has(offer.id)) return;
+    const card = document.createElement('section'); card.className = 'trade-signing-card'; card.setAttribute('aria-label','模拟签约完成');
+    const title = document.createElement('strong'); title.textContent = `${playerName(offer.playerId)} · 签约完成`;
+    const summary = document.createElement('p'); summary.textContent = `${clubName(offer.toClub)} · ${typeLabels[offer.type] || offer.type} · ${money(offer.fee)}`;
+    const roster = document.createElement('a'); roster.className = 'small-action'; roster.href = '#personal'; roster.textContent = '查看当前阵容';
+    roster.addEventListener('click',event => {
+      event.preventDefault(); app.navigate('personal','workspace');
+      window.dispatchEvent(new CustomEvent('fc:open-lineup',{detail:{lineupId:state.context && state.context.lineupId}}));
+    });
+    const close = document.createElement('button'); close.type='button'; close.className='quiet-button'; close.textContent='关闭';
+    close.addEventListener('click',() => { state.dismissedSigningCards.add(offer.id); card.remove(); });
+    card.append(title,summary,roster,close); root.append(card);
+  }
+  function renderTradeWorkbench(offer) {
+    state.offerSelectionSerial = (state.offerSelectionSerial || 0) + 1;
+    state.selectedOffer = offer;
+    if (state.desk) state.desk.showOffer(offer);
+    const main = $('#trade-workbench-main'), aside = $('#trade-workbench-aside'), summary = $('#trade-workbench-summary');
+    main.replaceChildren(); aside.replaceChildren(); summary.replaceChildren();
+    if (!offer) { $('#trade-stage').textContent = '选择报价'; return; }
+    persistTradeSelection();
+    const terms = offer.terms || {}, stage = offer.status;
+    $('#trade-stage').textContent = statusLabels[stage] || display(stage);
+    [`${playerName(offer.playerId)} · ${typeLabels[offer.type] || offer.type}`, `${clubName(offer.fromClub)} → ${clubName(offer.toClub)}`, `总费用 ${money(offer.fee)}`, `俱乐部 ${display(terms.clubRound, '0')} / ${tradeLimit('maxClubRounds',offer)} 轮`, `球员 ${display(terms.contractRound, '0')} / ${tradeLimit('maxContractRounds',offer)} 轮`]
+      .forEach(value => { const chip = document.createElement('span'); chip.textContent = value; summary.append(chip); });
+    const panel = document.createElement('div'); const heading = document.createElement('strong'); heading.textContent = '模拟交易参考'; panel.append(heading);
+    [terms.valuationAmount !== undefined ? `参考估值 ${money(terms.valuationAmount)} · ${display(terms.valuationSource)}` : '',
+      terms.aiTargetAmount !== undefined ? `对方目标价格 ${money(terms.aiTargetAmount)}` : '',
+      terms.aiResponse ? `最新回应：${({ACCEPTED:'条件已接受',COUNTERED:'希望改善条件',REJECTED:'本次条件被拒绝'})[terms.aiResponse] || terms.aiResponse}` : '']
+      .filter(Boolean).forEach(value => { const line = document.createElement('p'); line.textContent = value; panel.append(line); });
+    if (terms.preview) {
+      [['立即支出', terms.preview.immediateCost], ['未来义务', terms.preview.newReservedObligations], ['年薪承诺', terms.preview.annualSalaryCommitment]]
+        .filter(([,value]) => value !== undefined).forEach(([label,value]) => { const line = document.createElement('p'); line.textContent = `${label} ${money(value)}`; panel.append(line); });
+    }
+    aside.append(panel);
+    const budgetLine = document.createElement('p'); budgetLine.className = 'trade-current-budget'; panel.append(budgetLine); renderWorkbenchFinance();
+    renderTradeSignals(panel,offer); renderMarketEvents(panel,offer);
+    const revisions = [...(offer.revisions || [])].sort((a,b) => Number(a.createdAt)-Number(b.createdAt) || Number(a.roundNumber)-Number(b.roundNumber));
+    const latestRevision = revisions[revisions.length-1];
+    if (latestRevision) {
+      const previous = revisions.slice(0,-1).filter(item => item.stage === latestRevision.stage).pop();
+      const difference = revisionDifference(previous,latestRevision);
+      if (difference) { const line = document.createElement('p'); line.textContent = `较上一轮：${difference}`; panel.append(line); }
+    }
+    if (offer.clubPersonality) {
+      const personality=document.createElement('p'); personality.textContent=`对手风格：${({HARDLINE:'强硬谈判',FINANCE_DRIVEN:'财务优先',TALENT_DEVELOPER:'培养潜力',RELATIONSHIP_DRIVEN:'重视关系',BALANCED:'均衡'})[offer.clubPersonality] || offer.clubPersonality}`; panel.append(personality);
+    }
+    if ((terms.exchangeAssets || []).length || (terms.clauses || []).length) {
+      const signed=document.createElement('details'), heading=document.createElement('summary'); heading.textContent='报价结构'; signed.append(heading);
+      (terms.exchangeAssets || []).forEach(asset=>{const line=document.createElement('p'); line.textContent=`交换：${playerName(asset.playerId)} · 新年薪 ${money(asset.annualSalary)} · ${asset.contractYears} 年`; signed.append(line);});
+      (terms.clauses || []).forEach(clause=>{const line=document.createElement('p'); line.textContent=[clauseLabels[clause.type],clause.amount?money(clause.amount):'',clause.percentage?`${clause.percentage}%`:'',clause.conditionType?`${conditionLabels[clause.conditionType]} ${clause.threshold} 次`:'',clause.buyoutType?({OPTIONAL:'可选',MANDATORY:'强制'})[clause.buyoutType]:''].filter(Boolean).join(' · '); signed.append(line);});
+      panel.append(signed);
+    }
+    if ((offer.revisions || []).length) {
+      const history=document.createElement('details'),heading=document.createElement('summary'); heading.textContent=`谈判记录 ${offer.revisions.length} 轮`; history.append(heading);
+      const previous = new Map();
+      revisions.forEach(revision=>{
+        const line=document.createElement('p'), difference=revisionDifference(previous.get(revision.stage),revision);
+        line.textContent=`${revision.stage==='CLUB'?'俱乐部':'个人合同'}第 ${revision.roundNumber} 轮 · ${statusLabels[revision.responseType] || revision.responseType} · ${timestamp(revision.createdAt)}${difference ? ` · ${difference}` : ''}`;
+        history.append(line); previous.set(revision.stage,revision);
+      }); panel.append(history);
+    }
+    if (['DRAFT','SUBMITTED','COUNTERED'].includes(stage)) {
+      const form = document.createElement('form'); form.className = 'trade-negotiate-form';
+      form.innerHTML = '<label class="filter-field"><span>本轮总价（GBP）</span><input name="fee" inputmode="decimal" required></label><label class="filter-field"><span>立即支付（GBP）</span><input name="upfrontAmount" inputmode="decimal" required></label><label class="filter-field trade-wide"><span>后续分期，每行一期</span><textarea name="installments" rows="2"></textarea></label><button class="primary-button trade-wide" type="submit">提交本轮报价</button>';
+      form.elements.fee.value = offer.fee || '';
+      form.elements.upfrontAmount.value = offer.upfrontAmount || terms.upfrontAmount || offer.fee || '';
+      const schedule = Array.isArray(offer.installments) ? offer.installments : Array.isArray(terms.installments) ? terms.installments : [];
+      form.elements.installments.value = schedule.map(item => item.amount).join('\n');
+      const extras = document.createElement('div'); extras.className = 'trade-wide';
+      form.insertBefore(extras, form.querySelector('button[type="submit"]')); form.tradeExtrasHost = extras;
+      mountTradeExtras(extras, offer);
+      form.addEventListener('submit', event => submitClubNegotiation(event, offer)); main.append(form);
+      if (Number(terms.clubRound) >= tradeLimit('maxClubRounds',offer)) form.querySelector('button[type="submit"]').disabled = true;
+    } else if (stage === 'ACCEPTED') {
+      const form = document.createElement('form'); form.className = 'trade-contract-form';
+      form.innerHTML = '<label class="filter-field"><span>年薪（GBP）</span><input name="annualSalary" inputmode="decimal" required></label><label class="filter-field"><span>合同年限</span><input name="contractYears" type="number" min="1" max="5" required></label><label class="filter-field"><span>队内角色</span><select name="squadRole"><option value="CORE">核心</option><option value="STARTER">首发</option><option value="ROTATION">轮换</option><option value="BENCH">替补</option></select></label><label class="filter-field"><span>签字费（GBP）</span><input name="signingFee" inputmode="decimal" value="0"></label><label class="filter-field"><span>经纪人费（GBP）</span><input name="agentFee" inputmode="decimal" value="0"></label><button class="primary-button trade-wide" type="submit">向球员提出合同</button>';
+      form.elements.annualSalary.value = terms.annualSalary || '';
+      form.elements.contractYears.value = terms.contractYears || '3';
+      form.elements.squadRole.value = terms.squadRole || 'STARTER';
+      form.elements.signingFee.value = terms.signingFee || '0';
+      form.elements.agentFee.value = terms.agentFee || '0';
+      form.addEventListener('submit', event => submitPlayerContract(event, offer)); main.append(form);
+      if (Number(terms.contractRound) >= tradeLimit('maxContractRounds',offer)) form.querySelector('button[type="submit"]').disabled = true;
+    } else if (stage === 'READY_TO_SETTLE') {
+      const detail = document.createElement('p'); detail.textContent = '俱乐部与球员条件已谈妥。确认前请核对资金影响；只有服务端结算成功才会变更归属。';
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'primary-button'; button.textContent = '确认签约与结算';
+      button.addEventListener('click', () => settleOffer(offer, button)); main.append(detail, button);
+    } else if (stage === 'COMPLETED') {
+      const status = document.createElement('p'); status.textContent = '交易已成交，模拟阵容与财务记录已更新。'; main.append(status); renderSigningCard(main,offer);
+    } else {
+      const status = document.createElement('p'); status.textContent = '此报价当前没有可继续的谈判操作。'; main.append(status);
+    }
+  }
+  function parseInstallments(text, status) {
+    const amounts = text.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
+    const limit = tradeLimit('maxInstallments',state.selectedOffer);
+    if (amounts.length > limit || amounts.some(value => !formNumber(value))) { showStatus(status, `分期最多 ${limit} 期，每行填写一笔非负金额。`, true); return null; }
+    return amounts.map(amount => ({ amount }));
+  }
+  async function submitClubNegotiation(event, offer) {
+    event.preventDefault();
+    const operation = tradeOperationContext(offer,true); if (!operation) return;
+    const form = event.currentTarget, status = $('#trade-workbench-status'), fee = form.elements.fee.value.trim(), upfrontAmount = form.elements.upfrontAmount.value.trim();
+    const installments = parseInstallments(form.elements.installments.value, status);
+    if (!installments) return;
+    if (!formNumber(fee) || !formNumber(upfrontAmount) || Math.abs(Number(fee) - Number(upfrontAmount) - installments.reduce((sum, item) => sum + Number(item.amount), 0)) > 0.001) {
+      showStatus(status, '总价必须等于立即支付与各期分期之和。', true); return;
+    }
+    const extras = readTradeExtras(form.tradeExtrasHost, status); if (!extras) return;
+    if (extras.useReleaseClause && Number(fee)<Number(form.tradeExtrasHost.releaseAmount)) {showStatus(status,'报价须达到已设定的模拟解约金。',true);return;}
+    const body = { actingClub: operation.actingClub, expectedVersion: offer.version, fee, upfrontAmount, installments, ...extras };
+    const key = commandKey('negotiate', offer.id, offer.version, body), button = form.querySelector('button[type="submit"]'); button.disabled = true;
+    try {
+      const response = await api(`/offers/${encodeURIComponent(offer.id)}/negotiate`, { method: 'POST', body: JSON.stringify({ ...body, idempotencyKey: key.idempotencyKey }) });
+      state.commandKeys.delete(key.signature);
+      if (!operation.isCurrent()) return;
+      const latest = response.data && (response.data.offer || response.data) || offer;
+      renderTradeWorkbench(latest); showStatus(status, `俱乐部回应：${statusLabels[latest.status] || display(latest.status)}。`);
+      await loadOffers();
+    } catch (error) { if (operation.isCurrent()) { showStatus(status, app.failureMessage(error), true); button.disabled = false; } }
+  }
+  async function submitPlayerContract(event, offer) {
+    event.preventDefault(); const form = event.currentTarget, status = $('#trade-workbench-status');
+    const operation = tradeOperationContext(offer,true); if (!operation) return;
+    const data = new FormData(form), annualSalary = String(data.get('annualSalary')).trim(), contractYears = Number(data.get('contractYears')),
+      signingFee = String(data.get('signingFee')).trim(), agentFee = String(data.get('agentFee')).trim();
+    if (![annualSalary, signingFee, agentFee].every(formNumber) || !Number.isInteger(contractYears) || contractYears < 1 || contractYears > 5) {
+      showStatus(status, '请检查年薪、合同年限与费用。', true); return;
+    }
+    const body = { actingClub: operation.actingClub, expectedVersion: offer.version, annualSalary, contractYears, squadRole: data.get('squadRole'), signingFee, agentFee };
+    const key = commandKey('contract', offer.id, offer.version, body), button = form.querySelector('button[type="submit"]'); button.disabled = true;
+    try {
+      const response = await api(`/offers/${encodeURIComponent(offer.id)}/contract`, { method: 'POST', body: JSON.stringify({ ...body, idempotencyKey: key.idempotencyKey }) });
+      state.commandKeys.delete(key.signature);
+      if (!operation.isCurrent()) return;
+      const latest = response.data && (response.data.offer || response.data) || offer;
+      renderTradeWorkbench(latest); showStatus(status, `球员回应：${statusLabels[latest.status] || display(latest.status)}。`);
+      await loadOffers();
+    } catch (error) { if (operation.isCurrent()) { showStatus(status, app.failureMessage(error), true); button.disabled = false; } }
+  }
+  async function settleOffer(offer, button) {
+    const operation = tradeOperationContext(offer,true); if (!operation) return;
+    if (!(await app.confirm(`确认以 ${money(offer.fee)} 完成模拟转会？`)) || !operation.isCurrent()) return;
+    const status = $('#trade-workbench-status'), body = { actingClub: operation.actingClub, expectedVersion: offer.version };
+    const key = commandKey('settle', offer.id, offer.version, body); button.disabled = true;
+    try {
+      const response = await api(`/offers/${encodeURIComponent(offer.id)}/settle`, { method: 'POST', body: JSON.stringify({ ...body, idempotencyKey: key.idempotencyKey }) });
+      state.commandKeys.delete(key.signature);
+      if (!operation.isCurrent()) return;
+      const latest = response.data && (response.data.offer || response.data);
+      if (latest && latest.id) renderTradeWorkbench(latest);
+      showStatus(status, '服务端已确认结算。');
+      await Promise.all([loadOffers(), loadMarket(1), loadTransfers(), loadTradeContext(), loadObligations()]);
+      if (operation.isContextCurrent() && state.selectedOffer && state.selectedOffer.id === offer.id) renderHistoryFinance();
+    } catch (error) { if (operation.isCurrent()) { showStatus(status, app.failureMessage(error), true); button.disabled = false; } }
+  }
+  function renderSavePicker() {
+    const picker = $('#trade-save-select'); picker.replaceChildren(new Option('请选择阵容存档', ''));
+    state.saves.forEach(save => picker.add(new Option(`${save.name}${save.teamName ? ` · ${save.teamName}` : ''}${save.saveManaged === true ? '' : '（需启用）'}`, save.id)));
+    picker.value = state.selectedSave && state.selectedSave.id || '';
+  }
+  function resetSaveContext() {
+    state.serial++; state.tradeSerial++; state.lineupBindSerial = (state.lineupBindSerial || 0) + 1;
+    state.scenario = null; state.scenarioLoading = false; state.clubs = []; state.candidates = []; state.offers = [];
+    state.finance = state.context = state.roster = state.rules = state.selectedOffer = state.editingOffer = null;
+    state.rosterTotal = undefined; state.membershipSerial++; els.membershipHistory.hidden = true; els.membershipHistory.replaceChildren(); $('#trade-obligations').replaceChildren(); $('#trade-pending-status').textContent = ''; els.clockPreview.replaceChildren(); els.clockStatus.textContent = ''; state.playerCandidates.clear(); state.playerNames.clear(); state.clubNames.clear(); state.commandKeys.clear();
+    state.deskSearchScope = undefined; state.deskFreeFilter = null; invalidateDirectories();
+    els.marketRows.replaceChildren(); els.offerRows.replaceChildren(); els.transfers.replaceChildren(); els.shortlistPlayer.replaceChildren();
+    els.shortlistContent.replaceChildren(); els.offerPlayer.replaceChildren(new Option('选择可报价球员', '')); $('#trade-lineup').replaceChildren();
+    els.offerPlayer.disabled = false; els.targetClub.disabled = false; els.offerForm.reset();
+    els.clockTime.value = ''; els.marketKeyword.value = ''; els.marketClub.value = '';
+    const detail = $('#trade-player-dialog'); if (detail && detail.open && typeof detail.close === 'function') detail.close();
+    state.offerSaveSerial = (state.offerSaveSerial || 0) + 1; state.savingOffer = false; els.offerForm.inert = false; els.offerForm.removeAttribute('aria-busy');
+    renderTradeWorkbench(null); renderClubs(); renderScenarioSummary(); renderTradeFinance(); renderTradeRoster(); syncTradeDesk();
+  }
+  async function loadLineupSaves(preferredId) {
+    if (!state.user) return false;
+    const navigation = beginTradeEntry(), oldId = state.selectedSave && state.selectedSave.id;
+    const desired = preferredId !== undefined ? preferredId : oldId || state.savedSelection && state.savedSelection.lineupId || '';
+    state.saveLoading = true; resetSaveContext(); syncTradeDesk();
+    showStatus($('#trade-context-status'), '正在读取阵容存档…');
+    try {
+      const response = await api('/me/lineup-saves');
+      if (!tradeEntryCurrent(navigation)) return false;
+      state.saves = array(response.data).filter(save => save && typeof save.id === 'string');
+      state.selectedSave = state.saves.find(save => save.id === desired) || null; renderSavePicker();
+      const save = state.selectedSave;
+      if (!save || save.saveManaged !== true) {
+        state.saveLoading = false; resetSaveContext(); persistTradeSelection();
+        showStatus($('#trade-context-status'), save ? '此阵容尚未启用交易存档，请到我的空间设定预算并启用。' : desired ? '该存档已不可访问，请重新选择。' : state.saves.length ? '选择一份阵容存档开始交易。' : '请到我的空间创建阵容存档并设定预算。', Boolean(desired && !save));
+        return false;
+      }
+      if (!save.contextId || !save.actingClub) throw new Error('该存档缺少球队状态，请到我的空间检查。');
+      const selected = await selectScenario(save.contextId, navigation);
+      if (!tradeEntryCurrent(navigation)) return false;
+      if (!selected) throw new Error('无法读取当前存档，请更新后重试。');
+      state.saveLoading = false; syncTradeDesk(); renderClubs(); renderScenarioSummary(); refreshOfferButton(); persistTradeSelection();
+      window.dispatchEvent(new CustomEvent('fc:agent-context', { detail: { lineupId: save.id } }));
+      showStatus($('#trade-context-status'), ''); return true;
+    } catch (error) {
+      if (tradeEntryCurrent(navigation)) {
+        state.saveLoading = false; state.selectedSave = null; resetSaveContext(); renderSavePicker();
+        showStatus($('#trade-context-status'), app.failureMessage(error), true);
+      }
+      return false;
+    }
+  }
+  async function selectScenario(id, navigation) {
+    if (!id || !state.selectedSave || state.selectedSave.saveManaged !== true || state.selectedSave.contextId !== id) return false;
+    navigation = navigation || beginTradeEntry();
+    if (!tradeEntryCurrent(navigation)) return false;
+    const serial = ++state.serial;
+    state.scenarioLoading = !state.scenario || state.scenario.id !== id; syncTradeDesk();
+    invalidateDirectories(); state.playerCandidates.clear();
+    if (!state.scenario || state.scenario.id !== id) { state.editingOffer = null; state.rules = null; renderTradeWorkbench(null); state.candidates = []; state.offers = []; els.marketRows.replaceChildren(); els.offerRows.replaceChildren(); els.transfers.replaceChildren(); els.shortlistPlayer.replaceChildren(); els.offerPlayer.replaceChildren(new Option('选择可报价球员', '')); els.offerPlayer.disabled = false; els.targetClub.disabled = false; refreshOfferButton(); }
+    showStatus($('#trade-context-status'), '正在加载存档球队与交易状态…');
+    try {
+      const [scenarioResponse, clubResponse, clockResponse, rulesResponse] = await Promise.all([
         api(`/scenarios/${encodeURIComponent(id)}`),
         api(`/scenarios/${encodeURIComponent(id)}/clubs`),
-        api(`/scenarios/${encodeURIComponent(id)}/clock`)
+        api(`/scenarios/${encodeURIComponent(id)}/clock`),
+        api(`/scenarios/${encodeURIComponent(id)}/rules`)
       ]);
-      if (serial !== state.serial) return;
-      state.scenario = scenarioResponse.data || null;
+      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
+      state.scenario = scenarioResponse.data || null; state.scenarioLoading = false;
+      if (!state.scenario || state.scenario.id !== id) throw new Error('存档状态读取结果无效。');
+      state.rules = rulesResponse.data && (rulesResponse.data.defaults || rulesResponse.data) || null;
       state.clubs = array(clubResponse.data);
       state.clubNames.clear(); state.clubs.forEach(club => { if (club.id && club.name) state.clubNames.set(club.id, club.name); });
-      await loadScenarioNames(id);
+      await loadScenarioNames(id, serial);
+      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
       if (clockResponse.data && state.scenario) state.scenario.clockState = clockResponse.data;
-      renderScenarioSummary(); renderClubs();
+      renderScenarioSummary(); renderClubs(); resetDraftExtras();
+      if (!state.clubs.some(club => club.id === selectedClubId() && club.canManage === true)) throw new Error('你没有该存档球队的操作权限。');
+      if (!(await loadTradeContext())) return false;
+      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
+      renderHistoryFinance();
       await loadMarketDefinitions();
+      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
       await loadMarket();
+      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
       await loadOffers();
+      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
+      await restoreSelectedOffer();
+      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
+      persistTradeSelection();
       await loadTransfers();
+      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
       if (els.shortlistClub.value) await loadShortlist();
+      return serial === state.serial && tradeEntryCurrent(navigation);
     } catch (error) {
-      if (serial !== state.serial) return;
-      showStatus(els.scenarioStatus, app.failureMessage(error), true);
+      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
+      showStatus($('#trade-context-status'), app.failureMessage(error), true);
+      return false;
     }
   }
-  async function loadScenarioNames(scenarioId) {
+  async function loadScenarioNames(scenarioId, serial = state.serial) {
     const competitionResponse = await api('/competitions?page=1&pageSize=100').catch(() => null);
+    if (serial !== state.serial) return;
     state.leagueNames.clear();
     array(competitionResponse && competitionResponse.data).forEach(item => { if (item.id && item.name) state.leagueNames.set(item.id, item.name); });
     const leagues = new Map(); state.clubs.forEach(club => { if (club.leagueId) leagues.set(club.leagueId, state.leagueNames.get(club.leagueId) || '已发布联赛'); });
@@ -168,108 +1060,183 @@
     try {
       for (let page = 1; page <= 20; page++) {
         const response = await api(`/scenarios/${encodeURIComponent(scenarioId)}/market?${query({ page, pageSize: 100 })}`);
+        if (serial !== state.serial) return;
         const items = array(response.data);
-        items.forEach(player => { if (player.id && player.name) state.playerNames.set(player.id, player.name); });
+        items.forEach(player => {
+          if (player.id) state.playerCandidates.set(player.id, player);
+          if (player.id && player.name) state.playerNames.set(player.id, player.name);
+        });
         const data = response.data || {}; const total = Number(data.total ?? (response.meta && response.meta.total) ?? 0);
         if (!items.length || (total && page * 100 >= total) || items.length < 100) break;
       }
     } catch (_) { /* Directory interaction remains available if name preloading is unavailable. */ }
   }
-  async function createScenario(event) {
-    event.preventDefault();
-    if (!state.user) { showStatus(els.scenarioStatus, '请先登录。', true); return; }
-    const form = new FormData(els.scenarioForm);
-    if (!form.get('workspaceId')) { showStatus(els.scenarioStatus, '选择一个工作空间。', true); return; }
-    const timeValue = form.get('initialTime');
-    let initialTime;
-    try { initialTime = iso(timeValue); } catch (_) { showStatus(els.scenarioStatus, '模拟时间无效。', true); return; }
-    showStatus(els.scenarioStatus, '正在创建场景…');
-    try {
-      const release = app.getRelease();
-      const params = query({ catalogPublicationId: release && release.catalogPublicationId, gameSnapshotId: release && release.gameSnapshotId, identityMappingVersion: release && release.identityMappingVersion });
-      const body = {
-        workspaceId: String(form.get('workspaceId')),
-        name: String(form.get('name')).trim(),
-        initialTime,
-        initializationSource: String(form.get('initializationSource') || 'REAL'),
-        confirmInitialMembership: form.get('confirmInitialMembership') === 'on',
-        manageAllClubs: form.get('manageAllClubs') === 'on'
-      };
-      const response = await api(`/scenarios?${params}`, { method: 'POST', body: JSON.stringify(body) });
-      const scenario = response.data || {};
-      showStatus(els.scenarioStatus, `场景已创建：${scenario.name || '新场景'}。`);
-      els.scenarioForm.reset();
-      await loadScenarios(scenario.id);
-    } catch (error) { showStatus(els.scenarioStatus, app.failureMessage(error), true); }
-  }
-
-  function marketOptions() {
-    return query({ page: 1, pageSize: 100, keyword: els.marketKeyword.value, leagueId: els.marketLeague.value, clubId: els.marketClub.value,
+  function marketOptions(page = state.marketPage) {
+    const sortValue = $('#trade-market-sort') ? $('#trade-market-sort').value : 'name:asc';
+    const sortBy = sortValue.slice(0, sortValue.lastIndexOf(':')), sortDirection = sortValue.slice(sortValue.lastIndexOf(':') + 1);
+    const positions = [...$('#market-position').selectedOptions].map(option => option.value).filter(Boolean);
+    return query({ page, pageSize: state.marketPageSize, keyword: els.marketKeyword.value, leagueId: els.marketLeague.value, clubId: els.marketClub.value,
       originType: els.marketOrigin.value, overallMin: $('#market-overall-min').value, overallMax: $('#market-overall-max').value,
-      potentialMin: $('#market-potential-min').value, potentialMax: $('#market-potential-max').value, position: $('#market-position').value,
-      attributeCode: els.marketAttribute.value, minValue: $('#market-attribute-min').value, maxValue: $('#market-attribute-max').value });
+      potentialMin: $('#market-potential-min').value, potentialMax: $('#market-potential-max').value,
+      ...simulationProfileOptions(),
+      positions: positions.join(','), ranges: state.attributeRanges.length ? JSON.stringify(state.attributeRanges) : '', sortBy, sortDirection });
+  }
+  function validMarketRanges() {
+    const pairs = [['综合能力', '#market-overall-min', '#market-overall-max'], ['潜力', '#market-potential-min', '#market-potential-max']];
+    for (const [name, minSelector, maxSelector] of pairs) {
+      const min = $(minSelector).value, max = $(maxSelector).value;
+      if (min && max && Number(min) > Number(max)) { showStatus(els.marketStatus, `${name}下限不能高于上限。`, true); return false; }
+    }
+    for (const filter of profileRangeFilters) {
+      const min = $(`#${filter.id}-min`).value.trim(), max = $(`#${filter.id}-max`).value.trim();
+      if ([min,max].some(value => value && (!formNumber(value) || filter.integer && (!Number.isInteger(Number(value)) || Number(value) > filter.ceiling)))) {
+        showStatus(els.marketStatus,`${filter.label}范围无效${filter.integer ? '，请填写 0–120 的整数' : '，请填写非负金额'}。`,true); return false;
+      }
+      if (min && max && Number(min) > Number(max)) { showStatus(els.marketStatus,`${filter.label}下限不能高于上限。`,true); return false; }
+    }
+    return true;
+  }
+  function addAttributeRange() {
+    const code = els.marketAttribute.value, min = $('#market-attribute-min').value, max = $('#market-attribute-max').value;
+    if (!code || (!min && !max) || (min && max && Number(min) > Number(max))) { showStatus(els.marketStatus, '请选择能力，并输入有效的最小值或最大值。', true); return; }
+    const definition = els.marketAttribute.selectedOptions[0];
+    state.attributeRanges = state.attributeRanges.filter(item => item.code !== code);
+    state.attributeRanges.push({ code, ...(min ? { min: Number(min) } : {}), ...(max ? { max: Number(max) } : {}) });
+    renderRangeChips(); loadMarket(1);
+    showStatus(els.marketStatus, `已添加 ${definition ? definition.textContent : code} 范围。`);
+  }
+  function renderRangeChips() {
+    const root = $('#trade-range-chips'); if (!root) return;
+    root.replaceChildren();
+    state.attributeRanges.forEach(item => {
+      const chip = document.createElement('span'); chip.className = 'trade-range-chip';
+      const definition = [...els.marketAttribute.options].find(option => option.value === item.code);
+      const label = document.createElement('span'); label.textContent = `${definition ? definition.textContent.split(' · ')[0] : item.code} ${item.min === undefined ? '任意' : item.min}–${item.max === undefined ? '任意' : item.max}`;
+      const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', `移除 ${label.textContent}`);
+      remove.addEventListener('click', () => { state.attributeRanges = state.attributeRanges.filter(value => value.code !== item.code); renderRangeChips(); loadMarket(1); });
+      chip.append(label, remove); root.append(chip);
+    });
+  }
+  function clearMarketFilters() {
+    [els.marketKeyword, $('#market-overall-min'), $('#market-overall-max'), $('#market-potential-min'), $('#market-potential-max'), $('#market-attribute-min'), $('#market-attribute-max')].forEach(input => { input.value = ''; });
+    [els.marketLeague, els.marketClub, els.marketOrigin, els.marketAttribute].forEach(select => { select.value = ''; });
+    [...$('#market-position').options].forEach(option => { option.selected = false; });
+    profileRangeFilters.forEach(filter => ['min','max'].forEach(bound => { $(`#${filter.id}-${bound}`).value = ''; }));
+    [...$('#trade-contract-status').options].forEach(option => { option.selected = false; });
+    if (state.deskSearchScope) {
+      const freeScope = state.deskSearchScope === 'SIMULATION:FREE_AGENT';
+      els.marketClub.value = freeScope ? '' : state.deskSearchScope;
+      if (freeScope) [...$('#trade-contract-status').options].forEach(option => { option.selected = option.value === 'FREE_AGENT'; });
+    }
+    $('#trade-market-sort').value = 'name:asc'; state.attributeRanges = []; renderRangeChips(); loadMarket(1);
   }
   async function loadMarketDefinitions() {
+    const serial = state.serial;
     const release = app.getRelease() || {}; const snapshotId = state.scenario && state.scenario.gameSnapshotId || release.gameSnapshotId;
     els.marketAttribute.replaceChildren(new Option('不按能力筛选', ''));
     if (!snapshotId) return;
     try {
       const response = await api(`/game/attribute-definitions?${query({ snapshotId })}`);
+      if (serial !== state.serial) return;
       array(response.data).filter(item => item.interpretationStatus === 'APPROVED').forEach(item => els.marketAttribute.add(new Option(`${display(item.label, item.rawCode)} · ${item.rawCode}`, item.rawCode)));
-    } catch (error) { showStatus(els.marketStatus, `能力筛选定义不可用：${app.failureMessage(error)}`, true); }
+      const sort = $('#trade-market-sort');
+      [...sort.options].filter(option => option.dataset.attribute).forEach(option => option.remove());
+      array(response.data).filter(item => item.interpretationStatus === 'APPROVED').forEach(item => {
+        const option = new Option(`${display(item.label, item.rawCode)} 高→低`, `${item.rawCode}:desc`); option.dataset.attribute = 'true'; sort.add(option);
+      });
+    } catch (error) { if (serial === state.serial) showStatus(els.marketStatus, `能力筛选定义不可用：${app.failureMessage(error)}`, true); }
   }
-  async function loadMarket() {
-    if (!state.scenario) return;
+  async function loadMarket(page = state.marketPage) {
+    if (marketDrawer && marketDrawer.dialog.open && !marketFiltersApplying) return;
+    state.desk?.setDirectoryLoading?.(true);
+    const serial = ++state.marketSerial, scenarioSerial = state.serial;
+    if (!validMarketRanges()) return;
+    if (!state.scenario) { state.marketTotal = 0; state.marketPage = 1; marketPager.update(); return; }
+    const scenarioId = state.scenario.id, key = `${scenarioId}|${marketOptions(1)}`;
+    page = typeof page === 'number' ? page : 1;
+    if (key !== state.marketKey) page = 1;
+    if (!Number.isSafeInteger(page) || page < 1 || page > 1000000) { showStatus(els.marketStatus, '市场页码无效。', true); return; }
+    state.marketKey = key; marketPager.update(true);
     showStatus(els.marketStatus, '正在读取场景球员目录…');
-    els.marketRows.replaceChildren();
     try {
-      const response = await api(`/scenarios/${encodeURIComponent(state.scenario.id)}/market?${marketOptions()}`);
+      const response = await api(`/scenarios/${encodeURIComponent(scenarioId)}/market?${marketOptions(page)}`);
+      if (serial !== state.marketSerial || scenarioSerial !== state.serial || !state.scenario || state.scenario.id !== scenarioId || key !== `${scenarioId}|${marketOptions(1)}`) return;
+      const total = directoryTotal(response, array(response.data).length), pages = Math.max(1, Math.ceil(total / state.marketPageSize));
+      if (page > pages) { await loadMarket(pages); return; }
+      state.marketTotal = total; state.marketPage = page; els.marketRows.replaceChildren();
+      const positions = response.meta && response.meta.availablePositions;
+      if (Array.isArray(positions)) {
+        const select = $('#market-position'), selected = new Set([...select.selectedOptions].map(option => option.value));
+        select.replaceChildren(...positions.map(value => new Option(value, value, false, selected.has(value))));
+      }
       state.candidates = array(response.data);
-      state.candidates.forEach(player => { if (player.id && player.name) state.playerNames.set(player.id, player.name); });
+      state.candidates.forEach(player => { if (player.id) { state.playerCandidates.set(player.id, player); if (player.name) state.playerNames.set(player.id, player.name); } });
       els.initClub.replaceChildren(); state.clubs.filter(club => club.canManage === true).forEach(club => els.initClub.add(new Option(club.name, club.id)));
+      const previousPlayer = els.offerPlayer.value, previousOption = [...els.offerPlayer.options].find(option => option.value === previousPlayer);
       els.offerPlayer.replaceChildren(new Option('选择可报价球员', ''));
-      state.candidates.filter(player => player.id && player.owningClub && player.availability === 'AVAILABLE')
+      state.candidates.filter(canQuotePlayer)
         .forEach(player => els.offerPlayer.add(new Option(`${display(player.name, player.id)} · ${display(player.clubName || player.owningClub)}`, player.id)));
-      els.marketCount.textContent = String(response.meta && response.meta.total !== undefined ? response.meta.total : state.candidates.length);
+      if (previousPlayer && previousOption && ![...els.offerPlayer.options].some(option => option.value === previousPlayer)) els.offerPlayer.add(new Option(previousOption.textContent, previousPlayer));
+      if (previousPlayer) els.offerPlayer.value = previousPlayer;
+      els.marketCount.textContent = String(total);
       state.candidates.forEach(player => {
         const row = document.createElement('tr');
-        const name = document.createElement('td'); const button = document.createElement('button'); button.type = 'button'; button.className = 'data-link'; button.style.cssText = 'display:inline-flex;align-items:center;gap:2px'; button.textContent = display(player.name); button.prepend(media('player', originalPlayerId(player), display(player.name))); button.addEventListener('click', () => selectOfferPlayer(player)); name.append(button);
+        const name = document.createElement('td'); const button = document.createElement('button'); button.type = 'button'; button.className = 'data-link workspace-entity'; button.title = display(player.name); const nameText = document.createElement('span'); nameText.className = 'workspace-entity-name'; nameText.textContent = display(player.name); button.append(media('player', originalPlayerId(player), display(player.name)), nameText); button.addEventListener('click', () => showPlayerDetail(player)); name.append(button);
         row.append(name, cell(player.originType === 'GAME' ? 'FC 快照' : player.originType === 'REAL' ? '英超目录' : display(player.originType)), cell(player.clubName || clubName(player.playingClub)), cell(state.leagueNames.get(player.leagueId) || (player.leagueId ? '英超' : '未提供')), cell(availabilityLabels[player.availability] || display(player.availability)));
-        const actionCell = document.createElement('td'); const choose = document.createElement('button'); choose.type = 'button'; choose.className = 'small-action'; choose.textContent = '起草报价'; choose.disabled = !player.owningClub || player.availability !== 'AVAILABLE'; choose.title = choose.disabled ? '该球员的初始归属待核对或不可报价' : '';
-        choose.addEventListener('click', () => selectOfferPlayer(player)); actionCell.append(choose);
+        row.append(cell(player.position || '未知'), cell(player.gameAttributes && player.gameAttributes.overallrating, 'fee-text'), cell(player.age === undefined ? '未知' : player.age),
+          cell(player.simulatedValuation === undefined || player.simulatedValuation === null ? '未提供' : money(player.simulatedValuation), 'fee-text'), cell(contractLabels[player.contractStatus] || display(player.contractStatus)));
+        const actionCell = document.createElement('td'); const actions = document.createElement('div'); actions.className = 'market-actions'; const choose = document.createElement('button'); choose.type = 'button'; choose.className = 'small-action'; choose.textContent = explicitFreeAgent(player) ? '起草自由签约' : '起草报价'; choose.disabled = !canQuotePlayer(player); choose.title = choose.disabled ? '该球员的初始归属待核对或不可报价' : '';
+        choose.dataset.playerId = player.id; choose.classList.add('desk-pick-player');
+        choose.addEventListener('click', () => selectOfferPlayer(player)); actions.append(choose);
         const initialize = document.createElement('button'); initialize.type = 'button'; initialize.className = 'small-action'; initialize.textContent = '设定模拟归属';
+        initialize.hidden = explicitFreeAgent(player);
         const targetClub = state.clubs.find(club => club.id === els.initClub.value && club.canManage === true);
         initialize.disabled = Boolean(player.owningClub) || !targetClub || !state.scenario || state.scenario.ownerId !== (state.user && (state.user.id || state.user.userId));
         initialize.title = initialize.disabled ? '仅场景所有者可为待定球员初始化归属，并且须管理目标球队' : '';
-        initialize.addEventListener('click', () => initializePlayer(player)); actionCell.append(initialize);
-        const history = document.createElement('button'); history.type = 'button'; history.className = 'small-action'; history.textContent = '归属轨迹'; history.addEventListener('click', () => loadMembershipHistory(player)); actionCell.append(history);
-        row.append(actionCell); els.marketRows.append(row); 
+        initialize.addEventListener('click', () => initializePlayer(player)); actions.append(initialize);
+        const history = document.createElement('button'); history.type = 'button'; history.className = 'small-action'; history.textContent = '归属轨迹'; history.addEventListener('click', () => loadMembershipHistory(player)); actions.append(history); actionCell.append(actions);
+        row.append(actionCell); els.marketRows.append(row);
       });
+      const previousShortlist = els.shortlistPlayer.value, previousShortlistOption = [...els.shortlistPlayer.options].find(option => option.value === previousShortlist);
       els.shortlistPlayer.replaceChildren(new Option('选择场景球员', ''));
       state.candidates.forEach(player => els.shortlistPlayer.add(new Option(`${display(player.name)} · ${player.clubName || clubName(player.playingClub)}`, player.id)));
+      if (previousShortlist && previousShortlistOption && ![...els.shortlistPlayer.options].some(option => option.value === previousShortlist)) els.shortlistPlayer.add(new Option(previousShortlistOption.textContent, previousShortlist));
+      if (previousShortlist) els.shortlistPlayer.value = previousShortlist;
       els.shortlistForm.querySelector('button[type="submit"]').disabled = !state.candidates.length || !state.clubs.some(club => club.canManage === true);
-      if (!state.candidates.length) { const row = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.textContent = '当前场景没有符合条件的候选。'; row.append(td); els.marketRows.append(row); }
-      showStatus(els.marketStatus, `显示 ${state.candidates.length} 名场景球员。游戏属性筛选仅在场景返回关联数据时提供。`);
+      if (!state.candidates.length) { const row = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 11; td.textContent = '当前场景没有符合条件的候选。'; row.append(td); els.marketRows.append(row); }
+      showStatus(els.marketStatus, '');
       refreshOfferButton();
-    } catch (error) { showStatus(els.marketStatus, app.failureMessage(error), true); state.candidates = []; refreshOfferButton(); }
+      state.desk?.setDirectoryLoading?.(false);
+      if (state.desk) state.desk.refreshPicker();
+    } catch (error) { if (serial !== state.marketSerial || scenarioSerial !== state.serial || !state.scenario || state.scenario.id !== scenarioId || key !== `${scenarioId}|${marketOptions(1)}`) return; showStatus(els.marketStatus, app.failureMessage(error), true); }
+    finally { if (serial === state.marketSerial && scenarioSerial === state.serial) marketPager.update(); }
   }
   function cell(value, className) { const td = document.createElement('td'); if (className) td.className = className; td.textContent = display(value); return td; }
-  function selectOfferPlayer(player) {
+  function selectOfferPlayer(player, options = {}) {
+    if (state.desk && !options.fromDesk) { state.desk.choose(player); return; }
     const id = player.id;
-    if (!id || !player.owningClub || player.availability !== 'AVAILABLE') {
+    if (!canQuotePlayer(player)) {
       showStatus(els.offerStatus, '该球员缺少可靠模拟归属，不能起草交易报价。', true); return;
     }
     state.editingOffer = null; els.offerPlayer.disabled = false; els.targetClub.disabled = false;
     els.offerForm.querySelector('button[type="submit"]').textContent = '保存草稿 →';
+    state.playerCandidates.set(id, player); if (player.name) state.playerNames.set(id, player.name);
+    if (![...els.offerPlayer.options].some(option => option.value === id)) els.offerPlayer.add(new Option(player.name || id, id));
     els.offerPlayer.value = id;
-    const targets = state.clubs.filter(club => club.canManage === true && club.id !== player.owningClub);
+    const free=explicitFreeAgent(player);
+    if(free) {els.offerForm.elements.type.value='PERMANENT';els.offerForm.elements.fee.value='0';els.offerForm.elements.upfrontAmount.value='0';els.offerForm.elements.installments.value='';els.loanEnd.hidden=true;els.offerForm.elements.loanEndAt.required=false;}
+    els.offerForm.elements.type.disabled=free;els.offerForm.elements.fee.readOnly=free;els.offerForm.elements.upfrontAmount.readOnly=free;els.offerForm.elements.installments.readOnly=free;
+    const actingClub = selectedClubId(), selling = actingClub === player.owningClub;
+    const targets = state.clubs.filter(club => club.id !== player.owningClub && (selling || club.id === actingClub));
     els.targetClub.replaceChildren();
     targets.forEach(club => els.targetClub.add(new Option(club.name, club.id)));
+    els.targetClub.disabled = !selling;
+    els.targetClub.closest('.filter-field').querySelector('span').textContent = selling ? '买方球队' : '我方球队';
     if (!targets.length) showStatus(els.offerStatus, '没有可代表且不同于球员当前归属的目标球队。', true);
-    else showStatus(els.offerStatus, `球员当前归属：${player.clubName || clubName(player.owningClub)}。选择目标队后可起草报价。`);
+    else showStatus(els.offerStatus, free ? '已明确设定为模拟自由球员：转会费为 0，仍须谈妥个人合同。' : `${selling ? '出售' : '买入'} · ${player.clubName || clubName(player.owningClub)}。`);
     refreshOfferButton();
-    showSimTab('offers');
-    $('#offer-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    resetDraftExtras();
+    if (!options.fromDesk) { showSimTab('offers'); $('#offer-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }
   function localTimeToIso(value) {
     if (!value) return '';
@@ -278,40 +1245,85 @@
   }
   async function createOffer(event) {
     event.preventDefault();
-    if (!state.scenario) return;
+    if (!state.scenario || state.savingOffer) return;
+    const operation = tradeOperationContext(null); if (!operation) return;
+    const draft = state.draftGeneration || 0, editingAtStart = state.editingOffer && state.editingOffer.id || null;
     const form = new FormData(els.offerForm);
-    const toClub = String(form.get('actingClub') || els.targetClub.value || '');
+    const toClub = els.targetClub.value || '';
+    const actingClub = selectedClubId();
     const playerSelectId = els.offerPlayer.value;
-    const candidate = state.editingOffer ? { id: state.editingOffer.playerId, owningClub: state.editingOffer.fromClub } : state.candidates.find(item => item.id === playerSelectId);
+    const selected = state.playerCandidates.get(playerSelectId);
+    const candidate = state.editingOffer ? { id: state.editingOffer.playerId, owningClub: state.editingOffer.fromClub } : explicitFreeAgent(selected) ? {...selected,owningClub:'SIMULATION:FREE_AGENT'} : selected;
     const fee = String(form.get('fee') || '').trim();
     const expiresAt = localTimeToIso(String(form.get('expiresAt') || ''));
-    const type = String(form.get('type'));
+    const type = els.offerForm.elements.type.value;
     const loanEndAt = localTimeToIso(String(form.get('loanEndAt') || ''));
-    if (!candidate || !candidate.owningClub || !toClub || candidate.owningClub === toClub || !/^[0-9]+(?:\.[0-9]{1,2})?$/.test(fee) || !expiresAt) {
+    if (!candidate || !candidate.owningClub || !toClub || !actingClub || ![candidate.owningClub, toClub].includes(actingClub) || candidate.owningClub === toClub || !formNumber(fee) || !expiresAt) {
       showStatus(els.offerStatus, '请选择有可靠归属的球员和不同的目标球队，并填写金额与到期时间。', true); return;
     }
     if (type === 'LOAN' && !loanEndAt) { showStatus(els.offerStatus, '租借报价必须填写租借结束时间。', true); return; }
+    const upfrontText = String(form.get('upfrontAmount') || '').trim();
+    const installmentLines = String(form.get('installments') || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    const installments = [];
+    for (const amount of installmentLines) {
+      if (!formNumber(amount)) { showStatus(els.offerStatus, '分期每行填写一笔非负金额。', true); return; }
+      installments.push({ amount });
+    }
+    const installmentLimit = tradeLimit('maxInstallments',state.editingOffer);
+    if (installments.length > installmentLimit) { showStatus(els.offerStatus, `最多 ${installmentLimit} 期分期。`, true); return; }
+    if (upfrontText && !formNumber(upfrontText)) { showStatus(els.offerStatus, '立即支付金额应为非负 GBP 数值。', true); return; }
+    const upfrontAmount = upfrontText || (installments.length ? '' : fee);
+    if (installments.length && !upfrontAmount) { showStatus(els.offerStatus, '设置分期时请填写立即支付金额。', true); return; }
+    const sum = installments.reduce((total, item) => total + Number(item.amount), Number(upfrontAmount));
+    if (Math.abs(sum - Number(fee)) > 0.001) { showStatus(els.offerStatus, '立即支付与后续分期之和必须等于模拟总费用。', true); return; }
+    const extras = readTradeExtras(els.offerForm.tradeExtrasHost, els.offerStatus); if (!extras) return;
+    if (extras.useReleaseClause && Number(fee)<Number(els.offerForm.tradeExtrasHost.releaseAmount)) {showStatus(els.offerStatus,'报价须达到已设定的模拟解约金。',true);return;}
+    const saveSerial = state.offerSaveSerial = (state.offerSaveSerial || 0) + 1;
+    const current = () => saveSerial === state.offerSaveSerial && operation.isContextCurrent() && draft === (state.draftGeneration || 0)
+      && editingAtStart === (state.editingOffer && state.editingOffer.id || null);
+    state.savingOffer = true; els.offerForm.inert = true; els.offerForm.setAttribute('aria-busy', 'true'); refreshOfferButton();
     showStatus(els.offerStatus, '正在保存模拟报价草稿…');
     try {
       const editing = state.editingOffer;
-      const response = await api(editing ? `/offers/${encodeURIComponent(editing.id)}` : `/scenarios/${encodeURIComponent(state.scenario.id)}/offers`, {
+      const response = await api(editing ? `/offers/${encodeURIComponent(editing.id)}` : `/scenarios/${encodeURIComponent(operation.scenarioId)}/offers`, {
         method: editing ? 'PUT' : 'POST',
-        body: JSON.stringify({ playerId: candidate.id, fromClub: candidate.owningClub, toClub, actingClub: toClub, type, fee, currency: 'GBP', expiresAt, ...(editing ? { expectedVersion: editing.version, idempotencyKey: randomKey() } : {}), ...(type === 'LOAN' ? { loanEndAt } : {}) })
+        body: JSON.stringify({ playerId: candidate.id, fromClub: candidate.owningClub, toClub, actingClub, type, fee, upfrontAmount, installments, ...extras, currency: 'GBP', expiresAt, ...(editing ? { expectedVersion: editing.version, idempotencyKey: randomKey() } : {}), ...(type === 'LOAN' ? { loanEndAt } : {}) })
       });
+      if (!current()) return;
       const offer = response.data || {};
-      showStatus(els.offerStatus, `${editing ? '草稿已更新' : '草稿已保存'}：${playerName(offer.playerId)}。提交后请切换来源球队及收件箱处理。`);
+      showStatus(els.offerStatus, `${editing ? '草稿已更新' : '草稿已保存'}：${playerName(offer.playerId)}。在我的谈判中继续。`);
       state.editingOffer = null; els.offerPlayer.disabled = false; els.targetClub.disabled = false;
+      state.savingOffer = false;
       els.offerForm.querySelector('button[type="submit"]').textContent = '保存草稿 →';
-      els.actingClub.value = toClub; els.offerBox.value = 'outbox'; els.offerStatusFilter.value = '';
+      els.actingClub.value = actingClub; els.offerBox.value = candidate.owningClub === actingClub ? 'all' : 'outbox'; els.offerStatusFilter.value = '';
+      renderTradeWorkbench(offer);
+      if (state.desk) state.desk.onSaved(offer);
+      else showSimTab('offers');
       await loadOffers();
-    } catch (error) { showStatus(els.offerStatus, app.failureMessage(error), true); }
+    } catch (error) { if (current()) showStatus(els.offerStatus, app.failureMessage(error), true); }
+    finally { if (saveSerial === state.offerSaveSerial) { state.savingOffer = false; els.offerForm.inert = false; els.offerForm.removeAttribute('aria-busy'); refreshOfferButton(); } }
   }
 
-  async function loadOffers() {
-    if (!state.scenario || !selectedClubId()) { els.offerRows.replaceChildren(); showStatus(els.offersStatus, '先选择场景中可代表的球队。'); return; }
+  function offersContext() { return query({ actingClub: selectedClubId(), box: els.offerBox.value, status: els.offerStatusFilter.value }); }
+  function offerRowActions(offer) {
+    return (Array.isArray(offer.allowedActions) ? offer.allowedActions : []).filter(action =>
+      ['edit','delete','withdraw','reject','cancel'].includes(action) && (!['reject','cancel'].includes(action) || [offer.fromClub,offer.toClub].includes(selectedClubId())));
+  }
+  async function loadOffers(page = state.offersPage) {
+    const serial = ++state.offersSerial, scenarioSerial = state.serial;
+    if (!state.scenario || !selectedClubId()) { state.offersTotal = 0; state.offersPage = 1; offersPager.update(); els.offerRows.replaceChildren(); showStatus(els.offersStatus, '请先选择阵容存档。'); return; }
+    const scenarioId = state.scenario.id, key = `${scenarioId}|${offersContext()}`;
+    page = typeof page === 'number' ? page : 1;
+    if (key !== state.offersKey) page = 1;
+    if (!Number.isSafeInteger(page) || page < 1 || page > 1000000) { showStatus(els.offersStatus, '报价页码无效。', true); return; }
+    state.offersKey = key; offersPager.update(true);
     showStatus(els.offersStatus, '正在读取报价…');
     try {
-      const response = await api(`/scenarios/${encodeURIComponent(state.scenario.id)}/offers?${query({ actingClub: selectedClubId(), box: els.offerBox.value, status: els.offerStatusFilter.value, page: 1, pageSize: 100 })}`);
+      const response = await api(`/scenarios/${encodeURIComponent(scenarioId)}/offers?${offersContext()}&${query({ page, pageSize: state.offersPageSize })}`);
+      if (serial !== state.offersSerial || scenarioSerial !== state.serial || !state.scenario || state.scenario.id !== scenarioId || key !== `${scenarioId}|${offersContext()}`) return;
+      const total = directoryTotal(response, array(response.data).length), pages = Math.max(1, Math.ceil(total / state.offersPageSize));
+      if (page > pages) { await loadOffers(pages); return; }
+      state.offersTotal = total; state.offersPage = page;
       state.offers = array(response.data); els.offerRows.replaceChildren();
       state.offers.forEach(offer => {
         const row = document.createElement('tr');
@@ -319,7 +1331,9 @@
         row.append(cell(`${typeLabels[offer.type] || display(offer.type)} · ${display(offer.currency, 'GBP')} ${display(offer.fee)}`, 'fee-text'));
         const statusCell = document.createElement('td'); const tag = document.createElement('span'); tag.className = `state-tag ${offer.status}`; tag.textContent = statusLabels[offer.status] || display(offer.status); statusCell.append(tag); row.append(statusCell);
         const actionCell = document.createElement('td'); const actions = document.createElement('div'); actions.className = 'offer-actions';
-        (Array.isArray(offer.allowedActions) ? offer.allowedActions.filter(action => ['accept', 'reject'].includes(action) ? selectedClubId() === offer.fromClub : action === 'cancel' ? true : selectedClubId() === offer.toClub) : []).forEach(action => {
+        const open = document.createElement('button'); open.type = 'button'; open.className = 'small-action'; open.textContent = '查看交易';
+        open.addEventListener('click', () => { renderTradeWorkbench(offer); $('.trade-workbench').scrollIntoView({ behavior: 'smooth', block: 'start' }); }); actions.append(open);
+        offerRowActions(offer).forEach(action => {
           const button = document.createElement('button'); button.type = 'button'; button.className = `small-action${['reject', 'cancel', 'delete'].includes(action) ? ' danger' : ''}`; button.textContent = ({ submit: '提交', accept: '接受', reject: '拒绝', withdraw: '撤回', cancel: '取消成交', complete: '确认成交', delete: '删除草稿', edit: '编辑草稿' })[action] || action;
           button.addEventListener('click', () => actOnOffer(offer, action)); actions.append(button);
         });
@@ -327,64 +1341,68 @@
         actionCell.append(actions); row.append(actionCell); els.offerRows.append(row);
       });
       if (!state.offers.length) { const row = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 5; td.textContent = '此方向与状态下没有报价。'; row.append(td); els.offerRows.append(row); }
-      showStatus(els.offersStatus, `${state.offers.length} 条报价；操作按钮由后端 allowedActions 决定。`);
-    } catch (error) { showStatus(els.offersStatus, app.failureMessage(error), true); }
+      showStatus(els.offersStatus, '');
+      if (state.selectedOffer) {
+        const latest = state.offers.find(offer => offer.id === state.selectedOffer.id);
+        if (latest) renderTradeWorkbench(latest);
+      }
+    } catch (error) { if (serial !== state.offersSerial || scenarioSerial !== state.serial || !state.scenario || state.scenario.id !== scenarioId || key !== `${scenarioId}|${offersContext()}`) return; showStatus(els.offersStatus, app.failureMessage(error), true); }
+    finally { if (serial === state.offersSerial && scenarioSerial === state.serial) offersPager.update(); }
   }
   async function actOnOffer(offer, action) {
+    const operation = tradeOperationContext(offer); if (!operation) return;
     if (action === 'edit') { editOffer(offer); return; }
     const actionLabels = { submit: '提交', accept: '接受', reject: '拒绝', withdraw: '撤回', cancel: '取消', complete: '确认成交', delete: '删除草稿' };
+    if (!Object.hasOwn(actionLabels,action)) return;
     let reason;
-    if (['reject', 'cancel'].includes(action)) { reason = await app.prompt(`${actionLabels[action]}原因`); if (reason === null) return; if (!reason.trim()) { showStatus(els.offersStatus, '请填写操作原因。', true); return; } }
-    if (action === 'complete' && !(await app.confirm('确认成交？只有此操作会在模拟场景中变更球员归属。'))) return;
-    const body = { actingClub: selectedClubId(), expectedVersion: offer.version, idempotencyKey: randomKey(), ...(reason ? { reason } : {}) };
+    if (['reject', 'cancel'].includes(action)) {
+      reason = await app.prompt(`${actionLabels[action]}原因`);
+      if (!operation.isCurrent() || reason === null) return;
+      reason = reason.trim(); if (!reason) { showStatus(els.offersStatus, '请填写操作原因。', true); return; }
+    }
+    if (action === 'complete' && (!(await app.confirm('确认成交？只有此操作会在模拟场景中变更球员归属。')) || !operation.isCurrent())) return;
+    if (!operation.isCurrent()) return;
+    const body = { actingClub: operation.actingClub, expectedVersion: offer.version, ...(reason ? { reason } : {}) };
+    const key = commandKey(action,offer.id,offer.version,body), payload = { ...body, idempotencyKey:key.idempotencyKey };
     showStatus(els.offersStatus, `正在${actionLabels[action] || action}…`);
     try {
-      if (action === 'delete') await api(`/offers/${encodeURIComponent(offer.id)}`, { method: 'DELETE', body: JSON.stringify(body) });
-      else await api(`/offers/${encodeURIComponent(offer.id)}/${action}`, { method: 'POST', body: JSON.stringify(body) });
+      if (action === 'delete') await api(`/offers/${encodeURIComponent(offer.id)}`, { method: 'DELETE', body: JSON.stringify(payload) });
+      else await api(`/offers/${encodeURIComponent(offer.id)}/${action}`, { method: 'POST', body: JSON.stringify(payload) });
+      state.commandKeys.delete(key.signature);
+      if (!operation.isCurrent()) return;
       showStatus(els.offersStatus, `操作完成：${actionLabels[action] || action}。`);
-      await loadOffers();
-      if (action === 'complete') { await loadMarket(); await loadTransfers(); await loadScenarios(state.scenario.id); showSimTab('history'); }
-    } catch (error) { showStatus(els.offersStatus, app.failureMessage(error), true); }
+      if (action === 'complete') {
+        await Promise.all([loadOffers(),loadMarket(1),loadTransfers(),loadTradeContext(),loadObligations()]);
+        if (operation.isContextCurrent() && operation.selectedOfferId === (state.selectedOffer && state.selectedOffer.id || null)) renderHistoryFinance();
+      } else await loadOffers();
+    } catch (error) { if (operation.isCurrent()) showStatus(els.offersStatus, app.failureMessage(error), true); }
   }
+  function transferFilters() { return query({ clubId:els.transferClub.value, type:els.transferType.value, player:els.transferPlayer.value.trim().toLocaleLowerCase() }); }
   async function loadTransfers() {
+    const serial = state.transfersSerial = (state.transfersSerial || 0) + 1;
     state.membershipSerial += 1;
     els.membershipHistory.hidden = true;
     els.membershipHistory.replaceChildren();
     if (!state.scenario) return;
+    const scenarioSerial = state.serial, scenarioId = state.scenario.id, actingClub = selectedClubId(), filters = transferFilters();
+    const clubId = els.transferClub.value, type = els.transferType.value, nameFilter = els.transferPlayer.value.trim().toLocaleLowerCase();
+    const current = () => serial === state.transfersSerial && scenarioSerial === state.serial && state.scenario && state.scenario.id === scenarioId && selectedClubId() === actingClub && filters === transferFilters();
     showStatus(els.transferStatus, '正在读取模拟成交历史…');
     try {
-      const response = await api(`/scenarios/${encodeURIComponent(state.scenario.id)}/transfers?${query({ clubId: els.transferClub.value, type: els.transferType.value })}`);
+      const response = await api(`/scenarios/${encodeURIComponent(scenarioId)}/transfers?${query({ clubId,type })}`);
+      if (!current()) return;
       const data = response.data || {}; const transfers = Array.isArray(data.transfers) ? data.transfers : [];
       els.transfers.replaceChildren();
-      const nameFilter = els.transferPlayer.value.trim().toLocaleLowerCase();
-      transfers.filter(item => !nameFilter || playerName(item.playerId).toLocaleLowerCase().includes(nameFilter)).forEach(item => {
+      const matches = transfers.filter(item => !nameFilter || playerName(item.playerId).toLocaleLowerCase().includes(nameFilter));
+      matches.forEach(item => {
         const row = document.createElement('tr'); row.append(cell(timestamp(item.completedAt))); const playerCell = document.createElement('td'); const playerButton = document.createElement('button'); playerButton.type = 'button'; playerButton.className = 'data-link'; playerButton.textContent = playerName(item.playerId); playerButton.addEventListener('click', () => loadMembershipHistory({ id: item.playerId, name: playerName(item.playerId) })); playerCell.append(playerButton); row.append(playerCell, cell(`${clubName(item.fromClub)} → ${clubName(item.toClub)}`), cell(typeLabels[item.type] || display(item.type)), cell(`${display(item.currency, 'GBP')} ${display(item.fee)}`, 'fee-text')); els.transfers.append(row);
       });
-      if (!transfers.length) { const row = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 5; td.textContent = '当前场景尚无成交记录。'; row.append(td); els.transfers.append(row); }
-      showStatus(els.transferStatus, `${transfers.length} 笔模拟成交；此处不代表现实交易。`);
-    } catch (error) { showStatus(els.transferStatus, app.failureMessage(error), true); }
+      if (!matches.length) { const row = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 5; td.textContent = transfers.length ? '没有符合当前筛选的成交记录。' : '当前场景尚无成交记录。'; row.append(td); els.transfers.append(row); }
+      showStatus(els.transferStatus, `${matches.length} 笔模拟成交 · SIMULATION`);
+    } catch (error) { if (current()) showStatus(els.transferStatus, app.failureMessage(error), true); }
   }
-  async function advanceClock() {
-    if (!state.scenario || !els.clockTime.value) { showStatus(els.clockStatus, '请选择新的模拟时间。', true); return; }
-    const newTime = localTimeToIso(els.clockTime.value);
-    const body = { newTime, expectedVersion: state.scenario.version, idempotencyKey: randomKey() };
-    showStatus(els.clockStatus, '先检查到期报价与归还租借…');
-    try {
-      const previewResponse = await api(`/scenarios/${encodeURIComponent(state.scenario.id)}/clock`);
-      const preview = previewResponse.data || {}; const targetMs = new Date(newTime).getTime();
-      const activeOffers = Array.isArray(preview.openOffers) ? preview.openOffers : [];
-      const activeLoans = Array.isArray(preview.activeLoans) ? preview.activeLoans : [];
-      const expires = activeOffers.filter(item => Number(item.expiresAt) <= targetMs);
-      const returns = activeLoans.filter(item => item.status === 'ACTIVE' && Number(item.endsAt) <= targetMs);
-      els.clockPreview.textContent = `当前模拟时间 ${display(preview.simulationClock, state.scenario.simulationClock)} → ${new Date(targetMs).toLocaleString()}；预计过期报价 ${expires.length} 笔，租借归还 ${returns.length} 笔。`;
-      if (!(await app.confirm(`推进后预计会处理 ${expires.length} 笔到期报价、${returns.length} 笔租借归还。只影响当前模拟场景，继续吗？`))) { showStatus(els.clockStatus, '已取消推进。'); return; }
-      showStatus(els.clockStatus, '正在推进模拟时钟并处理预览中的项目…');
-      const response = await api(`/scenarios/${encodeURIComponent(state.scenario.id)}/clock/advance`, { method: 'POST', body: JSON.stringify(body) });
-      const data = response.data || {};
-      showStatus(els.clockStatus, `时间已推进。到期报价 ${display(data.expiredOffers, '0')} 条；租借回归 ${display(data.returnedLoans, '0')} 人。`);
-      await loadScenarios(state.scenario.id); await loadOffers(); await loadTransfers();
-    } catch (error) { showStatus(els.clockStatus, app.failureMessage(error), true); }
-  }
+  async function advanceClock() { showStatus(els.clockStatus, '时间自动读取电脑系统时间，无需手动推进。'); }
+
   async function initializePlayer(player) {
     const clubId = els.initClub.value; const reason = els.initReason.value.trim();
     if (!clubId || !reason) { showStatus(els.marketStatus, '为未定归属球员指定已管理的初始代表队并填写模拟设定依据。', true); return; }
@@ -415,45 +1433,54 @@
     } catch (error) { if (serial === state.membershipSerial) panel.textContent = app.failureMessage(error); }
   }
   async function loadShortlist() {
-    if (!state.scenario || !selectedClubId()) { els.shortlistContent.textContent = '选择可代表球队后读取场景候选名单。'; return; }
+    if (!state.scenario || !selectedClubId()) { els.shortlistContent.textContent = '选择阵容存档后读取候选名单。'; return; }
+    const serial = state.serial, saveId = state.selectedSave && state.selectedSave.id, scenarioId = state.scenario.id, actingClub = selectedClubId();
+    const current = () => serial === state.serial && state.selectedSave && state.selectedSave.id === saveId && selectedClubId() === actingClub;
     els.shortlistContent.textContent = '正在读取…';
     try {
-      const response = await api(`/scenarios/${encodeURIComponent(state.scenario.id)}/shortlist?${query({ actingClub: els.shortlistClub.value })}`);
+      const response = await api(`/scenarios/${encodeURIComponent(scenarioId)}/shortlist?${query({ actingClub })}`);
+      if (!current()) return;
       const entries = array(response.data); els.shortlistContent.replaceChildren();
       entries.forEach(entry => {
         const row = document.createElement('div'); row.className = 'personal-entry';
         const info = document.createElement('div'); const strong = document.createElement('strong');
         const player = state.candidates.find(item => item.id === entry.playerId); strong.textContent = display(player && player.name, playerName(entry.playerId));
-        const small = document.createElement('small'); small.textContent = display(entry.note, '无备注'); info.append(strong, small); row.append(info);
+        strong.title = strong.textContent; const small = document.createElement('small'); small.textContent = display(entry.note, ''); small.hidden = !entry.note; info.append(strong, small); row.append(info);
         const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'delete-personal'; remove.textContent = '移除'; remove.addEventListener('click', async () => {
-          try { await api(`/scenarios/${encodeURIComponent(state.scenario.id)}/shortlist/${encodeURIComponent(entry.id)}`, { method: 'DELETE', body: JSON.stringify({ actingClub: els.shortlistClub.value }) }); await loadShortlist(); }
-          catch (error) { showStatus(els.shortlistStatus, app.failureMessage(error), true); }
+          if (!current()) return;
+          try { await api(`/scenarios/${encodeURIComponent(scenarioId)}/shortlist/${encodeURIComponent(entry.id)}`, { method: 'DELETE', body: JSON.stringify({ actingClub }) }); if (current()) await loadShortlist(); }
+          catch (error) { if (current()) showStatus(els.shortlistStatus, app.failureMessage(error), true); }
         }); row.append(remove); els.shortlistContent.append(row);
       });
       if (!entries.length) els.shortlistContent.textContent = '此代表球队的场景名单为空。';
-      showStatus(els.shortlistStatus, `${entries.length} 项；只保存在当前模拟场景。`);
-    } catch (error) { els.shortlistContent.textContent = app.failureMessage(error); }
+      showStatus(els.shortlistStatus, `${entries.length} 名候选`);
+    } catch (error) { if (current()) els.shortlistContent.textContent = app.failureMessage(error); }
   }
   async function addShortlist(event) {
     event.preventDefault(); if (!state.scenario) return;
+    const operation = tradeOperationContext(null); if (!operation) return;
     const data = new FormData(els.shortlistForm);
     try {
-      await api(`/scenarios/${encodeURIComponent(state.scenario.id)}/shortlist?${query({ actingClub: data.get('actingClub') })}`, { method: 'POST', body: JSON.stringify({ actingClub: data.get('actingClub'), playerId: data.get('playerId'), note: data.get('note') || '' }) });
+      await api(`/scenarios/${encodeURIComponent(operation.scenarioId)}/shortlist?${query({ actingClub: operation.actingClub })}`, { method: 'POST', body: JSON.stringify({ actingClub: operation.actingClub, playerId: data.get('playerId'), note: data.get('note') || '' }) });
+      if (!operation.isContextCurrent()) return;
       showStatus(els.shortlistStatus, '已加入场景候选名单。'); await loadShortlist();
-    } catch (error) { showStatus(els.shortlistStatus, app.failureMessage(error), true); }
-  }
-  async function assignManager(event) {
-    event.preventDefault(); if (!state.scenario) return;
-    const data = new FormData(els.managerForm);
-    try {
-      await api(`/scenarios/${encodeURIComponent(state.scenario.id)}/managers`, { method: 'POST', body: JSON.stringify({ clubId: data.get('clubId'), userId: String(data.get('userId')).trim(), active: true }) });
-      showStatus(els.managerStatus, '已授予工作空间成员场景球队管理权。'); await selectScenario(state.scenario.id);
-    } catch (error) { showStatus(els.managerStatus, app.failureMessage(error), true); }
+    } catch (error) { if (operation.isContextCurrent()) showStatus(els.shortlistStatus, app.failureMessage(error), true); }
   }
   async function onSession(detail) {
-    state.user = detail && detail.user; state.workspaces = detail && Array.isArray(detail.workspaces) ? detail.workspaces : [];
+    const previousUserId = state.user && state.user.id;
+    state.user = detail && detail.user;
+    if (previousUserId !== (state.user && state.user.id)) {
+      cancelTradeEntry();
+      state.serial++; state.scenario = null; state.rules = null; state.selectedOffer = null; state.dismissedSigningCards.clear();
+      state.saves = []; state.selectedSave = null; state.saveLoading = false; renderSavePicker();
+      state.tradeContextKey = null; state.finance = state.context = state.roster = null;
+      renderTradeFinance(); renderTradeRoster(); renderTradeWorkbench(null);
+      state.savedSelection = readTradeSelection();
+    }
     showLoginState();
   }
+  tradeUI();
+  setupTradeDesk();
   els.loginForm.addEventListener('submit', async event => {
     event.preventDefault(); const form = new FormData(els.loginForm);
     const submit = els.loginForm.querySelector('button[type="submit"]'); submit.disabled = true; els.loginForm.setAttribute('aria-busy', 'true');
@@ -462,50 +1489,76 @@
       await api('/session', { method: 'POST', body: JSON.stringify({ username: String(form.get('username')).trim(), password: String(form.get('password')) }) });
       els.loginForm.reset(); await app.refreshSession();
       showStatus(els.loginStatus, '登录成功。');
-    } catch (error) { showStatus(els.loginStatus, app.failureMessage(error), true); }
+    } catch (error) { showStatus(els.loginStatus, app.failureMessage(error, 'login'), true); }
     finally { submit.disabled = false; els.loginForm.setAttribute('aria-busy', 'false'); }
   });
-  els.scenarioForm.addEventListener('submit', createScenario);
-  els.loadScenarios.addEventListener('click', () => loadScenarios());
-  els.scenarioSelect.addEventListener('change', () => selectScenario(els.scenarioSelect.value));
   els.marketSearch.addEventListener('click', loadMarket);
-  [els.marketLeague, els.marketClub, els.marketOrigin, $('#market-position'), els.marketAttribute].forEach(el => el.addEventListener('change', loadMarket));
+  [els.marketLeague, els.marketClub, els.marketOrigin, $('#market-position'), $('#market-overall-min'), $('#market-overall-max'), $('#market-potential-min'), $('#market-potential-max')].forEach(el => el.addEventListener('change', () => loadMarket(1)));
   els.marketKeyword.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); loadMarket(); } });
   function showSimTab(tabName) {
+    if (state.desk && tabName === 'market') tabName = 'desk';
     document.querySelectorAll('[data-sim-tab]').forEach(item => { const active = item.dataset.simTab === tabName; item.classList.toggle('active', active); if (active) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current'); });
     document.querySelectorAll('[data-sim-section]').forEach(section => { section.hidden = section.dataset.simSection !== tabName; });
   }
   function inputLocalTime(value) { const d = new Date(value); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
   function editOffer(offer) {
+    state.draftGeneration = (state.draftGeneration || 0) + 1;
+    state.offerSaveSerial = (state.offerSaveSerial || 0) + 1; state.savingOffer = false; els.offerForm.inert = false;
     state.editingOffer = offer;
     if (![...els.offerPlayer.options].some(item => item.value === offer.playerId)) els.offerPlayer.add(new Option(playerName(offer.playerId), offer.playerId));
     els.offerPlayer.value = offer.playerId; els.offerPlayer.disabled = true;
     els.targetClub.replaceChildren(new Option(clubName(offer.toClub), offer.toClub)); els.targetClub.disabled = true;
     els.offerForm.elements.type.value = offer.type; els.offerForm.elements.fee.value = offer.fee;
+    const free = offer.fromClub === 'SIMULATION:FREE_AGENT';
+    els.offerForm.elements.type.disabled=free;els.offerForm.elements.fee.readOnly=free;els.offerForm.elements.upfrontAmount.readOnly=free;els.offerForm.elements.installments.readOnly=free;
+    els.offerForm.elements.upfrontAmount.value = display(offer.terms && offer.terms.upfrontAmount, display(offer.upfrontAmount, offer.fee));
+    els.offerForm.elements.installments.value = (Array.isArray(offer.terms && offer.terms.installments) ? offer.terms.installments : Array.isArray(offer.installments) ? offer.installments : []).map(item => item.amount).join('\n');
     els.offerForm.elements.expiresAt.value = inputLocalTime(offer.expiresAt);
     els.offerForm.elements.loanEndAt.value = offer.loanEndAt ? inputLocalTime(offer.loanEndAt) : '';
     els.loanEnd.hidden = offer.type !== 'LOAN'; els.offerForm.elements.loanEndAt.required = offer.type === 'LOAN';
     els.offerForm.querySelector('button[type="submit"]').textContent = '保存草稿修改 →';
-    showStatus(els.offerStatus, `编辑 ${playerName(offer.playerId)} 的草稿；版本 ${offer.version}。`);
-    showSimTab('offers'); els.offerForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    resetDraftExtras(offer);
+    showStatus(els.offerStatus, `编辑 ${playerName(offer.playerId)} 的草稿`);
+    if (state.desk) { state.desk.edit(offer); showSimTab('desk'); }
+    else showSimTab('offers');
+    refreshOfferButton();
+    els.offerForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   document.querySelectorAll('[data-sim-tab]').forEach(button => button.addEventListener('click', () => {
     showSimTab(button.dataset.simTab);
-    if (button.dataset.simTab === 'offers') loadOffers(); if (button.dataset.simTab === 'history') loadTransfers();
+    if (button.dataset.simTab === 'offers') loadOffers();
+    if (button.dataset.simTab === 'pending') loadObligations();
+    if (button.dataset.simTab === 'history') { loadTransfers(); renderHistoryFinance(); }
   }));
   showSimTab('market');
   $('#load-offers').addEventListener('click', loadOffers);
-  els.actingClub.addEventListener('change', loadOffers);
+  els.offerPlayer.addEventListener('change', () => { const player = state.playerCandidates.get(els.offerPlayer.value); if (player) selectOfferPlayer(player); });
   els.offerBox.addEventListener('change', loadOffers);
   els.offerStatusFilter.addEventListener('change', loadOffers);
   $('#load-transfers').addEventListener('click', loadTransfers);
   els.transferPlayer.addEventListener('input', loadTransfers);
   [els.transferClub, els.transferType].forEach(el => el.addEventListener('change', loadTransfers));
   els.advanceClock.addEventListener('click', advanceClock);
-  els.shortlistForm.addEventListener('submit', addShortlist); $('#load-shortlist').addEventListener('click', loadShortlist); els.shortlistClub.addEventListener('change', loadShortlist); els.managerForm.addEventListener('submit', assignManager);
+  els.shortlistForm.addEventListener('submit', addShortlist); $('#load-shortlist').addEventListener('click', loadShortlist); els.shortlistClub.addEventListener('change', loadShortlist);
   els.offerForm.addEventListener('submit', createOffer);
   els.offerForm.elements.type.addEventListener('change', () => { const isLoan = els.offerForm.elements.type.value === 'LOAN'; els.loanEnd.hidden = !isLoan; els.loanEnd.querySelector('input').required = isLoan; });
   window.addEventListener('fc:session', event => onSession(event.detail));
-  window.addEventListener('fc:navigate', event => { if (event.detail && event.detail.view === 'simulation' && state.user && !state.scenarios.length) loadScenarios(); });
+  window.addEventListener('fc:open-trade-lineup',event => openTradeLineup(event.detail));
+  window.addEventListener('fc:agent-trade-updated',event => {
+    if (state.selectedSave && event.detail && state.selectedSave.id === event.detail.lineupId) loadLineupSaves(state.selectedSave.id);
+  });
+  window.addEventListener('fc:navigate', event => {
+    if (event.detail && event.detail.view === 'simulation' && state.user) {
+      loadLineupSaves(state.selectedSave && state.selectedSave.id || undefined);
+    }
+  });
+  if (window.fcWorkspaceControls) {
+    const basic = document.querySelector('.market-filters');
+    if (basic) {
+      const settings = document.createElement('div'); settings.className = 'market-settings-fields'; basic.before(settings); settings.append(basic);
+      const advanced = document.querySelector('.trade-advanced'); if (advanced) {advanced.open = true; settings.append(advanced);}
+      marketDrawer = window.fcWorkspaceControls.mountFilters(settings, {title:'市场候选筛选',readExtra:()=>state.attributeRanges,writeExtra:value=>{if(value){state.attributeRanges=value;renderRangeChips();}},apply:async()=>{marketFiltersApplying=true;try{await loadMarket(1);}finally{marketFiltersApplying=false;}}});
+    }
+  }
   onSession(app.getSession());
 })();

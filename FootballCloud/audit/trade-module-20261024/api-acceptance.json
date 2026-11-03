@@ -1,0 +1,280 @@
+{
+  "baseUrl": "http://127.0.0.1:8098/football-portal/api/v1",
+  "startedAt": "2026-10-24T17:31:18",
+  "checks": [
+    {
+      "name": "Isolated GAME scene with 20 clubs, explicit budget and one selected lineup",
+      "result": "PASS",
+      "detail": {
+        "scenarioId": "scenario-ebdab99a-f910-496f-a08d-a0340f58b7d0",
+        "players": 546,
+        "budget": "2000000000.00"
+      },
+      "seconds": 0.03
+    },
+    {
+      "name": "Counter, revised price, contract, atomic buy, exact retry and payload conflict",
+      "result": "PASS",
+      "detail": {
+        "offerId": "offer-86d44b3e-de30-4766-817a-9678a0d53624",
+        "playerId": "sim-player-fffdc7bf-6a70-4701-918f-043973c8e755",
+        "fee": "765325.00"
+      },
+      "seconds": 0.44
+    },
+    {
+      "name": "Sale credits cash and removes only selected lineup slot",
+      "result": "PASS",
+      "detail": {
+        "offerId": "offer-6e70862a-10f3-4000-9e02-02fdd73c7594",
+        "removedOnlyFrom": "lineup-7051813a-3152-462b-a19d-e2d4c7ec8ba9"
+      },
+      "seconds": 0.21
+    },
+    {
+      "name": "Installment reserves future cost and manual payment occurs once",
+      "result": "PASS",
+      "detail": {
+        "offerId": "offer-27dbfb30-a8c3-4d45-bf31-7592bc393c50",
+        "obligationId": "obligation-c7a2b69c-f1e4-41a4-b1e0-2b4bd1b32767"
+      },
+      "seconds": 0.24
+    },
+    {
+      "name": "Loan retains ownership, clock does not auto-return, explicit return is idempotent",
+      "result": "PASS",
+      "detail": {
+        "loanId": "loan-d3a3b2d0-54d7-4789-a736-9cee8b2baa51",
+        "offerId": "offer-cfc68e29-7acf-447b-9cae-9d05179a25be"
+      },
+      "seconds": 0.23
+    },
+    {
+      "name": "Optional loan buyout changes ownership only after manual payment",
+      "result": "PASS",
+      "detail": {
+        "loanId": "loan-2eb8f3fd-081e-423d-ba0f-b257a249cedc",
+        "offerId": "offer-20348883-0bb3-4a1f-95d6-63cb4f101fa8"
+      },
+      "seconds": 0.35
+    },
+    {
+      "name": "Simulated bonus first creates pending obligation then manual single settlement",
+      "result": "PASS",
+      "detail": {
+        "eventId": "event-be427b40-b1ae-4dcd-852f-121b981f70ff",
+        "clauseId": "clause-45c3fd38-7acd-4bfd-93f0-2428288a5d8b"
+      },
+      "seconds": 0.32
+    },
+    {
+      "name": "Zero cash exchange is valued as assets and swaps both registrations atomically",
+      "result": "PASS",
+      "detail": {
+        "offerId": "offer-05574632-c7f3-4008-8185-0ccef900eccf",
+        "assetPlayerId": "sim-player-db4e39c7-8530-406b-9987-0e7dbb9bfe23",
+        "effectiveValue": 39710000.0
+      },
+      "seconds": 0.25
+    },
+    {
+      "name": "Permissions, post-settlement budget lock and old zero-fee/complete bypass blocked",
+      "result": "PASS",
+      "detail": {
+        "workspaceIsolation": true,
+        "managerIsolation": true,
+        "zeroFeeRejected": true,
+        "oldCompleteCannotBypass": true
+      },
+      "seconds": 0.25
+    },
+    {
+      "name": "Loan fee plus mandatory buyout exceeding budget rolls back money and ownership",
+      "result": "PASS",
+      "detail": {
+        "scenarioId": "scenario-a1361af2-60ac-482b-bc54-a8a444aadcaf",
+        "offerId": "offer-3e5f660d-337e-410d-b715-1e3ebc9cb477",
+        "combinedCost": "1000001.0000"
+      },
+      "seconds": 3.22
+    },
+    {
+      "name": "Concurrent different offers share one strict budget and only one settles",
+      "result": "PASS",
+      "detail": {
+        "scenarioId": "scenario-2d58d016-05cd-485d-9bb5-52dc6c5168d8",
+        "successfulSettlements": 1,
+        "cashBalance": "4000000.00"
+      },
+      "seconds": 2.99
+    },
+    {
+      "name": "Profile assumptions require owner, explicit SIMULATED confirmation, reason and exact version",
+      "result": "PASS",
+      "detail": {
+        "scenarioId": "scenario-b47ada83-d470-4654-bec9-b1728f33fe1d",
+        "playerId": "sim-player-c716eb61-76d8-4abf-ab27-a93fc2ae0ce9",
+        "source": "SIMULATED",
+        "profileVersion": 2,
+        "ownerOnly": true,
+        "idempotent": true
+      },
+      "seconds": 2.33
+    },
+    {
+      "name": "Market combines age, contract and simulated value before pagination and labels all sources",
+      "result": "PASS",
+      "detail": {
+        "scenarioId": "scenario-b47ada83-d470-4654-bec9-b1728f33fe1d",
+        "matchingPlayerIds": [
+          "sim-player-b9860183-4463-4fd5-8bd0-e2002fd35d0c",
+          "sim-player-c716eb61-76d8-4abf-ab27-a93fc2ae0ce9"
+        ],
+        "combinedFilters": {
+          "ageMin": 24,
+          "ageMax": 24,
+          "contractStatus": "CONTRACTED,EXPIRING",
+          "simulatedValueMin": "1200000.00",
+          "simulatedValueMax": "2400000.00",
+          "originType": "GAME",
+          "sortBy": "simulatedValue",
+          "sortDirection": "desc",
+          "pageSize": 1
+        },
+        "sourcesVerified": true,
+        "unknownAgesExcluded": true
+      },
+      "seconds": 1.0
+    },
+    {
+      "name": "Only explicitly released FREE_AGENT signs for zero cash after personal contract agreement",
+      "result": "PASS",
+      "detail": {
+        "scenarioId": "scenario-b47ada83-d470-4654-bec9-b1728f33fe1d",
+        "playerId": "sim-player-ca3675e4-ff49-403c-b042-a672b1d09f5b",
+        "offerId": "offer-b93f744b-ed7f-4549-834a-eeff9c727e4b",
+        "fromClub": "SIMULATION:FREE_AGENT",
+        "fee": "0.00",
+        "releaseHistoryAddedOnce": true,
+        "signedContractSource": "SIMULATED_SIGNED_CONTRACT",
+        "resaleDraftOfferId": "offer-b92b4b75-6c96-4369-af7e-800edc996e73"
+      },
+      "seconds": 1.28
+    },
+    {
+      "name": "Full explicit release clause bypasses club bargaining but never personal contract consent",
+      "result": "PASS",
+      "detail": {
+        "scenarioId": "scenario-b47ada83-d470-4654-bec9-b1728f33fe1d",
+        "playerId": "sim-player-e20c03f1-3ab3-470a-a4cc-86850d2f11cb",
+        "offerId": "offer-12f7bb11-c33f-402e-8d81-9ec67d18350b",
+        "ordinaryOfferId": "offer-776464ff-83b1-41a0-ac63-473e0c7d9784",
+        "playerRejectedOfferId": "offer-d1a1ba10-035c-4481-99fa-1bc66e5ef933",
+        "releaseClauseAmount": "1000000.00",
+        "personalAgreementRequired": true
+      },
+      "seconds": 0.55
+    },
+    {
+      "name": "Requested fixed-price BUYBACK honors GBP 1.00 only, requires contract and settles once into EXERCISED",
+      "result": "PASS",
+      "detail": {
+        "scenarioId": "scenario-ad5d70b5-c32a-4316-9acd-e291741488e0",
+        "playerId": "sim-player-a5bd7ff1-e05b-4e19-b1ae-b2098aa39e28",
+        "offerId": "offer-935774dc-1f88-4fee-93b3-dfc22488a352",
+        "clauseId": "clause-917cb9d1-b675-4b3f-8051-0dc814fabc75",
+        "status": "EXERCISED",
+        "fee": "1.00",
+        "saleOfferId": "offer-8d8f274f-5dda-423e-85f9-659a853cf726",
+        "wrongAmountOfferId": "offer-99c0e9ad-0312-4d95-a012-bf8f1015debe"
+      },
+      "seconds": 2.77
+    },
+    {
+      "name": "FIRST_REFUSAL request preserves ownership and completes only through ordinary price, contract and settlement",
+      "result": "PASS",
+      "detail": {
+        "scenarioId": "scenario-ad5d70b5-c32a-4316-9acd-e291741488e0",
+        "playerId": "sim-player-598e3501-2b68-4529-a20d-986986d120f7",
+        "offerId": "offer-69e5c656-369d-4a4b-bd19-532f8771373d",
+        "clauseId": "clause-b3f8861b-4092-4875-a4ce-3d7286eea3c4",
+        "status": "EXERCISED",
+        "fee": "2540000.00",
+        "saleOfferId": "offer-1700fb52-ce09-4626-900b-c797d9881121",
+        "lowOfferId": "offer-2242b553-2d49-4a82-a83f-879cd769397b"
+      },
+      "seconds": 0.93
+    },
+    {
+      "name": "REAL standings/catalog and GAME snapshot data unchanged after all simulation writes",
+      "result": "PASS",
+      "detail": {
+        "unchanged": true
+      },
+      "seconds": 2.8
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-ebdab99a-f910-496f-a08d-a0340f58b7d0",
+      "label": "core",
+      "clubId": "club-8a8cd149-93fe-448d-a677-da5bde9eba91",
+      "lineupId": "lineup-7051813a-3152-462b-a19d-e2d4c7ec8ba9",
+      "untouchedLineupId": "lineup-b41f333d-e2f3-4d8a-963f-258d9da94eff"
+    },
+    {
+      "id": "scenario-546a2c42-d955-4e53-9e3a-1625c7bfcf30",
+      "label": "extended",
+      "clubId": "club-7522c6af-4177-40cd-b9b7-202b54864f18",
+      "lineupId": "lineup-924d6f7d-9681-4d30-9625-7aff55a35c72",
+      "untouchedLineupId": "lineup-08b7325e-73a7-4b91-9eb6-85fbc33a290f"
+    },
+    {
+      "id": "scenario-46c6d5b5-ceda-4d72-ae54-593215989e11",
+      "label": "clauses-exchange",
+      "clubId": "club-75338f8a-55c0-461a-bb16-ab74eef0ae18",
+      "lineupId": "lineup-b04dd36d-e44d-4051-b9bf-b64e4529c968",
+      "untouchedLineupId": "lineup-9a2db34d-a3fc-4f96-9a98-3172853d39c3"
+    },
+    {
+      "id": "scenario-a1361af2-60ac-482b-bc54-a8a444aadcaf",
+      "label": "over-budget",
+      "clubId": "club-e0c65e44-7b37-4bdc-9f2d-c23e31298e6c",
+      "lineupId": "lineup-e3f91a44-f7ef-41b3-a0bb-e510e44188b0",
+      "untouchedLineupId": "lineup-0a494e11-45e5-4909-93d4-504c66547244"
+    },
+    {
+      "id": "scenario-2d58d016-05cd-485d-9bb5-52dc6c5168d8",
+      "label": "competing-budget",
+      "clubId": "club-5fcbe647-4da1-4dd1-9c6d-af0a7df25ac7",
+      "lineupId": "lineup-ad171fc6-c83f-4a89-b2fe-5699ecc7742c",
+      "untouchedLineupId": "lineup-08a3c4d0-715d-405e-85f2-52419cc385e6"
+    },
+    {
+      "id": "scenario-b47ada83-d470-4654-bec9-b1728f33fe1d",
+      "label": "profiles-free-release",
+      "clubId": "club-e94fb75d-8355-4890-80c7-52d87691b57c",
+      "lineupId": "lineup-6bef9fcf-9fc1-4265-a58c-ca9a529c9933",
+      "untouchedLineupId": "lineup-b17f341e-502e-485a-95bf-bc5cb203a6fc"
+    },
+    {
+      "id": "scenario-ad5d70b5-c32a-4316-9acd-e291741488e0",
+      "label": "purchase-rights",
+      "clubId": "club-10bda4ca-7291-41eb-b5cf-c36fcded944c",
+      "lineupId": "lineup-b27046ce-18a4-4572-a76e-c0342f773996",
+      "untouchedLineupId": "lineup-b16b5df7-5025-4c01-b322-836e58f16518"
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-826cdf58-64e8-44f1-afc4-4d867ca6be48",
+      "username": "qa_trade_owner_1792834278"
+    },
+    {
+      "id": "usr-5dc651ab-e785-46d3-b36c-71f8e8bad6d2",
+      "username": "qa_trade_stranger_1792834278"
+    }
+  ],
+  "result": "PASS",
+  "finishedAt": "2026-10-24T17:31:51"
+}

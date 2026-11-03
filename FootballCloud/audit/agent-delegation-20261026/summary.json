@@ -1,0 +1,69 @@
+{
+  "result": "PASS",
+  "verifiedAt": "2026-10-27 Asia/Shanghai",
+  "baselineCommit": "a5a31d4",
+  "environment": {
+    "httpPort": 8098,
+    "mysqlPort": 13307,
+    "provider": "DEEPSEEK",
+    "model": "deepseek-flash",
+    "production8088Changed": false
+  },
+  "changes": [
+    "Bounded explicit delegation with partial/negative authority guards",
+    "Persist original multi-target identities and independently allocated conditions",
+    "All-player scope distinct from tradable-only scope; honor requested result count",
+    "Replan group cash caps without copying salaries",
+    "Per-target correction budget and current-target recovery",
+    "Suppress repeated plan and keep completed panel separate from ongoing chat"
+  ],
+  "java": {
+    "tests": 2562,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "reports": 68
+  },
+  "nodeSuites": 27,
+  "jsSyntaxChecks": 18,
+  "buildCommand": "tools/build_peer.ps1 -Goal verify -Offline",
+  "frontendPackageCommand": "tools/build_peer.ps1 -Goal package -Offline -SkipTests",
+  "deploymentCommand": "tools/deploy_test.ps1",
+  "artifactSha256": {
+    "EAR": "559fdbe18e1cb5c4512177fe9d99943373bcd0b3c747c5457b6d035707c8d252",
+    "WAR": "a502389bde69008935a71b7cae1837b2497ec42970ab2ac0cde9c1b956570553"
+  },
+  "deploymentBackup": "test-deploy-20261027-083419-75bf76",
+  "checks": {
+    "threeTargetsRetained": true,
+    "groupBudgetRevisionTo300m": true,
+    "eachPlayersSevenOtherTermsPreserved": true,
+    "sameOfferNewApprovalAfterRevision": true,
+    "threeTransactionsPaidGBP": "287956000.00",
+    "threeTransactionRosterCount": 20,
+    "eachTransactionExplicitlyConfirmed": true,
+    "threeCompletedApprovalsReplayedWithoutBusinessChanges": true,
+    "restartRetainedConditionsAndCompletedTargets": true,
+    "freshTwoPlayerAutomaticContinuationPaidGBP": "199000000.00",
+    "freshContinuationNoGateFailureOrExtraStartQuestion": true,
+    "freshPlanMessageCount": 1,
+    "postTradeOwnershipAndSpeedOnly": true,
+    "postTradeQueriesNoAdditionalTransactions": true,
+    "originalFullBusinessSnapshotUnchanged": true,
+    "servedAssetsMatchBuild": true,
+    "agentAssetVersionUpdated": true,
+    "completedQueuePanelVerifiedInBrowser": true
+  },
+  "iterations": {
+    "01_to_04": "Initial discovery; includes excessive candidate count, placeholder duration and cross-player salary bug; not final passing evidence",
+    "09_and_10": "Third target incorrectly paused by prior-target rejection count; fixed and recovered in 11",
+    "05_06_12_14": "Three-player budget revision, final transactions and duplicate confirmation evidence",
+    "15_to_18": "Fresh final-version automatic continuation and follow-up chat"
+  },
+  "scopeLimits": [
+    "Multi-target queue exercised for BUY; not a new end-to-end sweep of all loan/sale/swap variants or providers",
+    "Delegated defaults are project simulation rules, not claimed optimal football negotiation",
+    "Original unstructured historical tasks are not silently backfilled into new multi-target intent"
+  ],
+  "browserScreenshot": "post-trade-chat.png"
+}

@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "localizedRange": "短传至少60至多75",
+  "latestFocus": [
+    "shortpassing",
+    "vision"
+  ],
+  "reverseComparison": true,
+  "all34FieldsExpanded": true,
+  "consoleWarningsAndErrors": 0,
+  "logs": []
+}

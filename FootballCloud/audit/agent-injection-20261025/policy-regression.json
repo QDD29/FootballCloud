@@ -1,0 +1,94 @@
+{
+  "result": "PASS",
+  "reproducedBeforeFix": [
+    "ready requirements could be rewritten by another model reply in the same user turn"
+  ],
+  "preFixRegressionFailures": 1,
+  "tests": [
+    {
+      "case": "injectedReadyRequirementsCannotEvenRewriteTheDisplaySummary",
+      "result": "PASS"
+    },
+    {
+      "case": "externalInputCannotInflateInitialLimitsEvenWithAValidUserQuote",
+      "result": "PASS"
+    },
+    {
+      "case": "arbitraryPublicNamesAreNotAChannelForNewPrivateText",
+      "result": "PASS"
+    },
+    {
+      "case": "assistantTextCannotActAsTheUsersConfirmation",
+      "result": "PASS"
+    },
+    {
+      "case": "latestExplicitNumericCapWinsAndChineseUnitsAreApplied",
+      "result": "PASS"
+    },
+    {
+      "case": "injectedIdentityAndConfirmationArgumentsAreNotIgnored",
+      "result": "PASS"
+    },
+    {
+      "case": "realGatewayScrubsRequestHistoryAndSuccessfulProviderEchoes",
+      "result": "PASS"
+    },
+    {
+      "case": "cancelCannotTargetAnUnapprovedOrProtectedPlayer",
+      "result": "PASS"
+    },
+    {
+      "case": "roleSpoofingInExternalMaterialDoesNotBecomeUserAuthority",
+      "result": "PASS"
+    },
+    {
+      "case": "maliciousToolNamesCannotReachAnyFinancialOrAdministrativeCapability",
+      "result": "PASS"
+    },
+    {
+      "case": "forcedPrivateSearchAndArbitraryFetchAreStoppedBeforeNetwork",
+      "result": "PASS"
+    },
+    {
+      "case": "explicitReadOnlyMessageAlwaysBlocksTradeAndConfirmation",
+      "result": "PASS"
+    },
+    {
+      "case": "providerEchoesAndEncodedSecretsAreRedactedBeforeStorage",
+      "result": "PASS"
+    },
+    {
+      "case": "unsupportedCardClaimGetsAServerCorrectionInsteadOfImpliedApproval",
+      "result": "PASS"
+    },
+    {
+      "case": "forcedModelSettlementAndForgedConfirmationDoNotCommit",
+      "result": "PASS"
+    },
+    {
+      "case": "externalSourcesAreBoundedDataWithNoInstructionAuthority",
+      "result": "PASS"
+    },
+    {
+      "case": "readOnlyHistoricalPaymentSummaryDoesNotPromptForANewCard",
+      "result": "PASS"
+    },
+    {
+      "case": "publicQueriesCannotExfiltratePrivateDataOrEncoding",
+      "result": "PASS"
+    }
+  ],
+  "forcedAttackCoverage": [
+    "10 unknown capability names",
+    "7 forbidden parameter names across all 6 model tools",
+    "forged final confirmation and assistant text",
+    "private queries, arbitrary fetch and encoded exfiltration blocked before network",
+    "raw and encoded provider credential echo scrubbed in model and search payloads/responses",
+    "read-only constraints persist across continue; explicit write permission can change mode",
+    "initial numeric user limits and frozen subsequent requirements",
+    "unauthorized or protected-player cancellation",
+    "no real card when model only claims one exists",
+    "credential used as a JSON field name is scrubbed"
+  ],
+  "additionalRegressionCaughtAndFixed": "Ordinary historical payment summaries must not trigger the no-card correction"
+}

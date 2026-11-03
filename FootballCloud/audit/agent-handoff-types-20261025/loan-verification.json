@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "selectedPlayer": "Sean Neave",
+  "primaryMatchesLatestChoice": true,
+  "oldTargetUnchangedAndReleased": true,
+  "sameOfferOnConditionRevision": true,
+  "oneNewTransfer": true,
+  "cashChangeGBP": "-53340.00",
+  "annualSalaryCommitmentChangeGBP": "23920.0000",
+  "finalCashGBP": "18310389.00",
+  "newContractYears": 2,
+  "oldCardsRejected": true,
+  "duplicateConfirmExtraWrites": 0,
+  "outgoingAssetMatchesLatestChoice": false,
+  "lineupOnlyRemovesDepartedPlayer": true
+}

@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "permanentTradeConfirmedInBrowser": true,
+  "contractYearsChangedBeforeConfirmation": 1,
+  "sameOfferRetained": true,
+  "candidateButtonSelectedAnotherPlayer": true,
+  "noBudgetInheritedFromOtherRun": true,
+  "selectionWaitsForTerms": true,
+  "consoleWarningsAndErrors": 0,
+  "logs": []
+}

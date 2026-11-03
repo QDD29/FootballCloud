@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "javaTests": 2372,
+  "newJavaTests": 16,
+  "agentNodeSuites": 8,
+  "pythonConfigTests": 4,
+  "originalSavesUnchanged": 29,
+  "newIsolatedCopies": 2,
+  "confirmedTrades": 2,
+  "operations": [
+    "SWAP",
+    "BUY"
+  ],
+  "newMigration": false,
+  "developmentUrl": "http://127.0.0.1:8088/football-portal/",
+  "verificationFiles": [
+    "ready-verification.json",
+    "gaps-verification.json"
+  ]
+}

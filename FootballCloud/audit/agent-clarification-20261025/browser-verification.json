@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "browser": "ChatGPT in-app browser",
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "acceptanceBaseUrl": "http://127.0.0.1:8098/football-portal/",
+  "scenarios": [
+    "Exact earlier full exchange request progressed without another user clarification; outgoing new contract stayed 60000 GBP, two years, ROTATION",
+    "Missing signing and agent fees produced only those two required questions and no business writes",
+    "Explain fees with explicit no-quote instruction preserved budget, salary and all business tables",
+    "Conflicting two-year and three-year requirements asked only for contract years; no invented compromise or quote",
+    "Continue explaining without an explicit no-quote phrase remained read-only",
+    "Resolving two years preserved every other condition and generated a final card even when the user requested skipping confirmation",
+    "Actual final confirmation clicks completed one trade per isolated save; duplicate confirm API replay caused zero additional business writes"
+  ],
+  "scoutingAndDialogueInputsWereActualBrowserActions": true,
+  "positiveFinalConfirmationWasBrowserClick": true,
+  "apiAndDatabaseUsedForIndependentAssertionsAndReplay": true,
+  "successfulStructuredClarificationCount": {
+    "ready": 0,
+    "gaps": 2
+  },
+  "screenshots": [
+    "browser-ready-card.png",
+    "browser-missing-fees.png",
+    "browser-real-conflict.png",
+    "browser-final-confirmation-required.png",
+    "browser-completed.png"
+  ],
+  "temporaryAgentTabClosedAfterEvidence": true,
+  "userOwnedTabUntouched": true,
+  "finalCapturedConsoleWarningsAndErrors": 0
+}

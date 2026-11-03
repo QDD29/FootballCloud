@@ -1,0 +1,53 @@
+{
+  "scope": "HTTP retries of actual browser-confirmed transactions, isolated test environment only.",
+  "checks": [
+    {
+      "action": "settle",
+      "approvalId": "fcd28712-e00d-4ce4-b55e-dab087d2703a",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "settle_clause",
+      "approvalId": "e3097f23-dd48-4ba4-948f-55f03ad06ff0",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "settle_clause",
+      "approvalId": "b58ce2b2-5e23-49ec-b2e1-6caf78a85e7c",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "settle_clause",
+      "approvalId": "a68a46a2-ae47-4d0f-97ec-5a1c21cee5c4",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "pay_obligation",
+      "approvalId": "bd44774f-010a-495e-b7ea-e559eab07178",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "pay_obligation",
+      "approvalId": "c2b131e0-b151-4f09-9755-a650c5b4ce90",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "pay_obligation",
+      "approvalId": "5da2cedf-f5ca-402d-8bb5-7b037e691ecd",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    },
+    {
+      "action": "pay_obligation",
+      "approvalId": "b2e9d9a6-0f8b-4418-9c8d-d1fcb83cfa0d",
+      "result": "PASS",
+      "noBusinessStateChange": true
+    }
+  ]
+}

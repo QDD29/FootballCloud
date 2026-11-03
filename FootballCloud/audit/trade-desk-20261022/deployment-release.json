@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-10-22T14:07:34",
+  "services": {
+    "8088": {
+      "health": {
+        "data": {
+          "status": "UP",
+          "layer": "WildFly EJB / JPA / MySQL",
+          "release": {
+            "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+            "realPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+            "catalogPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+            "gameSnapshotId": "game-743b779b-3cca-4a4c-8516-36629c645e06",
+            "identityMappingVersion": "UNMATCHED_V1",
+            "version": 1
+          }
+        },
+        "meta": {
+          "requestId": "8cf8d1ec-e9e5-4649-9c8d-e4db345b09e4"
+        },
+        "warnings": []
+      },
+      "files": {
+        "index.html": "5a600ebe79d1108b49630f1ed15992dbf4c4974ea5968e6def282333bca2d37e",
+        "assets/simulation.js": "b32cc684ce8ac2dc75cbdfa51b29dfc41c485e481f295c37fc6eac1dc0bb20d0",
+        "assets/personal.js": "3f1fb045b06850bf1c81b853a3ff3680f806699332728aec520d4a54b31d0bb1",
+        "assets/simulation-trade.css": "d3fb4dbea7c7da157ecb00c7c59ee63b6c318cd946aa0c6dbb72e2fd0c799eb1",
+        "assets/trade-desk.js": "4db06094721c503c983e464317cce338c78437c6af54fb11fd3e037ff03da8d6",
+        "assets/trade-desk.css": "32545d983ae9a5b8ce09a50e439c4b0926b6dae5ed227588a1c639f0e49160ce"
+      },
+      "war": "b3f8a8d204958c08b52c6f2b0b58d015b47af4e1d6b9a699f7680445a4341138",
+      "ear": "4bc8742f0191c8d4b32d50ce5527a1394f39d42ede1b423f559c98458c06079c"
+    },
+    "8098": {
+      "health": {
+        "data": {
+          "status": "UP",
+          "layer": "WildFly EJB / JPA / MySQL",
+          "release": {
+            "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+            "realPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+            "catalogPublicationId": "real-65ae8819-ddad-45af-956e-0e39c3c31552",
+            "gameSnapshotId": "game-743b779b-3cca-4a4c-8516-36629c645e06",
+            "identityMappingVersion": "UNMATCHED_V1",
+            "version": 1
+          }
+        },
+        "meta": {
+          "requestId": "c8af944c-7c65-4422-b4d5-87c59d8794ba"
+        },
+        "warnings": []
+      },
+      "files": {
+        "index.html": "5a600ebe79d1108b49630f1ed15992dbf4c4974ea5968e6def282333bca2d37e",
+        "assets/simulation.js": "b32cc684ce8ac2dc75cbdfa51b29dfc41c485e481f295c37fc6eac1dc0bb20d0",
+        "assets/personal.js": "3f1fb045b06850bf1c81b853a3ff3680f806699332728aec520d4a54b31d0bb1",
+        "assets/simulation-trade.css": "d3fb4dbea7c7da157ecb00c7c59ee63b6c318cd946aa0c6dbb72e2fd0c799eb1",
+        "assets/trade-desk.js": "4db06094721c503c983e464317cce338c78437c6af54fb11fd3e037ff03da8d6",
+        "assets/trade-desk.css": "32545d983ae9a5b8ce09a50e439c4b0926b6dae5ed227588a1c639f0e49160ce"
+      },
+      "war": "b3f8a8d204958c08b52c6f2b0b58d015b47af4e1d6b9a699f7680445a4341138",
+      "ear": "4bc8742f0191c8d4b32d50ce5527a1394f39d42ede1b423f559c98458c06079c"
+    }
+  },
+  "result": "PASS"
+}

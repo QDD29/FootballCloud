@@ -6,19 +6,19 @@
 
 ## 首页：突出比分，增加彩色队徽与球员发现区。
 
-![01-home](D:/云服务工程项目/FootballCloud/design/premier-glass-fusion-v1/01-home.png)
+![01-home](<01-home.png>)
 
 ## 球员详情：大头像、能力雷达、数值条形及属性分布。
 
-![02-player](D:/云服务工程项目/FootballCloud/design/premier-glass-fusion-v1/02-player.png)
+![02-player](<02-player.png>)
 
 ## 能力对比：两人大头像、同刻度端点对比和差值。
 
-![03-comparison](D:/云服务工程项目/FootballCloud/design/premier-glass-fusion-v1/03-comparison.png)
+![03-comparison](<03-comparison.png>)
 
 ## 球队详情：彩色队徽、大头像名单与赛季关键数字。
 
-![04-team](D:/云服务工程项目/FootballCloud/design/premier-glass-fusion-v1/04-team.png)
+![04-team](<04-team.png>)
 
 图片中文字、队徽、人物及细节均为生图概念示意，不作为真实数据或正式美术资源。当前已目视查看四张输出；尚未开始页面实现。
 

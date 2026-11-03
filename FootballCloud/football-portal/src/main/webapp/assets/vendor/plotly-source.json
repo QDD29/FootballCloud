@@ -1,0 +1,7 @@
+{
+  "library": "plotly.js",
+  "version": "4.1.2",
+  "source": "https://cdn.plot.ly/plotly-4.1.2.min.js",
+  "licenseSource": "https://raw.githubusercontent.com/plotly/plotly.js/v4.1.2/LICENSE",
+  "sha256": "2f645d1bade8182fce161b7f10f89402f8b315805250ff4a94672a28d23c390a"
+}

@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "positiveAction": "browser final return confirmation",
+  "player": "Julian Eyestone",
+  "actingRole": "BORROWER",
+  "paymentGBP": "0",
+  "refundGBP": "0",
+  "cashAndAllFinancialRowsUnchanged": true,
+  "allExistingObligationsUnchanged": true,
+  "newTransfers": 0,
+  "registrationReturnedToOwner": true,
+  "contractResult": "ENDED_LOAN",
+  "annualSalaryCommitmentDeltaGBP": "-75300.00",
+  "optionalBuyoutLapsed": false,
+  "duplicateConfirmationHttpReplay": "no extra business changes",
+  "noBusinessWriteBeforeFinalConfirmation": true,
+  "modelTokens": 0
+}

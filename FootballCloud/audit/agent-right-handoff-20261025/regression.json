@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "fixed": [
+    "Unrequested BUYBACK notice no longer mislabels it FIRST_REFUSAL.",
+    "Failed prepare_trade now exposes its actual blockedStepId; recovered model state supplies the current failed trade reference so a known insufficient budget is not mistaken for a missing budget.",
+    "Source selection excludes untrusted player names from generated user authorization text.",
+    "Post-selection cash and wage caps must derive from new user messages, not zero-value application or account balance.",
+    "Only offers created by this purchase task may be revised or finally settled.",
+    "Final confirmation rereads source right, sibling requested rights, fixed price, player registration and reservation."
+  ],
+  "java": {
+    "tests": 2494,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newJavaTests": 31,
+  "nodeSuites": 25,
+  "pythonConfigurationTests": 4,
+  "assetJsSyntaxChecks": 18
+}

@@ -7,7 +7,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 Add-Type -AssemblyName PresentationCore
 Add-Type -AssemblyName WindowsBase
 
-$archivePath = Join-Path $WorkspaceRoot '球员球队联赛资源数据\fc界面.zip'
+$archivePath = Join-Path $WorkspaceRoot '原始数据/FC数据\fc界面.zip'
 $auditRoot = Join-Path $WorkspaceRoot 'FootballCloud\audit\references\fc界面'
 $originalRoot = Join-Path $auditRoot 'originals'
 $previewRoot = Join-Path $auditRoot 'previews'

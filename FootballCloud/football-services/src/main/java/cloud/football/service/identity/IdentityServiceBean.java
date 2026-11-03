@@ -4,6 +4,14 @@ import javax.ejb.*;import java.util.*;import com.fasterxml.jackson.databind.Json
 @Stateless @LocalBean public class IdentityServiceBean implements DomainEndpoint {
  @EJB private IdentityRepository repo;
  public Actor resolve(String token){if(token==null)return null;UserSession s=repo.session(Passwords.digest(token));if(s==null||s.revoked||s.expiresAt<=System.currentTimeMillis())return null;UserAccount u=repo.find(s.userId);if(u==null||!u.active)return null;return new Actor(u.id,u.username,u.role,u.mustChangePassword);}
+ /** Held only inside short write transactions; account then session is also the revocation lock order. */
+ public Actor requireSession(String token,String expectedId){
+  if(token==null)throw new DomainException("UNAUTHENTICATED","登录已失效，请重新登录");
+  UserSession s=repo.session(Passwords.digest(token));if(s==null)throw new DomainException("UNAUTHENTICATED","登录已失效，请重新登录");
+  UserAccount u=repo.find(s.userId);if(u==null)throw new DomainException("UNAUTHENTICATED","账号已失效");repo.lock(u);repo.lock(s);
+  if(!u.active||s.revoked||s.expiresAt<=System.currentTimeMillis()||!u.id.equals(expectedId))throw new DomainException("UNAUTHENTICATED","登录已失效或账号已切换，请重新登录");
+  if(u.mustChangePassword)throw new DomainException("FORBIDDEN","初始密码须先修改");return new Actor(u.id,u.username,u.role,u.mustChangePassword);
+ }
  public void requireWorkspace(Actor a,String workspace){Requests.authenticated(a);WorkspaceMember m=repo.member(workspace,a.id);if(m==null||!m.active)throw new DomainException("FORBIDDEN","无此空间权限");}
  public void requireWorkspaceOwner(Actor a,String workspace){requireWorkspace(a,workspace);if(!"OWNER".equals(repo.member(workspace,a.id).role))throw new DomainException("FORBIDDEN","需要空间所有者权限");}
  public void bootstrap(String password){if(repo.count()!=0)return;create("admin",password,"ADMIN",false);}
@@ -12,7 +20,7 @@ import javax.ejb.*;import java.util.*;import com.fasterxml.jackson.databind.Json
  private UserAccount user(Actor a){Requests.authenticated(a);UserAccount u=repo.find(a.id);if(u==null)throw new DomainException("UNAUTHENTICATED","账号失效");return u;}
  public ApiResponse handle(ApiRequest r,Actor actor){JsonNode b=Json.body(r);
   if("/session".equals(r.path)&&"POST".equals(r.method))return login(r,b);
-  if("/session".equals(r.path)&&"DELETE".equals(r.method)){Requests.authenticated(actor);UserSession s=repo.session(Passwords.digest(r.sessionToken));s.revoked=true;return Json.ok(r,Json.map("loggedOut",true));}
+  if("/session".equals(r.path)&&"DELETE".equals(r.method)){Requests.authenticated(actor);UserAccount u=user(actor);repo.lock(u);UserSession s=repo.session(Passwords.digest(r.sessionToken));repo.lock(s);s.revoked=true;return Json.ok(r,Json.map("loggedOut",true));}
   if("/me".equals(r.path)){Requests.method(r,"GET");Map<String,Object> me=view(user(actor));me.put("workspaces",repo.memberships(actor.id));return Json.ok(r,me);}
   if("/me/password".equals(r.path)){Requests.method(r,"POST");UserAccount u=user(actor);repo.lock(u);if(!Passwords.verify(Requests.text(b,"currentPassword"),u.passwordHash))throw new DomainException("FORBIDDEN","当前密码不正确");u.passwordHash=Passwords.hash(Requests.text(b,"newPassword"));u.mustChangePassword=false;repo.revokeAll(u.id);repo.audit(actor.id,"CHANGE_PASSWORD",u.id,r.requestId);return Json.ok(r,Json.map("changed",true,"loginRequired",true));}
   if("/admin/users".equals(r.path)){Requests.admin(actor);if("GET".equals(r.method)){List<Object> list=new ArrayList<Object>();for(UserAccount u:repo.users())list.add(view(u));return Json.ok(r,list);}Requests.method(r,"POST");UserAccount u=create(Requests.text(b,"username"),Requests.text(b,"password"),Requests.text(b,"role"),true);repo.audit(actor.id,"CREATE_USER",u.id,r.requestId);return Json.ok(r,view(u));}

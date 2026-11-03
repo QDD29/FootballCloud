@@ -1,0 +1,47 @@
+[
+  {
+    "test": "test_real_discovery.cjs",
+    "exitCode": 0,
+    "output": "PASS: real cross-directory search, full-result sorting, stale requests, page jumps, leaderboard global-rank location, detail pagination, season races\n"
+  },
+  {
+    "test": "test_game_query_ui.cjs",
+    "exitCode": 0,
+    "output": "PASS: combined range bounds, missing/duplicate/invalid conditions, stale preview and close races\n"
+  },
+  {
+    "test": "test_comparison_race.cjs",
+    "exitCode": 0,
+    "output": "PASS: comparison races, snapshot round-trip, stale errors, current success/error and button ownership\n"
+  },
+  {
+    "test": "test_player_detail_race.cjs",
+    "exitCode": 0,
+    "output": "PASS: detail continuity, stale success/error, reset, current failure and retry\n"
+  },
+  {
+    "test": "test_workspace_pagination.cjs",
+    "exitCode": 0,
+    "output": "PASS: lineup safe jumps, paging races, market/offer global pagination, filter/context retention, Event callbacks, invalid pages and shrinking totals\n"
+  },
+  {
+    "test": "test_motion_spring.cjs",
+    "exitCode": 0,
+    "output": "motion spring tests passed: convergence, 60/120Hz consistency, velocity-preserving retarget, capped long pause, snap, and input validation\n"
+  },
+  {
+    "test": "test_metric_preview.cjs",
+    "exitCode": 0,
+    "output": "PASS: metric preview stationary timers, viewport boundaries, null/zero/negative values, interactive close/pin/focus, request races/retry, lifecycle and bounded version-isolated cache\n"
+  },
+  {
+    "test": "test_analytics_ui.cjs",
+    "exitCode": 0,
+    "output": "PASS: analytics zero/null, exact 2D/3D projections, overlaps, locks, filters, per90 validation, release/season gates, local search/selection, excluded focus and explicit WebGL fallback\n"
+  },
+  {
+    "test": "test_metric_bindings.cjs",
+    "exitCode": 0,
+    "output": "PASS: metric bindings keep real/catalog versions separate, sort matches, preserve null/zero/negative, pair same-source references and never invent archive trends\n"
+  }
+]

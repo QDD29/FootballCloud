@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "case": "login synchronized to other tab without reload",
+      "result": "PASS"
+    },
+    {
+      "case": "expired browser confirmation clears private selectors and disables commands",
+      "result": "PASS"
+    },
+    {
+      "case": "re-login restores saved requirements and pending approval",
+      "result": "PASS"
+    },
+    {
+      "case": "logout in second tab immediately removes first tab approval and draft",
+      "result": "PASS"
+    },
+    {
+      "case": "account B has no A save, history, draft or saved model key",
+      "result": "PASS"
+    },
+    {
+      "case": "permission-denied browser confirmation keeps login and requirements; displays 403 reason",
+      "result": "PASS"
+    },
+    {
+      "case": "after re-login and permission restoration the original plan completes via browser",
+      "result": "PASS",
+      "cash": "444639554.32",
+      "availablePlayers": 20
+    }
+  ]
+}

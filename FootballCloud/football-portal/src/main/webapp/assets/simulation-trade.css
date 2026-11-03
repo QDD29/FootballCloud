@@ -1,0 +1,117 @@
+@charset "UTF-8";
+/* Trade center additions stay scoped to the existing portal design system. */
+html.fc-design #simulation-view .trade-context-panel,
+html.fc-design #simulation-view .trade-pending-panel,
+html.fc-design #simulation-view .trade-workbench { margin-top: 24px; }
+html.fc-design #simulation-view .trade-scenario-row { display: grid; grid-template-columns: minmax(220px,1fr) auto; gap: 12px; align-items: end; padding: 0 24px 16px; }
+html.fc-design #simulation-view .trade-scenario-row .scenario-select-field { width: 100%; min-width: 0; margin: 0; padding: 0; }
+html.fc-design #simulation-view .trade-scenario-row > .form-status { grid-column: 1 / -1; margin: 0; }
+html.fc-design #simulation-view .trade-scenario-row > .form-status:empty { display: none; }
+html.fc-design #simulation-view .trade-scenario-setup { border: 1px solid var(--fc-line); border-radius: 12px; margin: 16px 0; background: var(--fc-surface-soft); }
+html.fc-design #simulation-view .trade-scenario-setup > summary { padding: 12px 16px; cursor: pointer; font-weight: 600; color: var(--fc-accent); }
+html.fc-design #simulation-view .trade-scenario-setup > .panel,
+html.fc-design #simulation-view .trade-scenario-setup > .simulation-grid { margin: 16px; }
+html.fc-design #simulation-view .trade-context-grid { display: grid; grid-template-columns: minmax(160px,.65fr) minmax(220px,1fr) minmax(300px,1.8fr); gap: 18px; align-items: end; padding: 0 24px 16px; }
+html.fc-design #simulation-view .trade-context-grid .filter-field { margin: 0; width: 100%; }
+html.fc-design #simulation-view .trade-budget-readout { display: flex; flex-wrap: wrap; gap: 12px; align-self: stretch; align-items: stretch; }
+html.fc-design #simulation-view .trade-budget-item { flex: 1 1 130px; display: grid; gap: 3px; padding: 10px 12px; border: 1px solid var(--fc-line); border-radius: 10px; background: var(--fc-surface-soft); }
+html.fc-design #simulation-view .trade-budget-item span { font-size: 12px; color: var(--fc-muted); }
+html.fc-design #simulation-view .trade-budget-item strong { font-size: 16px; color: var(--fc-text); font-variant-numeric: tabular-nums; }
+html.fc-design #simulation-view .trade-budget-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 0 24px 16px; }
+html.fc-design #simulation-view .trade-budget-form .filter-field { flex: 1 1 180px; }
+html.fc-design #simulation-view .trade-budget-form .filter-field:nth-child(2) { flex: 2 1 240px; }
+html.fc-design #simulation-view .trade-budget-form button { min-height: 42px; }
+html.fc-design #simulation-view .trade-context-panel > .form-status { margin: 0 24px 12px; }
+html.fc-design #simulation-view .trade-roster-summary { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; padding: 0 24px 20px; font-size: 13px; color: var(--fc-muted); }
+html.fc-design #simulation-view .trade-roster-summary strong { color: var(--fc-text); }
+html.fc-design #simulation-view .trade-advanced { margin: 0 24px 20px; border: 1px solid var(--fc-line); border-radius: 12px; background: var(--fc-surface-soft); }
+html.fc-design #simulation-view .trade-advanced > summary { padding: 12px 16px; cursor: pointer; color: var(--fc-accent); font-weight: 600; }
+html.fc-design #simulation-view .trade-advanced-fields { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; padding: 8px 16px 16px; }
+html.fc-design #simulation-view .trade-advanced-group { border-top: 1px solid var(--fc-line); }
+html.fc-design #simulation-view .trade-advanced-group > h3 { margin: 16px 16px 8px; font-size: 15px; color: var(--fc-text); }
+html.fc-design #simulation-view .trade-advanced-fields .filter-field { min-width: 0; width: 100%; }
+html.fc-design #simulation-view .trade-advanced-fields input,
+html.fc-design #simulation-view .trade-advanced-fields select { min-width: 0; width: 100%; box-sizing: border-box; }
+html.fc-design #simulation-view #trade-contract-status { min-height: 104px; }
+html.fc-design #simulation-view .trade-range-actions { display: flex; gap: 8px; padding: 0 16px 12px; }
+html.fc-design #simulation-view .trade-range-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px; }
+html.fc-design #simulation-view .trade-range-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--fc-line); border-radius: 100px; padding: 3px 8px 3px 12px; color: var(--fc-text); font-size: 12px; }
+html.fc-design #simulation-view .trade-range-chip button { border: 0; background: transparent; color: var(--fc-muted); cursor: pointer; font-size: 18px; line-height: 1; }
+html.fc-design #simulation-view #market-position { min-height: 76px; }
+html.fc-design #simulation-view .market-panel .data-table { min-width: 1300px; }
+html.fc-design #simulation-view .trade-workbench-summary { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 24px 16px; color: var(--fc-text); }
+html.fc-design #simulation-view .trade-workbench-summary span { border: 1px solid var(--fc-line); border-radius: 8px; padding: 7px 10px; background: var(--fc-surface-soft); }
+html.fc-design #simulation-view .trade-workbench-grid { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(220px,1fr); gap: 20px; padding: 0 24px 22px; }
+html.fc-design #simulation-view .trade-workbench-grid form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; align-items: end; }
+html.fc-design #simulation-view .trade-workbench-grid form .trade-wide { grid-column: 1 / -1; }
+html.fc-design #simulation-view .trade-workbench-grid aside { border: 1px solid var(--fc-line); border-radius: 12px; padding: 16px; background: var(--fc-surface-soft); color: var(--fc-muted); }
+html.fc-design #simulation-view .trade-workbench-grid aside strong { display: block; color: var(--fc-text); margin-bottom: 8px; }
+html.fc-design #simulation-view .trade-workbench > .form-status { margin: 0 24px 18px; }
+html.fc-design #simulation-view .trade-obligations { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; padding: 18px 24px 24px; }
+html.fc-design #simulation-view .trade-obligation { border: 1px solid var(--fc-line); border-radius: 12px; padding: 16px; background: var(--fc-surface-soft); }
+html.fc-design #simulation-view .trade-obligation strong { color: var(--fc-text); }
+html.fc-design #simulation-view .trade-obligation p { color: var(--fc-muted); margin: 8px 0 14px; }
+html.fc-design #simulation-view .trade-history-finance { display: flex; flex-wrap: wrap; gap: 12px; padding: 0 24px 20px; }
+html.fc-design #simulation-view .trade-history-finance > div { display: grid; gap: 4px; flex: 1 1 170px; border: 1px solid var(--fc-line); border-radius: 10px; padding: 12px; }
+html.fc-design #simulation-view .trade-history-finance span { color: var(--fc-muted); font-size: 12px; }
+html.fc-design #simulation-view .trade-history-finance strong { color: var(--fc-text); font-variant-numeric: tabular-nums; }
+html.fc-design #simulation-view .trade-history-finance details { flex: 1 1 100%; }
+html.fc-design #simulation-view .trade-ledger-row { border-bottom: 1px solid var(--fc-line); padding: 8px 0; font-size: 13px; }
+.trade-player-dialog { width: min(520px,calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; border: 1px solid var(--fc-line); border-radius: 16px; padding: 22px; background: var(--fc-surface); color: var(--fc-text); box-shadow: 0 22px 80px #0004; }
+.trade-player-dialog::backdrop { background: #101b29a8; }
+html.fc-design #simulation-view .trade-signals { display: grid; gap: 10px; margin: 16px 0; }
+html.fc-design #simulation-view .trade-signals summary,
+html.fc-design #simulation-view .trade-market-events summary { cursor: pointer; color: var(--fc-text); font-weight: 600; }
+html.fc-design #simulation-view .trade-market-events { border-top: 1px solid var(--fc-line); padding-top: 14px; margin-top: 14px; }
+html.fc-design #simulation-view .trade-signing-card { background: var(--fc-surface-soft); border: 1px solid var(--fc-accent); border-radius: 14px; padding: 22px; }
+html.fc-design #simulation-view .trade-signing-card > strong { display: block; font-size: 20px; color: var(--fc-text); }
+html.fc-design #simulation-view .trade-signing-card > a { display: inline-flex; margin-right: 12px; text-decoration: none; }
+.trade-dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.trade-player-heading { display: flex; align-items: center; gap: 12px; }
+.trade-player-heading .entity-thumb { width: 66px; height: 66px; }
+.trade-player-facts { display: grid; grid-template-columns: minmax(90px,.8fr) 1fr; gap: 10px; padding: 14px 0; }
+.trade-player-facts dt { color: var(--fc-muted); }
+.trade-player-facts dd { margin: 0; font-weight: 600; }
+.trade-profile-editor { border-top: 1px solid var(--fc-line); margin-top: 20px; padding-top: 14px; }
+.trade-profile-editor summary { cursor: pointer; color: var(--fc-accent); font-weight: 600; }
+.trade-profile-editor p { color: var(--fc-muted); font-size: 13px; line-height: 1.7; }
+.trade-profile-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.trade-profile-form .filter-field { min-width: 0; width: 100%; }
+.trade-profile-form .filter-field:last-of-type { grid-column: 1 / -1; }
+.trade-profile-form select, .trade-profile-form input { width: 100%; min-width: 0; box-sizing: border-box; }
+.trade-profile-form button { justify-self: start; }
+html.fc-design #simulation-view .trade-extras { min-width: 0; width: 100%; }
+html.fc-design #simulation-view .trade-extras > details { border: 1px solid var(--fc-line); border-radius: 12px; padding: 12px; }
+html.fc-design #simulation-view .trade-extras summary,
+html.fc-design #simulation-view .trade-clause-overview > summary,
+html.fc-design #simulation-view .trade-performance > summary { cursor: pointer; font-weight: 600; color: var(--fc-accent); padding: 6px 0 12px; }
+html.fc-design #simulation-view .trade-extra-rows { display: grid; gap: 12px; margin: 12px 0; }
+html.fc-design #simulation-view .trade-extra-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding: 12px; background: var(--fc-surface-soft); border: 1px solid var(--fc-line); border-radius: 10px; }
+html.fc-design #simulation-view .trade-extra-row .filter-field { min-width: 0; width: 100%; margin: 0; }
+html.fc-design #simulation-view .trade-extra-row select,
+html.fc-design #simulation-view .trade-extra-row input { width: 100%; min-width: 0; box-sizing: border-box; }
+html.fc-design #simulation-view .trade-clause-fields { display: contents; }
+html.fc-design #simulation-view .trade-extra-row > button { justify-self: start; }
+html.fc-design #simulation-view .trade-clause-overview,
+html.fc-design #simulation-view .trade-performance { grid-column: 1 / -1; border: 1px solid var(--fc-line); border-radius: 12px; padding: 12px 16px; }
+html.fc-design #simulation-view .trade-clause-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+html.fc-design #simulation-view .trade-performance-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+html.fc-design #simulation-view .trade-performance-form .filter-field { flex: 1 1 200px; min-width: 0; }
+html.fc-design #simulation-view .trade-performance p { color: var(--fc-muted); margin-bottom: 0; }
+html.fc-design #simulation-view .trade-obligation > button { margin: 0 8px 8px 0; }
+@media (max-width: 1000px) {
+  html.fc-design #simulation-view .trade-context-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html.fc-design #simulation-view .trade-budget-readout { grid-column: 1 / -1; }
+  html.fc-design #simulation-view .trade-advanced-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 680px) {
+  html.fc-design #simulation-view .trade-scenario-row { grid-template-columns: minmax(0,1fr) auto; padding-left: 16px; padding-right: 16px; }
+  html.fc-design #simulation-view .trade-context-grid,
+  html.fc-design #simulation-view .trade-workbench-grid,
+  html.fc-design #simulation-view .trade-obligations { grid-template-columns: 1fr; }
+  html.fc-design #simulation-view .trade-advanced-fields { grid-template-columns: 1fr; }
+  html.fc-design #simulation-view .trade-workbench-grid form { grid-template-columns: 1fr; }
+  html.fc-design #simulation-view .trade-extra-row,
+  html.fc-design #simulation-view .trade-clause-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .trade-player-dialog { scroll-behavior: auto; } }

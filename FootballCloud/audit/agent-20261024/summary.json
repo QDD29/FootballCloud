@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-24",
+  "scope": "Trade Agent first release; local development deployment and isolated acceptance",
+  "javaVerification": {
+    "tests": 185,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "result": "PASS"
+  },
+  "nodeRegressionGroups": [
+    "trade_desk",
+    "trade_desk_bridge",
+    "market_saves",
+    "trade_extras",
+    "lineup_saves",
+    "agent_settings"
+  ],
+  "nodeRegressionResult": "PASS",
+  "repositoryCheck": "PASS",
+  "migration": "V014; six new tables; original table row counts preserved",
+  "httpAcceptance": "http-acceptance.json; six isolated checks; approvals seeded as test fixtures",
+  "draftConfigurationAcceptance": "draft-test-http.json; current draft validated without implicit persistence or outbound request",
+  "restartAcceptance": "restart.json",
+  "browserAcceptance": {
+    "environment": "isolated test portal 8098",
+    "provider": "DeepSeek",
+    "model": "deepseek-flash",
+    "testButton": "测试当前配置",
+    "keyFieldBlank": true,
+    "screenshot": "browser-settings.png"
+  },
+  "developmentHealth": "UP on 8088",
+  "testHealth": "UP on 8098",
+  "artifactsSha256": {
+    "ear": "2c0812f2cc091346952984c17f48e0873df7b98fe668e83fff670dcab3139981",
+    "war": "7bb56b19929c55350f0c16a65a88af57e9ed49ef9d4163d068fb1d46e5e4df39"
+  },
+  "boundaries": [
+    "Other providers have not had live-model browser acceptance.",
+    "Bonus browser coverage uses APPEARANCES; other trigger variants and every parameter combination were not exhaustively tested.",
+    "Trade success does not establish recommendation quality across arbitrary prompts.",
+    "Outgoing exchange contract details still display structured internal fields."
+  ],
+  "liveModelAcceptance": "live-browser-trades.json; real DeepSeek model, browser actions, five completed flows",
+  "postFixGroundingCheck": "live-grounding-check.json",
+  "latestFixes": [
+    "Distinguish source fetch unavailable/timeout from model or key errors; reject empty fetch and malformed search; summary fallback and unknown dates.",
+    "Publish exact clause templates and confirmation action/target mapping.",
+    "Reject untriggered/settled/wrong-type payment cards and ended loans; enrich confirmation player/sequence; readable clause cards.",
+    "Expose player names in manual obligations; distinguish payment/right-request completion messages.",
+    "Explain BUYOUT uses loan buyout action; no invented expiry window or return-and-buy workaround.",
+    "Bounded retry for transient Windows archive sharing violations after owned services stop.",
+    "Human-readable purchase-right parties and exercised state."
+  ],
+  "deployments": {
+    "development": {
+      "port": 8088,
+      "health": "UP",
+      "artifactsMatchBuild": true
+    },
+    "test": {
+      "port": 8098,
+      "health": "UP",
+      "artifactsMatchBuild": true
+    }
+  },
+  "liveExtraAcceptance": {
+    "report": "live-extra-flows.json",
+    "checks": 51,
+    "idempotency": "live-extra-idempotency.json",
+    "negative": "live-extra-negative.json",
+    "screenshot": "live-extra-final.png"
+  }
+}

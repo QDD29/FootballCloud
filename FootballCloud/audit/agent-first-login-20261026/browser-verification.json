@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "testEnvironment": "8098/13307",
+  "existingAccount": "Guardiola ADMIN, mustChangePassword=true",
+  "agentOpen": "Displayed specific initial-password guidance and navigation button",
+  "modelSettings": "Still displayed initial-password guidance, no API-key entry form",
+  "navigation": "Opened current-password/new-password form on users view",
+  "passwordFields": "Blank; no password change was submitted",
+  "consoleWarningsAndErrors": 0,
+  "temporaryTestTabClosed": true,
+  "developmentEnvironment": "8088 guidance verified, password form opened for user handoff",
+  "existingSaveScopesUnchanged": 39,
+  "accounts": {
+    "development": {
+      "role": "ADMIN",
+      "mustChangePassword": true,
+      "modelConfigurationSaved": false
+    },
+    "test": {
+      "role": "ADMIN",
+      "mustChangePassword": true,
+      "modelConfigurationSaved": false
+    }
+  }
+}

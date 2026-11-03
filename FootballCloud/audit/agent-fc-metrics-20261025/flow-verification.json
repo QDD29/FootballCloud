@@ -1,0 +1,230 @@
+{
+  "result": "PASS",
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash",
+  "dataScenarios": 14,
+  "claims": 292,
+  "all34ApprovedFieldsReadAndComparedAgainstSqlSnapshot": true,
+  "speedClarification": "PASS",
+  "cases": [
+    {
+      "case": "speed",
+      "reportType": "candidates",
+      "shown": 3,
+      "total": 78,
+      "focusMetrics": [
+        "acceleration",
+        "sprintspeed",
+        "shortpassing"
+      ],
+      "claimCount": 22,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "compare",
+      "reportType": "comparison",
+      "shown": 2,
+      "total": 2,
+      "focusMetrics": [
+        "acceleration",
+        "sprintspeed",
+        "shortpassing"
+      ],
+      "claimCount": 15,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "partial",
+      "reportType": "candidates",
+      "shown": 3,
+      "total": 85,
+      "focusMetrics": [
+        "acceleration",
+        "sprintspeed"
+      ],
+      "claimCount": 19,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "remove",
+      "reportType": "candidates",
+      "shown": 2,
+      "total": 116,
+      "focusMetrics": [
+        "acceleration",
+        "sprintspeed"
+      ],
+      "claimCount": 15,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "passing",
+      "reportType": "candidates",
+      "shown": 3,
+      "total": 159,
+      "focusMetrics": [
+        "shortpassing",
+        "vision"
+      ],
+      "claimCount": 19,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "defending",
+      "reportType": "candidates",
+      "shown": 2,
+      "total": 201,
+      "focusMetrics": [
+        "defensiveawareness",
+        "standingtackle"
+      ],
+      "claimCount": 15,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "goalkeeping",
+      "reportType": "candidates",
+      "shown": 2,
+      "total": 48,
+      "focusMetrics": [
+        "gkreflexes",
+        "gkpositioning"
+      ],
+      "claimCount": 15,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "low_high",
+      "reportType": "comparison",
+      "shown": 2,
+      "total": 2,
+      "focusMetrics": [
+        "gkreflexes",
+        "gkpositioning"
+      ],
+      "claimCount": 13,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "squad",
+      "reportType": "squad_analysis",
+      "shown": 14,
+      "total": 14,
+      "focusMetrics": [
+        "shortpassing",
+        "defensiveawareness"
+      ],
+      "claimCount": 15,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "intervals",
+      "reportType": "candidates",
+      "shown": 2,
+      "total": 73,
+      "focusMetrics": [
+        "acceleration",
+        "shortpassing",
+        "vision"
+      ],
+      "claimCount": 17,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "all_fields",
+      "reportType": "comparison",
+      "shown": 2,
+      "total": 2,
+      "focusMetrics": [
+        "overallrating",
+        "potential",
+        "acceleration",
+        "sprintspeed",
+        "agility",
+        "balance",
+        "reactions",
+        "composure",
+        "finishing",
+        "shotpower",
+        "longshots",
+        "volleys",
+        "penalties",
+        "shortpassing",
+        "longpassing",
+        "vision",
+        "crossing",
+        "freekickaccuracy",
+        "curve",
+        "ballcontrol",
+        "dribbling",
+        "interceptions",
+        "defensiveawareness",
+        "standingtackle",
+        "slidingtackle",
+        "stamina",
+        "strength",
+        "jumping",
+        "aggression",
+        "gkdiving",
+        "gkhandling",
+        "gkkicking",
+        "gkreflexes",
+        "gkpositioning"
+      ],
+      "claimCount": 77,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "browser-speed",
+      "reportType": "candidates",
+      "shown": 3,
+      "total": 78,
+      "focusMetrics": [
+        "acceleration",
+        "sprintspeed",
+        "shortpassing"
+      ],
+      "claimCount": 22,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "browser-change",
+      "reportType": "candidates",
+      "shown": 2,
+      "total": 117,
+      "focusMetrics": [
+        "shortpassing",
+        "vision"
+      ],
+      "claimCount": 15,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    },
+    {
+      "case": "browser-compare",
+      "reportType": "comparison",
+      "shown": 2,
+      "total": 2,
+      "focusMetrics": [
+        "shortpassing",
+        "vision"
+      ],
+      "claimCount": 13,
+      "pinnedSnapshotAndAllSelectedValuesMatch": true,
+      "criteriaOrderingAndReferencesCheckedDuringFlow": true
+    }
+  ],
+  "note": "Current pinned snapshot has no zero or missing approved numeric fields among these 546 players; zero, missing and nonnumeric values were verified in Java and Node fixtures without altering GAME data."
+}

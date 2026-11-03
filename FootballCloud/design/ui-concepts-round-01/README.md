@@ -8,35 +8,35 @@
 
 ### Concept 01 — Apple Sports
 
-![home](D:/云服务工程项目/FootballCloud/design/ui-concepts-round-01/concept-01/home.png)
+![home](<concept-01/home.png>)
 
-![match](D:/云服务工程项目/FootballCloud/design/ui-concepts-round-01/concept-01/match.png)
+![match](<concept-01/match.png>)
 
-![team](D:/云服务工程项目/FootballCloud/design/ui-concepts-round-01/concept-01/team.png)
+![team](<concept-01/team.png>)
 
 ### Concept 02 — VisionOS Glass
 
-![home](D:/云服务工程项目/FootballCloud/design/ui-concepts-round-01/concept-02/home.png)
+![home](<concept-02/home.png>)
 
-![match](D:/云服务工程项目/FootballCloud/design/ui-concepts-round-01/concept-02/match.png)
+![match](<concept-02/match.png>)
 
-![team](D:/云服务工程项目/FootballCloud/design/ui-concepts-round-01/concept-02/team.png)
+![team](<concept-02/team.png>)
 
 ### Concept 03 — Apple TV Dark
 
-![home](D:/云服务工程项目/FootballCloud/design/ui-concepts-round-01/concept-03/home.png)
+![home](<concept-03/home.png>)
 
-![match](D:/云服务工程项目/FootballCloud/design/ui-concepts-round-01/concept-03/match.png)
+![match](<concept-03/match.png>)
 
-![team](D:/云服务工程项目/FootballCloud/design/ui-concepts-round-01/concept-03/team.png)
+![team](<concept-03/team.png>)
 
 ### Concept 04 — Editorial Football
 
-![home](D:/云服务工程项目/FootballCloud/design/ui-concepts-round-01/concept-04/home.png)
+![home](<concept-04/home.png>)
 
-![match](D:/云服务工程项目/FootballCloud/design/ui-concepts-round-01/concept-04/match.png)
+![match](<concept-04/match.png>)
 
-![team](D:/云服务工程项目/FootballCloud/design/ui-concepts-round-01/concept-04/team.png)
+![team](<concept-04/team.png>)
 
 ## 现状的八个主要问题
 

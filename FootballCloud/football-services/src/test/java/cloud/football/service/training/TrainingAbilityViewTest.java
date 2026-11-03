@@ -1,0 +1,6 @@
+package cloud.football.service.training;
+import java.math.BigDecimal;import java.util.*;import cloud.football.service.support.Json;import cloud.football.persistence.simulation.TrainingBonus;import org.junit.Test;import static org.junit.Assert.*;
+public class TrainingAbilityViewTest {
+ @Test public void baselineDoesNotReverseFromCappedValue(){Map<String,BigDecimal> base=new HashMap<>();base.put("finishing",new BigDecimal("99"));TrainingBonus b=new TrainingBonus();b.attributeCode="finishing";b.bonus=new BigDecimal("5");Map<String,Object> result=TrainingAbilityView.attributes(base,Arrays.asList(b));com.fasterxml.jackson.databind.JsonNode value=Json.MAPPER.valueToTree(result.get("finishing"));assertEquals(99,value.path("baselineValue").asInt());assertEquals(100,value.path("value").asInt());assertEquals(5,value.path("simulationBonus").asInt());}
+ @Test public void unknownBaselineRemainsUnknown(){TrainingBonus b=new TrainingBonus();b.attributeCode="finishing";b.bonus=BigDecimal.ONE;com.fasterxml.jackson.databind.JsonNode v=Json.MAPPER.valueToTree(TrainingAbilityView.attributes(Collections.<String,BigDecimal>emptyMap(),Arrays.asList(b)).get("finishing"));assertFalse(v.path("baselineKnown").asBoolean());assertTrue(v.path("value").isNull());assertTrue(v.path("baselineValue").isNull());}
+}

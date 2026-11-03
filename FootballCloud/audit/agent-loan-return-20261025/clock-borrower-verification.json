@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "role": "borrower",
+  "newSimulationClock": "2026-10-31T14:09:50.874Z",
+  "automaticReturns": 0,
+  "allOtherBusinessTablesUnchanged": true,
+  "oldDetailPrepare": "409 rejected after clock change"
+}

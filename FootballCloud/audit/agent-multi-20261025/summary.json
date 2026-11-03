@@ -1,0 +1,67 @@
+{
+  "result": "PASS",
+  "date": "2026-10-25",
+  "writeScope": "8098 / MySQL13307 isolated only",
+  "newSaves": 5,
+  "originalSavesUnchanged": 16,
+  "completedNewTrades": 7,
+  "simultaneousDistinctTrades": true,
+  "sharedBudgetCompetition": true,
+  "samePlayerNegotiationRace": true,
+  "sharedExchangeAssetRace": true,
+  "noOverBudget": true,
+  "noPlayerUsedTwice": true,
+  "noMixedTradeConditions": true,
+  "noDuplicateDebits": true,
+  "fixes": [
+    "Read-only settlement preflight before creating/restoring/consuming Agent approval; budget deficits and asset conflicts wait for input and preserve requirements",
+    "Explicit SWAP direction guidance for existing exchange assets before freezing requirements"
+  ],
+  "browserEvidence": [
+    "browser-budget-blocked.png",
+    "browser-exchange-blocked.png"
+  ],
+  "java": {
+    "tests": 2243,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "agentNodeSuites": 6,
+  "pythonConfigTests": 4,
+  "limitations": [
+    "single local node, bounded pairwise concurrency, not distributed stress testing",
+    "real DeepSeek deepseek-flash only",
+    "initial harness monitored direct scenario waits only; formal reruns use the full account/scenario lock wait chain",
+    "two initial exchange interpretations needed clarification; fresh post-guidance cases did not"
+  ],
+  "evidence": [
+    "execution-main.json",
+    "enough-concurrent-after.json",
+    "scarce-concurrent.json",
+    "occupied-concurrent-negotiate.json",
+    "exchange-result.json",
+    "exchange-direction-retest.json",
+    "exchange-retest-concurrent.json",
+    "trade-invariants.json",
+    "scope-and-credential-scan.json",
+    "regression.json",
+    "deployment.json"
+  ],
+  "browserFinalCheck": {
+    "reopenedOnFinalDeployment": true,
+    "insufficientBudgetRunStillWaitingInput": true,
+    "confirmationButtonCount": 0,
+    "recheckEnabled": true,
+    "deficitVisibleGBP": "2026036.00",
+    "temporaryTabClosed": true
+  },
+  "repositoryChecks": {
+    "documents": 21,
+    "localLinks": 190,
+    "modules": 8,
+    "webAssets": 1134,
+    "migrations": 14,
+    "errors": 0
+  }
+}

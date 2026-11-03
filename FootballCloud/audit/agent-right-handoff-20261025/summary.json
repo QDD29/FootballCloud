@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "capability": "FOLLOWUP_FACTS_V4: purchasing-right application to separately authorized BUY negotiation",
+  "java": {
+    "tests": 2494,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newJavaTests": 31,
+  "nodeSuites": 25,
+  "pythonConfigurationTests": 4,
+  "assetJsSyntaxChecks": 18,
+  "browserFlows": [
+    "BUYBACK apply, identity-only handoff, insufficient cash, resume, new budget, revise same quote, final BUY settlement",
+    "FIRST_REFUSAL apply, identity-only handoff, independent budget and contract, ordinary negotiation, final BUY settlement"
+  ],
+  "browserFinalActions": 4,
+  "newPurchases": 2,
+  "model": "deepseek-flash",
+  "originalSavesUnchanged": 37,
+  "newIsolatedCopies": 2,
+  "newMigration": false,
+  "healthAndArchiveHashesVerified": true
+}

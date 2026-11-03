@@ -1,0 +1,133 @@
+{
+  "baseUrl": "http://127.0.0.1:8098/football-portal/api/v1",
+  "startedAt": "2026-10-19T22:48:16",
+  "checks": [
+    {
+      "name": "Isolated GAME scene with 20 clubs, explicit budget and one selected lineup",
+      "result": "PASS",
+      "detail": {
+        "scenarioId": "scenario-019a18b7-65da-4868-8cf9-890cbbcf0173",
+        "players": 546,
+        "budget": "2000000000.00"
+      },
+      "seconds": 0.05
+    },
+    {
+      "name": "Counter, revised price, contract, atomic buy, exact retry and payload conflict",
+      "result": "FAIL",
+      "error": "POST /offers/offer-481f2290-240b-4b81-a70f-bd2cb2093324/negotiate: expected 200, got 400: {\"error\": {\"code\": \"INVALID_INPUT\", \"message\": \"费用须为非负GBP金额，最多两位小数\"}, \"meta\": {\"requestId\": \"1bc3053e-3121-47fb-9273-b6cff546597e\"}}",
+      "seconds": 0.14
+    },
+    {
+      "name": "Sale credits cash and removes only selected lineup slot",
+      "result": "FAIL",
+      "error": "POST /offers/offer-cace6016-e855-4927-9307-3a0fc8f8e78a/settle: expected 200, got 503: {\"error\": {\"code\": \"SERVICE_UNAVAILABLE\", \"message\": \"业务服务暂不可用，请凭请求号检查服务日志\"}, \"meta\": {\"requestId\": \"ac98c3c5-823f-459f-b0bc-44ae80e66fe9\"}}",
+      "seconds": 0.21
+    },
+    {
+      "name": "Installment reserves future cost and manual payment occurs once",
+      "result": "FAIL",
+      "error": "POST /offers/offer-4022e8c8-4e12-4d32-a22b-cfb99b5ff3f3/settle: expected 200, got 503: {\"error\": {\"code\": \"SERVICE_UNAVAILABLE\", \"message\": \"业务服务暂不可用，请凭请求号检查服务日志\"}, \"meta\": {\"requestId\": \"76fa689d-98ab-40ee-a28a-ae3f19c2ee1c\"}}",
+      "seconds": 0.18
+    },
+    {
+      "name": "Loan retains ownership, clock does not auto-return, explicit return is idempotent",
+      "result": "FAIL",
+      "error": "POST /scenarios/scenario-019a18b7-65da-4868-8cf9-890cbbcf0173/offers: expected 200, got 400: {\"error\": {\"code\": \"INVALID_INPUT\", \"message\": \"费用须为非负GBP金额，最多两位小数\"}, \"meta\": {\"requestId\": \"120d68db-c350-4162-b62a-63a8252ee4c5\"}}",
+      "seconds": 0.02
+    },
+    {
+      "name": "Optional loan buyout changes ownership only after manual payment",
+      "result": "FAIL",
+      "error": "POST /scenarios/scenario-28fd3653-c7cd-495a-84bd-a20adb4f7223/offers: expected 200, got 400: {\"error\": {\"code\": \"INVALID_INPUT\", \"message\": \"费用须为非负GBP金额，最多两位小数\"}, \"meta\": {\"requestId\": \"7bdc3d47-e896-4166-8495-fa723fd01bc4\"}}",
+      "seconds": 0.03
+    },
+    {
+      "name": "Simulated bonus first creates pending obligation then manual single settlement",
+      "result": "FAIL",
+      "error": "POST /offers/offer-9ba4e8bd-9cb4-4f7a-ad6c-005f810f1f9c/settle: expected 200, got 503: {\"error\": {\"code\": \"SERVICE_UNAVAILABLE\", \"message\": \"业务服务暂不可用，请凭请求号检查服务日志\"}, \"meta\": {\"requestId\": \"384f8bf0-897a-4239-80d3-bf3915418900\"}}",
+      "seconds": 0.12
+    },
+    {
+      "name": "Zero cash exchange is valued as assets and swaps both registrations atomically",
+      "result": "FAIL",
+      "error": "POST /offers/offer-8eed81fb-2556-4bf0-914f-7fb90a594dac/settle: expected 200, got 503: {\"error\": {\"code\": \"SERVICE_UNAVAILABLE\", \"message\": \"业务服务暂不可用，请凭请求号检查服务日志\"}, \"meta\": {\"requestId\": \"f18647e6-c645-4cb9-9db3-d79282347ac5\"}}",
+      "seconds": 0.13
+    },
+    {
+      "name": "Permissions, post-settlement budget lock and old zero-fee/complete bypass blocked",
+      "result": "FAIL",
+      "error": "POST /scenarios/scenario-71e99dcd-db4e-4078-acb0-bed6d136c5e1/finance: expected 409, got 200: {\"data\": {\"initialized\": true, \"canEditInitialBudget\": true, \"clubId\": \"club-4ff56a0a-150e-4050-8015-998219159c77\", \"cashBalance\": \"999999.00\", \"initialBalance\": \"999999.00\", \"reservedObligations\": \"0.00\", \"availableBudget\": \"999999.00\", \"suggestedInitialBudget\": \"100000000.00\", \"suggestionSource\": \"SIMULATED_DEFAULT\", \"annualSalaryCommitment\": \"0\", \"version\": 1, \"budgetOrigin\": \"USER_INITIALIZED\", \"currency\": \"GBP\", \"entries\": [{\"id\": \"finance-dd584c8f-b4c0-405d-8187-c3d201af33b9\", \"scenarioId\": \"scenario-71e99dcd-db4e-4078-acb0-bed6d136c5e1\", \"clubId\": \"club-4ff56a0a-150e-4050-8015-998219159c77\", \"offerId\": null, \"transferId\": null, \"actorId\": \"usr-a78ab9db-0194-48bd-8a1f-0e5e7730b383\", \"obligationId\": null, \"type\": \"INITIAL_BUDGET_ADJUSTMENT\", \"amount\": -1999000001.0, \"balanceAfter\": 999999.0, \"balanceBefore\": 2000000000.0, \"idempotencyKey\": null, \"reason\": \"首次成交前调整模拟初始资金\", \"recordedAt\": 1792421319988}, {\"id\": \"finance-93b26f36-cbc6-4220-a108-6cb40bad9647\", \"scenarioId\": \"scenario-71e99dcd-db4e-4078-acb0-bed6d136c5e1\", \"clubId\": \"club-4ff56a0a-150e-4050-8015-998219159c77\", \"offerId\": null, \"transferId\": null, \"actorId\": \"usr-a78ab9db-0194-48bd-8a1f-0e5e7730b383\", \"obligationId\": null, \"type\": \"INIT\", \"amount\": 2000000000.0, \"balanceAfter\": 2000000000.0, \"balanceBefore\": 0.0, \"idempotencyKey\": null, \"reason\": \"用户确认的模拟初始预算\", \"recordedAt\": 1792421319568}]}, \"meta\": {\"requestId\": \"ed081bbc-3e52-45ce-9e13-5b0a1e58e6f9\"}, \"warnings\": []}",
+      "seconds": 0.17
+    },
+    {
+      "name": "Loan fee plus mandatory buyout exceeding budget rolls back money and ownership",
+      "result": "FAIL",
+      "error": "POST /scenarios/scenario-a72884e1-b2d6-4a1d-af16-61da2902b35c/offers: expected 200, got 400: {\"error\": {\"code\": \"INVALID_INPUT\", \"message\": \"费用须为非负GBP金额，最多两位小数\"}, \"meta\": {\"requestId\": \"8c72b9fd-11f1-4170-83fd-732fecf04c58\"}}",
+      "seconds": 4.17
+    },
+    {
+      "name": "Concurrent different offers share one strict budget and only one settles",
+      "result": "FAIL",
+      "error": "[{'error': 'POST /offers/offer-b37b5a95-023a-4902-8ef8-edde06d2123f/settle: expected 200, got 503: {\"error\": {\"code\": \"SERVICE_UNAVAILABLE\", \"message\": \"业务服务暂不可用，请凭请求号检查服务日志\"}, \"meta\": {\"requestId\": \"6f8a89b7-5178-4714-a9c8-18fbddf0b5a4\"}}'}, {'error': 'POST /offers/offer-18e11744-40b8-486a-8cb2-afc20a7e3f4e/settle: expected 200, got 503: {\"error\": {\"code\": \"SERVICE_UNAVAILABLE\", \"message\": \"业务服务暂不可用，请凭请求号检查服务日志\"}, \"meta\": {\"requestId\": \"62997b26-2f6b-46ad-86d1-f00bdf0643b7\"}}'}]",
+      "seconds": 5.42
+    },
+    {
+      "name": "REAL standings/catalog and GAME snapshot data unchanged after all simulation writes",
+      "result": "PASS",
+      "detail": {
+        "unchanged": true
+      },
+      "seconds": 0.95
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-019a18b7-65da-4868-8cf9-890cbbcf0173",
+      "label": "core",
+      "clubId": "club-df8a27cf-cb7d-4be3-8f1a-a233256aab3f",
+      "lineupId": "lineup-b739851d-1192-423f-a90a-fcbbf3971bb9",
+      "untouchedLineupId": "lineup-8c100a68-5827-450a-93d4-2535082f6ce7"
+    },
+    {
+      "id": "scenario-28fd3653-c7cd-495a-84bd-a20adb4f7223",
+      "label": "extended",
+      "clubId": "club-a5af69f6-8985-4491-b49e-010720fbca46",
+      "lineupId": "lineup-f3fc4bbc-019b-4790-91fb-4af4033ecc9d",
+      "untouchedLineupId": "lineup-5755085e-4027-4342-8161-0f31ec71193c"
+    },
+    {
+      "id": "scenario-71e99dcd-db4e-4078-acb0-bed6d136c5e1",
+      "label": "clauses-exchange",
+      "clubId": "club-4ff56a0a-150e-4050-8015-998219159c77",
+      "lineupId": "lineup-fec2476a-d1bf-4f71-a71c-87bbf68beb30",
+      "untouchedLineupId": "lineup-2e4d4f54-f777-4983-bbdd-23e630498668"
+    },
+    {
+      "id": "scenario-a72884e1-b2d6-4a1d-af16-61da2902b35c",
+      "label": "over-budget",
+      "clubId": "club-46cd2bdb-7877-403d-8422-142fccbbbbc4",
+      "lineupId": "lineup-620f0c53-6e2c-4f2c-866b-99cc68854cce",
+      "untouchedLineupId": "lineup-40734e1d-3856-46af-9505-8ab2e4b530a0"
+    },
+    {
+      "id": "scenario-dc216007-7825-431b-aa08-fd3e06efc3cd",
+      "label": "competing-budget",
+      "clubId": "club-99a28ea4-d14a-4181-b2d3-3e48cd3ee250",
+      "lineupId": "lineup-0905f6e3-367d-4184-bfed-1ff491b111bf",
+      "untouchedLineupId": "lineup-63491e14-a2f2-42a5-9e14-4dd6a8b54ef0"
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-a78ab9db-0194-48bd-8a1f-0e5e7730b383",
+      "username": "qa_trade_owner_1792421296"
+    },
+    {
+      "id": "usr-5da4bc74-8728-4ad8-a677-46ac9d9b634e",
+      "username": "qa_trade_stranger_1792421296"
+    }
+  ],
+  "result": "FAIL",
+  "finishedAt": "2026-10-19T22:48:50"
+}

@@ -22,7 +22,7 @@ def init():
     for p in people:
         p.update(sourceIDs={'premierleague':p['source_id']},profile_url=None,image_url=None,date='2026-10-09',local_original_path=None,format=None,size=None,sha256=None,identity_evidence=[],attribution=None,status='searching',next_path='Official club academy/loan club profile')
     inventory=[]
-    for base in [ROOT.parent/'足球云数据',ROOT.parent/'球员球队联赛资源数据']:
+    for base in [ROOT.parent/'原始数据/英超现实数据',ROOT.parent/'原始数据/FC数据']:
         for z in base.rglob('*.zip'):
             with zipfile.ZipFile(z) as arc:
                 members=arc.namelist(); imgs=[n for n in members if n.lower().endswith(('.png','.jpg','.jpeg','.webp','.jxr'))]

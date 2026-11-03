@@ -1,0 +1,54 @@
+{
+  "result": "PASS",
+  "scope": "HTTP retries of actual browser-created confirmations, separate from browser coverage",
+  "checks": [
+    {
+      "case": "completed confirmation retry",
+      "tag": "pending2",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "completed confirmation retry",
+      "tag": "payment-ready",
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "invalidated confirmation replay",
+      "tag": "pending1",
+      "status": 409,
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "invalidated confirmation replay",
+      "tag": "takeover-ready",
+      "status": 409,
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "invalidated confirmation replay",
+      "tag": "resumed-before-step-loss",
+      "status": 409,
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "invalidated confirmation replay",
+      "tag": "resumed-step-loss",
+      "status": 409,
+      "result": "PASS",
+      "businessUnchanged": true
+    },
+    {
+      "case": "invalidated confirmation replay",
+      "tag": "restored-card",
+      "status": 409,
+      "result": "PASS",
+      "businessUnchanged": true
+    }
+  ],
+  "originalAndPriorSavesUnchanged": true
+}

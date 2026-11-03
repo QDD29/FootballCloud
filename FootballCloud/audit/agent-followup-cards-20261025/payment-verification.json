@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "flow": "browser filter, detail, explicit budget, final confirmation",
+  "player": "Remy Rees-Dottin",
+  "period": 1,
+  "paymentGBP": "306250",
+  "newOwnDebitEntries": 1,
+  "cashDecreaseGBP": "306250",
+  "reservedDecreaseGBP": "306250",
+  "availableBudgetUnchanged": true,
+  "annualSalaryUnchanged": true,
+  "rosterContractsOffersTransfersUnchanged": true,
+  "noBusinessWriteBeforeFinalConfirmation": true,
+  "modelTokens": 0,
+  "staleOtherPeriodPrepare": "409 rejected without run creation",
+  "exactPrepareRetry": "same completed run",
+  "duplicateFinalConfirmation": "no extra business writes",
+  "oldOtherTabDetail": "invalidated and refreshed in browser"
+}

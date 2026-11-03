@@ -1,0 +1,18 @@
+{
+  "mainChatResumedWithoutPermissionError": true,
+  "sameNegotiationVisibleFromBothConversations": true,
+  "noNewUserMessageDuringResume": true,
+  "existingNegotiationLinkedOnce": true,
+  "originalClubRounds": 1,
+  "originalContractRounds": 0,
+  "originalFeeGBP": "100000000.00",
+  "publicCounterGBP": "131840000.00",
+  "budgetGapGBP": "31840000.00",
+  "originalContractYears": 3,
+  "noPendingFinalApproval": true,
+  "originalFinanceRosterAndTransfersUnchanged": true,
+  "browserDoubleClickAddsOneMessage": true,
+  "pendingDuplicateSuppressionAndChangedConditionTests": "Java and Node regression",
+  "historicalRepeatedMessages": "preserved without rewriting",
+  "browserCoverage": "main chat resume, existing negotiation view and actual double click; no settlement submitted"
+}

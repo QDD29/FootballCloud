@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "observedBeforeFix": "After a real test JDBC session was killed with 19 uncommitted modified rows, business rollback succeeded, but the next task GET returned503 from an invalid pooled connection",
+  "fix": [
+    "SELECT 1 validation on every borrow",
+    "background-only validation disabled",
+    "MySQL fatal exception sorter enabled",
+    "normal isolated test startup validates and reapplies the recovery policy without replacing other subsystems"
+  ],
+  "tests": {
+    "pythonConfigurationRegression": 4,
+    "javaTests": 2231,
+    "nodeSuites": 20
+  },
+  "postFixLiveChecks": [
+    "same connection termination and immediate task read succeeded without service restart",
+    "all idle test pool connections closed; first subsequent read succeeded"
+  ],
+  "writesAutomaticallyRetried": false
+}

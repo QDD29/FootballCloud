@@ -1,0 +1,63 @@
+{
+  "squad": {
+    "players": 14,
+    "contractCounts": {
+      "UNKNOWN": 11,
+      "CONTRACTED": 3
+    },
+    "knownOverallMean": 70.71,
+    "unknownPositions": 14
+  },
+  "candidates": {
+    "total": 14,
+    "shown": 5,
+    "page": 1,
+    "pageSize": 5,
+    "sortBy": "potential",
+    "names": [
+      "Sean Neave",
+      "Leo Shahar",
+      "Nehemiah Oriola",
+      "Lewis Orford",
+      "Ezra Mayers"
+    ],
+    "exactServerOrderAndCriteriaMatch": true
+  },
+  "modify": {
+    "total": 8,
+    "shown": 3,
+    "page": 1,
+    "pageSize": 3,
+    "sortBy": "overallrating",
+    "names": [
+      "Milan Aleksić",
+      "Rhys Williams",
+      "Kaden Rodney"
+    ],
+    "exactServerOrderAndCriteriaMatch": true
+  },
+  "page": {
+    "total": 8,
+    "shown": 3,
+    "page": 2,
+    "pageSize": 3,
+    "sortBy": "overallrating",
+    "names": [
+      "Harvey Davies",
+      "Remy Rees-Dottin",
+      "Nehemiah Oriola"
+    ],
+    "exactServerOrderAndCriteriaMatch": true
+  },
+  "result": "PASS",
+  "comparisonPreservesFirstTwoIds": true,
+  "pageResultsDoNotOverlap": true,
+  "unchangedExistingSaves": 21,
+  "newFixtureBusinessRowsUnchanged": true,
+  "modelSettingsUnchanged": true,
+  "newOffers": 0,
+  "newTransfers": 0,
+  "newCashEntries": 0,
+  "provider": "DEEPSEEK",
+  "model": "deepseek-flash"
+}

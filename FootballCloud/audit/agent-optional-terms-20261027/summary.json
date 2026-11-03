@@ -1,0 +1,24 @@
+{
+  "cause": "Model invented optional clause permission; managed entry rejected it and clarification retry reused stale blockers.",
+  "browserOriginalConversationRecovered": true,
+  "unauthorizedOptionalPermissionReconciledOnce": true,
+  "successfulManagedOfferCreatedOnce": true,
+  "noNewUserMessages": true,
+  "status": "WAITING_CONFIRMATION",
+  "feeGBP": "106000000.00",
+  "annualSalaryGBP": "8075200.00",
+  "contractYears": 3,
+  "squadRole": "STARTER",
+  "rounds": [
+    2,
+    2
+  ],
+  "financeRosterCompletedTransfersUnchanged": true,
+  "cashBalanceGBP": "868160000.00",
+  "existingCompletedTransferCount": 1,
+  "finalConfirmationSubmitted": false,
+  "javaTests": 2700,
+  "javaFailuresErrorsSkipped": 0,
+  "nodeGroups": 8,
+  "browserCoverage": "Original paused goalkeeper conversation resumed through club/player negotiation to final confirmation. Explicit clause routing covered by Java regression, not this browser scenario."
+}

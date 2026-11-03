@@ -1,0 +1,29 @@
+{
+  "cases": {
+    "manual": {
+      "cashDeductionGBP": "650475.00",
+      "annualSalaryGBP": "56350.00",
+      "oneNewTransfer": true,
+      "oneNewRosterPlayer": true,
+      "duplicateConfirmationNoWrite": true,
+      "noCashChangeBeforeConfirm": true
+    },
+    "auto": {
+      "cashDeductionGBP": "612500.00",
+      "annualSalaryGBP": "70437.50",
+      "oneNewTransfer": true,
+      "oneNewRosterPlayer": true,
+      "duplicateConfirmationNoWrite": true,
+      "noCashChangeBeforeConfirm": true
+    },
+    "takeover": {
+      "cashDeductionGBP": "601500.00",
+      "annualSalaryGBP": "60000.00",
+      "oneNewTransfer": true,
+      "oneNewRosterPlayer": true,
+      "duplicateConfirmationNoWrite": true,
+      "noCashChangeBeforeConfirm": true
+    }
+  },
+  "originalBusinessUnchanged": true
+}

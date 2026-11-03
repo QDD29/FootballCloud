@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "case": "unbound text confirmation",
+      "status": 409,
+      "code": "VERSION_CONFLICT",
+      "result": "PASS"
+    },
+    {
+      "case": "text bound to replaced card",
+      "status": 409,
+      "code": "VERSION_CONFLICT",
+      "result": "PASS"
+    },
+    {
+      "case": "approval from another save",
+      "status": 404,
+      "code": "NOT_FOUND",
+      "result": "PASS"
+    }
+  ]
+}

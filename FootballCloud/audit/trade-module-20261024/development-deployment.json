@@ -1,0 +1,69 @@
+{
+  "result": "DEPLOYED_AND_BROWSER_PASS",
+  "checkedAt": "2026-10-24T17:47:48+0800",
+  "businessSourceRevision": "921483d7f3879ce52f310a856691b08b30bb00bf",
+  "database": {
+    "schema": "football_cloud_peer",
+    "port": 3306,
+    "tablesBefore": 43,
+    "tablesAfter": 55,
+    "baselineRegistered": [
+      "V001__initial.sql",
+      "V002__simulation_initialization_evidence.sql"
+    ],
+    "migrationsApplied": [
+      "V003__trade_finance_contracts.sql",
+      "V004__trade_audit_events.sql",
+      "V005__trade_exchange_clauses.sql",
+      "V006__trade_cash_direction.sql",
+      "V007__club_ai_personality.sql",
+      "V008__loan_salary_share.sql",
+      "V009__loan_contract_commitment.sql",
+      "V010__simulation_player_contract_profile.sql",
+      "V011__schema_migration_history.sql",
+      "V012__trade_engine_config_snapshot.sql",
+      "V013__lineup_saves.sql"
+    ],
+    "migrationChecksumsVerified": 13,
+    "originalTablesUnchanged": 43,
+    "backupBytes": 71837637,
+    "backupSha256": "13f2fc6e507650877649b9a0477d6b39585f86e890a1d4069bbe8b201a83e5f5",
+    "backupStoredPrivately": true
+  },
+  "deployment": {
+    "portalUrl": "http://127.0.0.1:8088/football-portal/",
+    "health": "UP",
+    "activeRealAndGameRelease": true,
+    "earSha256": "1e44a435d730a8fe8c1009d3ad877753750f14a2895642a823271a1b68a91c5a",
+    "warSha256": "0a62be15049948bc029db7a60240ee1c6a8eb28c020b19c125e7e907e164161a",
+    "matchesVerifiedBuild": true,
+    "servicesKeptRunning": true
+  },
+  "startup": {
+    "startAllResult": "PASS",
+    "runtimeStatusResult": "PASS",
+    "serviceOwnership": "Verified executable, defaults file, running state and PID through Win32_Service when Win32_Process details are inaccessible",
+    "negativeOwnershipChecks": [
+      "wrong executable rejected",
+      "wrong defaults file rejected",
+      "non-MySQL service fallback rejected"
+    ],
+    "powerShellSyntax": "PASS"
+  },
+  "browser": {
+    "status": "PASS",
+    "userApprovedInternalBrowser": true,
+    "dedicatedUser": "qa_ui_trade_20261024_174641",
+    "tradeWritesPerformed": true,
+    "saveName": "浏览器交易验收 20261024",
+    "completedTransfers": 1,
+    "checks": 9,
+    "evidence": "browser-acceptance.json",
+    "screenshot": "browser-final-history.png",
+    "remainingBoundary": [
+      "Browser sale, loan, exchange and recovery branches",
+      "Desktop viewport and prolonged load testing"
+    ],
+    "systemBrowserLaunch": "Command launch rejected by automatic policy review; retained in-app test tab and supplied project link"
+  }
+}

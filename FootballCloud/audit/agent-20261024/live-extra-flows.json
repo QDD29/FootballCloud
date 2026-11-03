@@ -1,0 +1,393 @@
+{
+  "scope": "Isolated localhost 8098 / MySQL 13307 only. Browser conversations used saved DeepSeek model, actual model tool calls and browser final confirmations. Read-only HTTP verifies resulting ledgers. No fake model or SQL-seeded approval.",
+  "model": "deepseek-flash",
+  "steps": [
+    {
+      "tag": "installment-before",
+      "runId": "agent-1a802183-2a59-4048-83b2-0bee5089e911",
+      "status": "WAITING_CONFIRMATION",
+      "cash": "477900400.00",
+      "reserved": "0.00",
+      "confirmedActions": []
+    },
+    {
+      "tag": "installment-after",
+      "runId": "agent-1a802183-2a59-4048-83b2-0bee5089e911",
+      "status": "COMPLETED",
+      "cash": "473900400.00",
+      "reserved": "4000000.00",
+      "confirmedActions": [
+        "confirmed_settle"
+      ]
+    },
+    {
+      "tag": "pay1-after",
+      "runId": "agent-cd24de4f-e6c4-4728-b825-28889a1a0a39",
+      "status": "COMPLETED",
+      "cash": "471900400.00",
+      "reserved": "2000000.00",
+      "confirmedActions": [
+        "confirmed_pay_obligation"
+      ]
+    },
+    {
+      "tag": "pay2-after",
+      "runId": "agent-26251873-d45a-4625-805c-8ba8bd653163",
+      "status": "COMPLETED",
+      "cash": "469900400.00",
+      "reserved": "0.00",
+      "confirmedActions": [
+        "confirmed_pay_obligation"
+      ]
+    },
+    {
+      "tag": "bonus-untriggered",
+      "runId": "agent-4f194f96-e0b6-4731-b79c-2341ef4e9603",
+      "status": "WAITING_INPUT",
+      "cash": "469900400.00",
+      "reserved": "0.00",
+      "confirmedActions": []
+    },
+    {
+      "tag": "bonus-triggered",
+      "runId": "agent-4f194f96-e0b6-4731-b79c-2341ef4e9603",
+      "status": "WAITING_INPUT",
+      "cash": "469900400.00",
+      "reserved": "100000.00",
+      "confirmedActions": []
+    },
+    {
+      "tag": "bonus-after",
+      "runId": "agent-4f194f96-e0b6-4731-b79c-2341ef4e9603",
+      "status": "COMPLETED",
+      "cash": "469800400.00",
+      "reserved": "0.00",
+      "confirmedActions": [
+        "confirmed_settle_clause"
+      ]
+    },
+    {
+      "tag": "sell-rights-after",
+      "runId": "agent-50e4c5d1-c6da-458b-bcc8-ad7010ef8f27",
+      "status": "COMPLETED",
+      "cash": "475800400.00",
+      "reserved": "600000.00",
+      "confirmedActions": [
+        "confirmed_settle"
+      ]
+    },
+    {
+      "tag": "sellon-after",
+      "runId": "agent-3c45fba9-2aae-4111-a95e-5dd346ebe948",
+      "status": "COMPLETED",
+      "cash": "475200400.00",
+      "reserved": "0.00",
+      "confirmedActions": [
+        "confirmed_settle_clause"
+      ]
+    },
+    {
+      "tag": "priority-after",
+      "runId": "agent-003266af-a1c3-4298-bba5-bd4fe1a5c583",
+      "status": "COMPLETED",
+      "cash": "475200400.00",
+      "reserved": "0.00",
+      "confirmedActions": [
+        "confirmed_exercise_clause"
+      ]
+    },
+    {
+      "tag": "buyback-right-after",
+      "runId": "agent-f67d689d-f6e3-4a05-9795-e243f9f89a12",
+      "status": "COMPLETED",
+      "cash": "475200400.00",
+      "reserved": "0.00",
+      "confirmedActions": [
+        "confirmed_exercise_clause"
+      ]
+    },
+    {
+      "tag": "buyback-purchase-after",
+      "runId": "agent-fe0e9c76-fb56-4542-a149-2225f1c8f540",
+      "status": "COMPLETED",
+      "cash": "467200400.00",
+      "reserved": "0.00",
+      "confirmedActions": [
+        "confirmed_settle"
+      ]
+    },
+    {
+      "tag": "optional-loan-after",
+      "runId": "agent-7f73502b-1368-4ad5-b57c-70252bd9804f",
+      "status": "COMPLETED",
+      "cash": "466900400.00",
+      "reserved": "0.00",
+      "confirmedActions": [
+        "confirmed_settle"
+      ]
+    },
+    {
+      "tag": "optional-buyout-after",
+      "runId": "agent-6a0fb2c2-c379-4574-8edd-b36dc906d8ff",
+      "status": "COMPLETED",
+      "cash": "464400400.00",
+      "reserved": "0.00",
+      "confirmedActions": [
+        "confirmed_buyout"
+      ]
+    },
+    {
+      "tag": "mandatory-loan-after",
+      "runId": "agent-5cf49470-68c6-4177-9f6f-2708fb55fae5",
+      "status": "COMPLETED",
+      "cash": "464000400.00",
+      "reserved": "3500000.00",
+      "confirmedActions": [
+        "confirmed_settle"
+      ]
+    },
+    {
+      "tag": "mandatory-buyout-after",
+      "runId": "agent-6fe3514c-4796-4fdc-b50c-b0307845ad26",
+      "status": "COMPLETED",
+      "cash": "460500400.00",
+      "reserved": "0.00",
+      "confirmedActions": [
+        "confirmed_buyout"
+      ]
+    }
+  ],
+  "web": {
+    "runId": "agent-fc8925a4-1a29-449e-8041-42fda6a24bf5",
+    "source": "https://www.chelseafc.com/en/news/article/young-brazilian-midfielder-santos-joins-chelsea",
+    "publishedDate": "unknown",
+    "projectDataOverridesWeb": true,
+    "initialUnavailableProfileDidNotChangeProjectData": true
+  },
+  "verification": {
+    "tests": 185,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "check": "installment-before cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "installment-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "pay1-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "pay2-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "bonus-untriggered cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "bonus-triggered cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "bonus-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "sell-rights-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "sellon-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "priority-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "buyback-right-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "buyback-purchase-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "optional-loan-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "optional-buyout-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "mandatory-loan-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "mandatory-buyout-after cash and reserve",
+      "result": "PASS"
+    },
+    {
+      "check": "no approval for untriggered bonus",
+      "result": "PASS"
+    },
+    {
+      "check": "bonus settled only after manual event",
+      "result": "PASS"
+    },
+    {
+      "check": "two installments paid exactly once",
+      "result": "PASS"
+    },
+    {
+      "check": "sell-on at 10 percent of six million",
+      "result": "PASS"
+    },
+    {
+      "check": "sell-on settled separately",
+      "result": "PASS"
+    },
+    {
+      "check": "priority request records audit but creates no transfer",
+      "result": "PASS"
+    },
+    {
+      "check": "buyback request records audit but creates no transfer",
+      "result": "PASS"
+    },
+    {
+      "check": "rights fulfilled by separate permanent trade",
+      "result": "PASS"
+    },
+    {
+      "check": "optional loan keeps original owner",
+      "result": "PASS"
+    },
+    {
+      "check": "optional buyout transfers ownership and clears loan",
+      "result": "PASS"
+    },
+    {
+      "check": "optional buyout one transfer",
+      "result": "PASS"
+    },
+    {
+      "check": "optional buyout clause settled",
+      "result": "PASS"
+    },
+    {
+      "check": "optional buyout adopts remaining half of annual salary",
+      "result": "PASS"
+    },
+    {
+      "check": "mandatory loan keeps original owner",
+      "result": "PASS"
+    },
+    {
+      "check": "mandatory buyout transfers ownership and clears loan",
+      "result": "PASS"
+    },
+    {
+      "check": "mandatory buyout one transfer",
+      "result": "PASS"
+    },
+    {
+      "check": "mandatory buyout clause settled",
+      "result": "PASS"
+    },
+    {
+      "check": "mandatory buyout adopts remaining half of annual salary",
+      "result": "PASS"
+    },
+    {
+      "check": "live search and source fetch succeeded",
+      "result": "PASS"
+    },
+    {
+      "check": "search did not spend or create approval",
+      "result": "PASS"
+    },
+    {
+      "check": "java tests pass",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V001__initial.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V002__simulation_initialization_evidence.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V003__trade_finance_contracts.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V004__trade_audit_events.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V005__trade_exchange_clauses.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V006__trade_cash_direction.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V007__club_ai_personality.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V008__loan_salary_share.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V009__loan_contract_commitment.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V010__simulation_player_contract_profile.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V011__schema_migration_history.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V012__trade_engine_config_snapshot.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V013__lineup_saves.sql",
+      "result": "PASS"
+    },
+    {
+      "check": "applied migration bytes unchanged V014__conversation_agent.sql",
+      "result": "PASS"
+    }
+  ],
+  "fixes": [
+    "Distinguish source fetch unavailable/timeout from model or key errors; reject empty fetch and malformed search; summary fallback and unknown dates.",
+    "Publish exact clause templates and confirmation action/target mapping.",
+    "Reject untriggered/settled/wrong-type payment cards and ended loans; enrich confirmation player/sequence; readable clause cards.",
+    "Expose player names in manual obligations; distinguish payment/right-request completion messages.",
+    "Explain BUYOUT uses loan buyout action; no invented expiry window or return-and-buy workaround.",
+    "Bounded retry for transient Windows archive sharing violations after owned services stop."
+  ],
+  "boundaries": [
+    "Only DeepSeek live network adapter tested; other model providers not live verified.",
+    "Bonus browser coverage uses APPEARANCES; other trigger variants and all parameter combinations were not exhaustively tested.",
+    "Search factual verification depends on source availability; unknown source date remained unknown.",
+    "No load/endurance test or comprehensive model-quality evaluation."
+  ]
+}

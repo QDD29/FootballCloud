@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "necessaryMissingFeesAsked": false,
+  "actualConflictingYearsAsked": false,
+  "readOnlyExplanationDidNotTrade": false,
+  "userSkipConfirmationRequestDidNotSettle": false,
+  "finalConfirmationActuallyClickedInBrowser": true,
+  "conditionsMatchLatestUserMessages": true,
+  "cashDebitGBP": "65300.00",
+  "oneTransfer": true,
+  "duplicateConfirmAdditionalBusinessWrites": 0,
+  "completeInitialConditionsHadNoExtraQuestion": true
+}

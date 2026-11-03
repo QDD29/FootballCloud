@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "initialBrowserFailure": {
+    "case": "SWAP explanation",
+    "observed": "The model read the actual offer but ended with prose. The first fallback produced only general finance and rules, omitting the requested exchange details.",
+    "businessWrites": 0,
+    "evidence": "browser-swap-incomplete-before-fix.png"
+  },
+  "fix": [
+    "Require the structured trade_explain tool instead of replacing a specific explanation request with generic context.",
+    "Reject CONTEXT for recognized specific-transaction requests; require OFFER and a scoped offer ID, freshly reread by the server.",
+    "Bound repeated noncompliant prose to three attempts, then pause with existing conditions retained.",
+    "An explanation ends read-only work. Continuing negotiation requires explicit current intent and the existing write checks.",
+    "Canonical messages carry their user sequence; old numeric explanations are collapsed in the UI and removed as current facts from model history."
+  ],
+  "browserRetest": {
+    "case": "Same SWAP conversation after deployment",
+    "result": "Actual offer explained, 20300.00 GBP expense and both new contracts verified independently",
+    "readTools": 2,
+    "businessWrites": 0,
+    "evidence": "browser-swap-fixed.png"
+  },
+  "validationBoundary": "BUY and LOAN explanations were checked before the final gate refinement; SWAP and SELL were checked after it. The fact renderer is unchanged by that refinement. All 2391 Java tests and 22 Node suites passed on the final build. Model multi-call attempts were rejected and retried; this is not a claim of zero model mistakes."
+}

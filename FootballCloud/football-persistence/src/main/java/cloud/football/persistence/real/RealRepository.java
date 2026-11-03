@@ -65,6 +65,7 @@ public class RealRepository {
         return em.createQuery("select s from RealPlayerMatch s where s.publicationId=:p and s.matchId=:m",RealPlayerMatch.class)
             .setParameter("p",publicationId).setParameter("m",matchId).getResultList();
     }
+    public List<RealMatch> playerMatchFacts(String publicationId,String playerId) { return em.createQuery("select m from RealMatch m, RealPlayerMatch p where m.publicationId=:pub and p.publicationId=:pub and p.playerId=:player and p.matchId=m.publicId order by m.kickoffUtc desc,m.publicId",RealMatch.class).setParameter("pub",publicationId).setParameter("player",playerId).setMaxResults(12).getResultList(); }
     public List<RealPlayerMatch> playerMatches(String publicationId,String playerId) {
         return em.createQuery("select s from RealPlayerMatch s where s.publicationId=:p and s.playerId=:id order by s.matchId",RealPlayerMatch.class)
             .setParameter("p",publicationId).setParameter("id",playerId).getResultList();
@@ -80,5 +81,22 @@ public class RealRepository {
     public List<RealPlayerMatch> allPlayerMatches(String publicationId) {
         return em.createQuery("select s from RealPlayerMatch s where s.publicationId=:p",RealPlayerMatch.class)
             .setParameter("p",publicationId).getResultList();
+    }
+    /** One grouped query for globally ordered player lists, without loading 29k raw JSON records. */
+    public List<Object[]> playerTotals(String publicationId) {
+        return em.createQuery("select s.playerId, sum(s.minutes), sum(s.goals), sum(s.fplAssists), sum(s.starts), "
+            +"sum(s.yellowCards), sum(s.redCards), sum(s.saves), sum(s.fplCleanSheets), "
+            +"sum(case when s.minutes>0 then 1 else 0 end), count(s.minutes) "
+            +"from RealPlayerMatch s where s.publicationId=:p group by s.playerId",Object[].class)
+            .setParameter("p",publicationId).getResultList();
+    }
+    public List<RealTeamMatch> teamSeasonStats(String publicationId,String teamId) {
+        return em.createQuery("select s from RealTeamMatch s where s.publicationId=:p and s.teamId=:team",RealTeamMatch.class)
+            .setParameter("p",publicationId).setParameter("team",teamId).getResultList();
+    }
+    public List<String> appearedMatches(String publicationId,List<String> playerIds) {
+        if(playerIds.isEmpty())return java.util.Collections.emptyList();
+        return em.createQuery("select distinct s.matchId from RealPlayerMatch s where s.publicationId=:p and s.playerId in :ids and s.minutes>0",String.class)
+            .setParameter("p",publicationId).setParameter("ids",playerIds).getResultList();
     }
 }

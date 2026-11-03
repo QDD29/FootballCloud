@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "fault": "forced termination of owned isolated WildFly JVM during final confirmation, blocked on receipt after business flush",
+  "uncommittedRowsModified": 19,
+  "allScenarioTablesExactlyRolledBack": true,
+  "requestReturned503WithoutReplay": true,
+  "processStopped": true
+}

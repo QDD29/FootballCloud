@@ -1,0 +1,24 @@
+{
+  "runId": "agent-ce5fda9f-6095-4b99-99e3-d16f742c1907",
+  "status": "WAITING_INPUT",
+  "hiddenHistoricalInternalMessages": 8,
+  "latestMessages": [
+    {
+      "role": "user",
+      "text": "这两个人都在我的球队里吗",
+      "questionBasis": null
+    },
+    {
+      "role": "assistant",
+      "text": "Adam Wharton、Andrey Santos目前都在你的球队。",
+      "questionBasis": {
+        "latestUserSequence": 27,
+        "topic": "PLAYERS",
+        "fields": [
+          "club"
+        ]
+      }
+    }
+  ],
+  "approval": null
+}

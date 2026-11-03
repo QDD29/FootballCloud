@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "before": {
+    "liveBudgetRecheck": "Created an unaffordable WAITING_CONFIRMATION card; confirm returned 422 INSUFFICIENT_BUDGET",
+    "unit": "insufficientBudgetOnResumeWaitsForInputWithoutAnImpossibleCard failed: expected WAITING_INPUT, actual WAITING_CONFIRMATION",
+    "exchangeModel": "Both exchange cases initially recorded BUY and needed one clarification each; server rejected mismatched authorization"
+  },
+  "after": {
+    "budget": "WAITING_INPUT with deficit and no card; terms retained; repeated rechecks no business writes",
+    "exchangeModel": "Explicit existing-offer direction rule in system and schema; two fresh cases recorded SWAP and reached confirmation in 3 steps each, no extra clarification"
+  },
+  "newJavaRegressions": 12,
+  "finalJava": {
+    "tests": 2243,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "limits": "Prompt guidance validated against two fresh DeepSeek cases, not a guarantee for every provider or phrasing"
+}

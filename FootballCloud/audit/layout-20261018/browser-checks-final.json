@@ -1,0 +1,318 @@
+{
+  "date": "2026-10-19",
+  "checks": [
+    {
+      "case": "centered-home",
+      "names": [
+        {
+          "align": "center",
+          "centerOffset": 0.0000152587890625,
+          "image": 189.99998474121097,
+          "name": "Erling Haaland",
+          "textHeight": 41.998104095458984
+        },
+        {
+          "align": "center",
+          "centerOffset": 0.0000152587890625,
+          "image": 189.99998474121097,
+          "name": "Igor Thiago Nascimento Rodrigues",
+          "textHeight": 41.998104095458984
+        }
+      ],
+      "scroll": 895,
+      "width": 895
+    },
+    {
+      "cards": [
+        {
+          "align": "center",
+          "height": 307.9829406738281,
+          "image": 203.99620056152344,
+          "name": "Albert Sambi Lokonga"
+        },
+        {
+          "align": "center",
+          "height": 307.9829406738281,
+          "image": 203.99620056152344,
+          "name": "Alexei Rojas"
+        },
+        {
+          "align": "center",
+          "height": 307.9829406738281,
+          "image": 203.99620056152344,
+          "name": "Andre Harriman-Annous"
+        },
+        {
+          "align": "center",
+          "height": 307.9829406738281,
+          "image": 203.99620056152344,
+          "name": "Benjamin White"
+        },
+        {
+          "align": "center",
+          "height": 307.9829406738281,
+          "image": 203.99620056152344,
+          "name": "Brando Bailey-Joseph"
+        },
+        {
+          "align": "center",
+          "height": 307.9829406738281,
+          "image": 203.99620056152344,
+          "name": "Brayden Clarke"
+        }
+      ],
+      "case": "team-roster",
+      "scroll": 895,
+      "width": 895
+    },
+    {
+      "case": "settings-dark",
+      "menu": true,
+      "theme": "dark"
+    },
+    {
+      "case": "settings-escape",
+      "closed": true,
+      "focus": "user-menu-toggle",
+      "theme": "light"
+    },
+    {
+      "case": "概览-390",
+      "route": "#home",
+      "scroll": 340,
+      "width": 340
+    },
+    {
+      "case": "比赛-390",
+      "route": "#schedule",
+      "scroll": 340,
+      "width": 340
+    },
+    {
+      "case": "球队-390",
+      "route": "#teams",
+      "scroll": 340,
+      "width": 340
+    },
+    {
+      "case": "球员-390",
+      "route": "#players",
+      "scroll": 340,
+      "width": 340
+    },
+    {
+      "case": "榜单-390",
+      "route": "#teams",
+      "scroll": 1204,
+      "width": 1204
+    },
+    {
+      "case": "能力-390",
+      "route": "#game",
+      "scroll": 1204,
+      "width": 1204
+    },
+    {
+      "case": "我的空间-390",
+      "route": "#workspace",
+      "scroll": 1204,
+      "width": 1204
+    },
+    {
+      "case": "模拟市场-390",
+      "route": "#market",
+      "scroll": 1218,
+      "width": 1218
+    },
+    {
+      "case": "赛事中心-390",
+      "route": "#competitions",
+      "scroll": 1218,
+      "width": 1218
+    },
+    {
+      "case": "概览-1280",
+      "route": "#home",
+      "scroll": 1150,
+      "width": 1150
+    },
+    {
+      "case": "比赛-1280",
+      "route": "#schedule",
+      "scroll": 1150,
+      "width": 1150
+    },
+    {
+      "case": "球队-1280",
+      "route": "#teams",
+      "scroll": 1150,
+      "width": 1150
+    },
+    {
+      "case": "球员-1280",
+      "route": "#players",
+      "scroll": 1150,
+      "width": 1150
+    },
+    {
+      "case": "榜单-1280",
+      "route": "#leaderboards",
+      "scroll": 1150,
+      "width": 1150
+    },
+    {
+      "case": "能力-1280",
+      "route": "#game",
+      "scroll": 1150,
+      "width": 1150
+    },
+    {
+      "case": "我的空间-1280",
+      "route": "#workspace",
+      "scroll": 1150,
+      "width": 1150
+    },
+    {
+      "case": "模拟市场-1280",
+      "route": "#market",
+      "scroll": 1163,
+      "width": 1163
+    },
+    {
+      "case": "赛事中心-1280",
+      "route": "#competitions",
+      "scroll": 1150,
+      "width": 1150
+    },
+    {
+      "case": "player-card-centres",
+      "names": [
+        {
+          "align": "center",
+          "imageHeight": 203.99620056152344,
+          "name": "Aaron Bott",
+          "nameHeight": 47.59469223022461
+        },
+        {
+          "align": "center",
+          "imageHeight": 203.99620056152344,
+          "name": "Aaron Hickey",
+          "nameHeight": 47.59469223022461
+        },
+        {
+          "align": "center",
+          "imageHeight": 203.99620056152344,
+          "name": "Aaron Ramsdale",
+          "nameHeight": 47.59469223022461
+        },
+        {
+          "align": "center",
+          "imageHeight": 203.99620056152344,
+          "name": "Aaron Ramsey",
+          "nameHeight": 47.59469223022461
+        },
+        {
+          "align": "center",
+          "imageHeight": 203.99620056152344,
+          "name": "Aaron Wan-Bissaka",
+          "nameHeight": 47.59469223022461
+        },
+        {
+          "align": "center",
+          "imageHeight": 203.99620056152344,
+          "name": "Aarón Anselmino",
+          "nameHeight": 47.59469223022461
+        }
+      ]
+    },
+    {
+      "cards": [
+        {
+          "align": "center",
+          "height": 223.99620056152344,
+          "name": "Aaron Hickey",
+          "portrait": 187.9924163818359,
+          "top": -0.06628787517547607
+        },
+        {
+          "align": "center",
+          "height": 223.99620056152344,
+          "name": "Aaron Ramsdale",
+          "portrait": 187.9924163818359,
+          "top": -0.06628787517547607
+        },
+        {
+          "align": "center",
+          "height": 223.99620056152344,
+          "name": "Aaron Wan-Bissaka",
+          "portrait": 187.9924163818359,
+          "top": -0.06628787517547607
+        }
+      ],
+      "case": "three-compare-final",
+      "radars": [
+        {
+          "height": 317.0264892578125,
+          "top": 1395.0946044921875
+        },
+        {
+          "height": 317.0264892578125,
+          "top": 1395.0946044921875
+        },
+        {
+          "height": 317.0264892578125,
+          "top": 1395.0946044921875
+        }
+      ],
+      "scroll": 1162,
+      "width": 1162
+    },
+    {
+      "button": "移出比较",
+      "case": "preview-final",
+      "dialog": {
+        "bottom": 658.5700149536133,
+        "height": 549.8673706054688,
+        "left": 18.9962100982666,
+        "right": 321.6003665924072,
+        "top": 108.70264434814452,
+        "width": 302.6041564941406,
+        "x": 18.9962100982666,
+        "y": 108.70264434814452
+      },
+      "nameAlign": "center",
+      "scroll": 340,
+      "width": 340
+    },
+    {
+      "case": "narrow-recheck-榜单",
+      "route": "#leaderboards",
+      "scroll": 340,
+      "width": 340
+    },
+    {
+      "case": "narrow-recheck-能力",
+      "route": "#game",
+      "scroll": 340,
+      "width": 340
+    },
+    {
+      "case": "narrow-recheck-我的空间",
+      "route": "#workspace",
+      "scroll": 340,
+      "width": 340
+    },
+    {
+      "case": "narrow-recheck-模拟市场",
+      "route": "#market",
+      "scroll": 354,
+      "width": 354
+    },
+    {
+      "case": "narrow-recheck-赛事中心",
+      "route": "#competitions",
+      "scroll": 340,
+      "width": 340
+    }
+  ]
+}

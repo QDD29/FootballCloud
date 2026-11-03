@@ -1,10 +1,28 @@
 param()
 $ErrorActionPreference='Stop'
+function Copy-ArchiveAfterStop([string]$Source,[string]$Destination) {
+ for($attempt=0;$attempt -lt 10;$attempt++) {
+  try { Copy-Item -LiteralPath $Source -Destination $Destination -Force -ErrorAction Stop; return }
+  catch {
+   $errorCode=$_.Exception.HResult -band 0xFFFF
+   if($errorCode -notin @(32,33) -or $attempt -eq 9){throw}
+   # Windows may retain a sharing lock briefly after the verified JVM has exited.
+   Start-Sleep -Milliseconds 500
+  }
+ }
+}
 $projectRoot=Split-Path -Parent $PSScriptRoot
 try {
  $dev=Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $projectRoot '.local/runtime.json') | ConvertFrom-Json
  $test=Get-Content -Encoding UTF8 -Raw -LiteralPath (Join-Path $projectRoot '.local/test-runtime.json') | ConvertFrom-Json
 } catch { throw 'Private test runtime configuration cannot be parsed; no changes applied.' }
+
+function Read-ConfiguredPort($configuration,[string]$name,[int]$fallback) {
+ $port=$fallback
+ if($null -ne $configuration.$name -and (![int]::TryParse([string]$configuration.$name,[ref]$port) -or $port -lt 1 -or $port -gt 65535)) { throw "$name must be an integer between 1 and 65535." }
+ return $port
+}
+$tomcatHttpPort=Read-ConfiguredPort $test 'tomcatHttpPort' 8098
 
 function FullPath([string]$path) { return [IO.Path]::GetFullPath($path).TrimEnd([char]'\') }
 function SamePath([string]$left,[string]$right) { return [string]::Equals((FullPath $left),(FullPath $right),[StringComparison]::OrdinalIgnoreCase) }
@@ -54,12 +72,12 @@ if(Test-Path -LiteralPath $expanded){
  if(-not ((FullPath $destination).StartsWith((FullPath $backup)+'\',[StringComparison]::OrdinalIgnoreCase))){throw 'Expanded portal backup escaped test backup directory.'}
  Move-Item -LiteralPath $resolvedExpanded -Destination $destination -ErrorAction Stop
 }
-Copy-Item -LiteralPath $builtEar -Destination $ear -Force -ErrorAction Stop
-Copy-Item -LiteralPath $builtWar -Destination $war -Force -ErrorAction Stop
+Copy-ArchiveAfterStop $builtEar $ear
+Copy-ArchiveAfterStop $builtWar $war
 Set-Content -LiteralPath ($ear+'.dodeploy') -Value '' -ErrorAction Stop
 & powershell -NoProfile -ExecutionPolicy Bypass -File $runtimeScript -Action start
 if($LASTEXITCODE -ne 0){throw 'Test deployment copied but startup/health failed; backups retained at '+$backup}
 $earHash=(Get-FileHash -LiteralPath $ear -Algorithm SHA256).Hash.ToLowerInvariant()
 $warHash=(Get-FileHash -LiteralPath $war -Algorithm SHA256).Hash.ToLowerInvariant()
-Write-Output ('Test-only deployment healthy at http://127.0.0.1:8098/football-portal/api/v1/health; backup '+$backup)
+Write-Output ('Test-only deployment healthy at http://127.0.0.1:'+$tomcatHttpPort+'/football-portal/api/v1/health; backup '+$backup)
 Write-Output ('EAR SHA-256 '+$earHash+'; WAR SHA-256 '+$warHash)

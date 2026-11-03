@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-18",
+  "result": "PASS",
+  "javaBaseline": "Java 8 / Tomcat9 / WildFly10 / JPA / MySQL5.7",
+  "maven": {
+    "tests": 65,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nodeSuites": [
+    "test_comparison_race.cjs",
+    "test_player_detail_race.cjs",
+    "test_motion_spring.cjs",
+    "test_game_query_ui.cjs",
+    "test_real_discovery.cjs",
+    "test_workspace_pagination.cjs"
+  ],
+  "liveApi": {
+    "result": "PASS",
+    "checks": [
+      "Published data available",
+      "Extended player metrics available",
+      "Match search equals actual appearances",
+      "Minute-positive appearances counted consistently",
+      "Season player search includes multiple clubs",
+      "Chinese team alias search",
+      "Team standings enriched",
+      "Possession mean has coverage and scale",
+      "Global real-player metric sort before pagination",
+      "Sorted real players retain full catalog",
+      "Ranking search retains global rank",
+      "Ranking search provides original page",
+      "Full FC directory retained",
+      "FC sort applies across pages",
+      "Multiple attribute ranges use AND across entire dataset",
+      "Direct FC page returns correct sorted slice",
+      "Uninterpreted abilities rejected",
+      "Three-player comparison aligned by identity",
+      "Read-only checks preserve active release"
+    ],
+    "count": 19,
+    "releaseId": "release-f2ee4984-9c25-4333-82e4-3149aeae1e61",
+    "dataWrites": 0,
+    "counts": {
+      "realPlayers": 884,
+      "gamePlayers": 546,
+      "searchedAppearances": 35,
+      "combinedRangePlayers": 142
+    }
+  },
+  "browserEvidence": "browser-checks.json",
+  "deployments": [
+    {
+      "path": "football-portal/target/football-portal.war",
+      "sha256": "8f32ebdf4c9d19b1cfae0e0d31509d26be99bdaac2c9900b97d587ef6140c640"
+    },
+    {
+      "path": "football-paas/target/football-paas.ear",
+      "sha256": "20532408ea26e25dd6c23e302a6db29b8f2682ce6fbca8492bddceb6cf059e01"
+    }
+  ],
+  "changedExistingSources": [
+    "football-services/src/test/java/cloud/football/service/real/PlayerStatisticsViewTest.java",
+    "football-services/src/main/java/cloud/football/service/catalog/CatalogServiceBean.java",
+    "football-services/src/main/java/cloud/football/service/game/GameServiceBean.java",
+    "football-services/src/main/java/cloud/football/service/real/PlayerStatisticsView.java",
+    "football-services/src/main/java/cloud/football/service/real/RealServiceBean.java",
+    "football-portal/src/main/webapp/index.html",
+    "football-portal/src/main/webapp/assets/app.js",
+    "football-portal/src/main/webapp/assets/game-glass.css",
+    "football-portal/src/main/webapp/assets/personal.js",
+    "football-portal/src/main/webapp/assets/real-polish.css",
+    "football-portal/src/main/webapp/assets/real.js",
+    "football-portal/src/main/webapp/assets/simulation.js",
+    "football-persistence/src/main/java/cloud/football/persistence/catalog/CatalogRepository.java",
+    "football-persistence/src/main/java/cloud/football/persistence/catalog/PlayerSearchAliases.java",
+    "football-persistence/src/main/java/cloud/football/persistence/game/GameRepository.java",
+    "football-persistence/src/main/java/cloud/football/persistence/real/RealRepository.java"
+  ],
+  "databaseMigration": false,
+  "dataReimport": false,
+  "newBusinessTestRecords": 0,
+  "limitations": [
+    "Simulation paging controller tested with deferred API fixtures; no scenario creation or transfer execution."
+  ],
+  "documentationLinksChecked": 615,
+  "latestAbilityOrder": "filters → player directory → comparison",
+  "latestLayoutScreenshot": "ability-layout.jpg"
+}

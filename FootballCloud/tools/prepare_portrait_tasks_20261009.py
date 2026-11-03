@@ -7,7 +7,7 @@ b=json.loads((out/'baseline.json').read_text(encoding='utf-8'))
 links={r['real_id']:r for r in csv.DictReader((root/'audit/unified-data-20260928/player_resource_links.csv').open(encoding='utf-8-sig'))}
 teams={r['id']:r['name'] for r in b['teams']}
 game_teams={v:teams.get(k,k) for k,v in b['displayMap']['team'].items()}
-with zipfile.ZipFile(root.parent/'球员球队联赛资源数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip') as z:
+with zipfile.ZipFile(root.parent/'原始数据/FC数据/FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip') as z:
     member=next(n for n in z.namelist() if n.endswith('data/offline/pl_players_full_from_save.csv'))
     game={r['playerid']:r for r in csv.DictReader(io.StringIO(z.read(member).decode('utf-8-sig')))}
 tasks=[]

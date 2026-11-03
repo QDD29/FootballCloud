@@ -18,7 +18,7 @@ from urllib.parse import quote
 from http_client import Client, ROOT
 
 
-DEFAULT_ZIP = ROOT.parent / "球员球队联赛资源数据" / "FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip"
+DEFAULT_ZIP = ROOT.parent / "原始数据/FC数据" / "FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip"
 REPORT = ROOT / "audit" / "integration" / "game-api.json"
 GAME_ID = "GAME:FC26:PLAYER:206585"
 REAL_ID = "REAL:PL:PLAYER:109745"

@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "feature": "Approved FC metric scouting, ranges, comparison and project-grounded explanations",
+  "approvedMetrics": 34,
+  "newMigration": false,
+  "realModelDataCases": 14,
+  "claimsChecked": 292,
+  "javaTests": 2302,
+  "agentNodeSuites": 7,
+  "pythonConfigTests": 4,
+  "previousSavesUnchanged": 23,
+  "newIsolatedCopies": 1,
+  "businessWrites": 0,
+  "developmentUrl": "http://127.0.0.1:8088/football-portal/",
+  "browserEvidence": "browser-fc-metrics.png",
+  "userFinalConfirmationUnchanged": true
+}

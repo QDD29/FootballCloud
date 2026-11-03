@@ -1,0 +1,63 @@
+{
+  "runId": "agent-884b5c71-45a6-4791-8ad5-719bb63197e3",
+  "status": "WAITING_INPUT",
+  "lastUserSequence": 15,
+  "users": [
+    "最好的后腰是谁",
+    "范围不只是我的球队",
+    "我要买前三个"
+  ],
+  "replies": [
+    "这组球员的总现金支出上限是多少？也可以让我按当前项目数据拟定合理方案，逐笔谈判，成交前再由你确认。"
+  ],
+  "steps": [
+    {
+      "name": "queue_selected",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "transfer_queue",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "clarify_trade",
+      "status": "FAILED",
+      "code": "AGENT_CLARIFICATION_REQUIRED"
+    },
+    {
+      "name": "set_requirements",
+      "status": "SUCCEEDED",
+      "code": null
+    },
+    {
+      "name": "clarify_trade",
+      "status": "SUCCEEDED",
+      "code": null
+    }
+  ],
+  "queue": [
+    [
+      "Rodri",
+      "PENDING"
+    ],
+    [
+      "Declan Rice",
+      "PENDING"
+    ],
+    [
+      "Moisés Caicedo",
+      "PENDING"
+    ]
+  ],
+  "unresolved": [
+    "maxCashCommitment",
+    "maxAnnualSalary",
+    "contractYears",
+    "signingFee",
+    "agentFee",
+    "squadRole"
+  ],
+  "approvalPending": false
+}

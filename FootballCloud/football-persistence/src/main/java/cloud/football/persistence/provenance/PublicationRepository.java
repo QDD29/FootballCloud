@@ -8,6 +8,12 @@ import javax.ejb.*;import javax.persistence.*;import java.util.*;
  public List<ValidationIssue> issues(String batch){return batch==null?em.createQuery("select i from ValidationIssue i",ValidationIssue.class).getResultList():em.createQuery("select i from ValidationIssue i where i.batchId=:b",ValidationIssue.class).setParameter("b",batch).getResultList();}
  public ValidationIssue issue(String id){return em.find(ValidationIssue.class,id);}
  public ReleaseManifest release(String id){return id==null?null:em.find(ReleaseManifest.class,id);}public List<ReleaseManifest> releases(){return em.createQuery("select r from ReleaseManifest r order by r.createdAt desc",ReleaseManifest.class).getResultList();}
+ public List<String> realPublicationIds(String catalogPublicationId,String gameSnapshotId,String identityMappingVersion){
+  String query="select distinct r.realPublicationId from ReleaseManifest r where r.catalogPublicationId=:catalog and r.identityMappingVersion=:identity and r.realPublicationId is not null and "+(gameSnapshotId==null?"r.gameSnapshotId is null":"r.gameSnapshotId=:game");
+  TypedQuery<String> result=em.createQuery(query,String.class).setParameter("catalog",catalogPublicationId).setParameter("identity",identityMappingVersion);
+  if(gameSnapshotId!=null)result.setParameter("game",gameSnapshotId);
+  return result.getResultList();
+ }
  public ActiveRelease active(boolean lock){return lock?em.find(ActiveRelease.class,"active",LockModeType.PESSIMISTIC_WRITE):em.find(ActiveRelease.class,"active");}
  public ReleaseReceipt receipt(String id){return em.find(ReleaseReceipt.class,id);}
  public void flush(){em.flush();}

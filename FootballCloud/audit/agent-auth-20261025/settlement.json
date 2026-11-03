@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "lineupId": "lineup-c51e24ca-503d-40ae-b8aa-a9d0c129bb71",
+  "runId": "agent-265dd757-fcb0-4d6d-a5bd-c4a4dcc4b18c",
+  "requirementsIdenticalAfterAuthRecovery": true,
+  "cashBefore": "449639554.32",
+  "cashAfter": "444639554.32",
+  "exactlyOneDebit": "5000000.00",
+  "newTransfers": 1,
+  "newCashLedgerEntries": 1,
+  "confirmedSettleSteps": 1,
+  "repeatedConfirmationBusinessUnchanged": true,
+  "sixOriginalSavesUnchanged": true,
+  "originalModelSettingsUnchanged": true,
+  "copiedSavePermissionRestored": true
+}

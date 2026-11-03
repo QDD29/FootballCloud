@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "name": "Real unique-constraint failure rolls back offer, ownership, finance and lineup in one JTA transaction",
+      "result": "PASS",
+      "detail": {
+        "offerId": "offer-ed5db24a-cbf5-44f2-97ac-e3bf535f0902",
+        "fixtureId": "qa-fault-c2e62c59-e4bc-48b7-bd88-dfffe42bd201",
+        "expectedHttpStatus": 503,
+        "unchangedReadbacks": 4,
+        "beforeSha256": "a8cb8c86dee1aab3627398170fe2358e507c0c33c5a469fedea51aa6cdab4d8e",
+        "afterSha256": "a8cb8c86dee1aab3627398170fe2358e507c0c33c5a469fedea51aa6cdab4d8e"
+      }
+    },
+    {
+      "name": "Tomcat and WildFly restart preserves original and copied save, finance, obligations, loan, clock and transfers",
+      "result": "PASS",
+      "detail": {
+        "readbacks": 12,
+        "beforeSha256": "ded6d4b585d30e43ece6cef479d970729848d4e77369530da139f674ee7a36fa",
+        "afterSha256": "ded6d4b585d30e43ece6cef479d970729848d4e77369530da139f674ee7a36fa"
+      }
+    }
+  ],
+  "baseUrl": "http://127.0.0.1:8098/football-portal/api/v1",
+  "result": "PASS",
+  "finishedAt": "2026-10-24T17:34:24"
+}

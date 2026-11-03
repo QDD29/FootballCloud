@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "javaVerify": {
+    "tests": 2372,
+    "newTests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "agentNodeSuites": 8,
+  "pythonConfigurationTests": 4,
+  "agentJsSyntax": "PASS",
+  "repositoryCheck": {
+    "documents": 21,
+    "localLinks": 242,
+    "migrations": 14
+  },
+  "gitDiffCheck": "PASS",
+  "healthAndBuildHashes": "both environments verified independently",
+  "originalSavesBusinessDataUnchanged": 29,
+  "newIsolatedCopies": 2,
+  "actualBrowserConfirmedTrades": 2,
+  "duplicateConfirmationAdditionalBusinessWrites": 0,
+  "newMigration": false,
+  "commitOrPush": false
+}

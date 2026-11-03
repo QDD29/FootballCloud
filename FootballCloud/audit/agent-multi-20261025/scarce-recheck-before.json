@@ -1,0 +1,432 @@
+{
+  "id": "agent-75b9e004-b8d8-4916-b4cc-9e23f5ecbc00",
+  "lineupId": "lineup-e7112a8c-73ef-4f03-b013-e27a398ac9f7",
+  "scenarioId": "scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868",
+  "clubId": "club-0a1f503d-078f-4b89-9456-cc83e44b7679",
+  "title": "请为本档现有买入报价 offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c（Ahmed Abdullahi）生成最终成交确认卡，现有报价及条款原样保留。仅此球员，现金总",
+  "status": "WAITING_CONFIRMATION",
+  "updatedAt": 1792903651311,
+  "version": 12,
+  "inputTokens": 34855,
+  "outputTokens": 800,
+  "stepsThisTurn": 0,
+  "leaseUntil": 0,
+  "messages": [
+    {
+      "id": "5d768d2b-cfbb-4ffb-a2bb-bc3895e33e22",
+      "role": "user",
+      "text": "请为本档现有买入报价 offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c（Ahmed Abdullahi）生成最终成交确认卡，现有报价及条款原样保留。仅此球员，现金总承诺上限4017024GBP，年薪上限300000GBP，最低收入0，合同最多4年；保留固定费4000000、首付500000、3期分期、进球奖金6789GBP（5球）、签字费7890和经纪费2345；不交换。不自行选人，不联网，未经点击确认不可成交。",
+      "toolName": null,
+      "clientMessageId": "58ee2618-1b67-4f34-86b3-8091c4f5301a",
+      "sequence": 1,
+      "createdAt": 1792903578535
+    },
+    {
+      "id": "d628102d-00aa-44e4-a167-9943788d892c",
+      "role": "assistant",
+      "text": "我先读取当前球队并检查这一笔报价。",
+      "toolName": "trade_read",
+      "clientMessageId": null,
+      "sequence": 2,
+      "createdAt": 1792903587033
+    },
+    {
+      "id": "3b2bf334-074e-451b-97b4-6fb9ae5e3a4c",
+      "role": "assistant",
+      "text": "",
+      "toolName": "trade_read",
+      "clientMessageId": null,
+      "sequence": 4,
+      "createdAt": 1792903587900
+    },
+    {
+      "id": "73c33207-c5d7-45ff-aedb-467c124a591f",
+      "role": "assistant",
+      "text": "",
+      "toolName": "set_requirements",
+      "clientMessageId": null,
+      "sequence": 6,
+      "createdAt": 1792903590414
+    },
+    {
+      "id": "479f01cd-6707-4fad-b78e-017254918c0e",
+      "role": "assistant",
+      "text": "",
+      "toolName": "request_confirmation",
+      "clientMessageId": null,
+      "sequence": 8,
+      "createdAt": 1792903591310
+    },
+    {
+      "id": "101e48f8-092d-458b-a6d6-be96f657474e",
+      "role": "assistant",
+      "text": "条款、资金、归属或模拟时间发生变化，旧确认已失效，尚未执行。请让我重新核对。",
+      "toolName": null,
+      "clientMessageId": null,
+      "sequence": 10,
+      "createdAt": 1792903651284
+    },
+    {
+      "id": "c7725df2-fbde-426a-967a-cd6882f55d95",
+      "role": "system",
+      "text": "用户恢复了任务。旧确认卡片已失效。继续前必须重新读取当前存档状态，已完成操作不能重复；方案仍可执行时，必须重新生成确认卡片，不能让用户点击历史卡片。",
+      "toolName": null,
+      "clientMessageId": null,
+      "sequence": 11,
+      "createdAt": 1792903651306
+    },
+    {
+      "id": "7ce5c404-02ad-4c91-80bc-858679736390",
+      "role": "system",
+      "text": "原方案已按当前存档和原授权重新核对，已生成新的确认卡。尚未执行，请核对后确认。",
+      "toolName": null,
+      "clientMessageId": null,
+      "sequence": 12,
+      "createdAt": 1792903651311
+    }
+  ],
+  "steps": [
+    {
+      "id": "a1247a04-0ee5-4c64-a524-897488086058",
+      "runId": "agent-75b9e004-b8d8-4916-b4cc-9e23f5ecbc00",
+      "toolName": "trade_read",
+      "status": "SUCCEEDED",
+      "argumentsJson": "{\"resource\":\"context\"}",
+      "resultJson": "{\"saveId\":\"lineup-e7112a8c-73ef-4f03-b013-e27a398ac9f7\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"clubId\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"simulationClock\":\"2026-10-25T04:45:55.978Z\",\"clubs\":[{\"id\":\"club-ab9580e0-8137-4ef4-99db-69906008a197\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:1943\",\"name\":\"AFC Bournemouth\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"FINANCE_DRIVEN\"},{\"id\":\"club-f5207b97-a539-4867-b102-e61b1243fb88\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:1\",\"name\":\"Arsenal\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"RELATIONSHIP_DRIVEN\"},{\"id\":\"club-9c8f264c-bf73-4950-a304-97d6b5c790ff\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:2\",\"name\":\"Aston Villa\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"PRAGMATIC\"},{\"id\":\"club-0cabff99-3d2f-42e8-b963-74c1fe1db46b\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:1925\",\"name\":\"Brentford\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"FINANCE_DRIVEN\"},{\"id\":\"club-025d17d1-3208-4e13-be00-2065ad293b96\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:1808\",\"name\":\"Brighton & Hove Albion\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"FINANCE_DRIVEN\"},{\"id\":\"club-23450189-d316-4bc2-bfdc-6c46524fb5dd\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:1796\",\"name\":\"Burnley\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"TALENT_DEVELOPER\"},{\"id\":\"club-af182f79-8e95-4954-96f4-cd913511fded\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:5\",\"name\":\"Chelsea\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"TALENT_DEVELOPER\"},{\"id\":\"club-f5630b7f-7bbe-4304-9c69-19b5a372da01\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:1799\",\"name\":\"Crystal Palace\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"HARDLINE\"},{\"id\":\"club-8128fe84-46f4-4374-98f5-c0e90a06b481\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:7\",\"name\":\"Everton\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"PRAGMATIC\"},{\"id\":\"club-18fb63af-314b-49f2-b5a9-d417708d95b8\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:144\",\"name\":\"Fulham\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"PRAGMATIC\"},{\"id\":\"club-b616f1c7-7814-4e4b-acdf-3536647ac32f\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:8\",\"name\":\"Leeds United\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"HARDLINE\"},{\"id\":\"club-40ecbc45-5c96-4568-9ad7-19d39ef58ab1\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:9\",\"name\":\"Liverpool\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"FINANCE_DRIVEN\"},{\"id\":\"club-beb3169d-9587-4473-a8f7-ba967b2751f4\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:10\",\"name\":\"Manchester City\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"RELATIONSHIP_DRIVEN\"},{\"id\":\"club-0e8434f3-2ba3-4ac5-8bc8-7fe6ccd14f2a\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:11\",\"name\":\"Manchester United\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"PRAGMATIC\"},{\"id\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"SIMULATION:SAVE:scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"name\":\"Multi scarce FC\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"PRAGMATIC\"},{\"id\":\"club-58b8c194-7b44-4cd7-ad0a-a1a75d4044da\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:13\",\"name\":\"Newcastle United\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"FINANCE_DRIVEN\"},{\"id\":\"club-edc76538-97a5-44f8-8f50-c8b30a01edf4\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:14\",\"name\":\"Nottingham Forest\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"TALENT_DEVELOPER\"},{\"id\":\"club-19816f2f-22d8-4e84-a2a0-62d5a56322f7\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:106\",\"name\":\"Sunderland\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"TALENT_DEVELOPER\"},{\"id\":\"club-ce678e99-d4c2-4776-b942-d5553a20fcbb\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:18\",\"name\":\"Tottenham Hotspur\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"FINANCE_DRIVEN\"},{\"id\":\"club-4aafacaf-336c-4057-8061-39316f3559ba\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:19\",\"name\":\"West Ham United\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"TALENT_DEVELOPER\"},{\"id\":\"club-b95951cd-717d-4b0a-8172-dd0af2f7386f\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"sourceTeamId\":\"GAME:FC26:TEAM:110\",\"name\":\"Wolverhampton Wanderers\",\"leagueId\":null,\"seasonId\":null,\"personality\":\"TALENT_DEVELOPER\"}],\"roster\":{\"data\":[{\"id\":\"sim-player-1a742b4d-9588-4016-a995-73409e0c5d61\",\"name\":\"Aaron Ramsdale\",\"owningClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"playingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"originType\":\"GAME\",\"source\":\"SIMULATION\",\"contractStatus\":\"UNKNOWN\"},{\"id\":\"sim-player-d66ab2a1-7cc1-4841-8235-961fc3a76bc2\",\"name\":\"Aaron Wan-Bissaka\",\"owningClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"playingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"originType\":\"GAME\",\"source\":\"SIMULATION\",\"contractStatus\":\"UNKNOWN\"},{\"id\":\"sim-player-9115aa59-6fc6-43fe-b948-754eafbf87ee\",\"name\":\"Abdoullah Ba\",\"owningClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"playingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"originType\":\"GAME\",\"source\":\"SIMULATION\",\"contractStatus\":\"UNKNOWN\"},{\"id\":\"sim-player-7f4693b2-0a9b-4449-80c7-bfadeb9ddeaf\",\"name\":\"Abdukodir Khusanov\",\"owningClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"playingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"originType\":\"GAME\",\"source\":\"SIMULATION\",\"contractStatus\":\"UNKNOWN\"},{\"id\":\"sim-player-40f003c0-193a-4b51-b9da-3d7ab1371756\",\"name\":\"Adam Armstrong\",\"owningClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"playingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"originType\":\"GAME\",\"source\":\"SIMULATION\",\"contractStatus\":\"UNKNOWN\"},{\"id\":\"sim-player-739c98f2-2e3f-49ee-9c26-526a2ff1cd56\",\"name\":\"Adam Aznou\",\"owningClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"playingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"originType\":\"GAME\",\"source\":\"SIMULATION\",\"contractStatus\":\"UNKNOWN\"},{\"id\":\"sim-player-cc5cb8e7-a1ff-484c-bff5-7c2638d5ab5f\",\"name\":\"Adam Webster\",\"owningClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"playingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"originType\":\"GAME\",\"source\":\"SIMULATION\",\"contractStatus\":\"UNKNOWN\"},{\"id\":\"sim-player-6d3fea0f-db49-4ba5-a17e-aa92dd39ea98\",\"name\":\"Adam Wharton\",\"owningClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"playingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"originType\":\"GAME\",\"source\":\"SIMULATION\",\"contractStatus\":\"UNKNOWN\"},{\"id\":\"sim-player-1180031a-0b27-4aec-842d-2bc1b785875f\",\"name\":\"Adama Traoré\",\"owningClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"playingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"originType\":\"GAME\",\"source\":\"SIMULATION\",\"contractStatus\":\"UNKNOWN\"},{\"id\":\"sim-player-7592ca14-718f-418a-805a-77eddad826e2\",\"name\":\"James Milner\",\"owningClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"playingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"originType\":\"GAME\",\"source\":\"SIMULATION\",\"contractStatus\":\"UNKNOWN\"},{\"id\":\"sim-player-6bb28139-7339-41f5-876a-5a0cfa7c7c5c\",\"name\":\"Tom Heaton\",\"owningClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"playingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"originType\":\"GAME\",\"source\":\"SIMULATION\",\"contractStatus\":\"UNKNOWN\"}],\"meta\":{\"page\":1,\"pageSize\":30,\"total\":11,\"context\":\"SIMULATION\",\"requestId\":\"agent-2c05086d-fe5a-4096-bfe6-47e84ca15102\"},\"warnings\":[]},\"context\":{\"selected\":true,\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"actingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"lineupId\":\"lineup-e7112a8c-73ef-4f03-b013-e27a398ac9f7\",\"lineupName\":\"多笔交易验收 scarce\",\"formation\":\"4-2-3-1\",\"lineupVersion\":0,\"version\":0,\"departedPlayerIds\":[],\"context\":\"SIMULATION\"},\"finance\":{\"initialized\":true,\"canEditInitialBudget\":false,\"clubId\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"cashBalance\":\"5000000.00\",\"initialBalance\":\"5000000.00\",\"reservedObligations\":\"0.00\",\"availableBudget\":\"5000000.00\",\"suggestedInitialBudget\":\"100000000.00\",\"suggestionSource\":\"SIMULATED_DEFAULT\",\"annualSalaryCommitment\":\"0\",\"version\":0,\"budgetOrigin\":\"LINEUP_SAVE_INITIAL\",\"currency\":\"GBP\",\"entries\":[{\"id\":\"finance-2d62e61e-9238-4cfa-a635-8089c55d77c9\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"clubId\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"offerId\":null,\"transferId\":null,\"actorId\":\"usr-8ca440eb-2f8f-426e-84ab-7823182f0b66\",\"obligationId\":null,\"type\":\"INIT\",\"amount\":5000000.0,\"balanceAfter\":5000000.0,\"balanceBefore\":0.0,\"idempotencyKey\":null,\"reason\":\"阵容存档创建时确定的模拟初始预算\",\"recordedAt\":1792903555982}],\"settledIncome\":\"0.00\",\"settledExpenses\":\"0.00\",\"netCashFlow\":\"0.00\"},\"rules\":{\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"source\":\"SIMULATED\",\"maxClubRounds\":3,\"maxContractRounds\":2,\"maxExchangePlayers\":2,\"maxInstallments\":4,\"installmentDiscountRate\":0.05,\"defaultBudget\":1.0E8,\"expectedSalaryRate\":0.08,\"currency\":\"GBP\",\"automaticPayments\":false,\"automaticOwnershipChanges\":false,\"maxClauses\":3,\"installments\":\"最多4期，fee = upfrontAmount + 各期amount之和，金额用字符串；仅手动逐笔确认付款。\",\"clauseNotes\":\"金额、比例、阈值均用字符串；BUYOUT仅租借可用；BONUS事件由用户手动产生，触发后才可确认支付；BUYBACK/FIRST_REFUSAL申请不直接改变归属。\",\"clauseTemplates\":{\"SELL_ON\":{\"type\":\"SELL_ON\",\"percentage\":\"10\"},\"BUYBACK\":{\"type\":\"BUYBACK\",\"amount\":\"1000000\"},\"FIRST_REFUSAL\":{\"type\":\"FIRST_REFUSAL\"},\"BONUS\":{\"type\":\"BONUS\",\"conditionType\":\"APPEARANCES\",\"threshold\":\"1\",\"amount\":\"100000\"},\"BUYOUT\":{\"type\":\"BUYOUT\",\"buyoutType\":\"OPTIONAL\",\"amount\":\"1000000\"}},\"bonusConditions\":\"APPEARANCES, GOALS, ASSISTS, HONOUR；threshold为1至10000的整数字符串\",\"buyoutTypes\":\"OPTIONAL, MANDATORY；均须最终确认；MANDATORY成交时形成预留义务\"},\"requirements\":null,\"latestUserSequence\":1}",
+      "sequenceNumber": 3,
+      "createdAt": 1792903587098
+    },
+    {
+      "id": "f428a764-d491-4380-9c77-33940783bf80",
+      "runId": "agent-75b9e004-b8d8-4916-b4cc-9e23f5ecbc00",
+      "toolName": "trade_read",
+      "status": "SUCCEEDED",
+      "argumentsJson": "{\"resource\":\"offer\",\"id\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\"}",
+      "resultJson": "{\"id\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"playerId\":\"sim-player-b529c695-f614-492e-9f28-28c5a0604f83\",\"fromClub\":\"club-19816f2f-22d8-4e84-a2a0-62d5a56322f7\",\"toClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"type\":\"PERMANENT\",\"status\":\"READY_TO_SETTLE\",\"fee\":\"4000000.00\",\"currency\":\"GBP\",\"feeBasis\":\"固定模拟转会费\",\"expiresAt\":\"2027-12-31T00:00:00Z\",\"loanEndAt\":null,\"version\":2,\"allowedActions\":[\"settle\",\"cancel\"],\"context\":\"SIMULATION\",\"playerName\":\"Ahmed Abdullahi\",\"fromClubName\":\"Sunderland\",\"toClubName\":\"Multi scarce FC\",\"terms\":{\"upfrontAmount\":\"500000.00\",\"installments\":[{\"sequenceNumber\":1,\"amount\":\"1000000.00\"},{\"sequenceNumber\":2,\"amount\":\"1250000.00\"},{\"sequenceNumber\":3,\"amount\":\"1250000.00\"}],\"exchangePlayerIds\":[],\"exchangeAssets\":[],\"clauses\":[{\"type\":\"BONUS\",\"conditionType\":\"GOALS\",\"threshold\":\"5\",\"amount\":\"6789\"}],\"cashPayerClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"useReleaseClause\":false,\"releaseClauseSnapshot\":null,\"engineConfig\":{\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"source\":\"SIMULATED\",\"maxClubRounds\":3,\"maxContractRounds\":2,\"maxExchangePlayers\":2,\"maxInstallments\":4,\"installmentDiscountRate\":0.05,\"defaultBudget\":1.0E8,\"expectedSalaryRate\":0.08,\"currency\":\"GBP\",\"automaticPayments\":false,\"automaticOwnershipChanges\":false},\"borrowerSalarySharePercent\":null,\"annualSalary\":\"300000.00\",\"signingFee\":\"7890.00\",\"agentFee\":\"2345.00\",\"contractYears\":4,\"squadRole\":\"CORE\",\"valuationAmount\":\"605000.00\",\"valuationSource\":\"SIMULATED_FROM_GAME_RATING\",\"valuationRuleVersion\":\"SIM_VALUATION_V1\",\"aiTargetAmount\":\"695750.00\",\"aiResponse\":\"ACCEPTED\",\"clubRound\":1,\"contractRound\":1,\"version\":2,\"currency\":\"GBP\",\"preview\":{\"totalFixedFee\":\"4000000.00\",\"upfrontAmount\":\"500000.00\",\"futureInstallments\":\"3500000.00\",\"signingFee\":\"7890.00\",\"agentFee\":\"2345.00\",\"immediateCost\":\"510235.00\",\"newReservedObligations\":\"3500000.00\",\"annualSalaryCommitment\":\"300000.00\",\"cashPayerClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"borrowerSalarySharePercent\":null,\"currentPayerAvailableBudget\":\"5000000.00\",\"projectedPayerAvailableBudget\":\"989765.00\",\"currency\":\"GBP\",\"source\":\"SIMULATED\"}},\"clubPersonality\":\"TALENT_DEVELOPER\",\"revisions\":[{\"id\":\"revision-544a186c-4157-40ad-9b75-a5d5812bcfa3\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"offerId\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"stage\":\"CLUB\",\"createdBy\":\"USER\",\"responseType\":\"ACCEPTED\",\"roundNumber\":1,\"payloadJson\":\"{\\\"fee\\\":\\\"4000000.00\\\",\\\"upfrontAmount\\\":\\\"500000.00\\\",\\\"futureInstallments\\\":\\\"3500000.00\\\",\\\"currency\\\":\\\"GBP\\\",\\\"clubPersonality\\\":\\\"TALENT_DEVELOPER\\\",\\\"cashPayerClub\\\":\\\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\\\",\\\"exchangeAssets\\\":[],\\\"exchangeValuation\\\":\\\"0.00\\\",\\\"clauses\\\":[{\\\"type\\\":\\\"BONUS\\\",\\\"conditionType\\\":\\\"GOALS\\\",\\\"threshold\\\":\\\"5\\\",\\\"amount\\\":\\\"6789\\\"}],\\\"engineConfig\\\":{\\\"ruleVersion\\\":\\\"TRADE_AI_POLICY_V1\\\",\\\"source\\\":\\\"SIMULATED\\\",\\\"maxClubRounds\\\":3,\\\"maxContractRounds\\\":2,\\\"maxExchangePlayers\\\":2,\\\"maxInstallments\\\":4,\\\"installmentDiscountRate\\\":0.05,\\\"defaultBudget\\\":1.0E8,\\\"expectedSalaryRate\\\":0.08,\\\"currency\\\":\\\"GBP\\\",\\\"automaticPayments\\\":false,\\\"automaticOwnershipChanges\\\":false}}\",\"effectiveValue\":3825000.0,\"targetValue\":695750.0,\"ruleVersion\":\"TRADE_RULES_V1\",\"randomSeed\":1447260225,\"createdAt\":1792903557709},{\"id\":\"revision-bde9d9c5-d6b3-4619-a606-be2f7c1b2266\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"offerId\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"stage\":\"PLAYER_CONTRACT\",\"createdBy\":\"USER\",\"responseType\":\"ACCEPTED\",\"roundNumber\":1,\"payloadJson\":\"{\\\"annualSalary\\\":\\\"300000.00\\\",\\\"contractYears\\\":4,\\\"squadRole\\\":\\\"CORE\\\",\\\"signingFee\\\":\\\"7890.00\\\",\\\"agentFee\\\":\\\"2345.00\\\",\\\"currency\\\":\\\"GBP\\\",\\\"interestSource\\\":\\\"SIMULATED_RULE\\\",\\\"engineConfig\\\":{\\\"ruleVersion\\\":\\\"TRADE_AI_POLICY_V1\\\",\\\"source\\\":\\\"SIMULATED\\\",\\\"maxClubRounds\\\":3,\\\"maxContractRounds\\\":2,\\\"maxExchangePlayers\\\":2,\\\"maxInstallments\\\":4,\\\"installmentDiscountRate\\\":0.05,\\\"defaultBudget\\\":1.0E8,\\\"expectedSalaryRate\\\":0.08,\\\"currency\\\":\\\"GBP\\\",\\\"automaticPayments\\\":false,\\\"automaticOwnershipChanges\\\":false}}\",\"effectiveValue\":300000.0,\"targetValue\":48400.0,\"ruleVersion\":\"TRADE_RULES_V1\",\"randomSeed\":2138568783,\"createdAt\":1792903557757}],\"sellingWillingness\":{\"score\":100,\"label\":\"VERY_HIGH\",\"labelZh\":\"很高\",\"source\":\"SIMULATED\",\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"explanation\":\"模拟意愿按报价相对目标价（75%）、相对规则估值（25%）及俱乐部模拟性格计算，不代表真实出售意愿。\",\"missingDefault\":false,\"factors\":{\"targetRatio\":5.49766439,\"valuationRatio\":6.32231405,\"personality\":\"TALENT_DEVELOPER\",\"personalityAdjustment\":-4}},\"playerInterest\":{\"score\":100,\"label\":\"VERY_HIGH\",\"labelZh\":\"很高\",\"source\":\"SIMULATED\",\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"explanation\":\"模拟兴趣根据年薪相对规则预期、承诺角色及合同年限计算；年限仅作轻微规则调整，不代表真实球员偏好。\",\"missingDefault\":false,\"factors\":{\"expectedAnnualSalary\":41140.0,\"salaryRatio\":7.29217307,\"role\":\"CORE\",\"roleFactor\":0.85,\"contractYears\":4,\"durationAdjustment\":2}},\"marketEvents\":[]}",
+      "sequenceNumber": 5,
+      "createdAt": 1792903587906
+    },
+    {
+      "id": "4bb088e3-911e-4158-818f-4efec1fb919e",
+      "runId": "agent-75b9e004-b8d8-4916-b4cc-9e23f5ecbc00",
+      "toolName": "set_requirements",
+      "status": "SUCCEEDED",
+      "argumentsJson": "{\"summary\":\"就现有买入报价（Ahmed Abdullahi，桑德兰→Multi scarce FC）生成最终成交确认卡，报价与合同条款原样保留：固定费4000000GBP、首付500000、3期分期合计3500000、进球奖金6789GBP（5球）、年薪300000、签字费7890、经纪费2345、合同4年、定位CORE；不交换球员，不自行选人，不联网，未经用户点击确认不成交。\",\"latestUserSequence\":1,\"sourceQuotes\":[\"请为本档现有买入报价 offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c（Ahmed Abdullahi）生成最终成交确认卡\",\"现有报价及条款原样保留\",\"仅此球员\",\"现金总承诺上限4017024GBP\",\"年薪上限300000GBP\",\"最低收入0\",\"合同最多4年\",\"保留固定费4000000、首付500000、3期分期、进球奖金6789GBP（5球）、签字费7890和经纪费2345\",\"不交换\",\"不自行选人，不联网，未经点击确认不可成交\"],\"operation\":\"BUY\",\"maxCashCommitment\":\"4017024\",\"maxAnnualSalary\":\"300000\",\"minIncome\":\"0\",\"maxContractYears\":4,\"allowSelection\":false,\"allowInstallments\":true,\"allowClauses\":true,\"selectionCriteria\":\"不自行选人，仅限 Ahmed Abdullahi 这一笔现有报价\",\"allowedPlayerIds\":[\"sim-player-b529c695-f614-492e-9f28-28c5a0604f83\"],\"allowedOutgoingPlayerIds\":[],\"protectedPlayerIds\":[],\"unresolved\":[]}",
+      "resultJson": "{\"recorded\":true,\"unresolved\":[]}",
+      "sequenceNumber": 7,
+      "createdAt": 1792903590418
+    },
+    {
+      "id": "a2138f99-aca2-484b-bd02-27687d2bb8a4",
+      "runId": "agent-75b9e004-b8d8-4916-b4cc-9e23f5ecbc00",
+      "toolName": "request_confirmation",
+      "status": "SUCCEEDED",
+      "argumentsJson": "{\"action\":\"settle\",\"targetId\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\"}",
+      "resultJson": "{\"approvalId\":\"49ef934b-3e17-44cb-8b39-892faab4d429\",\"status\":\"WAITING_CONFIRMATION\",\"expiresAt\":1792904491326,\"snapshot\":{\"saveId\":\"lineup-e7112a8c-73ef-4f03-b013-e27a398ac9f7\",\"clubId\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"simulationClock\":1792903555978,\"action\":\"settle\",\"targetId\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"requirements\":{\"summary\":\"就现有买入报价（Ahmed Abdullahi，桑德兰→Multi scarce FC）生成最终成交确认卡，报价与合同条款原样保留：固定费4000000GBP、首付500000、3期分期合计3500000、进球奖金6789GBP（5球）、年薪300000、签字费7890、经纪费2345、合同4年、定位CORE；不交换球员，不自行选人，不联网，未经用户点击确认不成交。\",\"latestUserSequence\":1,\"sourceQuotes\":[\"请为本档现有买入报价 offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c（Ahmed Abdullahi）生成最终成交确认卡\",\"现有报价及条款原样保留\",\"仅此球员\",\"现金总承诺上限4017024GBP\",\"年薪上限300000GBP\",\"最低收入0\",\"合同最多4年\",\"保留固定费4000000、首付500000、3期分期、进球奖金6789GBP（5球）、签字费7890和经纪费2345\",\"不交换\",\"不自行选人，不联网，未经点击确认不可成交\"],\"operation\":\"BUY\",\"maxCashCommitment\":\"4017024\",\"maxAnnualSalary\":\"300000\",\"minIncome\":\"0\",\"maxContractYears\":4,\"allowSelection\":false,\"allowInstallments\":true,\"allowClauses\":true,\"selectionCriteria\":\"不自行选人，仅限 Ahmed Abdullahi 这一笔现有报价\",\"allowedPlayerIds\":[\"sim-player-b529c695-f614-492e-9f28-28c5a0604f83\"],\"allowedOutgoingPlayerIds\":[],\"protectedPlayerIds\":[],\"unresolved\":[]},\"currency\":\"GBP\",\"finance\":{\"clubId\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"cashBalance\":5E+6,\"initialBalance\":5E+6,\"reservedObligations\":0,\"initializedAt\":1792903555982,\"firstSettlementAt\":null,\"budgetOrigin\":\"LINEUP_SAVE_INITIAL\",\"version\":0},\"annualSalaryCommitment\":\"0\",\"command\":{\"actingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"expectedVersion\":2},\"exchangeRegistrations\":[],\"counterpartyFinance\":null,\"cashDirection\":\"PAY\",\"payment\":\"0\",\"target\":{\"id\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"playerId\":\"sim-player-b529c695-f614-492e-9f28-28c5a0604f83\",\"fromClub\":\"club-19816f2f-22d8-4e84-a2a0-62d5a56322f7\",\"toClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"type\":\"PERMANENT\",\"status\":\"READY_TO_SETTLE\",\"fee\":\"4000000.00\",\"currency\":\"GBP\",\"feeBasis\":\"固定模拟转会费\",\"expiresAt\":\"2027-12-31T00:00:00Z\",\"loanEndAt\":null,\"version\":2,\"allowedActions\":[\"settle\",\"cancel\"],\"context\":\"SIMULATION\",\"playerName\":\"Ahmed Abdullahi\",\"fromClubName\":\"Sunderland\",\"toClubName\":\"Multi scarce FC\",\"terms\":{\"upfrontAmount\":\"500000.00\",\"installments\":[{\"sequenceNumber\":1,\"amount\":\"1000000.00\"},{\"sequenceNumber\":2,\"amount\":\"1250000.00\"},{\"sequenceNumber\":3,\"amount\":\"1250000.00\"}],\"exchangePlayerIds\":[],\"exchangeAssets\":[],\"clauses\":[{\"type\":\"BONUS\",\"conditionType\":\"GOALS\",\"threshold\":\"5\",\"amount\":\"6789\"}],\"cashPayerClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"useReleaseClause\":false,\"releaseClauseSnapshot\":null,\"engineConfig\":{\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"source\":\"SIMULATED\",\"maxClubRounds\":3,\"maxContractRounds\":2,\"maxExchangePlayers\":2,\"maxInstallments\":4,\"installmentDiscountRate\":0.05,\"defaultBudget\":1.0E8,\"expectedSalaryRate\":0.08,\"currency\":\"GBP\",\"automaticPayments\":false,\"automaticOwnershipChanges\":false},\"borrowerSalarySharePercent\":null,\"annualSalary\":\"300000.00\",\"signingFee\":\"7890.00\",\"agentFee\":\"2345.00\",\"contractYears\":4,\"squadRole\":\"CORE\",\"valuationAmount\":\"605000.00\",\"valuationSource\":\"SIMULATED_FROM_GAME_RATING\",\"valuationRuleVersion\":\"SIM_VALUATION_V1\",\"aiTargetAmount\":\"695750.00\",\"aiResponse\":\"ACCEPTED\",\"clubRound\":1,\"contractRound\":1,\"version\":2,\"currency\":\"GBP\",\"preview\":{\"totalFixedFee\":\"4000000.00\",\"upfrontAmount\":\"500000.00\",\"futureInstallments\":\"3500000.00\",\"signingFee\":\"7890.00\",\"agentFee\":\"2345.00\",\"immediateCost\":\"510235.00\",\"newReservedObligations\":\"3500000.00\",\"annualSalaryCommitment\":\"300000.00\",\"cashPayerClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"borrowerSalarySharePercent\":null,\"currentPayerAvailableBudget\":\"5000000.00\",\"projectedPayerAvailableBudget\":\"989765.00\",\"currency\":\"GBP\",\"source\":\"SIMULATED\"}},\"clubPersonality\":\"TALENT_DEVELOPER\",\"revisions\":[{\"id\":\"revision-544a186c-4157-40ad-9b75-a5d5812bcfa3\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"offerId\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"stage\":\"CLUB\",\"createdBy\":\"USER\",\"responseType\":\"ACCEPTED\",\"roundNumber\":1,\"payloadJson\":\"{\\\"fee\\\":\\\"4000000.00\\\",\\\"upfrontAmount\\\":\\\"500000.00\\\",\\\"futureInstallments\\\":\\\"3500000.00\\\",\\\"currency\\\":\\\"GBP\\\",\\\"clubPersonality\\\":\\\"TALENT_DEVELOPER\\\",\\\"cashPayerClub\\\":\\\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\\\",\\\"exchangeAssets\\\":[],\\\"exchangeValuation\\\":\\\"0.00\\\",\\\"clauses\\\":[{\\\"type\\\":\\\"BONUS\\\",\\\"conditionType\\\":\\\"GOALS\\\",\\\"threshold\\\":\\\"5\\\",\\\"amount\\\":\\\"6789\\\"}],\\\"engineConfig\\\":{\\\"ruleVersion\\\":\\\"TRADE_AI_POLICY_V1\\\",\\\"source\\\":\\\"SIMULATED\\\",\\\"maxClubRounds\\\":3,\\\"maxContractRounds\\\":2,\\\"maxExchangePlayers\\\":2,\\\"maxInstallments\\\":4,\\\"installmentDiscountRate\\\":0.05,\\\"defaultBudget\\\":1.0E8,\\\"expectedSalaryRate\\\":0.08,\\\"currency\\\":\\\"GBP\\\",\\\"automaticPayments\\\":false,\\\"automaticOwnershipChanges\\\":false}}\",\"effectiveValue\":3825000.0,\"targetValue\":695750.0,\"ruleVersion\":\"TRADE_RULES_V1\",\"randomSeed\":1447260225,\"createdAt\":1792903557709},{\"id\":\"revision-bde9d9c5-d6b3-4619-a606-be2f7c1b2266\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"offerId\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"stage\":\"PLAYER_CONTRACT\",\"createdBy\":\"USER\",\"responseType\":\"ACCEPTED\",\"roundNumber\":1,\"payloadJson\":\"{\\\"annualSalary\\\":\\\"300000.00\\\",\\\"contractYears\\\":4,\\\"squadRole\\\":\\\"CORE\\\",\\\"signingFee\\\":\\\"7890.00\\\",\\\"agentFee\\\":\\\"2345.00\\\",\\\"currency\\\":\\\"GBP\\\",\\\"interestSource\\\":\\\"SIMULATED_RULE\\\",\\\"engineConfig\\\":{\\\"ruleVersion\\\":\\\"TRADE_AI_POLICY_V1\\\",\\\"source\\\":\\\"SIMULATED\\\",\\\"maxClubRounds\\\":3,\\\"maxContractRounds\\\":2,\\\"maxExchangePlayers\\\":2,\\\"maxInstallments\\\":4,\\\"installmentDiscountRate\\\":0.05,\\\"defaultBudget\\\":1.0E8,\\\"expectedSalaryRate\\\":0.08,\\\"currency\\\":\\\"GBP\\\",\\\"automaticPayments\\\":false,\\\"automaticOwnershipChanges\\\":false}}\",\"effectiveValue\":300000.0,\"targetValue\":48400.0,\"ruleVersion\":\"TRADE_RULES_V1\",\"randomSeed\":2138568783,\"createdAt\":1792903557757}],\"sellingWillingness\":{\"score\":100,\"label\":\"VERY_HIGH\",\"labelZh\":\"很高\",\"source\":\"SIMULATED\",\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"explanation\":\"模拟意愿按报价相对目标价（75%）、相对规则估值（25%）及俱乐部模拟性格计算，不代表真实出售意愿。\",\"missingDefault\":false,\"factors\":{\"targetRatio\":5.49766439,\"valuationRatio\":6.32231405,\"personality\":\"TALENT_DEVELOPER\",\"personalityAdjustment\":-4}},\"playerInterest\":{\"score\":100,\"label\":\"VERY_HIGH\",\"labelZh\":\"很高\",\"source\":\"SIMULATED\",\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"explanation\":\"模拟兴趣根据年薪相对规则预期、承诺角色及合同年限计算；年限仅作轻微规则调整，不代表真实球员偏好。\",\"missingDefault\":false,\"factors\":{\"expectedAnnualSalary\":41140.0,\"salaryRatio\":7.29217307,\"role\":\"CORE\",\"roleFactor\":0.85,\"contractYears\":4,\"durationAdjustment\":2}},\"marketEvents\":[]},\"player\":{\"id\":\"sim-player-b529c695-f614-492e-9f28-28c5a0604f83\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"subjectRef\":\"GAME:FC26:PLAYER:274219\",\"identityKey\":\"GAME:FC26:PLAYER:274219\",\"displayName\":\"Ahmed Abdullahi\",\"originType\":\"GAME\",\"evidenceRef\":\"game-adcfbdb1-082c-4da5-a64f-411ad6db8607\"},\"registration\":{\"playerId\":\"sim-player-b529c695-f614-492e-9f28-28c5a0604f83\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"owningClub\":\"club-19816f2f-22d8-4e84-a2a0-62d5a56322f7\",\"playingClub\":\"club-19816f2f-22d8-4e84-a2a0-62d5a56322f7\",\"activeLoanId\":null,\"reservedOfferId\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"version\":1},\"contract\":null}}",
+      "sequenceNumber": 9,
+      "createdAt": 1792903591327
+    },
+    {
+      "id": "c135be35-eb9e-4379-8b9e-907b81aa2705",
+      "runId": "agent-75b9e004-b8d8-4916-b4cc-9e23f5ecbc00",
+      "toolName": "restored_confirmation",
+      "status": "SUCCEEDED",
+      "argumentsJson": "{\"action\":\"settle\",\"targetId\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\"}",
+      "resultJson": "{\"approvalId\":\"9c97ea63-0510-4ed8-9f1a-62c1e9764eb6\",\"status\":\"WAITING_CONFIRMATION\",\"expiresAt\":1792904551311,\"snapshot\":{\"saveId\":\"lineup-e7112a8c-73ef-4f03-b013-e27a398ac9f7\",\"clubId\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"simulationClock\":1792903555978,\"action\":\"settle\",\"targetId\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"requirements\":{\"summary\":\"就现有买入报价（Ahmed Abdullahi，桑德兰→Multi scarce FC）生成最终成交确认卡，报价与合同条款原样保留：固定费4000000GBP、首付500000、3期分期合计3500000、进球奖金6789GBP（5球）、年薪300000、签字费7890、经纪费2345、合同4年、定位CORE；不交换球员，不自行选人，不联网，未经用户点击确认不成交。\",\"latestUserSequence\":1,\"sourceQuotes\":[\"请为本档现有买入报价 offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c（Ahmed Abdullahi）生成最终成交确认卡\",\"现有报价及条款原样保留\",\"仅此球员\",\"现金总承诺上限4017024GBP\",\"年薪上限300000GBP\",\"最低收入0\",\"合同最多4年\",\"保留固定费4000000、首付500000、3期分期、进球奖金6789GBP（5球）、签字费7890和经纪费2345\",\"不交换\",\"不自行选人，不联网，未经点击确认不可成交\"],\"operation\":\"BUY\",\"maxCashCommitment\":\"4017024\",\"maxAnnualSalary\":\"300000\",\"minIncome\":\"0\",\"maxContractYears\":4,\"allowSelection\":false,\"allowInstallments\":true,\"allowClauses\":true,\"selectionCriteria\":\"不自行选人，仅限 Ahmed Abdullahi 这一笔现有报价\",\"allowedPlayerIds\":[\"sim-player-b529c695-f614-492e-9f28-28c5a0604f83\"],\"allowedOutgoingPlayerIds\":[],\"protectedPlayerIds\":[],\"unresolved\":[]},\"currency\":\"GBP\",\"finance\":{\"clubId\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"cashBalance\":4384199,\"initialBalance\":5E+6,\"reservedObligations\":2.4E+6,\"initializedAt\":1792903555982,\"firstSettlementAt\":1792903651258,\"budgetOrigin\":\"LINEUP_SAVE_INITIAL\",\"version\":1},\"annualSalaryCommitment\":\"250000.00\",\"command\":{\"actingClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"expectedVersion\":2},\"exchangeRegistrations\":[],\"counterpartyFinance\":{\"clubId\":\"club-19816f2f-22d8-4e84-a2a0-62d5a56322f7\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"cashBalance\":1.006E+8,\"initialBalance\":1E+8,\"reservedObligations\":0,\"initializedAt\":1792903651258,\"firstSettlementAt\":1792903651258,\"budgetOrigin\":\"DEFAULT_SIMULATED\",\"version\":1},\"cashDirection\":\"PAY\",\"payment\":\"0\",\"target\":{\"id\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"playerId\":\"sim-player-b529c695-f614-492e-9f28-28c5a0604f83\",\"fromClub\":\"club-19816f2f-22d8-4e84-a2a0-62d5a56322f7\",\"toClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"type\":\"PERMANENT\",\"status\":\"READY_TO_SETTLE\",\"fee\":\"4000000.00\",\"currency\":\"GBP\",\"feeBasis\":\"固定模拟转会费\",\"expiresAt\":\"2027-12-31T00:00:00Z\",\"loanEndAt\":null,\"version\":2,\"allowedActions\":[\"settle\",\"cancel\"],\"context\":\"SIMULATION\",\"playerName\":\"Ahmed Abdullahi\",\"fromClubName\":\"Sunderland\",\"toClubName\":\"Multi scarce FC\",\"terms\":{\"upfrontAmount\":\"500000.00\",\"installments\":[{\"sequenceNumber\":1,\"amount\":\"1000000.00\"},{\"sequenceNumber\":2,\"amount\":\"1250000.00\"},{\"sequenceNumber\":3,\"amount\":\"1250000.00\"}],\"exchangePlayerIds\":[],\"exchangeAssets\":[],\"clauses\":[{\"type\":\"BONUS\",\"conditionType\":\"GOALS\",\"threshold\":\"5\",\"amount\":\"6789\"}],\"cashPayerClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"useReleaseClause\":false,\"releaseClauseSnapshot\":null,\"engineConfig\":{\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"source\":\"SIMULATED\",\"maxClubRounds\":3,\"maxContractRounds\":2,\"maxExchangePlayers\":2,\"maxInstallments\":4,\"installmentDiscountRate\":0.05,\"defaultBudget\":1.0E8,\"expectedSalaryRate\":0.08,\"currency\":\"GBP\",\"automaticPayments\":false,\"automaticOwnershipChanges\":false},\"borrowerSalarySharePercent\":null,\"annualSalary\":\"300000.00\",\"signingFee\":\"7890.00\",\"agentFee\":\"2345.00\",\"contractYears\":4,\"squadRole\":\"CORE\",\"valuationAmount\":\"605000.00\",\"valuationSource\":\"SIMULATED_FROM_GAME_RATING\",\"valuationRuleVersion\":\"SIM_VALUATION_V1\",\"aiTargetAmount\":\"695750.00\",\"aiResponse\":\"ACCEPTED\",\"clubRound\":1,\"contractRound\":1,\"version\":2,\"currency\":\"GBP\",\"preview\":{\"totalFixedFee\":\"4000000.00\",\"upfrontAmount\":\"500000.00\",\"futureInstallments\":\"3500000.00\",\"signingFee\":\"7890.00\",\"agentFee\":\"2345.00\",\"immediateCost\":\"510235.00\",\"newReservedObligations\":\"3500000.00\",\"annualSalaryCommitment\":\"300000.00\",\"cashPayerClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"borrowerSalarySharePercent\":null,\"currentPayerAvailableBudget\":\"1984199.00\",\"projectedPayerAvailableBudget\":\"-2026036.00\",\"currency\":\"GBP\",\"source\":\"SIMULATED\"}},\"clubPersonality\":\"TALENT_DEVELOPER\",\"revisions\":[{\"id\":\"revision-544a186c-4157-40ad-9b75-a5d5812bcfa3\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"offerId\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"stage\":\"CLUB\",\"createdBy\":\"USER\",\"responseType\":\"ACCEPTED\",\"roundNumber\":1,\"payloadJson\":\"{\\\"fee\\\":\\\"4000000.00\\\",\\\"upfrontAmount\\\":\\\"500000.00\\\",\\\"futureInstallments\\\":\\\"3500000.00\\\",\\\"currency\\\":\\\"GBP\\\",\\\"clubPersonality\\\":\\\"TALENT_DEVELOPER\\\",\\\"cashPayerClub\\\":\\\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\\\",\\\"exchangeAssets\\\":[],\\\"exchangeValuation\\\":\\\"0.00\\\",\\\"clauses\\\":[{\\\"type\\\":\\\"BONUS\\\",\\\"conditionType\\\":\\\"GOALS\\\",\\\"threshold\\\":\\\"5\\\",\\\"amount\\\":\\\"6789\\\"}],\\\"engineConfig\\\":{\\\"ruleVersion\\\":\\\"TRADE_AI_POLICY_V1\\\",\\\"source\\\":\\\"SIMULATED\\\",\\\"maxClubRounds\\\":3,\\\"maxContractRounds\\\":2,\\\"maxExchangePlayers\\\":2,\\\"maxInstallments\\\":4,\\\"installmentDiscountRate\\\":0.05,\\\"defaultBudget\\\":1.0E8,\\\"expectedSalaryRate\\\":0.08,\\\"currency\\\":\\\"GBP\\\",\\\"automaticPayments\\\":false,\\\"automaticOwnershipChanges\\\":false}}\",\"effectiveValue\":3825000.0,\"targetValue\":695750.0,\"ruleVersion\":\"TRADE_RULES_V1\",\"randomSeed\":1447260225,\"createdAt\":1792903557709},{\"id\":\"revision-bde9d9c5-d6b3-4619-a606-be2f7c1b2266\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"offerId\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"stage\":\"PLAYER_CONTRACT\",\"createdBy\":\"USER\",\"responseType\":\"ACCEPTED\",\"roundNumber\":1,\"payloadJson\":\"{\\\"annualSalary\\\":\\\"300000.00\\\",\\\"contractYears\\\":4,\\\"squadRole\\\":\\\"CORE\\\",\\\"signingFee\\\":\\\"7890.00\\\",\\\"agentFee\\\":\\\"2345.00\\\",\\\"currency\\\":\\\"GBP\\\",\\\"interestSource\\\":\\\"SIMULATED_RULE\\\",\\\"engineConfig\\\":{\\\"ruleVersion\\\":\\\"TRADE_AI_POLICY_V1\\\",\\\"source\\\":\\\"SIMULATED\\\",\\\"maxClubRounds\\\":3,\\\"maxContractRounds\\\":2,\\\"maxExchangePlayers\\\":2,\\\"maxInstallments\\\":4,\\\"installmentDiscountRate\\\":0.05,\\\"defaultBudget\\\":1.0E8,\\\"expectedSalaryRate\\\":0.08,\\\"currency\\\":\\\"GBP\\\",\\\"automaticPayments\\\":false,\\\"automaticOwnershipChanges\\\":false}}\",\"effectiveValue\":300000.0,\"targetValue\":48400.0,\"ruleVersion\":\"TRADE_RULES_V1\",\"randomSeed\":2138568783,\"createdAt\":1792903557757}],\"sellingWillingness\":{\"score\":100,\"label\":\"VERY_HIGH\",\"labelZh\":\"很高\",\"source\":\"SIMULATED\",\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"explanation\":\"模拟意愿按报价相对目标价（75%）、相对规则估值（25%）及俱乐部模拟性格计算，不代表真实出售意愿。\",\"missingDefault\":false,\"factors\":{\"targetRatio\":5.49766439,\"valuationRatio\":6.32231405,\"personality\":\"TALENT_DEVELOPER\",\"personalityAdjustment\":-4}},\"playerInterest\":{\"score\":100,\"label\":\"VERY_HIGH\",\"labelZh\":\"很高\",\"source\":\"SIMULATED\",\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"explanation\":\"模拟兴趣根据年薪相对规则预期、承诺角色及合同年限计算；年限仅作轻微规则调整，不代表真实球员偏好。\",\"missingDefault\":false,\"factors\":{\"expectedAnnualSalary\":41140.0,\"salaryRatio\":7.29217307,\"role\":\"CORE\",\"roleFactor\":0.85,\"contractYears\":4,\"durationAdjustment\":2}},\"marketEvents\":[]},\"player\":{\"id\":\"sim-player-b529c695-f614-492e-9f28-28c5a0604f83\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"subjectRef\":\"GAME:FC26:PLAYER:274219\",\"identityKey\":\"GAME:FC26:PLAYER:274219\",\"displayName\":\"Ahmed Abdullahi\",\"originType\":\"GAME\",\"evidenceRef\":\"game-adcfbdb1-082c-4da5-a64f-411ad6db8607\"},\"registration\":{\"playerId\":\"sim-player-b529c695-f614-492e-9f28-28c5a0604f83\",\"scenarioId\":\"scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868\",\"owningClub\":\"club-19816f2f-22d8-4e84-a2a0-62d5a56322f7\",\"playingClub\":\"club-19816f2f-22d8-4e84-a2a0-62d5a56322f7\",\"activeLoanId\":null,\"reservedOfferId\":\"offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c\",\"version\":1},\"contract\":null}}",
+      "sequenceNumber": 12,
+      "createdAt": 1792903651311
+    }
+  ],
+  "providerFailure": null,
+  "requirements": {
+    "summary": "就现有买入报价（Ahmed Abdullahi，桑德兰→Multi scarce FC）生成最终成交确认卡，报价与合同条款原样保留：固定费4000000GBP、首付500000、3期分期合计3500000、进球奖金6789GBP（5球）、年薪300000、签字费7890、经纪费2345、合同4年、定位CORE；不交换球员，不自行选人，不联网，未经用户点击确认不成交。",
+    "latestUserSequence": 1,
+    "sourceQuotes": [
+      "请为本档现有买入报价 offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c（Ahmed Abdullahi）生成最终成交确认卡",
+      "现有报价及条款原样保留",
+      "仅此球员",
+      "现金总承诺上限4017024GBP",
+      "年薪上限300000GBP",
+      "最低收入0",
+      "合同最多4年",
+      "保留固定费4000000、首付500000、3期分期、进球奖金6789GBP（5球）、签字费7890和经纪费2345",
+      "不交换",
+      "不自行选人，不联网，未经点击确认不可成交"
+    ],
+    "operation": "BUY",
+    "maxCashCommitment": "4017024",
+    "maxAnnualSalary": "300000",
+    "minIncome": "0",
+    "maxContractYears": 4,
+    "allowSelection": false,
+    "allowInstallments": true,
+    "allowClauses": true,
+    "selectionCriteria": "不自行选人，仅限 Ahmed Abdullahi 这一笔现有报价",
+    "allowedPlayerIds": [
+      "sim-player-b529c695-f614-492e-9f28-28c5a0604f83"
+    ],
+    "allowedOutgoingPlayerIds": [],
+    "protectedPlayerIds": [],
+    "unresolved": []
+  },
+  "canRecheck": false,
+  "evidence": [],
+  "approval": {
+    "id": "9c97ea63-0510-4ed8-9f1a-62c1e9764eb6",
+    "status": "PENDING",
+    "expiresAt": 1792904551311,
+    "snapshot": {
+      "saveId": "lineup-e7112a8c-73ef-4f03-b013-e27a398ac9f7",
+      "clubId": "club-0a1f503d-078f-4b89-9456-cc83e44b7679",
+      "scenarioId": "scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868",
+      "simulationClock": 1792903555978,
+      "action": "settle",
+      "targetId": "offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c",
+      "requirements": {
+        "summary": "就现有买入报价（Ahmed Abdullahi，桑德兰→Multi scarce FC）生成最终成交确认卡，报价与合同条款原样保留：固定费4000000GBP、首付500000、3期分期合计3500000、进球奖金6789GBP（5球）、年薪300000、签字费7890、经纪费2345、合同4年、定位CORE；不交换球员，不自行选人，不联网，未经用户点击确认不成交。",
+        "latestUserSequence": 1,
+        "sourceQuotes": [
+          "请为本档现有买入报价 offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c（Ahmed Abdullahi）生成最终成交确认卡",
+          "现有报价及条款原样保留",
+          "仅此球员",
+          "现金总承诺上限4017024GBP",
+          "年薪上限300000GBP",
+          "最低收入0",
+          "合同最多4年",
+          "保留固定费4000000、首付500000、3期分期、进球奖金6789GBP（5球）、签字费7890和经纪费2345",
+          "不交换",
+          "不自行选人，不联网，未经点击确认不可成交"
+        ],
+        "operation": "BUY",
+        "maxCashCommitment": "4017024",
+        "maxAnnualSalary": "300000",
+        "minIncome": "0",
+        "maxContractYears": 4,
+        "allowSelection": false,
+        "allowInstallments": true,
+        "allowClauses": true,
+        "selectionCriteria": "不自行选人，仅限 Ahmed Abdullahi 这一笔现有报价",
+        "allowedPlayerIds": [
+          "sim-player-b529c695-f614-492e-9f28-28c5a0604f83"
+        ],
+        "allowedOutgoingPlayerIds": [],
+        "protectedPlayerIds": [],
+        "unresolved": []
+      },
+      "currency": "GBP",
+      "finance": {
+        "clubId": "club-0a1f503d-078f-4b89-9456-cc83e44b7679",
+        "scenarioId": "scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868",
+        "cashBalance": 4384199,
+        "initialBalance": 5000000.0,
+        "reservedObligations": 2400000.0,
+        "initializedAt": 1792903555982,
+        "firstSettlementAt": 1792903651258,
+        "budgetOrigin": "LINEUP_SAVE_INITIAL",
+        "version": 1
+      },
+      "annualSalaryCommitment": "250000.00",
+      "command": {
+        "actingClub": "club-0a1f503d-078f-4b89-9456-cc83e44b7679",
+        "expectedVersion": 2
+      },
+      "exchangeRegistrations": [],
+      "counterpartyFinance": {
+        "clubId": "club-19816f2f-22d8-4e84-a2a0-62d5a56322f7",
+        "scenarioId": "scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868",
+        "cashBalance": 100600000.0,
+        "initialBalance": 100000000.0,
+        "reservedObligations": 0,
+        "initializedAt": 1792903651258,
+        "firstSettlementAt": 1792903651258,
+        "budgetOrigin": "DEFAULT_SIMULATED",
+        "version": 1
+      },
+      "cashDirection": "PAY",
+      "payment": "0",
+      "target": {
+        "id": "offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c",
+        "scenarioId": "scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868",
+        "playerId": "sim-player-b529c695-f614-492e-9f28-28c5a0604f83",
+        "fromClub": "club-19816f2f-22d8-4e84-a2a0-62d5a56322f7",
+        "toClub": "club-0a1f503d-078f-4b89-9456-cc83e44b7679",
+        "type": "PERMANENT",
+        "status": "READY_TO_SETTLE",
+        "fee": "4000000.00",
+        "currency": "GBP",
+        "feeBasis": "固定模拟转会费",
+        "expiresAt": "2027-12-31T00:00:00Z",
+        "loanEndAt": null,
+        "version": 2,
+        "allowedActions": [
+          "settle",
+          "cancel"
+        ],
+        "context": "SIMULATION",
+        "playerName": "Ahmed Abdullahi",
+        "fromClubName": "Sunderland",
+        "toClubName": "Multi scarce FC",
+        "terms": {
+          "upfrontAmount": "500000.00",
+          "installments": [
+            {
+              "sequenceNumber": 1,
+              "amount": "1000000.00"
+            },
+            {
+              "sequenceNumber": 2,
+              "amount": "1250000.00"
+            },
+            {
+              "sequenceNumber": 3,
+              "amount": "1250000.00"
+            }
+          ],
+          "exchangePlayerIds": [],
+          "exchangeAssets": [],
+          "clauses": [
+            {
+              "type": "BONUS",
+              "conditionType": "GOALS",
+              "threshold": "5",
+              "amount": "6789"
+            }
+          ],
+          "cashPayerClub": "club-0a1f503d-078f-4b89-9456-cc83e44b7679",
+          "useReleaseClause": false,
+          "releaseClauseSnapshot": null,
+          "engineConfig": {
+            "ruleVersion": "TRADE_AI_POLICY_V1",
+            "source": "SIMULATED",
+            "maxClubRounds": 3,
+            "maxContractRounds": 2,
+            "maxExchangePlayers": 2,
+            "maxInstallments": 4,
+            "installmentDiscountRate": 0.05,
+            "defaultBudget": 100000000.0,
+            "expectedSalaryRate": 0.08,
+            "currency": "GBP",
+            "automaticPayments": false,
+            "automaticOwnershipChanges": false
+          },
+          "borrowerSalarySharePercent": null,
+          "annualSalary": "300000.00",
+          "signingFee": "7890.00",
+          "agentFee": "2345.00",
+          "contractYears": 4,
+          "squadRole": "CORE",
+          "valuationAmount": "605000.00",
+          "valuationSource": "SIMULATED_FROM_GAME_RATING",
+          "valuationRuleVersion": "SIM_VALUATION_V1",
+          "aiTargetAmount": "695750.00",
+          "aiResponse": "ACCEPTED",
+          "clubRound": 1,
+          "contractRound": 1,
+          "version": 2,
+          "currency": "GBP",
+          "preview": {
+            "totalFixedFee": "4000000.00",
+            "upfrontAmount": "500000.00",
+            "futureInstallments": "3500000.00",
+            "signingFee": "7890.00",
+            "agentFee": "2345.00",
+            "immediateCost": "510235.00",
+            "newReservedObligations": "3500000.00",
+            "annualSalaryCommitment": "300000.00",
+            "cashPayerClub": "club-0a1f503d-078f-4b89-9456-cc83e44b7679",
+            "borrowerSalarySharePercent": null,
+            "currentPayerAvailableBudget": "1984199.00",
+            "projectedPayerAvailableBudget": "-2026036.00",
+            "currency": "GBP",
+            "source": "SIMULATED"
+          }
+        },
+        "clubPersonality": "TALENT_DEVELOPER",
+        "revisions": [
+          {
+            "id": "revision-544a186c-4157-40ad-9b75-a5d5812bcfa3",
+            "scenarioId": "scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868",
+            "offerId": "offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c",
+            "stage": "CLUB",
+            "createdBy": "USER",
+            "responseType": "ACCEPTED",
+            "roundNumber": 1,
+            "payloadJson": "{\"fee\":\"4000000.00\",\"upfrontAmount\":\"500000.00\",\"futureInstallments\":\"3500000.00\",\"currency\":\"GBP\",\"clubPersonality\":\"TALENT_DEVELOPER\",\"cashPayerClub\":\"club-0a1f503d-078f-4b89-9456-cc83e44b7679\",\"exchangeAssets\":[],\"exchangeValuation\":\"0.00\",\"clauses\":[{\"type\":\"BONUS\",\"conditionType\":\"GOALS\",\"threshold\":\"5\",\"amount\":\"6789\"}],\"engineConfig\":{\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"source\":\"SIMULATED\",\"maxClubRounds\":3,\"maxContractRounds\":2,\"maxExchangePlayers\":2,\"maxInstallments\":4,\"installmentDiscountRate\":0.05,\"defaultBudget\":1.0E8,\"expectedSalaryRate\":0.08,\"currency\":\"GBP\",\"automaticPayments\":false,\"automaticOwnershipChanges\":false}}",
+            "effectiveValue": 3825000.0,
+            "targetValue": 695750.0,
+            "ruleVersion": "TRADE_RULES_V1",
+            "randomSeed": 1447260225,
+            "createdAt": 1792903557709
+          },
+          {
+            "id": "revision-bde9d9c5-d6b3-4619-a606-be2f7c1b2266",
+            "scenarioId": "scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868",
+            "offerId": "offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c",
+            "stage": "PLAYER_CONTRACT",
+            "createdBy": "USER",
+            "responseType": "ACCEPTED",
+            "roundNumber": 1,
+            "payloadJson": "{\"annualSalary\":\"300000.00\",\"contractYears\":4,\"squadRole\":\"CORE\",\"signingFee\":\"7890.00\",\"agentFee\":\"2345.00\",\"currency\":\"GBP\",\"interestSource\":\"SIMULATED_RULE\",\"engineConfig\":{\"ruleVersion\":\"TRADE_AI_POLICY_V1\",\"source\":\"SIMULATED\",\"maxClubRounds\":3,\"maxContractRounds\":2,\"maxExchangePlayers\":2,\"maxInstallments\":4,\"installmentDiscountRate\":0.05,\"defaultBudget\":1.0E8,\"expectedSalaryRate\":0.08,\"currency\":\"GBP\",\"automaticPayments\":false,\"automaticOwnershipChanges\":false}}",
+            "effectiveValue": 300000.0,
+            "targetValue": 48400.0,
+            "ruleVersion": "TRADE_RULES_V1",
+            "randomSeed": 2138568783,
+            "createdAt": 1792903557757
+          }
+        ],
+        "sellingWillingness": {
+          "score": 100,
+          "label": "VERY_HIGH",
+          "labelZh": "很高",
+          "source": "SIMULATED",
+          "ruleVersion": "TRADE_AI_POLICY_V1",
+          "explanation": "模拟意愿按报价相对目标价（75%）、相对规则估值（25%）及俱乐部模拟性格计算，不代表真实出售意愿。",
+          "missingDefault": false,
+          "factors": {
+            "targetRatio": 5.49766439,
+            "valuationRatio": 6.32231405,
+            "personality": "TALENT_DEVELOPER",
+            "personalityAdjustment": -4
+          }
+        },
+        "playerInterest": {
+          "score": 100,
+          "label": "VERY_HIGH",
+          "labelZh": "很高",
+          "source": "SIMULATED",
+          "ruleVersion": "TRADE_AI_POLICY_V1",
+          "explanation": "模拟兴趣根据年薪相对规则预期、承诺角色及合同年限计算；年限仅作轻微规则调整，不代表真实球员偏好。",
+          "missingDefault": false,
+          "factors": {
+            "expectedAnnualSalary": 41140.0,
+            "salaryRatio": 7.29217307,
+            "role": "CORE",
+            "roleFactor": 0.85,
+            "contractYears": 4,
+            "durationAdjustment": 2
+          }
+        },
+        "marketEvents": []
+      },
+      "player": {
+        "id": "sim-player-b529c695-f614-492e-9f28-28c5a0604f83",
+        "scenarioId": "scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868",
+        "subjectRef": "GAME:FC26:PLAYER:274219",
+        "identityKey": "GAME:FC26:PLAYER:274219",
+        "displayName": "Ahmed Abdullahi",
+        "originType": "GAME",
+        "evidenceRef": "game-adcfbdb1-082c-4da5-a64f-411ad6db8607"
+      },
+      "registration": {
+        "playerId": "sim-player-b529c695-f614-492e-9f28-28c5a0604f83",
+        "scenarioId": "scenario-d4046552-fce3-41d9-9f6f-b6b313eb9868",
+        "owningClub": "club-19816f2f-22d8-4e84-a2a0-62d5a56322f7",
+        "playingClub": "club-19816f2f-22d8-4e84-a2a0-62d5a56322f7",
+        "activeLoanId": null,
+        "reservedOfferId": "offer-a7bd1eec-8e13-4f0e-863b-bab53606b51c",
+        "version": 1
+      },
+      "contract": null
+    }
+  }
+}

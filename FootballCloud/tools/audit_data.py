@@ -100,9 +100,9 @@ def sample_rows(rows, fields, limit=5):
 
 
 def audit(root):
-    real_dir = root / "足球云数据" / "英超2025-26真实数据"
-    real_zip = root / "足球云数据" / "英超2025-26真实数据.zip"
-    fc_zip = root / "球员球队联赛资源数据" / "FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip"
+    real_dir = root / "原始数据/英超现实数据" / "英超2025-26真实数据"
+    real_zip = root / "原始数据/英超现实数据" / "英超2025-26真实数据.zip"
+    fc_zip = root / "原始数据/FC数据" / "FC26_LiveStart_2026-05-25_PL_Data_2D(1).zip"
     result = {"schema_version": "audit-data-v1", "inputs": {}, "real": {}, "fc": {}, "findings": []}
     for label, path in (("real_zip", real_zip), ("fc_zip", fc_zip)):
         result["inputs"][label] = {"path": str(path), "exists": path.is_file(),

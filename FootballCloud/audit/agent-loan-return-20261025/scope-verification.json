@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "originalSavesUnchanged": 35,
+  "allOriginalScopedSimTableDigestsIdentical": true,
+  "modelSettingsUnchanged": true,
+  "newIsolatedCopies": 2,
+  "acceptanceWritesOnly": "8098/13307",
+  "privateBackupRetained": true,
+  "fixturePreparation": "Normal HTTP created one sale and four loans, triggered a bonus, and froze baselines. Acceptance advanced each new save clock explicitly, then performed three browser-confirmed returns.",
+  "allCashBalancesReservationsAndLedgerRowsUnchangedDuringReturns": true
+}

@@ -6,8 +6,8 @@ import csv, io, json, hashlib, re
 
 project = Path(__file__).resolve().parents[1]
 workspace = project.parent
-real = workspace / '足球云数据/英超2025-26真实数据'
-resources = workspace / '球员球队联赛资源数据'
+real = workspace / '原始数据/英超现实数据/英超2025-26真实数据'
+resources = workspace / '原始数据/FC数据'
 out = project / 'audit/unified-data-20260928'
 out.mkdir(parents=True, exist_ok=True)
 def rows(path):
@@ -93,10 +93,10 @@ zip_comparison={'missingInZip':[],'different':[],'extraInZip':[]}
 with ZipFile(real.parent/'英超2025-26真实数据.zip') as z:
     names=[n for n in z.namelist() if not n.endswith('/')]; prefix=names[0].split('/')[0]+'/'
     for f in files:
-        rel=Path(f['path']).relative_to(Path('足球云数据/英超2025-26真实数据')).as_posix(); member=prefix+rel
+        rel=Path(f['path']).relative_to(Path('原始数据/英超现实数据/英超2025-26真实数据')).as_posix(); member=prefix+rel
         if member not in names: zip_comparison['missingInZip'].append(rel)
         elif hashlib.sha256(z.read(member)).hexdigest()!=f['sha256']: zip_comparison['different'].append(rel)
-    expected={prefix+Path(f['path']).relative_to(Path('足球云数据/英超2025-26真实数据')).as_posix() for f in files}
+    expected={prefix+Path(f['path']).relative_to(Path('原始数据/英超现实数据/英超2025-26真实数据')).as_posix() for f in files}
     zip_comparison['extraInZip']=sorted(set(names)-expected)
 for f in sorted(resources.iterdir()):
     if f.is_file(): files.append({'path':str(f.relative_to(workspace)),'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()})

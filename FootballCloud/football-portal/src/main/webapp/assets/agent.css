@@ -1,0 +1,97 @@
+.fc-agent-launch{position:fixed;right:24px;bottom:84px;z-index:700;border:0;border-radius:28px;padding:13px 22px;background:#6844be;color:#fff;font:600 15px inherit;box-shadow:0 6px 28px #40227535;cursor:grab;touch-action:none;user-select:none}.fc-agent-launch:active{cursor:grabbing}
+.fc-agent .agent-candidate{border-top:1px solid #e4deec;padding:12px 0}.fc-agent .agent-candidate:first-child{border-top:0}.fc-agent .agent-candidate h4{margin:0 0 4px;font-size:15px}.fc-agent .agent-candidate p{margin:5px 0}.fc-agent .agent-scouting>p{margin:8px 0}.fc-agent .agent-candidate dl{grid-template-columns:125px minmax(0,1fr);font-size:13px}
+.fc-agent{position:fixed;right:16px;top:18px;bottom:18px;z-index:750;width:min(520px,calc(100vw - 24px));display:flex;flex-direction:column;background:#fff;border:1px solid #ded8e9;border-radius:20px;box-shadow:0 18px 80px #24133835;color:#252238;font:14px/1.55 system-ui,sans-serif;overflow:hidden}
+.fc-agent[hidden],.fc-agent [hidden]{display:none!important}.fc-agent header{padding:17px 20px 12px;border-bottom:1px solid #ece8f2;display:flex;align-items:center;gap:10px}.fc-agent h2{margin:0;font-size:19px;flex:1}.fc-agent button,.fc-agent select,.fc-agent input,.fc-agent textarea{font:inherit}.fc-agent button{border:1px solid #ded8e9;border-radius:9px;background:#fff;color:#503a79;padding:7px 10px;cursor:pointer}.fc-agent button:disabled{opacity:.5;cursor:default}.fc-agent button:focus-visible,.fc-agent input:focus-visible,.fc-agent textarea:focus-visible,.fc-agent select:focus-visible{outline:3px solid #bd9ef6;outline-offset:2px}.fc-agent button.primary{background:#6844be;color:#fff;border-color:#6844be}.fc-agent .agent-scope{padding:12px 20px;border-bottom:1px solid #ece8f2;display:grid;gap:8px}.fc-agent label{display:grid;gap:4px}.fc-agent select,.fc-agent input,.fc-agent textarea{width:100%;box-sizing:border-box;background:#fff;border:1px solid #dcd5e6;border-radius:9px;padding:9px;color:#252238}.fc-agent .agent-row{display:flex;gap:7px;align-items:center}.fc-agent .agent-row select{flex:1;min-width:0}.fc-agent .agent-messages{flex:1;overflow:auto;padding:16px 20px;scroll-behavior:smooth}.fc-agent .agent-message{padding:12px 14px;border-radius:12px;background:#f5f3f8;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.fc-agent .agent-message.user{background:#ede7fa;margin-left:25px}.fc-agent .agent-message small{display:block;margin-bottom:5px;color:#786b8d}.fc-agent .agent-empty{padding:25px 8px;color:#6c637c}.fc-agent .agent-empty h3{color:#36274f;font-size:20px}.fc-agent .agent-state{color:#725d90;font-size:12px}.fc-agent .agent-composer{border-top:1px solid #ece8f2;padding:12px 20px;display:grid;gap:8px}.fc-agent .agent-composer textarea{resize:vertical;min-height:65px;max-height:160px}.fc-agent .agent-controls{display:flex;flex-wrap:wrap;gap:6px}.fc-agent .agent-hint{font-size:12px;color:#756a82;margin:0}.fc-agent .agent-error{padding:8px 20px;color:#a3374f;background:#fff0f4;white-space:pre-wrap}.fc-agent .agent-settings{overflow:auto;flex:1;padding:18px 20px;display:grid;align-content:start;gap:14px}.fc-agent input[type=checkbox]{width:auto}.fc-agent label.agent-check{display:flex;align-items:center;gap:8px}.fc-agent .agent-card{border:1px solid #c3b1e1;border-radius:12px;padding:14px;margin:12px 0;background:#fcfaff}.fc-agent .agent-card h3{font-size:17px;margin:0 0 10px}.fc-agent dl{display:grid;grid-template-columns:115px minmax(0,1fr);gap:6px;margin:10px 0}.fc-agent dt{color:#776786}.fc-agent dd{margin:0;overflow-wrap:anywhere}.fc-agent details{margin:8px 0}.fc-agent summary{cursor:pointer;color:#6844be}.fc-agent pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font-size:12px}.fc-agent .agent-evidence a{overflow-wrap:anywhere}.fc-agent .agent-step{padding:8px;border-left:3px solid #cec1df;margin:7px 0;color:#71617e}.fc-agent .agent-step.failed{border-color:#c55663}.fc-agent .agent-approval-actions{display:flex;gap:8px;margin-top:12px}.fc-agent .agent-spinner{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9873d0;margin-right:6px;animation:agent-pulse 1s infinite alternate}@keyframes agent-pulse{to{opacity:.25}}@media(max-width:600px){.fc-agent{inset:0;width:100%;border-radius:0}.fc-agent-launch{right:14px;bottom:84px}.fc-agent .agent-controls button{font-size:12px;padding:6px 8px}}
+.fc-agent .agent-tasks{flex:1;min-height:0;overflow:auto;padding:12px;overflow-wrap:anywhere}
+.agent-task-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.agent-task-filters label:last-child{grid-column:auto}
+.agent-task-filters label,.agent-task-detail label{display:grid;gap:5px;font-size:13px}
+.agent-task-filters select,.agent-task-detail input{width:100%;min-width:0;box-sizing:border-box;padding:9px;border:1px solid #d5daea;border-radius:8px;background:white;color:#17243b}
+.agent-task-card,.agent-task-detail{padding:12px;margin:10px 0;border:1px solid #dce2ed;border-radius:12px;background:#fff}
+.agent-task-card h3,.agent-task-detail h3{font-size:15px;margin:0 0 8px}.agent-task-card p{margin:6px 0}
+.agent-task-explanation{white-space:pre-wrap;font-size:13px;line-height:1.65}
+
+/* Conversation and current transaction remain visible together. */
+.fc-agent{width:min(1000px,calc(100vw - 32px));font-size:14px;line-height:1.6}
+.fc-agent .agent-scope{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;padding:10px 20px}
+.fc-agent .agent-scope>label{font-size:12px;color:#776786;display:flex;align-items:center;gap:8px;min-width:0}
+.fc-agent .agent-scope>label select{flex:1;min-width:0;font-size:13px;color:#252238}
+.fc-agent .agent-scope>.agent-controls{justify-content:flex-end}
+.fc-agent .agent-scope>.agent-controls button{padding:4px 12px;border-color:transparent}
+.fc-agent .agent-scope>.agent-controls button[aria-pressed=true]{background:#eee8f8;color:#4b2b8a}
+.fc-agent .agent-state{align-self:center}
+.fc-agent .agent-workspace{display:grid;grid-template-columns:minmax(0,1fr) 264px;flex:1;min-height:0}
+.fc-agent .agent-chat{display:flex;flex-direction:column;min-width:0;min-height:0}
+.fc-agent .agent-messages{min-height:0;padding:20px 24px;scrollbar-gutter:stable}
+.fc-agent .agent-message{background:#f6f5f8;padding:13px 16px;margin-bottom:16px;line-height:1.75}
+.fc-agent .agent-message.user{margin-left:40px;background:#f0eafa}
+.fc-agent .agent-message small{font-size:11px;margin-bottom:4px}
+.fc-agent .agent-trade-panel{min-width:0;overflow:auto;border-left:1px solid #e9e4ef;background:#faf9fc;padding:18px 16px}
+.fc-agent .agent-panel-title{font-size:15px;margin:0 0 3px}
+.fc-agent .agent-team{font-size:12px;color:#786b8d;margin:0 0 16px;overflow-wrap:anywhere}
+.fc-agent .agent-panel-empty{margin:24px 0 8px;color:#655874}
+.fc-agent .agent-panel-status{font-size:13px;border-top:1px solid #e8e1f0;padding-top:12px;color:#644b84}
+.fc-agent .agent-trade-panel .agent-card{padding:0;border:0;border-radius:0;background:none;margin:18px 0}
+.fc-agent .agent-trade-panel .agent-card h3{font-size:13px;color:#786b8d;font-weight:500;margin-bottom:8px}
+.fc-agent .agent-trade-panel dl{grid-template-columns:90px minmax(0,1fr);font-size:13px;gap:8px}
+.fc-agent .agent-trade-panel dd{font-weight:600}
+.fc-agent .agent-target{font-size:19px;overflow-wrap:anywhere;margin:16px 0 3px}
+.fc-agent .agent-operation{display:inline-block;border-radius:5px;background:#eee7f8;color:#6844a5;padding:2px 8px;margin:0;font-size:12px}
+.fc-agent .agent-next-step{font-size:13px;color:#7b5a36;background:#fff6e9;padding:10px;border-radius:8px}
+.fc-agent .agent-progress{display:flex;list-style:none;gap:5px;padding:0;margin:14px 0 20px}
+.fc-agent .agent-progress li{flex:1;border-top:3px solid #e4deed;padding-top:6px;color:#8c8297;font-size:10px;text-align:center;line-height:1.5}
+.fc-agent .agent-progress li.current{border-color:#7951c3;color:#5e359d;font-weight:600}
+.fc-agent .agent-progress li.done{border-color:#c7b4e8;color:#7a648d}
+.fc-agent .agent-activity{font-size:12px;margin-top:20px}
+.fc-agent .agent-step{font-size:12px;padding:6px 8px}
+.fc-agent .agent-quick-replies,.fc-agent .agent-candidate-actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.fc-agent .agent-quick-replies button{background:#f5efff;border-color:#d8c7f0}
+.fc-agent .agent-scouting-history{font-size:12px;color:#8b8099;border-left:2px solid #ece7f3;padding-left:12px;margin:14px 0}
+.fc-agent .agent-scouting-history>summary{color:#887a99}
+.fc-agent .agent-card{background:#fff;border-color:#e1d9eb;padding:16px}
+.fc-agent .agent-card h3{font-size:16px}
+.fc-agent .agent-candidate{padding:14px 0}
+.fc-agent .agent-candidate h4{font-size:16px}
+.fc-agent .agent-candidate details{font-size:12px}
+.fc-agent .agent-data-info{font-size:12px;border-top:1px solid #ece7f3;padding-top:10px}
+.fc-agent .agent-comparison{overflow:auto;margin:12px 0}
+.fc-agent .agent-comparison table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}
+.fc-agent .agent-comparison th,.fc-agent .agent-comparison td{padding:9px 10px;border-bottom:1px solid #eee8f3;min-width:85px;white-space:normal}
+.fc-agent .agent-comparison th{background:#faf8fd;font-weight:500}
+.fc-agent .agent-approval{border:1px solid #b99bdf;background:#fdfbff}
+.fc-agent .agent-approval-actions{position:sticky;bottom:0;background:#fdfbff;padding:10px 0 2px}
+.fc-agent .agent-composer{padding:12px 20px}
+.fc-agent .agent-composer textarea{min-height:72px}
+.fc-agent .agent-composer .agent-controls button:first-child{min-width:76px}
+.fc-agent .agent-composer .agent-hint{font-size:11px}
+.fc-agent .agent-settings{max-width:640px;width:100%;box-sizing:border-box;margin:0 auto}
+@media(max-width:760px){
+ .fc-agent{inset:0;width:100%;border-radius:0}
+ .fc-agent header{padding:12px 14px}
+ .fc-agent .agent-scope{padding:8px 12px;gap:6px 10px}
+ .fc-agent .agent-scope>label{display:grid;gap:3px}
+ .fc-agent .agent-row{align-self:end}
+ .fc-agent .agent-row select{width:100px}
+ .fc-agent .agent-workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .fc-agent .agent-trade-panel{grid-row:1;border-left:0;border-bottom:1px solid #e9e4ef;padding:10px 14px;max-height:172px}
+ .fc-agent .agent-trade-panel .agent-team{display:none}
+ .fc-agent .agent-progress{max-width:300px;margin:8px 0}
+ .fc-agent .agent-target{font-size:16px;margin:7px 0 2px}
+ .fc-agent .agent-trade-panel .agent-card{margin:8px 0}
+ .fc-agent .agent-panel-empty{margin:5px 0}
+ .fc-agent .agent-trade-panel dl{grid-template-columns:90px minmax(0,1fr);margin:5px 0}
+ .fc-agent .agent-chat{grid-row:2}
+ .fc-agent .agent-messages{padding:14px}
+ .fc-agent .agent-composer{padding:10px 14px}
+ .fc-agent .agent-composer textarea{min-height:58px}
+}
+.agent-task-detail form{display:grid;gap:10px;padding:10px 0}
+
+.fc-agent .agent-candidate-list:not(details){display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.fc-agent .agent-candidate{border:1px solid #e4deec!important;border-radius:14px;padding:14px;background:#fff;min-width:0}
+.fc-agent .agent-player-mini{display:flex;align-items:center;gap:12px;min-width:0;margin-bottom:10px}
+.fc-agent .agent-player-photo{width:68px;height:82px;min-width:68px;flex:0 0 68px;object-fit:contain;object-position:center bottom;border-radius:10px;background:#f3f0f8}
+.fc-agent .agent-player-placeholder{display:flex;align-items:center;justify-content:center;color:#81738d;font-size:11px}
+.fc-agent .agent-player-copy{min-width:0}.fc-agent .agent-player-copy h4{overflow-wrap:anywhere}.fc-agent .agent-player-copy p{font-size:12px;line-height:1.6}
+.fc-agent .agent-player-detail{display:inline-block;font-size:12px;padding:4px 0;color:#7241c1}.fc-agent .agent-answer-players{display:grid;gap:10px;margin-top:12px}
+@media(max-width:600px){.fc-agent .agent-candidate-list:not(details){grid-template-columns:1fr}}

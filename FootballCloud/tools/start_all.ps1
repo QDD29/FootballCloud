@@ -1,9 +1,16 @@
 param([ValidateRange(30,600)][int]$TimeoutSeconds = 180)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot 'runtime_ownership.ps1')
 $lock = New-Object System.Threading.Mutex($false, 'Local\FootballCloudDevelopmentStartup')
 $lockHeld = $false
 $result = 1
+
+function Read-ConfiguredPort($configuration,[string]$name,[int]$fallback) {
+ $port=$fallback
+ if($null -ne $configuration.$name -and (![int]::TryParse([string]$configuration.$name,[ref]$port) -or $port -lt 1 -or $port -gt 65535)) { throw "$name must be an integer between 1 and 65535." }
+ return $port
+}
 
 function Get-PortOwners([int]$Port) {
     $rows = & "$env:SystemRoot\System32\netstat.exe" -ano -p tcp
@@ -16,16 +23,7 @@ function Get-PortOwners([int]$Port) {
 }
 
 function Assert-ServiceOwner($Service, [int]$OwnerId) {
-    $process = Get-CimInstance Win32_Process -Filter "ProcessId=$OwnerId"
-    if (!$process -or !$process.ExecutablePath -or !$process.CommandLine) {
-        throw "Cannot verify ownership of PID $OwnerId. No process was stopped."
-    }
-    $expectedExe = [IO.Path]::GetFullPath($Service.Executable)
-    $actualExe = [IO.Path]::GetFullPath($process.ExecutablePath)
-    if ($actualExe -ine $expectedExe -or
-        $process.CommandLine.IndexOf($Service.Marker, [StringComparison]::OrdinalIgnoreCase) -lt 0) {
-        throw "Port conflict for $($Service.Name), PID $OwnerId. No process was stopped."
-    }
+    Assert-FootballServiceOwner -Service $Service -OwnerId $OwnerId
 }
 
 function Test-ServicePorts($Service) {
@@ -45,16 +43,30 @@ try {
     try {
         $config = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $projectRoot '.local/runtime.json') | ConvertFrom-Json
     } catch { throw 'Cannot read private runtime configuration: .local/runtime.json' }
+    $wildflyHttpPort = Read-ConfiguredPort $config 'wildflyHttpPort' 8080
+    $wildflyManagementPort = Read-ConfiguredPort $config 'wildflyManagementPort' 9990
+    $tomcatHttpPort = Read-ConfiguredPort $config 'tomcatHttpPort' 8088
+    $portalBase = 'http://127.0.0.1:' + $tomcatHttpPort + '/football-portal/'
     $java = Join-Path $config.java 'bin/java.exe'
+    $mysqlPort = 3306
+    if ($null -ne $config.mysqlPort -and (![int]::TryParse([string]$config.mysqlPort, [ref]$mysqlPort) -or $mysqlPort -lt 1 -or $mysqlPort -gt 65535)) {
+        throw 'mysqlPort must be an integer between 1 and 65535.'
+    }
+    $mysqlDefaultsFile = if ([string]::IsNullOrWhiteSpace([string]$config.mysqlDefaultsFile)) { Join-Path $config.mysqlHome 'my.ini' } else { [string]$config.mysqlDefaultsFile }
+    if (![IO.Path]::IsPathRooted($mysqlDefaultsFile)) { $mysqlDefaultsFile = Join-Path $projectRoot $mysqlDefaultsFile }
+    $mysqlDefaultsFile = [IO.Path]::GetFullPath($mysqlDefaultsFile)
     $services = @(
-        @{Name='MySQL'; Action='mysql'; Ports=@(3306); Executable=(Join-Path $config.mysqlHome 'bin/mysqld.exe'); Marker=(Join-Path $config.mysqlHome 'my.ini')},
-        @{Name='WildFly'; Action='wildfly'; Ports=@(8080,9990); Executable=$java; Marker=$config.wildflyBase},
-        @{Name='Tomcat'; Action='tomcat'; Ports=@(8088); Executable=$java; Marker=$config.tomcatBase}
+        @{Name='MySQL'; Action='mysql'; Ports=@($mysqlPort); Executable=(Join-Path $config.mysqlHome 'bin/mysqld.exe'); Marker=('--defaults-file="'+$mysqlDefaultsFile+'"')},
+        @{Name='WildFly'; Action='wildfly'; Ports=@($wildflyHttpPort,$wildflyManagementPort); Executable=$java; Marker=$config.wildflyBase},
+        @{Name='Tomcat'; Action='tomcat'; Ports=@($tomcatHttpPort); Executable=$java; Marker=$config.tomcatBase}
     )
     foreach ($service in $services) {
         if (!(Test-Path -LiteralPath $service.Executable -PathType Leaf)) {
             throw "Missing executable for $($service.Name). Check the existing runtime installation."
         }
+    }
+    if (!(Test-Path -LiteralPath $mysqlDefaultsFile -PathType Leaf)) {
+        throw 'MySQL defaults file does not exist. Check private runtime configuration.'
     }
     # Inspect every port before starting anything; unrelated services are never stopped.
     foreach ($service in $services) { $null = Test-ServicePorts $service }
@@ -87,14 +99,14 @@ try {
     $healthy = $false
     do {
         try {
-            $health = Invoke-RestMethod -Uri 'http://127.0.0.1:8088/football-portal/api/v1/health' -TimeoutSec 8
+            $health = Invoke-RestMethod -Uri ($portalBase + 'api/v1/health') -TimeoutSec 8
             $healthy = $health.data.status -eq 'UP'
         } catch { $healthy = $false }
         if (!$healthy) { Start-Sleep -Seconds 2 }
     } while (!$healthy -and (Get-Date) -lt $deadline)
     if (!$healthy) { throw 'Services started, but application health is not UP. Check FootballCloud/.runtime logs; no services were stopped.' }
     Write-Host '[SUCCESS] Football Cloud is ready.' -ForegroundColor Green
-    Write-Host 'http://127.0.0.1:8088/football-portal/#home'
+    Write-Host ($portalBase + '#home')
     Write-Host 'You may close this window. The services will keep running.'
     $result = 0
 } catch {

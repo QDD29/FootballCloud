@@ -1,0 +1,79 @@
+{
+  "reviewScope": "当前交易Agent的数据读取/筛选/简短问答链路；不是全系统所有字段已接入的证明",
+  "rawFcRows": 546,
+  "rawFcFieldsPerPlayer": 149,
+  "baseline": "b15d1cf",
+  "findings": [
+    {
+      "area": "模拟合同年限、定位、费用",
+      "storage": "sim_player_contract",
+      "before": "单球员工具可读原合同，但市场行及简短事实问答不提供这些字段",
+      "after": "市场与answer_question读取同一有效合同；补齐contractYears/squadRole/signingFee/agentFee",
+      "status": "FIXED"
+    },
+    {
+      "area": "模拟合同到期日和剩余天数",
+      "storage": "sim_player_contract + sim_transfer + offer_asset/loan_agreement",
+      "before": "保存年限和签约事件，但未派生可筛选的模拟日期",
+      "after": "匹配真实签约事件的recordedAt/signedAt键，以completedAt模拟时间加合同年限；租借按实际期限；不拿电脑时钟当模拟起点",
+      "status": "FIXED"
+    },
+    {
+      "area": "FC合同到期年份",
+      "storage": "game_player_snapshot.raw_json.contractvaliduntil",
+      "before": "149原字段中已有年份，市场与Agent未投影",
+      "after": "gameContractEndYear，标记GAME_FC26_SNAPSHOT_YEAR_ONLY，不推断月日，不覆盖当前模拟合同",
+      "status": "FIXED",
+      "rawKnownRows": 546
+    },
+    {
+      "area": "模拟解约金",
+      "storage": "sim_player_profile.release_clause_amount",
+      "before": "市场和player工具返回，但不能用于筛选、排序或简短事实问答",
+      "after": "releaseClauseMin/Max、releaseClauseAmount排序和answer_question字段；仅SIMULATED",
+      "status": "FIXED"
+    },
+    {
+      "area": "估值查询",
+      "storage": "现有valuation只读业务入口",
+      "before": "AgentTradeTools支持valuation，但模型工具resource枚举漏声明",
+      "after": "补齐schema并验证已存在的rules保持可用；rules原先已声明",
+      "status": "FIXED"
+    },
+    {
+      "area": "全部市场范围",
+      "storage": "当前存档球员/注册",
+      "before": "schema允许scope，但trade_read(market)拒绝该键",
+      "after": "ALL_PLAYERS与TRADABLE按实际入口分流；范围和日期条件不可静默缩小",
+      "status": "FIXED"
+    },
+    {
+      "area": "位置、FC已审批细项、财务、租借和条款",
+      "storage": "对应模拟与GAME表",
+      "before": "已有投影和专用工具",
+      "after": "本轮保留，不能据本次日期测试宣称重新验收全部交易类型",
+      "status": "ALREADY_SUPPORTED"
+    },
+    {
+      "area": "生日、入队日期、惯用脚原码",
+      "storage": "game_player_snapshot.raw_json",
+      "before": "原码存在，日期纪元/枚举映射未完成可信验证",
+      "after": "仍不猜测年龄、具体日期或惯用脚；列入后续字典映射工作",
+      "status": "UNINTERPRETED_RAW"
+    },
+    {
+      "area": "现实赛季进球、FPL助攻、分钟数、出场等",
+      "storage": "现实数据模块和目录统计视图",
+      "before": "独立网页/API存在，当前交易Agent没有对应工具",
+      "after": "明确标为Agent尚未接入，不能说数据库没有，也不能用FC射门/传球替代",
+      "status": "NOT_CONNECTED_TO_TRADE_AGENT"
+    },
+    {
+      "area": "REAL与GAME同名人物的数据合并",
+      "storage": "player_identity_match",
+      "before": "只有CONFIRMED映射可合并，不靠姓名猜测",
+      "after": "保持身份边界；不把未确认现实年龄自动补入GAME模拟球员",
+      "status": "IDENTITY_BOUNDARY"
+    }
+  ]
+}

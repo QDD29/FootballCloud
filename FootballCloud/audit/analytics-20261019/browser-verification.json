@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-19",
+  "url": "http://127.0.0.1:8088/football-portal/#analysis",
+  "observedChecks": [
+    "Main navigation contains exactly nine visible module links; market/workspace occur once; right side retains user settings",
+    "Guest settings has appearance and login, no duplicate workspace link",
+    "REAL default total cohort contains 339 valid players; per90 switches and detail values use matching labels",
+    "GAME cohort contains 546 players; three-dimensional WebGL plot renders; dragging an empty scene region rotates the axes",
+    "2D rectangle selection updates the player list; clearing selection restores the complete list",
+    "List page jump changed GAME list to page 2 of 28",
+    "Clicking a list player shows detail; complete REAL profile opens with correct season",
+    "FC locked Haaland/Isak opened the real ability comparison with correct overall/potential and attributes",
+    "Detail link returns to analysis with player name highlighted",
+    "Stationary pointer on goals card produced no immediate dialog then opened after 900ms; actual native pointer interaction used",
+    "Goals popup renders actual goals/xG match series; same-position distribution loads 379 midfielders with value/median/percentile",
+    "FC acceleration popup renders 93 on original 0-100 scale",
+    "360px requested viewport (345 CSS client width) has no full-page horizontal overflow; metric popup stays within viewport",
+    "Desktop1265px client width equals document scrollWidth; empty detail panel hidden; no Plotly duplicate/share modebar",
+    "Final tab console error/warning collection is empty"
+  ],
+  "screenshots": [
+    "analysis-overview.png",
+    "analysis-3d.png",
+    "analysis-mobile.png",
+    "metric-preview.png",
+    "metric-mobile.png"
+  ],
+  "cleanup": "Test locks removed; final REAL analysis uses total values; temporary viewport override reset; original user tab retained."
+}

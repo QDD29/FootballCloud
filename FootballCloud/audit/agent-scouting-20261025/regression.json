@@ -1,0 +1,14 @@
+{
+  "reproduced": [
+    "AI said a larger potential-minus-overall gap was smaller and confused total remaining with next-page size",
+    "AI called sortBy overall/overallRating; error led it to remove overallMin and substitute potential, violating changed search criteria",
+    "Old comparison appeared below new empty result"
+  ],
+  "fixes": [
+    "Server-derived ratingGap, contract counts and pagination metadata with stable-tie explanation",
+    "Explicit query schema including approved sort enums, overallMin and page sizing; common overall aliases normalize without dropping other fields",
+    "Latest report order by user sequence/time; stale reports collapse automatically and retain an explicit warning"
+  ],
+  "after": "Fresh real DeepSeek five-turn flow used correct fields, kept changed criteria and produced non-overlapping pages; server cards and independent full-market comparison match",
+  "remainingLimitation": "Free-form AI commentary can still contain unsupported comparative claims or arithmetic; cards are direct project data and clearly identified; no automatic execution authority is derived from commentary"
+}

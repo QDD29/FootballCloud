@@ -8,11 +8,8 @@
   try { const saved = localStorage.getItem('fc-theme'); if (Object.hasOwn(labels, saved)) preference = saved; } catch (_) { /* Private browsing may deny storage. */ }
   function apply() {
     root.dataset.theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
-    const control = document.getElementById('theme-toggle');
-    if (control) {
-      control.textContent = `外观：${labels[preference]}`;
-      control.setAttribute('aria-label', `外观：${labels[preference]}，点击切换`);
-    }
+    const control = document.getElementById('theme-mode');
+    if (control) control.value = preference;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = root.dataset.theme === 'dark' ? '#17161c' : '#f5f5f8';
   }
@@ -20,9 +17,9 @@
   system.addEventListener('change', apply);
   document.addEventListener('DOMContentLoaded', () => {
     apply();
-    document.getElementById('theme-toggle')?.addEventListener('click', () => {
-      const modes = ['system', 'light', 'dark'];
-      preference = modes[(modes.indexOf(preference) + 1) % modes.length];
+    document.getElementById('theme-mode')?.addEventListener('change', event => {
+      if (!Object.hasOwn(labels, event.target.value)) return;
+      preference = event.target.value;
       try { localStorage.setItem('fc-theme', preference); } catch (_) { /* Theme still works without persistence. */ }
       apply();
     });

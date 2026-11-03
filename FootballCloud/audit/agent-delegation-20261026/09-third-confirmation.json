@@ -1,0 +1,67 @@
+{
+  "status": "PAUSED",
+  "originalUnchanged": true,
+  "newTransfers": 2,
+  "paidGBP": "197156000.00",
+  "rosterCount": 19,
+  "cashBalance": "255142054.32",
+  "queue": [
+    {
+      "name": "Rodri",
+      "status": "COMPLETED",
+      "cashCap": "107350202.65",
+      "salaryCap": "7840000.00"
+    },
+    {
+      "name": "Moisés Caicedo",
+      "status": "COMPLETED",
+      "cashCap": "97031438.27",
+      "salaryCap": "7086400.00"
+    },
+    {
+      "name": "Declan Rice",
+      "status": "PENDING",
+      "cashCap": "95618359.08",
+      "salaryCap": "6983200.00"
+    }
+  ],
+  "newTransferDetails": [
+    {
+      "id": "transfer-7025d878-14f6-4985-b2a8-f452e52f127c",
+      "offerId": "offer-99d2910c-ab02-4206-b6fb-f7d250501b9c",
+      "playerId": "copy-2e4d25dc-4182-4850-934f-c9ed09a7868e",
+      "playerName": "Moisés Caicedo",
+      "fromClub": "copy-cbe6a5a5-7380-4398-a6c9-8f9e2ad1c6db",
+      "fromClubName": "Chelsea",
+      "toClub": "copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725",
+      "toClubName": "委托最终验收 FC",
+      "fromLeague": null,
+      "toLeague": null,
+      "type": "PERMANENT",
+      "fee": "95236000.00",
+      "currency": "GBP",
+      "completedAt": "2026-10-24T14:09:50.874Z",
+      "recordedAt": "2026-10-27T00:14:30.643Z",
+      "context": "SIMULATION"
+    },
+    {
+      "id": "transfer-a126ef25-f791-492c-8a2b-ceaeedbd5e8f",
+      "offerId": "offer-650332ae-2d63-48d2-8862-9e1017a913bb",
+      "playerId": "copy-e8454f20-81de-42b7-b64f-51787730782f",
+      "playerName": "Rodri",
+      "fromClub": "copy-0dd8a5ef-c7f0-493e-abee-eb5a2ecf8b3c",
+      "fromClubName": "Manchester City",
+      "toClub": "copy-31477ed5-b8f8-4a3c-b41f-9fd1eb981725",
+      "toClubName": "委托最终验收 FC",
+      "fromLeague": null,
+      "toLeague": null,
+      "type": "PERMANENT",
+      "fee": "101920000.00",
+      "currency": "GBP",
+      "completedAt": "2026-10-24T14:09:50.874Z",
+      "recordedAt": "2026-10-26T14:58:15.159Z",
+      "context": "SIMULATION"
+    }
+  ],
+  "approval": null
+}

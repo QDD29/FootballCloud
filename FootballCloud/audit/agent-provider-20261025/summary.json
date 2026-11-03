@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "date": "2026-10-25",
+  "scope": "isolated 8098 / MySQL 13307; production 8088 only deployment and read-only verification",
+  "faultPatterns": 26,
+  "transportMatrixCases": 24,
+  "actualIdleTimeoutSeconds": 60.033,
+  "actualTotalDeadlineSeconds": 65.094,
+  "balanceAndRateLimitAreSyntheticHttpFaults": true,
+  "realAccountNotDrainedOrDeliberatelyRateLimited": true,
+  "proxyVerifiedByRequestCounts": true,
+  "noAutomaticRetries": true,
+  "originalRequirementsRetained": true,
+  "businessUnchangedDuringFaultsAndBeforeManualConfirmation": true,
+  "eightEarlierSavesAndModelSettingsUnchanged": true,
+  "manualRecoveryPayment": {
+    "amountGBP": 429000,
+    "newLedgerEntries": 1,
+    "duplicateConfirmExtraDebits": 0
+  },
+  "build": {
+    "javaTests": 2231,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "nodeSuites": 20
+  },
+  "runtime": "normal direct connection restored; owned loopback proxy stopped; no OS trust/proxy changes",
+  "boundaries": [
+    "Fault response bodies and recovery controls are labeled synthetic; live recovery used actual saved DeepSeek model",
+    "Other vendors, arbitrary provider response variants and distributed runtimes not live accepted"
+  ],
+  "files": [
+    "fault-matrix.json",
+    "idle-timeout.json",
+    "total-deadline.json",
+    "responsive-during-timeout.json",
+    "cooldown-bypass.json",
+    "browser-checks.json",
+    "manual-positive-control.json",
+    "secret-and-scope-scan.json",
+    "deployment.json",
+    "normal-direct-connection.json"
+  ],
+  "normalDirectConnectionVerified": true
+}

@@ -1,0 +1,57 @@
+{
+  "runId": "agent-86610440-f17e-4291-a6aa-1dbbb4945341",
+  "status": "PAUSED",
+  "userMessages": [
+    "最好的后腰是谁",
+    "范围不只是我的球队",
+    "我要买前三个"
+  ],
+  "queue": [
+    [
+      "Rodri",
+      "PENDING"
+    ],
+    [
+      "Moisés Caicedo",
+      "PENDING"
+    ],
+    [
+      "Declan Rice",
+      "PENDING"
+    ]
+  ],
+  "unresolved": [
+    "maxCashCommitment",
+    "maxAnnualSalary",
+    "maxContractYears"
+  ],
+  "failedSteps": [
+    {
+      "tool": "clarification_gate",
+      "arguments": {},
+      "result": "STRUCTURED_CLARIFICATION_REQUIRED"
+    },
+    {
+      "tool": "clarify_trade",
+      "arguments": {
+        "missingFields": [
+          "maxCashCommitment",
+          "maxAnnualSalary",
+          "maxContractYears"
+        ],
+        "conflicts": []
+      },
+      "result": "澄清字段无效、重复或不适用于本次交易"
+    },
+    {
+      "tool": "clarification_gate",
+      "arguments": {},
+      "result": "STRUCTURED_CLARIFICATION_REQUIRED"
+    },
+    {
+      "tool": "clarification_gate",
+      "arguments": {},
+      "result": "STRUCTURED_CLARIFICATION_REQUIRED"
+    }
+  ]
+}

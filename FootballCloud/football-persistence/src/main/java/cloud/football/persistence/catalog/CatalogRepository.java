@@ -63,6 +63,10 @@ public class CatalogRepository {
         return em.createQuery("select m from CatalogMembership m where m.publicationId=:p and m.playerId=:id",CatalogMembership.class)
             .setParameter("p",publicationId).setParameter("id",playerId).getResultList();
     }
+    public List<CatalogMembership> allMemberships(String publicationId) {
+        return em.createQuery("select m from CatalogMembership m where m.publicationId=:p",CatalogMembership.class)
+            .setParameter("p",publicationId).getResultList();
+    }
     public List<CatalogEntry> players(String publicationId,String keyword,String teamId,String seasonId,String competitionId,String position,int offset,int limit) {
         List<String> aliasIds=PlayerSearchAliases.matchingIds(keyword);
         String jpql="select e from CatalogEntry e where e.publicationId=:p and e.kind='PLAYER'";

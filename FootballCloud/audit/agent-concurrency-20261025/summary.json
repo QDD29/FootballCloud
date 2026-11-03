@@ -1,0 +1,116 @@
+{
+  "result": "PASS",
+  "scope": "Isolated 8098 / MySQL13307 with two copied saves and two browser tabs. Four actual DeepSeek deepseek-flash trade/payment preparations, controlled late HTTP responses, native repeat clicks, cross-tab pause/resume sync, plus a read-only task switched away mid-execution. 20 parallel HTTP retries are recorded separately.",
+  "checks": [
+    {
+      "check": "copies have independent scenario, club, player and offer identifiers",
+      "result": "PASS"
+    },
+    {
+      "check": "pausing A does not alter either business save",
+      "result": "PASS"
+    },
+    {
+      "check": "A plan preserved 3y 200k one-off fee",
+      "result": "PASS"
+    },
+    {
+      "check": "B plan independent 2y 250k zero upfront two installments",
+      "result": "PASS"
+    },
+    {
+      "check": "22 A confirmation requests produce one debit and one transfer",
+      "result": "PASS"
+    },
+    {
+      "check": "A settlement leaves B entirely unchanged",
+      "result": "PASS"
+    },
+    {
+      "check": "B double click produces one transfer and exact reserved installments",
+      "result": "PASS"
+    },
+    {
+      "check": "B settlement leaves A entirely unchanged",
+      "result": "PASS"
+    },
+    {
+      "check": "two separate conversations have distinct approvals for the same obligation",
+      "result": "PASS"
+    },
+    {
+      "check": "two independent payment approvals debit exactly once",
+      "result": "PASS"
+    },
+    {
+      "check": "both payment tasks finish instead of retaining stale pending cards",
+      "result": "PASS"
+    },
+    {
+      "check": "read-only task switched away while running remains paused and cannot write either save",
+      "result": "PASS"
+    },
+    {
+      "check": "A contract and ownership are bound to the correct save",
+      "result": "PASS"
+    },
+    {
+      "check": "B contract and ownership are bound to the correct save",
+      "result": "PASS"
+    },
+    {
+      "check": "one actual payment ledger entry for the raced obligation",
+      "result": "PASS"
+    },
+    {
+      "check": "exactly one command receipt binds payment to its obligation",
+      "result": "PASS"
+    },
+    {
+      "check": "losing approval is explicitly reconciled rather than executed",
+      "result": "PASS"
+    },
+    {
+      "check": "Java full verification",
+      "result": "PASS"
+    },
+    {
+      "check": "browser repeat-click guard sends two A requests from two tabs and one B request",
+      "result": "PASS"
+    }
+  ],
+  "javaVerification": {
+    "tests": 2185,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nodeGroups": 9,
+  "final": {
+    "A": {
+      "cash": "447519304.32",
+      "reserved": "429000.00",
+      "salary": "64600000.00"
+    },
+    "B": {
+      "cash": "448139554.32",
+      "reserved": "1929000.00",
+      "salary": "64650000.00"
+    }
+  },
+  "completedTradeCount": 2,
+  "racedPaymentCount": 1,
+  "browserOriginalApprovalSubmissions": 2,
+  "parallelHttpRetries": 20,
+  "fixes": [
+    "Clear and fence save/history contexts before awaiting old work; late replies cannot render or operate another save. Continue, create and send bind their original context.",
+    "Single-flight approval submission and read-only cross-tab synchronization; messages contain scope identifiers only and never execute a peer command.",
+    "Text confirmations require the exact displayed approval ID; missing/replaced/cross-save bindings are rejected.",
+    "Reconcile an operation already completed in another conversation; mark the losing approval ALREADY_COMPLETED without replaying payment. Allow explicit recheck of stale plans."
+  ],
+  "limits": [
+    "Representative controlled interleavings, not exhaustive model or scheduler/load timing coverage.",
+    "BroadcastChannel and focus revalidation were tested with this in-app browser; other browser engines are not live verified.",
+    "Pending obligations remain unpaid by test instruction; no automatic future payment."
+  ]
+}
