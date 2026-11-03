@@ -91,6 +91,10 @@ function fixture() {
 }
 
 (async () => {
+  const shortlist=fixture();await shortlist.click('候选名单');
+  const savedList=shortlist.host.querySelector('.trade-shortlist-dialog');assert.equal(savedList.open,true);
+  assert.ok(savedList.textContent.includes('不会自动报价或成交'));
+  shortlist.setContext({scenarioId:'another'});assert.equal(savedList.open,false,'changing saves closes old shortlist');
   const dropdown = fixture(), selectable = dropdown.player('dropdown-target', 'their');
   await dropdown.click('找球员');
   const quick = dropdown.host.querySelector('.trade-desk-player-select');

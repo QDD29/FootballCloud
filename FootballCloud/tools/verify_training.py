@@ -147,6 +147,7 @@ def main():
     mine_players = rows(data(owner, 'GET', train + '/players'))
     if len(mine_players) < 2:
         raise AssertionError('Created save has fewer than two own players')
+    assert {row['subjectRef'] for row in mine_players} == {slot['playerId'] for slot in slots}, 'Training portraits must use the original selected source identities'
     player = next(row['id'] for row in mine_players if row['name'] == 'Leandro Trossard')
     check('save ownership and isolated rosters', lambda: {
         'mine': len(mine_players), 'other': len(rows(data(stranger, 'GET', other_train + '/players'))),

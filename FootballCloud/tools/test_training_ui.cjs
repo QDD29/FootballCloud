@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(require('node:path').join(__dirname, '../football-portal/src/main/webapp/assets/training.js'), 'utf8');
 class Node {
-  constructor(tag = 'div') { this.tagName = tag; this.children = []; this.listeners = {}; this.value = ''; this.disabled = false; this.hidden = false; this.textContent = ''; this.classList = { toggle() {} }; }
+  constructor(tag = 'div') { this.tagName = tag; this.children = []; this.listeners = {}; this.dataset={}; this.value = ''; this.disabled = false; this.hidden = false; this.textContent = ''; this.classList = { toggle() {} }; }
   append(...nodes) { this.children.push(...nodes); if (this.tagName === 'select' && !this.value && nodes.length) this.value = nodes[0].value; }
   replaceChildren(...nodes) { this.children = nodes; if (this.tagName === 'select') this.value = nodes[0]?.value || ''; }
   addEventListener(name, fn) { this.listeners[name] = fn; }
@@ -20,14 +20,15 @@ function fixture() {
   const handlers = {}, calls = [], host = new Node(), now = Date.now(), user = { id: 'alice' }; let timerCount = 0;
   const app = { navigate(view) { handlers['fc:navigate']?.({ detail: { view } }); }, confirm: async () => true, getSession: () => ({ user }), failureMessage: e => e.message, request: async (url, options) => {
     calls.push({ url, options });
-    if (url.endsWith('/players')) return { data: [{ id: 'p1', name: '球员一' }] };
+    if (url.endsWith('/players')) return { data: [{ id: 'p1', name: '球员一',subjectRef:'GAME:FC26:PLAYER:123' }] };
     if (url.includes('/preview?')) return { data: { playerId: 'p1', direction: 'SHOOTING', tier: 'SHORT', previewHash: 'hash1', finishesAt: now + 86400000, attributes: { finishing: { baselineKnown: false, plannedGain: 1 } } } };
     if (url.includes('/recommendations')) return { data: { source: 'UNAVAILABLE', recommendations: [], matches: [] } };
     if (url.includes('/complete')) return { data: {} };
     if (options?.method === 'POST') return { data: { id: 'training-1' } };
     return { data: [] };
   } };
-  const window = { fcTrainingCommand:require('../football-portal/src/main/webapp/assets/training-command.js'), fcApp: app, addEventListener: (name, fn) => { handlers[name] = fn; }, crypto: { randomUUID: () => 'key-1' } };
+  const portraits=[];
+  const window = {fcMedia:{image(kind,id){portraits.push(id);return new Node('img');}}, fcTrainingCommand:require('../football-portal/src/main/webapp/assets/training-command.js'), fcApp: app, addEventListener: (name, fn) => { handlers[name] = fn; }, crypto: { randomUUID: () => 'key-1' } };
   const document = { querySelector: () => host, createElement: tag => new Node(tag) };
   const context = { window, document, Event: class { constructor(type) { this.type=type; } }, setInterval: () => ++timerCount, clearInterval() {}, Date, URLSearchParams, console };
   vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname, '../football-portal/src/main/webapp/assets/selection-controls.js'), 'utf8'), context);
@@ -36,11 +37,18 @@ function fixture() {
   host.append = (...nodes) => { nodes.forEach(node => { node.nodes = new Map(); }); originalAppend(...nodes); };
   vm.runInNewContext(source, context);
   const panel = host.children[0], el = name => panel.querySelector('#training-' + name);
-  return { handlers, calls, app, panel, el, user, timerCount: () => timerCount, open: () => handlers['fc:open-training']({ detail: { saveId: 'save-a', name: '存档 A' } }) };
+  return { handlers, calls, portraits,app, panel, el, user, timerCount: () => timerCount, open: () => handlers['fc:open-training']({ detail: { saveId: 'save-a', name: '存档 A' } }) };
 }
 (async () => {
   const t = fixture(); t.el('direction').value = 'SHOOTING'; t.el('tier').value = 'SHORT'; await t.open();
   assert.equal(t.panel.hidden, false);
+  assert.equal(t.el('target-name').textContent,'球员一','target identity is separate from the change button');
+  assert.ok(t.portraits.includes('GAME:FC26:PLAYER:123'));assert.equal(t.portraits.includes('p1'),false,'simulation IDs never become portrait identities');
+  t.el('baselines-open').listeners.click();assert.equal(t.el('baselines-dialog').open,true);
+  t.el('baselines-close').listeners.click();assert.equal(t.el('baselines-dialog').open,false);
+  t.el('recommendations-open').listeners.click();assert.equal(t.el('recommendations-dialog').open,true);
+  t.el('ability-tab').listeners.click();assert.equal(t.panel.dataset.trainingTab,'ability');
+  t.el('setup-tab').listeners.click();assert.equal(t.panel.dataset.trainingTab,'setup');
   assert.equal(t.el('direction-buttons').children.length, 5, 'training directions are directly selectable buttons');
   t.el('direction-buttons').children[1].listeners.click(); await new Promise(resolve => setImmediate(resolve));
   assert.ok(t.calls.some(c=>c.url.includes('direction=PASSING')));
@@ -59,9 +67,11 @@ function fixture() {
   assert.equal(JSON.parse(t.calls.find(c => c.options?.method === 'POST').options.body).previewHash, 'hash1');
   t.user.id = 'bob'; t.handlers['fc:session']({ detail: { user: t.user } });
   assert.equal(t.panel.hidden, true);
+  assert.equal(t.el('recommendations-dialog').open,false,'session switch dismisses old player information');
   assert.equal(t.el('start').disabled, true);
   const cancelled = fixture(); await cancelled.open(); cancelled.app.confirm = async () => false; await cancelled.el('start').listeners.click(); assert.equal(cancelled.calls.filter(c => c.options?.method === 'POST').length, 0);
   const unavailable = fixture(), original = unavailable.app.request;
+  const reading=fixture();await reading.open();reading.el('abilities').textContent='旧球员能力';reading.app.request=()=>new Promise(()=>{});reading.el('player').listeners.change();assert.equal(reading.el('abilities').textContent,'正在读取能力…');assert.equal(reading.el('baselines').textContent,'正在读取原始基准…');reading.el('close').listeners.click();
   unavailable.app.request = url => url.includes('/training?') ? Promise.reject(new Error('history unavailable')) : original(url);
   await unavailable.open(); assert.equal(unavailable.el('start').disabled, true);
   const evidence = fixture(), evidenceRequest = evidence.app.request;
@@ -71,6 +81,7 @@ function fixture() {
   const countdown = fixture(), countdownRequest = countdown.app.request;
   countdown.app.request = url => url.includes('/training?') ? Promise.resolve({ data: [{ id:'active',status:'ACTIVE',direction:'PASSING',tier:'MEDIUM',finishesAt:Date.now()+3*86400000-1000 }] }) : countdownRequest(url);
   await countdown.open(); assert.match(countdown.el('history').children[0].children[0].children[1].textContent,/剩余 3 天 0 小时 0 分钟/,'rounded minutes carry into hours and days');
+  assert.equal(countdown.el('target-state').textContent,'训练中');assert.equal(countdown.el('start').disabled,true);
   completed.app.request = url => url.includes('/training?') ? Promise.resolve({ data: [{ id: 'done', status: 'COMPLETED', direction: 'SHOOTING', tier: 'SHORT', finishesAt: Date.now(), actual: { finishing: { baselineKnown: true, gain: 1, value: 85 } } }] }) : completedRequest(url);
   await completed.open(); assert.match(completed.el('history').children[0].children[2].children[1].textContent, /实际 \+1.*85/);
   const race = fixture(); await race.open(); const raceRequest = race.app.request, posts = [];

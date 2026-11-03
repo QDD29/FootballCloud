@@ -9,10 +9,20 @@
   panel.hidden = true;
   panel.innerHTML = `<div class="panel-heading"><div class="workspace-illustrated-heading"><div><span class="section-kicker">当前模拟存档</span><h2 id="training-title">球员训练</h2></div><img class="workspace-heading-art" src="assets/artwork/football-workspace-tactics.png" alt="" width="72" height="72"></div><button id="training-close" type="button" class="quiet-button">返回我的空间</button></div>
     <div id="training-status" class="directory-status" role="status"></div>
-    <div class="training-grid"><div class="training-player-field"><select id="training-player" hidden aria-label="当前训练球员"></select><div id="training-player-choice"></div></div><fieldset class="training-choice-field"><legend>训练方向</legend><select id="training-direction" hidden aria-label="训练方向"><option value="SHOOTING">射门</option><option value="PASSING">传球</option><option value="FITNESS">体能与速度</option><option value="DEFENDING">防守</option><option value="GOALKEEPING">门将</option></select><div id="training-direction-buttons" class="training-choice-group"></div></fieldset><fieldset class="training-choice-field"><legend>训练时长 · 每项预计增益</legend><select id="training-tier" hidden aria-label="训练时长"><option value="SHORT">短期</option><option value="MEDIUM">中期</option><option value="LONG">长期</option></select><div id="training-tier-buttons" class="training-choice-group"></div></fieldset></div>
-    <div class="training-columns"><div><h3>当前能力与训练后预计</h3><div id="training-abilities"></div><details><summary>原始基准与累计模拟增益</summary><div id="training-baselines"></div></details><h3>近期表现与推荐</h3><div id="training-recommendations" class="training-note"></div><h3>预览 · 模拟能力</h3><div id="training-preview" class="training-note"></div><button id="training-start" type="button" class="primary-button" disabled>开始训练</button><button id="training-retry" type="button" class="quiet-button" hidden>核实并重试原请求</button><p id="training-recovery" role="status"></p></div><div><h3>训练进度</h3><div id="training-history" class="training-note"></div></div></div>`;
+    <div class="training-target"><div class="training-target-person"><span>目标球员：</span><span id="training-target-avatar"></span><strong id="training-target-name">尚未选择</strong><span id="training-target-state" role="status"></span></div><select id="training-player" hidden aria-label="当前训练球员"></select><div id="training-player-choice"></div></div>
+    <nav class="training-mobile-tabs" aria-label="训练页面"><button id="training-setup-tab" type="button">训练设置</button><button id="training-ability-tab" type="button">能力与进度</button></nav>
+    <div class="training-workspace"><section class="training-setup-pane"><div class="training-grid"><fieldset class="training-choice-field"><legend>训练方向</legend><select id="training-direction" hidden aria-label="训练方向"><option value="SHOOTING">射门</option><option value="PASSING">传球</option><option value="FITNESS">体能与速度</option><option value="DEFENDING">防守</option><option value="GOALKEEPING">门将</option></select><div id="training-direction-buttons" class="training-choice-group"></div></fieldset><fieldset class="training-choice-field"><legend>训练时长 · 每项预计增益</legend><select id="training-tier" hidden aria-label="训练时长"><option value="SHORT">短期</option><option value="MEDIUM">中期</option><option value="LONG">长期</option></select><div id="training-tier-buttons" class="training-choice-group"></div></fieldset></div><div class="training-start-actions"><button id="training-start" type="button" class="primary-button" disabled>开始训练</button><button id="training-retry" type="button" class="quiet-button" hidden>核实并重试原请求</button></div><p id="training-recovery" role="status"></p><div id="training-preview" class="training-note"></div><div class="training-detail-buttons"><button id="training-baselines-open" type="button" class="quiet-button">原始基准与累计模拟增益</button><button id="training-recommendations-open" type="button" class="quiet-button">近期表现与推荐</button><button id="training-history-open" type="button" class="quiet-button">训练记录与完成</button></div></section>
+    <section class="training-ability-pane"><h3>能力与训练预览</h3><div id="training-progress-summary" role="status"></div><div id="training-abilities"></div><div id="training-value-table"></div></section></div>
+    <dialog id="training-baselines-dialog" class="training-info-dialog" aria-label="原始基准与累计模拟增益"><div class="training-info-heading"><h2>原始基准与累计模拟增益</h2><button id="training-baselines-close" type="button" class="quiet-button">关闭</button></div><div id="training-baselines"></div></dialog>
+    <dialog id="training-recommendations-dialog" class="training-info-dialog" aria-label="近期表现与推荐"><div class="training-info-heading"><h2>近期表现与推荐</h2><button id="training-recommendations-close" type="button" class="quiet-button">关闭</button></div><div id="training-recommendations" class="training-note"></div></dialog>
+    <dialog id="training-history-dialog" class="training-info-dialog" aria-label="训练记录与完成"><div class="training-info-heading"><h2>训练记录与完成</h2><button id="training-history-close" type="button" class="quiet-button">关闭</button></div><div id="training-history" class="training-note"></div></dialog>`;
   host.append(panel);
   const el = id => panel.querySelector(`#training-${id}`);
+  const information=['baselines','recommendations','history'];
+  function closeInformation(){information.forEach(name=>{const dialog=el(name+'-dialog');if(dialog.open)dialog.close();});}
+  information.forEach(name=>{el(name+'-open').addEventListener('click',()=>el(name+'-dialog').showModal());el(name+'-close').addEventListener('click',()=>el(name+'-dialog').close());});
+  function showTab(tab){panel.dataset.trainingTab=tab;el('setup-tab').setAttribute('aria-pressed',tab==='setup');el('ability-tab').setAttribute('aria-pressed',tab==='ability');}
+  el('setup-tab').addEventListener('click',()=>showTab('setup'));el('ability-tab').addEventListener('click',()=>showTab('ability'));showTab('setup');
   const attributes = { finishing: '射门精度', shotpower: '射门力量', longshots: '远射', shortpassing: '短传', longpassing: '长传', vision: '视野', stamina: '耐力', acceleration: '加速', sprintspeed: '冲刺速度', defensiveawareness: '防守意识', interceptions: '拦截', standingtackle: '站立抢断', gkdiving: '门将鱼跃', gkhandling: '门将接球', gkreflexes: '门将反应' };
   const tiers = { SHORT: '短期 · 1 天', MEDIUM: '中期 · 3 天', LONG: '长期 · 7 天' };
   const reasons = { ZERO_GOALS: '进球合计', ZERO_FPL_ASSISTS: 'FPL 助攻合计', ZERO_FPL_CLEAN_SHEETS: 'FPL 零封合计（团队指标）', RECORDED_SAVES: '扑救记录合计' };
@@ -21,21 +31,21 @@
   const directionButtons = controls.group({ host: el('direction-buttons'), select: el('direction'), choices: Object.entries(labels) });
   const tierButtons = controls.group({ host: el('tier-buttons'), select: el('tier'), choices: [['SHORT', '1 天 · +1'], ['MEDIUM', '3 天 · +2'], ['LONG', '7 天 · +3']] });
   const playerChoice = controls.player({ host: el('player-choice'), select: el('player') });
-  const state = { userId: null, saveId: null, generation: 0, busy: false, preview: null, history: [], timer: null, command: 0, commands: null, pendingError: null, abilityValues: {} };
+  const state = { userId: null, saveId: null, generation: 0, busy: false, preview: null, history: [], timer: null, command: 0, commands: null, pendingError: null, abilityValues: {}, players:new Map(), historyLoaded:false };
   const path = suffix => `/me/lineup-saves/${encodeURIComponent(state.saveId)}/training${suffix}`;
   const current = generation => generation === state.generation && state.saveId && app.getSession().user && app.getSession().user.id === state.userId;
   const setStatus = (message, error = false) => { el('status').textContent = message; el('status').classList.toggle('error', error); };
   const key = () => window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() : `training-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const request = (suffix, options) => app.request(path(suffix), options);
   function pendingCommand(){try{return state.commands?.pending()||null;}catch(e){state.pendingError=e.message;return {invalid:true};}}
-  function syncCommands(){const pending=pendingCommand(),blocked=state.busy||!!pending||!!state.pendingError;['player','direction','tier'].forEach(name=>{el(name).disabled=blocked;});directionButtons.sync();tierButtons.sync();playerChoice.sync();el('start').disabled=blocked||!state.preview||state.history.some(row=>row.status==='ACTIVE');el('retry').hidden=!pending||Boolean(pending.invalid);el('retry').disabled=state.busy;el('recovery').textContent=state.pendingError||(pending?'上次请求结果待核实。请重试原请求，系统会使用相同请求标识核对结果。':state.commands&&!state.commands.persistent?'浏览器临时存储不可用，请在关闭页面前确认操作结果。':'');}
+  function syncCommands(){const pending=pendingCommand(),blocked=state.busy||!!pending||!!state.pendingError;['player','direction','tier'].forEach(name=>{el(name).disabled=blocked;});directionButtons.sync();tierButtons.sync();playerChoice.sync();renderTarget();el('start').disabled=blocked||!state.preview||state.history.some(row=>row.status==='ACTIVE');el('retry').hidden=!pending||Boolean(pending.invalid);el('retry').disabled=state.busy;el('recovery').textContent=state.pendingError||(pending?'上次请求结果待核实。请重试原请求，系统会使用相同请求标识核对结果。':state.commands&&!state.commands.persistent?'浏览器临时存储不可用，请在关闭页面前确认操作结果。':'');}
   function setBusy(value) { state.busy=value;syncCommands(); }
 
   function clear() {
-    playerChoice.close(); state.generation++; state.command++; state.saveId = null; state.preview = null; state.history = []; state.commands=null;state.pendingError=null;state.abilityValues={};setBusy(false);
+    playerChoice.close();closeInformation();showTab('setup');state.players.clear();state.historyLoaded=false; state.generation++; state.command++; state.saveId = null; state.preview = null; state.history = []; state.commands=null;state.pendingError=null;state.abilityValues={};setBusy(false);
     if (state.timer) clearInterval(state.timer);
     state.timer = null; panel.hidden = true; el('start').disabled = true;
-    ['player', 'preview', 'history', 'recommendations','abilities','baselines'].forEach(name => el(name).replaceChildren());
+    ['player', 'preview', 'history', 'recommendations','abilities','baselines','value-table'].forEach(name => el(name).replaceChildren());
     playerChoice.sync();
     const empty = document.querySelector('#training-empty'); if (empty) empty.hidden = false;
   }
@@ -48,6 +58,7 @@
   const date = millis => new Date(millis).toLocaleString('zh-CN');
   function renderHistory() {
     const target = el('history'); target.replaceChildren();
+    const active=state.history.find(item=>item.status==='ACTIVE');el('progress-summary').textContent=active?(Date.now()<active.finishesAt?'训练进行中 · 预计结束 '+date(active.finishesAt):'训练已到期，请在训练记录中完成'):state.historyLoaded?'暂无进行中的训练 · '+state.history.length+' 条记录':'正在读取训练状态…';renderTarget();
     if (!state.history.length) { target.textContent = '尚无训练记录。'; return; }
     state.history.forEach(item => {
       const remaining = Math.max(0, item.finishesAt - Date.now());
@@ -74,7 +85,7 @@
   }
   async function refresh() {
     const generation = ++state.generation, playerId = el('player').value;
-    state.preview = null; state.history = []; el('history').textContent = '正在读取训练记录…'; el('start').disabled = true;
+    state.preview = null; state.history = [];state.historyLoaded=false;state.abilityValues={};closeInformation();renderTarget();el('abilities').replaceChildren();el('abilities').textContent='正在读取能力…';el('value-table').replaceChildren();el('baselines').replaceChildren();el('baselines').textContent='正在读取原始基准…';el('progress-summary').textContent='正在读取训练状态…';el('history').textContent = '正在读取训练记录…'; el('start').disabled = true;
     el('preview').textContent = '正在计算预览…'; el('recommendations').textContent = '正在读取近期表现…';
     if (!playerId) { el('preview').textContent = '当前球队没有球员。'; el('recommendations').textContent = ''; el('history').textContent = ''; return; }
     const suffix = `/players/${encodeURIComponent(playerId)}`;
@@ -96,16 +107,27 @@
       else (data.recommendations || []).forEach(item => line(target, labels[item.direction] || item.direction, `${item.knownCount} 场已知记录 · ${reasons[item.reasonCode] || '对应指标合计'} ${item.total ?? '未提供'}`));
       if (data.matches && data.matches.length) line(target, '已确认出场', `${Math.min(5, data.matches.length)} 场`);
     } else el('recommendations').textContent = app.failureMessage(recommendations.reason);
-    if (history.status === 'fulfilled') { state.history = history.value.data || []; renderHistory(); if (state.history.some(item => item.status === 'ACTIVE')) el('start').disabled = true; }
+    if (history.status === 'fulfilled') {state.historyLoaded=true; state.history = history.value.data || []; renderHistory(); if (state.history.some(item => item.status === 'ACTIVE')) el('start').disabled = true; }
     else { state.history = []; el('history').textContent = app.failureMessage(history.reason); el('start').disabled = true; state.preview = null; setStatus('训练记录读取失败，请重新选择球员后重试。', true); }
-    if(abilities?.status==='fulfilled'){state.abilityValues=abilities.value.data?.attributes||{};renderAbilities();}else el('abilities').textContent=abilities?app.failureMessage(abilities.reason):'暂无能力资料';
+    renderValueTable();if(abilities?.status==='fulfilled'){state.abilityValues=abilities.value.data?.attributes||{};renderAbilities();}else el('abilities').textContent=abilities?app.failureMessage(abilities.reason):'暂无能力资料';
     syncCommands();
   }
   function renderAbilities(){
+    renderValueTable();
     const codes=Object.keys(state.preview?.attributes||{}),current={},expected={},base=el('baselines');base.replaceChildren();
     for(const [code,v] of Object.entries(state.abilityValues)){line(base,v.label||attributes[code]||code,`原始 ${v.baselineKnown?v.baselineValue:'未知'} · 累计模拟 +${v.simulationBonus??0} · 当前 ${v.baselineKnown?v.value:'未知'}`);}
     for(const code of codes){const v=state.abilityValues[code],preview=state.preview.attributes[code];current[code]=v?.baselineKnown?v.value:preview.baselineKnown?preview.currentValue:null;expected[code]=preview.baselineKnown?preview.expectedValue:null;}
-    if(window.fcAbilityChart)window.fcAbilityChart.render(el('abilities'),{axes:codes.map(code=>({code,label:attributes[code]||code})),series:[{label:'当前模拟能力',values:current},{label:'本次训练后预计',values:expected}]});
+    if(window.fcAbilityChart)window.fcAbilityChart.render(el('abilities'),{showLegend:false,showTable:false,axes:codes.map(code=>({code,label:attributes[code]||code})),series:[{label:'当前模拟能力',values:current},{label:'本次训练后预计',values:expected}]});
+  }
+  function renderTarget(){
+    const player=state.players.get(el('player').value);el('target-name').textContent=player?.name||'尚未选择';el('target-avatar').replaceChildren();
+    if(player&&window.fcMedia)el('target-avatar').append(window.fcMedia.image('player',player.subjectRef||null,player.name,'training-target-portrait'));
+    el('target-state').textContent=!player?'':!state.historyLoaded?'读取状态中':state.history.some(item=>item.status==='ACTIVE')?'训练中':'待安排';
+  }
+  function renderValueTable(){
+    const host=el('value-table');host.replaceChildren();const table=document.createElement('table');table.className='data-table training-value-table';const head=document.createElement('thead'),heading=document.createElement('tr');
+    ['指标','原始值','当前模拟','训练后预计'].forEach(text=>{const cell=document.createElement('th');cell.textContent=text;heading.append(cell);});head.append(heading);table.append(head);const body=document.createElement('tbody');
+    Object.entries(state.preview?.attributes||{}).forEach(([code,preview])=>{const value=state.abilityValues[code],row=document.createElement('tr');[attributes[code]||code,value?.baselineKnown?value.baselineValue:'未知',preview.baselineKnown?preview.currentValue:'未知',preview.baselineKnown?preview.expectedValue:'未知'].forEach(text=>{const cell=document.createElement('td');cell.textContent=String(text);row.append(cell);});body.append(row);});table.append(body);host.append(table);
   }
   async function sendCommand(envelope,generation,command,commands){
     try{await app.request(envelope.url,{method:'POST',body:envelope.body});commands.resolve();if(current(generation)){setStatus('训练操作已由服务端确认。');await refresh();}}
@@ -132,12 +154,12 @@
     state.userId = user.id; state.saveId = detail.saveId;
     try {let storage;try{storage=window.sessionStorage;}catch(_){}state.commands=window.fcTrainingCommand.create({storage,ownerId:user.id,saveId:detail.saveId});pendingCommand();}catch(e){state.pendingError=e.message;} app.navigate('training', 'training'); panel.hidden = false; const empty = document.querySelector('#training-empty'); if (empty) empty.hidden = true;
     el('title').textContent = `${detail.name || '当前存档'} · 球员训练`; setStatus('正在读取球队球员…');
-    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showTab('setup');
     const generation = state.generation;
     try {
       const response = await request('/players'); if (!current(generation)) return;
       const select = el('player'); select.replaceChildren();
-      (response.data || []).forEach(player => { const option = document.createElement('option'); option.value = player.id; option.textContent = player.name; select.append(option); });
+      state.players=new Map((response.data||[]).map(player=>[player.id,player]));(response.data || []).forEach(player => { const option = document.createElement('option'); option.value = player.id; option.textContent = player.name; select.append(option); });
       const pending=pendingCommand();if(pending?.playerId&&[...select.children].some(o=>o.value===pending.playerId))select.value=pending.playerId;
       setStatus('选择方向和时长，先预览再开始。'); await refresh();
     } catch (error) { if (current(generation)) setStatus(app.failureMessage(error), true); }

@@ -29,6 +29,7 @@ select.disabled=false;select.value='LONG';group.sync();assert.equal(host.childre
 const players=new Element('select'),pickerHost=new Element('div');let selected=0;
 players.children=Array.from({length:15},(_,i)=>({value:'p'+i,textContent:i===14?'长姓名球员 · 门将':'球员 '+i}));players.value='p0';players.addEventListener('change',()=>selected++);
 const picker=window.fcSelectionControls.player({host:pickerHost,select:players,pageSize:12});
+assert.equal(picker.trigger.textContent,'更换球员','the change action is its own button');
 picker.trigger.fire('click');assert.equal(picker.dialog.open,true);assert.equal(picker.list.children.length,12);
 picker.next.fire('click');assert.equal(picker.list.children.length,3);
 picker.search.value='长姓名';picker.search.fire('input');assert.equal(picker.list.children.length,1);

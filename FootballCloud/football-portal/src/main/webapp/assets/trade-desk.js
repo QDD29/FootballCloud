@@ -85,10 +85,15 @@
       const input = form.querySelector(selector), label = input && input.closest('.filter-field');
       if (label) label.hidden = true;
     });
+    let shortlistDialog=null;
     if (shortlistPanel) {
       shortlistPanel.removeAttribute('data-sim-section'); shortlistPanel.hidden = false;
-      const shortlist = node('details', 'trade-desk-shortlist');
-      shortlist.append(node('summary', '', '候选名单'), shortlistPanel); desk.append(shortlist);
+      shortlistDialog=node('dialog','trade-shortlist-dialog');shortlistDialog.setAttribute('aria-label','候选名单');
+      const close=()=>{if(shortlistDialog.open)shortlistDialog.close();};
+      const heading=node('div','training-info-heading');heading.append(node('h2','','候选名单'),button('关闭','quiet-button',close));
+      shortlistDialog.append(heading,node('p','','这是当前存档的关注球员清单，可保存球员和备注，方便之后查找；加入后不会自动报价或成交。'),shortlistPanel);
+      headingActions.append(button('候选名单','quiet-button',()=>shortlistDialog.showModal()));host.append(shortlistDialog);
+      window.addEventListener?.('fc:navigate',event=>{if(event.detail?.view!=='simulation')close();});
     }
     const knownContext = () => adapter.getContext() || {};
     const ready = () => { const c = knownContext(); return Boolean(c.userId && c.scenarioId && c.actingClub); };
@@ -357,7 +362,7 @@
     function update() {
       const next = keyOf(knownContext());
       if (next !== contextKey) {
-        contextKey = next; ++generation; busy = false; formError = false; primary = null; exchange = []; opponent = ''; editing = false; closePicker();
+        if(shortlistDialog?.open)shortlistDialog.close();contextKey = next; ++generation; busy = false; formError = false; primary = null; exchange = []; opponent = ''; editing = false; closePicker();
         const summary = host.querySelector('.trade-desk-offer-summary'); if (summary) summary.remove();
       }
       render();
