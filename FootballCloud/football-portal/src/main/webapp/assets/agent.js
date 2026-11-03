@@ -36,6 +36,7 @@
  controls.append(send, pause, resume, takeover, reconnect); composer.append(input, controls, el('p', '成交前由你确认 · Enter 发送，Shift+Enter 换行', 'agent-hint'));
  const settingsPane = el('form', null, 'agent-settings'); settingsPane.hidden = true;
  chatColumn.append(messages,taskPane,composer); workspace.append(chatColumn,tradePanel); root.append(header, scope, errorBox, workspace, settingsPane); document.body.append(launcher, root);
+ if(window.fcFloatingLauncher)window.fcFloatingLauncher.attach(launcher,window);
  function passwordRequired() { const user=app.getSession().user;return Boolean(user&&user.mustChangePassword); }
  function passwordError() { return Object.assign(new Error('当前账号须先修改初始密码，重新登录后再配置模型和使用交易 Agent。'),{status:403,code:'PASSWORD_CHANGE_REQUIRED'}); }
  function openPasswordChange() { invalidateView();root.hidden=true;launcher.hidden=false;app.navigate('users','users');const form=document.querySelector&&document.querySelector('#password-form');if(form&&form.scrollIntoView)form.scrollIntoView({block:'start'}); }

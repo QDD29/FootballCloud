@@ -7,6 +7,22 @@ from http_client import Client, ROOT
 from verify_training import guard, validate_runtime, rows
 
 
+def profile_pages(read_page):
+    """Read every page of a fixed release; a partial sample is not acceptance."""
+    result, seen = [], set()
+    for page in range(1, 101):
+        response = read_page(page)
+        batch = response['items']
+        assert batch or len(result) == response['total'], 'Profile pagination ended early'
+        for row in batch:
+            assert row['id'] not in seen, 'Profile pagination repeated a player'
+            seen.add(row['id'])
+            result.append(row)
+        if len(result) == response['total']:
+            return result
+    raise AssertionError('Profile pagination exceeded acceptance limit')
+
+
 def main():
     meta, dev = guard()
     report = {'checks': [], 'port': meta['tomcatHttpPort'], 'visualAcceptance': 'NOT_EXECUTED'}
@@ -58,11 +74,13 @@ def main():
 
     linked = directory(source='LINKED', pageSize=100)
     expected_real, expected_game = 'REAL:PL:PLAYER:116216', 'GAME:FC26:PLAYER:207421'
-    pair = next(r for r in linked['items'] if r.get('gamePlayerId') == expected_game)
+    linked_rows = profile_pages(lambda page: directory(source='LINKED', pageSize=100, page=page))
+    pair = next(r for r in linked_rows if r.get('gamePlayerId') == expected_game)
     assert pair['id'] == pair['realPlayerId'] == expected_real
     detail = data(public, '/player-profiles/' + expected_game + '?' + urlencode(fixed))
     assert detail['real']['id'] == expected_real and detail['game']['id'] == expected_game
-    standalone = next(r for r in first['items'] if r['source'] == 'GAME')
+    game_rows = profile_pages(lambda page: directory(source='GAME', pageSize=100, page=page))
+    standalone = next(r for r in game_rows if r['source'] == 'GAME')
     single_detail = data(public, '/player-profiles/' + standalone['id'] + '?' + urlencode(fixed))
     assert single_detail['real'] is None and single_detail['game'] is not None
     check('confirmed identity merges once and unmatched FC remains independent', {'linked': linked['total']})

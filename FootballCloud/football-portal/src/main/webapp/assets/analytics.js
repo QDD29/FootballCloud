@@ -9,7 +9,7 @@
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (_) { /* Local preference storage is optional. */ }
   const safeConfig = domain => { const config={...defaults(domain)}; const old=saved[domain]; if(old&&typeof old==='object')Object.keys(config).forEach(name=>{if(typeof old[name]==='string'&&old[name].length<=180)config[name]=old[name];});config.domain=domain;if(!['total','per90'].includes(config.valueMode))config.valueMode='total';if(!['2d','3d'].includes(config.dimension))config.dimension='2d';if(!['xy','xz','yz'].includes(config.projection))config.projection='xy';if(domain==='GAME')config.valueMode='total';return config; };
-  const state = { domain:'REAL', configs:{REAL:safeConfig('REAL'),GAME:safeConfig('GAME')}, active:false, ready:false, releaseId:app.getRelease()&&app.getRelease().releaseId||null, metrics:[], points:[], excluded:[], data:null, selected:new Set(), focusedId:null, search:'', page:1, size:20, sort:'y', order:'desc', locks:Array.isArray(saved.locks)?saved.locks.filter(item=>item&&typeof item.id==='string'&&['REAL','GAME'].includes(item.domain)&&typeof item.name==='string').slice(0,3):[], camera:null, plotRevision:0 };
+  const state = { domain:'REAL', configs:{REAL:safeConfig('REAL'),GAME:safeConfig('GAME')}, active:false, ready:false, releaseId:app.getRelease()&&app.getRelease().releaseId||null, metrics:[], points:[], excluded:[], data:null, focusedId:null, search:'', page:1, size:20, sort:'y', order:'desc', locks:Array.isArray(saved.locks)?saved.locks.filter(item=>item&&typeof item.id==='string'&&['REAL','GAME'].includes(item.domain)&&typeof item.name==='string').slice(0,3):[], camera:null, plotRevision:0 };
   const structureGate=model.createGate(), dataGate=model.createGate();
   let plotQueue=Promise.resolve(), resizeFrame=0, searchTimer, pendingFocus=null, webglSupport=null;
   const el={};
@@ -54,10 +54,13 @@
     const main=node('div','analysis-main'), chartPanel=node('section','analysis-chart-panel'), chartHead=node('div','analysis-chart-head');
     el.summary=node('span','analysis-summary');chartHead.append(el.summary);
     chartHead.append(button('放大',()=>zoomView(0.8)),button('缩小',()=>zoomView(1.25)),el.reset);el.rotate=button('旋转',()=>setDragMode('orbit'));chartHead.append(el.rotate);
-    el.pan=button('平移',()=>setDragMode('pan'));el.box=button('框选',()=>setDragMode('select'));el.lasso=button('套索',()=>setDragMode('lasso'));el.clear=button('清除选择',()=>{state.selected.clear();state.page=1;renderList();queuePlot();});chartHead.append(el.pan,el.box,el.lasso,el.clear);chartPanel.append(chartHead);
+    el.pan=button('平移',()=>setDragMode('pan'));chartHead.append(el.pan);chartPanel.append(chartHead);
     el.chart=node('div','analysis-chart');el.chart.id='analysis-plot';el.chart.setAttribute('role','img');el.chart.setAttribute('aria-label','球员指标散点图');chartPanel.append(el.chart);
     el.chart.addEventListener('webglcontextlost',event=>{event.preventDefault();if(config().dimension==='3d')fallback2D('三维图形上下文已丢失，已切换二维。');},true);
-    main.append(chartPanel);el.detail=node('aside','analysis-detail');el.detail.setAttribute('aria-label','球员分析详情');main.append(el.detail);shell.append(main);
+    main.append(chartPanel);el.detail=node('dialog','analysis-detail');el.detail.setAttribute('aria-label','球员分析详情');
+    el.detail.addEventListener('cancel',event=>{event.preventDefault();closeDetail();});
+    el.detail.addEventListener('click',event=>{if(event.target===el.detail&&event.clientX!==undefined){const r=el.detail.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDetail();}});
+    main.append(el.detail);shell.append(main);
     const listPanel=node('section','analysis-table-panel'), listTools=node('div','analysis-list-tools');el.listTitle=node('h2','','球员列表');listTools.append(el.listTitle);
     el.sort=select('analysis-sort');[['y','Y 轴'],['x','X 轴'],['z','Z 轴'],['name','姓名'],['team','球队'],['minutes','出场分钟']].forEach(([value,label])=>el.sort.append(new Option(label,value)));el.sort.value=state.sort;listTools.append(field('排序',el.sort));
     el.order=select('analysis-order');el.order.append(new Option('从高到低','desc'),new Option('从低到高','asc'));listTools.append(field('顺序',el.order));listPanel.append(listTools);
@@ -68,7 +71,7 @@
     el.sources=node('details','analysis-source');el.sources.append(node('summary','','指标来源与口径'));el.sourceContent=node('div');el.sources.append(el.sourceContent);toolbar.append(el.sources);
     root.replaceChildren(shell);
     if(window.fcWorkspaceControls){
-      const setting=button('指标设置',()=>analysisDrawer.open(),'workspace-tool-button');setting.setAttribute('aria-label','设置分析指标组合');chartHead.append(setting);top.append(el.contextField);el.search.closest('label').remove();top.append(field('高亮球员',el.search));
+      const setting=button('⚙ 指标设置',()=>analysisDrawer.open(),'primary-button analysis-settings-button');setting.setAttribute('aria-label','设置分析指标组合');chartHead.prepend(setting);top.append(el.contextField);el.search.closest('label').remove();top.append(field('高亮球员',el.search));
       const keys=['x','y','z','mode','minutes','position','team','preset'];
       const read=()=>Object.fromEntries(keys.map(k=>[k,el[k].value]));
       analysisDrawer=window.fcWorkspaceControls.createDrawer({trigger:setting,title:'分析指标设置',readApplied:()=>({...config(),mode:config().valueMode,minutes:config().minMinutes,team:config().teamId,preset:config().x+'|'+config().y}),readDraft:read,writeDraft:value=>keys.forEach(k=>{el[k].value=value[k]||'';}),applyDraft:async value=>{const old={...config()},next={...old,x:value.x,y:value.y,z:value.z,valueMode:value.mode,minMinutes:state.domain==='GAME'?'0':value.minutes,position:value.position,teamId:value.team};model.validate(next,state.metrics);Object.assign(config(),next);await loadPoints();if(!state.data){Object.assign(config(),old);throw Error('分析数据读取失败，请重试。');}persist();}});
@@ -91,9 +94,9 @@
     el.contextField.firstChild.textContent=state.domain==='REAL'?'赛季':'FC 快照';el.mode.value=cfg.valueMode;el.mode.options[1].disabled=state.domain==='GAME';el.minutes.value=cfg.minMinutes;el.minutesField.hidden=state.domain==='GAME';el.minutes.disabled=state.domain==='GAME';
     el.zField.hidden=cfg.dimension!=='3d'&&cfg.projection==='xy';Object.entries(el.modes).forEach(([mode,control])=>control.setAttribute('aria-pressed',String(mode===cfg.dimension)));
     [...el.projections.children].forEach(control=>{control.setAttribute('aria-pressed',String(cfg.dimension==='2d'&&control.dataset.projection===cfg.projection));control.disabled=!cfg.z&&control.dataset.projection!=='xy';});
-    el.pan.disabled=false;el.box.disabled=el.lasso.disabled=cfg.dimension==='3d';if(el.rotate)el.rotate.disabled=cfg.dimension!=='3d';el.box.title=el.lasso.title=cfg.dimension==='3d'?'切换 XY / XZ / YZ 投影后框选':'拖动选择球员';
+    el.pan.disabled=false;if(el.rotate)el.rotate.disabled=cfg.dimension!=='3d';
   }
-  function invalidate() { structureGate.invalidate();dataGate.invalidate();state.plotRevision++;state.ready=false;state.data=null;state.points=[];state.excluded=[];state.selected.clear();state.focusedId=null;state.camera=null;purge();renderDetail();renderList();renderExcluded();el.summary.textContent=''; }
+  function invalidate() { structureGate.invalidate();dataGate.invalidate();state.plotRevision++;state.ready=false;state.data=null;state.points=[];state.excluded=[];state.focusedId=null;state.camera=null;purge();renderDetail();renderList();renderExcluded();el.summary.textContent=''; }
   function purge() { if(window.Plotly&&typeof window.Plotly.purge==='function')window.Plotly.purge(el.chart); }
   async function switchDomain(domain) { if(domain===state.domain)return;invalidate();state.domain=domain;state.search='';el.search.value='';syncControls();renderLocks();await initialize(); }
   async function directory(path,params,ticket) { const out=[];for(let page=1;page<=100;page++){const response=await request(path,{...params,page,pageSize:100});if(!structureGate.accepts(ticket))return null;const values=items(response.data);out.push(...values);const total=Number((response.data&&response.data.total)??(response.meta&&response.meta.total)??values.length);if(values.length<100||out.length>=total)return out;}throw new Error('目录超过读取范围，请缩小联赛范围。'); }
@@ -111,7 +114,7 @@
     } catch(error) { if(structureGate.accepts(ticket)&&state.active){status(failure(error),true);el.chart.textContent='分析目录未能加载。';} }
   }
   async function initializeContext() {
-    const cfg=config();dataGate.invalidate();state.plotRevision++;state.data=null;state.points=[];state.excluded=[];state.selected.clear();state.focusedId=null;purge();renderList();renderDetail();renderLocks();
+    const cfg=config();dataGate.invalidate();state.plotRevision++;state.data=null;state.points=[];state.excluded=[];state.focusedId=null;purge();renderList();renderDetail();renderLocks();
     const key=`${state.domain}|${state.releaseId}|${cfg.seasonId}|${cfg.snapshotId}`,ticket=structureGate.begin(key),domain=state.domain;status('正在读取指标与球队…');el.apply.disabled=true;
     const params={domain,seasonId:domain==='REAL'?cfg.seasonId:undefined,snapshotId:domain==='GAME'?cfg.snapshotId:undefined};
     try {
@@ -136,7 +139,7 @@
   function setDimension(dimension) { const cfg=config();if(cfg.dimension===dimension)return;cfg.dimension=dimension;cfg.projection='xy';state.camera=null;state.dragMode=null;syncControls();persist();loadPoints(); }
   function setProjection(projection) { const cfg=config();cfg.dimension='2d';cfg.projection=projection;state.camera=null;state.dragMode=null;syncControls();persist();loadPoints(); }
   async function loadPoints() {
-    if(!state.active||!state.ready)return;const cfg={...config()},key=model.fingerprint(cfg,state.releaseId),ticket=dataGate.begin(key);state.plotRevision++;state.data=null;state.points=[];state.excluded=[];state.selected.clear();state.focusedId=null;purge();renderList();renderDetail();renderExcluded();renderLocks();status('正在计算分析样本…');el.apply.disabled=true;
+    if(!state.active||!state.ready)return;const cfg={...config()},key=model.fingerprint(cfg,state.releaseId),ticket=dataGate.begin(key);state.plotRevision++;state.data=null;state.points=[];state.excluded=[];state.focusedId=null;purge();renderList();renderDetail();renderExcluded();renderLocks();status('正在计算分析样本…');el.apply.disabled=true;
     try {
       model.validate(cfg,state.metrics);
       const z=cfg.dimension==='3d'||cfg.projection!=='xy'?cfg.z:undefined;
@@ -144,10 +147,10 @@
       if(!dataGate.accepts(ticket,model.fingerprint(config(),state.releaseId))||!state.active)return;
       const data=response.data||{};if(data.domain&&data.domain!==cfg.domain)throw new Error('分析数据分区不匹配，请重新读取。');
       const expected=cfg.domain==='GAME'?cfg.snapshotId:currentRelease().realPublicationId;if(data.version&&expected&&data.version!==expected)throw new Error('分析数据版本已变化，请重新读取。');
-      const normalized=model.points(data,z?'3d':'2d');state.data=data;state.points=normalized.valid;state.excluded=[...(Array.isArray(data.excluded)?data.excluded:[]),...normalized.invalid];state.selected.clear();state.focusedId=null;state.page=1;
+      const normalized=model.points(data,z?'3d':'2d');state.data=data;state.points=normalized.valid;state.excluded=[...(Array.isArray(data.excluded)?data.excluded:[]),...normalized.invalid];state.focusedId=null;state.page=1;
       const summary=data.summary||{};const eligible=summary.eligible??summary.total??state.points.length;el.summary.textContent=eligible===state.points.length?`${state.points.length} 名球员`:`${state.points.length} 名有效球员 / ${eligible} 名筛选样本`;
       status(state.points.length?'':'当前筛选没有有效坐标，请调整条件。');renderExcluded();renderSources();renderLocks();renderDetail();renderList();applyPendingFocus();queuePlot();
-    } catch(error) { if(!dataGate.accepts(ticket,model.fingerprint(config(),state.releaseId))||!state.active)return;state.data=null;state.points=[];state.excluded=[];state.selected.clear();state.focusedId=null;purge();el.chart.textContent='分析未能完成，请检查筛选条件后重试。';el.summary.textContent='';status(failure(error),true);renderList();renderDetail();renderExcluded(); }
+    } catch(error) { if(!dataGate.accepts(ticket,model.fingerprint(config(),state.releaseId))||!state.active)return;state.data=null;state.points=[];state.excluded=[];state.focusedId=null;purge();el.chart.textContent='分析未能完成，请检查筛选条件后重试。';el.summary.textContent='';status(failure(error),true);renderList();renderDetail();renderExcluded(); }
     finally { if(dataGate.accepts(ticket))el.apply.disabled=false; }
   }
   function renderSources() { el.sourceContent.replaceChildren();el.sourceContent.append(node('p','',model.formulaText({...state.data,domain:state.domain},model.axes(config().dimension,config().projection).map(a=>metric(a)).filter(Boolean),config().valueMode)));const axes=model.axes(config().dimension,config().projection);axes.forEach(axis=>{const definition=metric(axis);if(!definition)return;el.sourceContent.append(node('p','',`${axis.toUpperCase()} · ${definition.label} · ${definition.source||'来源未提供'} · ${definition.unit||'数值'}${config().valueMode==='per90'?' · 每90分钟':''}`));});el.sourceContent.append(node('p','','分位数基于当前筛选样本；搜索与手动锁定不改变样本。缺失值保留缺失，重叠球员不移动坐标。')); }
@@ -164,7 +167,7 @@
     const cfg=config();if(detail.domain==='REAL'&&detail.seasonId&&detail.seasonId!==cfg.seasonId||detail.domain==='GAME'&&detail.snapshotId&&detail.snapshotId!==cfg.snapshotId){status('该球员所属版本当前不可用，请选择已发布的赛季或快照。',true);return;}
     const point=state.points.find(item=>item.id===detail.id);if(point){state.focusedId=point.id;state.search=point.name;el.search.value=point.name;renderDetail();return;}
     const excluded=state.excluded.find(item=>item.id===detail.id);const reason=excluded?exclusionReason(excluded.reason):'当前样本未包含该球员';status(`${detail.name||detail.id}：${reason}`,true);
-    el.detail.hidden=false;el.detail.replaceChildren(node('h2','',detail.name||'球员详情'),node('p','analysis-empty',reason));
+    el.detail.replaceChildren(button('关闭详情',closeDetail),node('h2','',detail.name||'球员详情'),node('p','analysis-empty',reason));showDetail();
   }
   function lockPoint(point) { try { state.locks=model.toggleLock(state.locks,point,config());persist();renderLocks();renderDetail();renderList();queuePlot(); } catch(error) { status(error.message,true); } }
   function renderLocks() {
@@ -172,19 +175,21 @@
     const gameLocks=state.locks.filter(lock=>lock.domain==='GAME'&&lock.snapshotId===config().snapshotId);if(state.domain==='GAME'&&gameLocks.length>=2)el.locks.append(button('加入能力比较',()=>window.dispatchEvent(new CustomEvent('fc:analysis-compare-game',{detail:{ids:gameLocks.map(lock=>lock.id),snapshotId:config().snapshotId}}))));
   }
   function focus(id) { state.focusedId=id;renderDetail();queuePlot(); }
+  function showDetail(){el.detail.hidden=false;if(!el.detail.open)el.detail.showModal();}
+  function closeDetail(){state.focusedId=null;if(el.detail.open)el.detail.close();el.detail.hidden=true;queuePlot();}
   function renderDetail() {
-    const point=state.points.find(item=>item.id===state.focusedId);el.detail.hidden=!point;el.detail.replaceChildren();if(!point)return;el.detail.append(button('关闭详情',()=>{state.focusedId=null;renderDetail();}),node('h2','','球员详情'));
+    const point=state.points.find(item=>item.id===state.focusedId);el.detail.replaceChildren();if(!point){closeDetail();return;}el.detail.append(button('关闭详情',closeDetail),node('h2','','球员详情'));
     const person=node('div','analysis-person'), copy=node('div');copy.append(node('h3','',point.name),node('p','',`${app.positionLabel(point.position||'UNKNOWN')} · ${point.teamNames.join(' / ')||'球队未提供'}`));person.append(media(point,'analysis-portrait'),copy);el.detail.append(person);
     const values=node('div','analysis-detail-values');model.axes(config().dimension,config().projection).forEach(axis=>{const row=node('div','analysis-detail-value');row.append(node('span','',metricName(axis)),node('strong','',number(point[axis])));values.append(row);const percentile=point[`percentile${axis.toUpperCase()}`];if(percentile!==null&&percentile!==undefined){const line=node('div','analysis-detail-value');line.append(node('span','',`${axis.toUpperCase()} 轴分位数`),node('strong','',`${number(percentile)}%`));values.append(line);}});el.detail.append(values);
-    const actions=node('div','analysis-detail-actions'), locked=state.locks.some(lock=>lock.domain===state.domain&&lock.id===point.id);actions.append(button(locked?'取消锁定':'锁定球员',()=>lockPoint(point)),button('完整资料',()=>{if(state.domain==='REAL')window.dispatchEvent(new CustomEvent('fc:analysis-open-real',{detail:{id:point.id,seasonId:config().seasonId}}));else{app.navigate('game','game');window.dispatchEvent(new CustomEvent('fc:open-game-player',{detail:{subjectId:point.id,version:config().snapshotId}}));}}));el.detail.append(actions);
+    const actions=node('div','analysis-detail-actions'), locked=state.locks.some(lock=>lock.domain===state.domain&&lock.id===point.id);actions.append(button(locked?'取消锁定':'锁定球员',()=>lockPoint(point)),button('完整资料',()=>{closeDetail();if(state.domain==='REAL')window.dispatchEvent(new CustomEvent('fc:analysis-open-real',{detail:{id:point.id,seasonId:config().seasonId}}));else{app.navigate('game','game');window.dispatchEvent(new CustomEvent('fc:open-game-player',{detail:{subjectId:point.id,version:config().snapshotId}}));}}));el.detail.append(actions);
     const overlap=model.overlapping(state.points,point,config().dimension,config().projection);if(overlap.length>1){const disclosure=node('details','analysis-overlaps');disclosure.open=true;disclosure.append(node('summary','',`相同坐标 ${overlap.length} 人`));const choices=node('div');overlap.forEach(item=>choices.append(button(item.name,()=>focus(item.id))));disclosure.append(choices);el.detail.append(disclosure);}
-    const source=node('details','analysis-source');source.append(node('summary','','样本与口径'));if(point.minutes!==null&&point.minutes!==undefined)source.append(node('p','',`${number(point.minutes)} 分钟 · ${point.minutesSource||'出场分钟'}`));point.reasons.forEach(reason=>source.append(node('p','',reason)));['x','y','z'].forEach(axis=>{const coverage=point[`coverage${axis.toUpperCase()}`];if(coverage)source.append(node('p','',`${axis.toUpperCase()} 覆盖 ${coverage.knownRows??'—'} / ${coverage.totalRows??'—'} 行 · ${coverage.quality||'未提供'}${coverage.minutes!==null&&coverage.minutes!==undefined?' · '+number(coverage.minutes)+' 分钟':''}`));});el.detail.append(source);
+    const source=node('details','analysis-source');source.append(node('summary','','样本与口径'));if(point.minutes!==null&&point.minutes!==undefined)source.append(node('p','',`${number(point.minutes)} 分钟 · ${point.minutesSource||'出场分钟'}`));point.reasons.forEach(reason=>source.append(node('p','',reason)));['x','y','z'].forEach(axis=>{const coverage=point[`coverage${axis.toUpperCase()}`];if(coverage)source.append(node('p','',`${axis.toUpperCase()} 覆盖 ${coverage.knownRows??'—'} / ${coverage.totalRows??'—'} 行 · ${coverage.quality||'未提供'}${coverage.minutes!==null&&coverage.minutes!==undefined?' · '+number(coverage.minutes)+' 分钟':''}`));});el.detail.append(source);showDetail();
   }
-  function listedPoints() { return model.sorted(state.selected.size?state.points.filter(point=>state.selected.has(point.id)):state.points,state.sort,state.order); }
+  function listedPoints() { return model.sorted(state.points,state.sort,state.order); }
   function goPage(value) { const target=model.page(value,listedPoints().length,state.size);if(target===null){status(`请输入 1 到 ${model.pages(listedPoints().length,state.size)} 之间的整数页码。`,true);return;}state.page=target;renderList(); }
   function renderList() {
     if(!el.tbody)return;const rows=listedPoints();state.page=Math.min(state.page,model.pages(rows.length,state.size));const axes=model.axes(config().dimension,config().projection);
-    el.listTitle.textContent=state.selected.size?`已选球员 · ${rows.length}`:`球员列表 · ${rows.length}`;el.thead.replaceChildren();const heading=node('tr');['球员','球队',...axes.map(metricName),'操作'].forEach(label=>heading.append(node('th','',label)));el.thead.append(heading);el.tbody.replaceChildren();
+    el.listTitle.textContent=`球员列表 · ${rows.length}`;el.thead.replaceChildren();const heading=node('tr');['球员','球队',...axes.map(metricName),'操作'].forEach(label=>heading.append(node('th','',label)));el.thead.append(heading);el.tbody.replaceChildren();
     rows.slice((state.page-1)*state.size,state.page*state.size).forEach(point=>{const row=node('tr'),name=node('td'),open=button('',()=>focus(point.id),'analysis-name');open.title=point.name;open.append(media(point,'analysis-table-portrait'),node('span','',point.name));name.append(open);row.append(name,node('td','',point.teamNames.join(' / ')||'—'));axes.forEach(axis=>row.append(node('td','analysis-number',number(point[axis]))));const action=node('td');const locked=state.locks.some(lock=>lock.domain===state.domain&&lock.id===point.id);action.append(button(locked?'已锁定':'锁定',()=>lockPoint(point)));row.append(action);el.tbody.append(row);});
     if(!rows.length){const row=node('tr'),cell=node('td','analysis-empty','没有符合条件的有效球员');cell.colSpan=axes.length+3;row.append(cell);el.tbody.append(row);}
     const totalPages=model.pages(rows.length,state.size);el.pageText.textContent=`第 ${state.page} / ${totalPages} 页 · ${rows.length} 人`;el.prev.disabled=state.page<=1;el.next.disabled=state.page>=totalPages;el.jump.max=String(totalPages);el.jump.value=String(state.page);el.jump.disabled=!rows.length;
@@ -195,7 +200,6 @@
     const trace=(rows,color,size,labels=false)=>({...model.coordinates(rows,cfg.dimension,cfg.projection),type:three?'scatter3d':'scatter',mode:labels?'markers+text':'markers',customdata:rows.map(point=>point.id),text:rows.map((point,index)=>labels&&index<20?escape(point.name):''),textposition:rows.map((_,index)=>['top center','bottom center','middle right','middle left'][index%4]),textfont:{color:colors.text,size:11},marker:{color,size,opacity:labels?.95:.42,line:{color:colors.surface,width:labels?1:0}},hovertext:rows.map(point=>`${escape(point.name)}<br>${escape(point.teamNames.join(' / '))}<br>${fields.map(axis=>`${escape(metricName(axis))}: ${number(point[axis])}`).join('<br>')}`),hovertemplate:'%{hovertext}<extra></extra>',showlegend:false});
     const highlighted=state.points.filter(point=>state.search&&model.matches(point,state.search)||point.id===state.focusedId||state.locks.some(lock=>lock.domain===state.domain&&lock.id===point.id));const highlightedIds=new Set(highlighted.map(point=>point.id));
     const out=[trace(state.points,colors.muted,three?3:6)];const reps=state.points.filter(point=>representatives.has(point.id)&&!highlightedIds.has(point.id));if(reps.length)out.push(trace(reps,colors.accent,three?4:8,true));
-    const selected=state.points.filter(point=>state.selected.has(point.id));if(selected.length)out.push(trace(selected,colors.success,three?5:10));
     if(highlighted.length)out.push(trace(highlighted,colors.warning,three?6:12,true));return out;
   }
   function layout(reset) {
@@ -209,7 +213,7 @@
     if(cfg.domain==='REAL'&&(pair.has('goals')&&pair.has('expectedGoals')||pair.has('fplAssists')&&pair.has('expectedAssists'))){const values=state.points.flatMap(point=>fields.map(field=>point[field])).filter(value=>model.finite(value)!==null);const high=Math.max(0,...values);if(high>0)options.shapes.push({type:'line',x0:0,y0:0,x1:high,y1:high,line:{color:colors.accent,width:1,dash:'dash'}});}
     return options;
   }
-  function setDragMode(mode) { if(!window.Plotly)return;if(config().dimension==='3d'&&!['orbit','pan'].includes(mode))return;state.dragMode=mode;[el.pan,el.box,el.lasso,el.rotate].forEach((control,i)=>control?.setAttribute('aria-pressed',String(state.dragMode===['pan','select','lasso','orbit'][i])));window.Plotly.relayout(el.chart,config().dimension==='3d'?{'scene.dragmode':state.dragMode}:{dragmode:state.dragMode}); }
+  function setDragMode(mode) { if(!window.Plotly)return;if(config().dimension==='3d'&&!['orbit','pan'].includes(mode))return;state.dragMode=mode;[el.pan,el.rotate].forEach((control,i)=>control?.setAttribute('aria-pressed',String(state.dragMode===['pan','orbit'][i])));window.Plotly.relayout(el.chart,config().dimension==='3d'?{'scene.dragmode':state.dragMode}:{dragmode:state.dragMode}); }
   function zoomView(factor) { if(!window.Plotly||!state.data)return;const full=el.chart._fullLayout||el.chart.layout||{};if(config().dimension==='3d'){const camera=state.camera||full.scene?.camera||{eye:{x:1.5,y:1.5,z:1.2}};state.camera={...camera,eye:model.zoom3D(camera.eye,factor)};window.Plotly.relayout(el.chart,{'scene.camera':state.camera});}else{const ranges=model.zoom2D({xRange:full.xaxis?.range,yRange:full.yaxis?.range},factor);window.Plotly.relayout(el.chart,{'xaxis.range':ranges.xRange,'yaxis.range':ranges.yRange,'xaxis.autorange':false,'yaxis.autorange':false});} }
 
   function fallback2D(message) { config().dimension='2d';config().projection='xy';state.camera=null;syncControls();persist();status(message,true);queuePlot(true); }
@@ -225,15 +229,13 @@
         if(revision!==state.plotRevision||!state.active){purge();return;}
         ['plotly_click','plotly_selected','plotly_deselect','plotly_relayout','plotly_webglcontextlost'].forEach(name=>{if(el.chart.removeAllListeners)el.chart.removeAllListeners(name);});
         el.chart.on('plotly_click',event=>{const item=event.points&&event.points[0];if(item&&typeof item.customdata==='string')focus(item.customdata);});
-        el.chart.on('plotly_selected',event=>{state.selected=new Set((event&&event.points||[]).map(point=>point.customdata).filter(id=>typeof id==='string'&&state.points.some(point=>point.id===id)));state.page=1;renderList();queuePlot();});
-        el.chart.on('plotly_deselect',()=>{state.selected.clear();state.page=1;renderList();queuePlot();});
         el.chart.on('plotly_relayout',event=>{if(event['scene.camera'])state.camera=event['scene.camera'];});
         el.chart.on('plotly_webglcontextlost',()=>{if(config().dimension==='3d')fallback2D('三维图形不可用，已切换二维。');});
       } catch(error) { if(revision!==state.plotRevision||!state.active)return;if(config().dimension==='3d')fallback2D('三维图形不可用，已切换二维。');else{purge();el.chart.textContent='散点图渲染失败，仍可使用下方列表。';status(failure(error),true);} }
     });
   }
   mount();
-  window.addEventListener('fc:navigate',event=>{const active=event.detail&&event.detail.view==='analytics';if(active){state.active=true;if(state.ready&&state.data)queuePlot(true);else initialize();}else if(state.active){state.active=false;structureGate.invalidate();dataGate.invalidate();state.plotRevision++;purge();}});
+  window.addEventListener('fc:navigate',event=>{const active=event.detail&&event.detail.view==='analytics';if(active){state.active=true;if(state.ready&&state.data)queuePlot(true);else initialize();}else if(state.active){state.active=false;closeDetail();structureGate.invalidate();dataGate.invalidate();state.plotRevision++;purge();}});
   window.addEventListener('fc:release',event=>{const id=event.detail&&event.detail.releaseId||null;if(id===state.releaseId)return;state.releaseId=id;invalidate();if(state.active)initialize();});
   window.addEventListener('fc:analysis-focus',event=>openAnalysisFocus(event.detail));
   window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{if(state.active&&window.Plotly&&el.chart.data)window.Plotly.Plots.resize(el.chart);});});

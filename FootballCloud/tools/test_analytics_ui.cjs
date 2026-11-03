@@ -38,6 +38,7 @@ class Element {
  setAttribute(name,value){this.attributes[name]=String(value);}addEventListener(name,listener){(this.listeners[name]||=[]).push(listener);}
  dispatch(name,event={}){for(const listener of this.listeners[name]||[])listener(event);}
  on(name,handler){this.handlers[name]=handler;}removeAllListeners(name){delete this.handlers[name];}
+ showModal(){this.open=true;}close(){this.open=false;this.dispatch('close');}
 }
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 async function until(predicate,label){for(let i=0;i<60;i++){if(predicate())return;await tick();}throw new Error('Timed out: '+label);}
@@ -77,7 +78,14 @@ const response=(name='Álvaro Alpha')=>({data:{domain:'REAL',version:'real-v1',m
  const visibleLabels=chart.data.flatMap(trace=>Array.from(trace.text).filter(Boolean));assert.equal(visibleLabels.filter(name=>name==='Álvaro Alpha').length,1,'highlighting a representative must not duplicate its label');
  // Exact overlaps can be inspected individually; percentile zero remains visible.
  chart.handlers.plotly_click({points:[{customdata:points[0].id}]});await tick();assert.ok(t.root.textContent.includes('相同坐标 2 人'));assert.ok(t.root.textContent.includes('0%'));
- chart.handlers.plotly_selected({points:[{customdata:points[0].id},{customdata:points[0].id}]});await tick();assert.ok(t.root.textContent.includes('已选球员 · 1'));
+ assert.equal(t.all().some(n=>n.tagName==='button'&&['框选','套索','清除选择'].includes(n.textContent)),false,'obsolete selection controls are removed');
+ assert.equal(chart.handlers.plotly_selected,undefined,'dragging no longer selects or filters the player list');
+ assert.ok(t.root.textContent.includes('球员列表 · 3'));
+ const detail=t.all().find(n=>n.tagName==='dialog'&&n.attributes['aria-label']==='球员分析详情');
+ assert.ok(detail?.open,'point details open as a modal isolated from the table');
+ t.all().find(n=>n.tagName==='button'&&n.textContent==='关闭详情').dispatch('click');assert.equal(detail.open,false);
+ chart.handlers.plotly_click({points:[{customdata:points[0].id}]});assert.equal(detail.open,true);
+ detail.dispatch('cancel',{preventDefault(){}});assert.equal(detail.open,false,'Escape dismisses details');
  // The 3D view and projection use original z values, never jitter.
  t.all().find(node=>node.tagName==='button'&&node.textContent==='三维').dispatch('click');await until(()=>t.pending.length===2,'3d request');assert.equal(new URL(t.pending[1].url,'http://local').searchParams.get('z'),'goals');t.pending[1].resolve(response());await until(()=>chart.data&&chart.data[0].type==='scatter3d','3d plot');assert.deepEqual(Array.from(chart.data[0].z),[10,20,30]);const pan=t.all().find(n=>n.tagName==='button'&&n.textContent==='平移');assert.equal(pan.disabled,false);pan.dispatch('click');assert.equal(chart.relayoutPatch['scene.dragmode'],'pan');t.all().find(n=>n.tagName==='button'&&n.textContent==='旋转').dispatch('click');assert.equal(chart.relayoutPatch['scene.dragmode'],'orbit');
  t.all().find(node=>node.tagName==='button'&&node.textContent==='XZ').dispatch('click');await until(()=>t.pending.length===3,'xz request');t.pending[2].resolve(response());await until(()=>chart.data&&chart.data[0].type==='scatter','xz plot');assert.deepEqual(Array.from(chart.data[0].y),[10,20,30]);
@@ -88,7 +96,8 @@ const response=(name='Álvaro Alpha')=>({data:{domain:'REAL',version:'real-v1',m
  // Failed WebGL must show an explicit fallback and preserve the 2D data.
  const originalReact=t.Plotly.react;t.Plotly.react=async(chart,data,layout,config)=>{if(data[0].type==='scatter3d')throw new Error('WebGL unavailable');return originalReact(chart,data,layout,config);};
  t.all().find(node=>node.tagName==='button'&&node.textContent==='三维').dispatch('click');await until(()=>t.pending.length===7,'webgl request');t.pending[6].resolve(response());await until(()=>t.root.textContent.includes('已切换二维')&&chart.data&&chart.data[0].type==='scatter','webgl fallback');
- t.emit('fc:navigate',{view:'real'});assert.equal(chart.data,null,'navigation purges plot resources');
+ chart.handlers.plotly_click({points:[{customdata:points[0].id}]});assert.equal(detail.open,true);
+ t.emit('fc:navigate',{view:'real'});assert.equal(chart.data,null,'navigation purges plot resources');assert.equal(detail.open,false,'navigation closes the modal so the next page stays usable');
  // FC switches retain independent filters and every 2D/3D ability axis spans 0..100.
  {
    const game=setup();game.emit('fc:navigate',{view:'analytics'});await until(()=>game.pending.length===1,'real before game');
@@ -105,5 +114,5 @@ const response=(name='Álvaro Alpha')=>({data:{domain:'REAL',version:'real-v1',m
  {
    const release=setup();release.emit('fc:navigate',{view:'analytics'});await until(()=>release.pending.length===1,'old release');release.release({releaseId:'release-2',realPublicationId:'real-v2',gameSnapshotId:'game-v1'});release.emit('fc:release',{releaseId:'release-2'});await until(()=>release.pending.length===2,'new release');assert.equal(new URL(release.pending[1].url,'http://local').searchParams.get('releaseId'),'release-2');const current=response('New release');current.data.version='real-v2';release.pending[1].resolve(current);await until(()=>release.plots.length===1,'release render');release.pending[0].resolve(response('Old release'));await tick();assert.ok(release.registry.get('analysis-plot').data[0].hovertext[0].includes('New release'));
  }
- console.log('PASS: analytics zero/null, exact 2D/3D projections, overlaps, locks, filters, per90 validation, release/season gates, local search/selection, excluded focus and explicit WebGL fallback');
+ console.log('PASS: analytics projections, modal details and dismissal/navigation, removed selection, locks, filters, release/season gates and WebGL fallback');
 })().catch(error=>{console.error(error);process.exitCode=1;});
