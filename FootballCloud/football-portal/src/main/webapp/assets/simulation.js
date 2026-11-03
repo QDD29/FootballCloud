@@ -472,8 +472,7 @@
     if (!state.roster) { root.textContent = '阵容名单尚未读取。'; return; }
     const data = state.roster, players = array(data);
     const title = document.createElement('strong'); title.textContent = `可用球员 ${state.rosterTotal !== undefined ? state.rosterTotal : players.length} 名`;
-    const names = document.createElement('span'); names.textContent = players.slice(0, 5).map(player => player.name || playerName(player.playerId || player.id)).join('、');
-    root.append(title, names);
+    root.append(title);
   }
   async function loadTradeContext() {
     const serial = ++state.tradeSerial, save = state.selectedSave;
@@ -1398,7 +1397,7 @@
         const row = document.createElement('tr'); row.append(cell(timestamp(item.completedAt))); const playerCell = document.createElement('td'); const playerButton = document.createElement('button'); playerButton.type = 'button'; playerButton.className = 'data-link'; playerButton.textContent = playerName(item.playerId); playerButton.addEventListener('click', () => loadMembershipHistory({ id: item.playerId, name: playerName(item.playerId) })); playerCell.append(playerButton); row.append(playerCell, cell(`${clubName(item.fromClub)} → ${clubName(item.toClub)}`), cell(typeLabels[item.type] || display(item.type)), cell(`${display(item.currency, 'GBP')} ${display(item.fee)}`, 'fee-text')); els.transfers.append(row);
       });
       if (!matches.length) { const row = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 5; td.textContent = transfers.length ? '没有符合当前筛选的成交记录。' : '当前场景尚无成交记录。'; row.append(td); els.transfers.append(row); }
-      showStatus(els.transferStatus, `${matches.length} 笔模拟成交 · SIMULATION`);
+      showStatus(els.transferStatus, `${matches.length} 笔模拟成交`);
     } catch (error) { if (current()) showStatus(els.transferStatus, app.failureMessage(error), true); }
   }
   async function advanceClock() { showStatus(els.clockStatus, '时间自动读取电脑系统时间，无需手动推进。'); }
@@ -1497,6 +1496,7 @@
   els.marketKeyword.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); loadMarket(); } });
   function showSimTab(tabName) {
     if (state.desk && tabName === 'market') tabName = 'desk';
+    const content=$('.market-content');if(content)content.dataset.activeTab=tabName;
     document.querySelectorAll('[data-sim-tab]').forEach(item => { const active = item.dataset.simTab === tabName; item.classList.toggle('active', active); if (active) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current'); });
     document.querySelectorAll('[data-sim-section]').forEach(section => { section.hidden = section.dataset.simSection !== tabName; });
   }

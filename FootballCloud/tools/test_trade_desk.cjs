@@ -116,7 +116,11 @@ function fixture() {
   assert.equal(f.host.querySelector('[data-sim-tab="desk"]').textContent, '发起交易');
   assert.equal(f.host.querySelector('.trade-desk-picker').querySelector('.market-panel'), f.adapter.marketPanel, 'one real directory is moved, not copied');
   assert.equal(f.plus(true).disabled, true); assert.equal(f.adapter.composePanel.hidden, true);
+  assert.equal(f.plus(true).textContent, '添加球员', 'empty side has a named action instead of an unexplained plus');
+  assert.equal(f.host.querySelector('.trade-desk-body').querySelector('.offer-compose-panel'), f.adapter.composePanel, 'same canonical form lives beside the selection zone');
+  assert.equal(f.host.querySelector('.trade-desk').classList.contains('has-player'), false);
   assert.equal(await f.desk.choose(target), true); assert.deepEqual(f.calls.target, ['my']);
+  assert.equal(f.host.querySelector('.trade-desk').classList.contains('has-player'), true);
   assert.equal(f.adapter.composePanel.hidden, false); assert.equal(f.host.querySelector('.trade-desk-other').querySelector('.trade-desk-asset').dataset.playerId, 'target');
   assert.equal(f.plus(false), null, 'one primary on its side, never a false 2 + 2 deal');
   await f.plus(true).fire('click'); assert.equal(f.calls.search.at(-1), 'my');
@@ -169,6 +173,7 @@ function fixture() {
   assert.equal(directory.host.querySelector('.trade-desk-picker').open, false); assert.equal(directory.adapter.composePanel.hidden, true);
   // Old user/scenario/club results cannot produce a false completed UI.
   f.setContext({ userId: 'another-user' }); assert.equal(f.adapter.composePanel.hidden, true);
+  assert.equal(f.host.querySelector('.trade-desk').classList.contains('has-player'), false, 'context reset also resets the conditions layout');
   f.desk.onSaved({ id: 'old', playerId: 'free', scenarioId: 'scene', fromClub: 'SIMULATION:FREE_AGENT', toClub: 'my' }); assert.equal(f.adapter.composePanel.hidden, true);
   // Canonical submit remains responsible for server truth, but an empty or pending desk is blocked.
   const stopped = await f.form.fire('submit'); assert.equal(stopped.defaultPrevented, true);
