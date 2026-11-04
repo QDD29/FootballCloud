@@ -74,6 +74,7 @@ def main():
     if not args.apply:
         return
     client.login('admin', password_file.read_text(encoding='utf-8-sig').strip())
+    folder.mkdir(parents=True, exist_ok=True)
     report_file = folder / ('publish-' + args.target + '.json')
     report = {'manifestSha256': hashlib.sha256(manifest_path.read_bytes()).hexdigest(), 'target': args.target,
               'previousRelease': active, 'reviewedPairs': len(reviewed), 'status': 'PREPARING'}
