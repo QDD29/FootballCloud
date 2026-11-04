@@ -37,15 +37,15 @@
   const offersPager = createDirectoryPager('offers', els.offerRows, els.offersStatus, loadOffers);
   function directoryTotal(response, length) { const total = Number(response.meta && response.meta.total !== undefined ? response.meta.total : response.data && response.data.total !== undefined ? response.data.total : length); if (!Number.isSafeInteger(total) || total < 0) throw new Error('分页总数无效。'); return total; }
   function invalidateDirectories() { state.marketSerial++; state.offersSerial++; state.marketPage = state.offersPage = 1; state.marketTotal = state.offersTotal = 0; state.marketKey = state.offersKey = ''; marketPager.update(); offersPager.update(); }
-  function display(value, fallback = '未提供') { return value === null || value === undefined || value === '' ? fallback : String(value); }
+  function display(value, fallback = '—') { return value === null || value === undefined || value === '' ? fallback : String(value); }
   function array(data) { return Array.isArray(data) ? data : data && Array.isArray(data.items) ? data.items : []; }
   const typeLabels = { PERMANENT: '永久转会', LOAN: '租借' };
   const statusLabels = { DRAFT: '草稿', SUBMITTED: '谈判中', COUNTERED: '对方还价', ACCEPTED: '俱乐部已接受', READY_TO_SETTLE: '待签约结算', PLAYER_REJECTED: '球员拒绝', COMPLETED: '已成交', REJECTED: '已拒绝', EXPIRED: '已过期', CANCELLED: '已取消', WITHDRAWN: '已撤回' };
-  const availabilityLabels = { AVAILABLE: '可报价', FREE_AGENT:'模拟自由球员', PENDING_REVIEW: '待核对归属', NOT_PROVIDED: '未提供', UNMATCHED: '未匹配', UNKNOWN: '待核对', UNAVAILABLE: '不可用' };
-  const contractLabels = { UNKNOWN:'未知', CONTRACTED:'合同有效', EXPIRING:'合同临近到期', FREE_AGENT:'模拟自由球员', ACTIVE:'已签模拟合同' };
+  const availabilityLabels = { AVAILABLE: '可报价', FREE_AGENT:'自由球员', PENDING_REVIEW: '待核对归属', NOT_PROVIDED: '未提供', UNMATCHED: '未匹配', UNKNOWN: '待核对', UNAVAILABLE: '不可用' };
+  const contractLabels = { UNKNOWN:'—', CONTRACTED:'合同有效', EXPIRING:'合同临近到期', FREE_AGENT:'自由球员', ACTIVE:'已签模拟合同' };
   function explicitFreeAgent(player) { return Boolean(player && player.contractStatus === 'FREE_AGENT' && !player.owningClub && player.availability === 'FREE_AGENT'); }
   function canQuotePlayer(player) { return Boolean(player && player.id && (explicitFreeAgent(player) || player.owningClub && player.availability === 'AVAILABLE')); }
-  function clubName(id) { if (state.selectedSave && id === state.selectedSave.actingClub && state.selectedSave.teamName) return state.selectedSave.teamName; return id === 'SIMULATION:FREE_AGENT' ? '模拟自由球员' : state.clubNames.get(id) || '场景球队'; }
+  function clubName(id) { if (state.selectedSave && id === state.selectedSave.actingClub && state.selectedSave.teamName) return state.selectedSave.teamName; return id === 'SIMULATION:FREE_AGENT' ? '自由球员' : state.clubNames.get(id) || '—'; }
   function playerName(id) { return state.playerNames.get(id) || '场景球员'; }
   function media(kind, id, name) {
     if (window.fcMedia && typeof window.fcMedia.image === 'function') return window.fcMedia.image(kind, id, name, 'entity-thumb');
@@ -62,7 +62,7 @@
   }
   function showStatus(element, text, error = false) { element.textContent = text; element.classList.toggle('error', Boolean(error)); element.setAttribute('role', 'status'); element.setAttribute('aria-live', error ? 'assertive' : 'polite'); }
   function query(values) { const params = new URLSearchParams(); Object.entries(values).forEach(([key, value]) => { if (value !== undefined && value !== null && String(value).trim() !== '') params.set(key, String(value).trim()); }); return params.toString(); }
-  function money(value) { const number = Number(value); return value === null || value === undefined || value === '' || !Number.isFinite(number) ? '未提供' : `GBP ${number.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
+  function money(value) { const number = Number(value); return value === null || value === undefined || value === '' || !Number.isFinite(number) ? '—' : `GBP ${number.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
   function formNumber(value) { return /^[0-9]+(?:\.[0-9]{1,2})?$/.test(String(value || '').trim()); }
   const profileRangeFilters = [
     { key:'age', id:'trade-age', label:'模拟年龄', integer:true, ceiling:120 },
@@ -78,7 +78,7 @@
       input.addEventListener('change',() => loadMarket(1));
       root.append(tradeField(`${filter.label}${bound === 'min' ? '下限' : '上限'}`,input));
     }));
-    const contracts = tradeSelect([['UNKNOWN','未知'],['CONTRACTED','合同有效'],['EXPIRING','合同临近到期'],['FREE_AGENT','模拟自由球员']]);
+    const contracts = tradeSelect([['UNKNOWN','—'],['CONTRACTED','合同有效'],['EXPIRING','合同临近到期'],['FREE_AGENT','自由球员']]);
     contracts.id = 'trade-contract-status'; contracts.multiple = true; contracts.size = 4;
     [...contracts.options].forEach(option => { option.selected = false; });
     contracts.addEventListener('change',() => loadMarket(1));
@@ -366,6 +366,7 @@
       state.offerSaveSerial = (state.offerSaveSerial || 0) + 1; state.savingOffer = false; state.editingOffer = null; els.offerForm.inert = false;
     }
     state.desk.update();
+    state.workspace?.setReady(Boolean(state.user && !state.saveLoading && !state.scenarioLoading && state.scenario && state.context && state.selectedSave && state.context.lineupId===state.selectedSave.id));
   }
   function setupTradeDesk() {
     if (!window.fcTradeDesk) throw new Error('交易台组件未加载，请刷新页面。');
@@ -438,7 +439,7 @@
         } else els.marketClub.value = clubId || '';
         await loadMarket(1);
       },
-      showTab: showSimTab, confirm: message => app.confirm(message),
+      navigationToken:()=>state.workspace?.version(), showTab: showSimTab, confirm: message => app.confirm(message),
       status: (message, error) => showStatus(els.offerStatus, message, error), showDetail: showPlayerDetail
     });
     resetDraftExtras(); syncTradeDesk();
@@ -450,7 +451,7 @@
   }
   function renderTradeFinance() {
     syncTradeDesk();
-    const root = $('#trade-budget-readout'), finance = state.finance;
+    const root = $('#trade-budget-readout'), finance = state.finance;state.workspace?.setFinance(finance);
     if (!root) return;
     renderWorkbenchFinance();
     root.replaceChildren();
@@ -472,8 +473,7 @@
     if (!state.roster) { root.textContent = '阵容名单尚未读取。'; return; }
     const data = state.roster, players = array(data);
     const title = document.createElement('strong'); title.textContent = `可用球员 ${state.rosterTotal !== undefined ? state.rosterTotal : players.length} 名`;
-    const names = document.createElement('span'); names.textContent = players.slice(0, 5).map(player => player.name || playerName(player.playerId || player.id)).join('、');
-    root.append(title, names);
+    root.append(title);
   }
   async function loadTradeContext() {
     const serial = ++state.tradeSerial, save = state.selectedSave;
@@ -491,7 +491,7 @@
       if (!current()) return false;
       state.context = response.data || null;
     }
-    if (!state.context || state.context.lineupId !== save.id) throw new Error('服务端未确认当前存档，请更新后重试。');
+    if (!state.context || state.context.lineupId !== save.id) throw new Error('存档加载失败，请刷新。');
     $('#trade-lineup').replaceChildren(new Option(save.name, save.id)); $('#trade-lineup').value = save.id;
     state.finance = finance.value.data || null; state.roster = roster.value.data || null;
     state.rosterTotal = roster.value.meta && roster.value.meta.total;
@@ -514,12 +514,12 @@
     const facts = [
       ['当前球队', player.clubName || (player.playingClub ? clubName(player.playingClub) : null)], ['位置', player.position],
       ['FC 综合能力', player.gameAttributes && player.gameAttributes.overallrating], ['FC 潜力', player.gameAttributes && player.gameAttributes.potential],
-      ['年龄', player.age], ['模拟参考价', player.simulatedValuation === undefined || player.simulatedValuation === null ? '读取中…' : `${money(player.simulatedValuation)} · ${player.valuationSource === 'SIMULATED_FROM_GAME_RATING' ? '按 FC 能力' : '模拟默认值'}`],
-      ['合同状态', contractLabels[player.contractStatus] || player.contractStatus], ['工资', player.annualSalary === undefined || player.annualSalary === null ? null : `${money(player.annualSalary)}${player.contractSource ? ` · ${player.contractSource}` : ''}`],
+      ['年龄', player.age], ['模拟参考价', player.simulatedValuation === undefined || player.simulatedValuation === null ? '读取中…' : money(player.simulatedValuation)],
+      ['合同状态', contractLabels[player.contractStatus] || player.contractStatus], ['工资', player.annualSalary === undefined || player.annualSalary === null ? null : `${money(player.annualSalary)}`],
       ['数据来源', player.originType === 'GAME' ? 'FC 26 快照' : player.originType === 'REAL' ? '英超发布目录' : player.originType]
     ];
     const grid = document.createElement('dl'); grid.className = 'trade-player-facts';
-    facts.forEach(([label, value]) => { const term = document.createElement('dt'); term.textContent = label; const detail = document.createElement('dd'); detail.textContent = display(value, '未知'); grid.append(term, detail); });
+    facts.forEach(([label, value]) => { const term = document.createElement('dt'); term.textContent = label; const detail = document.createElement('dd'); detail.textContent = display(value, '—'); grid.append(term, detail); });
     root.append(grid);
     const valuationCell = grid.querySelectorAll('dd')[5];
     const action = document.createElement('button'); action.type = 'button'; action.className = 'primary-button'; action.textContent = '起草报价';
@@ -528,19 +528,19 @@
     root.append(action); $('#trade-player-dialog').showModal();
     loadPlayerProfile(root,player,action);
     if (state.scenario) api(`${currentScenarioPath()}/valuation?${query({ playerId: player.id })}`)
-      .then(response => { if (root.dataset.playerId !== player.id) return; const value = response.data || {}; valuationCell.textContent = `${money(value.amount)} · ${value.source === 'SIMULATED_FROM_GAME_RATING' ? '按已确认 FC 能力生成' : '模拟默认值'}`; })
+      .then(response => { if (root.dataset.playerId !== player.id) return; const value = response.data || {}; valuationCell.textContent = money(value.amount); })
       .catch(error => { if (root.dataset.playerId === player.id) valuationCell.textContent = app.failureMessage(error); });
   }
   async function loadPlayerProfile(root,player,quoteButton) {
     if (!state.scenario) return;
     const scenarioId=state.scenario.id,path=`${currentScenarioPath()}/profiles/${encodeURIComponent(player.id)}`;
     const section=document.createElement('details'); section.className='trade-profile-editor'; const summary=document.createElement('summary'); summary.textContent='模拟资料设定'; section.append(summary); root.append(section);
-    const note=document.createElement('p'); note.textContent='SIMULATED · 仅用于当前模拟场景，未知合同不会自动视作自由球员。'; section.append(note);
+
     const status=document.createElement('p'); status.setAttribute('role','status'); section.append(status);
     try {
       const response=await api(path); if (!state.scenario || state.scenario.id!==scenarioId || root.dataset.playerId!==player.id) return;
       const profile=response.data && (response.data.profile || response.data) || {};
-      const info=document.createElement('p'); info.textContent=`合同：${contractLabels[profile.contractStatus] || '未知'} · 模拟身价：${money(profile.simulatedValue)} · 解约金：${money(profile.releaseClauseAmount)}`; section.insertBefore(info,status);
+      const info=document.createElement('p'); info.textContent=`合同：${contractLabels[profile.contractStatus] || '—'} · 模拟身价：${money(profile.simulatedValue)} · 解约金：${money(profile.releaseClauseAmount)}`; section.insertBefore(info,status);
       const owner=state.scenario.ownerId === (state.user && (state.user.id || state.user.userId));
       if (!owner) return;
       const form=document.createElement('form'); form.className='trade-profile-form';
@@ -556,7 +556,7 @@
         for(const name of ['annualSalary','simulatedValue','releaseClauseAmount']) {const text=fields[name].value.trim();if(text && !formNumber(text)) {showStatus(status,'金额须为非负 GBP 数值，最多两位小数。',true);return;}body[name]=text || null;}
         if(profile.version!==undefined && profile.version!==null) body.expectedVersion=profile.version;
         if(body.contractStatus==='FREE_AGENT' && player.owningClub) {
-          if(!(await app.confirm(`确认将 ${player.name} 设为模拟自由球员？这会解除其在当前模拟场景的球队归属，并移除当前选定阵容中的球员槽位。真实资料不受影响。`))) return;
+          if(!(await app.confirm(`确认将 ${player.name} 设为自由球员？这会解除其在当前模拟场景的球队归属，并移除当前选定阵容中的球员槽位。真实资料不受影响。`))) return;
           body.releaseToFreeAgency=true;
         }
         if (!state.scenario || state.scenario.id!==scenarioId || root.dataset.playerId!==player.id) return;
@@ -566,30 +566,18 @@
           if (!state.scenario || state.scenario.id!==scenarioId || root.dataset.playerId!==player.id) return;
           Object.assign(profile,saved.data && (saved.data.profile || saved.data) || body);
           Object.assign(player,{contractStatus:profile.contractStatus,annualSalary:profile.annualSalary,releaseClauseAmount:profile.releaseClauseAmount,simulatedValuation:profile.simulatedValue,contractSource:'SIMULATED',...(profile.contractStatus==='FREE_AGENT'?{owningClub:null,playingClub:null,availability:'FREE_AGENT'}:{})});
-          quoteButton.disabled=!canQuotePlayer(player);info.textContent=`合同：${contractLabels[profile.contractStatus] || '未知'} · 模拟身价：${money(profile.simulatedValue)} · 解约金：${money(profile.releaseClauseAmount)}`;
+          quoteButton.disabled=!canQuotePlayer(player);info.textContent=`合同：${contractLabels[profile.contractStatus] || '—'} · 模拟身价：${money(profile.simulatedValue)} · 解约金：${money(profile.releaseClauseAmount)}`;
           showStatus(status,'模拟资料已保存。');await Promise.all([loadMarket(1),loadTradeContext()]);button.disabled=false;
         } catch(error) {showStatus(status,app.failureMessage(error),true);button.disabled=false;}
       });
     } catch(error) { if(root.dataset.playerId===player.id) showStatus(status,app.failureMessage(error),true); }
   }
   function renderHistoryFinance() {
-    const section = $('.transfer-history-panel');
-    let root = $('#trade-history-finance');
-    if (!root) { root = document.createElement('div'); root.id = 'trade-history-finance'; root.className = 'trade-history-finance'; section.insertBefore(root, $('.transfer-filters', section)); }
-    root.replaceChildren();
-    const finance = state.finance;
-    if (!finance || !finance.initialized) { root.textContent = '初始预算尚未设定。'; return; }
-    [['当前可用预算', finance.availableBudget], ['未来付款义务', finance.reservedObligations], ['交易已入账收入', finance.settledIncome], ['交易已入账支出', finance.settledExpenses], ['交易现金净流量', finance.netCashFlow]].forEach(([label, value]) => {
-      const card = document.createElement('div'); const title = document.createElement('span'); title.textContent = label; const amount = document.createElement('strong'); amount.textContent = money(value); card.append(title, amount); root.append(card);
-    });
-    if (Array.isArray(finance.entries) && finance.entries.length) {
-      const ledger = document.createElement('details'); const summary = document.createElement('summary'); summary.textContent = `财务流水 ${finance.entries.length} 条`;
-      ledger.append(summary); finance.entries.forEach(entry => {
-        const line = document.createElement('div'); line.className = 'trade-ledger-row';
-        line.textContent = `${timestamp(entry.recordedAt)} · ${display(entry.type)} · ${money(entry.amount)} · ${display(entry.reason, '')}`;
-        ledger.append(line);
-      }); root.append(ledger);
-    }
+    const section=$('.transfer-history-panel');let root=$('#trade-history-finance');
+    if(!root){root=document.createElement('div');root.id='trade-history-finance';root.className='trade-history-finance';$('.panel-heading',section).append(root);}
+    root.replaceChildren();const open=document.createElement('button');open.type='button';open.className='quiet-button';open.textContent='财务流水';
+    open.addEventListener('click',()=>{const dialog=state.workspace.ledger,token=dialog.open('财务流水');const labels={INIT:'初始资金',INIT_AI_SIMULATED:'球队初始资金',INITIAL_BUDGET_ADJUSTMENT:'预算调整',SALE_INCOME:'转会收入',SIGNING_FEE:'签字费',OBLIGATION_PAYMENT:'到期付款',OBLIGATION_INCOME:'到期收款',INITIAL_BUDGET:'初始资金',TRANSFER_INCOME:'转会收入',TRANSFER_EXPENSE:'转会支出',TRANSFER_FEE:'转会费',INSTALLMENT:'分期付款',SIGNING_BONUS:'签字费',AGENT_FEE:'经纪费',LOAN_FEE:'租借费',BUYOUT:'买断',BONUS:'奖金',SELL_ON:'转售分成'};
+      dialog.render(token,(state.finance?.entries||[]).map(entry=>[timestamp(entry.recordedAt),labels[entry.type]||'收支记录',money(entry.amount)]));});root.append(open);
   }
   async function loadObligations() {
     const root = $('#trade-obligations'); if (!root) return;
@@ -621,7 +609,7 @@
       loans.forEach(item => {
         const card = document.createElement('article'); card.className = 'trade-obligation';
         const title = document.createElement('strong'); title.textContent = `租借待办 · ${playerName(item.playerId)}`;
-        const info = document.createElement('p'); info.textContent = `${clubName(item.ownerClub)} → ${clubName(item.borrowerClub)} · 原定结束 ${timestamp(item.endsAt)} · 手动处理`;
+        const info = document.createElement('p'); info.textContent = `${clubName(item.ownerClub)} → ${clubName(item.borrowerClub)} · 原定结束 ${timestamp(item.endsAt)}`;
         card.append(title, info);
         if (item.buyoutType !== 'MANDATORY') {
           const button = document.createElement('button'); button.type = 'button'; button.className = 'small-action'; button.textContent = '手动归还';
@@ -634,11 +622,11 @@
         }
         root.append(card);
       });
-      if (!obligations.length && !loans.length) root.textContent = '当前没有待处理义务。';
+      if (!obligations.length && !loans.length) root.textContent = '暂无待办';
       if (clauseResult.status === 'fulfilled') renderSignedClauses(root, clauseResult.value);
       if (rosterResult.status === 'fulfilled') renderPerformanceSimulator(root, rosterResult.value);
       const errors = [loanResult,clauseResult,rosterResult].filter(result => result.status === 'rejected').map(result => app.failureMessage(result.reason));
-      showStatus($('#trade-pending-status'), errors.length ? `部分内容读取失败：${errors.join('；')}` : `${obligations.filter(item => item.status === 'PENDING').length + loans.length} 项待办`, errors.length > 0);
+      showStatus($('#trade-pending-status'), errors.length ? `部分内容读取失败：${errors.join('；')}` : '', errors.length > 0);
     } catch (error) { if (serial !== state.serial || requestSerial !== state.pendingSerial || !state.scenario || state.scenario.id !== scenarioId || selectedClubId() !== clubId) return; root.replaceChildren(); showStatus($('#trade-pending-status'), app.failureMessage(error), true); }
   }
   async function loadAllTradeRows(path, filters) {
@@ -667,13 +655,13 @@
     if(rest.length) { const details=document.createElement('details'); details.className='trade-clause-overview'; const summary=document.createElement('summary'); summary.textContent=`已签条款 ${rest.length} 项`; details.append(summary); const grid=document.createElement('div'); grid.className='trade-clause-grid'; rest.forEach(row=>card(row,grid)); details.append(grid); root.append(details); }
   }
   function renderPerformanceSimulator(root, players) {
-    const details=document.createElement('details'); details.className='trade-performance'; const summary=document.createElement('summary'); summary.textContent='模拟表现事件'; details.append(summary);
+    const details=document.createElement('div');details.className='trade-performance';const launch=document.createElement('button');launch.type='button';launch.className='quiet-button';launch.textContent='表现事件';root.append(launch);
     const form=document.createElement('form'); form.className='trade-performance-form';
     const picker=tradeSelect([['','选择当前可用球员'],...players.map(player=>[player.id,player.name])]); picker.required=true;
     const seed=tradeInput(); seed.inputMode='numeric';
     const button=document.createElement('button'); button.type='submit'; button.className='small-action'; button.textContent='生成模拟事件';
     const output=document.createElement('p'); output.setAttribute('role','status');
-    form.append(tradeField('球员',picker),tradeField('随机种子（可选）',seed),button); details.append(form,output); root.append(details);
+    form.append(tradeField('球员',picker),tradeField('随机种子（可选）',seed),button); details.append(form,output);launch.addEventListener('click',()=>{const dialog=state.workspace.performance;dialog.open('表现事件');dialog.body.replaceChildren(details);});
     form.addEventListener('submit',async event=>{
       event.preventDefault(); const seedText=seed.value.trim();
       if(!picker.value || (seedText && (!/^-?\d+$/.test(seedText) || !Number.isSafeInteger(Number(seedText))))) { showStatus(output,'请选择球员，并填写有效整数种子。',true); return; }
@@ -816,13 +804,13 @@
     [`${playerName(offer.playerId)} · ${typeLabels[offer.type] || offer.type}`, `${clubName(offer.fromClub)} → ${clubName(offer.toClub)}`, `总费用 ${money(offer.fee)}`, `俱乐部 ${display(terms.clubRound, '0')} / ${tradeLimit('maxClubRounds',offer)} 轮`, `球员 ${display(terms.contractRound, '0')} / ${tradeLimit('maxContractRounds',offer)} 轮`]
       .forEach(value => { const chip = document.createElement('span'); chip.textContent = value; summary.append(chip); });
     const panel = document.createElement('div'); const heading = document.createElement('strong'); heading.textContent = '模拟交易参考'; panel.append(heading);
-    [terms.valuationAmount !== undefined ? `参考估值 ${money(terms.valuationAmount)} · ${display(terms.valuationSource)}` : '',
-      terms.aiTargetAmount !== undefined ? `对方目标价格 ${money(terms.aiTargetAmount)}` : '',
+    [terms.valuationAmount != null ? `参考估值 ${money(terms.valuationAmount)}${terms.valuationSource?' · '+terms.valuationSource:''}` : '',
+      terms.aiTargetAmount != null ? `对方目标价格 ${money(terms.aiTargetAmount)}` : '',
       terms.aiResponse ? `最新回应：${({ACCEPTED:'条件已接受',COUNTERED:'希望改善条件',REJECTED:'本次条件被拒绝'})[terms.aiResponse] || terms.aiResponse}` : '']
       .filter(Boolean).forEach(value => { const line = document.createElement('p'); line.textContent = value; panel.append(line); });
     if (terms.preview) {
       [['立即支出', terms.preview.immediateCost], ['未来义务', terms.preview.newReservedObligations], ['年薪承诺', terms.preview.annualSalaryCommitment]]
-        .filter(([,value]) => value !== undefined).forEach(([label,value]) => { const line = document.createElement('p'); line.textContent = `${label} ${money(value)}`; panel.append(line); });
+        .filter(([,value]) => value !== undefined && value !== null).forEach(([label,value]) => { const line = document.createElement('p'); line.textContent = `${label} ${money(value)}`; panel.append(line); });
     }
     aside.append(panel);
     const budgetLine = document.createElement('p'); budgetLine.className = 'trade-current-budget'; panel.append(budgetLine); renderWorkbenchFinance();
@@ -859,6 +847,11 @@
       form.elements.upfrontAmount.value = offer.upfrontAmount || terms.upfrontAmount || offer.fee || '';
       const schedule = Array.isArray(offer.installments) ? offer.installments : Array.isArray(terms.installments) ? terms.installments : [];
       form.elements.installments.value = schedule.map(item => item.amount).join('\n');
+      const payment=document.createElement('details');payment.className='market-payment-options trade-wide';const paymentTitle=document.createElement('summary');paymentTitle.textContent='分期与首付款（可选）';payment.append(paymentTitle);
+      ['upfrontAmount','installments'].forEach(name=>payment.append(form.elements[name].closest('.filter-field')));
+      payment.open=schedule.length>0;form.insertBefore(payment,form.querySelector('button[type="submit"]'));
+      window.fcMarketWorkspace.trackFullPayment(form);window.fcMarketWorkspace.revealInvalidFields(payment);
+
       const extras = document.createElement('div'); extras.className = 'trade-wide';
       form.insertBefore(extras, form.querySelector('button[type="submit"]')); form.tradeExtrasHost = extras;
       mountTradeExtras(extras, offer);
@@ -942,7 +935,7 @@
       if (!operation.isCurrent()) return;
       const latest = response.data && (response.data.offer || response.data);
       if (latest && latest.id) renderTradeWorkbench(latest);
-      showStatus(status, '服务端已确认结算。');
+      showStatus(status, '已结算。');
       await Promise.all([loadOffers(), loadMarket(1), loadTransfers(), loadTradeContext(), loadObligations()]);
       if (operation.isContextCurrent() && state.selectedOffer && state.selectedOffer.id === offer.id) renderHistoryFinance();
     } catch (error) { if (operation.isCurrent()) { showStatus(status, app.failureMessage(error), true); button.disabled = false; } }
@@ -951,8 +944,10 @@
     const picker = $('#trade-save-select'); picker.replaceChildren(new Option('请选择阵容存档', ''));
     state.saves.forEach(save => picker.add(new Option(`${save.name}${save.teamName ? ` · ${save.teamName}` : ''}${save.saveManaged === true ? '' : '（需启用）'}`, save.id)));
     picker.value = state.selectedSave && state.selectedSave.id || '';
+    state.workspace?.setSaveName(state.selectedSave?.name);
   }
   function resetSaveContext() {
+    state.workspace?.show('hub');
     state.serial++; state.tradeSerial++; state.lineupBindSerial = (state.lineupBindSerial || 0) + 1;
     state.scenario = null; state.scenarioLoading = false; state.clubs = []; state.candidates = []; state.offers = [];
     state.finance = state.context = state.roster = state.rules = state.selectedOffer = state.editingOffer = null;
@@ -1183,7 +1178,7 @@
         const row = document.createElement('tr');
         const name = document.createElement('td'); const button = document.createElement('button'); button.type = 'button'; button.className = 'data-link workspace-entity'; button.title = display(player.name); const nameText = document.createElement('span'); nameText.className = 'workspace-entity-name'; nameText.textContent = display(player.name); button.append(media('player', originalPlayerId(player), display(player.name)), nameText); button.addEventListener('click', () => showPlayerDetail(player)); name.append(button);
         row.append(name, cell(player.originType === 'GAME' ? 'FC 快照' : player.originType === 'REAL' ? '英超目录' : display(player.originType)), cell(player.clubName || clubName(player.playingClub)), cell(state.leagueNames.get(player.leagueId) || (player.leagueId ? '英超' : '未提供')), cell(availabilityLabels[player.availability] || display(player.availability)));
-        row.append(cell(player.position || '未知'), cell(player.gameAttributes && player.gameAttributes.overallrating, 'fee-text'), cell(player.age === undefined ? '未知' : player.age),
+        row.append(cell(player.position || '—'), cell(player.gameAttributes && player.gameAttributes.overallrating, 'fee-text'), cell(player.age === undefined ? '—' : player.age),
           cell(player.simulatedValuation === undefined || player.simulatedValuation === null ? '未提供' : money(player.simulatedValuation), 'fee-text'), cell(contractLabels[player.contractStatus] || display(player.contractStatus)));
         const actionCell = document.createElement('td'); const actions = document.createElement('div'); actions.className = 'market-actions'; const choose = document.createElement('button'); choose.type = 'button'; choose.className = 'small-action'; choose.textContent = explicitFreeAgent(player) ? '起草自由签约' : '起草报价'; choose.disabled = !canQuotePlayer(player); choose.title = choose.disabled ? '该球员的初始归属待核对或不可报价' : '';
         choose.dataset.playerId = player.id; choose.classList.add('desk-pick-player');
@@ -1233,7 +1228,7 @@
     els.targetClub.disabled = !selling;
     els.targetClub.closest('.filter-field').querySelector('span').textContent = selling ? '买方球队' : '我方球队';
     if (!targets.length) showStatus(els.offerStatus, '没有可代表且不同于球员当前归属的目标球队。', true);
-    else showStatus(els.offerStatus, free ? '已明确设定为模拟自由球员：转会费为 0，仍须谈妥个人合同。' : `${selling ? '出售' : '买入'} · ${player.clubName || clubName(player.owningClub)}。`);
+    else showStatus(els.offerStatus, free ? '已明确设定为自由球员：转会费为 0，仍须谈妥个人合同。' : `${selling ? '出售' : '买入'} · ${player.clubName || clubName(player.owningClub)}。`);
     refreshOfferButton();
     resetDraftExtras();
     if (!options.fromDesk) { showSimTab('offers'); $('#offer-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
@@ -1278,6 +1273,7 @@
     if (Math.abs(sum - Number(fee)) > 0.001) { showStatus(els.offerStatus, '立即支付与后续分期之和必须等于模拟总费用。', true); return; }
     const extras = readTradeExtras(els.offerForm.tradeExtrasHost, els.offerStatus); if (!extras) return;
     if (extras.useReleaseClause && Number(fee)<Number(els.offerForm.tradeExtrasHost.releaseAmount)) {showStatus(els.offerStatus,'报价须达到已设定的模拟解约金。',true);return;}
+    const navigation=state.workspace?.version();
     const saveSerial = state.offerSaveSerial = (state.offerSaveSerial || 0) + 1;
     const current = () => saveSerial === state.offerSaveSerial && operation.isContextCurrent() && draft === (state.draftGeneration || 0)
       && editingAtStart === (state.editingOffer && state.editingOffer.id || null);
@@ -1297,8 +1293,8 @@
       els.offerForm.querySelector('button[type="submit"]').textContent = '保存草稿 →';
       els.actingClub.value = actingClub; els.offerBox.value = candidate.owningClub === actingClub ? 'all' : 'outbox'; els.offerStatusFilter.value = '';
       renderTradeWorkbench(offer);
-      if (state.desk) state.desk.onSaved(offer);
-      else showSimTab('offers');
+      if (state.desk) state.desk.onSaved(offer,!state.workspace||state.workspace.isCurrent(navigation));
+      else if(!state.workspace||state.workspace.isCurrent(navigation))showSimTab('offers');
       await loadOffers();
     } catch (error) { if (current()) showStatus(els.offerStatus, app.failureMessage(error), true); }
     finally { if (saveSerial === state.offerSaveSerial) { state.savingOffer = false; els.offerForm.inert = false; els.offerForm.removeAttribute('aria-busy'); refreshOfferButton(); } }
@@ -1331,12 +1327,14 @@
         row.append(cell(`${typeLabels[offer.type] || display(offer.type)} · ${display(offer.currency, 'GBP')} ${display(offer.fee)}`, 'fee-text'));
         const statusCell = document.createElement('td'); const tag = document.createElement('span'); tag.className = `state-tag ${offer.status}`; tag.textContent = statusLabels[offer.status] || display(offer.status); statusCell.append(tag); row.append(statusCell);
         const actionCell = document.createElement('td'); const actions = document.createElement('div'); actions.className = 'offer-actions';
-        const open = document.createElement('button'); open.type = 'button'; open.className = 'small-action'; open.textContent = '查看交易';
-        open.addEventListener('click', () => { renderTradeWorkbench(offer); $('.trade-workbench').scrollIntoView({ behavior: 'smooth', block: 'start' }); }); actions.append(open);
+        const open = document.createElement('button'); open.type = 'button'; open.className = 'small-action'; open.textContent = ['COMPLETED','CANCELLED','REJECTED','EXPIRED'].includes(offer.status)?'查看交易':'继续谈判';
+        open.addEventListener('click', () => { renderTradeWorkbench(offer);showSimTab('detail'); }); actions.append(open);
+        const more=document.createElement('details');more.className='market-more';const moreLabel=document.createElement('summary');moreLabel.textContent='更多';const secondary=document.createElement('div');secondary.className='market-more-actions';more.append(moreLabel,secondary);
         offerRowActions(offer).forEach(action => {
           const button = document.createElement('button'); button.type = 'button'; button.className = `small-action${['reject', 'cancel', 'delete'].includes(action) ? ' danger' : ''}`; button.textContent = ({ submit: '提交', accept: '接受', reject: '拒绝', withdraw: '撤回', cancel: '取消成交', complete: '确认成交', delete: '删除草稿', edit: '编辑草稿' })[action] || action;
-          button.addEventListener('click', () => actOnOffer(offer, action)); actions.append(button);
+          button.addEventListener('click', () => actOnOffer(offer, action)); secondary.append(button);
         });
+        if(secondary.children.length)actions.append(more);
         if (!actions.children.length) actions.textContent = '无可用操作';
         actionCell.append(actions); row.append(actionCell); els.offerRows.append(row);
       });
@@ -1397,8 +1395,8 @@
       matches.forEach(item => {
         const row = document.createElement('tr'); row.append(cell(timestamp(item.completedAt))); const playerCell = document.createElement('td'); const playerButton = document.createElement('button'); playerButton.type = 'button'; playerButton.className = 'data-link'; playerButton.textContent = playerName(item.playerId); playerButton.addEventListener('click', () => loadMembershipHistory({ id: item.playerId, name: playerName(item.playerId) })); playerCell.append(playerButton); row.append(playerCell, cell(`${clubName(item.fromClub)} → ${clubName(item.toClub)}`), cell(typeLabels[item.type] || display(item.type)), cell(`${display(item.currency, 'GBP')} ${display(item.fee)}`, 'fee-text')); els.transfers.append(row);
       });
-      if (!matches.length) { const row = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 5; td.textContent = transfers.length ? '没有符合当前筛选的成交记录。' : '当前场景尚无成交记录。'; row.append(td); els.transfers.append(row); }
-      showStatus(els.transferStatus, `${matches.length} 笔模拟成交 · SIMULATION`);
+      if (!matches.length) { const row = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 5; td.textContent = transfers.length ? '没有符合条件的记录' : '暂无成交记录'; row.append(td); els.transfers.append(row); }
+      showStatus(els.transferStatus, '');
     } catch (error) { if (current()) showStatus(els.transferStatus, app.failureMessage(error), true); }
   }
   async function advanceClock() { showStatus(els.clockStatus, '时间自动读取电脑系统时间，无需手动推进。'); }
@@ -1419,18 +1417,15 @@
   }
   async function loadMembershipHistory(player) {
     if (!state.scenario) return;
-    const serial = ++state.membershipSerial;
-    const scenarioId = state.scenario.id;
-    showSimTab('history');
-    const panel = els.membershipHistory; panel.hidden = false; panel.textContent = `正在读取 ${display(player.name, player.id)} 的场景归属轨迹…`;
+    const serial = ++state.membershipSerial, scenarioId = state.scenario.id;
+    const dialog=state.workspace.membership, token=dialog.open(`${display(player.name)} · 归属历史`);
     try {
-      const response = await api(`/scenarios/${encodeURIComponent(scenarioId)}/players/${encodeURIComponent(player.id)}/memberships`); const data = response.data || {}; const history = Array.isArray(data.history) ? data.history : [];
-      if (serial !== state.membershipSerial || !state.scenario || state.scenario.id !== scenarioId) return;
-      panel.replaceChildren(); const heading = document.createElement('h3'); heading.textContent = `${display(player.name, player.id)} · 场景归属轨迹`; panel.append(heading);
-      const registration = data.registration || {}; const current = document.createElement('p'); current.textContent = `当前所有权 ${clubName(registration.owningClub)} · 当前效力 ${clubName(registration.playingClub)}${registration.activeLoanId ? ' · 有效租借' : ''}`; panel.append(current);
-      history.forEach(item => { const row = document.createElement('div'); row.className = 'personal-entry'; const span = document.createElement('span'); span.textContent = `${timestamp(item.validFrom)} — ${item.validTo ? timestamp(item.validTo) : '当前'} · ${clubName(item.owningClub)} → ${clubName(item.playingClub)} · ${({ INITIAL: '初始归属', INITIAL_SETTING: '初始归属', PERMANENT: '永久转会', LOAN: '租借生效', LOAN_RETURN: '租借回归', MANUAL_INITIALIZATION: '模拟初始化' })[item.reason] || display(item.reason)}${item.initializationEvidence ? ` · ${item.initializationEvidence}` : ''}`; row.append(span); panel.append(row); });
-      if (!history.length) { const p = document.createElement('p'); p.textContent = '当前没有归属历史记录。'; panel.append(p); }
-    } catch (error) { if (serial === state.membershipSerial) panel.textContent = app.failureMessage(error); }
+      const response=await api(`/scenarios/${encodeURIComponent(scenarioId)}/players/${encodeURIComponent(player.id)}/memberships`);
+      if(serial!==state.membershipSerial || !state.scenario || state.scenario.id!==scenarioId)return;
+      const history=Array.isArray(response.data?.history)?response.data.history:[];
+      const reasons={INITIAL:'初始归属',INITIAL_SETTING:'初始归属',PERMANENT:'转会',LOAN:'租借',LOAN_RETURN:'租借结束',MANUAL_INITIALIZATION:'初始归属'};
+      dialog.render(token,history.map(item=>[`${timestamp(item.validFrom)} — ${item.validTo?timestamp(item.validTo):'至今'}`,clubName(item.owningClub),clubName(item.playingClub),reasons[item.reason]||'归属变更']));
+    } catch(error){if(serial===state.membershipSerial && state.scenario?.id===scenarioId)dialog.fail(token,app.failureMessage(error));}
   }
   async function loadShortlist() {
     if (!state.scenario || !selectedClubId()) { els.shortlistContent.textContent = '选择阵容存档后读取候选名单。'; return; }
@@ -1481,6 +1476,9 @@
   }
   tradeUI();
   setupTradeDesk();
+  $('.trade-workbench').dataset.simSection='detail';
+  state.workspace=window.fcMarketWorkspace.create({host:els.signedIn,content:$('.market-content'),tabs:$('.simulation-tabs'),context:$('.trade-context-panel'),budget:$('#trade-budget-readout'),open:openMarketView,leave:next=>state.desk?.leave(next)});
+  syncTradeDesk();
   els.loginForm.addEventListener('submit', async event => {
     event.preventDefault(); const form = new FormData(els.loginForm);
     const submit = els.loginForm.querySelector('button[type="submit"]'); submit.disabled = true; els.loginForm.setAttribute('aria-busy', 'true');
@@ -1496,9 +1494,18 @@
   [els.marketLeague, els.marketClub, els.marketOrigin, $('#market-position'), $('#market-overall-min'), $('#market-overall-max'), $('#market-potential-min'), $('#market-potential-max')].forEach(el => el.addEventListener('change', () => loadMarket(1)));
   els.marketKeyword.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); loadMarket(); } });
   function showSimTab(tabName) {
+    if(state.workspace)return state.workspace.show(tabName);
     if (state.desk && tabName === 'market') tabName = 'desk';
+    const content=$('.market-content');if(content)content.dataset.activeTab=tabName;
     document.querySelectorAll('[data-sim-tab]').forEach(item => { const active = item.dataset.simTab === tabName; item.classList.toggle('active', active); if (active) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current'); });
     document.querySelectorAll('[data-sim-section]').forEach(section => { section.hidden = section.dataset.simSection !== tabName; });
+  }
+  function openMarketView(view){
+    if(view==='select')return state.desk.enter();
+    showSimTab(view);
+    if(view==='offers')loadOffers();
+    if(view==='pending')loadObligations();
+    if(view==='history'){loadTransfers();renderHistoryFinance();}
   }
   function inputLocalTime(value) { const d = new Date(value); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
   function editOffer(offer) {
@@ -1522,7 +1529,7 @@
     if (state.desk) { state.desk.edit(offer); showSimTab('desk'); }
     else showSimTab('offers');
     refreshOfferButton();
-    els.offerForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if(!state.workspace)els.offerForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   document.querySelectorAll('[data-sim-tab]').forEach(button => button.addEventListener('click', () => {
     showSimTab(button.dataset.simTab);
@@ -1548,8 +1555,11 @@
     if (state.selectedSave && event.detail && state.selectedSave.id === event.detail.lineupId) loadLineupSaves(state.selectedSave.id);
   });
   window.addEventListener('fc:navigate', event => {
-    if (event.detail && event.detail.view === 'simulation' && state.user) {
-      loadLineupSaves(state.selectedSave && state.selectedSave.id || undefined);
+    state.workspace?.show('hub');
+    const detail=$('#trade-player-dialog');if(detail?.open)detail.close();
+    if (event.detail?.view === 'simulation' && state.user) {
+      if(state.context && state.selectedSave && !state.saveLoading)loadTradeContext();
+      else if(!state.saveLoading)loadLineupSaves(state.selectedSave?.id);
     }
   });
   if (window.fcWorkspaceControls) {

@@ -32,7 +32,7 @@ Tomcat日志见 `.runtime/tomcat/logs/console.err`；WildFly见 `.runtime/wildfl
 
 ## 迁移链
 
-迁移目录为 `football-persistence/src/main/resources/db/migration/`，**V001–V013历史内容、名称和次序不可改写**。JPA仅validate，不自动迁移。
+迁移目录为 `football-persistence/src/main/resources/db/migration/`，**V001–V016历史内容、名称和次序不可改写**。JPA仅validate，不自动迁移。
 
 | 范围 | 内容 |
 |---|---|
@@ -40,8 +40,11 @@ Tomcat日志见 `.runtime/tomcat/logs/console.err`；WildFly见 `.runtime/wildfl
 | V003–V010 | 模拟财务合同、审计、交换条款、现金方向、俱乐部策略、租借工资及资料 |
 | V011 / V012 | 文件名/SHA256迁移记录、交易规则配置快照 |
 | V013 | 独立阵容存档、一档一场景与创建幂等约束 |
+| V014 | 对话 Agent、模型配置与执行记录 |
+| V015 | 买入谈判任务与状态 |
+| V016 | 球员训练会话与能力增益 |
 
-当前configure_peer生成的peer-bootstrap.sql包含完整V001–V013，并在每份执行后登记原文件SHA256。仅对新库执行一次，之后不重复迁移DDL。旧版本生成物可能只含V001/V002：先核对结构、原SQL摘要与已执行情况，登记基线历史，再依次应用缺失迁移。不能因V011使用IF NOT EXISTS创建记录表就重跑其他已执行迁移。
+当前configure_peer生成的peer-bootstrap.sql包含完整V001–V016，并在每份执行后登记原文件SHA256。仅对新库执行一次，之后不重复迁移DDL。旧版本生成物可能只含V001/V002：先核对结构、原SQL摘要与已执行情况，登记基线历史，再依次应用缺失迁移。不能因V011使用IF NOT EXISTS创建记录表就重跑其他已执行迁移。
 
 每次明确指定一份迁移及目标：
 
@@ -55,7 +58,7 @@ database.py对已登记同SHA文件跳过、不同SHA拒绝，禁止DROP/TRUNCAT
 
 ## 数据导入与发布回退
 
-管理台登记REAL/GAME/CATALOG包 → 导入 → 审查 → 发布版本 → 创建清单 → 激活。publish_initial_data.py仅用于核对过的原包初始环境，遇到活动发布或待审问题会停止；未知包使用人工审查。原ZIP/CSV保持只读，重新导入不删除个人/模拟状态。
+管理台登记REAL/GAME/CATALOG包 → 导入 → 审查 → 发布版本 → 创建清单 → 激活。普通 Git 检出使用管理台完成首次发布。publish_initial_data.py 依赖历史交付 MANIFEST.sha256，仅用于持有该原始清单且核对过的初始环境，遇到活动发布或待审问题会停止；未知包使用人工审查。原ZIP/CSV保持只读，重新导入不删除个人/模拟状态。
 
 回退发布只激活历史清单，带expectedVersion与幂等键。它不等于代码回滚或数据库恢复。账号改密后工具所读本机密码文件需与实际账号一致，密码不打印。
 

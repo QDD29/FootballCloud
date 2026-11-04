@@ -14,7 +14,7 @@
 
 | 方法与路径 | 参数与结果 |
 |---|---|
-| `GET /me/lineup-saves/{saveId}/training/players` | 当前效力于本队的模拟球员，附活动训练摘要 |
+| `GET /me/lineup-saves/{saveId}/training/players` | 当前效力于本队的模拟球员，附活动训练摘要；`subjectRef` 为只读原始来源标识，供头像等来源资源使用，模拟 `id` 仍用于训练操作 |
 | `GET /me/lineup-saves/{saveId}/training/preview` | 查询参数 `playerId,direction,tier`；返回三个属性的基准、当前值、预计增益、预计值、`finishesAt` 和 `previewHash`，无业务写入 |
 | `GET /me/lineup-saves/{saveId}/training/players/{playerId}/recommendations` | 固定发布中最近 5 场可靠出场的推荐依据；身份或指标不足返回原因，仍可手动训练 |
 | `GET /me/lineup-saves/{saveId}/training/players/{playerId}/abilities` | 当前存档内模拟能力投影及独立增益，每项含label、baselineKnown、baselineValue、value、simulationBonus；未知原始值仍为 `null`，封顶不会改变基准 |

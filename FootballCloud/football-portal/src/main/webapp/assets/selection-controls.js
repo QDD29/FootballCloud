@@ -40,7 +40,7 @@
     const trigger = button('选择球员', () => {
       if (select.disabled || !select.children.length) return;
       page = 1; search.value = ''; render(); dialog.showModal(); search.focus();
-    }, 'quiet-button training-player-trigger');
+    }, 'primary-button training-player-trigger');
     function render() {
       const keyword = search.value.trim().toLocaleLowerCase();
       const options = [...select.children].filter(o => o.value && (!keyword || o.textContent.toLocaleLowerCase().includes(keyword)));
@@ -57,7 +57,7 @@
     }
     function sync() {
       const selected = [...select.children].find(o => o.value === select.value);
-      trigger.textContent = selected ? `球员：${selected.textContent} · 更换` : '选择球员';
+      trigger.textContent = selected ? '更换球员' : '选择球员';
       trigger.disabled = select.disabled || !select.children.length;
       if (select.disabled) close();
     }

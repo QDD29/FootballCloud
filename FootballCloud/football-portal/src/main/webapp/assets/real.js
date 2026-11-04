@@ -115,8 +115,8 @@
     return action(label, 'real-glass-button real-favorite-button', () => window.dispatchEvent(new CustomEvent('fc:add-favorite', { detail: { type, subjectId, ...(version ? { version } : {}) } })));
   }
   function seasonLabel() { return (els.season.selectedOptions[0] && els.season.selectedOptions[0].textContent || '已发布赛季').split(' · ')[0]; }
-  function teamName(id) { return state.teamNames.get(id) || display(id, '未知球队'); }
-  function playerName(id) { return state.playerNames.get(id) || display(id, '未知球员'); }
+  function teamName(id) { return state.teamNames.get(id) || display(id, '—'); }
+  function playerName(id) { return state.playerNames.get(id) || display(id, '—'); }
   function kickoff(value) { if (!value) return '时间未提供'; const date = new Date(value); return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat('zh-CN', { timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(date) + ' UTC'; }
   function items(data) { if (Array.isArray(data)) return data; if (data && Array.isArray(data.items)) return data.items; return []; }
   function metaTotal(response, fallback) { return Number(response.meta && response.meta.total !== undefined ? response.meta.total : fallback); }
@@ -773,7 +773,7 @@
       if (matchesRes) remoteDetailList(results, node('div', 'real-team-results'), matchesRes, matchSize, resultsPath, (list, match) => list.append(fixtureLine(match)), detailSerial, revision);
       else results.append(node('p', 'real-empty', publicationVersion ? '历史目录版本未绑定此页的比赛结果。' : '比赛结果暂时无法读取，请重试。'));
       if (revision !== state.releaseRevision || detailSerial !== state.detailSerial) return;
-      mountGlassDetail('team', hero, [{ label: '球队概览', element: overview }, { label: '赛季球员', element: roster }, { label: '比赛结果', element: results }], '球队名单为赛季记录，不代表当前合同归属。', { type: 'TEAM', subjectId: id, version: publicationVersion }, '球队概览');
+      mountGlassDetail('team', hero, [{ label: '球队概览', element: overview }, { label: '赛季球员', element: roster }, { label: '比赛结果', element: results }], '', { type: 'TEAM', subjectId: id, version: publicationVersion }, '球队概览');
     } catch (error) { if (revision === state.releaseRevision && detailSerial === state.detailSerial) showDetail('球队详情不可用', [['球队ID', id]], app.failureMessage(error)); }
   }
   async function showPlayer(id, seasonId, publicationVersion) {
@@ -805,7 +805,7 @@
       if (seasonAssociation) {
         const association = node('div', 'real-player-association');
         association.append(media('team', seasonAssociation.teamId, teamName(seasonAssociation.teamId), 'real-player-association-crest'), named('span', '', teamName(seasonAssociation.teamId)));
-        association.title = '赛季来源关联，不代表当前合同归属';
+        association.title = '赛季球队';
         copy.append(association);
       }
       hero.append(copy);
@@ -852,7 +852,7 @@
       const matches = Array.isArray(stats.playerMatches) ? stats.playerMatches : [];
       const recent = playerMatchHistory(matches, publicationVersion);
       if (revision !== state.releaseRevision || detailSerial !== state.detailSerial) return;
-      mountGlassDetail('player', hero, [{ label: '数据概览', element: overview }, { label: '逐场记录', element: recent }, { label: '来源关联', element: associations }], publicationVersion && !publicationVersion.startsWith('real-') ? '此目录版本暂无比赛统计。' : '历史球队记录不代表当前合同归属；能力数据单独展示。', { type: 'PLAYER', subjectId: id, version: publicationVersion }, '数据概览');
+      mountGlassDetail('player', hero, [{ label: '数据概览', element: overview }, { label: '逐场记录', element: recent }, { label: '来源关联', element: associations }], '', { type: 'PLAYER', subjectId: id, version: publicationVersion }, '数据概览');
     } catch (error) { if (revision === state.releaseRevision && detailSerial === state.detailSerial) showDetail('球员详情不可用', [['球员ID', id]], app.failureMessage(error)); }
   }
   function playerMatchHistory(matches, publicationVersion) {

@@ -160,7 +160,7 @@ function read(options) { return context.readTradeExtras(extras(options),{}); }
  vm.runInContext(section('  async function loadObligations(','  async function loadAllTradeRows('),context);
  const old=context.loadObligations();state.tradeSerial++;const latest=context.loadObligations();
  pending.slice(4).forEach(item=>item.resolve({data:[],meta:{total:0}}));await latest;
- assert.equal(statuses.at(-1).text,'0 项待办');
+ assert.equal(statuses.at(-1).text,'','successful list loading does not add a duplicate status strip');
  const count=statuses.length;pending[0].reject(new Error('stale failure'));pending.slice(1,4).forEach(item=>item.resolve({data:[],meta:{total:0}}));await old;assert.equal(statuses.length,count);
  // Exercise the actual command functions with delayed network/confirmation results.
  function raceHarness() {
@@ -223,7 +223,7 @@ function read(options) { return context.readTradeExtras(extras(options),{}); }
    const h=raceHarness(),old=h.ctx.loadTransfers();h.ui.transferPlayer.value='new';const latest=h.ctx.loadTransfers();
    h.pending[1].resolve({data:{transfers:[{playerId:'new-player',fromClub:'seller',toClub:'buyer',type:'PERMANENT',completedAt:1,fee:'100'}]}});await latest;
    const text=h.feedback.at(-1).text,rows=h.ui.transfers.children.length;h.pending[0].reject(new Error('STALE_HISTORY'));await old;
-   assert.equal(h.feedback.at(-1).text,text);assert.equal(h.ui.transfers.children.length,rows);assert.match(text,/1 笔/);
+   assert.equal(h.feedback.at(-1).text,text);assert.equal(h.ui.transfers.children.length,rows);assert.equal(text,'');assert.equal(rows,1,'the latest transfer is still rendered');
    const staleSuccess=h.ctx.loadTransfers();h.change('club');h.pending[2].resolve({data:{transfers:[]}});await staleSuccess;assert.equal(h.ui.transfers.children.length,rows);
    const staleScene=h.ctx.loadTransfers();h.change('scene');h.pending[3].reject(new Error('OLD_SCENE'));await staleScene;assert.notEqual(h.feedback.at(-1).text,'OLD_SCENE');
    const currentFailure=h.ctx.loadTransfers();h.pending[4].reject(new Error('CURRENT_HISTORY'));await currentFailure;assert.equal(h.feedback.at(-1).text,'CURRENT_HISTORY');

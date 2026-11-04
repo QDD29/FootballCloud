@@ -280,7 +280,7 @@
    for (const asset of exchangeAssets) {
     const player = exchangePlayers.find(p => p.id === asset.playerId);
     exchange.append(el('p', player && player.name ? player.name : '球员姓名待核对'));
-    facts(exchange, [['接收球队', target.fromClubName], ['新合同年薪', money(asset.annualSalary)], ['新合同年限', asset.contractYears], ['队内定位', roles[asset.squadRole] || '未知']]);
+    facts(exchange, [['接收球队', target.fromClubName], ['新合同年薪', money(asset.annualSalary)], ['新合同年限', asset.contractYears], ['队内定位', roles[asset.squadRole] || '—']]);
    }
    if (exchangeNamesMissing) exchange.append(el('p', '当前确认卡缺少球员姓名，请重新核对方案后生成新卡。'));
    card.append(exchange);
@@ -317,7 +317,7 @@
   if(window.fcMedia&&window.fcMedia.image)card.append(window.fcMedia.image('player',portrait,name,'agent-player-photo'));else card.append(el('span','暂无头像','agent-player-photo agent-player-placeholder'));
   const info=el('div',null,'agent-player-copy');info.append(el('h4',(index==null?'':(index+1)+'. ')+name));
   const age=p.age!=null?p.age:p.values&&p.values.age,position=p.position||p.values&&p.values.position;
-  info.append(el('p',[p.clubName||(p.availability==='FREE_AGENT'?'模拟自由球员':'所属球队未知'),position||'位置未知',age==null?null:age+' 岁（项目）'].filter(Boolean).join(' · '),'agent-hint'));
+  info.append(el('p',[p.clubName||(p.availability==='FREE_AGENT'?'模拟自由球员':''),position||'',age==null?null:age+' 岁（项目）'].filter(Boolean).join(' · '),'agent-hint'));
   const validReal=typeof real==='string'&&real.startsWith('REAL:'),validGame=typeof game==='string'&&game.startsWith('GAME:FC26:PLAYER:')&&snapshot;
   if(validReal||validGame){const link=el('a',validReal?'查看球员详情 ↗':'查看 FC 资料 ↗','agent-player-detail');link.href=validReal?'#players':'#game';link.setAttribute('aria-label','查看 '+name+(validReal?' 的球员详情':' 的 FC 资料'));link.addEventListener('click',event=>{event.preventDefault();attempt(async()=>{await close();window.dispatchEvent(new CustomEvent(validReal?'fc:open-real-record':'fc:open-game-player',{detail:validReal?{type:'PLAYER',subjectId:real,seasonId:profile.seasonId||undefined}:{subjectId:game,version:snapshot}}));});});info.append(link);}else info.append(el('small','详情暂未关联','agent-hint'));
   card.append(info);return card;
@@ -331,11 +331,11 @@
   sourceInfo.append(el('p',report.scope,'agent-hint'));
   sourceInfo.append(el('p', report.verifiedExplanation && ['SCOUTING_FACTS_V1','SCOUTING_FACTS_V2'].includes(report.verifiedExplanation.version) ? '依据项目数据生成。' : '历史版本数据，可重新查询。', 'agent-hint'));
   if(report.generatedAt)sourceInfo.append(el('p','更新于 '+new Date(report.generatedAt).toLocaleString(),'agent-hint'));
-  const shown = report.players.length, numeric = value => value === null || value === undefined || String(value).trim() === '' ? '未知' : String(value);
+  const shown = report.players.length, numeric = value => value === null || value === undefined || String(value).trim() === '' ? '—' : String(value);
   const metricDefs=Array.isArray(report.metricDefinitions)?report.metricDefinitions:[], metricLabels=Object.fromEntries(metricDefs.map(d=>[d.code,d.label])), extraMetrics=metricDefs.filter(d=>d.focused&&!['overallrating','potential'].includes(d.code));
   if (kind === 'squad_analysis') {
    const summary = report.summary || {}, finance = report.finance || {};
-   facts(card, [['可用球员', `${summary.totalPlayers} 人（读取 ${summary.observedPlayers} 人）`], ['已知总评均值', summary.meanKnownOverall == null ? '未知' : `${summary.meanKnownOverall}（${summary.knownOverallCount} 人有数据）`], ['可用预算', money(finance.availableBudget)], ['已预留义务', money(finance.reservedObligations)]]);
+   facts(card, [['可用球员', `${summary.totalPlayers} 人（读取 ${summary.observedPlayers} 人）`], ['已知总评均值', summary.meanKnownOverall == null ? '—' : `${summary.meanKnownOverall}（${summary.knownOverallCount} 人有数据）`], ['可用预算', money(finance.availableBudget)], ['已预留义务', money(finance.reservedObligations)]]);
    const assessment=report.squadAssessment;
    if(assessment&&assessment.version==='SQUAD_ASSESSMENT_V1'){
     card.append(el('p',assessment.coverageText));const advice=el('ul',null,'agent-squad-advice');
@@ -344,16 +344,16 @@
     for(const group of assessment.positionGroups||[]){const row=el('section');row.append(el('h4',`${group.label} ${group.position} · 已知可踢 ${group.eligibleCount} 人`));facts(row,[['主位置人数',group.primaryCount],['当前阵型需求',group.requiredCount]]);if(group.depthNote)row.append(el('p',group.depthNote,'agent-hint'));facts(row,Object.entries(group.metrics||{}).map(([code,s])=>[metricLabels[code]||code,`已知 ${s.knownCount} 人 · 均值 ${numeric(s.mean)} · 最低 ${numeric(s.min)} / 最高 ${numeric(s.max)}`]));coverage.append(row);}card.append(coverage);sourceInfo.append(el('p',assessment.basis,'agent-hint'));
    }else{const positions = Object.entries(summary.knownPositions || {}).map(([name, count]) => `${name} ${count} 人`);card.append(el('p', positions.length ? '项目已知位置：' + positions.join('、') : '项目未提供可核实的位置，当前不能判断哪个位置最薄弱。'));}
    if (!summary.complete) card.append(el('p', '本次名单未全部读取，统计仅代表当前样本。', 'agent-hint'));
-   if(extraMetrics.length){const statistics=el('details');statistics.append(el('summary','查看全队能力统计'));facts(statistics,extraMetrics.map(d=>{const s=(report.metricStatistics||{})[d.code]||{};return [d.label,`已知均值 ${numeric(s.mean)} · 已知 ${s.knownCount||0} 人 / 未知 ${s.missingCount||0} 人`];}));card.append(statistics);}
+   if(extraMetrics.length){const statistics=el('details');statistics.append(el('summary','查看全队能力统计'));facts(statistics,extraMetrics.map(d=>{const s=(report.metricStatistics||{})[d.code]||{};return [d.label,`已知均值 ${numeric(s.mean)} · ${s.knownCount||0} 人有数据`];}));card.append(statistics);}
   } else {
    const sorts = {simulatedValue:'模拟估值', overallrating:'FC 总评', potential:'FC 潜力', age:'项目年龄', salary:'项目年薪', name:'姓名', club:'球队', contractDaysRemaining:'合同剩余天数', gameContractEndYear:'FC快照到期年份（仅年份）', releaseClauseAmount:'模拟解约金', requestedOrder:'指定球员顺序'};
-   card.append(el('p', `展示 ${shown} 人 / 符合范围 ${meta.total == null ? '未知' : meta.total} 人${kind === 'candidates' ? ` · 第 ${meta.page || 1} 页` : ''}`));
+   card.append(el('p', `展示 ${shown} 人 / 符合范围 ${meta.total == null ? '—' : meta.total} 人${kind === 'candidates' ? ` · 第 ${meta.page || 1} 页` : ''}`));
    if (meta.sortBy) card.append(el('p', `排序：${sorts[meta.sortBy] || metricLabels[meta.sortBy] || meta.sortBy}${meta.sortBy === 'requestedOrder' ? '' : meta.sortDirection === 'desc' ? '，从高到低' : '，从低到高'}`, 'agent-hint'));
    if (kind === 'candidates') {
     if (meta.orderingNote) card.append(el('p', meta.orderingNote, 'agent-hint'));
     if (meta.remainingAfterPage != null) card.append(el('p', `共 ${meta.totalPages} 页；本页之后还剩 ${meta.remainingAfterPage} 人。`, 'agent-hint'));
     const labels = {q:'关键词', keyword:'关键词', position:'位置', positions:'位置', leagueId:'联赛', clubId:'球队', originType:'资料来源', contractStatus:'合同状态', birthDateMin:'生日下限', birthDateMax:'生日上限', gameJoinDateMin:'FC原球队入队日期下限', gameJoinDateMax:'FC原球队入队日期上限', preferredFoot:'惯用脚', ageMin:'最低年龄', ageMax:'最高年龄', simulatedValueMin:'模拟估值下限（GBP）', simulatedValueMax:'模拟估值上限（GBP）', salaryMin:'年薪下限（GBP）', salaryMax:'年薪上限（GBP）', overallMin:'最低 FC 总评', overallMax:'最高 FC 总评', potentialMin:'最低 FC 潜力', potentialMax:'最高 FC 潜力', attributeCode:'项目能力指标', minValue:'指标下限', maxValue:'指标上限', ranges:'能力区间', contractDaysMin:'合同剩余天数下限', contractDaysMax:'合同剩余天数上限', gameContractEndYearMin:'FC快照到期年份下限', gameContractEndYearMax:'FC快照到期年份上限', releaseClauseMin:'模拟解约金下限（GBP）', releaseClauseMax:'模拟解约金上限（GBP）'};
-    const sourceCriteria=report.criteria||{}, criteria = Object.entries(sourceCriteria).filter(([key]) => labels[key]&&!['attributeCode','minValue','maxValue','ranges'].includes(key)).map(([key, value]) => [labels[key], key==='preferredFoot'?({LEFT:'左脚',RIGHT:'右脚',UNKNOWN:'未知'}[value]||String(value)):String(value)]);
+    const sourceCriteria=report.criteria||{}, criteria = Object.entries(sourceCriteria).filter(([key]) => labels[key]&&!['attributeCode','minValue','maxValue','ranges'].includes(key)).map(([key, value]) => [labels[key], key==='preferredFoot'?({LEFT:'左脚',RIGHT:'右脚',UNKNOWN:'—'}[value]||String(value)):String(value)]);
     const interval=r=>[r.min==null?'':`至少 ${r.min}`,r.max==null?'':`至多 ${r.max}`].filter(Boolean).join('，')||'须有已知值';
     if(sourceCriteria.attributeCode)criteria.push([metricLabels[sourceCriteria.attributeCode]||sourceCriteria.attributeCode,interval({min:sourceCriteria.minValue,max:sourceCriteria.maxValue})]);
     if(sourceCriteria.ranges)try{for(const r of JSON.parse(sourceCriteria.ranges))criteria.push([metricLabels[r.code]||r.code,interval(r)]);}catch(_){criteria.push(['能力范围','资料无法读取，请重新查询']);}
@@ -361,9 +361,9 @@
    }
   }
   const missing = report.missingCounts || {}, missingLabels = {position:'位置', age:'年龄', annualSalary:'年薪', overallrating:'总评', potential:'潜力'};
-  const gaps = Object.entries(missingLabels).filter(([k]) => missing[k] > 0).map(([k, label]) => `${label} ${missing[k]} 人未知`);
+  const gaps = Object.entries(missingLabels).filter(([k]) => missing[k] > 0).map(([k, label]) => `${label} ${missing[k]} 人暂无数据`);
   if (gaps.length) sourceInfo.append(el('p', '缺少资料：' + gaps.join('；'), 'agent-hint'));
-  const metricGaps=extraMetrics.filter(d=>(report.metricMissingCounts||{})[d.code]>0).map(d=>`${d.label} ${report.metricMissingCounts[d.code]} 人未知`);if(metricGaps.length)sourceInfo.append(el('p','关注指标的资料缺口：'+metricGaps.join('；'),'agent-hint'));
+  const metricGaps=extraMetrics.filter(d=>(report.metricMissingCounts||{})[d.code]>0).map(d=>`${d.label} ${report.metricMissingCounts[d.code]} 人暂无数据`);if(metricGaps.length)sourceInfo.append(el('p','关注指标的资料缺口：'+metricGaps.join('；'),'agent-hint'));
   if(kind==='comparison'&&report.players.length){const wrap=el('div',null,'agent-comparison'),table=el('table');const head=el('tr');head.append(el('th','指标'));report.players.forEach(p=>head.append(el('th',p.name)));table.append(head);const rows=[['FC 总评',p=>numeric((p.gameAttributes||{}).overallrating)],['FC 潜力',p=>numeric((p.gameAttributes||{}).potential)],['模拟估值',p=>money(p.simulatedValuation)],...extraMetrics.map(d=>[d.label,p=>numeric((p.gameAttributes||{})[d.code])])];for(const [label,value] of rows){const row=el('tr');row.append(el('th',label));report.players.forEach(p=>row.append(el('td',value(p))));table.append(row);}wrap.append(table);card.append(wrap);}
   const list = el(kind === 'squad_analysis' ? 'details' : 'div', null, 'agent-candidate-list');
   if (kind === 'squad_analysis') list.append(el('summary', `查看 ${shown} 名球员的项目数据`));
@@ -372,7 +372,7 @@
    const attrs = p.gameAttributes || {}, status = {AVAILABLE:'读取时可谈判', FREE_AGENT:'已确认模拟自由球员', NEGOTIATION_LOCKED:'已被报价占用', LOANED_OUT:'租借中', PENDING_REVIEW:'归属待核对'};
    if(kind!=='comparison')facts(row, [['FC 总评 / 潜力', `${numeric(attrs.overallrating)} / ${numeric(attrs.potential)}`], ['模拟估值', money(p.simulatedValuation)]]);
    if(extraMetrics.length&&kind!=='comparison'){const metrics=el(extraMetrics.length>5?'details':'div');if(extraMetrics.length>5)metrics.append(el('summary',`查看 ${extraMetrics.length} 项关注能力`));facts(metrics,extraMetrics.map(d=>[d.label,numeric(attrs[d.code])]));row.append(metrics);}
-   const playerInfo=el('details');playerInfo.append(el('summary','球员资料'));facts(playerInfo,[['位置',p.position||'未知'],...(p.positionOrigin==='GAME_FC26'?[['主位置',p.primaryPosition||'未知'],['兼任位置',(p.secondaryPositions||[]).join(' / ')||'无已知兼任'],['位置来源','FC26 游戏快照']]:[]),['项目年薪',p.annualSalary==null?'未知，需协商':money(p.annualSalary)],['年龄（模拟设定）',numeric(p.age)],['状态',status[p.availability]||'未知']]);
+   const playerInfo=el('details');playerInfo.append(el('summary','球员资料'));facts(playerInfo,[['位置',p.position||'—'],...(p.positionOrigin==='GAME_FC26'?[['主位置',p.primaryPosition||'—'],['兼任位置',(p.secondaryPositions||[]).join(' / ')||'无已知兼任'],['位置来源','FC26 游戏快照']]:[]),['项目年薪',p.annualSalary==null?'待协商':money(p.annualSalary)],['年龄（模拟设定）',numeric(p.age)],['状态',status[p.availability]||'—']]);
    playerInfo.append(el('p', '潜力减总评：' + numeric(p.ratingGap) + '（算术差，不是成长预测）', 'agent-hint'));
    const source = {SIMULATED_FROM_GAME_RATING:'根据游戏能力规则计算', SIMULATED_DEFAULT:'默认模拟规则估值', SIMULATED_USER:'用户模拟设定'};
    playerInfo.append(el('p', source[p.valuationSource] || '项目模拟估值', 'agent-hint'));row.append(playerInfo);
@@ -384,8 +384,8 @@
  function scoutingBrief(report) {
   if(!report||!report.verifiedExplanation||!['SCOUTING_FACTS_V1','SCOUTING_FACTS_V2'].includes(report.verifiedExplanation.version))return null;
   const players=report.players||[],kind=report.reportType;
-  if(kind==='squad_analysis'){const s=report.summary||{},f=report.finance||{},a=report.squadAssessment;let text=`球队共有 ${s.totalPlayers} 人${s.complete?'':'，本次只读取其中 '+s.observedPlayers+' 人'}，已知总评均值 ${s.meanKnownOverall==null?'未知':s.meanKnownOverall}。\n可用预算 ${money(f.availableBudget)}。`;if(a&&a.version==='SQUAD_ASSESSMENT_V1'){text+='\n'+a.coverageText;const recommendations=a.recommendations||[],lines=[...recommendations.filter(r=>['POSITION_GAP','DEPTH'].includes(r.kind)).slice(0,1),...recommendations.filter(r=>!['COVERAGE','POSITION_GAP','DEPTH'].includes(r.kind)).slice(0,3)];for(const r of lines)text+='\n'+r.text;}else if(!Object.keys(s.knownPositions||{}).length)text+='\n缺少位置资料，暂时无法判断哪个位置需要补强。';return text;}
-  if(kind==='candidates'&&players.length&&report.criteria&&report.criteria.sortBy==='overallrating'&&report.criteria.sortDirection==='desc'){return (report.criteria.scope==='ALL_PLAYERS'?'在当前存档全部球员中':'在当前可交易候选中')+'，按总评降序：'+players.map(p=>p.name+'（'+(p.gameAttributes&&p.gameAttributes.overallrating!=null?p.gameAttributes.overallrating:'未知')+'）').join('、')+'。同分球员不分高下。';}
+  if(kind==='squad_analysis'){const s=report.summary||{},f=report.finance||{},a=report.squadAssessment;let text=`球队共有 ${s.totalPlayers} 人${s.complete?'':'，本次只读取其中 '+s.observedPlayers+' 人'}，已知总评均值 ${s.meanKnownOverall==null?'—':s.meanKnownOverall}。\n可用预算 ${money(f.availableBudget)}。`;if(a&&a.version==='SQUAD_ASSESSMENT_V1'){text+='\n'+a.coverageText;const recommendations=a.recommendations||[],lines=[...recommendations.filter(r=>['POSITION_GAP','DEPTH'].includes(r.kind)).slice(0,1),...recommendations.filter(r=>!['COVERAGE','POSITION_GAP','DEPTH'].includes(r.kind)).slice(0,3)];for(const r of lines)text+='\n'+r.text;}else if(!Object.keys(s.knownPositions||{}).length)text+='\n缺少位置资料，暂时无法判断哪个位置需要补强。';return text;}
+  if(kind==='candidates'&&players.length&&report.criteria&&report.criteria.sortBy==='overallrating'&&report.criteria.sortDirection==='desc'){return (report.criteria.scope==='ALL_PLAYERS'?'在当前存档全部球员中':'在当前可交易候选中')+'，按总评降序：'+players.map(p=>p.name+'（'+(p.gameAttributes&&p.gameAttributes.overallrating!=null?p.gameAttributes.overallrating:'—')+'）').join('、')+'。同分球员不分高下。';}
   if(kind==='candidates')return players.length?`找到 ${report.meta&&report.meta.total!=null?report.meta.total:players.length} 名符合条件的球员，本次展示 ${players.length} 名。可以继续比较，或选择交易方向。`:'没有找到符合当前条件的球员。可以调整筛选条件后再找。';
   if(kind!=='comparison')return null;
   const labels=Object.fromEntries((report.metricDefinitions||[]).map(d=>[d.code,d.label]));labels.overallrating='总评';labels.potential='潜力';labels.simulatedValuation='模拟估值';labels.annualSalary='项目年薪';
@@ -396,7 +396,7 @@
    else if(['GT','LT'].includes(c.relation))lines.push(`${c.relation==='GT'?left.name:right.name} 的${label}高 ${c.difference}（${left.name} ${c.leftValue} / ${right.name} ${c.rightValue}）。`);
   }
   const costs=claims.find(c=>c.field==='simulatedValuation');if(costs){const left=players.find(p=>p.id===costs.leftPlayerId),right=players.find(p=>p.id===costs.rightPlayerId);if(left&&right)lines.push(`模拟估值：${left.name} ${money(costs.leftValue)}，${right.name} ${money(costs.rightValue)}。`);}
-  if(!lines.length)return '已整理所选球员的已知数据。缺失的指标标为未知，不能据此比较高低。';
+  if(!lines.length)return '已整理所选球员的已知数据。缺失指标显示为—。';
   return lines.join('\n');
  }
  function reportForMessage(run,message){
@@ -437,7 +437,7 @@
    if(state.run.status==='WAITING_INPUT'&&state.run.recruitment&&requirements&&Number(requirements.latestUserSequence)===latest&&(requirements.unresolved||[]).includes('operation')){const choices=el('div',null,'agent-quick-replies');for(const op of state.run.recruitment.direction==='OUTGOING'?['SELL','LOAN_OUT']:['BUY','LOAN_IN','SWAP']){const run=state.run,choice=button(operationLabels[op],()=>answerDirection(run,op));choice.disabled=state.busy||state.needsSync||!!state.switchToken||!!state.localCommands;choices.append(choice);}messages.append(choices);}
    for (const card of scoutingCards(state.run)) messages.append(card);
    if (!state.needsSync && !state.pendingMessage && !state.localCommands && state.run.approval && state.run.approval.status === 'PENDING') messages.append(approvalCard(state.run.approval));
-   if (state.run.evidence.length) { const sources = el('details', null, 'agent-evidence'); sources.append(el('summary', `外部参考来源（${state.run.evidence.length}，待核实）`)); for (const e of state.run.evidence) { const item = el('p'); try { const u = new URL(e.url); if (['http:', 'https:'].includes(u.protocol)) { const a = el('a', e.title || e.url); a.href = u.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; item.append(a); } } catch (_) {} item.append(el('small', ` · ${e.publishedAt || '发布日期未知'} · 读取于 ${new Date(e.retrievedAt).toLocaleString()}`)); sources.append(item); } messages.append(sources); }
+   if (state.run.evidence.length) { const sources = el('details', null, 'agent-evidence'); sources.append(el('summary', `外部参考来源（${state.run.evidence.length}，待核实）`)); for (const e of state.run.evidence) { const item = el('p'); try { const u = new URL(e.url); if (['http:', 'https:'].includes(u.protocol)) { const a = el('a', e.title || e.url); a.href = u.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; item.append(a); } } catch (_) {} item.append(el('small', ` · ${e.publishedAt || '—'} · 读取于 ${new Date(e.retrievedAt).toLocaleString()}`)); sources.append(item); } messages.append(sources); }
   }
   if (scroll) messages.scrollTop = messages.scrollHeight;
  }

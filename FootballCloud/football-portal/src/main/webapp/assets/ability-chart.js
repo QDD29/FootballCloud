@@ -10,8 +10,8 @@
     s.values.forEach((v,i)=>{if(v!==null){const p=point(i,v);shape('circle',{...attrs,cx:p[0],cy:p[1],r:3});}});
    });wrap.append(svg);
   }
-  const legend=document.createElement('p');legend.className='ability-legend';legend.textContent=data.series.map((s,i)=>`${i?'虚线':'实线'}：${s.label}`).join('　');wrap.append(legend);
-  const table=document.createElement('table');table.className='data-table ability-values';const header=document.createElement('tr');['原始属性',...data.series.map(s=>s.label)].forEach(text=>{const th=document.createElement('th');th.textContent=text;header.append(th);});const head=document.createElement('thead');head.append(header);table.append(head);const body=document.createElement('tbody');data.axes.forEach((a,i)=>{const row=document.createElement('tr');[a.label,...data.series.map(s=>s.values[i]===null?'未知':String(s.values[i]))].forEach(text=>{const cell=document.createElement('td');cell.textContent=text;row.append(cell);});body.append(row);});table.append(body);wrap.append(table);host.append(wrap);
+  const legend=document.createElement('p');legend.className='ability-legend';legend.textContent=data.series.map((s,i)=>`${i?'虚线':'实线'}：${s.label}`).join('　');if(input.showLegend!==false)wrap.append(legend);
+  const table=document.createElement('table');table.className='data-table ability-values';const header=document.createElement('tr');['原始属性',...data.series.map(s=>s.label)].forEach(text=>{const th=document.createElement('th');th.textContent=text;header.append(th);});const head=document.createElement('thead');head.append(header);table.append(head);const body=document.createElement('tbody');data.axes.forEach((a,i)=>{const row=document.createElement('tr');[a.label,...data.series.map(s=>s.values[i]===null?'—':String(s.values[i]))].forEach(text=>{const cell=document.createElement('td');cell.textContent=text;row.append(cell);});body.append(row);});table.append(body);if(input.showTable!==false)wrap.append(table);host.append(wrap);
  }
  return {model,render};
 });

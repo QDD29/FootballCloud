@@ -29,7 +29,8 @@ class Element {
     return event;
   }
   dispatchEvent(event) { this.dispatched = this.fire(event.type, event); return true; }
-  showModal() { this.open = true; }
+  show() { this.open = true; this.modal = false; }
+  showModal() { this.open = true; this.modal = true; }
   close() { this.open = false; }
   focus() { this.focused = true; }
   matches(selector) {
@@ -55,6 +56,7 @@ function simple(el, selector) {
 function el(tag, className = '', id) { const item = new Element(tag); item.className = className; if (id) item.id = id; return item; }
 function field(input) { const label = el('label', 'filter-field'); label.append(input); return label; }
 const window = {};
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../football-portal/src/main/webapp/assets/market-workspace.js'), 'utf8'), {window});
 vm.runInNewContext(source, { window, document: { createElement: tag => el(tag) }, console, Event: class { constructor(type, options) { this.type = type; Object.assign(this, options); } } });
 function fixture() {
   const host = el('div'), tabs = el('nav'), marketPanel = el('section', 'market-panel'), shortlistPanel = el('section', 'shortlist-panel'), composePanel = el('section', 'offer-compose-panel'), form = el('form');
@@ -91,6 +93,18 @@ function fixture() {
 }
 
 (async () => {
+  const entry=fixture();await entry.desk.enter();
+  assert.equal(entry.host.querySelector('.trade-desk-picker').modal,false,'first entry is an inline player directory');
+  entry.desk.leave('hub');assert.equal(entry.host.querySelector('.trade-desk-picker').open,false);
+  const item=entry.player('retained-draft','their');await entry.desk.choose(item);entry.form.elements.fee.value='987';
+  entry.desk.leave('hub');await entry.desk.enter();assert.equal(entry.calls.tabs.at(-1),'desk');assert.equal(entry.form.elements.fee.value,'987','returning to the home keeps unsaved fields');
+  const late=fixture();let navigation=1,finish;late.adapter.navigationToken=()=>navigation;late.setSync(()=>new Promise(resolve=>finish=resolve));
+  const selecting=late.desk.choose(late.player('late-player','their'));await new Promise(setImmediate);navigation++;late.desk.leave('hub');finish();await selecting;
+  assert.notEqual(late.calls.tabs.at(-1),'desk','a delayed selection must not reopen a page after returning home');
+  const shortlist=fixture();await shortlist.click('候选名单');
+  const savedList=shortlist.host.querySelector('.trade-shortlist-dialog');assert.equal(savedList.open,true);
+  assert.equal(savedList.querySelector('.shortlist-panel'),shortlist.adapter.shortlistPanel,'the existing shortlist controls remain inside the clean dialog');
+  shortlist.setContext({scenarioId:'another'});assert.equal(savedList.open,false,'changing saves closes old shortlist');
   const dropdown = fixture(), selectable = dropdown.player('dropdown-target', 'their');
   await dropdown.click('找球员');
   const quick = dropdown.host.querySelector('.trade-desk-player-select');
@@ -112,7 +126,11 @@ function fixture() {
   assert.equal(f.host.querySelector('[data-sim-tab="desk"]').textContent, '发起交易');
   assert.equal(f.host.querySelector('.trade-desk-picker').querySelector('.market-panel'), f.adapter.marketPanel, 'one real directory is moved, not copied');
   assert.equal(f.plus(true).disabled, true); assert.equal(f.adapter.composePanel.hidden, true);
+  assert.equal(f.plus(true).textContent, '添加球员', 'empty side has a named action instead of an unexplained plus');
+  assert.equal(f.host.querySelector('.trade-desk-body').querySelector('.offer-compose-panel'), f.adapter.composePanel, 'same canonical form lives beside the selection zone');
+  assert.equal(f.host.querySelector('.trade-desk').classList.contains('has-player'), false);
   assert.equal(await f.desk.choose(target), true); assert.deepEqual(f.calls.target, ['my']);
+  assert.equal(f.host.querySelector('.trade-desk').classList.contains('has-player'), true);
   assert.equal(f.adapter.composePanel.hidden, false); assert.equal(f.host.querySelector('.trade-desk-other').querySelector('.trade-desk-asset').dataset.playerId, 'target');
   assert.equal(f.plus(false), null, 'one primary on its side, never a false 2 + 2 deal');
   await f.plus(true).fire('click'); assert.equal(f.calls.search.at(-1), 'my');
@@ -165,6 +183,7 @@ function fixture() {
   assert.equal(directory.host.querySelector('.trade-desk-picker').open, false); assert.equal(directory.adapter.composePanel.hidden, true);
   // Old user/scenario/club results cannot produce a false completed UI.
   f.setContext({ userId: 'another-user' }); assert.equal(f.adapter.composePanel.hidden, true);
+  assert.equal(f.host.querySelector('.trade-desk').classList.contains('has-player'), false, 'context reset also resets the conditions layout');
   f.desk.onSaved({ id: 'old', playerId: 'free', scenarioId: 'scene', fromClub: 'SIMULATION:FREE_AGENT', toClub: 'my' }); assert.equal(f.adapter.composePanel.hidden, true);
   // Canonical submit remains responsible for server truth, but an empty or pending desk is blocked.
   const stopped = await f.form.fire('submit'); assert.equal(stopped.defaultPrevented, true);
