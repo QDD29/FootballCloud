@@ -29,7 +29,8 @@ class Element {
     return event;
   }
   dispatchEvent(event) { this.dispatched = this.fire(event.type, event); return true; }
-  showModal() { this.open = true; }
+  show() { this.open = true; this.modal = false; }
+  showModal() { this.open = true; this.modal = true; }
   close() { this.open = false; }
   focus() { this.focused = true; }
   matches(selector) {
@@ -55,6 +56,7 @@ function simple(el, selector) {
 function el(tag, className = '', id) { const item = new Element(tag); item.className = className; if (id) item.id = id; return item; }
 function field(input) { const label = el('label', 'filter-field'); label.append(input); return label; }
 const window = {};
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../football-portal/src/main/webapp/assets/market-workspace.js'), 'utf8'), {window});
 vm.runInNewContext(source, { window, document: { createElement: tag => el(tag) }, console, Event: class { constructor(type, options) { this.type = type; Object.assign(this, options); } } });
 function fixture() {
   const host = el('div'), tabs = el('nav'), marketPanel = el('section', 'market-panel'), shortlistPanel = el('section', 'shortlist-panel'), composePanel = el('section', 'offer-compose-panel'), form = el('form');
@@ -91,6 +93,14 @@ function fixture() {
 }
 
 (async () => {
+  const entry=fixture();await entry.desk.enter();
+  assert.equal(entry.host.querySelector('.trade-desk-picker').modal,false,'first entry is an inline player directory');
+  entry.desk.leave('hub');assert.equal(entry.host.querySelector('.trade-desk-picker').open,false);
+  const item=entry.player('retained-draft','their');await entry.desk.choose(item);entry.form.elements.fee.value='987';
+  entry.desk.leave('hub');await entry.desk.enter();assert.equal(entry.calls.tabs.at(-1),'desk');assert.equal(entry.form.elements.fee.value,'987','returning to the home keeps unsaved fields');
+  const late=fixture();let navigation=1,finish;late.adapter.navigationToken=()=>navigation;late.setSync(()=>new Promise(resolve=>finish=resolve));
+  const selecting=late.desk.choose(late.player('late-player','their'));await new Promise(setImmediate);navigation++;late.desk.leave('hub');finish();await selecting;
+  assert.notEqual(late.calls.tabs.at(-1),'desk','a delayed selection must not reopen a page after returning home');
   const shortlist=fixture();await shortlist.click('候选名单');
   const savedList=shortlist.host.querySelector('.trade-shortlist-dialog');assert.equal(savedList.open,true);
   assert.ok(savedList.textContent.includes('不会自动报价或成交'));

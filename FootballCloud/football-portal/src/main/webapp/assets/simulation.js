@@ -366,6 +366,7 @@
       state.offerSaveSerial = (state.offerSaveSerial || 0) + 1; state.savingOffer = false; state.editingOffer = null; els.offerForm.inert = false;
     }
     state.desk.update();
+    state.workspace?.setReady(Boolean(state.user && !state.saveLoading && !state.scenarioLoading && state.scenario && state.context && state.selectedSave && state.context.lineupId===state.selectedSave.id));
   }
   function setupTradeDesk() {
     if (!window.fcTradeDesk) throw new Error('交易台组件未加载，请刷新页面。');
@@ -438,7 +439,7 @@
         } else els.marketClub.value = clubId || '';
         await loadMarket(1);
       },
-      showTab: showSimTab, confirm: message => app.confirm(message),
+      navigationToken:()=>state.workspace?.version(), showTab: showSimTab, confirm: message => app.confirm(message),
       status: (message, error) => showStatus(els.offerStatus, message, error), showDetail: showPlayerDetail
     });
     resetDraftExtras(); syncTradeDesk();
@@ -450,7 +451,7 @@
   }
   function renderTradeFinance() {
     syncTradeDesk();
-    const root = $('#trade-budget-readout'), finance = state.finance;
+    const root = $('#trade-budget-readout'), finance = state.finance;state.workspace?.setFinance(finance);
     if (!root) return;
     renderWorkbenchFinance();
     root.replaceChildren();
@@ -815,13 +816,13 @@
     [`${playerName(offer.playerId)} · ${typeLabels[offer.type] || offer.type}`, `${clubName(offer.fromClub)} → ${clubName(offer.toClub)}`, `总费用 ${money(offer.fee)}`, `俱乐部 ${display(terms.clubRound, '0')} / ${tradeLimit('maxClubRounds',offer)} 轮`, `球员 ${display(terms.contractRound, '0')} / ${tradeLimit('maxContractRounds',offer)} 轮`]
       .forEach(value => { const chip = document.createElement('span'); chip.textContent = value; summary.append(chip); });
     const panel = document.createElement('div'); const heading = document.createElement('strong'); heading.textContent = '模拟交易参考'; panel.append(heading);
-    [terms.valuationAmount !== undefined ? `参考估值 ${money(terms.valuationAmount)} · ${display(terms.valuationSource)}` : '',
-      terms.aiTargetAmount !== undefined ? `对方目标价格 ${money(terms.aiTargetAmount)}` : '',
+    [terms.valuationAmount != null ? `参考估值 ${money(terms.valuationAmount)}${terms.valuationSource?' · '+terms.valuationSource:''}` : '',
+      terms.aiTargetAmount != null ? `对方目标价格 ${money(terms.aiTargetAmount)}` : '',
       terms.aiResponse ? `最新回应：${({ACCEPTED:'条件已接受',COUNTERED:'希望改善条件',REJECTED:'本次条件被拒绝'})[terms.aiResponse] || terms.aiResponse}` : '']
       .filter(Boolean).forEach(value => { const line = document.createElement('p'); line.textContent = value; panel.append(line); });
     if (terms.preview) {
       [['立即支出', terms.preview.immediateCost], ['未来义务', terms.preview.newReservedObligations], ['年薪承诺', terms.preview.annualSalaryCommitment]]
-        .filter(([,value]) => value !== undefined).forEach(([label,value]) => { const line = document.createElement('p'); line.textContent = `${label} ${money(value)}`; panel.append(line); });
+        .filter(([,value]) => value !== undefined && value !== null).forEach(([label,value]) => { const line = document.createElement('p'); line.textContent = `${label} ${money(value)}`; panel.append(line); });
     }
     aside.append(panel);
     const budgetLine = document.createElement('p'); budgetLine.className = 'trade-current-budget'; panel.append(budgetLine); renderWorkbenchFinance();
@@ -858,6 +859,11 @@
       form.elements.upfrontAmount.value = offer.upfrontAmount || terms.upfrontAmount || offer.fee || '';
       const schedule = Array.isArray(offer.installments) ? offer.installments : Array.isArray(terms.installments) ? terms.installments : [];
       form.elements.installments.value = schedule.map(item => item.amount).join('\n');
+      const payment=document.createElement('details');payment.className='market-payment-options trade-wide';const paymentTitle=document.createElement('summary');paymentTitle.textContent='分期与首付款（可选）';payment.append(paymentTitle);
+      ['upfrontAmount','installments'].forEach(name=>payment.append(form.elements[name].closest('.filter-field')));
+      payment.open=schedule.length>0;form.insertBefore(payment,form.querySelector('button[type="submit"]'));
+      window.fcMarketWorkspace.trackFullPayment(form);window.fcMarketWorkspace.revealInvalidFields(payment);
+
       const extras = document.createElement('div'); extras.className = 'trade-wide';
       form.insertBefore(extras, form.querySelector('button[type="submit"]')); form.tradeExtrasHost = extras;
       mountTradeExtras(extras, offer);
@@ -952,6 +958,7 @@
     picker.value = state.selectedSave && state.selectedSave.id || '';
   }
   function resetSaveContext() {
+    state.workspace?.show('hub');
     state.serial++; state.tradeSerial++; state.lineupBindSerial = (state.lineupBindSerial || 0) + 1;
     state.scenario = null; state.scenarioLoading = false; state.clubs = []; state.candidates = []; state.offers = [];
     state.finance = state.context = state.roster = state.rules = state.selectedOffer = state.editingOffer = null;
@@ -1277,6 +1284,7 @@
     if (Math.abs(sum - Number(fee)) > 0.001) { showStatus(els.offerStatus, '立即支付与后续分期之和必须等于模拟总费用。', true); return; }
     const extras = readTradeExtras(els.offerForm.tradeExtrasHost, els.offerStatus); if (!extras) return;
     if (extras.useReleaseClause && Number(fee)<Number(els.offerForm.tradeExtrasHost.releaseAmount)) {showStatus(els.offerStatus,'报价须达到已设定的模拟解约金。',true);return;}
+    const navigation=state.workspace?.version();
     const saveSerial = state.offerSaveSerial = (state.offerSaveSerial || 0) + 1;
     const current = () => saveSerial === state.offerSaveSerial && operation.isContextCurrent() && draft === (state.draftGeneration || 0)
       && editingAtStart === (state.editingOffer && state.editingOffer.id || null);
@@ -1296,8 +1304,8 @@
       els.offerForm.querySelector('button[type="submit"]').textContent = '保存草稿 →';
       els.actingClub.value = actingClub; els.offerBox.value = candidate.owningClub === actingClub ? 'all' : 'outbox'; els.offerStatusFilter.value = '';
       renderTradeWorkbench(offer);
-      if (state.desk) state.desk.onSaved(offer);
-      else showSimTab('offers');
+      if (state.desk) state.desk.onSaved(offer,!state.workspace||state.workspace.isCurrent(navigation));
+      else if(!state.workspace||state.workspace.isCurrent(navigation))showSimTab('offers');
       await loadOffers();
     } catch (error) { if (current()) showStatus(els.offerStatus, app.failureMessage(error), true); }
     finally { if (saveSerial === state.offerSaveSerial) { state.savingOffer = false; els.offerForm.inert = false; els.offerForm.removeAttribute('aria-busy'); refreshOfferButton(); } }
@@ -1330,12 +1338,14 @@
         row.append(cell(`${typeLabels[offer.type] || display(offer.type)} · ${display(offer.currency, 'GBP')} ${display(offer.fee)}`, 'fee-text'));
         const statusCell = document.createElement('td'); const tag = document.createElement('span'); tag.className = `state-tag ${offer.status}`; tag.textContent = statusLabels[offer.status] || display(offer.status); statusCell.append(tag); row.append(statusCell);
         const actionCell = document.createElement('td'); const actions = document.createElement('div'); actions.className = 'offer-actions';
-        const open = document.createElement('button'); open.type = 'button'; open.className = 'small-action'; open.textContent = '查看交易';
-        open.addEventListener('click', () => { renderTradeWorkbench(offer); $('.trade-workbench').scrollIntoView({ behavior: 'smooth', block: 'start' }); }); actions.append(open);
+        const open = document.createElement('button'); open.type = 'button'; open.className = 'small-action'; open.textContent = ['COMPLETED','CANCELLED','REJECTED','EXPIRED'].includes(offer.status)?'查看交易':'继续谈判';
+        open.addEventListener('click', () => { renderTradeWorkbench(offer);showSimTab('detail'); }); actions.append(open);
+        const more=document.createElement('details');more.className='market-more';const moreLabel=document.createElement('summary');moreLabel.textContent='更多';const secondary=document.createElement('div');secondary.className='market-more-actions';more.append(moreLabel,secondary);
         offerRowActions(offer).forEach(action => {
           const button = document.createElement('button'); button.type = 'button'; button.className = `small-action${['reject', 'cancel', 'delete'].includes(action) ? ' danger' : ''}`; button.textContent = ({ submit: '提交', accept: '接受', reject: '拒绝', withdraw: '撤回', cancel: '取消成交', complete: '确认成交', delete: '删除草稿', edit: '编辑草稿' })[action] || action;
-          button.addEventListener('click', () => actOnOffer(offer, action)); actions.append(button);
+          button.addEventListener('click', () => actOnOffer(offer, action)); secondary.append(button);
         });
+        if(secondary.children.length)actions.append(more);
         if (!actions.children.length) actions.textContent = '无可用操作';
         actionCell.append(actions); row.append(actionCell); els.offerRows.append(row);
       });
@@ -1480,6 +1490,9 @@
   }
   tradeUI();
   setupTradeDesk();
+  $('.trade-workbench').dataset.simSection='detail';
+  state.workspace=window.fcMarketWorkspace.create({host:els.signedIn,content:$('.market-content'),tabs:$('.simulation-tabs'),context:$('.trade-context-panel'),budget:$('#trade-budget-readout'),open:openMarketView,leave:next=>state.desk?.leave(next)});
+  syncTradeDesk();
   els.loginForm.addEventListener('submit', async event => {
     event.preventDefault(); const form = new FormData(els.loginForm);
     const submit = els.loginForm.querySelector('button[type="submit"]'); submit.disabled = true; els.loginForm.setAttribute('aria-busy', 'true');
@@ -1495,10 +1508,18 @@
   [els.marketLeague, els.marketClub, els.marketOrigin, $('#market-position'), $('#market-overall-min'), $('#market-overall-max'), $('#market-potential-min'), $('#market-potential-max')].forEach(el => el.addEventListener('change', () => loadMarket(1)));
   els.marketKeyword.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); loadMarket(); } });
   function showSimTab(tabName) {
+    if(state.workspace)return state.workspace.show(tabName);
     if (state.desk && tabName === 'market') tabName = 'desk';
     const content=$('.market-content');if(content)content.dataset.activeTab=tabName;
     document.querySelectorAll('[data-sim-tab]').forEach(item => { const active = item.dataset.simTab === tabName; item.classList.toggle('active', active); if (active) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current'); });
     document.querySelectorAll('[data-sim-section]').forEach(section => { section.hidden = section.dataset.simSection !== tabName; });
+  }
+  function openMarketView(view){
+    if(view==='select')return state.desk.enter();
+    showSimTab(view);
+    if(view==='offers')loadOffers();
+    if(view==='pending')loadObligations();
+    if(view==='history'){loadTransfers();renderHistoryFinance();}
   }
   function inputLocalTime(value) { const d = new Date(value); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
   function editOffer(offer) {
@@ -1522,7 +1543,7 @@
     if (state.desk) { state.desk.edit(offer); showSimTab('desk'); }
     else showSimTab('offers');
     refreshOfferButton();
-    els.offerForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if(!state.workspace)els.offerForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   document.querySelectorAll('[data-sim-tab]').forEach(button => button.addEventListener('click', () => {
     showSimTab(button.dataset.simTab);
@@ -1548,8 +1569,11 @@
     if (state.selectedSave && event.detail && state.selectedSave.id === event.detail.lineupId) loadLineupSaves(state.selectedSave.id);
   });
   window.addEventListener('fc:navigate', event => {
-    if (event.detail && event.detail.view === 'simulation' && state.user) {
-      loadLineupSaves(state.selectedSave && state.selectedSave.id || undefined);
+    state.workspace?.show('hub');
+    const detail=$('#trade-player-dialog');if(detail?.open)detail.close();
+    if (event.detail?.view === 'simulation' && state.user) {
+      if(state.context && state.selectedSave && !state.saveLoading)loadTradeContext();
+      else if(!state.saveLoading)loadLineupSaves(state.selectedSave?.id);
     }
   });
   if (window.fcWorkspaceControls) {

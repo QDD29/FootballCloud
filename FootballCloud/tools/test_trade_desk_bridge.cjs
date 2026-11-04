@@ -166,6 +166,15 @@ function newDraft(t) {
     assert.equal(t.els.offerForm.elements.fee.value, snapshot.fee);
   }
 
+  // Saving in the same owned context may finish after returning to the hub,
+  // but its completion must not pull the user back into negotiations.
+  t=fixture();let viewVersion=1,shouldNavigate;
+  t.state.workspace={version:()=>viewVersion,isCurrent:value=>value===viewVersion};
+  t.state.desk.onSaved=(_offer,navigate)=>{shouldNavigate=navigate;};
+  const returningHome=t.submit();viewVersion++;
+  t.pending[0].resolve({data:resolvedOffer(t)});await returningHome;
+  assert.equal(shouldNavigate,false,'persisted draft completes without a stale navigation');
+
   // An old save's finally must not unlock a newer in-flight save.
   t = fixture(); const old = t.submit(); newDraft(t);
   t.els.offerForm.elements.fee.value = '125.50';

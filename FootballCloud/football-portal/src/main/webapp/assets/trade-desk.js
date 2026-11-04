@@ -33,7 +33,7 @@
       const key = contextKey, token = ++generation;
       if (primary && !await adapter.confirm('离开当前草稿，开始一笔新交易？')) return;
       if (!current(key, token)) return;
-      primary = null; exchange = []; opponent = ''; editing = false; render();
+      primary = null; exchange = []; opponent = ''; editing = false; render(); await openPicker('auto','');
     });
     headingActions.append(newTrade, browse); heading.append(headingText, headingActions);
     const body = node('div', 'trade-desk-body');
@@ -55,7 +55,7 @@
     picker.setAttribute('aria-labelledby', 'trade-desk-picker-title');
     const pickerHead = node('div', 'trade-desk-picker-head');
     const pickerTitle = node('h2', '', '选择球员'); pickerTitle.id = 'trade-desk-picker-title';
-    const pickerClose = button('关闭', 'quiet-button', closePicker, '关闭球员选择');
+    const pickerClose = button('关闭', 'quiet-button', () => {const inline=picker.classList.contains('is-inline');closePicker();if(inline)adapter.showTab(primary?'desk':'hub');}, '关闭球员选择');
     pickerHead.append(pickerTitle, pickerClose);
     const quick = node('div', 'trade-desk-quick-choice'), quickLabel = node('label', 'filter-field');
     const quickSelect = node('select', 'trade-desk-player-select'); quickSelect.setAttribute('aria-label', '直接选择交易球员');
@@ -93,11 +93,15 @@
       const heading=node('div','training-info-heading');heading.append(node('h2','','候选名单'));
       const refresh=shortlistPanel.querySelector('#load-shortlist');if(refresh)heading.append(refresh);heading.append(button('关闭','quiet-button',close));
       shortlistDialog.append(heading,node('p','','关注当前存档中的球员，支持备注；不会自动报价或成交。'),shortlistPanel);
-      headingActions.append(button('候选名单','quiet-button',()=>shortlistDialog.showModal()));host.append(shortlistDialog);
+      quick.append(button('候选名单','quiet-button market-shortlist-trigger',()=>shortlistDialog.showModal()));host.append(shortlistDialog);
       window.addEventListener?.('fc:navigate',event=>{if(event.detail?.view!=='simulation')close();});
     }
     const content=node('div','market-content');tabs.after(content);
+    picker.dataset.simSection='select';picker.hidden=true;
     [...host.children].filter(item=>item.dataset.simSection).forEach(item=>content.append(item));
+    const payment=node('details','market-payment-options');payment.append(node('summary','','分期付款（可选）'));
+    ['upfrontAmount','installments'].forEach(name=>{const field=form.querySelector(`[name="${name}"]`);if(field?.closest('.filter-field'))payment.append(field.closest('.filter-field'));});
+    if(payment.children.length>1){window.fcMarketWorkspace.revealInvalidFields(payment);form.insertBefore(payment,form.querySelector('button[type="submit"]'));}
     const knownContext = () => adapter.getContext() || {};
     const ready = () => { const c = knownContext(); return Boolean(c.userId && c.scenarioId && c.actingClub); };
     const current = (key, token) => key === keyOf(knownContext()) && key === contextKey && token === generation;
@@ -175,7 +179,7 @@
         assets.append(plus);
       }
       if (!assets.children.length) assets.append(node('p', 'trade-desk-empty', !primary ? '' : free(primary) ? '转会费 £0' : form.elements.type.value === 'LOAN' ? '租借不含交换球员' : '仅现金交易'));
-      shelf.append(assets);
+      if(primary && !primaryOnSide && canExchange()){const options=node('details','market-exchange-options');options.open=exchange.length>0;options.append(node('summary','','交换球员（可选）'),assets);shelf.append(options);}else shelf.append(assets);
     }
     function renderCash() {
       cash.replaceChildren(); if (!primary) { cash.hidden = true; return; }
@@ -216,16 +220,18 @@
     }
     function closePicker() {
       ++pickerGeneration;
-      if (picker.open) picker.close();
+      if (picker.open) picker.close();picker.hidden=true;
     }
     async function openPicker(role, scope) {
       if (!ready() || busy) return;
       if (role !== 'auto' && !opponent) { inform('请先选择对象俱乐部。', true); return; }
+      const inline=role==='auto';if(inline)adapter.showTab('select');
+      picker.classList.toggle('is-inline',inline);picker.hidden=false;
       pickerRole = role; pickerScope = scope || '';
       const request = ++pickerGeneration, key = contextKey, token = generation;
       pickerTitle.textContent = role === 'exchange' ? `添加交换球员 · ${adapter.clubName(scope)}` : scope ? `选择球员 · ${adapter.clubName(scope)}` : '找球员';
       picker.dataset.pickRole = role;
-      if (!picker.open) picker.showModal();
+      if (!picker.open) {if(inline)picker.show();else picker.showModal();}
       refreshPicker();
       quickSelect.disabled = quickPrev.disabled = quickNext.disabled = true;
       try {
@@ -294,6 +300,7 @@
     async function choose(player) {
       update(); if (!ready() || !player || !adapter.canQuote(player)) { inform('该球员暂不可交易。', true); return false; }
       if (busy) { inform('请等待当前球员读取完成。', true); return false; }
+      const navigation=adapter.navigationToken?.();
       const c = knownContext(), key = contextKey, token = ++generation;
       const selectedFree = free(player), owner = selectedFree ? FREE : player.owningClub;
       const role = picker.open ? pickerRole : 'auto';
@@ -312,7 +319,7 @@
           }
           return false;
         }
-        closePicker(); adapter.showTab('desk'); return true;
+        closePicker();if(navigation===undefined||navigation===adapter.navigationToken())adapter.showTab('desk');return true;
       }
       if (role === 'primary' && pickerScope && owner !== pickerScope) { inform('请选择当前俱乐部的球员。', true); return false; }
       const nextOpponent = owner === c.actingClub ? opponent : owner;
@@ -326,7 +333,7 @@
       adapter.setCashPayer(owner === c.actingClub ? opponent : c.actingClub);
       lastType = form.elements.type.value;
       if (!await syncAssets(key, token)) return false;
-      closePicker(); render(); adapter.showTab('desk');
+      closePicker(); render();if(navigation!==undefined&&navigation!==adapter.navigationToken())return true;adapter.showTab('desk');
       const fee = form.elements.fee; if (fee && !fee.readOnly) fee.focus();
       return true;
     }
@@ -367,10 +374,10 @@
       }
       render();
     }
-    function onSaved(offer) {
+    function onSaved(offer, navigate=true) {
       const c = knownContext();
       if (!offer || !primary || offer.playerId !== primary.id || offer.scenarioId && offer.scenarioId !== c.scenarioId || ![offer.fromClub, offer.toClub].includes(c.actingClub)) return;
-      ++generation; busy = false; primary = null; exchange = []; editing = false; closePicker(); render(); adapter.showTab('offers');
+      ++generation; busy = false; primary = null; exchange = []; editing = false; closePicker(); render();if(navigate)adapter.showTab('offers');
     }
     function showOffer(offer) {
       const previous = host.querySelector('.trade-desk-offer-summary'); if (previous) previous.remove();
@@ -400,7 +407,7 @@
       editing = true; lastType = form.elements.type.value; render(); adapter.showTab('desk'); return true;
     }
     update();
-    return { update, choose, onSaved, showOffer, refreshPicker, edit, setDirectoryLoading(value) { directoryLoading=Boolean(value); refreshPicker(); } };
+    return { enter:()=>primary?adapter.showTab('desk'):openPicker('auto',''),leave:next=>{if(next!=='select')closePicker();if(shortlistDialog?.open)shortlistDialog.close();}, update, choose, onSaved, showOffer, refreshPicker, edit, setDirectoryLoading(value) { directoryLoading=Boolean(value); refreshPicker(); } };
   }
   window.fcTradeDesk = Object.freeze({ create });
 })();
