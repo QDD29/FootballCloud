@@ -7,6 +7,7 @@ class Node {
  before(n){n.remove();n.parentNode=this.parentNode;this.parentNode.children.splice(this.parentNode.children.indexOf(this),0,n);}
  setAttribute(k,v){this.attributes[k]=String(v);}
  addEventListener(k,f){this.listeners[k]=f;}
+ replaceChildren(...nodes){this.children.forEach(n=>n.parentNode=null);this.children=[];this.textContent='';this.append(...nodes);}
  showModal(){this.open=true;} close(){this.open=false;}
 }
 const window={};vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../football-portal/src/main/webapp/assets/market-workspace.js'),'utf8'),{window,document:{createElement:t=>new Node(t)}});
@@ -15,6 +16,8 @@ const sections=['desk','offers','detail','pending','history','select'].map(view=
 const routes=[],departures=[];
 const app=window.fcMarketWorkspace.create({host,content,tabs,context,budget,open:v=>routes.push(v),leave:v=>departures.push(v)});
 assert.equal(app.current(),'hub','fresh entry starts at the market home');
+for(const view of ['offers','pending','history']){app.show(view);assert.equal(context.hidden,true,'list pages omit the budget and save controls');}
+app.show('hub');assert.equal(context.hidden,false,'market home retains the save selector');
 assert.ok(sections.every(n=>n.hidden),'no task screen leaks into the home');
 assert.equal(tabs.hidden,true,'old persistent tabs are replaced by a single entrance');
 app.setReady(false);app.buttons[0].listeners.click();assert.equal(routes.length,0,'loading a save blocks entering an old context');
@@ -39,3 +42,13 @@ upfront.value='160';installments.value='20';fee.value='180';fee.listeners.input(
 const payment=new Node('details');payment.open=false;
 window.fcMarketWorkspace.revealInvalidFields(payment);
 payment.listeners.invalid();assert.equal(payment.open,true,'invalid payment fields are revealed before browser focus');
+
+app.show('select');
+const history=window.fcMarketWorkspace.createTableDialog(host,'归属历史',['日期','归属球队','效力球队','变动']);
+const first=history.open('球员甲');const second=history.open('球员乙');
+assert.equal(history.render(first,[['旧数据']]),false,'late player data cannot replace the newer player');
+assert.equal(history.render(second,[['2026','球队甲','球队乙','租借']]),true);
+assert.match(history.caption.textContent,/球员乙/);
+assert.equal(history.body.children[0].tagName,'table','history contains one data table');
+history.close();assert.equal(history.render(second,[['迟到']]),false,'a closed history cannot reopen on a late response');
+assert.equal(app.current(),'select','history dialogs leave the underlying page unchanged');

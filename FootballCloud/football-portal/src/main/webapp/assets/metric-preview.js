@@ -168,7 +168,7 @@
     if (typeof source === 'string') details.append(element('p', '', source));
     else if (source && typeof source === 'object') {
       const labels = { sourceDefinition: '来源', definition: '定义', definitionVersion: '定义版本', quality: '质量', knownRows: '有值记录', totalRows: '总记录', observedRows: '观察记录', minutes: '上场分钟', unit: '单位', availability: '可用性' };
-      const quality = { AVAILABLE: '已提供', PARTIAL: '部分数据', UNKNOWN: '未知', NOT_PROVIDED: '未提供', NOT_APPLICABLE: '不适用' };
+      const quality = { AVAILABLE: '已提供', PARTIAL: '部分数据', UNKNOWN: '—', NOT_PROVIDED: '—', NOT_APPLICABLE: '不适用' };
       Object.entries(labels).forEach(([key, label]) => { const value = source[key]; if (value !== null && value !== undefined && value !== '' && typeof value !== 'object') details.append(element('p', '', `${label}：${quality[value] || value}`)); });
     }
     if (!details.querySelector('p')) details.append(element('p', '', options.domain === 'GAME' ? '当前 FC 游戏快照；仅展示已解释能力字段。' : '当前现实发布版本；空值保持未提供。'));

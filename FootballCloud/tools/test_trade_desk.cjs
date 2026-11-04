@@ -103,7 +103,7 @@ function fixture() {
   assert.notEqual(late.calls.tabs.at(-1),'desk','a delayed selection must not reopen a page after returning home');
   const shortlist=fixture();await shortlist.click('候选名单');
   const savedList=shortlist.host.querySelector('.trade-shortlist-dialog');assert.equal(savedList.open,true);
-  assert.ok(savedList.textContent.includes('不会自动报价或成交'));
+  assert.equal(savedList.querySelector('.shortlist-panel'),shortlist.adapter.shortlistPanel,'the existing shortlist controls remain inside the clean dialog');
   shortlist.setContext({scenarioId:'another'});assert.equal(savedList.open,false,'changing saves closes old shortlist');
   const dropdown = fixture(), selectable = dropdown.player('dropdown-target', 'their');
   await dropdown.click('找球员');

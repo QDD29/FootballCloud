@@ -1,0 +1,33 @@
+@charset "UTF-8";
+/* Shared disclosure controls retain native keyboard and expanded-state semantics. */
+html.fc-design summary { list-style:none; }
+html.fc-design summary::marker { content:""; }
+html.fc-design summary::-webkit-details-marker { display:none; }
+html.fc-design details > summary {
+ display:flex; align-items:center; gap:8px; width:fit-content; max-width:100%; box-sizing:border-box;
+ min-height:32px; padding:5px 10px; border:1px solid var(--fc-line); border-radius:7px;
+ background:var(--fc-surface); color:var(--fc-text); font-size:13px; font-weight:500; cursor:pointer;
+}
+html.fc-design details > summary::before { content:"+"; flex:0 0 14px; color:var(--fc-accent); font:500 18px/1 sans-serif; }
+html.fc-design details[open] > summary::before { content:"−"; }
+html.fc-design details > summary:focus-visible { outline:2px solid var(--fc-accent); outline-offset:3px; }
+.market-save-name { color:var(--fc-muted); font-size:13px; }
+.market-data-dialog {
+ width:min(960px,calc(100vw - 80px)); max-height:calc(100dvh - 80px); box-sizing:border-box;
+ padding:24px; border:1px solid var(--fc-line); border-radius:12px; background:var(--fc-surface); color:var(--fc-text);
+}
+.market-data-dialog::backdrop { background:#100b2070; }
+.market-data-body { overflow:auto; max-height:calc(100dvh - 200px); }
+.market-data-body table { width:100%; border-collapse:collapse; text-align:left; }
+.market-data-body th { position:sticky; top:0; background:var(--fc-surface-soft); font-weight:600; }
+.market-data-body :is(th,td) { padding:13px 12px; border-bottom:1px solid var(--fc-line); white-space:normal; }
+html.fc-design #simulation-view .market-unified .trade-history-finance { display:flex; justify-content:flex-end; padding:0; }
+html.fc-design #simulation-view .market-unified .transfer-history-panel > .panel-heading { justify-content:flex-end; gap:8px; }
+html.fc-design #simulation-view .market-unified .transfer-history-panel > .panel-heading > div:not(.trade-history-finance) { display:none; }
+html.fc-design #simulation-view .market-unified .trade-obligations { display:flex; flex-direction:column; gap:0; }
+html.fc-design #simulation-view .market-unified .trade-obligation { border:0; border-bottom:1px solid var(--fc-line); border-radius:0; padding:14px 4px; box-shadow:none; background:transparent; }
+#simulation-view .trade-obligations > button { align-self:flex-start; margin:12px 0; }
+html.fc-design #simulation-view .trade-performance { border:0; padding:0; }
+html.fc-design #simulation-view .market-unified .market-content > .offers-panel > .panel-heading { padding:0 0 8px; }
+html.fc-design #simulation-view .market-unified .offer-filters { margin-top:0; }
+.detail-note:empty,.profiles-source:empty { display:none; }

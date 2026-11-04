@@ -67,7 +67,7 @@
       const row = document.createElement('div'); row.className = 'training-history-item';
       line(row, `${labels[item.direction] || item.direction} · ${tiers[item.tier] || item.tier}`, status);
       line(row, '预计结束', date(item.finishesAt));
-      if (item.status === 'COMPLETED') Object.entries(item.actual || {}).forEach(([code, value]) => line(row, attributes[code] || code, value.baselineKnown ? `实际 +${value.gain} · 完成后 ${value.value}` : `原始值未知 · 本次模拟增益 +${value.gain}`));
+      if (item.status === 'COMPLETED') Object.entries(item.actual || {}).forEach(([code, value]) => line(row, attributes[code] || code, value.baselineKnown ? `实际 +${value.gain} · 完成后 ${value.value}` : `本次提升 +${value.gain}`));
       if (item.status !== 'ACTIVE' && item.status !== 'COMPLETED') line(row, '中止原因', '球员已离队，本次训练未产生增益');
       if (item.status === 'ACTIVE') {
         const button = document.createElement('button'); button.type = 'button'; button.className = 'small-action'; button.textContent = '完成训练'; button.disabled = state.busy || !!pendingCommand() || remaining > 0;
@@ -96,14 +96,14 @@
     if (preview.status === 'fulfilled') {
       state.preview = preview.value.data;
       const target = el('preview'); target.replaceChildren();
-      Object.entries(state.preview.attributes || {}).forEach(([code, value]) => line(target, attributes[code] || code, value.baselineKnown ? `${value.currentValue} → ${value.expectedValue}（+${value.plannedGain}）` : `原始值未知 · 模拟增益 +${value.plannedGain}`));
+      Object.entries(state.preview.attributes || {}).forEach(([code, value]) => line(target, attributes[code] || code, value.baselineKnown ? `${value.currentValue} → ${value.expectedValue}（+${value.plannedGain}）` : `— · 预计提升 +${value.plannedGain}`));
       line(target, '预计结束', date(state.preview.finishesAt));
       el('start').disabled = state.busy || (history.status === 'fulfilled' && (history.value.data || []).some(item => item.status === 'ACTIVE'));
     } else { el('preview').textContent = app.failureMessage(preview.reason); setStatus(app.failureMessage(preview.reason), true); }
     if (recommendations.status === 'fulfilled') {
       const data = recommendations.value.data || {}, target = el('recommendations'); target.replaceChildren();
-      if (data.source === 'UNAVAILABLE') target.textContent = '缺少可靠的比赛或身份关联；仍可手动选择训练方向。';
-      else if (!(data.recommendations || []).length) target.textContent = '暂无基于近期表现的推荐，可手动选择训练方向。';
+      if (data.source === 'UNAVAILABLE') target.textContent = '暂无推荐，请选择训练方向。';
+      else if (!(data.recommendations || []).length) target.textContent = '暂无推荐，请选择训练方向。';
       else (data.recommendations || []).forEach(item => line(target, labels[item.direction] || item.direction, `${item.knownCount} 场已知记录 · ${reasons[item.reasonCode] || '对应指标合计'} ${item.total ?? '未提供'}`));
       if (data.matches && data.matches.length) line(target, '已确认出场', `${Math.min(5, data.matches.length)} 场`);
     } else el('recommendations').textContent = app.failureMessage(recommendations.reason);
@@ -115,7 +115,7 @@
   function renderAbilities(){
     renderValueTable();
     const codes=Object.keys(state.preview?.attributes||{}),current={},expected={},base=el('baselines');base.replaceChildren();
-    for(const [code,v] of Object.entries(state.abilityValues)){line(base,v.label||attributes[code]||code,`原始 ${v.baselineKnown?v.baselineValue:'未知'} · 累计模拟 +${v.simulationBonus??0} · 当前 ${v.baselineKnown?v.value:'未知'}`);}
+    for(const [code,v] of Object.entries(state.abilityValues)){line(base,v.label||attributes[code]||code,`原始 ${v.baselineKnown?v.baselineValue:'—'} · 累计模拟 +${v.simulationBonus??0} · 当前 ${v.baselineKnown?v.value:'—'}`);}
     for(const code of codes){const v=state.abilityValues[code],preview=state.preview.attributes[code];current[code]=v?.baselineKnown?v.value:preview.baselineKnown?preview.currentValue:null;expected[code]=preview.baselineKnown?preview.expectedValue:null;}
     if(window.fcAbilityChart)window.fcAbilityChart.render(el('abilities'),{showLegend:false,showTable:false,axes:codes.map(code=>({code,label:attributes[code]||code})),series:[{label:'当前模拟能力',values:current},{label:'本次训练后预计',values:expected}]});
   }
@@ -127,7 +127,7 @@
   function renderValueTable(){
     const host=el('value-table');host.replaceChildren();const table=document.createElement('table');table.className='data-table training-value-table';const head=document.createElement('thead'),heading=document.createElement('tr');
     ['指标','原始值','当前模拟','训练后预计'].forEach(text=>{const cell=document.createElement('th');cell.textContent=text;heading.append(cell);});head.append(heading);table.append(head);const body=document.createElement('tbody');
-    Object.entries(state.preview?.attributes||{}).forEach(([code,preview])=>{const value=state.abilityValues[code],row=document.createElement('tr');[attributes[code]||code,value?.baselineKnown?value.baselineValue:'未知',preview.baselineKnown?preview.currentValue:'未知',preview.baselineKnown?preview.expectedValue:'未知'].forEach(text=>{const cell=document.createElement('td');cell.textContent=String(text);row.append(cell);});body.append(row);});table.append(body);host.append(table);
+    Object.entries(state.preview?.attributes||{}).forEach(([code,preview])=>{const value=state.abilityValues[code],row=document.createElement('tr');[attributes[code]||code,value?.baselineKnown?value.baselineValue:'—',preview.baselineKnown?preview.currentValue:'—',preview.baselineKnown?preview.expectedValue:'—'].forEach(text=>{const cell=document.createElement('td');cell.textContent=String(text);row.append(cell);});body.append(row);});table.append(body);host.append(table);
   }
   async function sendCommand(envelope,generation,command,commands){
     try{await app.request(envelope.url,{method:'POST',body:envelope.body});commands.resolve();if(current(generation)){setStatus('训练操作已由服务端确认。');await refresh();}}

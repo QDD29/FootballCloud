@@ -14,7 +14,7 @@
   };
   const keyOf = context => JSON.stringify([context.userId || '', context.scenarioId || '', context.actingClub || '', context.lineupId || '']);
   const money = value => value === null || value === undefined || value === '' || !Number.isFinite(Number(value))
-    ? '参考价未知' : `£${Number(value).toLocaleString('zh-CN', { maximumFractionDigits: 2 })}`;
+    ? '—' : `£${Number(value).toLocaleString('zh-CN', { maximumFractionDigits: 2 })}`;
 
   function create(adapter) {
     const { host, tabs, marketPanel, shortlistPanel, composePanel, form } = adapter;
@@ -92,7 +92,7 @@
       const close=()=>{if(shortlistDialog.open)shortlistDialog.close();};
       const heading=node('div','training-info-heading');heading.append(node('h2','','候选名单'));
       const refresh=shortlistPanel.querySelector('#load-shortlist');if(refresh)heading.append(refresh);heading.append(button('关闭','quiet-button',close));
-      shortlistDialog.append(heading,node('p','','关注当前存档中的球员，支持备注；不会自动报价或成交。'),shortlistPanel);
+      shortlistDialog.append(heading,shortlistPanel);
       quick.append(button('候选名单','quiet-button market-shortlist-trigger',()=>shortlistDialog.showModal()));host.append(shortlistDialog);
       window.addEventListener?.('fc:navigate',event=>{if(event.detail?.view!=='simulation')close();});
     }
@@ -133,9 +133,9 @@
       const name = node('strong', 'trade-desk-player-name', nameOf(player)); name.title = nameOf(player);
       const overall = player.gameAttributes && player.gameAttributes.overallrating;
       const facts = node('div', 'trade-desk-player-facts');
-      const position = !player.position || player.position === 'UNKNOWN' ? '位置未知' : adapter.positionLabel ? adapter.positionLabel(player.position) : player.position;
+      const position = !player.position || player.position === 'UNKNOWN' ? '' : adapter.positionLabel ? adapter.positionLabel(player.position) : player.position;
       facts.append(node('span', 'trade-desk-position', position), node('span', 'trade-desk-ovr', overall === null || overall === undefined ? 'OVR —' : `OVR ${overall}`));
-      body.append(name, facts, node('span', 'trade-desk-value', player.simulatedValuation === null || player.simulatedValuation === undefined ? '模拟参考价未知' : `模拟参考价 ${money(player.simulatedValuation)}`));
+      body.append(name, facts, node('span', 'trade-desk-value', player.simulatedValuation === null || player.simulatedValuation === undefined ? '' : `模拟参考价 ${money(player.simulatedValuation)}`));
       const role = node('span', 'trade-desk-asset-role', kind === 'primary' ? (free(player) ? '自由签约' : '主球员') : '交换球员');
       body.append(role); card.append(portrait, body);
       if (!readOnly) {
@@ -252,7 +252,7 @@
       quickSelect.replaceChildren();
       const placeholder = node('option', '', '展开选择球员'); placeholder.value = ''; quickSelect.append(placeholder);
       (directory.players || []).filter(canPick).forEach(player => {
-        const option = node('option', '', `${nameOf(player)} · ${player.clubName || adapter.clubName(player.owningClub)} · ${player.position || '位置未知'}`);
+        const option = node('option', '', `${nameOf(player)} · ${player.clubName || adapter.clubName(player.owningClub)} · ${player.position || ''}`);
         option.value = player.id; quickSelect.append(option);
       });
       quickSelect.value = ''; quickSelect.disabled = !ready() || busy || quickSelect.children.length <= 1;

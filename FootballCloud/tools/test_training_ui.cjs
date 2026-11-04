@@ -54,7 +54,7 @@ function fixture() {
   assert.ok(t.calls.some(c=>c.url.includes('direction=PASSING')));
   assert.equal(t.el('tier-buttons').children.length, 3);
   assert.ok(t.calls.some(c => c.url.includes('/me/lineup-saves/save-a/training/preview?')), JSON.stringify({calls:t.calls,status:t.el('status').textContent,player:t.el('player').value}));
-  assert.match(t.el('preview').children[0].children[1].textContent, /原始值未知/);
+  assert.match(t.el('preview').children[0].children[1].textContent, /— · 预计提升/);
   for (const tier of ['SHORT', 'MEDIUM', 'LONG']) {
     t.el('tier').value = tier;
     t.el('tier').listeners.change(); await new Promise(resolve => setImmediate(resolve));
