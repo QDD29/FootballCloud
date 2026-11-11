@@ -43,6 +43,7 @@
         addRow(node, `${d(batch.type)} · ${d(batchLabels[batch.status], batch.status)}`, `${d(batch.id)} · 版本 ${d(batch.dataVersion)} · ${d(batch.parserVersion)}/${d(batch.ruleVersion)}${batch.errorMessage ? ' · ' + batch.errorMessage : ''}`, actions);
       });
       if (!state.batches.length) node.textContent = '暂无导入批次。';
+      prepareReleaseForm();
     } catch (error) { node.textContent = app.failureMessage(error); }
   }
   async function loadConflicts() {
@@ -88,6 +89,14 @@
     if (source.selectedOptions[0] && source.selectedOptions[0].disabled) source.value = type === 'REAL' ? 'BUNDLED_REAL' : type === 'GAME' ? 'BUNDLED_GAME' : 'UPLOAD';
     const file = $('.admin-upload-field'); file.hidden = source.value !== 'UPLOAD'; file.querySelector('input').required = !file.hidden;
   }
+  function prepareReleaseForm() {
+    const form=$('#admin-release-form'); if(!form)return;
+    const real=state.batches.find(batch=>batch.type==='REAL'&&batch.status==='PUBLISHED'),game=state.batches.find(batch=>batch.type==='GAME'&&batch.status==='PUBLISHED');
+    const active=state.release||app.getRelease()||{},defaults=state.releaseDefaults||(state.releaseDefaults={});
+    for(const [name,value] of [['realPublicationId',active.realPublicationId||real?.dataVersion],['catalogPublicationId',active.catalogPublicationId||real?.dataVersion],['gameSnapshotId',active.gameSnapshotId||game?.dataVersion]]){const input=form.querySelector('[name="'+name+'"]');if(input&&value&&(!input.value||input.value===defaults[name])){input.value=value;defaults[name]=value;}}
+    let hint=$('#admin-release-hint');if(!hint){hint=document.createElement('p');hint.id='admin-release-hint';hint.className='admin-release-hint';hint.setAttribute('role','status');form.before(hint);}
+    hint.textContent=(state.release||app.getRelease())?.releaseId?'公开页面使用当前已激活清单。切换数据需创建清单并激活。':real||game?'数据版本已发布；请创建并激活下方清单，公开页面才会显示数据。':'先导入并发布数据版本，再创建清单并激活。';
+  }
   async function refreshReleases() {
     const node = $('#admin-releases'); node.textContent = '正在读取发布清单…';
     try {
@@ -109,12 +118,13 @@
         addRow(node, `${d(release.releaseId)}${current ? ' · 活动' : ''}`, `赛事 ${d(release.realPublicationId)} · 目录 ${d(release.catalogPublicationId)} · FC ${d(release.gameSnapshotId)} · 映射 ${d(release.identityMappingVersion)}`, actions);
       });
       if (!state.releases.length) node.textContent = '尚无发布清单。';
+      prepareReleaseForm();
     } catch (error) { node.textContent = app.failureMessage(error); }
   }
   async function createRelease(event) {
     event.preventDefault(); const data = new FormData($('#admin-release-form')); const body = {};
     ['realPublicationId', 'catalogPublicationId', 'gameSnapshotId', 'identityMappingVersion'].forEach(key => { const value = String(data.get(key) || '').trim(); if (value) body[key] = value; });
-    try { const response = await app.request('/admin/releases', { method: 'POST', body: JSON.stringify(body) }); status('#admin-release-status', `已创建清单 ${response.data && response.data.releaseId}。`); await refreshReleases(); }
+    try { const response = await app.request('/admin/releases', { method: 'POST', body: JSON.stringify(body) }); status('#admin-release-status', `已创建清单 ${response.data && response.data.releaseId}；请在下方点击“激活”，公开页面才会切换数据。`); await refreshReleases(); }
     catch (error) { status('#admin-release-status', app.failureMessage(error), true); }
   }
   async function initMatchSelectors() {
@@ -224,7 +234,7 @@
   window.addEventListener('fc:session', onSession);
   window.addEventListener('fc:release', event => {
     if (!state.release || !event.detail || state.release.realPublicationId !== event.detail.realPublicationId) state.realSeasonId = null;
-    state.release = event.detail;
+    state.release = event.detail; prepareReleaseForm();
   });
   $('#admin-artifact-form').addEventListener('submit', createArtifact); $('#admin-release-form').addEventListener('submit', createRelease); $('#admin-match-form').addEventListener('submit', createIdentityMatch);
   $('#admin-artifact-form [name="sourceMode"]').addEventListener('change', syncArtifactSource);

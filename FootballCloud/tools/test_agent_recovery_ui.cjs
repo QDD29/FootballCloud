@@ -18,9 +18,9 @@ function fixture(options = {}) {
   document: { createElement: tag => { const el = new Element(tag); if (tag === 'button') buttons.push(el); return el; }, createTextNode: text => new Element('text', text), body: new Element('body') },
   window: { ...(options.window || {}), addEventListener(name, fn) { (listeners[name] ||= []).push(fn); }, dispatchEvent: event => events.push(event), fcApp: { getSession: () => options.session || ({ user: { id: 'u' } }), failureMessage: error => error.message, request: async (path, options = {}) => { const call = { path, method: options.method || 'GET', body: options.body ? JSON.parse(options.body) : undefined }; calls.push(call); return { data: await route(call) }; }, navigate(...args) { events.push({type:'navigate',args}); } } }
  };
- vm.createContext(context); vm.runInContext(source.replace(/\}\)\(\);\s*$/, 'window.testAgent = { state, root, workspace, messages, tradePanel, input, composer, saveSelect, historySelect, settingsPane, showSettings, open, render, pump, control, continueRun, recover, approve, createRun, api, fail, chooseCandidate, answerDirection, submitMessage, recruitmentCard, followup, taskPane, loadTasks, taskDetail, prepareTask, startPurchase, switchTasks, changeScope }; })();'), context);
+ vm.createContext(context); vm.runInContext(source.replace(/\}\)\(\);\s*$/, 'window.testAgent = { launcher, state, root, workspace, messages, tradePanel, input, composer, saveSelect, historySelect, settingsPane, showSettings, open, render, pump, control, continueRun, recover, approve, createRun, api, fail, chooseCandidate, answerDirection, submitMessage, recruitmentCard, followup, taskPane, loadTasks, taskDetail, prepareTask, startPurchase, switchTasks, changeScope }; })();'), context);
  const t = context.window.testAgent; t.state.selected = 'save'; t.state.settings = { configured: true }; t.root.hidden = false;
- return { t, calls, events, buttons, emit: name => (listeners[name] || []).forEach(fn => fn()), setRoute: fn => { route = fn; } };
+ return { t, calls, events, buttons, emit: (name,event) => (listeners[name] || []).forEach(fn => fn(event)), setRoute: fn => { route = fn; } };
 }
 module.exports = { fixture, data, deferred };
 if (require.main === module) (async () => {

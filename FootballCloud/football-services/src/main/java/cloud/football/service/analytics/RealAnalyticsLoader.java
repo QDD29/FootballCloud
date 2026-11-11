@@ -14,7 +14,7 @@ import java.util.*;
 final class RealAnalyticsLoader {
     private RealAnalyticsLoader() { }
     static List<AnalyticsPlayer> load(CatalogRepository catalog,RealRepository real,String publication,String catalogPublication,String season) {
-        if(!RealIds.SEASON.equals(season))return Collections.emptyList();
+        if(catalog.entry(catalogPublication,season,"SEASON")==null)return Collections.emptyList();
         Map<String,Builder> players=new LinkedHashMap<>();Map<String,String> teams=new HashMap<>();
         for(CatalogEntry team:catalog.entries(catalogPublication,"TEAM",season,null,0,Integer.MAX_VALUE))teams.put(team.publicId,team.name);
         for(CatalogEntry player:catalog.entries(catalogPublication,"PLAYER",null,null,0,Integer.MAX_VALUE))

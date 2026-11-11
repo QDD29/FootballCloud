@@ -19,15 +19,18 @@ public class AgentHttp {
  protected ScheduledFuture<?> schedule(Runnable work,int delay)throws javax.naming.NamingException{return ((ScheduledExecutorService)new javax.naming.InitialContext().lookup("java:comp/DefaultManagedScheduledExecutorService")).schedule(work,delay,TimeUnit.MILLISECONDS);}
  protected HttpURLConnection open(String url)throws IOException{AgentProviders.validateUrl(url,true);return (HttpURLConnection)new URL(url).openConnection();}
  private int remaining(long start,AtomicBoolean expired)throws SocketTimeoutException{long left=totalMs-TimeUnit.NANOSECONDS.toMillis(nanoTime()-start);if(expired.get()||left<=0)throw new SocketTimeoutException();return (int)Math.max(1,left);}
- public JsonNode post(String url,Map<String,String> headers,JsonNode body){
+ public JsonNode get(String url,Map<String,String> headers){return request("GET",url,headers,null);}
+ public JsonNode post(String url,Map<String,String> headers,JsonNode body){return request("POST",url,headers,body);}
+ protected HttpURLConnection openGet(String url)throws IOException{AgentProviders.validateUrl(url.split("\\?",2)[0],true);return (HttpURLConnection)new URL(url).openConnection();}
+ private JsonNode request(String method,String url,Map<String,String> headers,JsonNode body){
   HttpURLConnection connection=null;ScheduledFuture<?> deadline=null;AtomicBoolean expired=new AtomicBoolean();long start=nanoTime();
   try{
-   connection=open(url);final HttpURLConnection active=connection;deadline=schedule(()->{expired.set(true);active.disconnect();},remaining(start,expired));
-   connection.setInstanceFollowRedirects(false);connection.setConnectTimeout(Math.min(connectMs,remaining(start,expired)));connection.setReadTimeout(Math.min(readMs,remaining(start,expired)));connection.setRequestMethod("POST");connection.setDoOutput(true);
+   connection="GET".equals(method)?openGet(url):open(url);final HttpURLConnection active=connection;deadline=schedule(()->{expired.set(true);active.disconnect();},remaining(start,expired));
+   connection.setInstanceFollowRedirects(false);connection.setConnectTimeout(Math.min(connectMs,remaining(start,expired)));connection.setReadTimeout(Math.min(readMs,remaining(start,expired)));connection.setRequestMethod(method);if(body!=null)connection.setDoOutput(true);
    connection.setRequestProperty("Content-Type","application/json");connection.setRequestProperty("Accept","application/json");
    for(Map.Entry<String,String> h:headers.entrySet())connection.setRequestProperty(h.getKey(),h.getValue());
-   byte[] bytes=body.toString().getBytes(StandardCharsets.UTF_8);connection.setFixedLengthStreamingMode(bytes.length);
-   try(OutputStream stream=connection.getOutputStream()){stream.write(bytes);}remaining(start,expired);int status=connection.getResponseCode();remaining(start,expired);
+   if(body!=null){byte[] bytes=body.toString().getBytes(StandardCharsets.UTF_8);connection.setFixedLengthStreamingMode(bytes.length);
+   try(OutputStream stream=connection.getOutputStream()){stream.write(bytes);}}remaining(start,expired);int status=connection.getResponseCode();remaining(start,expired);
    if(status<200||status>=300)throw remote(status,url,connection.getHeaderField("Retry-After"));
    byte[] response;
    try(InputStream in=connection.getInputStream();ByteArrayOutputStream buffer=new ByteArrayOutputStream()){

@@ -34,6 +34,13 @@ function Assert-ServiceOwner($Service,[int]$OwnerId) {
 }
 if($Action -eq 'status') {
  foreach($service in $services) {
+  if($service.Name -eq 'mysql' -and $config.mysqlExternallyManaged -eq $true) {
+   $python=if($config.python){$config.python}else{'python'}
+   & $python (Join-Path $PSScriptRoot 'database.py') query --query 'SELECT DATABASE() AS project_schema, @@port AS mysql_port;'
+   if($LASTEXITCODE -ne 0){throw 'External MySQL connection or project schema could not be authenticated.'}
+   Write-Output 'mysql externally managed (authenticated; no process control)'
+   continue
+  }
   foreach($port in $service.Ports) {
    $owners=@(Get-PortOwners $port)
    if($owners.Count -eq 0) { Write-Output ($service.Name+' port '+$port+' is not listening') }
@@ -52,6 +59,7 @@ foreach($port in $selectedService.Ports) {
  if($owners.Count -gt 0) { throw "Port $port is occupied by the configured $Action process. Reuse tools/start_all.ps1." }
 }
 if($Action -eq 'mysql') {
+ if($config.mysqlExternallyManaged -eq $true){throw 'MySQL is externally managed. Use its existing service manager; this project will not start another instance.'}
  if(!(Test-Path -LiteralPath $mysqlDefaultsFile -PathType Leaf)) { throw 'MySQL defaults file does not exist. Check private runtime configuration.' }
  $process=Start-Process -FilePath $selectedService.Executable -ArgumentList $selectedService.Marker -WorkingDirectory $config.mysqlHome -WindowStyle Hidden -PassThru
 }

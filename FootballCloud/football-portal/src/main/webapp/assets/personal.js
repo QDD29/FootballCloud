@@ -284,7 +284,7 @@
       state.players.forEach(player => { const id = player.id || player.gamePlayerId; if (id) { state.playerNames.set(id, player.name || id); if (kind === 'SIMULATION') state.playerMediaRefs.set(id, player); } });
       renderSlots();
       els.playerCount.textContent = `本页 ${state.players.length} 名球员`;
-      const selectedStarters = [...els.slots.querySelectorAll('select[data-starter="true"]')].filter(select => select.value).length;
+      const selectedStarters = state.picker ? state.picker.getSlots().filter(slot=>slot.starter).length : [...els.slots.querySelectorAll('select[data-starter="true"]')].filter(select => select.value).length;
       setStatus(`已选择 ${selectedStarters} / 11 名首发`);
     } catch (error) { if (serial !== state.playerRequestSerial) return; state.players = []; state.playerTotal = 0; state.playerPage = 1; renderSlots(); els.playerCount.textContent = '目录不可用'; setStatus(app.failureMessage(error), true); }
     finally { if (serial === state.playerRequestSerial) {renderPlayerPager();state.sourceControls=new Map([els.context,els.season,els.snapshot].map(c=>[c,c.value]));} }
@@ -306,7 +306,8 @@
         let host=container.querySelector('#lineup-picker-modern');if(!host){host=document.createElement('div');host.id='lineup-picker-modern';container.append(host);}
         const release=state.draftRelease||state.release||app.getRelease()||{},source=els.context.value;
         const sources=source==='SIMULATION'?{scenarioId:els.scenario.value,clubId:els.club.value}:source==='GAME'?{gameSnapshotId:els.snapshot.value,...(release.mappingVersion||release.identityMappingVersion?{mappingVersion:release.mappingVersion||release.identityMappingVersion}:{})}:{catalogPublicationId:state.editingLineup?.contextId||release.catalogPublicationId,seasonId:els.season.value};
-        if(!state.picker)state.picker=window.fcLineupPicker.create({host,source,sources,onChange:(slots,people)=>{state.slotValues=new Map(slots.map(s=>[s.slot,s.playerId]));people.forEach((p,id)=>{if(p.name)state.playerNames.set(id,p.name);});markDraftTouched();}});
+        if(release.releaseId&&(source==='GAME'&&sources.gameSnapshotId===release.gameSnapshotId||source==='REAL'&&sources.catalogPublicationId===release.catalogPublicationId))sources.releaseId=release.releaseId;
+        if(!state.picker)state.picker=window.fcLineupPicker.create({host,source,sources,onChange:(slots,people)=>{state.slotValues=new Map(slots.map(s=>[s.slot,s.playerId]));people.forEach((p,id)=>{if(p.name)state.playerNames.set(id,p.name);});setStatus(`已选择 ${slots.filter(s=>s.starter).length} / 11 名首发`);markDraftTouched();}});
         else state.picker.setContext(source,sources);
         state.picker.setSlots([...state.slotValues].map(([slot,playerId])=>({slot,playerId,starter:slot.startsWith('S'),name:state.playerNames.get(playerId)})));
         return;
@@ -499,6 +500,7 @@
       await loadLineups();
       if (!state.user || state.user.id !== userId || serial !== state.mutationSerial) return;
       const savedMessage = editing ? '阵容已更新。' : '独立阵容存档已创建。';
+      if (!editing) { state.workspace?.reset(); app.notify?.(savedMessage, false); }
       try { await loadStructure(); setStatus(savedMessage); }
       catch (error) { setStatus(`${savedMessage} 空白表单刷新失败：${app.failureMessage(error)}`, true); }
     }

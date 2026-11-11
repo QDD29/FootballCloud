@@ -1,5 +1,11 @@
 # API v1 详细契约
 
+## 2026-11-10 基础注册
+
+`GET /registration` 公开返回账号长度规则，门户在同一匿名会话的 `meta.csrfToken` 提供写入令牌。`POST /registration` 必须携带同源Cookie与 `X-CSRF-Token`，请求体仅为 `username/password/confirmPassword`；账号3–64位ASCII字母、数字或_.-，密码12–128字符且首尾无空白，两次密码必须一致。
+
+只允许未登录用户注册，服务端角色固定USER；账号、独立空间所有者关系及REGISTER_USER审计同事务创建。200返回 `registered: true, username, loginRequired: true`，不自动建立登录会话，不返回哈希或令牌。用户名按数据库不区分大小写的唯一约束判重，并发重名也返回409；输入错误400、已登录或CSRF/来源不符403、同源客户端每分钟超过5次429。不存在邮箱验证、找回密码或管理员自助注册。
+
 ## 2026-11-02 统一球员资料（只读）
 
 `GET /player-profiles`先按同一已发布清单中的唯一双向CONFIRMED身份合并REAL/GAME，再筛选、全结果排序和分页。`GET /player-profiles/{id}`接受统一主ID或原FC ID，返回identity、real、game、availability、sources；未关联来源为null。

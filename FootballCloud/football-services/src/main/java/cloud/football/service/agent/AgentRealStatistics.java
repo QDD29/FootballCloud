@@ -24,6 +24,7 @@ import java.util.*;
  @EJB private PublicationServiceBean publicationService;
  @EJB private AnalyticsServiceBean analytics;
  @EJB private GameRepository game;
+ @EJB private cloud.football.persistence.catalog.CatalogRepository catalog;
  static boolean requested(String text){return text!=null&&java.util.regex.Pattern.compile("现实|赛季|FPL|PL口径|助攻|进球|出场分钟").matcher(text).find();}
  static DomainException invalid(String message){return new DomainException("AGENT_TOOL_ARGUMENTS",message);}
  static String explicitSeason(String text){if(text==null)return null;java.util.regex.Matcher m=java.util.regex.Pattern.compile("(20[0-9]{2})[/-](?:20)?([0-9]{2})").matcher(text);Set<String> found=new HashSet<>();while(m.find())found.add("REAL:PL:SEASON:"+m.group(1)+"-"+m.group(2));return found.size()==1?found.iterator().next():null;}
@@ -35,9 +36,9 @@ import java.util.*;
   String mode=Requests.text(args,"mode");if(!Arrays.asList("METRICS","QUERY","COMPARE").contains(mode))throw invalid("现实统计模式须为METRICS/QUERY/COMPARE");
   ObjectNode out=Json.MAPPER.createObjectNode();out.put("kind","PROJECT_ANSWER").put("topic","REAL_STATISTICS").put("mode",mode).put("domain","REAL").put("saveId",run.lineupId).put("scenarioId",run.scenarioId).put("latestUserSequence",run.lastUserSequence);
   String publication=publication(s,publications.releases());publicationService.checkPublished(publication,"REAL");publicationService.checkPublished(s.catalogPublicationId,"REAL","CATALOG");out.put("realPublicationId",publication).put("catalogPublicationId",s.catalogPublicationId);
-  out.putArray("availableSeasons").add(RealIds.SEASON);out.put("seasonLabel","2025/26");
-  if("METRICS".equals(mode)){if(args.size()!=1)throw invalid("METRICS仅接受mode");ArrayNode metrics=out.putArray("metrics");for(AnalyticsMetric m:AnalyticsMetric.metrics("REAL"))metrics.add(Json.MAPPER.valueToTree(m.view()));out.put("note","现实库目前提供2025/26，不随电脑系统时间生成2026/27资料。进球goals为FPL_R2，plGoals为PL_R4；助攻分plGoalAssists/FPL fplAssists，不能混用。FWD只代表前锋，无法精确判断FC中锋。SIMULATION到REAL仅使用CONFIRMED身份映射。");return out;}
-  String explicit=explicitSeason(latestText),season=explicit==null?args.path("seasonId").asText(""):explicit;if(!RealIds.SEASON.equals(season)){out.put("text","当前现实资料仅提供 2025/26 赛季，不能当作当前存档模拟赛季。你要查看这份 2025/26 资料吗？");out.put("unavailableSeason",season);return out;}
+  List<String> available=new ArrayList<>();for(cloud.football.persistence.catalog.CatalogEntry entry:catalog.entries(s.catalogPublicationId,"SEASON",null,null,0,100))available.add(entry.publicId);ArrayNode availableNode=out.putArray("availableSeasons");for(String id:available)availableNode.add(id);String seasonLabels=String.join("、",available).replace("REAL:PL:SEASON:","").replace('-','/');out.put("seasonLabel",seasonLabels);
+  if("METRICS".equals(mode)){if(args.size()!=1)throw invalid("METRICS仅接受mode");ArrayNode metrics=out.putArray("metrics");for(AnalyticsMetric m:AnalyticsMetric.metrics("REAL"))metrics.add(Json.MAPPER.valueToTree(m.view()));out.put("note","现实资料的可用赛季以当前固定发布为准，不随电脑系统时间生成资料。进球goals为FPL_R2，plGoals为PL_R4；助攻分plGoalAssists/FPL fplAssists，不能混用。FWD只代表前锋，无法精确判断FC中锋。SIMULATION到REAL仅使用CONFIRMED身份映射。");return out;}
+  String explicit=explicitSeason(latestText),season=explicit==null?args.path("seasonId").asText(""):explicit;if(!available.contains(season)){out.put("text","当前现实资料仅提供 "+seasonLabels+" 赛季，不能当作当前存档模拟赛季。请指定已收录的赛季。");out.put("unavailableSeason",season);return out;}
   List<String> codes=metrics(args);boolean per90="per90".equals(args.path("valueMode").asText("total"));if(!Arrays.asList("total","per90").contains(args.path("valueMode").asText("total")))throw invalid("valueMode须为total/per90");
   List<String> ids=ids(args,"realPlayerIds",6),simulationIds=ids(args,"simulationPlayerIds",6);if(!ids.isEmpty()&&!simulationIds.isEmpty())throw invalid("realPlayerIds和simulationPlayerIds不能混用");
   boolean local=localReference(latestText);JsonNode previous=previousIdentity(run,steps);if(!independent(latestText)&&previous!=null&&java.util.regex.Pattern.compile("他|他们|这两|这几|这名|这些|前两|第[一二三]|刚才").matcher(latestText==null?"":latestText).find())local=true;

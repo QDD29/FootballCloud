@@ -1,0 +1,22 @@
+[
+  {
+    "id": "CHAT:ASSISTANT:TRAINING",
+    "name": "训练助理头像（AI生成）",
+    "asset": "assets/chat-avatars/guardiola-coach-ai.png",
+    "description": "用户确认采用的瓜迪奥拉形象，由内置 image_gen 工具生成；用于模拟球队训练助理界面。",
+    "source": "image_gen / exec-bb72ec15-0961-4ddc-a899-5091749d6768.png",
+    "created": "2026-11-10",
+    "prompt": "Use case: stylized-concept. Generate a single polished cartoon avatar portrait of Pep Guardiola, the famous football coach, immediately recognizable as him. Stylized likeness: bald head, close-trimmed salt-and-pepper beard and moustache, distinctive strong eyebrows, deep-set attentive eyes, lean mature face, gentle confident smile. Friendly professional football coach, front-facing head and shoulders with a very slight natural head turn. Premium restrained 3D cartoon illustration, clean smooth matte materials and soft studio lighting, approachable and adult rather than a childlike chibi. Dress him in a plain deep-violet high-collar football training jacket with a minimal silver zipper, no club badge, no sponsor logo. Coordinated Football Cloud app palette: violet #7041bd, lavender #bea1f0, charcoal violet #252331, off white. Composition: square avatar image, one centered circular light-lavender badge with a slender violet border, portrait fully contained within the circle with comfortable head padding, shoulders meeting the lower circle edge, pale lavender surrounding canvas. Face dominates the badge and remains legible at 40px. No text, no lettering, no watermark, no additional figures, no football props or background scene. Render an unmistakable stylized Pep Guardiola likeness rather than a generic bald man.",
+    "sha256": "edf00362a6552f991c11e5565725c5af34092ca7ead5e1b7686a8fa70389e5f7",
+    "selection": "用户确认采用首次生成的偏写实版本。"
+  },
+  {
+    "id": "CHAT:USER:DEFAULT",
+    "name": "通用用户头像",
+    "asset": "assets/chat-avatars/user-default.svg",
+    "description": "项目内置的紫色人物轮廓SVG图标。",
+    "source": "FootballCloud 内置图形",
+    "created": "2026-11-10",
+    "sha256": "0dd077c178faa5d5a29274a4fc7ef2555b13158acd781ed809eea31faa393dda"
+  }
+]

@@ -5,8 +5,8 @@
  else root.fcFloatingLauncher=factory();
 })(typeof window!=='undefined'?window:this,function(){
  'use strict';
- const key='footballcloud-agent-position-v1';
- function attach(button,win){
+ function attach(button,win,options={}){
+  const key=options.storageKey||'footballcloud-agent-position-v1';
   let pointer=null,ignoreClick=false,width=0,height=0,position=null;
   const bounds=()=>{const rect=button.getBoundingClientRect();width=rect.width||width;height=rect.height||height;return rect;};
   function place(x,y){
@@ -16,9 +16,9 @@
   }
   function save(){try{win.localStorage.setItem(key,JSON.stringify(position));}catch(_){/* Storage may be unavailable. */}}
   try{const saved=JSON.parse(win.localStorage.getItem(key));if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y))place(saved.x,saved.y);}catch(_){}
-  button.setAttribute('title','点击打开交易 Agent；按住可拖动位置');
+  button.setAttribute('title',options.title||'点击打开'+(options.label||'交易 Agent')+'；按住可拖动位置');
   button.addEventListener('pointerdown',event=>{
-   if(event.button!==0||event.isPrimary===false)return;
+   if(event.button!==0||event.isPrimary===false||options.canDrag&&!options.canDrag())return;
    const rect=bounds();ignoreClick=false;
    pointer={id:event.pointerId,x:event.clientX,y:event.clientY,left:rect.left,top:rect.top,moved:false};
    button.setPointerCapture(event.pointerId);

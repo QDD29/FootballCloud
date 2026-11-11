@@ -1,0 +1,70 @@
+.sync-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:14px 0}.sync-summary .sync-note{grid-column:1/-1}.sync-note{color:var(--text-muted,var(--muted));line-height:1.6;font-size:.85rem}.sync-runs{max-height:420px;overflow:auto;margin-top:16px}.sync-record{border-bottom:1px solid var(--border,rgba(128,128,128,.2));padding:12px 0}.sync-record summary{cursor:pointer}.sync-record pre{max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}.sync-admin{margin-bottom:20px}.data-sync-dialog{width:min(800px,90vw)}.training-assistant-log{max-height:340px;overflow:auto;white-space:pre-wrap;line-height:1.7}.training-assistant-log p{padding:10px 0;border-bottom:1px solid var(--border,rgba(128,128,128,.2))}.training-assistant-form{display:grid;gap:12px}.training-assistant-form textarea{width:100%;min-height:80px;resize:vertical;font:inherit;color:inherit;background:transparent;border:1px solid var(--border,rgba(128,128,128,.3));border-radius:12px;padding:12px}.training-assistant-actions{display:flex;gap:10px;flex-wrap:wrap}.training-assistant-status{min-height:1.5em;white-space:pre-wrap}@media(max-width:800px){.sync-summary{grid-template-columns:1fr}}
+
+.sync-admin .filter-field input[type="checkbox"]{width:18px;height:18px;min-height:18px;align-self:flex-start;accent-color:var(--accent,#7540bc)}
+
+/* Management panels share the existing spacing, including dynamically inserted content. */
+html.fc-design #admin-view > .panel > .panel-heading {padding:20px 24px 16px;min-height:72px;margin:0}
+html.fc-design #admin-view .sync-admin > .sync-summary {margin:0;padding:12px 24px;box-sizing:border-box;min-width:0}
+html.fc-design #admin-view .sync-admin > :is(.sync-note,.detail-controls) {margin:0;padding:10px 24px 16px}
+html.fc-design #admin-view .sync-admin > :is(#sync-status,#sync-runs,#sync-records-panel) {margin:0 24px;min-width:0}
+html.fc-design #admin-view .sync-admin > #sync-status:empty {display:none}
+html.fc-design #admin-view .sync-admin > #sync-status:not(:empty) {padding:10px 0}
+html.fc-design #admin-view .sync-admin > #sync-records-panel {padding-bottom:20px}
+.sync-summary > .training-row {min-width:0;align-items:flex-start;flex-wrap:wrap;gap:6px 12px}
+.sync-summary > .training-row > :is(strong,span) {min-width:0;overflow-wrap:anywhere;max-width:100%;line-height:1.6}
+.sync-summary > .training-row > span {flex:1 1 160px}
+#admin-view .personal-entry > div:first-child {min-width:0;flex:1;overflow-wrap:anywhere}
+#admin-view .personal-entry .personal-actions {flex-wrap:wrap;flex-shrink:0}
+html.fc-design #admin-view .admin-form .admin-check-field {display:grid;grid-template-columns:18px minmax(0,1fr);align-content:center;align-items:center;gap:6px 10px;min-height:42px}
+html.fc-design #admin-view .admin-check-field > input[type="checkbox"] {grid-column:1;grid-row:1;width:18px;height:18px;min-height:18px;padding:0;margin:0;border-radius:4px;accent-color:var(--accent,#7540bc)}
+html.fc-design #admin-view .admin-check-field > span {grid-column:2;grid-row:1;line-height:1.5}
+html.fc-design #admin-view .admin-check-field > small {grid-column:2;grid-row:2;line-height:1.5}
+#admin-view .admin-release-hint {margin:0;padding:16px 24px 0;line-height:1.6;color:var(--fc-muted)}
+.site-update-status {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;margin:8px 0 12px;border:1px solid var(--fc-line,var(--line));border-radius:14px;background:var(--fc-surface,var(--panel));color:var(--fc-muted);line-height:1.6}
+.site-update-status[hidden] {display:none}
+.site-update-status > span {min-width:0;flex:1 1 260px;overflow-wrap:anywhere}
+@media(max-width:900px){html.fc-design #admin-view .sync-admin > .sync-summary {grid-template-columns:1fr}#admin-view .personal-entry {flex-wrap:wrap}#admin-view .personal-entry .personal-actions {flex-shrink:1}}
+
+/* Training chat shares the trade assistant's purple, rounded conversation layout. */
+.training-assistant-panel { position:fixed; inset:16px 16px 16px auto; margin:0; width:min(540px,calc(100vw - 32px)); height:calc(100dvh - 32px); max-height:none; max-width:none; padding:0; border:1px solid var(--fc-line,#e5ddec); border-radius:24px; background:var(--fc-surface,#fff); color:var(--fc-text,#252238); box-shadow:0 18px 64px #40227530; overflow:hidden; }
+.training-assistant-panel[open] { display:flex; flex-direction:column; }
+.training-assistant-panel::backdrop { background:rgba(30,20,50,.16); }
+.training-assistant-panel .training-info-heading { flex-shrink:0; padding:18px 20px 12px; margin:0; border-bottom:1px solid var(--fc-line,#e5ddec); }
+.training-coach-kicker { color:var(--fc-muted,#776786); font-size:12px; }
+.training-assistant-panel h2 { margin:4px 0 0; font-size:20px; }
+.training-assistant-panel [data-coach="target"] { flex-shrink:0; margin:0; padding:12px 20px; background:var(--fc-surface-soft,#f4f0fa); font-size:14px; }
+.training-assistant-panel .training-assistant-log { flex:1; min-height:80px; max-height:none; padding:16px 20px; display:flex; flex-direction:column; gap:12px; }
+.training-assistant-log:empty::before { content:'告诉我训练目标，我会结合当前球员能力与训练记录给出建议。'; color:var(--fc-muted,#776786); padding:20px 0; }
+.training-assistant-panel .training-coach-message { max-width:92%; margin:0; padding:12px 16px; border:0; border-radius:16px; background:var(--fc-surface-soft,#f2edf8); overflow-wrap:anywhere; }
+.training-assistant-panel .training-coach-message.user { align-self:flex-end; background:#6844be; color:white; }
+.training-assistant-panel .training-assistant-form { flex-shrink:0; padding:14px 20px 0; border-top:1px solid var(--fc-line,#e5ddec); gap:10px; }
+.training-assistant-panel textarea { box-sizing:border-box; min-height:76px; max-height:140px; }
+.training-assistant-panel .sync-note { flex-shrink:0; padding:8px 20px 16px; margin:0; font-size:12px; }
+.training-assistant-panel .training-assistant-status { margin:0; }
+@media(max-width:600px) { .training-assistant-panel { inset:0; width:100%; height:100dvh; border-radius:0; } }
+
+@media(max-height:560px) { .training-assistant-panel { overflow:auto; } .training-assistant-panel .training-assistant-log { flex:none; min-height:100px; max-height:180px; } }
+
+.training-assistant-panel .training-coach-speaker { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--fc-muted,#776786); margin-bottom:8px; }
+.training-coach-identity { display:flex; align-items:center; gap:12px; min-width:0; }
+.training-coach-identity > :is(div,span) { min-width:0; }
+.training-chat-avatar { box-sizing:border-box; width:36px; height:36px; flex:0 0 36px; max-width:none; object-fit:cover; border-radius:50%; background:var(--fc-accent-soft); border:1px solid var(--fc-line); }
+.training-coach-identity .training-chat-avatar { width:44px; height:44px; flex-basis:44px; }
+.training-coach-identity > span { display:flex; }
+.training-assistant-panel .training-coach-message.user .training-coach-speaker { color:#f5efff; }
+.training-coach-user-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+.training-assistant-panel .chat-markdown { white-space:normal; overflow-wrap:anywhere; }
+.training-assistant-panel .chat-markdown p { margin:8px 0; padding:0; border:0; }
+.chat-markdown h4 { font-size:15px; margin:12px 0 6px; line-height:1.5; }
+.chat-markdown ul,.chat-markdown ol { margin:8px 0; padding-left:24px; }
+.chat-markdown li { margin:4px 0; }
+.chat-markdown code { font: .9em ui-monospace,Consolas,monospace; background:rgba(100,68,190,.1); border-radius:5px; padding:2px 5px; white-space:pre-wrap; }
+.chat-markdown pre { overflow:auto; max-width:100%; padding:12px; border-radius:10px; background:rgba(100,68,190,.07); }
+.chat-markdown pre code { background:none; padding:0; white-space:pre; }
+.chat-markdown blockquote { border-left:3px solid #b69bdc; margin:10px 0; padding-left:12px; color:var(--fc-muted,#776786); }
+.chat-markdown a { color:var(--fc-accent,#6844be); text-decoration:underline; }
+.chat-markdown-table { overflow-x:auto; margin:10px 0; }
+.chat-markdown table { width:100%; border-collapse:collapse; font-size:13px; }
+.chat-markdown th,.chat-markdown td { text-align:left; padding:7px 10px; border:1px solid var(--fc-line,#ded6e8); }
+.chat-markdown>:first-child { margin-top:0; }
+.chat-markdown>:last-child { margin-bottom:0; }

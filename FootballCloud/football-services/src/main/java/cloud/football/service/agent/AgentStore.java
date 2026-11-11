@@ -73,6 +73,7 @@ import java.util.*;
   else if(saved!=null&&draft.provider.equals(saved.provider)&&draft.baseUrl.equals(saved.baseUrl))draft.encryptedKey=saved.encryptedKey;
   if(draft.encryptedKey==null)throw new DomainException("AGENT_CONFIG_REQUIRED","请在当前表单填写 API Key 后测试");return draft;
  }
+ public AgentSettings authorizedModelSettings(Actor actor,String token,JsonNode body){com.fasterxml.jackson.databind.node.ObjectNode draft=body.deepCopy();draft.put("modelName","model-list");return authorizedSettings(actor,token,draft);}
  public Object settingsView(Actor actor){Requests.authenticated(actor);AgentSettings s=repo.settings(actor.id);return Json.map("providers",AgentProviders.catalog(),"configured",s!=null&&s.encryptedKey!=null,"provider",s==null?"DEEPSEEK":s.provider,"modelName",s==null?"deepseek-flash":s.modelName,"baseUrl",s==null?"https://api.deepseek.com":s.baseUrl,"webEnabled",s==null||s.webEnabled,"maxSteps",s==null?24:s.maxSteps,"version",s==null?0:s.version);}
  public Object updateSettings(Actor actor,JsonNode body){
   Requests.authenticated(actor);AgentSettings s=repo.settings(actor.id);boolean fresh=s==null;if(fresh){s=new AgentSettings();s.ownerId=actor.id;}

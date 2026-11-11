@@ -1,0 +1,18 @@
+package cloud.football.service.provenance;
+import cloud.football.persistence.catalog.*;import cloud.football.persistence.real.*;import cloud.football.persistence.provenance.*;import cloud.football.service.support.Json;
+import org.junit.Test;import static org.junit.Assert.*;import java.util.*;import java.lang.reflect.*;import com.fasterxml.jackson.databind.node.*;
+public class FplPublicationTest {
+ static class Real extends RealRepository {List<RealMatch> matches=new ArrayList<>();List<RealPlayerMatch> players=new ArrayList<>();public void add(RealMatch m){matches.add(m);}public void add(RealPlayerMatch p){players.add(p);}}
+ static class Catalog extends CatalogRepository {List<CatalogEntry> entries=new ArrayList<>();List<CatalogMembership> members=new ArrayList<>();public void add(CatalogEntry e){entries.add(e);}public void add(CatalogMembership m){members.add(m);}public void add(CatalogSource s){}}
+ static class Publications extends PublicationRepository {ReleaseManifest old=new ReleaseManifest(),created;ImportBatch batch;public ReleaseManifest release(String id){return old;}public void save(SourceArtifact a){}public void save(ImportBatch b){batch=b;}public void save(ReleaseManifest r){created=r;}}
+ static void set(Object o,String name,Object v)throws Exception{Field f=o.getClass().getDeclaredField(name);f.setAccessible(true);f.set(o,v);}
+ @Test public void materializesNamespacedFactsWithoutChangingGameSnapshotOrInventingPlStatistics()throws Exception{
+  ObjectNode data=Json.MAPPER.createObjectNode().put("season","2026-27");ArrayNode teams=data.putArray("teams");for(int i=1;i<=20;i++)teams.addObject().put("id",i).put("code",i+100).put("name","Team "+i);data.putArray("players").addObject().put("id",1).put("code",999).put("team",2).put("web_name","Player").put("element_type",3);
+  data.putArray("matches").addObject().put("id",1).put("code",123).put("team_h",1).put("team_a",2).put("finished",true).put("team_h_score",0).put("team_a_score",1);data.putObject("histories").putArray("1").addObject().put("fixture",1).put("opponent_team",2).put("was_home",true).put("minutes",90).put("goals_scored",0).put("assists",0);
+  FplPublication publisher=new FplPublication();Real real=new Real();Catalog catalog=new Catalog();Publications publications=new Publications();publications.old.gameSnapshotId="existing-game";publications.old.identityMappingVersion="confirmed-map";set(publisher,"real",real);set(publisher,"catalog",catalog);set(publisher,"publications",publications);
+  SyncRun run=new SyncRun();run.id="run";run.payloadJson=data.toString();ActiveRelease active=new ActiveRelease();active.releaseId="old";String release=publisher.publish(run,"maintainer",active);
+  assertEquals(release,active.releaseId);assertEquals("existing-game",publications.created.gameSnapshotId);assertEquals("confirmed-map",publications.created.identityMappingVersion);assertEquals("REAL:PL:SEASON:2026-27",real.matches.get(0).seasonId);assertEquals(Integer.valueOf(0),real.matches.get(0).homeGoals);
+  RealPlayerMatch p=real.players.get(0);assertEquals("REAL:PL:PLAYER:999",p.playerId);assertEquals("REAL:PL:TEAM:101",p.matchTeamId);assertEquals("REAL:PL:TEAM:102",p.sourceGroupingTeamId);assertEquals(Integer.valueOf(0),p.fplAssists);assertNull(p.saves);assertEquals("PUBLISHED",publications.batch.status);
+  assertEquals(publications.created.realPublicationId,publications.created.catalogPublicationId);assertEquals("SEASON_ROSTER",catalog.members.get(0).associationType);assertEquals("MATCH_APPEARANCE",catalog.members.get(1).associationType);assertEquals("REAL:PL:TEAM:101",catalog.members.get(1).teamId);
+ }
+}

@@ -83,7 +83,7 @@ def main():
         '\ndatadir='+(runtime/'mysql/data').as_posix()+
         '\nport='+str(a.mysql_port)+'\nbind-address=127.0.0.1\n'
         'character-set-server=utf8mb4\ncollation-server=utf8mb4_unicode_ci\n'
-        'default-storage-engine=InnoDB\nexplicit_defaults_for_timestamp=ON\n'
+        'default-storage-engine=InnoDB\nexplicit_defaults_for_timestamp=ON\nmax_allowed_packet=64M\n'
         'log-error='+(runtime/'mysql/logs/mysql-error.log').as_posix()+
         '\n[client]\nhost=127.0.0.1\nport='+str(a.mysql_port)+
         '\ndefault-character-set=utf8mb4\n',encoding='utf-8')

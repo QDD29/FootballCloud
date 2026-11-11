@@ -32,7 +32,7 @@ Tomcat日志见 `.runtime/tomcat/logs/console.err`；WildFly见 `.runtime/wildfl
 
 ## 迁移链
 
-迁移目录为 `football-persistence/src/main/resources/db/migration/`，**V001–V016历史内容、名称和次序不可改写**。JPA仅validate，不自动迁移。
+迁移目录为 `football-persistence/src/main/resources/db/migration/`，**V001–V017历史内容、名称和次序不可改写**。JPA仅validate，不自动迁移。
 
 | 范围 | 内容 |
 |---|---|
@@ -43,8 +43,9 @@ Tomcat日志见 `.runtime/tomcat/logs/console.err`；WildFly见 `.runtime/wildfl
 | V014 | 对话 Agent、模型配置与执行记录 |
 | V015 | 买入谈判任务与状态 |
 | V016 | 球员训练会话与能力增益 |
+| V017 | 定点同步设置、版本化来源快照、发布控制与人工更正 |
 
-当前configure_peer生成的peer-bootstrap.sql包含完整V001–V016，并在每份执行后登记原文件SHA256。仅对新库执行一次，之后不重复迁移DDL。旧版本生成物可能只含V001/V002：先核对结构、原SQL摘要与已执行情况，登记基线历史，再依次应用缺失迁移。不能因V011使用IF NOT EXISTS创建记录表就重跑其他已执行迁移。
+当前configure_peer生成的peer-bootstrap.sql包含完整V001–V017，并在每份执行后登记原文件SHA256。仅对新库执行一次，之后不重复迁移DDL。旧版本生成物可能只含V001/V002：先核对结构、原SQL摘要与已执行情况，登记基线历史，再依次应用缺失迁移。不能因V011使用IF NOT EXISTS创建记录表就重跑其他已执行迁移。
 
 每次明确指定一份迁移及目标：
 
@@ -85,3 +86,12 @@ python ../release/20261013/verify_package.py --root "<原Release解压根目录>
 源码ZIP不含所有历史Release大型参考与构建产物。当前源码校验使用 `tools/check_repository.py`，不能用旧包manifest校验新Git工作树。
 
 生成新的完整包用 `python tools/package_project.py --name <新包名>`，先完成本机配置、当前构建和驱动准备。它读取当前源码与课程输出、生成新清单并验证ZIP，不覆盖旧包；其本地Surefire摘要不代表异机部署通过。新包输出在仓库 `交付包/`，由Git忽略。
+
+
+## 自动同步上线
+
+新环境完成 V001–V017；已有环境仅补尚未执行的 V017。迁移依然显式执行，不随应用启动执行。部署前备份并先在独立环境验证；本次开发未初始化数据库或部署服务。
+
+数据库 `max_allowed_packet` 至少64M（configure_peer 新配置已写入），为完整赛季快照预留空间；每次有变化的发布保留来源和有效 JSON，数据库空间随历史批次增长，不自动删除。服务器需能通过 HTTPS 访问 `fantasy.premierleague.com`，无需 FPL API Key。后台按来源请求节流并对临时网络错误有限重试；完整同步可能持续数分钟。定时任务依赖 WildFly 运行，主机关机期间不会获取；重启把中断获取标失败，保留旧公开版本，错过的计划补执行一次。
+
+迁移后在数据管理核对默认04:00、Asia/Shanghai与10分钟发布等待，先手动同步检查完整数据再按需要调整自动开关。管理员可随时暂停计划/自动发布、暂停或撤回未发布批次、创建更正版本、恢复来源覆盖或通过原发布清单回退。手动切换活动清单后，旧待发布批次不会自动覆盖该选择。

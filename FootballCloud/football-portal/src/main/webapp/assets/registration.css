@@ -1,0 +1,9 @@
+/* The registration form shares the login card and the existing theme tokens. */
+html.fc-design #login-panel :is(#login-status,.auth-switch,.auth-help,.registration-actions) { grid-column:1 / -1; }
+html.fc-design #login-panel .auth-switch { justify-self:start; }
+html.fc-design #registration-form { min-width:0; }
+html.fc-design #registration-form > :is(label:first-child,#registration-status) { grid-column:1 / -1; }
+html.fc-design #login-panel #registration-form .auth-help { max-width:none; margin:0; font-size:13px; line-height:1.6; color:var(--fc-muted); }
+.registration-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+html.fc-design #registration-form .registration-actions button { grid-column:auto; }
+html.fc-design #login-panel .form-status { overflow-wrap:anywhere; }

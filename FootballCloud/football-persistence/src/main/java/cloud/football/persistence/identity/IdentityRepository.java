@@ -7,6 +7,7 @@ import javax.ejb.Stateless;import javax.persistence.*;import java.util.*;
  public long count(){return em.createQuery("select count(u) from UserAccount u",Long.class).getSingleResult();}
  public List<UserAccount> users(){return em.createQuery("select u from UserAccount u order by u.username",UserAccount.class).getResultList();}
  public void save(UserAccount u){em.persist(u);} public void save(UserSession s){em.persist(s);} public void save(WorkspaceMember m){em.persist(m);}
+ public void flush(){em.flush();}
  public UserSession session(String hash){return em.find(UserSession.class,hash);}
  public void lock(UserSession s){em.refresh(s,LockModeType.PESSIMISTIC_WRITE);}
  public void revokeAll(String uid){em.createQuery("update UserSession s set s.revoked=true where s.userId=:u").setParameter("u",uid).executeUpdate();}
