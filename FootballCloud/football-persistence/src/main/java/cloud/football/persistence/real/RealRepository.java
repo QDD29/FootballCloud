@@ -99,4 +99,18 @@ public class RealRepository {
         return em.createQuery("select distinct s.matchId from RealPlayerMatch s where s.publicationId=:p and s.playerId in :ids and s.minutes>0",String.class)
             .setParameter("p",publicationId).setParameter("ids",playerIds).getResultList();
     }
+    /** Workload timeline of one player: {minutes, kickoffUtc, matchId, matchTeamId, gameweek}, newest first. */
+    public List<Object[]> playerTimeline(String publicationId,String playerId) {
+        return em.createQuery("select p.minutes, m.kickoffUtc, m.publicId, p.matchTeamId, m.gameweek from RealPlayerMatch p, RealMatch m "
+            +"where p.publicationId=:p and m.publicationId=:p and p.matchId=m.publicId and p.playerId=:id "
+            +"and m.kickoffUtc is not null order by m.kickoffUtc desc, m.publicId desc",Object[].class)
+            .setParameter("p",publicationId).setParameter("id",playerId).getResultList();
+    }
+    /** Workload timeline for every player fielded by one team: {playerId, minutes, kickoffUtc, matchId, gameweek}, newest first. */
+    public List<Object[]> teamPlayerTimeline(String publicationId,String teamId) {
+        return em.createQuery("select p.playerId, p.minutes, m.kickoffUtc, m.publicId, m.gameweek from RealPlayerMatch p, RealMatch m "
+            +"where p.publicationId=:pub and m.publicationId=:pub and p.matchId=m.publicId and p.matchTeamId=:team "
+            +"and m.kickoffUtc is not null order by m.kickoffUtc desc, m.publicId desc",Object[].class)
+            .setParameter("pub",publicationId).setParameter("team",teamId).getResultList();
+    }
 }

@@ -19,7 +19,7 @@ public final class LineupSaveCloner {
   TransferOffer.class,Transfer.class,LoanAgreement.class,TransferEvent.class,ShortlistEntry.class,
   CommandReceipt.class,FinanceAccount.class,FinanceEntry.class,TradeObligation.class,
   OfferTerms.class,SimulationPlayerProfile.class,OfferAsset.class,OfferRevision.class,
-  PlayerContract.class,TradeClause.class,BuyNegotiation.class,TrainingSession.class,TrainingBonus.class));
+  PlayerContract.class,TradeClause.class,BuyNegotiation.class,TrainingSession.class,TrainingBonus.class,InjuryRecord.class));
  // Scenario is copied by the service. Permissions and selected context are recreated for the owner only.
  public static final List<Class<?>> SPECIAL_TYPES=Collections.unmodifiableList(Arrays.<Class<?>>asList(
   Scenario.class,ClubManager.class,TradeContext.class));

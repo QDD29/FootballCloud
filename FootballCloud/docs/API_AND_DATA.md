@@ -14,6 +14,7 @@ API基址为实际门户的 `/football-portal/api/v1`。接口细项、参数与
 | FC | `/game/snapshots`、`/game/players`、`/game/attribute-definitions`、`/game/player-comparisons` |
 | 分析 | `/analytics/metrics`、`/analytics/players`，REAL与GAME分别查询 |
 | 个人与存档 | `/me/favorites`、`/me/lineups`；存档创建/启用/复制/归档细项见v1契约 |
+| 体能健康 | `/injury/model`、`/injury/players/{playerId}`、`/injury/teams/{teamId}`；伤情 `/me/lineup-saves/{lineupId}/injuries` 及 `.../{id}/complete`、`.../{id}` |
 | 模拟 | `/scenarios/{id}/market`、报价、财务、合同、租借、义务与extras接口 |
 | 管理 | `/admin/`下的来源、导入、审查、发布、账号与身份匹配 |
 
@@ -28,6 +29,8 @@ API基址为实际门户的 `/football-portal/api/v1`。接口细项、参数与
 | SIMULATION | 归属、报价、合同、工资、估值、财务、义务和事件 | 授权存档内显式业务命令 |
 
 `catalog_ / real_ / game_ / sim_ / meta_ / usr_`表族配合Repository、权限和测试维护隔离。`FootballPU`使用 `java:/jdbc/FootballDS`，只validate。V001–V013的表与历史结构完整保留；V011迁移记录表按文件名和SHA256登记。应用不自动执行迁移。
+
+`sim_injury`（V017/V018）存个人阵容的伤情康复状态：唯一键为阵容与球员，`scenarioId/clubId` 可空以兼容现实阵容存档；每条含等级、状态、开始与到期时间。伤情不写现实域，也不进入公开发布。
 
 ReleaseManifest固定现实、目录、FC快照、身份映射版本；公开读取只见已发布版本。回退重新激活旧清单，不删除用户/模拟数据。模拟场景固定初始化版本，不受活动发布切换影响。
 
