@@ -1,4 +1,4 @@
-# FootballCloud 维护规则
+# 足球云工程维护规则
 
 本文件是项目唯一维护规则源。用户当前明确要求优先；历史方案和审计原文用于追溯，不作为新的功能限制或操作授权。当前状态只维护于 [PROJECT_STATUS](docs/PROJECT_STATUS.md)，正式文档从[仓库README](../README.md)进入。
 
