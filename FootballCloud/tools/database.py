@@ -1,3 +1,4 @@
+# 用途：读取项目配置，在指定数据库执行初始化、迁移和只读查询。
 """Operate only dedicated project schemas; secrets are loaded locally, never printed."""
 import argparse,json,os,re,subprocess,tempfile,hashlib,time
 from pathlib import Path

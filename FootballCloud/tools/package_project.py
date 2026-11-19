@@ -1,3 +1,4 @@
+# 用途：生成交付包并排除私有运行文件。
 """Reproducible share bundle: working source + original resources; never private runtime state."""
 import hashlib, json, re, zipfile
 from datetime import datetime

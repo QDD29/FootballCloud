@@ -1,3 +1,4 @@
+# 用途：验证目录说明、静态资源、数据路径与迁移文件。
 """Check maintained documentation, resources and immutable repository inputs offline.
 
 Run from any directory. --baseline REF additionally verifies every retained module,
@@ -71,6 +72,9 @@ def run(baseline=None):
     docs += [ROOT/'原始数据/README.md', ROOT/'原始数据/FC数据/README.md',
              ROOT/'原始数据/英超现实数据/README.md', PROJECT/'audit/media/README.md']
     docs += sorted((PROJECT/'docs').glob('*.md'))
+    docs += sorted(PROJECT.glob('football-*/README.md'))
+    docs += [PROJECT/'config/README.md', PROJECT/'data/catalog-supplement-v1/README.md',
+             PROJECT/'football-portal/src/main/webapp/assets/vendor/README.md', ROOT/'release/README.md']
     links = 0
     for doc in docs:
         check(doc.is_file(), 'Missing maintained document: '+str(doc.relative_to(ROOT)))

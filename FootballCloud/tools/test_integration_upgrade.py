@@ -1,3 +1,4 @@
+# 用途：用隔离 MySQL 验证空库、主线库和旧同步库迁移。
 """在独立的 MySQL 5.7 实例验证空库、主线及旧同步库迁移。"""
 import argparse
 import hashlib
