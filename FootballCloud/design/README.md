@@ -1,4 +1,4 @@
-# 设计资料
+# 门户设计与历史界面资料
 
 当前维护入口为 [前端设计系统](FRONTEND_DESIGN_SYSTEM_20261009.md)。实现以实际页面、最新功能与[使用说明](../docs/FEATURES_AND_USAGE.md)为准。
 
