@@ -1,4 +1,4 @@
-# 课程要求与交付
+# 课程要求与验收证据
 
 课程约束与应用功能分别验收。Java 8 / javax Java EE 7 / Maven、Tomcat 9 SaaS门户、WildFly 10 PaaS业务、远程EJB、JNDI/JPA/MySQL链路保留；MyEclipse 2017与PowerDesigner 16.5的实操不能由CLI日志替代。
 

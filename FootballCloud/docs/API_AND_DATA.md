@@ -1,4 +1,4 @@
-# API、数据与资源
+# 接口、数据来源与发布
 
 API基址为实际门户的 `/football-portal/api/v1`。接口细项、参数与错误码见 [v1契约](CONTRACT_V1.md)，路由以 `FootballFacade` 及各 ServiceBean 为准。本文集中说明来源、数据边界与存储；运行状态只见 [当前状态](PROJECT_STATUS.md)。
 
