@@ -13,9 +13,9 @@
 | 要求 | 当前对应 | 边界 |
 |---|---|---|
 | SaaS/PaaS/EIS分层、SOA契约 | WAR → FootballRemote → EAR/EJB → JPA/JNDI → MySQL | 单机分进程不等于多机云集群 |
-| 工厂与门户装配 | CloudServiceFactory已参与真实请求 | 当前主要是服务定位器，ICloudService/produce、PortalBuilder/UserFacade实质行为仍待补 |
+| 工厂与门户装配 | `CloudServiceFactory.produce` 提供体育领域的 `ICloud`，由 `PortalServlet` 和 `ApiServlet` 使用。`ServicePortalDirector` 指导建造者装配原有门户及角色菜单，`UserProfileServiceFacade` 协调注册、会话与资料请求。 | 课程通用多领域示例是否单独验收，按老师的要求核对。 |
 | 组织、岗位、角色与治理 | 用户、空间成员、存档、球队管理权限 | 不等于完整租户组织/部门岗位模型 |
-| 实验二门户 | 原生HTML/CSS/JS页面与授权 | Bootstrap CSS、jQuery实质使用及Header/ServicePortfolio/ContentNav/WorkPlace/Footer对应尚需课程适配 |
+| 实验二门户 | Bootstrap CSS 实际提供统一球员工具栏、筛选控件和赛事列表的布局规则。jQuery 绑定真实筛选、搜索和门户导航事件。 | 核对同一页面使用的计算样式、真实控制器和请求记录。 |
 | MyEclipse导入、编译、部署与Console | 保留Maven工程 | 需实际IDE操作取证，不能用命令行构建替代 |
 | PowerDesigner、PRM/BRM/SRM/TRM/DRM及UML/SOA/SCA | 源码与课程审计依据保留，环境图已按用户要求移除 | 原生模型和报告需另行核对，历史审计排除范围不作为“不存在”结论 |
 | 70节点模型、网络与安全 | 历史材料列明逻辑建模要求 | 是否要求实际运行70台由老师确认；不能称已部署 |
@@ -36,6 +36,6 @@
 | 依据 | 要求及项目现状 |
 |---|---|
 | 9 月 24 日《平台和环境》9–11 页 | 实验一至五与大作业整合路线，项目已有 Tomcat、WildFly、EJB、JNDI、JPA 和 MySQL。PowerDesigner 原生文件、MyEclipse 实操和各人截图按报告核验。 |
-| 11 月 19 日《实验三》7 页 | 实验二包含需求模型、企业模型、UML OO 模型及 Bootstrap、jQuery。现有交互主要由原生 HTML、CSS 和 JS 实现。 |
-| 同课件 8、35–42、85–88、115 页 | 核对工厂、五区门户建造者和用户资料外观，以及注册和 Tomcat 实操取证。自助注册覆盖部分要求；三个模式的实际装配留待课程整改。 |
+| 10 月 29 日 C3 第 6 页，11 月 19 日《实验三》第 7、50–55 页 | Bootstrap 和 jQuery 对应实验二的 SaaS Web 编程。需求、企业和 UML 模型仍按原课程资料核验。 |
+| 《实验三》第 24–26、35–42、75–78 页，C0 第 21–22 页，C5 第 42–53、78–83、109–117 页 | 工厂提供领域云环境，建造者按部件和角色组装门户，用户资料外观协调订阅、授权与资料职责。足球云用现有入口和原业务服务落实这三项。 |
 | 《C0 云服务工程概述》65、69 页 | 大作业占总成绩 70%，内含团队 20%、设计文档 30%、个人设计及实施 50%。选题范围包括体育。 |

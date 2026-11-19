@@ -943,7 +943,7 @@
   els.competition.addEventListener('change', () => changeStructure(true));
   els.season.addEventListener('change', () => changeStructure(false));
   const bindFilter = (control, type, handler) => {
-    if (window.jQuery) window.jQuery(control).on(type, handler);
+    if (window.jQuery) window.jQuery(control).on(type, event => { handler.call(control, event.originalEvent || event); });
     else control.addEventListener(type, handler);
   };
   bindFilter(els.stage, 'change', applyFilters);

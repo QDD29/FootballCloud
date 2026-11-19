@@ -38,11 +38,13 @@
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
   <div class="app-shell">
+<!-- portal:header -->
     <header class="site-header" aria-label="主导航">
       <a class="brand" href="#home" data-view-target="home" aria-label="FC 绿茵云 Football Cloud 首页">
         <span class="brand-mark">FC</span>
         <span><strong>绿茵云</strong><small>Football Cloud</small></span>
       </a>
+<!-- portal:service-portfolio -->
       <nav class="main-nav" aria-label="足球数据">
         <a href="#home" data-view-target="home" data-nav="home">首页</a>
         <a href="#schedule" data-view-target="real" data-real-tab="matches" data-nav="schedule">比赛</a>
@@ -69,6 +71,7 @@
       </div>
     </header>
 
+<!-- portal:content-nav -->
     <main id="main-content" class="main-content" tabindex="-1">
       <div class="workspace-toolbar">
         <div class="crumbs" hidden><span class="mode-pill real-pill" id="global-context"><i></i><span id="global-context-label">Football Cloud</span></span><strong id="global-view-name">绿茵云</strong></div>
@@ -91,6 +94,7 @@
       <div id="view-startup" class="view-startup" role="status">正在准备页面…</div>
       <noscript><p>请启用 JavaScript，以浏览足球云的实时数据与图表。</p></noscript>
 <nav id="player-mode-tabs" class="player-mode-tabs" aria-label="球员数据类型" hidden><a href="#players" data-view-target="real" data-real-tab="players" data-player-mode="real">现实表现</a><a href="#game" data-view-target="game" data-player-mode="game">FC 能力</a></nav>
+<!-- portal:work-place -->
       <section id="training-view" class="view" hidden aria-label="球员训练"><p id="training-empty" class="notice">请从“我的空间”的存档卡点击“球员训练”。 <a href="#workspace" data-view-target="personal">返回我的空间</a></p></section>
       <section id="home-view" class="view" hidden aria-labelledby="welcome-title">
         <div class="home-hero">
@@ -249,6 +253,7 @@
         <section class="panel"><div class="panel-heading"><div><span class="section-kicker">身份对齐</span><h2>FC 与英超球员匹配</h2></div><div class="detail-controls"><select id="admin-match-status-filter"><option value="CANDIDATE">待审候选</option><option value="CONFIRMED">已确认</option><option value="ALL">全部状态</option></select><input id="admin-match-version-filter" aria-label="按映射版本筛选队列" placeholder="映射版本（留空全部）" maxlength="100"><button id="admin-load-matches" class="quiet-button" type="button">读取匹配队列</button></div></div><div id="admin-match-queue" class="personal-content"></div><form id="admin-match-form" class="admin-form"><label class="filter-field"><span>新草稿映射版本</span><input name="mappingVersion" id="admin-match-version" maxlength="100" placeholder="例如 draft-2026-09-review" required><small>已放入发布清单的版本不可再修改</small></label><button id="admin-new-match-version" class="quiet-button" type="button">生成草稿版本</button><label class="filter-field"><span>游戏快照</span><select name="snapshotId" id="admin-game-snapshot"></select></label><label class="filter-field"><span>搜索 FC 球员</span><input id="admin-game-player-search" type="search" placeholder="输入姓名筛选全部 546 人"></label><label class="filter-field"><span>FC 球员</span><select name="gamePlayerId" id="admin-game-player" required></select></label><label class="filter-field"><span>搜索英超球员</span><input id="admin-real-player-search" type="search" placeholder="输入姓名筛选全部 884 人"></label><label class="filter-field"><span>英超球员</span><select name="realPlayerId" id="admin-real-player" required></select></label><label class="filter-field"><span>人工核对证据</span><input name="evidence" maxlength="500" placeholder="姓名、来源行号与球队等可核对依据" required></label><button class="primary-button" type="submit">创建候选匹配 <span>→</span></button><div id="admin-match-status" class="form-status" role="status"></div></form><div id="admin-match-review" class="personal-content"></div></section>
       </section>
       <section id="users-view" class="view" hidden aria-labelledby="users-title"><div class="page-heading sr-only"><div><div class="eyebrow"><span class="eyebrow-dot"></span>身份与权限</div><h1 id="users-title">账号管理</h1><p class="page-lede">管理账号角色和启用状态。</p></div></div><section class="panel"><div class="panel-heading"><div><span class="section-kicker">新账号</span><h2>创建账号</h2></div><button id="users-refresh" class="quiet-button" type="button">↻ 更新账号</button></div><form id="users-create-form" class="admin-form"><label class="filter-field"><span>用户名</span><input name="username" minlength="3" maxlength="64" pattern="[A-Za-z0-9_.-]+" required></label><label class="filter-field"><span>初始密码</span><input name="password" type="password" required></label><label class="filter-field"><span>角色</span><select name="role"><option value="USER">普通用户</option><option value="MAINTAINER">数据维护员</option><option value="ADMIN">管理员</option></select></label><button class="primary-button" type="submit">创建账号 <span>→</span></button><div id="users-status" class="form-status" role="status"></div></form><div id="users-list" class="personal-content"></div></section><section class="panel"><div class="panel-heading"><div><span class="section-kicker">当前会话</span><h2>修改密码</h2></div></div><form id="password-form" class="admin-form"><label class="filter-field"><span>当前密码</span><input name="currentPassword" type="password" required></label><label class="filter-field"><span>新密码</span><input name="newPassword" type="password" minlength="12" required></label><button class="primary-button" type="submit">修改密码并重新登录 <span>→</span></button><div id="password-status" class="form-status" role="status"></div></form></section></section>
+<!-- portal:footer -->
     <footer class="page-footer"><a href="media-credits.html">图片来源与署名</a></footer>
   </main>
   </div>
@@ -262,8 +267,8 @@
   <script src="assets/workspace-controls.js?v=20261102-3" defer></script>
   <script src="assets/ability-chart.js?v=20261110-compare1" defer></script>
   <script src="assets/money.js?v=20261119-team1" defer></script>
-  <script src="assets/app.js?v=20261119-team1" defer></script>
   <script src="assets/vendor/jquery-3.7.1.slim.min.js" defer></script>
+  <script src="assets/app.js?v=course-saas2" defer></script>
   <script src="assets/player-profiles.js?v=course-saas1" defer></script>
   <script src="assets/real.js?v=course-saas1" defer></script>
   <script src="assets/trade-desk.js?v=20261104-clean1" defer></script>

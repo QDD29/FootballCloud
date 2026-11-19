@@ -43,7 +43,7 @@
   const api={open:async detail=>{currentDetail=detail;app.navigate('players','players');el('detail').hidden=false;el('detail').textContent='正在读取完整资料…';host.classList.add('has-profile-detail');await controller.open(detail);},load};
   Object.assign(window.fcPlayerProfiles,api);
   const bindControl = (control, type, handler) => {
-    if (window.jQuery) window.jQuery(control).on(type, handler);
+    if (window.jQuery) window.jQuery(control).on(type, event => { handler.call(control, event.originalEvent || event); });
     else control.addEventListener(type, handler);
   };
   let searchTimer;bindControl(el('search'),'input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{page=1;load().catch(e=>error(e,'list'));},300);});['sort','order'].forEach(name=>bindControl(el(name),'change',()=>{page=1;load().catch(e=>error(e,'list'));}));el('prev').addEventListener('click',()=>{page=Math.max(1,page-1);load().catch(e=>error(e,'list'));});el('next').addEventListener('click',()=>{if(page*30<total){page++;load().catch(e=>error(e,'list'));}});
