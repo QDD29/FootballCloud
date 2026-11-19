@@ -12,6 +12,55 @@
 
 后端使用 Java 8 和 Java EE 7。现实统计、FC26 能力和模拟存档分别保存；模拟操作只影响自己的存档。[架构与模块](FootballCloud/docs/ARCHITECTURE.md) · [课程要求与差距](FootballCloud/docs/COURSE_REQUIREMENTS.md)
 
+## 团队开发流程
+
+`main` 是团队共用的完整版本。新老组员都可以继续开发，每项任务从最新的 `main` 新建一个分支。
+
+- **新组员**接受仓库邀请后，用自己有写权限的 GitHub 账号克隆仓库。按任务建分支即可。
+- **原六位组员**继续在新任务分支上开发。下方六个「账号＋姓名」分支用于查看当时的交付和原始提交，保留在各自的历史节点。已有尚未合并的工作，先保留原分支，再核对它与 `main` 的差异。
+
+### 1. 从最新主线建分支
+
+首次下载，在 PowerShell 执行以下命令。已有本地仓库的组员直接进入仓库根目录，先用 `git status` 确认手头的改动已妥善保存。
+
+```powershell
+git clone https://github.com/QDD29/FootballCloud.git
+cd FootballCloud
+```
+
+每次开始新任务时，先抓取远端更新。下面以完善球员筛选为例，实际使用时换成自己的账号和任务名称。
+
+```powershell
+git fetch origin
+git switch -c feature/zhaoyangwang48-player-filter origin/main
+```
+
+### 2. 本地构建和测试
+
+首次运行按 [环境配置与启动](FootballCloud/docs/GETTING_STARTED.md) 配置自己的环境。在仓库根目录运行：
+
+```powershell
+.\FootballCloud\tools\build_peer.ps1 -Goal verify
+```
+
+启动本地项目，实际操作一遍改动涉及的功能。按改动范围补跑相应的前端回归或接口验收，见 [开发与测试](FootballCloud/docs/DEVELOPMENT_AND_TESTING.md)。
+
+### 3. 推送任务分支并提 PR
+
+先核对改动，只暂存本次任务涉及的文件。将下面的文件路径替换为实际路径，并把推送的分支名替换为自己的任务分支。
+
+```powershell
+git status --short
+git add -- "本次修改的文件路径"
+git diff --cached --stat
+git commit -m "完善球员筛选条件"
+git push -u origin feature/zhaoyangwang48-player-filter
+```
+
+在 GitHub 选择 **Compare & pull request**，目标分支（`base`）选 `main`，来源分支（`compare`）选自己的任务分支。写清改动、测试步骤和结果，请组员审阅。后续修改继续提交并推送到同一分支，PR 会自动更新。
+
+审阅通过后，由维护者选择 **Create a merge commit**。GitHub 会在 `main` 的 Git 历史里保留每条原始提交的 SHA、作者、时间和内容。可通过 PR 的 **Commits** 查看逐条提交，通过 **Files changed** 查看整体改动。
+
 ## 团队分工
 
 | 成员 | GitHub | 个人分支 | 主要工作 | 原始提交与差异 |
