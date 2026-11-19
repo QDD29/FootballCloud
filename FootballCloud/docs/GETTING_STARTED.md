@@ -61,7 +61,7 @@ python tools/configure_peer.py --java "$env:FOOTBALL_JDK_HOME" --maven "$env:FOO
 
 - `.local/runtime.json`：安装路径、Maven 缓存、端口、数据路径及随机应用/EJB凭据。
 - `.local/portal.properties`、`admin-password.txt`：门户远程连接和网站初始密码。
-- `.local/peer-bootstrap.sql`：新库、受限应用用户、完整 **V001–V016** 结构与逐文件SHA256迁移记录。
+- `.local/peer-bootstrap.sql`：新库、受限应用用户、完整 **V001–V019** 结构与逐文件SHA256迁移记录。
 - `.runtime/`：项目自己的容器 base、MySQL 配置和空数据目录。
 
 配置字段说明见 [模板](../config/runtime.example.json)，模板本身不能直接复制为可执行配置。已有 `.local` 不要删除后重跑生成工具。
@@ -104,7 +104,7 @@ if ($LASTEXITCODE -ne 0) { throw '基础结构创建失败；检查具体错误'
 
 ## 成员完整体验步骤
 
-先完成当前数据库的 **V001–V016** 和 REAL/GAME 数据发布并激活清单。使用同源 `/api/v1/releases/active` 核对活动发布后，再按下面顺序体验：
+先完成当前数据库的 **V001–V019** 和 REAL/GAME 数据发布并激活清单。使用同源 `/api/v1/releases/active` 核对活动发布后，再按下面顺序体验：
 
 | 功能 | 入口和前置条件 |
 |---|---|
@@ -132,7 +132,7 @@ python tools/publish_player_identities.py --target local --manifest audit/player
 
 Agent 的模型配置按网站账号保存；API Key 使用本人可用的服务和网络连接，服务器在项目自己的 WildFly data 目录保存加密主密钥。个人配置和密钥不随 `git pull` 分发。普通查询、手动交易及训练不需要模型 Key，Agent 对话及模型谈判需要模型配置成功后体验。
 
-已有环境升级先备份数据库并核对已执行迁移；若停在 V013，按顺序补齐 V014（Agent）、V015（买入谈判）、V016（训练），见[迁移与部署](OPERATIONS.md)。不要重跑首次空库初始化。已运行实例更新代码后重新 `verify`、部署再启动，单纯拉取源码不会自动替换服务里的 WAR/EAR。
+已有环境升级先备份数据库并核对已执行迁移；按迁移文件完整名称补齐至 V019。旧 v261111 同步库保留旧 V017 同步记录，见[迁移与部署](OPERATIONS.md)。不要重跑首次空库初始化。已运行实例更新代码后重新 `verify`、部署再启动，单纯拉取源码不会自动替换服务里的 WAR/EAR。
 
 ## 日常使用与端口
 
@@ -145,3 +145,10 @@ Agent 的模型配置按网站账号保存；API Key 使用本人可用的服务
 ```
 
 确认实际门户端口后，打开 `http://127.0.0.1:<门户端口>/football-portal/` 并查询同源 `/api/v1/health`。更改端口必须同步 provider、容器配置和验收地址；不要结束其他项目的 Java/MySQL 进程。故障定位和备份见 [运维](OPERATIONS.md)。
+
+
+## 复用已有MySQL服务
+
+若使用本机已运行的MySQL，在私有runtime.json中设置 `mysqlExternallyManaged: true`，并填写实际mysqlPort、mysqlDefaultsFile和mysqlDataDirectory。仅创建FootballCloud专用schema和受限应用账号，不能对已有数据目录执行initialize。一键启动先用项目账号连接指定schema验证，再复用数据库服务；不会启动第二个MySQL实例或控制已有服务。网站账号由应用管理，数据库连接账号由初始化SQL管理。
+
+已有完整JDK8可继续使用java字段；若本机较新Java8运行时与编译器分别安装，可额外配置javaCompiler为Java8的javac.exe完整路径。build_peer会显式调用该编译器，运行容器仍使用java指定的Java8；不要用旧证书库导致HTTPS错误，也不要关闭证书验证。

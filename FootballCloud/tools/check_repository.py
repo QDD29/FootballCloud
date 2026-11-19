@@ -35,7 +35,7 @@ def relocated_path(name):
 def expected_path_update(name, content):
     # Only these wrappers/configuration change; every source ZIP/CSV stays exact.
     if name in (prefix+'README.md' for prefix in DATA_RELOCATIONS):
-        return content.replace(b'../RESOURCE_USAGE.md', b'../../RESOURCE_USAGE.md')
+        return content.replace(b'../RESOURCE_USAGE.md', '../../资源使用说明.md'.encode('utf-8'))
     if name == 'FootballCloud/config/runtime.example.json':
         for old, new in DATA_RELOCATIONS.items():
             content = content.replace(old[:-1].encode(), new[:-1].encode())
@@ -65,7 +65,7 @@ def run(baseline=None):
         if not ok:
             errors.append(message)
 
-    docs = [ROOT/'README.md', ROOT/'RESOURCE_USAGE.md', PROJECT/'README.md',
+    docs = [ROOT/'README.md', ROOT/'资源使用说明.md', PROJECT/'README.md',
             PROJECT/'AGENTS.md', PROJECT/'tools/README.md', PROJECT/'audit/README.md',
             PROJECT/'design/README.md', PROJECT/'design/FRONTEND_DESIGN_SYSTEM_20261009.md']
     docs += [ROOT/'原始数据/README.md', ROOT/'原始数据/FC数据/README.md',
@@ -188,7 +188,7 @@ def run(baseline=None):
     counts['catalogChecksums'] = len(manifest['files'])
     migrations = sorted((PROJECT/'football-persistence/src/main/resources/db/migration').glob('V*.sql'))
     numbers = [int(p.name[1:4]) for p in migrations]
-    check(numbers==list(range(1,17)), 'Expected continuous V001–V016 migration chain')
+    check(numbers==list(range(1,20)), '迁移应按 V001–V019 连续排列，每个版本只出现一次')
     counts['migrations'] = len(migrations)
 
     if baseline:

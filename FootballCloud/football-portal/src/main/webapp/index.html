@@ -14,7 +14,7 @@
 
   <link rel="stylesheet" href="assets/material-prototype.css?v=20261008-1">
   <link rel="stylesheet" href="assets/portrait-crops.css?v=20261008-2">
-  <link rel="stylesheet" href="assets/design-system.css?v=20261019-analysis1">
+  <link rel="stylesheet" href="assets/design-system.css?v=20261110-avatar1">
   <link rel="stylesheet" href="assets/real-polish.css?v=20261019-analysis1">
   <link rel="stylesheet" href="assets/game-glass.css?v=20261019-analysis1">
   <link rel="stylesheet" href="assets/workspace-polish.css?v=20261102-2">
@@ -24,12 +24,12 @@
   <link rel="stylesheet" href="assets/simulation-trade.css?v=20261020-trade2">
   <link rel="stylesheet" href="assets/trade-desk.css?v=20261025-agent2">
   <link rel="stylesheet" href="assets/lineup-saves.css?v=20261024-saves2">
-  <link rel="stylesheet" href="assets/negotiation.css?v=20261027-reasons1">
+  <link rel="stylesheet" href="assets/negotiation.css?v=20261110-theme1">
   <link rel="stylesheet" href="assets/compact-workspace.css?v=20261101-1">
   <link rel="stylesheet" href="assets/workspace-controls.css?v=20261102-3">
   <link rel="stylesheet" href="assets/player-profiles.css?v=20261102-2">
   <link rel="stylesheet" href="assets/home.css?v=20261102-3">
-  <link rel="stylesheet" href="assets/workspace-experience.css?v=20261103-layout1">
+  <link rel="stylesheet" href="assets/workspace-experience.css?v=20261105-detail5">
   <link rel="stylesheet" href="assets/market-layout.css?v=20261104-clean1">
   <link rel="stylesheet" href="assets/ui-refinements.css?v=20261104-clean1">
 </head>
@@ -54,7 +54,7 @@
       </nav>
       <div class="header-actions">
         <div class="user-menu-wrap">
-          <button id="user-menu-toggle" class="user-chip" type="button" aria-label="用户设置" aria-expanded="false" aria-controls="user-menu"><span class="user-avatar" aria-hidden="true">FC</span><span id="user-label">访客</span><span class="chevron" aria-hidden="true">⌄</span></button>
+          <button id="user-menu-toggle" class="user-chip" type="button" aria-label="用户设置" aria-expanded="false" aria-controls="user-menu"><span class="user-avatar" aria-hidden="true"><img src="assets/chat-avatars/user-default.svg" alt="" width="28" height="28"></span><span id="user-label">访客</span><span class="chevron" aria-hidden="true">⌄</span></button>
           <div id="user-menu" class="user-menu" role="group" aria-label="用户设置" hidden>
             <strong class="user-menu-title">用户设置</strong>
             <label class="user-theme-field" for="theme-mode"><span>外观</span><select id="theme-mode"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
@@ -227,7 +227,7 @@
 
       <section id="simulation-view" class="view" hidden aria-labelledby="simulation-title">
         <div class="page-heading sr-only"><div><div class="eyebrow"><span class="eyebrow-dot"></span>模拟转会 <span class="eyebrow-sep">/</span> 用户场景</div><h1 id="simulation-title">模拟市场</h1><p class="page-lede"></p></div><div class="context-card"><span class="context-label">当前操作空间</span><strong><i class="context-dot"></i>模拟转会</strong><small>金额以 GBP 记录</small></div></div>
-        <section id="login-panel" class="panel auth-panel"><div><span class="section-kicker">账户</span><h2>登录 Football Cloud</h2><p>登录后选择或创建阵容存档。</p></div><form id="login-form" class="login-form"><label class="filter-field"><span>用户名</span><input name="username" autocomplete="username" required></label><label class="filter-field"><span>密码</span><input name="password" type="password" autocomplete="current-password" required></label><button class="primary-button" type="submit">登录 <span>→</span></button><div id="login-status" class="form-status" role="status"></div></form></section>
+        <section id="login-panel" class="panel auth-panel"><div><span class="section-kicker">账户</span><h2 id="auth-title">登录 Football Cloud</h2><p id="auth-description">登录后选择或创建阵容存档。</p></div><form id="login-form" class="login-form"><label class="filter-field"><span>用户名</span><input name="username" autocomplete="username" required></label><label class="filter-field"><span>密码</span><input name="password" type="password" autocomplete="current-password" required></label><button class="primary-button" type="submit">登录 <span>→</span></button><button id="registration-open" class="quiet-button auth-switch" type="button">还没有账号？注册账号</button><div id="login-status" class="form-status" role="status"></div></form><form id="registration-form" class="login-form" hidden><label class="filter-field"><span>用户名</span><input name="username" autocomplete="username" minlength="3" maxlength="64" pattern="[A-Za-z0-9_.\-]{3,64}" aria-describedby="registration-help" required></label><label class="filter-field"><span>密码</span><input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" aria-describedby="registration-help" required></label><label class="filter-field"><span>确认密码</span><input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label><p id="registration-help" class="auth-help">用户名为3–64位字母、数字或_.-；密码为12–128个字符，首尾不含空白。注册账号为普通用户。</p><div class="registration-actions"><button class="primary-button" type="submit">创建账号 <span>→</span></button><button id="registration-back" class="quiet-button" type="button">返回登录</button></div><div id="registration-status" class="form-status" role="status"></div></form></section>
         <div id="signed-in-panel" hidden>
 <div id="save-clock-source" hidden><div id="scenario-summary"></div><div class="clock-row"><label class="filter-field"><span>系统时间</span><input id="clock-new-time" type="datetime-local"></label><button id="advance-clock" class="small-action" type="button" disabled>系统时间自动同步</button></div><div id="clock-status" role="status"></div><div id="clock-preview"></div></div>
           <nav class="simulation-tabs" aria-label="存档操作"><button type="button" data-sim-tab="market" class="active">市场与候选名单</button><button type="button" data-sim-tab="offers">报价与交易</button><button type="button" data-sim-tab="history">成交历史</button></nav>
@@ -241,7 +241,7 @@
 
       <section id="personal-view" class="view" hidden aria-labelledby="personal-title"><div class="page-heading sr-only"><div><div class="eyebrow"><span class="eyebrow-dot"></span>个人空间</div><h1 id="personal-title">我的收藏与阵容</h1><p class="page-lede">收藏喜欢的球员与球队，规划自己的首发和替补。</p></div></div><div id="personal-auth-message" class="notice" role="status">请登录后查看个人数据。 <button id="personal-login-button" class="small-action" type="button">前往登录</button></div><div class="personal-grid"><section class="panel"><div class="panel-heading"><div><span class="section-kicker">个人数据</span><h2>收藏</h2></div><button id="load-favorites" class="quiet-button" type="button">↻ 更新</button></div><div id="favorites-content" class="personal-content">尚未读取收藏。</div></section><section class="panel"><div class="panel-heading"><div><h2>阵容存档</h2></div><button id="load-lineups" class="quiet-button" type="button">↻ 更新</button></div><div id="lineups-content" class="personal-content">尚未读取存档。</div><form id="lineup-form" class="lineup-form"><label class="filter-field"><span>存档名称</span><input name="name" maxlength="150" required></label><label class="filter-field"><span>球队名称</span><input id="lineup-team-name" name="teamName" maxlength="150" required></label><label class="filter-field"><span>初始预算（GBP）</span><input id="lineup-initial-budget" name="initialBudget" inputmode="decimal" pattern="[0-9]+(\.[0-9]{1,2})?" required></label><div id="lineup-budget-summary" class="lineup-budget-summary" role="status" hidden></div><details id="lineup-source-options" class="lineup-source-options"><summary>球员数据来源</summary><label class="filter-field"><span>球员目录</span><select id="lineup-context" name="contextType"><option value="GAME">FC 26 球员</option><option value="REAL">英超赛季</option></select></label><label class="filter-field"><span>现实赛季</span><select id="lineup-season"></select></label><label class="filter-field lineup-simulation-field" hidden><span>模拟场景</span><select id="lineup-scenario"></select></label><label class="filter-field lineup-simulation-field" hidden><span>代表球队</span><select id="lineup-acting-club"></select></label><label class="filter-field"><span>游戏快照</span><select id="lineup-snapshot"></select></label></details><label class="filter-field"><span>阵型</span><select name="formation"><option>4-2-3-1</option><option>4-1-4-1</option><option>4-1-3-2</option></select></label><div class="lineup-picker"><div class="lineup-picker-heading"><div><strong>首发阵容</strong><span id="lineup-player-count">正在读取球员目录…</span></div><div class="lineup-picker-tools"><input id="lineup-player-search" aria-label="搜索阵容球员姓名" type="search" placeholder="搜索球员姓名"><button id="lineup-player-search-button" class="quiet-button" type="button">搜索</button></div></div><div class="lineup-pitch"><div class="pitch-markings" aria-hidden="true"></div><div id="lineup-slots" class="lineup-slots"></div></div><div class="lineup-bench-heading"><strong>替补席</strong><span>最多 14 人</span></div><div id="lineup-bench" class="lineup-bench"></div><div class="lineup-directory-footer"><button id="lineup-player-prev" aria-label="上一页球员" class="pager-button" type="button" disabled>‹</button><span id="lineup-player-page">球员目录</span><button id="lineup-player-next" aria-label="下一页球员" class="pager-button" type="button" disabled>›</button></div></div><label class="filter-field lineup-note"><span>备注</span><textarea name="note" maxlength="1000" rows="2"></textarea></label><button id="lineup-save-button" class="primary-button" type="submit">保存阵容方案 <span>→</span></button><button id="lineup-cancel-edit" class="quiet-button" type="button" hidden>取消编辑</button><div id="lineup-status" class="form-status" role="status"></div></form></section></div></section>
       <section id="admin-view" class="view" hidden aria-labelledby="admin-title"><div class="page-heading sr-only"><div><div class="eyebrow"><span class="eyebrow-dot"></span>平台维护</div><h1 id="admin-title">数据导入与发布</h1><p class="page-lede">导入足球数据，审查差异并管理发布版本。</p></div></div>
-        <section class="panel"><div class="panel-heading"><div><span class="section-kicker">来源资料</span><h2>创建导入批次</h2></div></div><form id="admin-artifact-form" class="admin-form"><label class="filter-field"><span>数据类型</span><select name="type"><option value="REAL">赛事数据</option><option value="GAME">FC 26</option><option value="CATALOG">球队球员目录</option></select></label><label class="filter-field"><span>来源方式</span><select name="sourceMode"><option value="BUNDLED_REAL">服务器内置赛事 ZIP</option><option value="BUNDLED_GAME">服务器内置 FC ZIP</option><option value="UPLOAD">上传 ZIP</option></select></label><label class="filter-field admin-upload-field" hidden><span>ZIP 文件（最大 80 MB）</span><input name="file" type="file" accept=".zip,application/zip"></label><label class="filter-field"><span>重新处理相同包哈希</span><input name="reprocess" type="checkbox"><small>新建独立批次；旧批次和发布版本保留</small></label><button class="primary-button" type="submit">登记并开始导入 <span>→</span></button><div id="admin-artifact-status" class="form-status" role="status"></div></form></section>
+        <section class="panel"><div class="panel-heading"><div><span class="section-kicker">来源资料</span><h2>创建导入批次</h2></div></div><form id="admin-artifact-form" class="admin-form"><label class="filter-field"><span>数据类型</span><select name="type"><option value="REAL">赛事数据</option><option value="GAME">FC 26</option><option value="CATALOG">球队球员目录</option></select></label><label class="filter-field"><span>来源方式</span><select name="sourceMode"><option value="BUNDLED_REAL">服务器内置赛事 ZIP</option><option value="BUNDLED_GAME">服务器内置 FC ZIP</option><option value="UPLOAD">上传 ZIP</option></select></label><label class="filter-field admin-upload-field" hidden><span>ZIP 文件（最大 80 MB）</span><input name="file" type="file" accept=".zip,application/zip"></label><label class="filter-field admin-check-field"><span>重新处理相同包哈希</span><input name="reprocess" type="checkbox"><small>新建独立批次；旧批次和发布版本保留</small></label><button class="primary-button" type="submit">登记并开始导入 <span>→</span></button><div id="admin-artifact-status" class="form-status" role="status"></div></form></section>
         <section class="admin-grid"><section class="panel"><div class="panel-heading"><div><span class="section-kicker">处理队列</span><h2>导入批次</h2></div><button id="admin-refresh-imports" class="quiet-button" type="button">↻ 刷新</button></div><div id="admin-imports" class="personal-content"></div></section><section class="panel"><div class="panel-heading"><div><span class="section-kicker">数据质量</span><h2>冲突与审查</h2></div><button id="admin-load-conflicts" class="quiet-button" type="button">读取所选批次</button></div><div id="admin-conflicts" class="personal-content"></div></section></section>
         <section class="panel"><div class="panel-heading"><div><span class="section-kicker">版本发布</span><h2>发布数据与激活清单</h2></div><button id="admin-refresh-releases" class="quiet-button" type="button">↻ 更新</button></div><form id="admin-release-form" class="admin-form"><label class="filter-field"><span>赛事版本 ID</span><input name="realPublicationId"></label><label class="filter-field"><span>CATALOG 版本 ID</span><input name="catalogPublicationId"></label><label class="filter-field"><span>FC 快照 ID</span><input name="gameSnapshotId"></label><label class="filter-field"><span>身份映射版本</span><input name="identityMappingVersion" value="UNMATCHED_V1"></label><button class="primary-button" type="submit">创建发布清单 <span>→</span></button><div id="admin-release-status" class="form-status" role="status"></div></form><div id="admin-releases" class="personal-content"></div></section>
         <section class="panel"><div class="panel-heading"><div><span class="section-kicker">身份对齐</span><h2>FC 与英超球员匹配</h2></div><div class="detail-controls"><select id="admin-match-status-filter"><option value="CANDIDATE">待审候选</option><option value="CONFIRMED">已确认</option><option value="ALL">全部状态</option></select><input id="admin-match-version-filter" aria-label="按映射版本筛选队列" placeholder="映射版本（留空全部）" maxlength="100"><button id="admin-load-matches" class="quiet-button" type="button">读取匹配队列</button></div></div><div id="admin-match-queue" class="personal-content"></div><form id="admin-match-form" class="admin-form"><label class="filter-field"><span>新草稿映射版本</span><input name="mappingVersion" id="admin-match-version" maxlength="100" placeholder="例如 draft-2026-09-review" required><small>已放入发布清单的版本不可再修改</small></label><button id="admin-new-match-version" class="quiet-button" type="button">生成草稿版本</button><label class="filter-field"><span>游戏快照</span><select name="snapshotId" id="admin-game-snapshot"></select></label><label class="filter-field"><span>搜索 FC 球员</span><input id="admin-game-player-search" type="search" placeholder="输入姓名筛选全部 546 人"></label><label class="filter-field"><span>FC 球员</span><select name="gamePlayerId" id="admin-game-player" required></select></label><label class="filter-field"><span>搜索英超球员</span><input id="admin-real-player-search" type="search" placeholder="输入姓名筛选全部 884 人"></label><label class="filter-field"><span>英超球员</span><select name="realPlayerId" id="admin-real-player" required></select></label><label class="filter-field"><span>人工核对证据</span><input name="evidence" maxlength="500" placeholder="姓名、来源行号与球队等可核对依据" required></label><button class="primary-button" type="submit">创建候选匹配 <span>→</span></button><div id="admin-match-status" class="form-status" role="status"></div></form><div id="admin-match-review" class="personal-content"></div></section>
@@ -258,28 +258,35 @@
   <script src="assets/motion-prototype.js?v=20261008-1" defer></script>
   <script src="assets/metric-preview.js?v=20261104-clean1" defer></script>
   <script src="assets/workspace-controls.js?v=20261102-3" defer></script>
-  <script src="assets/ability-chart.js?v=20261104-clean1" defer></script>
-  <script src="assets/app.js?v=20261102-2" defer></script>
+  <script src="assets/ability-chart.js?v=20261110-compare1" defer></script>
+  <script src="assets/money.js?v=20261119-team1" defer></script>
+  <script src="assets/app.js?v=20261119-team1" defer></script>
   <script src="assets/player-profiles.js?v=20261104-clean1" defer></script>
-  <script src="assets/real.js?v=20261104-clean1" defer></script>
+  <script src="assets/real.js?v=20261105-detail5" defer></script>
   <script src="assets/trade-desk.js?v=20261104-clean1" defer></script>
   <script src="assets/market-workspace.js?v=20261104-clean1" defer></script>
-  <script src="assets/simulation.js?v=20261104-clean1" defer></script>
-  <script src="assets/lineup-picker.js?v=20261103-layout1" defer></script>
-  <script src="assets/personal-workspace.js?v=20261104-clean1" defer></script>
-  <script src="assets/personal.js?v=20261103-layout1" defer></script>
-  <link rel="stylesheet" href="assets/training.css?v=20261103-focus1">
+  <script src="assets/simulation.js?v=20261119-team1" defer></script>
+  <link rel="stylesheet" href="assets/registration.css?v=20261110-register1">
+  <script src="assets/registration.js?v=20261110-register1" defer></script>
+  <script src="assets/lineup-picker.js?v=20261105-pagination4" defer></script>
+  <script src="assets/personal-workspace.js?v=20261105-detail5" defer></script>
+  <script src="assets/personal.js?v=20261119-team1" defer></script>
+  <link rel="stylesheet" href="assets/training.css?v=20261110-compare1">
   <script src="assets/training-command.js?v=20261102-2" defer></script>
   <script src="assets/selection-controls.js?v=20261103-focus1" defer></script>
-  <script src="assets/training.js?v=20261104-clean1" defer></script>
-  <script src="assets/admin.js?v=20261009-1" defer></script>
+  <script src="assets/floating-launcher.js?v=20261105-flow1" defer></script>
+  <script src="assets/chat-markdown.js?v=20261105-md1" defer></script>
+  <script src="assets/training.js?v=20261110-avatar1" defer></script>
+  <script src="assets/admin.js?v=20261105-publication1" defer></script>
+  <link rel="stylesheet" href="assets/data-sync.css?v=20261110-avatar1">
+  <script src="assets/data-sync.js?v=20261105-open1" defer></script>
+  <script src="assets/data-update.js?v=20261105-open1" defer></script>
   <script src="assets/vendor/plotly.min.js" defer></script>
   <script src="assets/analytics-model.js?v=20261104-clean1" defer></script>
-  <script src="assets/analytics.js?v=20261103-layout1" defer></script>
-<script src="assets/injury.js?v=20261118-24" defer></script>
-  <link rel="stylesheet" href="assets/agent.css?v=20261103-layout1">
+  <script src="assets/analytics.js?v=20261105-selection2" defer></script>
+  <link rel="stylesheet" href="assets/agent.css?v=20261110-theme1">
+  <script src="assets/injury.js?v=20261118-24" defer></script>
   <script src="assets/negotiation.js?v=20261027-attitude1" defer></script>
-  <script src="assets/floating-launcher.js?v=20261103-layout1" defer></script>
-  <script src="assets/agent.js?v=20261104-clean1" defer></script>
+  <script src="assets/agent.js?v=20261119-team1" defer></script>
 </body>
 </html>

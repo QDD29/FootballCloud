@@ -44,6 +44,7 @@ public class AnalyticsServiceBeanTest {
     private static ApiRequest realRequest(){ApiRequest r=new ApiRequest();r.method="GET";r.path="/analytics/players";r.query.put("domain","REAL");r.query.put("seasonId","REAL:PL:SEASON:2025-26");r.query.put("realPublicationId",UUID.randomUUID().toString());r.query.put("catalogPublicationId",r.parameter("realPublicationId"));r.query.put("x","goals");r.query.put("y","fplAssists");r.query.put("minMinutes","0");return r;}
     private static void set(Object bean,String field,Object value) throws Exception{Field f=bean.getClass().getDeclaredField(field);f.setAccessible(true);f.set(bean,value);}
     private static final class Catalog extends CatalogRepository {
+        @Override public CatalogEntry entry(String pub,String id,String kind){if(!"SEASON".equals(kind)||!"REAL:PL:SEASON:2025-26".equals(id))return null;CatalogEntry e=new CatalogEntry();e.publicId=id;return e;}
         @Override public List<CatalogEntry> entries(String pub,String kind,String parent,String q,int start,int limit){if(!"PLAYER".equals(kind))return Collections.emptyList();CatalogEntry e=new CatalogEntry();e.publicId="REAL:PL:PLAYER:1";e.name="Player";e.position="MID";return Arrays.asList(e);}
         @Override public List<CatalogMembership> allMemberships(String pub){return Collections.emptyList();}
     }

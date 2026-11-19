@@ -8,8 +8,11 @@ API基址为实际门户的 `/football-portal/api/v1`。接口细项、参数与
 
 | 领域 | 入口 |
 |---|---|
+| 数据新鲜度 | `GET /data-status`（公开摘要） |
+| 自动同步管理 | `/admin/sync`、`/admin/sync/settings`、`/admin/sync/runs`、`/admin/sync/runs/{id}/records`、`/admin/sync/runs/{id}/{publish,hold,resume,reject,correct}`、`/admin/sync/overrides/clear` |
+| 训练助理 | `POST /me/lineup-saves/{id}/training/assistant`，传 `playerId/message/history`，只读生成回答和服务器预览 |
 | 健康与发布 | `/health`、`/releases/active` |
-| 身份 | `/session`、`/me`、`/me/password` |
+| 身份 | `/registration`（GET规则与匿名CSRF、POST普通用户注册）、`/session`、`/me`、`/me/password` |
 | 现实目录与统计 | `/competitions`、`/seasons`、`/teams`、`/players`、`/matches`、`/standings`、`/leaderboards` |
 | FC | `/game/snapshots`、`/game/players`、`/game/attribute-definitions`、`/game/player-comparisons` |
 | 分析 | `/analytics/metrics`、`/analytics/players`，REAL与GAME分别查询 |
@@ -20,6 +23,8 @@ API基址为实际门户的 `/football-portal/api/v1`。接口细项、参数与
 
 常见错误：输入400、未登录401、无权限403、不存在404；版本、状态、幂等、占用冲突409；预算不足或规则拒绝422；依赖不可用503。空值和部分覆盖通常是正常业务状态，不能全部当404。恢复超时命令应先查回执，不另起重复交易。
 
+注册先 `GET /registration`，再用同一Cookie及返回的 `meta.csrfToken` 作为 `X-CSRF-Token` 发送 `POST /registration`。请求体仅接受 `username/password/confirmPassword`；角色固定USER，账号、个人空间成员及审计在独立事务中一起创建。成功返回 `registered/username/loginRequired`，不返回密码哈希或会话令牌，不自动登录。重复账号409，输入无效400，已登录注册403，过频429（Retry-After 60）；普通同源及CSRF检查继续适用。
+
 ## 三域与数据库
 
 | 域 | 内容 | 可写边界 |
@@ -28,7 +33,7 @@ API基址为实际门户的 `/football-portal/api/v1`。接口细项、参数与
 | GAME | FC球员、名单、149字段、字典和快照 | 独立游戏导入与快照 |
 | SIMULATION | 归属、报价、合同、工资、估值、财务、义务和事件 | 授权存档内显式业务命令 |
 
-`catalog_ / real_ / game_ / sim_ / meta_ / usr_`表族配合Repository、权限和测试维护隔离。`FootballPU`使用 `java:/jdbc/FootballDS`，只validate。V001–V013的表与历史结构完整保留；V011迁移记录表按文件名和SHA256登记。应用不自动执行迁移。
+`catalog_ / real_ / game_ / sim_ / meta_ / usr_`表族配合Repository、权限和测试维护隔离。`FootballPU`使用 `java:/jdbc/FootballDS`，只validate。当前统一迁移链为 V001–V019；V011迁移记录表按文件名和SHA256登记。应用不自动执行迁移。
 
 `sim_injury`（V017/V018）存个人阵容的伤情康复状态：唯一键为阵容与球员，`scenarioId/clubId` 可空以兼容现实阵容存档；每条含等级、状态、开始与到期时间。伤情不写现实域，也不进入公开发布。
 
@@ -73,4 +78,17 @@ REAL与GAME身份状态分UNMATCHED/CANDIDATE/CONFIRMED/REJECTED；同名、头�
 
 媒体映射、裁切、原图、来源台账与 `media-credits.html`完整保留。2026-10-09历史验收为1430条目录头像、913独立资产，含明确标识的Alfie Pond、Alfie Brooks两条AI辅助头像；历史数量不替代本次资源检查。展示关联不能修改业务身份。
 
-资源用途见根目录 [声明](../../RESOURCE_USAGE.md)。非商用、非盈利、仅用于学术研究的用途声明不替代第三方许可。Plotly的LICENSE及来源/SHA随本地资源保留。数据审计、原图哈希、AI来源和数据库恢复证据见 [审计入口](../audit/README.md)。
+资源用途见根目录 [声明](../../资源使用说明.md)。非商用、非盈利、仅用于学术研究的用途声明不替代第三方许可。Plotly的LICENSE及来源/SHA随本地资源保留。数据审计、原图哈希、AI来源和数据库恢复证据见 [审计入口](../audit/README.md)。
+
+
+自动同步以官方 FPL `code` 延续原 REAL:PL 的全局球员/球队/比赛来源编号，FPL 季内 `id` 仅用于接口调用与逐场关联，不跨赛季当作身份。赛季来自官方赛事首轮截止日期。来源下载不占数据库事务；新现实/目录版本、发布批次、清单及活动指针同事务提交，保留当前 FC 快照与确认映射。全部源 JSON、有效快照和更正原因存入 `meta_sync_run`；状态/历史摘要查询不载入大型快照。新版本仅包含来源当前赛季，旧赛季在历史发布中保留。
+
+设置 PUT 与批次写入携带 `expectedVersion`；手动 publish 另传 `activeVersion`。correct 携带 `kind`（matches/players/performances）、`recordId`、`fields`、`reason`；逐场 recordId 为 `elementId:fixtureId`。records 可传 `kind/playerId/query/page/pageSize/original=true`。自动任务遇活动清单改变会暂停该批次。新数据源是 FPL，不会填造 PL_R3/R4 的缺失字段。模拟存档不自动升级来源。
+
+
+打开网站更新：`GET /data-status` 的meta额外提供本会话csrfToken，包含访客；`POST /data-status/check` 使用该CSRF令牌触发限频后台检查，可传retry=true。公开入口只能请求检查，不能指定数据源、强制发布、更改配置或绕过管理员暂停。正常访问15分钟冷却，失败重试1分钟冷却；共享数据库租约防止多标签并发。GET不启动导入，写入口仍校验Origin和CSRF。状态摘要提供lastStatus/lastMessage/publicationHeld/publishAt，供网页轮询、提示故障及刷新活动发布。
+
+
+### 当前供应商模型目录
+
+`POST /agent/settings/models`（登录+CSRF，服务器调用前后复核会话）。请求：`provider`、`apiKey`、自定义接口的`baseUrl`，不要求`modelName`；Key留空仅可复用本人同供应商同接口已保存的Key。返回：`items[{id,label}]`、`partial`、`provider`、`notice`。请求只读供应商目录，不写用户配置。分页、响应与超时有限制，partial表示目录未穷尽；供应商拒绝/无此接口时手工填写。列表不证明模型支持全部Agent工具，需实际训练对话确认。

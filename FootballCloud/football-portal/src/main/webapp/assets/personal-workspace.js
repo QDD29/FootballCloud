@@ -18,7 +18,7 @@
   const fields=node('div','lineup-basic-fields'),actions=node('div','lineup-editor-actions');
   ['name','teamName','initialBudget'].forEach(name=>{const input=form.elements.namedItem(name);if(input)fields.append(input.closest('label'));});form.prepend(fields);const options=node('div','lineup-options-row');const sourceOptions=form.querySelector('#lineup-source-options'),formation=form.elements.namedItem('formation'),note=form.elements.namedItem('note');[sourceOptions,formation?.closest('label'),note?.closest('label')].filter(Boolean).forEach(el=>options.append(el));fields.after(options);
   const save=form.querySelector('#lineup-save-button'),cancel=form.querySelector('#lineup-cancel-edit'),status=form.querySelector('#lineup-status');[save,cancel,status].filter(Boolean).forEach(el=>actions.append(el));form.append(actions);
-  create.append(createHead,form);Object.entries(pages).forEach(([key,page])=>{if(key!=='home'){const back=node('button','quiet-button','返回我的空间');back.type='button';back.addEventListener('click',()=>nav.open('home'));page.prepend(back);}wrapper.append(page);});host.querySelector('.personal-grid').replaceWith(wrapper);nav.reset();return nav;
+  create.append(createHead,form);Object.entries(pages).forEach(([key,page])=>{if(key!=='home'){const back=node('button','quiet-button personal-back-button','返回我的空间');back.type='button';back.addEventListener('click',()=>nav.open('home'));page.prepend(back);}wrapper.append(page);});host.querySelector('.personal-grid').replaceWith(wrapper);nav.reset();return nav;
  }
  return {favoriteGroup,createNavigator,mount};
 });

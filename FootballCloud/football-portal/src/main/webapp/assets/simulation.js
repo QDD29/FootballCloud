@@ -62,7 +62,7 @@
   }
   function showStatus(element, text, error = false) { element.textContent = text; element.classList.toggle('error', Boolean(error)); element.setAttribute('role', 'status'); element.setAttribute('aria-live', error ? 'assertive' : 'polite'); }
   function query(values) { const params = new URLSearchParams(); Object.entries(values).forEach(([key, value]) => { if (value !== undefined && value !== null && String(value).trim() !== '') params.set(key, String(value).trim()); }); return params.toString(); }
-  function money(value) { const number = Number(value); return value === null || value === undefined || value === '' || !Number.isFinite(number) ? '—' : `GBP ${number.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
+  function money(value) { return app.formatMoney(value, { missing: '—', prefix: 'GBP ', locale: 'zh-CN', minimumFractionDigits: 2 }); }
   function formNumber(value) { return /^[0-9]+(?:\.[0-9]{1,2})?$/.test(String(value || '').trim()); }
   const profileRangeFilters = [
     { key:'age', id:'trade-age', label:'模拟年龄', integer:true, ceiling:120 },

@@ -104,7 +104,7 @@ public class CatalogServiceBean implements DomainEndpoint {
             String season=request.parameter("seasonId");
             if(season!=null&&!season.equals(team.parentId))throw new DomainException("NOT_FOUND","该赛季无此球队");
             Map<String,Object> out=entry(team);String realPub=request.parameter("realPublicationId");
-            if(pub.equals(realPub)&&RealIds.SEASON.equals(team.parentId))out.put("statistics",TeamStatisticsView.overview(id,
+            if(pub.equals(realPub)&&catalog.entry(pub,team.parentId,"SEASON")!=null)out.put("statistics",TeamStatisticsView.overview(id,
                 real.allMatches(realPub,team.parentId,RealIds.STAGE),real.teamSeasonStats(realPub,id)));
             else out.put("statistics",Json.map("availability","NOT_PROVIDED","reason","REAL_PUBLICATION_NOT_BOUND_TO_CATALOG"));
             return Json.ok(request,out);

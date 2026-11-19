@@ -106,11 +106,24 @@ public class RealRepository {
             +"and m.kickoffUtc is not null order by m.kickoffUtc desc, m.publicId desc",Object[].class)
             .setParameter("p",publicationId).setParameter("id",playerId).getResultList();
     }
-    /** Workload timeline for every player fielded by one team: {playerId, minutes, kickoffUtc, matchId, gameweek}, newest first. */
-    public List<Object[]> teamPlayerTimeline(String publicationId,String teamId) {
-        return em.createQuery("select p.playerId, p.minutes, m.kickoffUtc, m.publicId, m.gameweek from RealPlayerMatch p, RealMatch m "
+    /** 球队截面决定纳入哪些球员，球员的负荷可来自同一发布中的其他球队。 */
+    public List<String> teamTimelinePlayerIds(String publicationId,String teamId,Integer gameweek) {
+        String cutoff=gameweek==null?"":" and m.gameweek<=:gameweek";
+        TypedQuery<String> query=em.createQuery(
+            "select distinct p.playerId from RealPlayerMatch p, RealMatch m "
             +"where p.publicationId=:pub and m.publicationId=:pub and p.matchId=m.publicId and p.matchTeamId=:team "
+            +"and m.kickoffUtc is not null"+cutoff+" order by p.playerId",String.class)
+            .setParameter("pub",publicationId).setParameter("team",teamId);
+        if(gameweek!=null)query.setParameter("gameweek",gameweek);
+        return query.getResultList();
+    }
+
+    /** 多名球员的逐场分钟，按与单球员档案相同的顺序读取。 */
+    public List<Object[]> playerTimelines(String publicationId,List<String> playerIds) {
+        if(playerIds.isEmpty())return java.util.Collections.emptyList();
+        return em.createQuery("select p.playerId, p.minutes, m.publicId, m.gameweek from RealPlayerMatch p, RealMatch m "
+            +"where p.publicationId=:pub and m.publicationId=:pub and p.matchId=m.publicId and p.playerId in :players "
             +"and m.kickoffUtc is not null order by m.kickoffUtc desc, m.publicId desc",Object[].class)
-            .setParameter("pub",publicationId).setParameter("team",teamId).getResultList();
+            .setParameter("pub",publicationId).setParameter("players",playerIds).getResultList();
     }
 }

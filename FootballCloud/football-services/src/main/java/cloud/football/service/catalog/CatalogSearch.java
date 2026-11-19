@@ -39,7 +39,7 @@ public final class CatalogSearch {
         return false;
     }
     public static boolean actualMembership(CatalogMembership member) {
-        return "MATCH_APPEARANCE".equals(member.associationType)||"SEASON_ASSOCIATION".equals(member.associationType);
+        return "MATCH_APPEARANCE".equals(member.associationType)||"SEASON_ASSOCIATION".equals(member.associationType)||"SEASON_ROSTER".equals(member.associationType);
     }
     public static Set<String> matchingPlayerIds(CatalogRepository catalog,String pub,String query) {
         Set<String> ids=new LinkedHashSet<>();

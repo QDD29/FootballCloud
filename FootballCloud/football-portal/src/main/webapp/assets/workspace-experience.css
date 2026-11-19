@@ -198,3 +198,7 @@ html.fc-design[data-workspace-view="personal"] .workspace-toolbar,html.fc-design
  #personal-view > .personal-workspace { flex:1; min-height:0; height:auto; }
  html.fc-design #personal-auth-message { flex-shrink:0; padding:8px 12px; margin:0; }
 }
+
+/* Keep the personal navigation inset aligned with panel content. */
+.personal-workspace > section > .personal-back-button { align-self:flex-start; flex-shrink:0; margin:16px 24px 12px; }
+@media(max-width:600px) { .personal-workspace > section > .personal-back-button { margin:14px 14px 10px; } }

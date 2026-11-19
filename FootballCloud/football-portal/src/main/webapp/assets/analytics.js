@@ -4,11 +4,11 @@
   const app = window.fcApp, model = window.fcAnalyticsModel, root = document.getElementById('analytics-root');
   if (!app || !root) return;
   if (!model) { root.textContent = '分析模块未完整加载，请刷新页面。'; return; }
-  const defaults = domain => ({ domain, seasonId:'', snapshotId:'', x:domain==='REAL'?'expectedGoals':'acceleration', y:domain==='REAL'?'expectedAssists':'finishing', z:domain==='REAL'?'goals':'stamina', valueMode:'total', minMinutes:domain==='REAL'?'900':'0', position:'', teamId:'', dimension:'2d', projection:'xy' });
+  const defaults = domain => ({ domain, seasonId:'', snapshotId:'', x:domain==='REAL'?'expectedGoals':'acceleration', y:domain==='REAL'?'expectedAssists':'finishing', z:domain==='REAL'?'goals':'stamina', valueMode:'total', minMinutes:domain==='REAL'?'1':'0', position:'', teamId:'', dimension:'2d', projection:'xy' });
   const key = 'football-cloud.analytics.v1';
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (_) { /* Local preference storage is optional. */ }
-  const safeConfig = domain => { const config={...defaults(domain)}; const old=saved[domain]; if(old&&typeof old==='object')Object.keys(config).forEach(name=>{if(typeof old[name]==='string'&&old[name].length<=180)config[name]=old[name];});config.domain=domain;if(!['total','per90'].includes(config.valueMode))config.valueMode='total';if(!['2d','3d'].includes(config.dimension))config.dimension='2d';if(!['xy','xz','yz'].includes(config.projection))config.projection='xy';if(domain==='GAME')config.valueMode='total';return config; };
+  const safeConfig = domain => { const config={...defaults(domain)}; const old=saved[domain]; if(old&&typeof old==='object')Object.keys(config).forEach(name=>{if(typeof old[name]==='string'&&old[name].length<=180)config[name]=old[name];});if(domain==='REAL'&&saved.preferencesVersion!==2&&config.minMinutes==='900')config.minMinutes='1';config.domain=domain;if(!['total','per90'].includes(config.valueMode))config.valueMode='total';if(!['2d','3d'].includes(config.dimension))config.dimension='2d';if(!['xy','xz','yz'].includes(config.projection))config.projection='xy';if(domain==='GAME')config.valueMode='total';return config; };
   const state = { domain:'REAL', configs:{REAL:safeConfig('REAL'),GAME:safeConfig('GAME')}, active:false, ready:false, releaseId:app.getRelease()&&app.getRelease().releaseId||null, metrics:[], points:[], excluded:[], data:null, focusedId:null, search:'', page:1, size:20, sort:'y', order:'desc', locks:Array.isArray(saved.locks)?saved.locks.filter(item=>item&&typeof item.id==='string'&&['REAL','GAME'].includes(item.domain)&&typeof item.name==='string').slice(0,3):[], camera:null, plotRevision:0 };
   const structureGate=model.createGate(), dataGate=model.createGate();
   let plotQueue=Promise.resolve(), resizeFrame=0, searchTimer, pendingFocus=null, webglSupport=null;
@@ -22,7 +22,7 @@
   function query(values) { const params=new URLSearchParams();Object.entries(values).forEach(([name,value])=>{if(value!==undefined&&value!==null&&value!=='')params.set(name,value);});return params.toString(); }
   function currentRelease() { return app.getRelease()||{}; }
   function request(path,params={}) { return app.request(`${path}?${query({...params,releaseId:state.releaseId})}`); }
-  function persist() { try { localStorage.setItem(key,JSON.stringify({...state.configs,locks:state.locks})); } catch (_) { /* Private browsing may disable persistence. */ } }
+  function persist() { try { localStorage.setItem(key,JSON.stringify({...state.configs,locks:state.locks,preferencesVersion:2})); } catch (_) { /* Private browsing may disable persistence. */ } }
   function status(message,error=false) { el.status.textContent=message;el.status.classList.toggle('error',error);el.status.setAttribute('aria-live',error?'assertive':'polite'); }
   function failure(error) { return app.failureMessage?app.failureMessage(error):error.message||String(error); }
   function number(value) { return model.finite(value)===null?'—':new Intl.NumberFormat('zh-CN',{maximumFractionDigits:3}).format(value); }
@@ -149,7 +149,7 @@
       const expected=cfg.domain==='GAME'?cfg.snapshotId:currentRelease().realPublicationId;if(data.version&&expected&&data.version!==expected)throw new Error('分析数据版本已变化，请重新读取。');
       const normalized=model.points(data,z?'3d':'2d');state.data=data;state.points=normalized.valid;state.excluded=[...(Array.isArray(data.excluded)?data.excluded:[]),...normalized.invalid];state.focusedId=null;state.page=1;
       const summary=data.summary||{};const eligible=summary.eligible??summary.total??state.points.length;el.summary.textContent=eligible===state.points.length?`${state.points.length} 名球员`:`${state.points.length} 名有效球员 / ${eligible} 名筛选样本`;
-      status(state.points.length?'':'当前筛选没有有效坐标，请调整条件。');renderExcluded();renderSources();renderLocks();renderDetail();renderList();applyPendingFocus();queuePlot();
+      const below=state.excluded.filter(item=>item.reason==='BELOW_MIN_MINUTES').length;status(state.points.length?'':below?`当前至少出场 ${cfg.minMinutes} 分钟，${below} 名球员未达门槛；请在“指标设置”降低分钟下限。`:'当前筛选没有有效坐标，请调整条件。');renderExcluded();renderSources();renderLocks();renderDetail();renderList();applyPendingFocus();queuePlot();
     } catch(error) { if(!dataGate.accepts(ticket,model.fingerprint(config(),state.releaseId))||!state.active)return;state.data=null;state.points=[];state.excluded=[];state.focusedId=null;purge();el.chart.textContent='分析未能完成，请检查筛选条件后重试。';el.summary.textContent='';status(failure(error),true);renderList();renderDetail();renderExcluded(); }
     finally { if(dataGate.accepts(ticket))el.apply.disabled=false; }
   }

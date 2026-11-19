@@ -2,6 +2,10 @@
 import argparse,json,os,re,subprocess,tempfile,hashlib,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];cfg=json.loads((ROOT/'.local/runtime.json').read_text(encoding='utf-8'))
+LEGACY_SYNC='V017__football_sync.sql'
+SYNC_MIGRATION='V019__football_sync.sql'
+SYNC_CHECKSUM='433b7af1777288e645304faaa87530af45548ebac95088c59a1e71a92caef77c'
+
 def mysql_port():
     value=cfg.get('mysqlPort',3306)
     if isinstance(value,bool) or not re.fullmatch(r'\d+',str(value)) or not 1<=int(value)<=65535:
@@ -35,6 +39,62 @@ def run(sql,admin=False,database=None):
         return result.stdout
     finally:
         if temporary is not None:temporary.unlink(missing_ok=True)
+
+def adopt_legacy_sync(database, checksum, has_history):
+    tables=run(
+        "SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES "
+        "WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('meta_sync_settings','meta_sync_run') "
+        "ORDER BY TABLE_NAME;",database=database).splitlines()[1:]
+    recorded=run(
+        "SELECT checksum FROM meta_schema_migration WHERE filename='"+LEGACY_SYNC+"';",
+        database=database).splitlines()[1:] if has_history else []
+    if not recorded and not tables:
+        return False
+    if recorded!=[SYNC_CHECKSUM] or checksum!=SYNC_CHECKSUM:
+        raise RuntimeError('旧同步迁移的文件记录或校验和不符，请先核对备份与实际表结构。')
+    if tables!=['meta_sync_run\tInnoDB','meta_sync_settings\tInnoDB']:
+        raise RuntimeError('旧同步表不完整，请先核对备份与实际表结构。')
+
+    expected={
+        'meta_sync_run':(
+            'id:varchar:80:NO status:varchar:24:NO createdBy:varchar:80:YES '
+            'releaseId:varchar:80:YES baseReleaseId:varchar:80:YES parentId:varchar:80:YES '
+            'sourceHash:varchar:64:YES message:varchar:500:YES payloadJson:longtext:4294967295:YES '
+            'sourceJson:longtext:4294967295:YES changesJson:longtext:4294967295:YES '
+            'startedAt:bigint:0:NO finishedAt:bigint:0:NO publishAt:bigint:0:NO '
+            'completedPlayers:int:0:NO totalPlayers:int:0:NO held:bit:0:NO version:bigint:0:NO'),
+        'meta_sync_settings':(
+            'id:varchar:20:NO enabled:bit:0:NO autoPublish:bit:0:NO times:varchar:100:NO '
+            'timeZone:varchar:60:NO reviewMinutes:int:0:NO nextRunAt:bigint:0:NO '
+            'lastCheckedAt:bigint:0:NO lastSuccessAt:bigint:0:NO runningId:varchar:80:YES '
+            'overridesJson:longtext:4294967295:YES version:bigint:0:NO')
+    }
+    for table, definition in expected.items():
+        columns=run(
+            "SELECT CONCAT(COLUMN_NAME,':',DATA_TYPE,':',"
+            "CASE WHEN DATA_TYPE='longtext' THEN CHARACTER_OCTET_LENGTH "
+            "ELSE COALESCE(CHARACTER_MAXIMUM_LENGTH,0) END,':',IS_NULLABLE) AS definition "
+            "FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='"+table+
+            "' ORDER BY ORDINAL_POSITION;",database=database).splitlines()[1:]
+        if columns!=definition.split():
+            raise RuntimeError('旧同步表列定义不符：'+table)
+    indexes=run(
+        "SELECT CONCAT(TABLE_NAME,':',INDEX_NAME,':',SEQ_IN_INDEX,':',COLUMN_NAME,':',NON_UNIQUE) "
+        "FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() "
+        "AND TABLE_NAME IN ('meta_sync_settings','meta_sync_run') "
+        "ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX;",database=database).splitlines()[1:]
+    if indexes!=['meta_sync_run:ix_sync_due:1:status:1','meta_sync_run:ix_sync_due:2:publishAt:1',
+                 'meta_sync_run:ix_sync_started:1:startedAt:1','meta_sync_run:PRIMARY:1:id:0',
+                 'meta_sync_settings:PRIMARY:1:id:0']:
+        raise RuntimeError('旧同步表索引与迁移定义不符。')
+    if run("SELECT COUNT(*) FROM meta_sync_settings WHERE id='football';",
+           database=database).splitlines()[1:]!=['1']:
+        raise RuntimeError('旧同步设置缺少 football 记录。')
+    run("INSERT INTO meta_schema_migration(filename,checksum,appliedAt) "
+        "SELECT '"+SYNC_MIGRATION+"',checksum,appliedAt FROM meta_schema_migration "
+        "WHERE filename='"+LEGACY_SYNC+"' AND checksum='"+SYNC_CHECKSUM+"';",database=database)
+    return True
+
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('action',choices=['health','init','migrate','query']);p.add_argument('--sql-file');p.add_argument('--query');p.add_argument('--target',choices=['development','test'],default='development');args=p.parse_args()
     target_database=cfg['testDatabase'] if args.target=='test' else cfg['database']
@@ -64,6 +124,8 @@ if __name__=='__main__':
         if previous is not None:
             if previous!=checksum:raise RuntimeError('Applied migration checksum changed: '+path.name)
             print('Already applied (checksum verified): '+path.name)
+        elif path.name==SYNC_MIGRATION and adopt_legacy_sync(target_database,checksum,history=='1'):
+            print('Verified existing synchronization tables and recorded '+path.name)
         else:
             run(sql,database=target_database)
             tracking="CREATE TABLE IF NOT EXISTS meta_schema_migration (filename VARCHAR(180) NOT NULL PRIMARY KEY,checksum VARCHAR(64) NOT NULL,appliedAt BIGINT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"

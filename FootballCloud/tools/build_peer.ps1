@@ -7,6 +7,10 @@ $env:JAVA_HOME=$config.java
 $arguments=@('-f',(Join-Path $projectRoot 'pom.xml'),'-B','-ntp',$Goal,
  ('-Dfc.zip='+$config.gameZip),('-DrealPlDataRoot='+$config.realDirectory))
 if($config.mavenRepository){$arguments+=('-Dmaven.repo.local='+$config.mavenRepository)}
+if($config.javaCompiler){
+ if(!(Test-Path -LiteralPath $config.javaCompiler -PathType Leaf)){throw 'Configured Java compiler does not exist.'}
+ $arguments+=@('-Dmaven.compiler.fork=true',('-Dmaven.compiler.executable='+$config.javaCompiler))
+}
 if($PortalOnly){$arguments+=@('-pl','football-portal','-am')}
 if($Offline){$arguments+='-o'}
 if($SkipTests){$arguments+='-DskipTests'}

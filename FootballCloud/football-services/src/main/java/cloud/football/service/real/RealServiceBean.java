@@ -113,7 +113,7 @@ public class RealServiceBean implements DomainEndpoint {
     }
     private ApiResponse leaderboard(ApiRequest r,String pub) {
         String metric=required(r,"metricDefinitionId"),season=required(r,"seasonId"),team=r.parameter("teamId");
-        if(!RealIds.SEASON.equals(season))return Json.ok(r,Json.map("availability","NOT_PROVIDED","entries",Collections.emptyList()));
+        if(catalog.entry(required(r,"catalogPublicationId"),season,"SEASON")==null)return Json.ok(r,Json.map("availability","NOT_PROVIDED","entries",Collections.emptyList()));
         String field=metricField(metric);
         if(field==null)throw new DomainException("UNSUPPORTED_METRIC","指标未支持");
         if("plGoalAssists".equals(field) && team!=null)throw new DomainException("UNSUPPORTED_METRIC","PL赛季助攻不能可靠分队");
@@ -154,12 +154,13 @@ public class RealServiceBean implements DomainEndpoint {
     }
     private ApiResponse playerStatistics(ApiRequest r,String pub,String id) {
         String requestedSeason=r.parameter("seasonId");
-        if(requestedSeason!=null&&!RealIds.SEASON.equals(requestedSeason))
+        if(requestedSeason!=null&&catalog.entry(required(r,"catalogPublicationId"),requestedSeason,"SEASON")==null)
             return Json.ok(r,Json.map("availability","NOT_PROVIDED","playerId",id,"playerMatches",Collections.emptyList(),"plSeasonObservations",Collections.emptyList()));
         List<Map<String,Object>> matches=new ArrayList<Map<String,Object>>();
         List<RealPlayerMatch> playerRows=real.playerMatches(pub,id);
-        Map<String,RealMatch> fixtures=PlayerStatisticsView.fixtures(playerRows.isEmpty()?Collections.emptyList():real.allMatches(pub,RealIds.SEASON,RealIds.STAGE));
+        Map<String,RealMatch> fixtures=PlayerStatisticsView.fixtures(playerRows.isEmpty()?Collections.emptyList():real.matches(pub,requestedSeason,null,null,null,null,0,Integer.MAX_VALUE));
         for(RealPlayerMatch s:playerRows) {
+            if(requestedSeason!=null&&(fixtures.get(s.matchId)==null||!requestedSeason.equals(fixtures.get(s.matchId).seasonId)))continue;
             Map<String,Object> row=playerMatchMap(s);
             PlayerStatisticsView.attachFixture(row,s,fixtures.get(s.matchId));
             matches.add(row);
@@ -168,7 +169,7 @@ public class RealServiceBean implements DomainEndpoint {
         for(RealPlayerSeason s:real.playerSeasons(pub,id))seasons.add(Json.map("seasonId",s.seasonId,"sourceGroupingTeamId",s.sourceGroupingTeamId,
             "plGoals",s.plGoals,"plGoalAssists",s.plGoalAssists,"appearances",s.appearances,"timePlayed",s.timePlayed,
             "rawFields",parseRaw(s.rawJson),"sourcePath",s.sourcePath,"logicalRow",s.logicalRow));
-        if(matches.isEmpty()&&seasons.isEmpty())throw new DomainException("NOT_FOUND","球员统计不存在");
+        if(matches.isEmpty()&&seasons.isEmpty()&&catalog.entry(required(r,"catalogPublicationId"),id,"PLAYER")==null)throw new DomainException("NOT_FOUND","球员统计不存在");
         return Json.ok(r,Json.map("playerId",id,"fplDerived",PlayerStatisticsView.totals(playerRows),
             "playerMatches",matches,"plSeasonObservations",seasons));
     }

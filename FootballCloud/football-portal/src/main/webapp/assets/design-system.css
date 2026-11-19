@@ -61,6 +61,7 @@ html.fc-design .header-actions a.active { color: var(--fc-accent); box-shadow: 0
 html.fc-design .workspace-link { border-color: var(--fc-line); padding-left: 15px !important; }
 html.fc-design .user-chip { font-size: 13px; color: var(--fc-text); }
 html.fc-design .user-avatar { background: var(--fc-accent-soft); border-color: var(--fc-line); color: var(--fc-accent); }
+html.fc-design .user-avatar img { display:block; width:100%; height:100%; object-fit:contain; border-radius:inherit; }
 html.fc-design .chevron, html.fc-design .market-link span { color: var(--fc-accent); }
 html.fc-design .main-content { max-width: 1600px; margin: auto; padding: 0 32px 48px; }
 html.fc-design .workspace-toolbar { min-height: 52px; border-top: 1px solid var(--fc-line); margin-bottom: 4px; gap: 12px; justify-content: flex-end; padding-block: 8px; }
@@ -99,6 +100,7 @@ html.fc-design .fc-dialog { color: var(--fc-text); background: var(--fc-surface)
 html.fc-design .fc-dialog::backdrop { background: rgba(20,15,35,.4); backdrop-filter: blur(5px); }
 html.fc-design .fc-dialog p { color: var(--fc-muted); font-size: 16px; }
 html.fc-design .fc-dialog h2 { color: var(--fc-text); }
+html.fc-design .fc-dialog-input-row { color: var(--fc-muted); }
 html.fc-design .fc-dialog .primary-button { background: var(--fc-accent); color: var(--fc-on-accent); box-shadow: none; }
 html.fc-design .theme-toggle { padding: 5px 10px; min-height: 30px; font-size: 12px; }
 html.fc-design .skip-link { position: fixed; left: 16px; top: 12px; z-index: 40; padding: 12px 18px; background: var(--fc-surface); color: var(--fc-accent); border-radius: 10px; clip-path: inset(50%); opacity: 0; pointer-events: none; }

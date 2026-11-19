@@ -6,6 +6,7 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class CatalogSearchTest {
+    @Test public void officialCurrentRosterIsSearchableButSourceGroupingIsNot(){CatalogMembership member=new CatalogMembership();member.associationType="SEASON_ROSTER";assertTrue(CatalogSearch.actualMembership(member));member.associationType="SOURCE_GROUPING";assertFalse(CatalogSearch.actualMembership(member));}
     @Test public void englishAccentAndChineseTeamAliasesAreSearchOnly() {
         CatalogEntry player=new CatalogEntry();player.kind="PLAYER";player.name="Raya Martín";player.publicId="REAL:PL:PLAYER:154561";
         assertTrue(CatalogSearch.nameMatches(player,"raya martin"));

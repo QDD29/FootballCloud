@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const formatMoney = require('../football-portal/src/main/webapp/assets/money.js');
 const source = fs.readFileSync(path.join(__dirname, '../football-portal/src/main/webapp/assets/personal.js'), 'utf8');
 function section(start, end) { const a = source.indexOf(start), b = source.indexOf(end, a); assert.ok(a >= 0 && b > a, start); return source.slice(a, b); }
 class Element {
@@ -26,8 +27,8 @@ function setup() {
     Option: function(text, value) { this.textContent = text; this.value = value; },
     window: { crypto: { randomUUID: (() => { let n = 0; return () => `key-${++n}`; })() } },
     FormData: function() { this.get = key => fields.get(key); },
-    app: { getRelease: () => ({ catalogPublicationId: 'catalog' }), failureMessage: e => e.message, confirm: async () => true, prompt: async (_, initial) => initial, request: async (url, opts) => { requests.push({ url, opts }); return { data: [] }; } },
-    state: { user: { id: 'u1' }, commandKeys: new Map(), busyItems: new Set(), mutationSerial: 0, openLineupSerial: 1, lineups: [], lineupListSerial: 0, slotValues: new Map(), playerNames: new Map(), players: [], release: {} },
+    app: { formatMoney, getRelease: () => ({ catalogPublicationId: 'catalog' }), failureMessage: e => e.message, confirm: async () => true, prompt: async (_, initial) => initial, request: async (url, opts) => { requests.push({ url, opts }); return { data: [] }; } },
+    state: { workspace: { reset(){ c.homeCount=(c.homeCount||0)+1; } }, user: { id: 'u1' }, commandKeys: new Map(), busyItems: new Set(), mutationSerial: 0, openLineupSerial: 1, lineups: [], lineupListSerial: 0, slotValues: new Map(), playerNames: new Map(), players: [], release: {} },
     els: { context: { value: 'GAME' }, snapshot: { value: 'snapshot' }, scenario: { value: 'scene' }, club: { value: 'club' }, teamName: { value: '我的球队' }, initialBudget: { value: '80000000' }, slots: { querySelectorAll: () => starters }, bench: { querySelectorAll: () => [] }, form: new Element('form'), saveButton: new Element('button'), lineups: new Element() },
     setStatus: (text, error = false) => statuses.push({ text, error }),
     resetLineupForm: () => { c.state.editingLineup = null; c.state.openLineupSerial++; c.resetCount = (c.resetCount || 0) + 1; },
@@ -48,14 +49,14 @@ function setup() {
     assert.equal(request.url, '/me/lineup-saves'); assert.equal(request.opts.method, 'POST');
     assert.equal(body.sourceType, 'GAME'); assert.equal(body.contextId, 'snapshot'); assert.equal(body.teamName, '我的球队'); assert.equal(body.initialBudget, '80000000');
     assert.equal(body.slots.length, 11); assert.equal(body.slots[0].playerId, 'GAME:FC26:PLAYER:0'); assert.equal(body.workspaceId, undefined); assert.equal(body.actingClub, undefined); assert.ok(body.idempotencyKey);
-    assert.equal(t.c.resetCount, 1); assert.equal(t.c.els.form.inert, false);
+    assert.equal(t.c.resetCount, 1); assert.equal(t.c.homeCount,1,'successful creation returns home'); assert.equal(t.c.els.form.inert, false);
   }
   { const t=setup();const slots=t.starters.map(c=>({slot:c.dataset.slot,playerId:c.value,starter:true}));t.c.state.picker={getSlots:()=>slots};await t.submit();assert.equal(JSON.parse(t.requests[0].opts.body).slots[0].playerId,'GAME:FC26:PLAYER:0'); }
   // Double submits are single flight; failures retain the draft and reuse the creation key on retry.
   {
     const t = setup(); let reject; t.c.app.request = (url, opts) => { t.requests.push({ url, opts }); return new Promise((_, fail) => { reject = fail; }); };
     const first = t.submit(); await t.submit(); assert.equal(t.requests.length, 1); assert.equal(t.c.els.form.inert, true);
-    reject(new Error('network interrupted')); await first; assert.equal(t.c.resetCount, undefined); assert.equal(t.c.els.form.inert, false);
+    reject(new Error('network interrupted')); await first; assert.equal(t.c.resetCount, undefined); assert.equal(t.c.homeCount,undefined,'failed creation keeps editor'); assert.equal(t.c.els.form.inert, false);
     const key = JSON.parse(t.requests[0].opts.body).idempotencyKey;
     t.c.app.request = async (url, opts) => { t.requests.push({ url, opts }); return { data: {} }; }; await t.submit();
     assert.equal(JSON.parse(t.requests[1].opts.body).idempotencyKey, key);

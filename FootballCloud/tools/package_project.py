@@ -62,7 +62,7 @@ for base in [ROOT,WORK/'output',WORK/'release',WORK/'原始数据',WORK/'老师�
         if reason:
             exclusions.append({'path':rel.as_posix(),'reason':reason})
         else: files[rel.as_posix()]=path
-for name in ['启动足球云.cmd','README.md','RESOURCE_USAGE.md','.gitignore','.gitattributes']:
+for name in ['启动足球云.cmd','README.md','资源使用说明.md','.gitignore','.gitattributes']:
     files[name]=WORK/name
 files['artifacts/football-portal.war']=ROOT/'football-portal/target/football-portal.war'
 files['artifacts/football-paas.ear']=ROOT/'football-paas/target/football-paas.ear'

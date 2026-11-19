@@ -23,12 +23,13 @@ class Element {
   el: (tag, text) => { const node = new Element(tag, text); nodes.push(node); return node; },
   button: (text, fn) => { const node = new Element('button', text); node.run = fn; buttons.push(node); return node; },
   attempt: async fn => fn(),
-  api: async (route, method = 'GET', body) => { requests.push({ route, method, body }); return route === '/settings/test' ? { connected: true, reply: '连接成功' } : method === 'PUT' ? { ...saved, version: 4 } : saved; }
+  api: async (route, method = 'GET', body) => { requests.push({ route, method, body }); return route === '/settings/models' ? {items:[{id:'available-model',label:'Available'}]} : route === '/settings/test' ? { connected: true, reply: '连接成功' } : method === 'PUT' ? { ...saved, version: 4 } : saved; }
  };
  const guardStart=source.indexOf(' function passwordRequired()'),guardEnd=source.indexOf('\n function passwordError()',guardStart);assert.ok(guardStart>=0&&guardEnd>guardStart);
  vm.createContext(sandbox); vm.runInContext(source.slice(guardStart,guardEnd)+source.slice(start, end), sandbox); await sandbox.showSettings();
  const labels = settingsPane.children.filter(n => n.tag === 'label');
  const field = title => labels.find(n => n.textContent === title).children[0];
+ field('API Key').value='catalog-fixture';await buttons.find(b=>b.textContent==='获取可用模型').run();assert.equal(requests.at(-1).route,'/settings/models');assert.equal(requests.at(-1).body.apiKey,'catalog-fixture');assert.equal(requests.at(-1).body.modelName,undefined,'model discovery does not require a model');const choices=field('供应商模型列表');choices.value='available-model';choices.handlers.change();assert.equal(field('模型名称').value,'available-model');field('API Key').handlers.input();assert.equal(choices.disabled,true,'changed key invalidates previous catalog');
  field('模型名称').value = 'current-draft-model'; field('API Key').value = 'new-draft-fixture-key';
  await buttons.find(b => b.textContent === '测试当前配置').run();
  const test = requests.at(-1); assert.equal(test.route, '/settings/test'); assert.equal(test.body.apiKey, 'new-draft-fixture-key'); assert.equal(test.body.modelName, 'current-draft-model');

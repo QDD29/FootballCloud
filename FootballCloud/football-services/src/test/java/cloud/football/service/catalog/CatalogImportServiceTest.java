@@ -17,7 +17,7 @@ import static org.junit.Assert.*;
 
 public class CatalogImportServiceTest {
     @Test public void validatesAndImportsTheSuppliedLimitedCatalog() throws Exception {
-        Path packageRoot=Paths.get("data","catalog-supplement-v1");
+        Path packageRoot=Paths.get(System.getProperty("catalogDataRoot","data/catalog-supplement-v1"));
         if(!Files.isRegularFile(packageRoot.resolve("manifest.json")))
             packageRoot=Paths.get("FootballCloud","data","catalog-supplement-v1");
         if(!Files.isRegularFile(packageRoot.resolve("manifest.json")))
