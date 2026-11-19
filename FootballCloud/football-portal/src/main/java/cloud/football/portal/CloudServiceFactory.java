@@ -1,3 +1,4 @@
+// 用途：读取私有门户配置，通过 JNDI 定位远程业务服务。
 package cloud.football.portal;
 import cloud.football.contracts.*;import javax.naming.*;import java.nio.file.*;import java.io.*;import java.util.*;
 /** Adapter boundary for the course's factory pattern. No teacher source was available. */

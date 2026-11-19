@@ -1,3 +1,4 @@
+// 用途：接收浏览器请求，校验会话和 CSRF 后调用远程 EJB。
 package cloud.football.portal;
 import cloud.football.contracts.*;import com.fasterxml.jackson.databind.*;import com.fasterxml.jackson.databind.node.*;
 import javax.servlet.*;import javax.servlet.annotation.*;import javax.servlet.http.*;import java.io.*;import java.nio.file.*;import java.nio.charset.StandardCharsets;import java.security.*;import java.util.*;import java.util.logging.*;
