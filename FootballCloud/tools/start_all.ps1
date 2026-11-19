@@ -1,3 +1,4 @@
+# 用途：启动项目的 MySQL、WildFly 与 Tomcat 并检查就绪。
 param([ValidateRange(30,600)][int]$TimeoutSeconds = 180)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot

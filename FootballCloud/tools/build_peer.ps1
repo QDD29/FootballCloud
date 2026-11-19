@@ -1,3 +1,4 @@
+# 用途：使用本机配置以 Java 8 构建 WAR 和 EAR。
 param([string]$Goal='verify',[switch]$Offline,[switch]$SkipTests,[switch]$PortalOnly)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot

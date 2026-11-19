@@ -1,3 +1,4 @@
+# 用途：按私有运行配置备份并部署打包产物。
 param([switch]$SkipBuild)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot

@@ -1,3 +1,4 @@
+# 用途：替换 Tomcat 门户 WAR 并保留备份。
 param([switch]$SkipBuild)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot

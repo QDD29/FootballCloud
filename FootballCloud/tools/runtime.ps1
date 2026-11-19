@@ -1,3 +1,4 @@
+# 用途：管理本项目配置下的各运行组件。
 param([ValidateSet('mysql','wildfly','tomcat','status')][string]$Action='status')
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
