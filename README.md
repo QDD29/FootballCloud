@@ -74,6 +74,11 @@ git push -u origin feature/zhaoyangwang48-player-filter
 
 个人分支指向各阶段的原始提交，并继承共同开发历史。根 README 中的固定提交和比较区间可直接查看作者、时间和文件差异。
 
+### 历史分支阅读提示
+
+- **王朝阳**的历史 README 中有 `8088` 和 `18088` 两种门户端口。实际访问地址以本机 `FootballCloud/.local/runtime.json` 的配置为准。
+- **王子晞**的交易与谈判 Agent 详见 [交易 Agent 原始提交](https://github.com/QDD29/FootballCloud/commit/33bf0cc)、[谈判态度原始提交](https://github.com/QDD29/FootballCloud/commit/02f6c12)和[该分支的项目状态文档](https://github.com/QDD29/FootballCloud/blob/02f6c1249ee16502867faba7431549dca60549c9/FootballCloud/docs/PROJECT_STATUS.md#L362)。
+
 ## 协作时间线
 
 日期按香港时间的 Git 原始作者时间或合并提交时间记录。
