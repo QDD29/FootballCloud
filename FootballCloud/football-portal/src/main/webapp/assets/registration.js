@@ -1,3 +1,4 @@
+// 用途：处理用户自助注册界面和响应。
 (() => {
   'use strict';
   const app = window.fcApp;

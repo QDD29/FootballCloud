@@ -1,3 +1,4 @@
+// 用途：展示管理员同步设置、待审批次和发布操作。
 (() => {
   'use strict';
   const app = window.fcApp;

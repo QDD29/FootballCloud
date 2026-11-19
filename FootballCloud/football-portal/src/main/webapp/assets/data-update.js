@@ -1,3 +1,4 @@
+// 用途：显示公开数据新鲜度并检查同步进度。
 (() => {
   'use strict';
   const app = window.fcApp;

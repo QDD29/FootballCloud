@@ -1,3 +1,4 @@
+// 用途：展示训练列表、预览、确认和训练助理面板。
 (() => {
   'use strict';
   const app = window.fcApp;
