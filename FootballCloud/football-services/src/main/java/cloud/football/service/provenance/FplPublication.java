@@ -1,3 +1,4 @@
+// 用途：将 FPL 快照物化为可追溯的数据发布。
 package cloud.football.service.provenance;
 import cloud.football.ingestion.real.*;import cloud.football.persistence.catalog.*;import cloud.football.persistence.real.*;import cloud.football.persistence.provenance.*;
 import cloud.football.service.support.Json;import cloud.football.domain.identity.Passwords;

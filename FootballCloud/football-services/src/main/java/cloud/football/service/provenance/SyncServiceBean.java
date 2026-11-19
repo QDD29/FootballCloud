@@ -1,3 +1,4 @@
+// 用途：处理定时同步设置、待审批次和管理员操作。
 package cloud.football.service.provenance;
 import cloud.football.contracts.*;import cloud.football.domain.DomainException;import cloud.football.service.support.*;import javax.ejb.*;
 @Stateless @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED) public class SyncServiceBean {

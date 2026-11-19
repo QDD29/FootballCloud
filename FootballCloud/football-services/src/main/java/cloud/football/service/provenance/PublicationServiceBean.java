@@ -1,3 +1,4 @@
+// 用途：管理原始包、导入、发布清单和激活切换。
 package cloud.football.service.provenance;
 import cloud.football.contracts.*;import cloud.football.domain.*;import cloud.football.domain.identity.Passwords;import cloud.football.domain.simulation.TransferRules;import cloud.football.persistence.provenance.*;import cloud.football.persistence.identity.IdentityRepository;import cloud.football.service.support.*;
 import javax.ejb.*;import java.nio.file.*;import java.util.*;import com.fasterxml.jackson.databind.JsonNode;

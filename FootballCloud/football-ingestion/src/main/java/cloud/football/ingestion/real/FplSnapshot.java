@@ -1,3 +1,4 @@
+// 用途：校验 FPL 球队、球员、赛程和逐场记录。
 package cloud.football.ingestion.real;
 
 import com.fasterxml.jackson.databind.*;
