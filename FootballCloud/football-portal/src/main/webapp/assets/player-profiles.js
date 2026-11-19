@@ -1,3 +1,4 @@
+// 用途：展示球员统一档案及现实和 FC26 来源。
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else {root.fcPlayerProfiles=api;if(root.fcApp)api.mount(root.fcApp);}})(typeof window==='object'?window:this,function(){
  'use strict';
  function favorite(row,source,sources){const id=source==='GAME'?row.gamePlayerId:row.realPlayerId;return id?{type:source==='GAME'?'GAME_PLAYER':'PLAYER',subjectId:id,version:source==='GAME'?sources.gameSnapshotId:sources.catalogPublicationId}:null;}

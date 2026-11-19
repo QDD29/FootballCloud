@@ -1,3 +1,4 @@
+// 用途：加载英超比赛、球队和球员数据，维护检索及详情。
 (() => {
   'use strict';
   const app = window.fcApp;

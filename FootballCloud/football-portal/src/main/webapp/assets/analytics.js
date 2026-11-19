@@ -1,3 +1,4 @@
+// 用途：控制球员分析、指标展示和对比视图。
 (() => {
   'use strict';
   let analysisDrawer=null;
