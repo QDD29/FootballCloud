@@ -1,3 +1,4 @@
+// 用途：处理注册、登录、账号资料、会话及空间授权。
 package cloud.football.service.identity;
 import cloud.football.contracts.*;import cloud.football.domain.*;import cloud.football.domain.identity.Passwords;import cloud.football.persistence.identity.*;import cloud.football.service.support.*;
 import javax.ejb.*;import java.util.*;import com.fasterxml.jackson.databind.JsonNode;

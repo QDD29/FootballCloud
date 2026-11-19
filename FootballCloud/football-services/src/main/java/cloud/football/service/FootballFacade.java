@@ -1,3 +1,4 @@
+// 用途：接收远程调用，解析身份、注入发布版本并分派到业务模块。
 package cloud.football.service;
 import cloud.football.contracts.*;import cloud.football.domain.*;import cloud.football.service.catalog.CatalogServiceBean;import cloud.football.service.real.RealServiceBean;import cloud.football.service.game.GameServiceBean;import cloud.football.service.identity.IdentityServiceBean;import cloud.football.service.personal.PersonalServiceBean;import cloud.football.service.provenance.PublicationServiceBean;import cloud.football.service.simulation.*;import cloud.football.service.support.*;
 import cloud.football.service.analytics.AnalyticsServiceBean;
