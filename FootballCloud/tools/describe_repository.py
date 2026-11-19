@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 from pathlib import Path, PurePosixPath
+import re
 import subprocess
 import sys
 
@@ -123,6 +124,12 @@ def directory_purpose(path):
 
 def file_purpose(path):
     name, ext = path.name, path.suffix.lower()
+    if "audit" not in path.parts and "vendor" not in path.parts and ext in {".java", ".js", ".ps1", ".py", ".xml", ".html"}:
+        with (ROOT / path).open(encoding="utf-8-sig", errors="replace") as stream:
+            for _ in range(3):
+                match = re.match(r"^(?://|#|<!--)\s*用途：\s*(.*?)\s*(?:-->)?\s*$", stream.readline())
+                if match:
+                    return match.group(1).rstrip("。")
     if name in FILES:
         return FILES[name]
     if path == PurePosixPath("README.md"):
