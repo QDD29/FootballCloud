@@ -1,3 +1,4 @@
+// 用途：展示自动谈判、人工接管和报价确认。
 /* One fenced buy negotiation, controlled by either the user or the existing trade Agent. */
 (() => {
  'use strict';

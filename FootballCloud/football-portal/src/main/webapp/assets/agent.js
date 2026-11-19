@@ -1,3 +1,4 @@
+// 用途：展示交易助手会话、流程状态和人工确认入口。
 /* User-scoped, resumable trade assistant. Untrusted model/source text is rendered as text only. */
 (() => {
  'use strict';

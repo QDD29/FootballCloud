@@ -1,3 +1,4 @@
+// 用途：管理交易工作台状态与相关视图。
 (() => {
   'use strict';
   const FREE = 'SIMULATION:FREE_AGENT';

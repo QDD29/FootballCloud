@@ -1,3 +1,4 @@
+// 用途：控制模拟市场、预算、阵容归属与交易操作。
 (() => {
   'use strict';
   let marketDrawer = null, marketFiltersApplying = false;
