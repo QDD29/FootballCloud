@@ -131,7 +131,7 @@ html.fc-design #real-view .real-home-results .real-fixture-crest { width: 30px; 
 html.fc-design #real-view .real-home-results .real-fixture-club { gap: 7px; }
 html.fc-design #real-view .real-home-results .real-fixture-result { font-size: 24px; }
 html.fc-design #real-view .real-home-results .real-fixture-chevron { grid-column: 2; grid-row: 1 / 3; }
-html.fc-design #real-view .real-match-list { display: grid; gap: 0; padding: 0 24px; }
+html.fc-design #real-view .real-match-list { gap: 0; padding: 0 24px; }
 html.fc-design #real-view .real-match-list .real-fixture-line { min-height: 100px; padding: 18px 0; border: 0; border-bottom: 1px solid var(--fc-line); border-radius: 0; background: transparent; box-shadow: none; }
 html.fc-design #real-view .real-match-list .real-fixture-line:hover { background: var(--fc-surface-soft); }
 html.fc-design #real-view .real-match-list .real-fixture-teams { font-size: 18px; }

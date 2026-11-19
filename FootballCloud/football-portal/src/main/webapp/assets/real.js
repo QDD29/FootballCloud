@@ -243,7 +243,7 @@
     updateDirectoryPager();
   }
   function renderMatches(records) {
-    const list = node('div', 'real-match-list real-glass-list');
+    const list = node('div', 'real-match-list real-glass-list d-grid');
     records.forEach(match => list.append(fixtureLine(match)));
     if (!records.length) list.append(node('p', 'real-empty', '当前筛选没有比赛。'));
     els.content.replaceChildren(list);
@@ -942,19 +942,23 @@
   els.rankingType.addEventListener('change', () => setTab(els.rankingType.value));
   els.competition.addEventListener('change', () => changeStructure(true));
   els.season.addEventListener('change', () => changeStructure(false));
-  els.stage.addEventListener('change', applyFilters);
-  els.refresh.addEventListener('click', async () => {
+  const bindFilter = (control, type, handler) => {
+    if (window.jQuery) window.jQuery(control).on(type, handler);
+    else control.addEventListener(type, handler);
+  };
+  bindFilter(els.stage, 'change', applyFilters);
+  bindFilter(els.refresh, 'click', async () => {
     state.releaseRefreshInProgress += 1;
     try { await app.refreshRelease(); }
     catch (error) { setStatus(app.failureMessage(error), true); return; }
     finally { state.releaseRefreshInProgress -= 1; }
     await loadStructure();
   });
-  els.apply.addEventListener('click', () => applyFilters(true));
-  els.keyword.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); applyFilters(true); } });
-  els.keyword.addEventListener('input', () => { clearTimeout(searchTimer); state.serial += 1; state.detailSerial += 1; if (state.loaded) searchTimer = setTimeout(applyFilters, 400); });
-  if (els.teamFilter) els.teamFilter.addEventListener('change', applyFilters);
-  [els.date, els.gameweek].forEach(field => { if (field) { field.addEventListener('change', applyFilters); field.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); applyFilters(); } }); } });
+  bindFilter(els.apply, 'click', () => applyFilters(true));
+  bindFilter(els.keyword, 'keydown', event => { if (event.key === 'Enter') { event.preventDefault(); applyFilters(true); } });
+  bindFilter(els.keyword, 'input', () => { clearTimeout(searchTimer); state.serial += 1; state.detailSerial += 1; if (state.loaded) searchTimer = setTimeout(applyFilters, 400); });
+  if (els.teamFilter) bindFilter(els.teamFilter, 'change', applyFilters);
+  [els.date, els.gameweek].forEach(field => { if (field) { bindFilter(field, 'change', applyFilters); bindFilter(field, 'keydown', event => { if (event.key === 'Enter') { event.preventDefault(); applyFilters(); } }); } });
   if (els.calendarToggle) els.calendarToggle.addEventListener('click', () => { state.calendarMode = !state.calendarMode; state.page = 1; if (state.calendarMode && els.date && els.date.value) state.calendarMonth = els.date.value.slice(0, 7); els.calendarToggle.textContent = state.calendarMode ? '列表' : '月历'; loadCurrentTab(); });
   els.previous.addEventListener('click', () => { if (state.page > 1) { state.page -= 1; loadCurrentTab(); } });
   els.next.addEventListener('click', () => { if (state.page < pageCount(state.total, state.pageSize)) { state.page += 1; loadCurrentTab(); } });

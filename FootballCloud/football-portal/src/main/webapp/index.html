@@ -9,14 +9,15 @@
   <script src="assets/theme.js?v=20261019-analysis1"></script>
   <title>绿茵云 Football Cloud · 英超数据与球员</title>
   <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-utilities-scoped.css">
+  <link rel="stylesheet" href="assets/app.css?v=course-saas1">
   <link rel="stylesheet" href="assets/glass.css?v=20260928-1">
   <link rel="stylesheet" href="assets/real-glass.css?v=20261019-analysis1">
 
   <link rel="stylesheet" href="assets/material-prototype.css?v=20261008-1">
   <link rel="stylesheet" href="assets/portrait-crops.css?v=20261008-2">
   <link rel="stylesheet" href="assets/design-system.css?v=20261110-avatar1">
-  <link rel="stylesheet" href="assets/real-polish.css?v=20261019-analysis1">
+  <link rel="stylesheet" href="assets/real-polish.css?v=course-saas1">
   <link rel="stylesheet" href="assets/game-glass.css?v=20261019-analysis1">
   <link rel="stylesheet" href="assets/workspace-polish.css?v=20261102-2">
   <link rel="stylesheet" href="assets/metric-preview.css?v=20261019-analysis1">
@@ -27,8 +28,8 @@
   <link rel="stylesheet" href="assets/lineup-saves.css?v=20261024-saves2">
   <link rel="stylesheet" href="assets/negotiation.css?v=20261110-theme1">
   <link rel="stylesheet" href="assets/compact-workspace.css?v=20261101-1">
-  <link rel="stylesheet" href="assets/workspace-controls.css?v=20261102-3">
-  <link rel="stylesheet" href="assets/player-profiles.css?v=20261102-2">
+  <link rel="stylesheet" href="assets/workspace-controls.css?v=course-saas1">
+  <link rel="stylesheet" href="assets/player-profiles.css?v=course-saas1">
   <link rel="stylesheet" href="assets/home.css?v=20261102-3">
   <link rel="stylesheet" href="assets/workspace-experience.css?v=20261105-detail5">
   <link rel="stylesheet" href="assets/market-layout.css?v=20261104-clean1">
@@ -132,7 +133,7 @@
           </a>
         </nav>
       </section>
-      <section id="players-view" class="view" hidden aria-label="统一球员资料"></section>
+      <section id="players-view" class="view" data-fc-bootstrap hidden aria-label="统一球员资料"></section>
       <section id="analytics-view" class="view" hidden aria-label="球员分析"><div id="analytics-root"></div></section>
       <section id="injury-view" class="view" hidden aria-labelledby="injury-title"></section>
       <section id="game-view" class="view" hidden aria-labelledby="page-title">
@@ -199,7 +200,7 @@
         <footer class="page-footer" hidden><span>所有图表只呈现当前快照中已解释的直接字段。</span><span id="warning-count">来源警告：未提供</span></footer>
       </section>
 
-      <section id="real-view" class="view" hidden aria-labelledby="real-title">
+      <section id="real-view" class="view" data-fc-bootstrap hidden aria-labelledby="real-title">
         <div class="page-heading sr-only">
           <div><div class="eyebrow"><span class="eyebrow-dot"></span>英超数据</div><h1 id="real-title">赛事与球员</h1><p class="page-lede">查询赛事、比赛、球队和球员记录。</p></div>
         </div>
@@ -262,8 +263,9 @@
   <script src="assets/ability-chart.js?v=20261110-compare1" defer></script>
   <script src="assets/money.js?v=20261119-team1" defer></script>
   <script src="assets/app.js?v=20261119-team1" defer></script>
-  <script src="assets/player-profiles.js?v=20261104-clean1" defer></script>
-  <script src="assets/real.js?v=20261105-detail5" defer></script>
+  <script src="assets/vendor/jquery-3.7.1.slim.min.js" defer></script>
+  <script src="assets/player-profiles.js?v=course-saas1" defer></script>
+  <script src="assets/real.js?v=course-saas1" defer></script>
   <script src="assets/trade-desk.js?v=20261104-clean1" defer></script>
   <script src="assets/market-workspace.js?v=20261104-clean1" defer></script>
   <script src="assets/simulation.js?v=20261119-team1" defer></script>
