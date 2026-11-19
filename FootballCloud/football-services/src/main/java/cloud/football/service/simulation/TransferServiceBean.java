@@ -1,3 +1,4 @@
+// 用途：处理模拟转会报价、预算、谈判和结算。
 package cloud.football.service.simulation;
 
 import cloud.football.contracts.Actor;

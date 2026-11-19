@@ -1,3 +1,4 @@
+// 用途：处理交易助手设置、会话与确认流程。
 package cloud.football.service.agent;
 
 import cloud.football.contracts.*;
