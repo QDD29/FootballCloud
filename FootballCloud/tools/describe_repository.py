@@ -23,6 +23,8 @@ DIRECTORIES = {
     "data": "目录扩展、数据清单及来源标记",
     "design": "门户设计、交互约定及设计取证",
     "docs": "启动、架构、数据、测试、运维与课程说明",
+    "schema-proposals": "FC26 和现实目录的历史 SQL 设计稿",
+    "superpowers": "球员训练与工作区重构的历史方案和计划",
     "tools": "开发、验证、部署与恢复工具",
     "release": "历史交付包清单和恢复脚本",
     "原始数据": "FC26 和英超只读输入",
@@ -85,6 +87,7 @@ FILES = {
     "runtime.ps1": "按私有配置启动指定运行组件",
     "runtime.example.json": "运行参数与原始数据路径模板",
     "persistence.xml": "JPA 实体清单和 JNDI 数据源",
+    "player-search-names.tsv": "球员姓名及搜索别名映射",
     "web.xml": "门户部署配置",
     "test_integration_upgrade.py": "验证旧同步数据库的兼容判定",
     "英超2025-26真实数据.zip": "英超 2025–26 赛季统计原包",
@@ -111,6 +114,8 @@ def area(path):
 
 
 def directory_purpose(path):
+    if path.as_posix() == "FootballCloud/football-persistence/src/main/resources/catalog":
+        return "球员搜索别名资源"
     if path.name in DIRECTORIES:
         return DIRECTORIES[path.name]
     if "audit" in path.parts:

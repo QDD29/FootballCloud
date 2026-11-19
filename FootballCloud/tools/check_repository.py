@@ -72,9 +72,13 @@ def run(baseline=None):
     docs += [ROOT/'原始数据/README.md', ROOT/'原始数据/FC数据/README.md',
              ROOT/'原始数据/英超现实数据/README.md', PROJECT/'audit/media/README.md']
     docs += sorted((PROJECT/'docs').glob('*.md'))
+    docs += sorted((PROJECT/'docs').glob('*/README.md'))
     docs += sorted(PROJECT.glob('football-*/README.md'))
     docs += [PROJECT/'config/README.md', PROJECT/'data/catalog-supplement-v1/README.md',
              PROJECT/'football-portal/src/main/webapp/assets/vendor/README.md', ROOT/'release/README.md']
+    docs += [PROJECT/'football-portal/src/main/webapp/assets/README.md',
+             PROJECT/'football-persistence/src/main/resources/catalog/README.md',
+             PROJECT/'football-persistence/src/main/resources/db/migration/README.md']
     links = 0
     for doc in docs:
         check(doc.is_file(), 'Missing maintained document: '+str(doc.relative_to(ROOT)))

@@ -1,3 +1,4 @@
+# 用途：核对进程归属后停止本项目的 Tomcat 或 WildFly 实例。
 param([Parameter(Mandatory=$true)][ValidateSet('wildfly','tomcat')][string]$Service)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
