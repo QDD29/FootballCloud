@@ -1,1 +1,2 @@
+<!-- 用途：为 Tomcat 门户设置会话 Cookie 的 SameSite 策略。 -->
 <Context><CookieProcessor className="org.apache.tomcat.util.http.Rfc6265CookieProcessor" sameSiteCookies="strict"/></Context>
