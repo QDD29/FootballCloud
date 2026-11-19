@@ -1,3 +1,4 @@
+// 用途：读写导入批次、激活版本与来源信息。
 package cloud.football.persistence.provenance;
 import javax.ejb.*;import javax.persistence.*;import java.util.*;
 @Stateless public class PublicationRepository {

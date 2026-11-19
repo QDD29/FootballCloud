@@ -1,3 +1,4 @@
+// 用途：处理模拟阵容存档和跨存档复制所需查询。
 package cloud.football.persistence.personal;
 
 import javax.ejb.Stateless;

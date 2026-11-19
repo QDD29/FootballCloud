@@ -1,3 +1,4 @@
+// 用途：查询现实比赛、版本化统计和球员出场时间线。
 package cloud.football.persistence.real;
 
 import java.util.List;

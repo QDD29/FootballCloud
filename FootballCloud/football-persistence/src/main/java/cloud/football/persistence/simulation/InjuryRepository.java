@@ -1,3 +1,4 @@
+// 用途：按独立阵容存档读写伤情记录。
 package cloud.football.persistence.simulation;
 
 import java.util.List;
