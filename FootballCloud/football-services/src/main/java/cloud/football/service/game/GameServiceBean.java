@@ -1,3 +1,4 @@
+// 用途：提供 FC26 快照、属性筛选和球员能力对比。
 package cloud.football.service.game;
 
 import cloud.football.contracts.Actor;

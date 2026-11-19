@@ -1,3 +1,4 @@
+// 用途：查询比赛、球队、球员及关联目录。
 package cloud.football.service.catalog;
 
 import cloud.football.contracts.Actor;

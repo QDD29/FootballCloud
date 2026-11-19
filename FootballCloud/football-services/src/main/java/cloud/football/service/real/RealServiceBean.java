@@ -1,3 +1,4 @@
+// 用途：提供英超赛程、榜单和逐场统计。
 package cloud.football.service.real;
 
 import cloud.football.contracts.Actor;

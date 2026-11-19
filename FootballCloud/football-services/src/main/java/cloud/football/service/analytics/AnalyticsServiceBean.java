@@ -1,3 +1,4 @@
+// 用途：提供球员分析及比较的数据聚合接口。
 package cloud.football.service.analytics;
 
 import cloud.football.contracts.*;
