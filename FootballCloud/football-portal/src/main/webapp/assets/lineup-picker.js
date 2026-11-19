@@ -1,3 +1,4 @@
+// 用途：选择首发与替补球员并管理阵容槽位。
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.fcLineupPicker=api;})(typeof window==='object'?window:this,function(){
  'use strict';
  const positions=[...Array.from({length:11},(_,i)=>'S'+(i+1)),...Array.from({length:14},(_,i)=>'B'+(i+1))];

@@ -1,3 +1,4 @@
+// 用途：展示个人收藏和独立阵容存档，连接阵容编辑与预算。
 (() => {
   'use strict';
   const app = window.fcApp;
