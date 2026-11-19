@@ -1,3 +1,4 @@
+// 用途：建立、复制和归档独立模拟阵容存档。
 package cloud.football.service.personal;
 
 import cloud.football.contracts.*;

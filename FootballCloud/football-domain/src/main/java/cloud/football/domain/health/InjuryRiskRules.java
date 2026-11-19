@@ -1,3 +1,4 @@
+// 用途：按近期负荷、连续出场和位置计算风险。
 package cloud.football.domain.health;
 
 import java.math.BigDecimal;

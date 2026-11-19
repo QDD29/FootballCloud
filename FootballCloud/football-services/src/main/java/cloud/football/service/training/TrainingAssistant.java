@@ -1,3 +1,4 @@
+// 用途：基于球员资料生成建议和只读训练预览。
 package cloud.football.service.training;
 import cloud.football.contracts.*;import cloud.football.domain.DomainException;import cloud.football.domain.training.TrainingRules;
 import cloud.football.service.agent.*;import cloud.football.service.identity.IdentityServiceBean;import cloud.football.service.support.*;

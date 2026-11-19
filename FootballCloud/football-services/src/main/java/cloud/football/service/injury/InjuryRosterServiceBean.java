@@ -1,3 +1,4 @@
+// 用途：处理个人存档伤情登记和到期确认。
 package cloud.football.service.injury;
 
 import cloud.football.contracts.*;

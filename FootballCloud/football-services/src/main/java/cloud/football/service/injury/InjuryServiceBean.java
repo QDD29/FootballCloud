@@ -1,3 +1,4 @@
+// 用途：从已发布逐场分钟计算公开负荷风险。
 package cloud.football.service.injury;
 
 import cloud.football.contracts.Actor;

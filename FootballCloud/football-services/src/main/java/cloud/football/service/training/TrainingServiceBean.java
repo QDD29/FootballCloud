@@ -1,3 +1,4 @@
+// 用途：计算训练预览、执行确认并登记训练记录。
 package cloud.football.service.training;
 
 import cloud.football.contracts.*;
