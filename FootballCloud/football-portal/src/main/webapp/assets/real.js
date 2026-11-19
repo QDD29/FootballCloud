@@ -782,7 +782,7 @@
     try {
       const playerPath = publishedQuery(`/players/${encodeURIComponent(id)}`, 'catalogPublicationId', publicationVersion);
       const statsPath = publishedQuery(`/players/${encodeURIComponent(id)}/statistics?${baseQuery({ seasonId })}`, 'realPublicationId', publicationVersion);
-      const [playerRes, statsRes] = await Promise.all([request(playerPath), publicationVersion && !publicationVersion.startsWith('real-') ? Promise.resolve({ data: {} }) : request(statsPath)]);
+      const [playerRes, statsRes] = await Promise.all([request(playerPath), request(statsPath)]);
       if (revision !== state.releaseRevision || detailSerial !== state.detailSerial) return;
       const player = playerRes.data || {}; const stats = statsRes.data || {};
       state.playerNames.set(id, player.name);

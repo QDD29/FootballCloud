@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(path.join(__dirname,'../football-portal/src/main/webapp/assets/admin.js'),'utf8'),start=source.indexOf('  function prepareReleaseForm()'),end=source.indexOf('  async function refreshReleases()',start);
+const fields=Object.fromEntries(['realPublicationId','catalogPublicationId','gameSnapshotId'].map(key=>[key,{value:''}]));const hint={textContent:''},form={querySelector:selector=>fields[selector.match(/name="([^"]+)"/)[1]]};
+const state={batches:[{type:'REAL',status:'PUBLISHED',dataVersion:'offline-real'},{type:'GAME',status:'PUBLISHED',dataVersion:'game'}],release:null};
+const context={state,app:{getRelease:()=>state.release},$:selector=>selector==='#admin-release-form'?form:hint};
+vm.runInNewContext(source.slice(start,end)+'\nthis.prepare=prepareReleaseForm;',context);
+context.prepare();assert.equal(fields.realPublicationId.value,'offline-real');assert.match(hint.textContent,/创建并激活/);
+state.release={releaseId:'active',realPublicationId:'official-live',catalogPublicationId:'official-live',gameSnapshotId:'game'};context.prepare();assert.equal(fields.realPublicationId.value,'official-live');assert.equal(fields.catalogPublicationId.value,'official-live');
+fields.realPublicationId.value='my-manual-draft';state.release.realPublicationId='new-live';context.prepare();assert.equal(fields.realPublicationId.value,'my-manual-draft','release changes must not overwrite a manual draft');
+console.log('PASS release defaults prefer the active version, clarify activation and preserve manual drafts');

@@ -31,10 +31,9 @@ import java.util.*;
  private static DomainException invalid(String reason){return new DomainException("INVALID_INPUT",reason);}
 
  private static int hours(String tier){
-  if(TIER_REST.equals(tier))return HOURS_REST;
-  if(TIER_LIGHT.equals(tier))return HOURS_LIGHT;
-  if(TIER_STRIKE.equals(tier))return HOURS_STRIKE;
-  throw invalid("伤情类型无效，只支持 REST / LIGHT / STRIKE");
+  int duration=hoursOf(tier);
+  if(duration==0)throw invalid("伤情类型无效，只支持 REST / LIGHT / STRIKE");
+  return duration;
  }
 
  private Scope scope(String lineupId,Actor actor){

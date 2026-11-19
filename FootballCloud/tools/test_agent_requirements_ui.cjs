@@ -1,10 +1,12 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const formatMoney = require('../football-portal/src/main/webapp/assets/money.js');
 const source = fs.readFileSync(require('node:path').join(__dirname, '../football-portal/src/main/webapp/assets/agent.js'), 'utf8');
 class Element { constructor(tag, text) { this.tag = tag; this.text = text || ''; this.children = []; } append(...nodes) { this.children.push(...nodes); } }
 const context = { toolLabels: { prepare_trade: '推进报价与谈判' }, el: (tag, text) => new Element(tag, text), details: title => new Element('details', title), facts(parent, rows) { parent.append(new Element('dl', rows.map(row => row.join(':')).join('|'))); } };
 vm.createContext(context);
+context.app = { formatMoney };
 vm.runInContext(source.match(/ const conditionLabels=([^;]+);/)[0],context);
 vm.runInContext(source.slice(source.indexOf(' function money('), source.indexOf(' function approvalCard(')), context);
 const text = node => [node.text, ...node.children.map(text)].join(' ');

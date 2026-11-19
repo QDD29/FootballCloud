@@ -42,7 +42,7 @@ class Element {
 }
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 async function until(predicate,label){for(let i=0;i<60;i++){if(predicate())return;await tick();}throw new Error('Timed out: '+label);}
-function setup(){
+function setup(preferences){
  const registry=new Map(),events={},requests=[],pending=[],plots=[],storage=new Map();let release={releaseId:'release-1',realPublicationId:'real-v1',gameSnapshotId:'game-v1'};
  const document={createElement:tag=>new Element(tag,registry),getElementById:id=>registry.get(id),documentElement:new Element('html',registry)};
  const root=new Element('div',registry);root.id='analytics-root';
@@ -59,6 +59,7 @@ function setup(){
    else throw new Error('Unexpected URL '+url);
    return {data};
  }},addEventListener(name,listener){(events[name]||=[]).push(listener);},dispatchEvent(event){for(const listener of events[event.type]||[])listener(event);}};
+ if(preferences)storage.set('football-cloud.analytics.v1',JSON.stringify(preferences));
  const context={window,document,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},location:{hash:''},URLSearchParams,Intl,console,setTimeout,clearTimeout,
    requestAnimationFrame:fn=>{fn();return 1;},cancelAnimationFrame(){},getComputedStyle:()=>({getPropertyValue:()=>''}),MutationObserver:class{observe(){}disconnect(){}},
    CustomEvent:class{constructor(type,init){this.type=type;this.detail=init.detail;}},Option:function(label,value){const option=new Element('option',registry);option.textContent=label;option.value=value;return option;}};
@@ -69,7 +70,14 @@ function setup(){
 }
 const response=(name='Álvaro Alpha')=>({data:{domain:'REAL',version:'real-v1',metrics,points:points.map((point,index)=>index?point:{...point,name}),excluded:[{id:'REAL:PL:PLAYER:d',name:'Under limit',reason:'BELOW_MIN_MINUTES'}],representativeIds:[points[0].id,points[1].id],summary:{eligible:3,total:4,valid:3}}});
 (async()=>{
+ // Migrate the old implicit threshold once; preserve explicit choices saved by the new UI.
+ for(const [preferences,expected] of [[{REAL:{minMinutes:'900'}},'1'],[{REAL:{minMinutes:'300'}},'300'],[{preferencesVersion:2,REAL:{minMinutes:'900'}},'900']]){
+   const migrated=setup(preferences);migrated.emit('fc:navigate',{view:'analytics'});await until(()=>migrated.pending.length===1,'preferences request');
+   assert.equal(new URL(migrated.pending[0].url,'http://local').searchParams.get('minMinutes'),expected);
+   const empty=response();empty.data.points=[];migrated.pending[0].resolve(empty);await until(()=>migrated.root.textContent.includes('分钟下限'),'explain minute exclusion');
+ }
  const t=setup();assert.equal(t.requests.length,0,'inactive analysis performs no requests');t.emit('fc:navigate',{view:'analytics'});await until(()=>t.pending.length===1,'initial request');
+ assert.equal(new URL(t.pending[0].url,'http://local').searchParams.get('minMinutes'),'1','early-season players must not all be excluded by a 900-minute default');
  assert.ok(t.requests.every(url=>new URL(url,'http://local').searchParams.get('releaseId')==='release-1'));
  t.pending[0].resolve(response());await until(()=>t.plots.length===1,'initial plot');const chart=t.registry.get('analysis-plot');
  assert.deepEqual(Array.from(chart.data[0].x),[0,0,3]);assert.deepEqual(Array.from(chart.data[0].y),[0,0,4]);assert.equal(chart.data[0].type,'scatter');

@@ -138,5 +138,14 @@ const settle = async (t, index, data) => { t.pending[index].resolve(data); await
     await settle(t, 1, response({ fplDerived: { goals: 0, expectedGoals: null, expectedGoalsKnownRows: 0, observedRows: 38 }, plSeasonObservations: [{ seasonId: 'another-season', plGoalAssists: 99 }] })); await job;
     assert.match(t.els.detail.textContent, /暂无数据/); assert.match(t.els.detail.textContent, /没有本赛季归档记录/); assert.doesNotMatch(t.els.detail.textContent, /99/);
   }
+  // Sync publications are opaque IDs: live-* must request and render actual statistics too.
+  for(const publication of ['live-official-sync','real-offline-import']) {
+    const t=setup();const job=t.showPlayer('p','real-season',publication);
+    assert.equal(t.pending.length,2,'player and statistics must both be read');
+    assert.match(t.pending[1].url,/statistics/);assert.ok(t.pending[1].url.includes('realPublicationId='+publication));
+    await settle(t,0,response({id:'p',name:'Player',memberships:[]}));
+    await settle(t,1,response({fplDerived:{goals:9,minutes:799,appearancesMinutesPositive:9,starts:9,expectedGoals:6.56,observedRows:9},plSeasonObservations:[]}));await job;
+    assert.match(t.els.detail.textContent,/799/);assert.match(t.els.detail.textContent,/6.56/);
+  }
   console.log('PASS: real cross-directory search, full-result sorting, stale requests, page jumps, leaderboard global-rank location, detail pagination, season races');
 })().catch(error => { console.error(error); process.exitCode = 1; });

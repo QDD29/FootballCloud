@@ -31,7 +31,9 @@ function Test-ServicePorts($Service) {
     foreach ($port in $Service.Ports) {
         $owners = @(Get-PortOwners $port)
         if ($owners.Count -eq 0) { $allReady = $false }
-        foreach ($owner in $owners) { Assert-ServiceOwner $Service $owner }
+        foreach ($owner in $owners) {
+            if (!($Service.Name -eq 'MySQL' -and $config.mysqlExternallyManaged -eq $true)) { Assert-ServiceOwner $Service $owner }
+        }
     }
     return $allReady
 }
@@ -70,6 +72,12 @@ try {
     }
     # Inspect every port before starting anything; unrelated services are never stopped.
     foreach ($service in $services) { $null = Test-ServicePorts $service }
+    if ($config.mysqlExternallyManaged -eq $true) {
+        if (!(Test-ServicePorts $services[0])) { throw 'The externally managed MySQL service is not listening. Start it using its existing service manager.' }
+        $python = if ($config.python) { $config.python } else { 'python' }
+        & $python (Join-Path $PSScriptRoot 'database.py') query --query 'SELECT DATABASE() AS project_schema, @@port AS mysql_port;'
+        if ($LASTEXITCODE -ne 0) { throw 'The externally managed MySQL connection or project schema could not be authenticated.' }
+    }
     Write-Host 'Football Cloud - starting local services' -ForegroundColor Cyan
     foreach ($service in $services) {
         if (Test-ServicePorts $service) {

@@ -1216,6 +1216,7 @@
   }
   window.fcApp = {
     request: api,
+    formatMoney: window.fcFormatMoney,
     positionLabel,
     getRelease: () => activeRelease,
     refreshRelease,

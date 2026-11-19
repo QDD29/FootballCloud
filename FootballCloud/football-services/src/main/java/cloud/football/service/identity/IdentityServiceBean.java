@@ -3,6 +3,7 @@ import cloud.football.contracts.*;import cloud.football.domain.*;import cloud.fo
 import javax.ejb.*;import java.util.*;import com.fasterxml.jackson.databind.JsonNode;
 @Stateless @LocalBean public class IdentityServiceBean implements DomainEndpoint {
  @EJB private IdentityRepository repo;
+ @EJB private AccountRegistration registration;
  public Actor resolve(String token){if(token==null)return null;UserSession s=repo.session(Passwords.digest(token));if(s==null||s.revoked||s.expiresAt<=System.currentTimeMillis())return null;UserAccount u=repo.find(s.userId);if(u==null||!u.active)return null;return new Actor(u.id,u.username,u.role,u.mustChangePassword);}
  /** Held only inside short write transactions; account then session is also the revocation lock order. */
  public Actor requireSession(String token,String expectedId){
@@ -19,6 +20,17 @@ import javax.ejb.*;import java.util.*;import com.fasterxml.jackson.databind.Json
  private Map<String,Object> view(UserAccount u){return Json.map("id",u.id,"username",u.username,"role",u.role,"active",u.active,"mustChangePassword",u.mustChangePassword,"version",u.version,"workspaceId","ws-"+u.id);}
  private UserAccount user(Actor a){Requests.authenticated(a);UserAccount u=repo.find(a.id);if(u==null)throw new DomainException("UNAUTHENTICATED","账号失效");return u;}
  public ApiResponse handle(ApiRequest r,Actor actor){JsonNode b=Json.body(r);
+  if("/registration".equals(r.path)){
+   if("GET".equals(r.method))return Json.ok(r,Json.map("usernameMinLength",3,"usernameMaxLength",64,"passwordMinLength",12,"passwordMaxLength",128));
+   Requests.method(r,"POST");if(actor!=null)throw new DomainException("FORBIDDEN","请先退出当前账号，再注册新账号");
+   Iterator<String> fields=b.fieldNames();while(fields.hasNext())if(!Arrays.asList("username","password","confirmPassword").contains(fields.next()))throw new DomainException("INVALID_INPUT","注册仅接受用户名、密码和确认密码");
+   String name=Requests.text(b,"username");String password=b.path("password").isTextual()?b.get("password").asText():null;
+   String confirmation=b.path("confirmPassword").isTextual()?b.get("confirmPassword").asText():null;
+   AccountRegistration.validate(name,password,confirmation);
+   if(repo.byName(name)!=null)return Json.error(r,409,"VERSION_CONFLICT","该用户名已被使用，请更换用户名");
+   try{UserAccount u=registration.register(name,password,confirmation,r.requestId);return Json.ok(r,Json.map("username",u.username,"registered",true,"loginRequired",true));}
+   catch(RuntimeException failure){if(AccountRegistration.duplicate(failure))return Json.error(r,409,"VERSION_CONFLICT","该用户名已被使用，请更换用户名");throw failure;}
+  }
   if("/session".equals(r.path)&&"POST".equals(r.method))return login(r,b);
   if("/session".equals(r.path)&&"DELETE".equals(r.method)){Requests.authenticated(actor);UserAccount u=user(actor);repo.lock(u);UserSession s=repo.session(Passwords.digest(r.sessionToken));repo.lock(s);s.revoked=true;return Json.ok(r,Json.map("loggedOut",true));}
   if("/me".equals(r.path)){Requests.method(r,"GET");Map<String,Object> me=view(user(actor));me.put("workspaces",repo.memberships(actor.id));return Json.ok(r,me);}

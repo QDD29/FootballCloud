@@ -16,6 +16,7 @@ public class AgentModelGateway {
   public ObjectNode message; public long inputTokens,outputTokens;
   public Reply(ObjectNode message,long in,long out){this.message=message;inputTokens=in;outputTokens=out;}
  }
+ public Object listModels(AgentSettings settings){return AgentModelCatalog.load(settings,new AgentHttp(5000,8000,10000));}
  public Reply complete(AgentSettings settings,String system,ArrayNode messages,ArrayNode tools){
   String key=AgentSecrets.decrypt(settings.encryptedKey,AgentProviders.scope(settings));
   Map<String,String> headers=new LinkedHashMap<String,String>();String endpoint;

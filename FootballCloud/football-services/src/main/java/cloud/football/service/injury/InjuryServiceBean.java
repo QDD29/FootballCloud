@@ -103,14 +103,14 @@ public class InjuryServiceBean implements DomainEndpoint {
         CatalogEntry teamEntry = catalog.entry(catalogPub, teamId, "TEAM");
         if (teamEntry == null) throw new DomainException("NOT_FOUND", "球队不存在");
         Map<String, List<InjuryRiskRules.Sample>> byPlayer = new LinkedHashMap<String, List<InjuryRiskRules.Sample>>();
-        for (Object[] row : real.teamPlayerTimeline(pub, teamId)) {
-            if (!visible(row[4], gameweek)) continue;
+        List<String> playerIds = real.teamTimelinePlayerIds(pub, teamId, gameweek);
+        for (String playerId : playerIds) byPlayer.put(playerId, new ArrayList<InjuryRiskRules.Sample>());
+        for (Object[] row : real.playerTimelines(pub, playerIds)) {
+            if (!visible(row[3], gameweek)) continue;
             int minutes = row[1] == null ? 0 : ((Integer) row[1]).intValue();
             String playerId = (String) row[0];
-            List<InjuryRiskRules.Sample> list = byPlayer.get(playerId);
-            if (list == null) { list = new ArrayList<InjuryRiskRules.Sample>(); byPlayer.put(playerId, list); }
-            Integer round = row[4] instanceof Integer ? (Integer) row[4] : null;
-            list.add(new InjuryRiskRules.Sample((String) row[3], round, minutes));
+            Integer round = row[3] instanceof Integer ? (Integer) row[3] : null;
+            byPlayer.get(playerId).add(new InjuryRiskRules.Sample((String) row[2], round, minutes));
         }
         List<Map<String, Object>> players = new ArrayList<Map<String, Object>>();
         int low = 0, medium = 0, high = 0, unknown = 0, reliable = 0;

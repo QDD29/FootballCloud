@@ -3,9 +3,9 @@ import argparse
 import hashlib
 import json
 import re
-import runpy
 import secrets
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -83,14 +83,14 @@ def main():
         '\ndatadir='+(runtime/'mysql/data').as_posix()+
         '\nport='+str(a.mysql_port)+'\nbind-address=127.0.0.1\n'
         'character-set-server=utf8mb4\ncollation-server=utf8mb4_unicode_ci\n'
-        'default-storage-engine=InnoDB\nexplicit_defaults_for_timestamp=ON\n'
+        'default-storage-engine=InnoDB\nexplicit_defaults_for_timestamp=ON\nmax_allowed_packet=64M\n'
         'log-error='+(runtime/'mysql/logs/mysql-error.log').as_posix()+
         '\n[client]\nhost=127.0.0.1\nport='+str(a.mysql_port)+
         '\ndefault-character-set=utf8mb4\n',encoding='utf-8')
     digest = hashlib.md5((cfg['ejbUser']+':ApplicationRealm:'+cfg['ejbPassword']).encode()).hexdigest()
     (runtime/'wildfly/configuration/application-users.properties').write_text(cfg['ejbUser']+'='+digest+'\n',encoding='ascii')
     (runtime/'wildfly/configuration/application-roles.properties').write_text(cfg['ejbUser']+'=portal\n',encoding='ascii')
-    runpy.run_path(str(ROOT/'tools/write_wildfly_config.py'))
+    subprocess.run([sys.executable, str(ROOT/'tools/write_wildfly_config.py')], check=True)
     (runtime/'tomcat/conf/server.xml').write_text('''<?xml version="1.0" encoding="UTF-8"?>
 <Server port="-1"><Service name="FootballCloud"><Connector address="127.0.0.1" port="8088" protocol="HTTP/1.1" connectionTimeout="20000" URIEncoding="UTF-8" maxPostSize="83886080"/><Engine name="FootballCloud" defaultHost="localhost"><Host name="localhost" appBase="webapps" unpackWARs="true" autoDeploy="true"/></Engine></Service></Server>''',encoding='utf-8')
     def prop(v):

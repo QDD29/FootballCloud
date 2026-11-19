@@ -1,11 +1,11 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {attach}=require('../football-portal/src/main/webapp/assets/floating-launcher.js');
-function setup(saved){
+function setup(saved,options){
  const listeners={},windowListeners={},stored=new Map(saved?[['footballcloud-agent-position-v1',JSON.stringify(saved)]]:[]);
  const win={innerWidth:1000,innerHeight:800,addEventListener:(k,f)=>windowListeners[k]=f,localStorage:{getItem:k=>stored.get(k)||null,setItem:(k,v)=>stored.set(k,v)}};
  const button={style:{},setAttribute(){},addEventListener:(k,f)=>listeners[k]=f,setPointerCapture(){},releasePointerCapture(){},getBoundingClientRect(){return {left:Number.parseFloat(this.style.left)||850,top:Number.parseFloat(this.style.top)||650,width:130,height:48};}};
- attach(button,win);
+ attach(button,win,options);
  const send=(type,values={})=>{const event={pointerId:1,button:0,isPrimary:true,clientX:860,clientY:660,detail:1,preventDefault(){this.prevented=true;},stopImmediatePropagation(){this.stopped=true;},...values};listeners[type]?.(event);return event;};
  return {win,button,stored,send,resize:()=>windowListeners.resize()};
 }
@@ -26,4 +26,6 @@ function setup(saved){
  t.send('pointermove',{clientX:400});t.send('pointercancel');assert.equal(t.button.style.left,'850px','cancel restores the original position');
  t.send('pointerdown');t.send('pointerup');assert.equal(t.send('click').stopped,undefined);
 }
+{const t=setup(null,{storageKey:'coach-only',label:'训练助理 Agent'});t.send('pointerdown');t.send('pointermove',{clientX:400,clientY:200});t.send('pointerup',{clientX:400,clientY:200});assert.ok(t.stored.has('coach-only'));assert.equal(t.stored.has('footballcloud-agent-position-v1'),false);}
+{const t=setup(null,{canDrag:()=>false});t.send('pointerdown');t.send('pointermove',{clientX:400,clientY:200});t.send('pointerup');assert.equal(t.button.style.left,undefined,'flow-layout mobile launcher cannot be dragged over content');assert.equal(t.send('click').stopped,undefined);}
 console.log('PASS Agent launcher drag, click threshold, keyboard, storage, resize, pointer ownership and cancellation');

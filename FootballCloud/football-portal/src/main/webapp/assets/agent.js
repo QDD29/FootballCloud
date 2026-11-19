@@ -37,6 +37,9 @@
  const settingsPane = el('form', null, 'agent-settings'); settingsPane.hidden = true;
  chatColumn.append(messages,taskPane,composer); workspace.append(chatColumn,tradePanel); root.append(header, scope, errorBox, workspace, settingsPane); document.body.append(launcher, root);
  if(window.fcFloatingLauncher)window.fcFloatingLauncher.attach(launcher,window);
+ let marketVisible=typeof location!=='undefined'&&location.hash==='#market';
+ function syncLauncher(){launcher.hidden=!marketVisible||!root.hidden;}
+ window.addEventListener('fc:navigate',event=>{marketVisible=event.detail?.view==='simulation';if(!marketVisible){invalidateView();root.hidden=true;}syncLauncher();});syncLauncher();
  function passwordRequired() { const user=app.getSession().user;return Boolean(user&&user.mustChangePassword); }
  function passwordError() { return Object.assign(new Error('当前账号须先修改初始密码，重新登录后再配置模型和使用交易 Agent。'),{status:403,code:'PASSWORD_CHANGE_REQUIRED'}); }
  function openPasswordChange() { invalidateView();root.hidden=true;launcher.hidden=false;app.navigate('users','users');const form=document.querySelector&&document.querySelector('#password-form');if(form&&form.scrollIntoView)form.scrollIntoView({block:'start'}); }
@@ -82,7 +85,7 @@
   state.settings = await api('/settings'); await loadSaves(); if (epoch !== state.identityEpoch) return; render(); if(followup.view)await loadTasks();
   if (!state.settings.configured && !followup.view) await showSettings();
  }
- async function close() { await pauseOld(); root.hidden = true; launcher.hidden = false; launcher.focus(); }
+ async function close() { await pauseOld(); root.hidden = true; syncLauncher(); if(!launcher.hidden)launcher.focus(); }
  async function loadSaves() {
   const generation = state.generation, user = app.getSession().user; const data = (await app.request('/me/lineup-saves')).data; if (generation !== state.generation || !user || !app.getSession().user || user.id !== app.getSession().user.id) return; state.saves = (Array.isArray(data) ? data : data.items || []).filter(s => s.saveManaged && !s.archived);
   const old = state.selected; saveSelect.replaceChildren(new Option('选择存档', ''));
@@ -197,7 +200,7 @@
  }
  function details(title, object) { const d = el('details'); d.append(el('summary', title), el('pre', JSON.stringify(object, null, 2))); return d; }
  function facts(parent, values) { const list = el('dl'); for (const [key, value] of values) if (value !== null && value !== undefined) list.append(el('dt', key), el('dd', String(value))); parent.append(list); }
- function money(value) { return value === undefined || value === null || String(value).trim() === '' || !Number.isFinite(Number(value)) ? '未提供' : `£${Number(value).toLocaleString('en-GB', { maximumFractionDigits: 2 })}`; }
+ function money(value) { return app.formatMoney(value, { missing: '未提供', trimEmpty: true }); }
  function conversationText(message) { return message.role === 'assistant' && message.toolName ? '' : message.text; }
  function requirementCard(run) {
   const r = run.requirements, unresolved = r.unresolved || [];
@@ -511,6 +514,11 @@
   const hint = el('p', '', 'agent-hint'); settingsPane.append(hint);
   function updateProvider(changed) { const p = s.providers.find(p => p.id === provider.value); baseLabel.hidden = !p.customUrl; base.required = !!p.customUrl; if (changed) { base.value = p.baseUrl; model.value = p.suggestedModel || ''; key.value = ''; key.placeholder = '更换接口须重新填写 API Key'; } hint.textContent = p.webSearch ? 'DeepSeek 支持同一 API Key 的搜索/网页读取，供应商会按实际调用计费。' : '此接口支持对话和交易工具；当前联网适配仅在 DeepSeek 提供。'; }
   provider.addEventListener('change', () => updateProvider(true)); updateProvider(false);
+  const models=el('select'),modelNote=el('p','选定供应商并填写 Key 后获取列表；也可手动填写模型名称。','agent-hint');models.add(new Option('请选择模型',''));models.disabled=true;field('供应商模型列表',models);settingsPane.append(modelNote);let modelRevision=0;
+  const invalidateModels=()=>{modelRevision++;models.replaceChildren(new Option('请选择模型',''));models.disabled=true;modelNote.textContent='配置已变化，请重新获取模型列表。';};
+  provider.addEventListener('change',invalidateModels);key.addEventListener('input',invalidateModels);base.addEventListener('input',invalidateModels);
+  models.addEventListener('change',()=>{if(models.value)model.value=models.value;});
+  const fetchModels=button('获取可用模型',async()=>{guard();const revision=++modelRevision;fetchModels.disabled=true;modelNote.textContent='正在获取所选供应商的模型列表…';try{const result=await api('/settings/models','POST',{provider:provider.value,apiKey:key.value.trim(),baseUrl:base.value.trim()});guard();if(revision!==modelRevision)return;models.replaceChildren(new Option('请选择模型',''));for(const item of result.items||[])models.add(new Option(item.label===item.id?item.id:item.label+' · '+item.id,item.id));models.disabled=!(result.items||[]).length;models.value=(result.items||[]).some(item=>item.id===model.value)?model.value:'';modelNote.textContent=result.partial?'已读取部分模型，列表较长；可手动填写其他模型名称。':models.disabled?'未返回可选模型，请手动填写名称。':'模型列表已获取；选择后请测试连接，再用训练问题确认工具支持。';}catch(error){if(revision===modelRevision){models.replaceChildren(new Option('请选择模型',''));models.disabled=true;modelNote.textContent='获取失败：'+app.failureMessage(error)+'；仍可手动填写模型名称。';}}finally{fetchModels.disabled=false;}});settingsPane.append(fetchModels);
   const row = el('div', null, 'agent-controls'), submit = el('button', '保存配置', 'primary'); submit.type = 'submit';
   row.append(submit, button('测试当前配置', async () => { guard(); if (!settingsPane.reportValidity()) return; hint.textContent = '正在测试当前填写的配置…'; const result = await api('/settings/test', 'POST', { provider: provider.value, modelName: model.value.trim(), apiKey: key.value.trim(), baseUrl: base.value.trim() }); guard(); hint.textContent = result.connected ? '当前配置已连接：' + result.reply + '。点击保存配置后用于对话。' : '连接失败'; }), button('返回对话', () => { settingsPane.hidden = true; scope.hidden = messages.hidden = composer.hidden = false; render(); })); settingsPane.append(row);
   settingsPane.onsubmit = event => { event.preventDefault(); attempt(async () => { guard(); submit.disabled = true; try { state.settings = await api('/settings', 'PUT', { provider: provider.value, modelName: model.value.trim(), apiKey: key.value.trim(), baseUrl: base.value.trim(), webEnabled: web.checked, maxSteps: s.maxSteps, expectedVersion: s.version }); guard(); s.version = state.settings.version; key.value = ''; key.placeholder = '已保存；留空保留原 Key'; hint.textContent = '配置已保存。可以测试连接，然后返回对话。'; } finally { submit.disabled = false; } }); };

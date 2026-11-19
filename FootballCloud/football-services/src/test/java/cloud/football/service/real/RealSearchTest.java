@@ -32,6 +32,7 @@ public class RealSearchTest {
     }
     private static void set(Object target,String name,Object value) throws Exception {Field field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);}
     private static final class MemoryCatalog extends CatalogRepository {
+        @Override public CatalogEntry entry(String pub,String id,String kind){if(!"SEASON".equals(kind)||!"REAL:PL:SEASON:2025-26".equals(id))return null;CatalogEntry e=new CatalogEntry();e.publicId=id;return e;}
         @Override public List<CatalogEntry> entries(String p,String kind,String parent,String q,int offset,int size) {
             if(!"PLAYER".equals(kind))return Collections.emptyList();
             List<CatalogEntry> out=new ArrayList<>();for(String id:Arrays.asList("Top","Target","Last")){CatalogEntry e=new CatalogEntry();e.kind="PLAYER";e.name=id;e.publicId=id;out.add(e);}return out;

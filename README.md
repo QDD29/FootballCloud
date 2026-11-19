@@ -1,47 +1,55 @@
 # 绿茵云 FootballCloud
 
-面向课程本地环境的足球数据与模拟交易平台。Java 8 / javax Java EE 7 / Maven，Tomcat 9门户 → WildFly 10远程EJB → JPA/JNDI → MySQL。保留现实统计REAL、FC属性GAME、独立存档SIMULATION三域隔离。
+面向云服务工程课程的足球数据与球队经营平台。可查询英超比赛和球员数据，查看 FC26 能力、分析球员负荷，经营独立阵容存档，并使用模拟交易、训练和助理功能。
 
-当前实现包括英超赛程、球队球员、榜单、FC能力筛选和比较、2D/3D分析、体能健康（负荷风险与伤病康复）、收藏、独立阵容存档、球员训练、交易 Agent，以及合同、工资、预算、交换、租借、分期和附加条款模拟。数据为离线包；模拟操作不改现实事实、不发生实际支付。
+## 启动与架构
 
-## 开始使用
-
-已有本机配置：双击 `启动足球云.cmd`，或在 `FootballCloud/` 执行 `./tools/start_all.ps1`。新电脑先按[环境配置与启动](FootballCloud/docs/GETTING_STARTED.md)准备软件、独立配置、迁移和数据发布。私有配置位于 `.local/`，不随仓库提供。
-
-```powershell
-cd FootballCloud
-./tools/build_peer.ps1 -Goal verify
-```
-
-门户位于实际配置端口的 `/football-portal/`；新配置默认8088，协作者最近历史实例使用18088。不要把某台电脑端口或旧验收结果当作当前环境事实。
-
-## 文档
-
-| 入口 | 内容 |
-|---|---|
-| [环境启动](FootballCloud/docs/GETTING_STARTED.md) | 软件、首次配置、空库与日常启动 |
-| [架构](FootballCloud/docs/ARCHITECTURE.md) | 八模块职责、请求链及常用源码定位 |
-| [功能与使用](FootballCloud/docs/FEATURES_AND_USAGE.md) | 查询、分析、个人存档与交易操作 |
-| [API与数据](FootballCloud/docs/API_AND_DATA.md) | 接口入口、原始数据、口径和资源 |
-| [开发与测试](FootballCloud/docs/DEVELOPMENT_AND_TESTING.md) | 构建、静态校验、回归和隔离验收 |
-| [运维](FootballCloud/docs/OPERATIONS.md) | 部署、迁移、备份、恢复和Release |
-| [当前状态](FootballCloud/docs/PROJECT_STATUS.md) | 本次验证、历史证据与待完成事项 |
-| [课程要求](FootballCloud/docs/COURSE_REQUIREMENTS.md) | 约束、实验成果与课程差距 |
-| [维护规则](FootballCloud/AGENTS.md) | 工程、数据、协作与记录规范 |
-
-## 目录
+已完成配置后，双击 [启动足球云.cmd](启动足球云.cmd)。首次使用见[环境配置与启动](FootballCloud/docs/GETTING_STARTED.md)。按本机配置端口访问 `/football-portal/`。
 
 ```text
-FootballCloud/       八模块Maven工程、tools、config、docs、design、audit、目录补充数据
-原始数据/
-  FC数据/            GAME属性快照与资源原包
-  英超现实数据/      REAL原始ZIP与CSV
-release/20261013/    历史完整交付包恢复脚本与原始清单
-启动足球云.cmd       已配置环境的日常启动入口
+浏览器 → Tomcat 9 门户 → WildFly 10 远程 EJB → JPA／JNDI → MySQL
 ```
 
-目录内业务原始输入、媒体来源、第三方LICENSE和必要课程审计保留。教师参考资料及实验二环境图已按用户要求从整理分支移除，可从原协作者分支或历史Release恢复。工具分类见[工具入口](FootballCloud/tools/README.md)，关键证据见[审计入口](FootballCloud/audit/README.md)。
+后端使用 Java 8 和 Java EE 7。现实统计、FC26 能力和模拟存档分别保存；模拟操作只影响自己的存档。[架构与模块](FootballCloud/docs/ARCHITECTURE.md) · [课程要求与差距](FootballCloud/docs/COURSE_REQUIREMENTS.md)
 
-历史[私有Release](https://github.com/QDD29/FootballCloud/releases/tag/delivery-20261013)包含当时完整分卷及大型参考资源；它与当前Git源码是不同快照。恢复和校验步骤见运维文档，不对当前源码运行旧包清单校验。
+## 团队分工
 
-资源**非商用、非盈利，仅用于学术研究**；保留原权利人、来源、署名和许可，详见[资源用途声明](RESOURCE_USAGE.md)。用途声明不替代第三方授权。课程完成状态与应用功能分别记录。
+| 成员 | GitHub | 个人分支 | 主要工作 | 原始提交与差异 |
+|---|---|---|---|---|
+| 钱雨童 | [QDD29](https://github.com/QDD29) | [qdd29钱雨童](https://github.com/QDD29/FootballCloud/tree/qdd29%E9%92%B1%E9%9B%A8%E7%AB%A5) | 基础门户与 Java EE 工程、英超和 FC26 数据、媒体资源、部署交付、课程核查、仓库整理 | [初始交付](https://github.com/QDD29/FootballCloud/commit/da9c214) · [仓库整理](https://github.com/QDD29/FootballCloud/compare/33dcbbd...921483d) · [课程图件清理](https://github.com/QDD29/FootballCloud/commit/fc9843f) |
+| 王朝阳 | [ZhaoyangWang48](https://github.com/ZhaoyangWang48) | [zhaoyangwang48王朝阳](https://github.com/QDD29/FootballCloud/tree/zhaoyangwang48%E7%8E%8B%E6%9C%9D%E9%98%B3) | 门户组件与导航、跨页搜索筛选、球员 2D／3D 分析、阵容存档、预算和模拟转会 | [分析与模拟](https://github.com/QDD29/FootballCloud/commit/8e68688) · [交付区间](https://github.com/QDD29/FootballCloud/compare/2ffd249...33dcbbd) |
+| 王子晞 | [King-of-Code666](https://github.com/King-of-Code666) | [king-of-code666王子晞](https://github.com/QDD29/FootballCloud/tree/king-of-code666%E7%8E%8B%E5%AD%90%E6%99%9E) | 交易与谈判 Agent、自然语言选人、多模型、人工接管与成交确认、权限和防重复交易 | [Agent 接入](https://github.com/QDD29/FootballCloud/commit/33bf0cc) · [交易与谈判区间](https://github.com/QDD29/FootballCloud/compare/921483d...02f6c12) |
+| 弓泽冉 | [Jianrandanqing](https://github.com/Jianrandanqing) | [jianrandanqing弓泽冉](https://github.com/QDD29/FootballCloud/tree/jianrandanqing%E5%BC%93%E6%B3%BD%E5%86%89) | 球员训练规则、接口与页面、球员和训练工作区、阵容与市场界面、组员启动指南 | [球员训练](https://github.com/QDD29/FootballCloud/commit/8b01edb) · [训练及工作区](https://github.com/QDD29/FootballCloud/compare/61d91a3...345da7c) · [市场与启动指南](https://github.com/QDD29/FootballCloud/compare/50b22f3...200bfbc) |
+| 孙凌云 | [MenheraT](https://github.com/MenheraT) | [menherat孙凌云](https://github.com/QDD29/FootballCloud/tree/menherat%E5%AD%99%E5%87%8C%E4%BA%91) | FPL 同步与发布管理、训练助理、自助注册、界面优化和部署回归 | [同步、训练助理与注册](https://github.com/QDD29/FootballCloud/commit/ba8b734) |
+| 许世达 | [xida-null](https://github.com/xida-null) | [xida-null许世达](https://github.com/QDD29/FootballCloud/tree/xida-null%E8%AE%B8%E4%B8%96%E8%BE%BE) | 两种范围的体能健康、逐场负荷评估、个人存档伤情记录与康复 | [体能健康与伤病康复](https://github.com/QDD29/FootballCloud/commit/2482f0e) |
+
+个人分支指向各阶段的原始提交，并继承共同开发历史。根 README 中的固定提交和比较区间可直接查看作者、时间和文件差异。
+
+## 协作时间线
+
+日期按香港时间的 Git 原始作者时间或合并提交时间记录。
+
+| 日期 | 工作与协作 | GitHub 记录 |
+|---|---|---|
+| 2026-10-14 | 钱雨童交付基础工程、部署环境和交接资料。 | [初始交付](https://github.com/QDD29/FootballCloud/commit/da9c214) |
+| 2026-10-24 | 王朝阳交付分析、转会工作台和阵容存档，钱雨童在该版本上整理目录、工具和输入数据。 | [功能提交](https://github.com/QDD29/FootballCloud/commit/8e68688) · [整理区间](https://github.com/QDD29/FootballCloud/compare/33dcbbd...921483d) |
+| 2026-10-24 至 10-27 | 王子晞接入交易助手，随后完善买入谈判、候选资料和三种谈判态度。 | [交易 Agent 区间](https://github.com/QDD29/FootballCloud/compare/921483d...02f6c12) |
+| 2026-10-28 至 11-03 | 弓泽冉汇合阵容分支，完成训练模块、统一球员工作区和布局，王子晞将训练分支合入主线。 | [阵容合并](https://github.com/QDD29/FootballCloud/commit/61d91a3) · [PR #2](https://github.com/QDD29/FootballCloud/pull/2) |
+| 2026-11-04 | 弓泽冉补齐训练与市场布局、首次启动指南，王子晞合入团队版本。 | [改版区间](https://github.com/QDD29/FootballCloud/compare/50b22f3...200bfbc) · [PR #3](https://github.com/QDD29/FootballCloud/pull/3) |
+| 2026-11-11 | 孙凌云在 `v261111` 交付数据同步、训练助理和注册。 | [原始提交](https://github.com/QDD29/FootballCloud/commit/ba8b734) |
+| 2026-11-19 | 许世达将健康风险及伤病康复提交到主线，功能记录标注为 11 月 18 日。 | [原始提交](https://github.com/QDD29/FootballCloud/commit/2482f0e) |
+
+[分支与合并图](https://github.com/QDD29/FootballCloud/network) · [仓库活动](https://github.com/QDD29/FootballCloud/activity) · [主线提交](https://github.com/QDD29/FootballCloud/commits/main/)
+
+## 目录与文档
+
+| 位置 | 用途 |
+|---|---|
+| [FootballCloud/](FootballCloud/) | Maven 工程、运行配置、开发工具与文档。 |
+| [原始数据/](原始数据/) | FC26 能力与英超赛事原包。 |
+| [release/](release/) | 历史交付包清单和恢复脚本。 |
+| [资源使用说明.md](资源使用说明.md) | 数据和图片的用途、来源与署名。 |
+| [启动足球云.cmd](启动足球云.cmd) | 双击启动已配置的足球云环境。 |
+| [.gitattributes](.gitattributes)、[.gitignore](.gitignore) | 保持关键文件字节稳定，排除私有配置和本机构建产物。 |
+
+[目录与文件用途索引](FootballCloud/docs/目录索引.md) · [功能与使用](FootballCloud/docs/FEATURES_AND_USAGE.md) · [API 与数据](FootballCloud/docs/API_AND_DATA.md) · [开发与测试](FootballCloud/docs/DEVELOPMENT_AND_TESTING.md) · [运维](FootballCloud/docs/OPERATIONS.md) · [当前状态](FootballCloud/docs/PROJECT_STATUS.md)

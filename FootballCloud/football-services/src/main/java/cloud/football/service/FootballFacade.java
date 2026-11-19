@@ -4,6 +4,8 @@ import cloud.football.service.analytics.AnalyticsServiceBean;
 import javax.ejb.*;import java.util.*;import java.util.logging.*;
 @Stateless(name="FootballFacade") @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED)
 public class FootballFacade implements FootballRemote {
+ @EJB private cloud.football.service.provenance.SyncServiceBean sync;
+ @EJB private cloud.football.service.training.TrainingAssistant trainingAssistant;
  @EJB private cloud.football.service.agent.AgentServiceBean agent;
  @EJB private cloud.football.service.personal.LineupSaveServiceBean lineupSaves;
  @EJB private cloud.football.service.training.TrainingServiceBean training;
@@ -11,11 +13,13 @@ public class FootballFacade implements FootballRemote {
  @EJB private cloud.football.service.player.PlayerProfileServiceBean playerProfiles;
  @EJB private cloud.football.service.injury.InjuryServiceBean injury; @EJB private cloud.football.service.injury.InjuryRosterServiceBean injuryRoster;
  private static final Logger LOG=Logger.getLogger(FootballFacade.class.getName());
- public ApiResponse execute(ApiRequest r){long started=System.currentTimeMillis();if(r==null)return new ApiResponse(400,"{\"error\":{\"code\":\"INVALID_INPUT\"}}");if(r.requestId==null)r.requestId=UUID.randomUUID().toString();try{if(r.path==null||r.method==null||r.path.length()>1000)throw new DomainException("INVALID_INPUT","请求路径无效");Actor actor=identity.resolve(r.sessionToken);if(r.expectedActorId!=null&&!r.expectedActorId.isEmpty()&&!r.path.equals("/session")&&!r.path.equals("/me")&&(actor==null||!r.expectedActorId.equals(actor.id)))throw new DomainException("UNAUTHENTICATED","账号已切换，请重新读取登录状态");if(actor!=null&&actor.mustChangePassword&&!r.method.equals("GET")&&!r.path.equals("/me/password")&&!r.path.equals("/session"))throw new DomainException("FORBIDDEN","初始密码须先修改");publication.inject(r,actor);if(r.method.equals("POST")&&r.path.equals("/game/player-comparisons")){com.fasterxml.jackson.databind.JsonNode payload=Json.body(r);if(payload.hasNonNull("snapshotId"))publication.checkPublished(payload.get("snapshotId").asText(),"GAME");}ApiResponse result;
+ public ApiResponse execute(ApiRequest r){long started=System.currentTimeMillis();if(r==null)return new ApiResponse(400,"{\"error\":{\"code\":\"INVALID_INPUT\"}}");if(r.requestId==null)r.requestId=UUID.randomUUID().toString();try{if(r.path==null||r.method==null||r.path.length()>1000)throw new DomainException("INVALID_INPUT","请求路径无效");Actor actor=identity.resolve(r.sessionToken);if(r.expectedActorId!=null&&!r.expectedActorId.isEmpty()&&!r.path.equals("/session")&&!r.path.equals("/me")&&(actor==null||!r.expectedActorId.equals(actor.id)))throw new DomainException("UNAUTHENTICATED","账号已切换，请重新读取登录状态");if(actor!=null&&actor.mustChangePassword&&!r.method.equals("GET")&&!r.path.equals("/me/password")&&!r.path.equals("/session")&&!r.path.equals("/data-status/check"))throw new DomainException("FORBIDDEN","初始密码须先修改");publication.inject(r,actor);if(r.method.equals("POST")&&r.path.equals("/game/player-comparisons")){com.fasterxml.jackson.databind.JsonNode payload=Json.body(r);if(payload.hasNonNull("snapshotId"))publication.checkPublished(payload.get("snapshotId").asText(),"GAME");}ApiResponse result;
   if(r.path.equals("/health")){result=Json.ok(r,Json.map("status","UP","layer","WildFly EJB / JPA / MySQL","release",publication.active()));}
+  else if(r.path.equals("/data-status")||r.path.equals("/data-status/check")||r.path.equals("/admin/sync")||r.path.startsWith("/admin/sync/"))result=sync.handle(r,actor);
+  else if(r.path.matches("/me/lineup-saves/[^/]+/training/assistant"))result=trainingAssistant.handle(r,actor);
   else if(r.path.startsWith("/agent/"))result=agent.handle(r,actor);
   else if(r.path.startsWith("/analytics/"))result=analytics.handle(r,actor);
-  else if(r.path.equals("/session")||r.path.equals("/me")||r.path.equals("/me/password")||r.path.startsWith("/admin/users")||r.path.startsWith("/workspaces/"))result=identity.handle(r,actor);
+  else if(r.path.equals("/registration")||r.path.equals("/session")||r.path.equals("/me")||r.path.equals("/me/password")||r.path.startsWith("/admin/users")||r.path.startsWith("/workspaces/"))result=identity.handle(r,actor);
   else if(r.path.equals("/player-profiles")||r.path.startsWith("/player-profiles/"))result=playerProfiles.handle(r,actor);
   else if(r.path.startsWith("/injury/"))result=injury.handle(r,actor);
   else if(r.path.startsWith("/game/")||r.path.startsWith("/admin/game/")||r.path.endsWith("/game-links"))result=game.handle(r,actor);
