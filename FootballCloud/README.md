@@ -13,4 +13,6 @@
 | [football-portal](football-portal/README.md) | Tomcat 门户与浏览器交互。 |
 | [football-services](football-services/README.md) | 足球业务服务、授权与事务。 |
 
-[目录与文件用途索引](docs/目录索引.md) · [开发工具](tools/README.md) · [团队分工](../README.md#团队分工) · [工程维护规则](AGENTS.md)
+[门户页面与资源](football-portal/src/main/webapp/assets/README.md) · [数据库迁移](football-persistence/src/main/resources/db/migration/README.md) · [运行配置模板](config/README.md) · [构建与部署脚本](tools/README.md)
+
+[目录与文件用途索引](docs/目录索引.md) · [团队分工](../README.md#团队分工) · [工程维护规则](AGENTS.md)
