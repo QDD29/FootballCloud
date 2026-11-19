@@ -1,4 +1,4 @@
-# 技术架构与源码定位
+# 八模块架构与跨层调用
 
 FootballCloud 是 Java 8 / javax Java EE 7 的八模块工程，版本 `1.0.0-SNAPSHOT`。技术栈保持 Tomcat 9、WildFly 10、远程 EJB、JPA/JTA、JNDI 和 MySQL；网页使用原生 HTML/CSS/JavaScript。依赖版本由 [根POM](../pom.xml) 锁定。
 
