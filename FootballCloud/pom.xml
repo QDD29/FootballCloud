@@ -1,3 +1,4 @@
+<!-- 用途：统一 Java 8、依赖版本及八模块的构建顺序。 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 <modelVersion>4.0.0</modelVersion><groupId>cloud.football</groupId><artifactId>football-cloud</artifactId><version>1.0.0-SNAPSHOT</version><packaging>pom</packaging>
 <properties><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding><maven.compiler.source>1.8</maven.compiler.source><maven.compiler.target>1.8</maven.compiler.target><jackson.version>2.17.3</jackson.version></properties>
