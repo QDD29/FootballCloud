@@ -1,5 +1,5 @@
 {
-  "_note": "Documentation only; paths below are project-relative descriptions, installation placeholders are not executable. configure_peer.py resolves real absolute paths and generates random local credentials. Never copy this file into .local.",
+  "_note": "运行配置示例。占位符表示已安装工具与数据路径，请用 configure_peer.py 生成个人配置。",
   "java": "<JDK8_HOME>",
   "maven": "<MAVEN_HOME>",
   "wildflyHome": "<WILDFLY10_HOME>",

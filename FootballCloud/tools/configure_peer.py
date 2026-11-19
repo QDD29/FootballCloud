@@ -1,3 +1,4 @@
+# 用途：为新环境生成私有运行配置、数据源与空库迁移文件。
 """Generate a NEW teammate's private configuration. Never starts services or executes SQL."""
 import argparse
 import hashlib

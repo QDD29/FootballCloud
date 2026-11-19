@@ -1,3 +1,4 @@
+# 用途：将 JNDI 数据源写入当前项目的 WildFly 私有配置。
 from pathlib import Path
 import json,re,html,argparse
 ROOT=Path(__file__).resolve().parents[1]
