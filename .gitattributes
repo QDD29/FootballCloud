@@ -1,3 +1,4 @@
+# 用途：固定原始数据、迁移和交付校验文件的 Git 字节处理规则。
 # These files carry byte-level provenance/checksums. Never convert their line endings.
 FootballCloud/data/** -text
 FootballCloud/football-persistence/src/main/resources/db/migration/** -text
