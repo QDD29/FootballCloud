@@ -16,7 +16,8 @@ html.fc-design .workspace-drawer { width: min(480px,calc(100vw - 24px)); max-wid
 .workspace-drawer-error:empty { display: none; }
 html.fc-design .workspace-drawer :is(.filter-panel,.filters,.market-filters) { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; padding: 0; margin: 0; border: 0; background: transparent; box-shadow: none; }
 .workspace-drawer label { display: grid; gap: 7px; font-size: 14px; color: var(--fc-muted); }
-.workspace-drawer :is(input,select,textarea) { width: 100%; min-height: 42px; color: var(--fc-text); background: var(--fc-surface); border: 1px solid var(--fc-line); border-radius: 8px; padding: 8px; box-sizing: border-box; font: inherit; }
+.workspace-drawer:where(:not([data-fc-bootstrap])) :is(input,select,textarea) { width: 100%; }
+.workspace-drawer :is(input,select,textarea) { min-height: 42px; color: var(--fc-text); background: var(--fc-surface); border: 1px solid var(--fc-line); border-radius: 8px; padding: 8px; box-sizing: border-box; font: inherit; }
 .workspace-drawer [hidden] { display: none !important; }
 .workspace-drawer :focus-visible,.workspace-tools :focus-visible { outline: 2px solid var(--fc-accent); outline-offset: 3px; }
 .ability-chart { min-width: 0; }

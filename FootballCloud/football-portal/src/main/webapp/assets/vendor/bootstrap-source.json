@@ -1,0 +1,21 @@
+{
+  "library": "bootstrap",
+  "version": "5.3.8",
+  "distribution": "https://registry.npmjs.org/bootstrap/-/bootstrap-5.3.8.tgz",
+  "upstreamPath": "dist/css/bootstrap.css",
+  "upstreamSha256": "4a50207b956a4ab943640ee993118b554a34e96a23261cfe58b9aa1807a7849b",
+  "file": "bootstrap-utilities-scoped.css",
+  "sha256": "8d9975e8dd48fe1ddfd7cf283fe2b2ec8e6a069c2b93803e8f047eb58ba0e5b8",
+  "license": "bootstrap-LICENSE.txt",
+  "transformation": "Select the first non-responsive rule for each utility from dist/css/bootstrap.css. Prefix its selector with [data-fc-bootstrap] and retain the declaration verbatim.",
+  "utilities": [
+    "d-flex",
+    "d-grid",
+    "flex-column",
+    "flex-wrap",
+    "align-items-center",
+    "justify-content-between",
+    "overflow-auto",
+    "w-100"
+  ]
+}

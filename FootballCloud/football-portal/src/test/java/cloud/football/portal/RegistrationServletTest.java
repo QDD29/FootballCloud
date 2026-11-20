@@ -34,7 +34,7 @@ public class RegistrationServletTest {
  static void set(Object object,String field,Object value)throws Exception{Field f=object.getClass().getDeclaredField(field);f.setAccessible(true);f.set(object,value);}
  static ApiServlet servlet(final List<ApiRequest> calls)throws Exception{
   Path file=Files.createTempFile("football-registration-fixture-",".properties");String previous=System.getProperty("football.client.config");
-  try{System.setProperty("football.client.config",file.toString());CloudServiceFactory factory=new CloudServiceFactory();set(factory,"remote",(FootballRemote)r->{calls.add(r);return new ApiResponse(200,"{\"data\":{\"registered\":true},\"meta\":{}}");});ApiServlet servlet=new ApiServlet();set(servlet,"factory",factory);return servlet;}
+  try{System.setProperty("football.client.config",file.toString());ICloud cloud=CloudServiceFactory.produce("football");set(cloud.connection(),"remote",(FootballRemote)r->{calls.add(r);return new ApiResponse(200,"{\"data\":{\"registered\":true},\"meta\":{}}");});ApiServlet servlet=new ApiServlet();servlet.initialize(cloud);return servlet;}
   finally{if(previous==null)System.clearProperty("football.client.config");else System.setProperty("football.client.config",previous);Files.delete(file);}
  }
  @Test public void anonymousBootstrapSuppliesCsrfAndSignupDoesNotLogIn()throws Exception{

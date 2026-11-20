@@ -1,0 +1,32 @@
+/*! Bootstrap v5.3.8 (https://getbootstrap.com/) | MIT; selected utilities scoped to the portal. */
+[data-fc-bootstrap] .d-flex {
+  display: flex !important;
+}
+
+[data-fc-bootstrap] .d-grid {
+  display: grid !important;
+}
+
+[data-fc-bootstrap] .flex-column {
+  flex-direction: column !important;
+}
+
+[data-fc-bootstrap] .flex-wrap {
+  flex-wrap: wrap !important;
+}
+
+[data-fc-bootstrap] .align-items-center {
+  align-items: center !important;
+}
+
+[data-fc-bootstrap] .justify-content-between {
+  justify-content: space-between !important;
+}
+
+[data-fc-bootstrap] .overflow-auto {
+  overflow: auto !important;
+}
+
+[data-fc-bootstrap] .w-100 {
+  width: 100% !important;
+}

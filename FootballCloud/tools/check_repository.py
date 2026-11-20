@@ -185,6 +185,13 @@ def run(baseline=None):
     if library.is_file():
         check(hashlib.sha256(library.read_bytes()).hexdigest()==metadata['sha256'], 'Plotly checksum mismatch')
     check((vendor/'plotly-LICENSE.txt').is_file(), 'Missing Plotly license')
+    for name in ('bootstrap', 'jquery'):
+        metadata = json.loads((vendor/f'{name}-source.json').read_text(encoding='utf-8-sig'))
+        library = vendor/metadata['file']
+        check(library.is_file(), 'Missing pinned portal library: '+name)
+        if library.is_file():
+            check(hashlib.sha256(library.read_bytes()).hexdigest()==metadata['sha256'], name+' checksum mismatch')
+        check((vendor/metadata['license']).is_file(), 'Missing library license: '+name)
 
     catalog = PROJECT/'data/catalog-supplement-v1'
     manifest = json.loads((catalog/'manifest.json').read_text(encoding='utf-8-sig'))

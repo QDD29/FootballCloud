@@ -35,8 +35,13 @@
     els.userLabel.title = els.userLabel.textContent;
     $('#logout-button').hidden = !user; $('#account-action').hidden = Boolean(user); $('#account-action').textContent = '登录';
     const role = user && user.role;
-    $('[data-nav="admin"]').hidden = !['ADMIN', 'MAINTAINER'].includes(role); $('[data-nav="users"]').hidden = role !== 'ADMIN';
+    applyPortalAudience($('[data-nav="admin"]'), role, ['ADMIN', 'MAINTAINER']);
+    applyPortalAudience($('[data-nav="users"]'), role, ['ADMIN']);
     window.dispatchEvent(new CustomEvent('fc:session', { detail: { user, workspaces, revision: session.revision } }));
+  }
+  function applyPortalAudience(link, role, templateRoles) {
+    const audience = link.dataset?.portalRoles;
+    link.hidden = !(audience ? audience.split(' ') : templateRoles).includes(role);
   }
   function clearSession() { sessionReadSerial++; applySession(null, null, []); }
   if (sessionChannel) sessionChannel.onmessage = event => { if (event.data && event.data.changed === true) { clearSession(); loadUser(); } };
@@ -1229,10 +1234,14 @@
     notify: announce,
     failureMessage
   };
-  document.querySelectorAll('[data-view-target]').forEach(link => link.addEventListener('click', event => {
-    event.preventDefault();
-    navigate(link.dataset.viewTarget, link.getAttribute('href').slice(1), link.dataset.realTab);
-  }));
+  document.querySelectorAll('[data-view-target]').forEach(link => {
+    const open = event => {
+      event.preventDefault();
+      navigate(link.dataset.viewTarget, link.getAttribute('href').slice(1), link.dataset.realTab);
+    };
+    if (window.jQuery) window.jQuery(link).on('click', event => { open(event.originalEvent || event); });
+    else link.addEventListener('click', open);
+  });
   function closeUserMenu() {
     $('#user-menu').hidden = true;
     $('#user-menu-toggle').setAttribute('aria-expanded', 'false');

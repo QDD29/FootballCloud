@@ -282,7 +282,7 @@ h1 { margin: 10px 0 7px; font-size: clamp(25px, 3vw, 34px); font-weight: 640; le
 .real-pill { color: #e0c58c; border-color: rgba(224,197,140,.22); background: rgba(224,197,140,.06); }
 .simulation-pill { color: #b9a5ee; border-color: rgba(185,165,238,.22); background: rgba(185,165,238,.06); }
 .personal-pill { color: #a7c5f0; border-color: rgba(167,197,240,.22); background: rgba(167,197,240,.06); }
-.real-match-list { display: grid; gap: 8px; padding: 10px 14px 14px; }
+.real-match-list { gap: 8px; padding: 10px 14px 14px; }
 .real-match-card { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); grid-template-rows: auto auto auto; align-items: center; gap: 6px 12px; width: 100%; padding: 12px; border: 1px solid rgba(178,202,203,.1); border-radius: 9px; color: inherit; background: rgba(255,255,255,.018); font: inherit; text-align: left; cursor: pointer; }
 .real-match-time, .real-match-state { grid-column: 1 / -1; }
 .real-match-time { grid-row: 1; }
