@@ -92,9 +92,9 @@ git push -u origin feature/zhaoyangwang48-player-filter
 | 2026-11-04 | 弓泽冉补齐训练与市场布局、首次启动指南，王子晞合入团队版本。 | [改版区间](https://github.com/QDD29/FootballCloud/compare/50b22f3...200bfbc) · [PR #3](https://github.com/QDD29/FootballCloud/pull/3) |
 | 2026-11-11 | 孙凌云在 `v261111` 交付数据同步、训练助理和注册。 | [原始提交](https://github.com/QDD29/FootballCloud/commit/ba8b734) |
 | 2026-11-19 | 许世达将健康风险及伤病康复提交到主线，功能记录标注为 11 月 18 日。 | [原始提交](https://github.com/QDD29/FootballCloud/commit/2482f0e) |
-| 2026-11-20 | 合入实验二、三的门户技术与课程设计模式适配。 | [PR #5](https://github.com/QDD29/FootballCloud/pull/5) |
-| 2026-11-21 | 分批合入接口入口、查询与导入、门户内部代码和核心写入的保行为重构。 | [PR #6](https://github.com/QDD29/FootballCloud/pull/6) · [PR #7](https://github.com/QDD29/FootballCloud/pull/7) · [PR #8](https://github.com/QDD29/FootballCloud/pull/8) · [PR #9](https://github.com/QDD29/FootballCloud/pull/9) |
-| 2026-11-21 | 合入体能健康存档修复、验收脚本校正及 Agent 修复。 | [PR #10](https://github.com/QDD29/FootballCloud/pull/10) |
+| 2026-11-20 | 钱雨童完成并合入实验二、三的门户技术与课程设计模式适配。 | [PR #5](https://github.com/QDD29/FootballCloud/pull/5) |
+| 2026-11-21 | 钱雨童分批完成并合入接口入口、查询与导入、门户内部代码和核心写入的保行为重构。 | [PR #6](https://github.com/QDD29/FootballCloud/pull/6) · [PR #7](https://github.com/QDD29/FootballCloud/pull/7) · [PR #8](https://github.com/QDD29/FootballCloud/pull/8) · [PR #9](https://github.com/QDD29/FootballCloud/pull/9) |
+| 2026-11-21 | 钱雨童完成并合入体能健康存档修复、验收脚本校正及 Agent 修复。 | [PR #10](https://github.com/QDD29/FootballCloud/pull/10) |
 
 [分支与合并图](https://github.com/QDD29/FootballCloud/network) · [仓库活动](https://github.com/QDD29/FootballCloud/activity) · [主线提交](https://github.com/QDD29/FootballCloud/commits/main/)
 
