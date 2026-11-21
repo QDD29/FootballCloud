@@ -1,5 +1,5 @@
 // 用途：展示现实负荷风险和个人存档的伤情、康复操作。
-/* 体能健康页签：全部口径按场次/轮次计算，现实英超球队按轮次截面聚合，我的球队读取个人阵容存档（只读）。 */
+/* 现实英超负荷按轮次聚合，个人伤情写入当前阵容存档。 */
 (() => {
   'use strict';
   const app = window.fcApp;
@@ -8,7 +8,8 @@
 
   const LEVEL = { LOW: '低风险', MEDIUM: '中风险', HIGH: '高风险', UNKNOWN: '未知' };
   const POSITION_LABEL = { GK: '门将', DEF: '后卫', MID: '中场', FWD: '前锋' };
-  const state = { booted: false, mode: 'pro', teams: [], teamId: null, gw: '20', serial: 0, playerId: null, squads: [], squadId: null };
+  const state = { booted: false, mode: 'pro', teams: [], teamId: null, gw: '20', serial: 0, playerId: null,
+    squads: [], squadId: null, squadListSerial: 0, availability: null, writes: new Map() };
 
   host.innerHTML = `
     <div class="page-heading">
@@ -141,23 +142,24 @@
   }
 
   async function loadSquads() {
+    const serial = ++state.squadListSerial;
     const session = app.getSession();
     if (!session.user) { state.squads = []; state.squadId = null; squadPlaceholder('未登录'); return false; }
-    let items = [];
-    try {
-      const saves = await app.request('/me/lineup-saves');
-      items = (saves.data || []).map(item => ({ id: item.id, name: item.name || item.teamName || '我的阵容', slots: item.slots || [] }))
-        .filter(item => Array.isArray(item.slots) && item.slots.length);
-    } catch (_) { items = []; }
-    if (!items.length) {
-      try {
-        const lineups = await app.request('/me/lineups');
-        items = (lineups.data || []).map(item => ({ id: item.id, name: item.name || '我的阵容', slots: item.slots || [] }))
-          .filter(item => Array.isArray(item.slots) && item.slots.length);
-      } catch (_) { items = []; }
-    }
+    const [saves, lineups] = await Promise.all(['/me/lineup-saves', '/me/lineups'].map(path =>
+      app.request(path).then(body => body.data || []).catch(() => [])
+    ));
+    if (serial !== state.squadListSerial) return null;
+    const activated = new Set(saves.map(item => item.activatedFromLineupId).filter(Boolean));
+    const merged = new Map();
+    [...saves, ...lineups].forEach(item => {
+      if (!item.archived && !item.activatedTo && !activated.has(item.id) &&
+          Array.isArray(item.slots) && item.slots.length && !merged.has(item.id)) {
+        merged.set(item.id, { ...item, name: item.name || item.teamName || '我的阵容' });
+      }
+    });
+    const items = [...merged.values()];
     state.squads = items;
-    state.squadId = items[0] ? items[0].id : null;
+    if (!merged.has(state.squadId)) state.squadId = items[0]?.id || null;
     if (!items.length) { squadPlaceholder('无阵容存档'); return false; }
     const select = el('squad');
     select.replaceChildren(...items.map(item => {
@@ -251,27 +253,16 @@
   };
 
   function injuryState(record) {
-    if (!record) return { status: 'HEALTHY', label: '健康', detail: '可出场' };
+    if (!record) return { status: 'HEALTHY', label: '无伤情登记', detail: '' };
     const left = record.remainingHours == null
       ? Math.max(0, Number(record.finishesAt || 0) - Date.now()) / 3600000
       : Number(record.remainingHours);
-    if (record.status === 'READY' || left <= 0) return { status: 'READY', label: '康复完成', detail: '可确认复出' };
-    return { status: 'RECOVERING', label: '康复中', detail: '剩 ' + Math.max(1, Math.round(left)) + ' 小时' };
+    if (record.status === 'READY' || left <= 0) return { status: 'READY', label: '待确认复出', detail: '' };
+    return { status: 'RECOVERING', label: record.tier === 'REST' ? '轮休中' : '康复中',
+      detail: '剩 ' + Math.max(1, Math.round(left)) + ' 小时' };
   }
 
-  async function loadAvailability() {
-    if (!state.squadId) { state.injuryRecords = []; return; }
-    try {
-      const body = await app.request('/me/lineup-saves/' + encodeURIComponent(state.squadId) + '/injuries');
-      state.injuryRecords = (body.data || {}).injuries || [];
-    } catch (_) {
-      state.injuryRecords = state.injuryRecords || [];
-    }
-  }
-
-  function injuryOf(playerId) {
-    return (state.injuryRecords || []).find(record => record.playerId === playerId) || null;
-  }
+  const injuryPath = squadId => '/me/lineup-saves/' + encodeURIComponent(squadId) + '/injuries';
 
   function renderAvailability() {
     const panel = el('availability');
@@ -283,7 +274,21 @@
       body.innerHTML = '<div class="injury-empty">伤情与康复只作用于「我的球队」存档，现实英超数据只读。切到「我的球队」即可登记。</div>';
       return;
     }
-    const players = state.availabilityPlayers || [];
+    const availability = state.availability;
+    el('availability-count').textContent = '—';
+    if (el('squad').value && el('squad').value !== state.squadId) {
+      body.innerHTML = '<div class="injury-empty">请应用所选阵容后再操作。</div>';
+      return;
+    }
+    if (availability?.status === 'loading') {
+      body.innerHTML = '<div class="injury-empty">正在读取伤情…</div>';
+      return;
+    }
+    if (availability?.status === 'failed') {
+      body.innerHTML = '<div class="injury-empty">这份阵容的伤情暂时无法读取。 <button class="quiet-button" type="button" data-injury-action="retry">重试</button></div>';
+      return;
+    }
+    const players = availability?.players || [];
     if (!players.length) {
       el('availability-count').textContent = '—';
       body.innerHTML = '<div class="injury-empty">' + (app.getSession().user
@@ -291,26 +296,28 @@
         : '登录后即可为「我的球队」登记伤情与康复状态。') + '</div>';
       return;
     }
-    const recovering = players.filter(player => injuryState(injuryOf(player.playerId)).status === 'RECOVERING').length;
-    const ready = players.filter(player => injuryState(injuryOf(player.playerId)).status === 'READY').length;
-    const available = players.length - recovering;
-    el('availability-count').textContent = '可用 ' + available + ' · 康复中 ' + recovering + (ready ? ' · 待确认 ' + ready : '');
+    const records = new Map(availability.records.map(record => [record.playerId, record]));
+    const counts = { HEALTHY: 0, RECOVERING: 0, READY: 0 };
     body.innerHTML = players.map(player => {
-      const record = injuryOf(player.playerId);
+      const record = records.get(player.playerId);
       const st = injuryState(record);
+      counts[st.status]++;
       const tier = record ? (INJURY_TIERS[record.tier] || {}).label || '' : '';
+      const disabled = availability.busy ? 'disabled' : '';
       const actions = !record
-        ? `<button class="quiet-button" type="button" data-injury-action="set" data-tier="REST" data-player="${esc(player.playerId)}">轮休</button>
-           <button class="quiet-button" type="button" data-injury-action="set" data-tier="LIGHT" data-player="${esc(player.playerId)}">轻伤</button>
-           <button class="quiet-button" type="button" data-injury-action="set" data-tier="STRIKE" data-player="${esc(player.playerId)}">伤停</button>`
-        : `<button class="primary-button" type="button" data-injury-action="complete" data-record="${esc(record.id)}" ${st.status === 'READY' ? '' : 'disabled'}>完成康复</button>
-           <button class="quiet-button" type="button" data-injury-action="clear" data-record="${esc(record.id)}">解除</button>`;
+        ? `<button class="quiet-button" type="button" data-injury-action="set" data-tier="REST" data-player="${esc(player.playerId)}" ${disabled}>轮休</button>
+           <button class="quiet-button" type="button" data-injury-action="set" data-tier="LIGHT" data-player="${esc(player.playerId)}" ${disabled}>轻伤</button>
+           <button class="quiet-button" type="button" data-injury-action="set" data-tier="STRIKE" data-player="${esc(player.playerId)}" ${disabled}>伤停</button>`
+        : `<button class="primary-button" type="button" data-injury-action="complete" data-record="${esc(record.id)}" ${st.status === 'READY' ? disabled : 'disabled'}>确认复出</button>
+           <button class="quiet-button" type="button" data-injury-action="clear" data-record="${esc(record.id)}" ${disabled}>解除</button>`;
       return `<div class="injury-avail-row">
-        <span class="injury-avail-name">${esc(player.name)}</span>
+        <span class="injury-avail-name">${esc(player.name)}${player.hasLoad ? '' : '<small class="subtle"> · 负荷暂无数据</small>'}</span>
         <span class="injury-stat" data-status="${st.status}">${esc(tier ? tier + ' · ' : '')}${esc(st.label)}<em>${esc(st.detail)}</em></span>
         <span class="injury-avail-actions">${actions}</span>
       </div>`;
     }).join('');
+    el('availability-count').textContent = '无伤情登记 ' + counts.HEALTHY +
+      ' · 记录未到期 ' + counts.RECOVERING + ' · 待确认复出 ' + counts.READY;
   }
 
   function bindAvailability() {
@@ -318,28 +325,40 @@
     if (!body) return;
     body.addEventListener('click', async event => {
       const button = event.target.closest('button[data-injury-action]');
-      if (!button || button.disabled) return;
+      const availability = state.availability;
+      if (!button || button.disabled || !body.contains(button) || state.mode !== 'mine' ||
+          !availability || availability.busy || availability.squadId !== el('squad').value) return;
       const action = button.dataset.injuryAction;
-      const base = '/me/lineup-saves/' + encodeURIComponent(state.squadId || '') + '/injuries';
-      button.disabled = true;
+      if (action === 'retry') { await refresh(); return; }
+      if (availability.status !== 'ready') return;
+      const base = injuryPath(availability.squadId);
+      availability.busy = true;
+      renderAvailability();
+      let pending;
       try {
         if (action === 'set') {
-          await app.request(base, {
+          pending = app.request(base, {
             method: 'POST',
             body: JSON.stringify({ playerId: button.dataset.player, tier: button.dataset.tier })
           });
         } else if (action === 'complete') {
-          await app.request(base + '/' + encodeURIComponent(button.dataset.record) + '/complete', { method: 'POST', body: '{}' });
+          pending = app.request(base + '/' + encodeURIComponent(button.dataset.record) + '/complete', { method: 'POST', body: '{}' });
         } else if (action === 'clear') {
-          await app.request(base + '/' + encodeURIComponent(button.dataset.record), { method: 'DELETE' });
+          pending = app.request(base + '/' + encodeURIComponent(button.dataset.record), { method: 'DELETE' });
         }
-        await loadAvailability();
-        renderAvailability();
+        if (pending) {
+          state.writes.set(availability.squadId, pending);
+          availability.records = (await pending).data.injuries;
+        }
       } catch (failure) {
+        if (state.availability !== availability || state.mode !== 'mine') return;
         el('status').hidden = false;
         el('status').classList.add('error');
         el('status').textContent = '伤情操作失败：' + (failure.message || '未知错误');
-        renderAvailability();
+      } finally {
+        if (state.writes.get(availability.squadId) === pending) state.writes.delete(availability.squadId);
+        availability.busy = false;
+        if (state.availability === availability) renderAvailability();
       }
     });
   }
@@ -364,9 +383,29 @@
     }
   }
 
+  async function squadPlayerDetails(squad, slots) {
+    if (squad.contextType !== 'SIMULATION') return new Map();
+    const wanted = new Set(slots.map(slot => slot.playerId));
+    const players = new Map();
+    const market = '/scenarios/' + encodeURIComponent(squad.contextId) + '/market';
+    for (let page = 1; page <= 20 && players.size < wanted.size; page++) {
+      const query = new URLSearchParams({ page, pageSize: 100, clubId: squad.actingClub });
+      try {
+        const body = await app.request(market + '?' + query);
+        const rows = body.data || [];
+        rows.forEach(player => { if (wanted.has(player.id)) players.set(player.id, player); });
+        if (rows.length < 100 || page * 100 >= Number(body.meta?.total)) break;
+      } catch (_) { break; }
+    }
+    return players;
+  }
+
   async function loadSquad() {
     const serial = ++state.serial;
-    const squad = state.squads.find(item => item.id === state.squadId) || state.squads[0];
+    const squad = state.squads.find(item => item.id === state.squadId);
+    const availability = squad ? { squadId: squad.id, status: 'loading' } : null;
+    state.availability = availability;
+    renderAvailability();
     el('status').hidden = false;
     el('status').classList.remove('error');
     host.querySelector('.injury-table').hidden = true;
@@ -385,15 +424,37 @@
       renderAvailability();
       return;
     }
-    el('status').textContent = '正在读取「' + squad.name + '」的 ' + squad.slots.length + ' 名球员…';
+    const slots = squad.slots.filter(slot => slot.playerId);
+    el('status').textContent = '正在读取「' + squad.name + '」的 ' + slots.length + ' 名球员…';
+    el('meta').textContent = squad.name + ' · ' + slots.length + ' 名阵容球员 · ' +
+      (state.gw ? '第 ' + state.gw + ' 轮截面' : '赛季末截面');
     try {
-      const responses = await Promise.all(squad.slots.map(slot =>
-        app.request('/injury/players/' + encodeURIComponent(slot.playerId) + gwQuery())
+      const query = gwQuery();
+      const injuryRecords = (async () => {
+        await state.writes.get(squad.id)?.catch(() => {});
+        return app.request(injuryPath(squad.id)).then(body => {
+          if (body.data?.lineupId !== squad.id || !Array.isArray(body.data.injuries)) return null;
+          return body.data.injuries;
+        }).catch(() => null);
+      })();
+      const details = await squadPlayerDetails(squad, slots);
+      const responses = await Promise.all(slots.map(async slot => {
+        const detail = details.get(slot.playerId);
+        const realId = slot.playerId.startsWith('REAL:') ? slot.playerId : detail?.playerProfile?.realPlayerId;
+        const load = realId ? await app.request('/injury/players/' + encodeURIComponent(realId) + query)
           .then(body => body.data || null)
-          .catch(() => null)
-      ));
+          .catch(() => null) : null;
+        let name = detail?.name || load?.name || slot.name;
+        if (!name && squad.contextType === 'GAME') {
+          const snapshot = new URLSearchParams({ snapshotId: squad.contextId });
+          name = await app.request('/game/players/' + encodeURIComponent(slot.playerId) + '/attributes?' + snapshot)
+            .then(body => body.data?.name).catch(() => null);
+        }
+        return { load, player: { playerId: slot.playerId, name: name || slot.playerId, hasLoad: load?.risk?.score != null } };
+      }));
+      const records = await injuryRecords;
       if (serial !== state.serial) return;
-      const players = responses.filter(Boolean).map(data => {
+      const players = responses.map(result => result.load).filter(Boolean).map(data => {
         const risk = data.risk || {};
         return {
           playerId: data.playerId, name: data.name, position: data.position, positionGroup: data.positionGroup,
@@ -402,13 +463,15 @@
           loadComparable: risk.loadComparable, acuteMinutes: risk.acuteMinutes, acuteMatches: risk.acuteMatches
         };
       }).sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
-      el('meta').textContent = squad.name + ' · 首发 ' + squad.slots.length + ' 人 · ' + (state.gw ? '第 ' + state.gw + ' 轮截面' : '赛季末截面');
-      state.availabilityPlayers = players;
-      await loadAvailability();
+      availability.players = responses.map(result => result.player);
+      availability.records = records;
+      availability.status = records === null ? 'failed' : 'ready';
       renderBoard(summarize(players, squad.name));
       renderAvailability();
     } catch (failure) {
       if (serial !== state.serial) return;
+      availability.status = 'failed';
+      renderAvailability();
       el('status').hidden = false;
       el('status').classList.add('error');
       el('status').textContent = '读取失败：' + (failure.message || '未知错误');
@@ -540,7 +603,7 @@
     window.setInterval(() => {
       if (el('availability') && !el('availability').hidden) renderAvailability();
     }, 30000);
-    setMode(hasSquad ? 'mine' : 'pro');
+    if (hasSquad !== null && !state.picked) setMode(hasSquad ? 'mine' : 'pro');
     await refresh();
     loadModel();
   }
@@ -566,7 +629,7 @@
     refresh();
   });
   el('team').addEventListener('change', () => { state.teamId = el('team').value; });
-  el('squad').addEventListener('change', () => { state.squadId = el('squad').value; });
+  el('squad').addEventListener('change', renderAvailability);
   el('gw').addEventListener('change', () => { state.gw = el('gw').value; });
   el('refresh').addEventListener('click', () => { state.teamId = el('team').value; state.squadId = el('squad').value || state.squadId; state.gw = el('gw').value; refresh(); });
 
@@ -576,7 +639,13 @@
   // 登录/切换工作区后重新读取个人阵容；用户还没手动选过模式时自动切到「我的球队」。
   window.addEventListener('fc:session', () => {
     if (!state.booted) return;
+    if (state.mode === 'mine') {
+      ++state.serial;
+      state.availability = null;
+      renderAvailability();
+    }
     loadSquads().then(hasSquad => {
+      if (hasSquad === null) return;
       if (!state.picked && hasSquad) { setMode('mine'); refresh(); return; }
       if (state.mode === 'mine') refresh();
     }).catch(() => {});
