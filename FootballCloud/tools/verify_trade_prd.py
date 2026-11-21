@@ -1,6 +1,6 @@
 """Isolated HTTP acceptance for the trade PRD. Never writes to the development endpoint.
 
-Uses the independently cloned test database behind port 8098. Credentials stay in
+Uses the independently cloned test database from local test configuration. Credentials stay in
 memory and are deliberately omitted from the persisted report.
 """
 import concurrent.futures
@@ -12,32 +12,21 @@ import sys
 import time
 import uuid
 from decimal import Decimal as D
-from urllib.parse import urlencode, urlsplit
-from http_client import Client, ROOT
+from urllib.parse import urlencode
+from http_client import ROOT
+from verification_runtime import TestClient, after_days, mark_due, rejected_clock, return_loan, runtime, server_time
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
-BASE = 'http://127.0.0.1:8098/football-portal/api/v1'
 parser = argparse.ArgumentParser()
 parser.add_argument('--report', default='audit/trade-prd-20261019/api-acceptance.json')
 REPORT = (ROOT / parser.parse_args().report).resolve()
+BASE, _ = runtime()
 if (ROOT / 'audit').resolve() not in REPORT.parents:
     raise ValueError('Report must stay inside the project audit directory')
 report = {'baseUrl': BASE, 'startedAt': time.strftime('%Y-%m-%dT%H:%M:%S'),
           'checks': [], 'scenarios': [], 'users': []}
-
-
-class TestClient(Client):
-    def __init__(self):
-        super().__init__()
-        self.base = BASE
-
-    def call(self, method, path, body=None, expect=200):
-        address = urlsplit(self.base)
-        assert address.hostname == '127.0.0.1' and address.port == 8098
-        assert address.path == '/football-portal/api/v1' and path.startswith('/')
-        return super().call(method, path, body, expect)
 
 
 def key():
@@ -128,6 +117,7 @@ class Scene:
             'name': 'QA Trade PRD ' + label + ' ' + stamp, 'initializationSource': 'GAME',
             'initialTime': '2026-07-01T00:00:00Z', 'confirmInitialMembership': True, 'manageAllClubs': False})
         self.root = '/scenarios/' + self.scene['id']
+        self.clock = server_time(owner, self.root)
         self.clubs = data(owner, 'GET', self.root + '/clubs')
         assert len(self.clubs) == 20, len(self.clubs)
         self.players = []
@@ -162,9 +152,9 @@ class Scene:
         body = {'actingClub':self.club, 'playerId':player['id'],
                 'fromClub':self.club if selling else player['owningClub'],
                 'toClub':player['owningClub'] if selling else self.club,
-                'type':kind, 'fee':str(D(fee).quantize(D('.01'))), 'currency':'GBP', 'expiresAt':'2026-12-31T00:00:00Z'}
+                'type':kind, 'fee':str(D(fee).quantize(D('.01'))), 'currency':'GBP', 'expiresAt':after_days(self.clock, 30)}
         if kind == 'LOAN':
-            body['loanEndAt'] = '2027-06-01T00:00:00Z'
+            body['loanEndAt'] = after_days(self.clock, 180)
             body['borrowerSalarySharePercent'] = '50.00'
         body.update(extra)
         return data(owner, 'POST', self.root+'/offers', body)
@@ -266,7 +256,8 @@ def loan_actions(buyout):
     assert reg['owningClub']==p['owningClub'] and reg['playingClub']==scene.club and reg['activeLoanId']
     loan=next(x for x in data(owner,'GET',scene.root+'/loans?'+urlencode({'actingClub':scene.club})) if x['id']==reg['activeLoanId'])
     clock=data(owner,'GET',scene.root)
-    data(owner,'POST',scene.root+'/clock',{'expectedVersion':clock['version'],'newTime':'2028-07-01T00:00:00Z','idempotencyKey':key()})
+    rejected_clock(owner, scene.root, clock['version'])
+    mark_due(owner, scene.root, 'loan', [loan['id']])
     assert scene.reg(p)['activeLoanId']==loan['id'], 'Clock must not automatically return loans'
     if buyout:
         clause=next(x['clause'] for x in data(owner,'GET',scene.root+'/extras/clauses?'+urlencode({'actingClub':scene.club,'pageSize':100})) if x['clause']['transferId']==loan['transferId'])
@@ -277,9 +268,7 @@ def loan_actions(buyout):
         assert D(scene.finance()['cashBalance'])==D(old['cashBalance'])-D('1000000')
     else:
         # LoanAgreement has no version; return is serialized by scenario and active-loan state.
-        body={'actingClub':scene.club,'idempotencyKey':key()}
-        path=scene.root+'/loans/'+loan['id']+'/return';done=data(owner,'POST',path,body)
-        assert done==data(owner,'POST',path,body)
+        done = return_loan(owner, scene.root, loan['id'], scene.club)
         assert done['registration']['playingClub']==p['owningClub'] and done['registration']['activeLoanId'] is None
     return {'loanId':loan['id'],'offerId':o['id']}
 
@@ -333,7 +322,7 @@ def safeguards():
     p=scene.foreign[9]
     error(stranger,'GET',scene.root,None,'FORBIDDEN',403)
     error(owner,'POST',scene.root+'/offers',{'actingClub':p['owningClub'],'playerId':p['id'],'fromClub':p['owningClub'],
-          'toClub':scene.club,'type':'PERMANENT','fee':'100.00','expiresAt':'2026-12-31T00:00:00Z'},'FORBIDDEN',403)
+          'toClub':scene.club,'type':'PERMANENT','fee':'100.00','expiresAt':after_days(scene.clock, 30)},'FORBIDDEN',403)
     o=scene.offer(p,'0.00')
     body={'actingClub':scene.club,'expectedVersion':o['version'],'idempotencyKey':key()}
     error(owner,'POST','/offers/'+o['id']+'/submit',body,'INVALID_INPUT',400)
