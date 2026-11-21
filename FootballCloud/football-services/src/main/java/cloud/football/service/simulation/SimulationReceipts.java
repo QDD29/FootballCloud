@@ -29,15 +29,15 @@ public final class SimulationReceipts {
         return receipt;
     }
 
-    public static String id(String actor, String scenario, String command, String key) {
+    static String id(String actor, String scenario, String command, String key) {
         return Passwords.digest(actor + "|" + scenario + "|" + command + "|" + key);
     }
 
-    public static String requestHash(ApiRequest request) {
+    private static String requestHash(ApiRequest request) {
         return Passwords.digest(request.method + "|" + request.path + "|" + Json.canonical(Json.body(request)));
     }
 
-    static void save(SimulationRepository repository, ApiRequest request, Scenario scenario, Actor actor,
+    public static void save(SimulationRepository repository, ApiRequest request, Scenario scenario, Actor actor,
                      JsonNode body, String command, ApiResponse result) {
         CommandReceipt receipt = new CommandReceipt();
         receipt.actorId = actor.id;

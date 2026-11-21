@@ -3,7 +3,6 @@ package cloud.football.service.training;
 
 import cloud.football.contracts.*;
 import cloud.football.domain.DomainException;
-import cloud.football.domain.identity.Passwords;
 import cloud.football.domain.training.*;
 import cloud.football.persistence.catalog.*;
 import cloud.football.persistence.personal.*;
@@ -35,17 +34,6 @@ import java.util.*;
  private static String required(String value,String name){if(value==null||value.trim().isEmpty())throw invalid(name+"必填");return value.trim();}
  private static TrainingRules.Direction direction(String value){try{return TrainingRules.Direction.valueOf(required(value,"direction"));}catch(IllegalArgumentException e){throw invalid("训练方向无效");}}
  private static TrainingRules.Tier tier(String value){try{return TrainingRules.Tier.valueOf(required(value,"tier"));}catch(IllegalArgumentException e){throw invalid("训练时长无效");}}
- private static String hash(ApiRequest r){return Passwords.digest(r.method+"|"+r.path+"|"+Json.canonical(Json.body(r)));}
- private static String receiptId(Actor actor,Scenario s,String command,String key){return Passwords.digest(actor.id+"|"+s.id+"|"+command+"|"+key);}
- private CommandReceipt replay(ApiRequest r,Actor actor,Scenario s,JsonNode body,String command){
-  String key=Requests.text(body,"idempotencyKey");if(key.length()>80)throw invalid("幂等键过长");
-  CommandReceipt receipt=simulation.receipt(receiptId(actor,s,command,key));
-  if(receipt!=null&&!receipt.requestHash.equals(hash(r)))throw new DomainException("IDEMPOTENCY_CONFLICT","相同幂等键对应不同请求");
-  return receipt;
- }
- private void receipt(ApiRequest r,Actor actor,Scenario s,JsonNode body,String command,ApiResponse result){
-  CommandReceipt c=new CommandReceipt();c.id=receiptId(actor,s,command,Requests.text(body,"idempotencyKey"));c.actorId=actor.id;c.scenarioId=s.id;c.commandType=command;c.idempotencyKey=Requests.text(body,"idempotencyKey");c.requestHash=hash(r);c.responseJson=result.json;c.responseStatus=result.status;c.recordedAt=SystemTime.now();simulation.save(c);
- }
  private static final class Scope {final LineupSave save;final Scenario scenario;Scope(LineupSave save,Scenario scenario){this.save=save;this.scenario=scenario;}}
  private Scope scope(String saveId,Actor actor,boolean write){
   Requests.authenticated(actor);
@@ -87,26 +75,16 @@ import java.util.*;
   long now=SystemTime.now();
   return Json.map("saveId",scope.save.lineupId,"playerId",player.id,"direction",direction.name(),"tier",tier.name(),"ruleVersion",RULE,"hours",TrainingRules.hours(tier),"finishesAt",TrainingCommands.deadline(now,TrainingRules.hours(tier)),"attributes",values,"previewHash",fingerprint,"source","SIMULATED");
  }
- private Map<String,Object> view(TrainingSession session){return Json.map("id",session.id,"saveId",session.lineupId,"playerId",session.playerId,"direction",session.direction,"tier",session.tier,"status",session.status,"ready","ACTIVE".equals(session.status)&&SystemTime.now()>=session.finishesAt,"startedAt",session.startedAt,"finishesAt",session.finishesAt,"completedAt",session.completedAt,"version",session.version,"planned",parse(session.plannedJson),"actual",parse(session.actualJson),"source","SIMULATED");}
- private Object parse(String json){if(json==null)return null;try{return Json.MAPPER.readTree(json);}catch(Exception e){throw new DomainException("DATASET_INVALID","训练历史数据格式错误");}}
  public ApiResponse handle(ApiRequest r,Actor actor){
   String[] parts=r.path.split("/");if(parts.length<5||!"training".equals(parts[4]))throw new DomainException("NOT_FOUND","训练接口不存在");
   boolean write="POST".equals(r.method);Scope scope=scope(parts[3],actor,write);JsonNode body=Json.body(r);
   if(parts.length==5){
    if("GET".equals(r.method)){
-    SimulationPlayer p=player(scope,r.parameter("playerId"),false);List<Object> rows=new ArrayList<Object>();for(TrainingSession s:training.history(scope.scenario.id,p.id))rows.add(view(s));return Json.ok(r,rows);
+    SimulationPlayer p=player(scope,r.parameter("playerId"),false);List<Object> rows=new ArrayList<Object>();for(TrainingSession s:training.history(scope.scenario.id,p.id))rows.add(TrainingSessionView.session(s));return Json.ok(r,rows);
    }
-   Requests.method(r,"POST");String playerId=Requests.text(body,"playerId");SimulationPlayer p=player(scope,playerId,true);
-   CommandReceipt cached=replay(r,actor,scope.scenario,body,"training:start");if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
-   if(training.active(scope.scenario.id,p.id,true)!=null)throw new DomainException("TRAINING_STATE_CONFLICT","球员已有进行中的训练");
-   TrainingRules.Direction direction=direction(Requests.text(body,"direction"));TrainingRules.Tier tier=tier(Requests.text(body,"tier"));
-   Map<String,Object> calculated=preview(scope,p,direction,tier);
-   if(!calculated.get("previewHash").equals(Requests.text(body,"previewHash")))throw new DomainException("VERSION_CONFLICT","预览已变化，请重新预览");
-   TrainingSession session=new TrainingSession();session.id=id("training-");session.scenarioId=scope.scenario.id;session.lineupId=scope.save.lineupId;session.playerId=p.id;session.clubId=scope.save.clubId;session.status="ACTIVE";session.activeKey=scope.scenario.id+"|"+p.id;session.direction=direction.name();session.tier=tier.name();session.ruleVersion=RULE;session.previewHash=(String)calculated.get("previewHash");session.startedAt=SystemTime.now();session.finishesAt=TrainingCommands.deadline(session.startedAt,TrainingRules.hours(tier));session.plannedJson=Json.stringify(calculated.get("attributes"));session.evidenceJson=Json.stringify(Json.map("catalogPublicationId",scope.scenario.catalogPublicationId,"gameSnapshotId",scope.scenario.gameSnapshotId,"identityMappingVersion",scope.scenario.identityMappingVersion));
-   Map<String,Object> baseline=new LinkedHashMap<String,Object>();Map<String,BigDecimal> base=bases(scope,p);for(String code:TrainingRules.codes(direction))baseline.put(code,base.get(code));session.baselineJson=Json.stringify(baseline);
-   training.save(session);training.flush();ApiResponse response=Json.ok(r,view(session));receipt(r,actor,scope.scenario,body,"training:start",response);return response;
+   return start(r,actor,scope,body);
   }
-  if(parts.length==6&&"players".equals(parts[5])){Requests.method(r,"GET");List<Object> rows=new ArrayList<Object>();for(SimulationPlayer p:simulation.players(scope.scenario.id)){Registration reg=simulation.registration(p.id);if(reg!=null&&scope.save.clubId.equals(reg.playingClub)){TrainingSession active=training.active(scope.scenario.id,p.id,false);rows.add(Json.map("id",p.id,"name",p.displayName,"originType",p.originType,"subjectRef",p.subjectRef,"active",active==null?null:view(active)));}}return Json.ok(r,rows);}
+  if(parts.length==6&&"players".equals(parts[5])){Requests.method(r,"GET");List<Object> rows=new ArrayList<Object>();for(SimulationPlayer p:simulation.players(scope.scenario.id)){Registration reg=simulation.registration(p.id);if(reg!=null&&scope.save.clubId.equals(reg.playingClub)){TrainingSession active=training.active(scope.scenario.id,p.id,false);rows.add(Json.map("id",p.id,"name",p.displayName,"originType",p.originType,"subjectRef",p.subjectRef,"active",active==null?null:TrainingSessionView.session(active)));}}return Json.ok(r,rows);}
   if(parts.length==6&&"preview".equals(parts[5])){Requests.method(r,"GET");SimulationPlayer p=player(scope,r.parameter("playerId"),false);return Json.ok(r,preview(scope,p,direction(r.parameter("direction")),tier(r.parameter("tier"))));}
   if(parts.length==8&&"players".equals(parts[5])){
    Requests.method(r,"GET");SimulationPlayer p=player(scope,parts[6],false);
@@ -114,16 +92,108 @@ import java.util.*;
    if("recommendations".equals(parts[7]))return recommendations(r,scope,p);
   }
   if(parts.length==7&&"complete".equals(parts[6])){
-   Requests.method(r,"POST");TrainingSession prior=training.find(parts[5],false);if(prior==null||!scope.scenario.id.equals(prior.scenarioId))throw new DomainException("NOT_FOUND","训练不存在");player(scope,prior.playerId,true);
-   CommandReceipt cached=replay(r,actor,scope.scenario,body,"training:complete:"+prior.id);if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
-   TrainingSession session=training.find(prior.id,true);TrainingCommands.validateCompletion(session.status,session.version,Requests.version(body),session.finishesAt,SystemTime.now());
-   TrainingRules.Tier tier=tier(session.tier);TrainingRules.Direction direction=direction(session.direction);JsonNode baseline=(JsonNode)parse(session.baselineJson);Map<String,Object> actual=new TreeMap<String,Object>();
-   List<String> codes=new ArrayList<String>(TrainingRules.codes(direction));Collections.sort(codes);
-   for(String code:codes){TrainingBonus bonus=training.bonus(scope.scenario.id,session.playerId,code,true);BigDecimal old=bonus==null?BigDecimal.ZERO:bonus.bonus;JsonNode raw=baseline.get(code);BigDecimal base=raw==null||raw.isNull()?null:raw.decimalValue();TrainingRules.Change change=TrainingRules.preview(base,old,tier);if(bonus==null){bonus=new TrainingBonus();bonus.id=TrainingBonus.key(scope.scenario.id,session.playerId,code);bonus.scenarioId=scope.scenario.id;bonus.playerId=session.playerId;bonus.attributeCode=code;bonus.bonus=BigDecimal.ZERO;training.save(bonus);}bonus.bonus=change.bonusAfter;actual.put(code,Json.map("gain",change.plannedGain,"value",change.expectedValue,"bonus",change.bonusAfter,"baselineKnown",change.baselineKnown));}
-   session.status="COMPLETED";session.activeKey=null;session.completedAt=SystemTime.now();session.actualJson=Json.stringify(actual);training.flush();ApiResponse response=Json.ok(r,view(session));receipt(r,actor,scope.scenario,body,"training:complete:"+session.id,response);return response;
+   return complete(r,actor,scope,body,parts[5]);
   }
   throw new DomainException("NOT_FOUND","训练接口不存在");
  }
+
+ private ApiResponse start(ApiRequest request, Actor actor, Scope scope, JsonNode body) {
+  Requests.method(request, "POST");
+  String playerId = Requests.text(body, "playerId");
+  SimulationPlayer player = player(scope, playerId, true);
+  CommandReceipt cached = SimulationReceipts.lookup(simulation, request, scope.scenario, actor, body, "training:start");
+  if (cached != null) {
+   return new ApiResponse(cached.responseStatus, cached.responseJson);
+  }
+  if (training.active(scope.scenario.id, player.id, true) != null) {
+   throw new DomainException("TRAINING_STATE_CONFLICT", "球员已有进行中的训练");
+  }
+  TrainingRules.Direction direction = direction(Requests.text(body, "direction"));
+  TrainingRules.Tier tier = tier(Requests.text(body, "tier"));
+  Map<String, Object> calculated = preview(scope, player, direction, tier);
+  if (!calculated.get("previewHash").equals(Requests.text(body, "previewHash"))) {
+   throw new DomainException("VERSION_CONFLICT", "预览已变化，请重新预览");
+  }
+  TrainingSession session = new TrainingSession();
+  session.id = id("training-");
+  session.scenarioId = scope.scenario.id;
+  session.lineupId = scope.save.lineupId;
+  session.playerId = player.id;
+  session.clubId = scope.save.clubId;
+  session.status = "ACTIVE";
+  session.activeKey = scope.scenario.id + "|" + player.id;
+  session.direction = direction.name();
+  session.tier = tier.name();
+  session.ruleVersion = RULE;
+  session.previewHash = (String) calculated.get("previewHash");
+  session.startedAt = SystemTime.now();
+  session.finishesAt = TrainingCommands.deadline(session.startedAt, TrainingRules.hours(tier));
+  session.plannedJson = Json.stringify(calculated.get("attributes"));
+  session.evidenceJson = Json.stringify(Json.map("catalogPublicationId", scope.scenario.catalogPublicationId,
+      "gameSnapshotId", scope.scenario.gameSnapshotId, "identityMappingVersion", scope.scenario.identityMappingVersion));
+  Map<String, Object> baseline = new LinkedHashMap<>();
+  Map<String, BigDecimal> base = bases(scope, player);
+  for (String code : TrainingRules.codes(direction)) {
+   baseline.put(code, base.get(code));
+  }
+  session.baselineJson = Json.stringify(baseline);
+  training.save(session);
+  training.flush();
+  ApiResponse response = Json.ok(request, TrainingSessionView.session(session));
+  SimulationReceipts.save(simulation, request, scope.scenario, actor, body, "training:start", response);
+  return response;
+ }
+
+ private ApiResponse complete(ApiRequest request, Actor actor, Scope scope, JsonNode body, String sessionId) {
+  Requests.method(request, "POST");
+  TrainingSession prior = training.find(sessionId, false);
+  if (prior == null || !scope.scenario.id.equals(prior.scenarioId)) {
+   throw new DomainException("NOT_FOUND", "训练不存在");
+  }
+  player(scope, prior.playerId, true);
+  CommandReceipt cached = SimulationReceipts.lookup(simulation, request, scope.scenario, actor, body,
+      "training:complete:" + prior.id);
+  if (cached != null) {
+   return new ApiResponse(cached.responseStatus, cached.responseJson);
+  }
+  TrainingSession session = training.find(prior.id, true);
+  TrainingCommands.validateCompletion(session.status, session.version, Requests.version(body), session.finishesAt,
+      SystemTime.now());
+  TrainingRules.Tier tier = tier(session.tier);
+  TrainingRules.Direction direction = direction(session.direction);
+  JsonNode baseline = TrainingSessionView.read(session.baselineJson);
+  Map<String, Object> actual = new TreeMap<>();
+  List<String> codes = new ArrayList<>(TrainingRules.codes(direction));
+  Collections.sort(codes);
+  for (String code : codes) {
+   TrainingBonus bonus = training.bonus(scope.scenario.id, session.playerId, code, true);
+   BigDecimal old = bonus == null ? BigDecimal.ZERO : bonus.bonus;
+   JsonNode raw = baseline.get(code);
+   BigDecimal base = raw == null || raw.isNull() ? null : raw.decimalValue();
+   TrainingRules.Change change = TrainingRules.preview(base, old, tier);
+   if (bonus == null) {
+    bonus = new TrainingBonus();
+    bonus.id = TrainingBonus.key(scope.scenario.id, session.playerId, code);
+    bonus.scenarioId = scope.scenario.id;
+    bonus.playerId = session.playerId;
+    bonus.attributeCode = code;
+    bonus.bonus = BigDecimal.ZERO;
+    training.save(bonus);
+   }
+   bonus.bonus = change.bonusAfter;
+   actual.put(code, Json.map("gain", change.plannedGain, "value", change.expectedValue,
+       "bonus", change.bonusAfter, "baselineKnown", change.baselineKnown));
+  }
+  session.status = "COMPLETED";
+  session.activeKey = null;
+  session.completedAt = SystemTime.now();
+  session.actualJson = Json.stringify(actual);
+  training.flush();
+  ApiResponse response = Json.ok(request, TrainingSessionView.session(session));
+  SimulationReceipts.save(simulation, request, scope.scenario, actor, body, "training:complete:" + session.id, response);
+  return response;
+ }
+
  private ApiResponse recommendations(ApiRequest r,Scope scope,SimulationPlayer p){
   String realId=TrainingContext.realPlayer(p.originType,p.subjectRef,game.confirmedRealPlayerLinks(scope.scenario.identityMappingVersion));
   String publication=TrainingContext.uniquePublication(publications.realPublicationIds(scope.scenario.catalogPublicationId,scope.scenario.gameSnapshotId,scope.scenario.identityMappingVersion));

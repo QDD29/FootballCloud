@@ -108,35 +108,43 @@ import java.util.*;
    record.playerId=playerId;
    record.clubId=scope.clubId;
    record.createdBy=actor.id;
-   record.tier=tier;
-   record.status=STATUS_RECOVERING;
-   record.startsAt=now;
-   record.finishesAt=now+hours*3600000L;
+   setRecoveryPeriod(record,tier,now,hours);
    injuries.save(record);
   }else{
-   record.tier=tier;
-   record.status=STATUS_RECOVERING;
-   record.startsAt=now;
-   record.finishesAt=now+hours*3600000L;
+   setRecoveryPeriod(record,tier,now,hours);
    record.completedAt=null;
   }
   injuries.flush();
   return list(scope);
  }
 
+ private static void setRecoveryPeriod(InjuryRecord record, String tier, long now, int hours) {
+  record.tier = tier;
+  record.status = STATUS_RECOVERING;
+  record.startsAt = now;
+  record.finishesAt = now + hours * 3600000L;
+ }
+
  private Map<String,Object> complete(Scope scope,String recordId){
-  InjuryRecord record=injuries.find(recordId,true);
-  if(record==null||!scope.lineupId.equals(record.lineupId))throw new DomainException("NOT_FOUND","伤情记录不存在");
+  InjuryRecord record=lockedRecord(scope,recordId);
   long now=SystemTime.now();
   if(now<record.finishesAt)throw new DomainException("NOT_READY","康复时间未到，不能确认复出");
-  injuries.remove(record);
-  injuries.flush();
-  return list(scope);
+  return remove(scope,record);
  }
 
  private Map<String,Object> delete(Scope scope,String recordId){
-  InjuryRecord record=injuries.find(recordId,true);
-  if(record==null||!scope.lineupId.equals(record.lineupId))throw new DomainException("NOT_FOUND","伤情记录不存在");
+  return remove(scope,lockedRecord(scope,recordId));
+ }
+
+ private InjuryRecord lockedRecord(Scope scope, String recordId) {
+  InjuryRecord record = injuries.find(recordId, true);
+  if (record == null || !scope.lineupId.equals(record.lineupId)) {
+   throw new DomainException("NOT_FOUND", "伤情记录不存在");
+  }
+  return record;
+ }
+
+ private Map<String,Object> remove(Scope scope, InjuryRecord record) {
   injuries.remove(record);
   injuries.flush();
   return list(scope);
