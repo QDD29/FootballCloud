@@ -5,6 +5,7 @@ Run from any directory. --baseline REF additionally verifies every retained modu
 raw-data, course and output blob against that Git revision. No SQL or services run.
 Historical audit transcripts, generated design prompts and original data documents
 are evidence rather than maintained manuals; their historical links are not checked.
+--refactor-baseline REF checks protected inputs for the behavior-preserving refactor.
 """
 import argparse
 import hashlib
@@ -59,7 +60,72 @@ APPROVED_COURSE_REMOVALS = {
 }
 
 
-def run(baseline=None):
+def check_refactor_baseline(baseline, modules, check):
+    revision = subprocess.check_output(
+        ['git', 'rev-parse', '--verify', '--end-of-options', baseline+'^{commit}'], cwd=ROOT
+    ).decode().strip()
+    project = 'FootballCloud/'
+    web = project + 'football-portal/src/main/webapp/'
+    persistence = project + 'football-persistence/src/main/resources/'
+    protected_roots = (
+        '原始数据/', project+'data/', project+'config/', project+'football-contracts/',
+        persistence+'db/migration/', persistence+'META-INF/', web,
+    )
+    poms = {project+'pom.xml'} | {project+module+'/pom.xml' for module in modules}
+    editable_scripts = {web+'assets/app.js', web+'assets/simulation.js'}
+
+    def protected(name):
+        return name in poms or (name.startswith(protected_roots) and name not in editable_scripts)
+
+    reference = {}
+    tree = subprocess.check_output(['git', 'ls-tree', '-rz', revision], cwd=ROOT)
+    for row in tree.split(b'\0'):
+        if row:
+            header, encoded_name = row.split(b'\t', 1)
+            name = encoded_name.decode('utf-8')
+            if protected(name):
+                reference[name] = header.split()[2].decode()
+    known = subprocess.check_output(
+        ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=ROOT
+    ).decode('utf-8').split('\0')
+    for name in sorted({name for name in known if protected(name)} - reference.keys()):
+        check(False, 'Added protected refactor path: '+name)
+    for name, expected in reference.items():
+        file = ROOT/name
+        check(file.is_file(), 'Missing protected refactor file: '+name)
+        if not file.is_file():
+            continue
+        size = file.stat().st_size
+        digest = hashlib.sha1(f'blob {size}\0'.encode('ascii'))
+        with file.open('rb') as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+                digest.update(chunk)
+        check(digest.hexdigest() == expected, 'Changed protected refactor file: '+name)
+    return len(reference)
+
+
+def check_course_entrypoints(check):
+    portal = PROJECT/'football-portal/src/main'
+    package = portal/'java/cloud/football/portal'
+    servlet = (package/'PortalServlet.java').read_text(encoding='utf-8')
+    api = (package/'ApiServlet.java').read_text(encoding='utf-8')
+    index = (portal/'webapp/index.html').read_text(encoding='utf-8')
+    app = (portal/'webapp/assets/app.js').read_text(encoding='utf-8')
+    expected = [
+        ('CloudServiceFactory.forApplication(' in servlet and 'CloudServiceFactory.forApplication(' in api,
+         '两处门户入口使用领域云工厂'),
+        ('cloud.portal().assemble(template)' in servlet, '门户通过建造者组装页面'),
+        ('profiles.execute(' in api and 'profiles.updateSession(' in api, '用户请求通过资料外观处理'),
+        ('bootstrap-utilities-scoped.css' in index, '页面加载限定作用范围的 Bootstrap CSS'),
+        ('jquery-3.7.1.slim.min.js' in index and "window.jQuery(link).on('click'" in app,
+         '页面加载 jQuery 并用于导航事件'),
+    ]
+    for matches, description in expected:
+        check(matches, description)
+    return len(expected)
+
+
+def run(baseline=None, refactor_baseline=None):
     errors, counts = [], {}
 
     def check(ok, message):
@@ -205,6 +271,9 @@ def run(baseline=None):
     numbers = [int(p.name[1:4]) for p in migrations]
     check(numbers==list(range(1,20)), '迁移应按 V001–V019 连续排列，每个版本只出现一次')
     counts['migrations'] = len(migrations)
+    if refactor_baseline:
+        counts['refactorProtectedFiles'] = check_refactor_baseline(refactor_baseline, modules, check)
+        counts['courseEntrypoints'] = check_course_entrypoints(check)
 
     if baseline:
         tree = subprocess.check_output(['git','ls-tree','-rz',baseline], cwd=ROOT)
@@ -261,4 +330,6 @@ def run(baseline=None):
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--baseline', help='Git revision to compare immutable inputs against')
-    raise SystemExit(run(parser.parse_args().baseline))
+    parser.add_argument('--refactor-baseline', help='Git revision used to verify protected paths and course wiring')
+    args = parser.parse_args()
+    raise SystemExit(run(args.baseline, args.refactor_baseline))
