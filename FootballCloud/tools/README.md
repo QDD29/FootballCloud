@@ -1,6 +1,6 @@
 # 构建、部署、测试与恢复工具
 
-从工程目录执行。安装路径、数据位置、端口和凭据取 `.local/runtime.json`，配置不入Git。日常步骤见 [启动](../docs/GETTING_STARTED.md)、[运维](../docs/OPERATIONS.md) 和 [测试](../docs/DEVELOPMENT_AND_TESTING.md)。
+从工程目录执行。安装路径、数据位置、端口和凭据取 `.local/runtime.json`，配置不入Git。日常步骤见 [启动](../docs/GETTING_STARTED.md)、[运维](../docs/DEVELOPMENT_AND_TESTING.md#服务部署迁移与数据库恢复) 和 [测试](../docs/DEVELOPMENT_AND_TESTING.md)。
 
 | 用途 | 工具 | 副作用 |
 |---|---|---|

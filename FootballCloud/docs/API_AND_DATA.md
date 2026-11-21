@@ -1,29 +1,10 @@
-# 接口、数据来源与发布
+# 数据来源、处理与发布
 
-API基址为实际门户的 `/football-portal/api/v1`。接口细项、参数与错误码见 [v1契约](CONTRACT_V1.md)，路由以 `FootballFacade` 及各 ServiceBean 为准。本文集中说明来源、数据边界与存储；运行状态只见 [当前状态](PROJECT_STATUS.md)。
+本文说明来源、数据边界、身份及发布。接口路径与权限见[技术架构与 API 契约](ARCHITECTURE.md)，运行状态见[当前状态](PROJECT_STATUS.md)。
 
 ## 接口约定与定位
 
-请求经同源会话认证，写请求携带CSRF；Actor由服务端验证。成功信封含 `data/meta/warnings`，错误含 `error.code/message` 及 `meta.requestId`。分页从1开始，默认20、最多100；ID为字符串；时间使用UTC ISO-8601，模拟时间另列；金额为GBP定点十进制文本。更新使用expectedVersion，重要命令使用idempotencyKey。
-
-| 领域 | 入口 |
-|---|---|
-| 数据新鲜度 | `GET /data-status`（公开摘要） |
-| 自动同步管理 | `/admin/sync`、`/admin/sync/settings`、`/admin/sync/runs`、`/admin/sync/runs/{id}/records`、`/admin/sync/runs/{id}/{publish,hold,resume,reject,correct}`、`/admin/sync/overrides/clear` |
-| 训练助理 | `POST /me/lineup-saves/{id}/training/assistant`，传 `playerId/message/history`，只读生成回答和服务器预览 |
-| 健康与发布 | `/health`、`/releases/active` |
-| 身份 | `/registration`（GET规则与匿名CSRF、POST普通用户注册）、`/session`、`/me`、`/me/password` |
-| 现实目录与统计 | `/competitions`、`/seasons`、`/teams`、`/players`、`/matches`、`/standings`、`/leaderboards` |
-| FC | `/game/snapshots`、`/game/players`、`/game/attribute-definitions`、`/game/player-comparisons` |
-| 分析 | `/analytics/metrics`、`/analytics/players`，REAL与GAME分别查询 |
-| 个人与存档 | `/me/favorites`、`/me/lineups`；存档创建/启用/复制/归档细项见v1契约 |
-| 体能健康 | `/injury/model`、`/injury/players/{playerId}`、`/injury/teams/{teamId}`；伤情 `/me/lineup-saves/{lineupId}/injuries` 及 `.../{id}/complete`、`.../{id}` |
-| 模拟 | `/scenarios/{id}/market`、报价、财务、合同、租借、义务与extras接口 |
-| 管理 | `/admin/`下的来源、导入、审查、发布、账号与身份匹配 |
-
-常见错误：输入400、未登录401、无权限403、不存在404；版本、状态、幂等、占用冲突409；预算不足或规则拒绝422；依赖不可用503。空值和部分覆盖通常是正常业务状态，不能全部当404。恢复超时命令应先查回执，不另起重复交易。
-
-注册先 `GET /registration`，再用同一Cookie及返回的 `meta.csrfToken` 作为 `X-CSRF-Token` 发送 `POST /registration`。请求体仅接受 `username/password/confirmPassword`；角色固定USER，账号、个人空间成员及审计在独立事务中一起创建。成功返回 `registered/username/loginRequired`，不返回密码哈希或会话令牌，不自动登录。重复账号409，输入无效400，已登录注册403，过频429（Retry-After 60）；普通同源及CSRF检查继续适用。
+接口入口和错误处理见[技术架构与 API 契约](ARCHITECTURE.md#接口约定与定位)。
 
 ## 三域与数据库
 
@@ -40,6 +21,8 @@ API基址为实际门户的 `/football-portal/api/v1`。接口细项、参数与
 ReleaseManifest固定现实、目录、FC快照、身份映射版本；公开读取只见已发布版本。回退重新激活旧清单，不删除用户/模拟数据。模拟场景固定初始化版本，不受活动发布切换影响。
 
 ## 原始数据链路
+
+英超原始数据目录中的英文 README 保留上游项目原文，描述的是上游数据集；足球云使用的原包范围与处理口径以本节和实际输入为准。
 
 原包与解压CSV保持只读，原始目录说明继续保留。路径相对于仓库根目录：
 
@@ -68,7 +51,7 @@ ReleaseManifest固定现实、目录、FC快照、身份映射版本；公开读
 
 546×149原始单元保留，34项直接数值通过APPROVED白名单。加速、终结、短传、盘带、站立抢断、耐力可作为直接雷达轴，不称游戏原生六大总分。数值原样展示，不逐人归一化，不将缺轴补0。
 
-preferredposition、preferredfoot、日期码、skillmoves及复合字段未经同版本证据确认不解码。runtime统计中的587名英超球员不等于546人都有完整属性，不能为额外41人复制能力。
+FC26 特定版本的已知位置码通过 FC26-POSITIONS-1 解码，已知惯用脚、生日及入队日期码通过 FC26-BIO-1 解码；其他版本与未知码保留未知。skillmoves 及其他未确认复合字段保留原值。runtime统计中的587名英超球员不等于546人都有完整属性，不能为额外41人复制能力。
 
 REAL与GAME身份状态分UNMATCHED/CANDIDATE/CONFIRMED/REJECTED；同名、头像别名或数字碰撞不能确认业务身份。未匹配FC球员仍可独立查看；只有CONFIRMED挂接现实资料。已被发布或场景引用的匹配版本冻结，纠错建立新版本。
 
@@ -91,4 +74,4 @@ REAL与GAME身份状态分UNMATCHED/CANDIDATE/CONFIRMED/REJECTED；同名、头�
 
 ### 当前供应商模型目录
 
-`POST /agent/settings/models`（登录+CSRF，服务器调用前后复核会话）。请求：`provider`、`apiKey`、自定义接口的`baseUrl`，不要求`modelName`；Key留空仅可复用本人同供应商同接口已保存的Key。返回：`items[{id,label}]`、`partial`、`provider`、`notice`。请求只读供应商目录，不写用户配置。分页、响应与超时有限制，partial表示目录未穷尽；供应商拒绝/无此接口时手工填写。列表不证明模型支持全部Agent工具，需实际训练对话确认。
+模型目录请求与响应见[技术架构与 API 契约](ARCHITECTURE.md#当前供应商模型目录)。

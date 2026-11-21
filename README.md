@@ -4,7 +4,7 @@
 
 ## 启动与架构
 
-已完成配置后，双击 [启动足球云.cmd](启动足球云.cmd)。首次使用见[环境配置与启动](FootballCloud/docs/GETTING_STARTED.md)。按本机配置端口访问 `/football-portal/`。
+已完成配置后，双击 [启动足球云.cmd](启动足球云.cmd)。首次使用见[环境配置、启动与功能使用](FootballCloud/docs/GETTING_STARTED.md)。按本机配置端口访问 `/football-portal/`。
 
 ```text
 浏览器 → Tomcat 9 门户 → WildFly 10 远程 EJB → JPA／JNDI → MySQL
@@ -37,7 +37,7 @@ git switch -c feature/zhaoyangwang48-player-filter origin/main
 
 ### 2. 本地构建和测试
 
-首次运行按 [环境配置与启动](FootballCloud/docs/GETTING_STARTED.md) 配置自己的环境。在仓库根目录运行：
+首次运行按 [环境配置、启动与功能使用](FootballCloud/docs/GETTING_STARTED.md) 配置自己的环境。在仓库根目录运行：
 
 ```powershell
 .\FootballCloud\tools\build_peer.ps1 -Goal verify
@@ -92,6 +92,9 @@ git push -u origin feature/zhaoyangwang48-player-filter
 | 2026-11-04 | 弓泽冉补齐训练与市场布局、首次启动指南，王子晞合入团队版本。 | [改版区间](https://github.com/QDD29/FootballCloud/compare/50b22f3...200bfbc) · [PR #3](https://github.com/QDD29/FootballCloud/pull/3) |
 | 2026-11-11 | 孙凌云在 `v261111` 交付数据同步、训练助理和注册。 | [原始提交](https://github.com/QDD29/FootballCloud/commit/ba8b734) |
 | 2026-11-19 | 许世达将健康风险及伤病康复提交到主线，功能记录标注为 11 月 18 日。 | [原始提交](https://github.com/QDD29/FootballCloud/commit/2482f0e) |
+| 2026-11-20 | 合入实验二、三的门户技术与课程设计模式适配。 | [PR #5](https://github.com/QDD29/FootballCloud/pull/5) |
+| 2026-11-21 | 分批合入接口入口、查询与导入、门户内部代码和核心写入的保行为重构。 | [PR #6](https://github.com/QDD29/FootballCloud/pull/6) · [PR #7](https://github.com/QDD29/FootballCloud/pull/7) · [PR #8](https://github.com/QDD29/FootballCloud/pull/8) · [PR #9](https://github.com/QDD29/FootballCloud/pull/9) |
+| 2026-11-21 | 合入体能健康存档修复、验收脚本校正及 Agent 修复。 | [PR #10](https://github.com/QDD29/FootballCloud/pull/10) |
 
 [分支与合并图](https://github.com/QDD29/FootballCloud/network) · [仓库活动](https://github.com/QDD29/FootballCloud/activity) · [主线提交](https://github.com/QDD29/FootballCloud/commits/main/)
 
@@ -99,11 +102,23 @@ git push -u origin feature/zhaoyangwang48-player-filter
 
 | 位置 | 用途 |
 |---|---|
-| [FootballCloud/](FootballCloud/) | Maven 工程、运行配置、开发工具与文档。 |
-| [原始数据/](原始数据/) | FC26 能力与英超赛事原包。 |
-| [release/](release/) | 历史交付包清单和恢复脚本。 |
-| [资源使用说明.md](资源使用说明.md) | 数据和图片的用途、来源与署名。 |
-| [启动足球云.cmd](启动足球云.cmd) | 双击启动已配置的足球云环境。 |
-| [.gitattributes](.gitattributes)、[.gitignore](.gitignore) | 保持关键文件字节稳定，排除私有配置和本机构建产物。 |
+| [FootballCloud/](FootballCloud/) | Maven 工程、配置、脚本和文档 |
+| [原始数据/](原始数据/) | FC26 与英超原始输入 |
+| [release/](release/) | 历史交付包清单和恢复脚本 |
+| [资源使用说明](资源使用说明.md) | 数据和图片的用途、来源与署名 |
+| [启动足球云.cmd](启动足球云.cmd) | 启动已配置的本机环境 |
+| [.gitattributes](.gitattributes)、[.gitignore](.gitignore) | 保持关键文件字节稳定，排除私有配置和构建产物 |
 
-[目录与文件用途索引](FootballCloud/docs/目录索引.md) · [功能与使用](FootballCloud/docs/FEATURES_AND_USAGE.md) · [API 与数据](FootballCloud/docs/API_AND_DATA.md) · [开发与测试](FootballCloud/docs/DEVELOPMENT_AND_TESTING.md) · [运维](FootballCloud/docs/OPERATIONS.md) · [当前状态](FootballCloud/docs/PROJECT_STATUS.md)
+七个主要文档入口如下。
+
+| 文档 | 用途 |
+|---|---|
+| [项目 README](README.md) | 项目、团队和协作入口 |
+| [环境配置、启动与功能使用](FootballCloud/docs/GETTING_STARTED.md) | 环境准备、启动、功能操作和常见问题 |
+| [技术架构与 API 契约](FootballCloud/docs/ARCHITECTURE.md) | 八模块、调用链、接口、权限与错误 |
+| [数据来源、处理与发布](FootballCloud/docs/API_AND_DATA.md) | 原包、数据口径、身份及发布 |
+| [开发、测试与运维](FootballCloud/docs/DEVELOPMENT_AND_TESTING.md) | 开发流程、测试、部署与恢复 |
+| [课程要求与验收证据](FootballCloud/docs/COURSE_REQUIREMENTS.md) | 课程依据与项目对应 |
+| [项目当前状态](FootballCloud/docs/PROJECT_STATUS.md) | 当前功能、验收范围与已知限制 |
+
+[目录与文件用途索引](FootballCloud/docs/目录索引.md) · [历史审计](FootballCloud/audit/README.md) · [工程维护规则](FootballCloud/AGENTS.md)

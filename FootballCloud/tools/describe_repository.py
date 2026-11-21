@@ -64,13 +64,13 @@ FILES = {
     "资源使用说明.md": "数据和图片的用途、来源与署名",
     "目录索引.md": "逐目录查找仓库文件及中文用途",
     "AGENTS.md": "工程维护、数据、验证和提交规则",
-    "GETTING_STARTED.md": "安装依赖、首次配置及启动步骤",
-    "ARCHITECTURE.md": "八个模块的边界和跨层调用",
-    "FEATURES_AND_USAGE.md": "足球查询、模拟经营及助理使用",
-    "API_AND_DATA.md": "接口入口、数据口径与发布流程",
-    "CONTRACT_V1.md": "第一版接口与业务契约",
-    "DEVELOPMENT_AND_TESTING.md": "构建、开发与回归检查",
-    "OPERATIONS.md": "部署、迁移、备份和恢复步骤",
+    "GETTING_STARTED.md": "环境配置、启动及功能使用",
+    "ARCHITECTURE.md": "八模块架构、接口与权限契约",
+    "FEATURES_AND_USAGE.md": "功能使用说明的原路径入口",
+    "API_AND_DATA.md": "原始数据、来源口径与发布流程",
+    "CONTRACT_V1.md": "API 契约的原路径入口",
+    "DEVELOPMENT_AND_TESTING.md": "开发、测试、部署及运维",
+    "OPERATIONS.md": "部署运维说明的原路径入口",
     "COURSE_REQUIREMENTS.md": "课程要求、现有证据与待补项",
     "PROJECT_STATUS.md": "当前功能、验证入口和历史记录",
     "index.html": "足球云门户及各功能视图入口",
@@ -82,6 +82,14 @@ FILES = {
     "configure_peer.py": "生成成员运行配置及空库初始化文件",
     "database.py": "初始化、迁移和查询项目数据库",
     "check_repository.py": "检查链接、资源、模块和迁移完整性",
+    "verification_runtime.py": "隔离验收的时钟、数据与请求辅助",
+    "FootballCloudEnvironment.java": "组装体育云门户、身份和业务服务",
+    "FootballServiceConnection.java": "读取私有配置并连接远程 EJB",
+    "ICloud.java": "约定领域云的门户与服务入口",
+    "PortalServlet.java": "通过门户建造者输出用户页面",
+    "ServicePortalBuilder.java": "按门户部件和用户角色组装页面",
+    "ServicePortalDirector.java": "协调门户建造步骤",
+    "UserProfileServiceFacade.java": "统一协调登录、注册及用户资料请求",
     "describe_repository.py": "生成和核对中文目录索引",
     "package_project.py": "生成交付压缩包及校验清单",
     "runtime.ps1": "按私有配置启动指定运行组件",
@@ -140,7 +148,8 @@ def file_purpose(path):
     if path == PurePosixPath("README.md"):
         return "项目启动、架构、团队分工和协作时间线"
     if name == "README.md":
-        return directory_purpose(path.parent) + "说明"
+        purpose = directory_purpose(path.parent)
+        return purpose if purpose.endswith("说明") else purpose + "说明"
     if name == "pom.xml":
         return "Maven 模块、版本、依赖及构建配置"
     if ext == ".sql" and name[:1] == "V" and name[1:4].isdigit():
@@ -194,8 +203,28 @@ def render():
         purpose = "项目入口与基础配置" if str(path) == "." else directory_purpose(path)
         lines.extend([f"<details><summary>{label} · {purpose}</summary>", ""])
         if entries:
+            common = []
+            purpose = ""
+            course_roots = (
+                PurePosixPath("FootballCloud/audit/course-20260928"),
+                PurePosixPath("FootballCloud/audit/course-20261009_143808"),
+            )
+            media_root = PurePosixPath("FootballCloud/football-portal/src/main/webapp/assets/media")
+            if any(path == course or course in path.parents for course in course_roots):
+                common = [entry for entry in entries if entry.suffix.lower() == ".txt"]
+                purpose = "课程提取文本"
+            elif path == media_root or media_root in path.parents:
+                common = [entry for entry in entries if entry.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}]
+                purpose = "图片资源"
+            if len(common) < 8:
+                common = []
+            common_set = set(common)
             lines.append("~~~text")
-            lines.extend(f"{entry.name}  ·  {file_purpose(entry)}" for entry in entries)
+            for entry in entries:
+                if common and entry == common[0]:
+                    lines.append(f"{purpose}  ·  共 {len(common)} 项，按当前目录查看")
+                if entry not in common_set:
+                    lines.append(f"{entry.name}  ·  {file_purpose(entry)}")
             lines.extend(["~~~", ""])
         lines.extend(["</details>", ""])
     return "\n".join(lines)
