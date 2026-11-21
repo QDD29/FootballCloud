@@ -1,5 +1,7 @@
 # 绿茵云 Football Cloud
 
+> 本分支保留历史交付，工程用途说明见项目目录。
+
 完整项目私有交付仓库。源码、运行图片、原始业务数据、老师资料和交接文档位于本仓库目录；完整包包含全部资源及审计图片、构建产物，下载入口为[私有Release](https://github.com/QDD29/FootballCloud/releases/tag/delivery-20261013)。
 
 ## 数据与图片资源用途
