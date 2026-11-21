@@ -101,7 +101,7 @@ python tools/verify_trade_prd.py
 
 新增无服务回归为 `FplSnapshotTest`、`SyncPolicyTest`、`SyncStoreTest`、`FplPublicationTest`、`TrainingAssistantTest`，以及 `node tools/test_data_sync_ui.cjs`、`node tools/test_training_assistant_ui.cjs`。仅在需要只读核对官方来源时显式执行 `FplLiveContractTest`：Maven 参数 `-pl football-services -am -Dtest=FplLiveContractTest -Dsurefire.failIfNoSpecifiedTests=false -Dfpl.live=true test`。该检查只抽样一名球员，不等同全量同步、持久化、定时或重启验收。
 
-本机工作副本目录补充CSV存在CRLF与Git原始清单字节不一致时，不能改清单或放松导入校验。本轮使用Git原始blob生成忽略目录中的独立校验副本，并通过 `-DcatalogDataRoot=<副本目录>` 测试目录导入；原CSV保留。普通仓库检查仍会明确报告这些现有哈希不一致。默认Python临时目录若受限，先将TEMP/TMP指向项目内可写临时目录。
+如本机工作副本的目录补充 CSV 因换行导致与 Git 原始清单的字节不一致，应保留原清单并按实际差异排查。历史验收曾用 Git 原始 blob 在忽略目录中生成独立校验副本，通过 -DcatalogDataRoot 指定该副本。仓库检查应按本次实际结果记录。Python 临时目录受限时，可选择本机可写的临时目录。
 
 以下样例供独立测试环境使用。执行后记录本次实际结果，不将历史结果当作本次通过：
 
