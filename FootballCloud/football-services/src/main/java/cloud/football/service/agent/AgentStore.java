@@ -179,6 +179,11 @@ import java.util.*;
  public Work claim(String id,Actor actor){
   AgentRun r=owned(id,actor,true);long now=System.currentTimeMillis();if("RUNNING".equals(r.status)&&r.leaseUntil<now){r.status="READY";r.leaseId=null;}
   if(!"READY".equals(r.status))return null;guardCooldown(r,actor);AgentSettings settings=settings(actor);
+  if(AgentTradeClarification.needsNamedBuyer(r,repo.messages(id))){
+   String text="请指定接收球队的名称。已提供的球员、底价和其他条件会保留，指定球队后可以继续。";
+   step(r,"verified_trade_blocker",node(Json.map("missingField","counterpartyClubId")),node(Json.map("text",text)),"SUCCEEDED");
+   r.status="WAITING_INPUT";note(r,text);return null;
+  }
   if(negotiations!=null&&!AgentDialogue.factQuestion(r,repo.messages(id),repo.steps(id))&&negotiations.reconnect(r,actor,null)){r.status="WAITING_INPUT";note(r,negotiations.continuationMessage(r,actor));return null;}
   if(negotiations!=null&&r.requirementsJson!=null&&r.requirementsSequence==r.lastUserSequence&&!negotiations.hasForRun(r)&&AgentOfferContinuity.created(repo.steps(id)).isEmpty()){
    JsonNode before=AgentModelGateway.parse(r.requirementsJson);ObjectNode corrected=AgentOptionalTerms.bind(before,repo.messages(id));
@@ -207,7 +212,9 @@ import java.util.*;
  private void answerGate(AgentRun r,AgentModelGateway.Reply reply,boolean question){
   String hint=question?"请使用answer_question结束当前问题。若没有历史对象或指代不明确，不要猜ID，也不要重查无关名单：调用answer_question(topic=CLARIFY,clarification=PLAYER_REFERENCE)，不传playerIds/fields；范围不明确用SCOPE。只有对象已明确时才读取所问字段。澄清也必须调用这个工具，不以普通文字重试；不要重启选人或询问GOAL。":"本轮筛选或分析尚未取得有效数据，请按用户当前条件trade_read后scouting_reply；若只是资料追问请改用answer_question。";
   if(AgentRealStatistics.requested(AgentRecruitment.latestText(r,repo.messages(r.id))))hint="现实赛季统计必须用query_real_statistics，先METRICS了解已提供赛季与口径；查询/比较用明确seasonId和指标。生日、入队日期、惯用脚用answer_question或市场筛选，不能说数据库没有。";
-  if(AgentContractSearch.requested(AgentRecruitment.latestText(r,repo.messages(r.id))))hint="合同到期名单必须用search_contracts(query)读取并计算。保留用户位置和contractDaysMin/Max条件；恰好150天为150/150，150天内为0/150。不能用状态标签替代日期，也不能先读市场再用自由文字声称没有日期或没有结果。";
+  String latest=AgentRecruitment.latestText(r,repo.messages(r.id));
+  if(AgentContractSearch.requested(latest))hint="合同到期名单必须用search_contracts(query)读取。保留用户的位置、日期和人数限制；恰好150天为150/150，150天内为0/150。查询最早到期的指定人数时，无须编造截止日期。";
+  if(AgentScoutingContext.combinedRequest(latest))hint="本轮同时要求本队分析与外队候选。请读取 candidates，保留用户给出的完整预算上限、位置与人数，再调用scouting_reply。";
   ObjectNode wire=AgentScoutingContext.retext(reply.message,hint);wire.put("clarificationRejected",true);message(r,"assistant",null,wire,null);step(r,"answer_gate",Json.MAPPER.createObjectNode(),node(Json.map("code","VERIFIED_ANSWER_REQUIRED","businessWrites",false)),"FAILED");r.inputTokens+=reply.inputTokens;r.outputTokens+=reply.outputTokens;r.stepsThisTurn++;
   int attempts=0;for(AgentStep s:repo.steps(r.id))if(s.sequenceNumber>r.lastUserSequence&&"answer_gate".equals(s.toolName))attempts++;r.status=attempts>=3?"WAITING_INPUT":"READY";if(attempts>=3)note(r,"这次没能查到可核对的结果。问题和已有条件已保留，请补充要查询的对象或换一种问法。");r.leaseId=null;r.leaseUntil=0;
  }
@@ -220,7 +227,44 @@ import java.util.*;
   JsonNode fresh=trade.read(r,actor,args);if(!AgentScoutingContext.scoped(r,fresh)||fresh.path("latestUserSequence").asInt()!=r.lastUserSequence)throw new DomainException("AGENT_SCOUTING_STALE","未取得本轮当前存档报告，不能发布解释");
   step(r,"verified_scouting_read",args,fresh,"SUCCEEDED");return fresh;
  }
- private void scoutingNote(AgentRun r,JsonNode report){String text=AgentScoutingFacts.explain(report).path("text").asText();message(r,"assistant",text,AgentScoutingContext.canonical(text,report),null);}
+ private static final class ScoutingAnswer {
+  final JsonNode report;
+  final ObjectNode explanation;
+  ScoutingAnswer(JsonNode report){this.report=report;this.explanation=AgentScoutingFacts.explain(report);}
+  String text(){return explanation.path("text").asText();}
+ }
+ private ScoutingAnswer scoutingAnswer(AgentRun r,Actor actor,AgentScoutingContext.Selection selected,String text){
+  if(!AgentScoutingContext.combinedRequest(text))return new ScoutingAnswer(refreshScouting(r,actor,selected));
+  List<AgentStep> steps=repo.steps(r.id);
+  AgentScoutingContext.Selection candidates=AgentScoutingContext.currentReport(r,steps,"candidates");
+  if(candidates==null)throw new DomainException("AGENT_TOOL_ARGUMENTS","用户还要外队候选，请先按本轮位置和预算读取 candidates，再给出本队分析与候选。");
+  AgentScoutingContext.Selection squadReport=AgentScoutingContext.currentReport(r,steps,"squad_analysis");
+  JsonNode squad;
+  if(squadReport==null){
+   ObjectNode args=Json.MAPPER.createObjectNode().put("resource","squad_analysis");
+   if(candidates.step.argumentsJson!=null){
+    JsonNode metrics=AgentModelGateway.parse(candidates.step.argumentsJson).path("metrics");
+    if(metrics.isArray())args.set("metrics",metrics);
+   }
+   squad=trade.read(r,actor,args);
+   if(!AgentScoutingContext.scoped(r,squad)||!"squad_analysis".equals(squad.path("reportType").asText())||squad.path("latestUserSequence").asLong()!=r.lastUserSequence)throw new DomainException("AGENT_SCOUTING_STALE","未取得本轮本队阵容报告");
+   step(r,"verified_scouting_read",args,squad,"SUCCEEDED");
+  }else squad=refreshScouting(r,actor,squadReport);
+  // Give the paired reads distinct sequence numbers so the candidate remains the current selectable report.
+  r.nextSequence++;
+  ScoutingAnswer answer=new ScoutingAnswer(refreshScouting(r,actor,candidates));
+  String squadText=AgentScoutingFacts.explain(squad).path("text").asText();
+  for(JsonNode group:squad.path("squadAssessment").path("positionGroups")){
+   String position=group.path("position").asText(),label=group.path("label").asText();
+   if(!label.isEmpty()&&(text.contains(label)||java.util.regex.Pattern.compile("(?<![A-Za-z])"+java.util.regex.Pattern.quote(position)+"(?![A-Za-z])",java.util.regex.Pattern.CASE_INSENSITIVE).matcher(text).find())){
+    squadText=label+"已知可踢 "+group.path("eligibleCount").asInt()+" 人，当前阵型需要 "+group.path("requiredCount").asInt()+" 人。"
+      +group.path("depthNote").asText()+"\n"+squadText;
+    break;
+   }
+  }
+  answer.explanation.put("text","本队阵容与短板\n"+squadText+"\n\n外队候选\n"+answer.text());
+  return answer;
+ }
  private JsonNode selectCandidate(AgentRun r,Actor actor,JsonNode args,boolean userAction){JsonNode selected=AgentRecruitment.select(r,args,repo.messages(r.id),repo.steps(r.id),userAction);JsonNode player=trade.read(r,actor,node(Json.map("resource","player","id",selected.path("playerId").asText())));((ObjectNode)selected).put("direction",AgentRecruitment.eligible(r,player));return selected;}
  private void reorderQueue(AgentRun run,JsonNode selected){
   ObjectNode queue=AgentTransferQueue.current(run,repo.steps(run.id));if(queue==null)return;String id=selected.path("playerId").asText(),text=AgentRecruitment.latestText(run,repo.messages(run.id));ArrayNode rows=Json.MAPPER.createArrayNode();JsonNode chosen=null;
@@ -259,7 +303,8 @@ import java.util.*;
  public void finish(String id,String lease,Actor actor,AgentModelGateway.Reply reply,JsonNode external){
   AgentRun r=owned(id,actor,true);if(!active(r,lease))return;
   if(!AgentProviders.fingerprint(settings(actor)).equals(r.settingsFingerprint)){invalidate(r);r.status="PAUSED";note(r,"模型配置发生变化，本轮回复未执行，请继续任务。");return;}
-  AgentSafety.reply(reply);ObjectNode assistant=reply.message;JsonNode calls=assistant.path("tool_calls");boolean handoff=AgentRecruitment.current(r,repo.steps(id))!=null,scouting=!handoff&&(AgentScoutingContext.active(r,repo.steps(id),calls)||AgentScoutingContext.requested(r,repo.messages(id)));JsonNode verified=null;boolean tradeExplanation=AgentTradeFacts.requested(r,repo.messages(id));
+  AgentSafety.reply(reply);ObjectNode assistant=reply.message;JsonNode calls=assistant.path("tool_calls");boolean handoff=AgentRecruitment.current(r,repo.steps(id))!=null,scouting=!handoff&&(AgentScoutingContext.active(r,repo.steps(id),calls)||AgentScoutingContext.requested(r,repo.messages(id)));boolean tradeExplanation=AgentTradeFacts.requested(r,repo.messages(id));
+  String userText=AgentRecruitment.latestText(r,repo.messages(id));
   if(tradeExplanation||calls.size()==1&&"trade_explain".equals(calls.get(0).path("function").path("name").asText()))assistant=AgentScoutingContext.retext(assistant,"");
   if(tradeExplanation&&!scouting&&calls.size()==0){
    ObjectNode blocked=assistant.deepCopy();blocked.put("clarificationRejected",true).put("content","交易解释须调用trade_explain，不能以普通文字结束。具体交易须先读取实际报价再用OFFER和offerId；只解释资金及规则才用CONTEXT。只读请求不得写报价、修改授权或成交。");message(r,"assistant",null,blocked,null);step(r,"trade_explanation_gate",Json.MAPPER.createObjectNode(),node(Json.map("code","VERIFIED_TRADE_EXPLANATION_REQUIRED","businessWrites",false)),"FAILED");r.inputTokens+=reply.inputTokens;r.outputTokens+=reply.outputTokens;r.stepsThisTurn++;
@@ -271,8 +316,8 @@ import java.util.*;
   }
   boolean factualQuestion=AgentDialogue.factQuestion(r,repo.messages(id),repo.steps(id));
   if(calls.size()>0)assistant=AgentScoutingContext.retext(assistant,"");
-  if(calls.size()==0&&(AgentRealStatistics.requested(AgentRecruitment.latestText(r,repo.messages(id)))||AgentContractSearch.requested(AgentRecruitment.latestText(r,repo.messages(id)))||factualQuestion||scouting&&AgentScoutingContext.latest(r,repo.steps(id),true)==null)){answerGate(r,reply,factualQuestion);return;}
-  if(scouting&&calls.size()==0){AgentScoutingContext.Selection selected=AgentScoutingContext.latest(r,repo.steps(id),true);verified=refreshScouting(r,actor,selected);assistant=AgentScoutingContext.canonical(AgentScoutingFacts.explain(verified).path("text").asText(),verified);}
+  if(calls.size()==0&&(AgentRealStatistics.requested(userText)||AgentContractSearch.requested(userText)||factualQuestion||scouting&&(AgentScoutingContext.latest(r,repo.steps(id),true)==null||AgentScoutingContext.combinedRequest(userText)&&AgentScoutingContext.currentReport(r,repo.steps(id),"candidates")==null))){answerGate(r,reply,factualQuestion);return;}
+  if(scouting&&calls.size()==0){ScoutingAnswer answer=scoutingAnswer(r,actor,AgentScoutingContext.latest(r,repo.steps(id),true),userText);assistant=AgentScoutingContext.canonical(answer.text(),answer.report);}
   if(handoff&&calls.size()==0&&AgentTradeClarification.gate(r,repo.messages(id))){
    ObjectNode missing=AgentTradeClarification.missingQuestion(r,repo.messages(id),repo.steps(id));
    if(missing!=null){note(r,missing.path("text").asText());step(r,"verified_missing_terms",Json.MAPPER.createObjectNode(),missing,"SUCCEEDED");r.inputTokens+=reply.inputTokens;r.outputTokens+=reply.outputTokens;r.stepsThisTurn++;r.status="WAITING_INPUT";r.leaseId=null;r.leaseUntil=0;return;}
@@ -291,7 +336,7 @@ import java.util.*;
 
   if(calls.size()==0){r.status="WAITING_INPUT";r.leaseId=null;r.leaseUntil=0;if(r.pendingApprovalId==null&&java.util.regex.Pattern.compile("(?:已经?|现已)[^。！？；.;!?未不无\\n]{0,12}(?:生成|准备|创建)[^。！？；.;!?未不无\\n]{0,10}(?:最终)?确认卡").matcher(assistant.path("content").asText()).find())note(r,"尚未生成有效确认卡，本轮没有成交或付款。需要执行时请先明确交易条件；只有你确认有效卡片后才会执行。");return;}
   if(calls.size()!=1){for(JsonNode c:calls)toolMessage(r,c,node(Json.map("error","每轮只允许一个工具调用；本轮未执行任何动作")));r.status="READY";r.leaseId=null;return;}
-  JsonNode call=calls.get(0);String name=call.path("function").path("name").asText();JsonNode args=AgentModelGateway.parse(call.path("function").path("arguments").asText());JsonNode result,scoutingReport=null;String scoutingQuestion=null;JsonNode tradeReport=null,questionReport=null;
+  JsonNode call=calls.get(0);String name=call.path("function").path("name").asText();JsonNode args=AgentModelGateway.parse(call.path("function").path("arguments").asText());JsonNode result;ScoutingAnswer scoutingReport=null;String scoutingQuestion=null;JsonNode tradeReport=null,questionReport=null;
   if("trade_read".equals(name)){ObjectNode queued=AgentTransferQueue.current(r,repo.steps(id));if(queued!=null&&queued.path("selectedAtUserSequence").asInt()==r.lastUserSequence&&AgentScoutingContext.kind(args.path("resource").asText()))throw AgentMandate.denied("用户已选定清单，直接读取player/context核对当前资料，不重新排名或覆盖目标；缺少整组条件才澄清，有委托用delegate_trade");args=AgentScoutingContext.metricContext(r,AgentScoutingContext.bindReference(r,args,repo.messages(id),repo.steps(id)),repo.steps(id));result=trade.read(r,actor,args);}
   else if("trade_explain".equals(name)){String latestText=AgentRecruitment.latestText(r,repo.messages(id));if(AgentFollowupFacts.statusRequested(latestText)&&!"FOLLOWUPS".equals(args.path("mode").asText()))throw new DomainException("AGENT_CLARIFICATION_REQUIRED","用户要求实际后续状态，必须用FOLLOWUPS，不能用CONTEXT资金说明或OFFER报价方案代替");JsonNode next=AgentFollowupFacts.collection(latestText)?AgentFollowupFacts.continuation(r,repo.steps(id)):null;if(next!=null&&(!"FOLLOWUPS".equals(args.path("mode").asText())||!AgentFollowupCards.filters(next).equals(AgentFollowupCards.filters(args))||next.path("page").asInt()!=args.path("page").asInt(1)||args.has("targetId")))throw new DomainException("AGENT_CLARIFICATION_REQUIRED","清单未完成，继续使用参数 "+next.toString());if(AgentTradeFacts.specific(r,repo.messages(id))&&!Arrays.asList("OFFER","FOLLOWUPS").contains(args.path("mode").asText()))throw new DomainException("AGENT_CLARIFICATION_REQUIRED","用户要求解释具体交易，须使用OFFER或FOLLOWUPS读取实际目标，不能只给通用规则");if("FOLLOWUPS".equals(args.path("mode").asText())&&args.has("targetId")&&AgentFollowupFacts.collection(AgentRecruitment.latestText(r,repo.messages(id))))throw new DomainException("AGENT_CLARIFICATION_REQUIRED","用户要求多个后续事项，须省略targetId读取对应类型清单；不能只解释一项。有多页时按页继续，不能把一页当全部");tradeReport=trade.explain(r,actor,args);result=tradeReport;JsonNode followups=tradeReport.path("basis").path("followups");boolean more=followups.isObject()&&AgentFollowupFacts.collection(AgentRecruitment.latestText(r,repo.messages(id)))&&AgentFollowupFacts.continuationAfter(r,repo.steps(id),args,tradeReport)!=null;if(!more&&!AgentTradeFacts.continueTrading(r,repo.messages(id)))r.status="WAITING_INPUT";}
   else if("answer_question".equals(name)){questionReport=answers.answer(r,actor,args);result=questionReport;r.status="WAITING_INPUT";}
@@ -305,7 +350,7 @@ import java.util.*;
    if(handoff&&"CLARIFY".equals(args.path("mode").asText()))throw AgentMandate.denied("选定对象后请用clarify_trade核对具体缺失条件，不能用通用球探问题重复询问");
    String mode=Requests.text(args,"mode");
    if("CLARIFY".equals(mode)){if(args.has("reportId"))throw new DomainException("INVALID_INPUT","澄清问题不使用历史报告");String question=Requests.text(args,"questionKind");if("METRIC".equals(question))scoutingQuestion=AgentScoutingMetrics.clarify(Requests.text(args,"metricGroup"));else{if(args.has("metricGroup"))throw new DomainException("INVALID_INPUT","metricGroup仅用于METRIC澄清");scoutingQuestion=AgentScoutingFacts.clarify(question);}result=node(Json.map("clarification",true,"questionKind",question,"metricGroup",args.path("metricGroup"),"latestUserSequence",r.lastUserSequence));}
-   else if("EXPLAIN".equals(mode)){if(handoff&&AgentTradeClarification.gate(r,repo.messages(id)))throw new DomainException("AGENT_TOOL_ARGUMENTS","用户已经明确选定并要求买入，请保留原文条件，登记需求并开始谈判，不能以球探报告结束交易任务");if(args.has("questionKind")||args.has("metricGroup"))throw new DomainException("INVALID_INPUT","解释报告不接受澄清问题");AgentScoutingContext.Selection selected=AgentScoutingContext.latest(r,repo.steps(id),true);String reportId=Requests.text(args,"reportId");if(selected==null||!reportId.equals(selected.report.path("reportId").asText()))throw new DomainException("AGENT_SCOUTING_STALE","只能解释本轮最新报告，请重新查询并使用其reportId");scoutingReport=refreshScouting(r,actor,selected);result=node(Json.map("verified",true,"reportId",scoutingReport.path("reportId"),"latestUserSequence",r.lastUserSequence,"explanation",AgentScoutingFacts.explain(scoutingReport)));}
+   else if("EXPLAIN".equals(mode)){if(handoff&&AgentTradeClarification.gate(r,repo.messages(id)))throw new DomainException("AGENT_TOOL_ARGUMENTS","用户已经选定交易对象，请保留原文条件并登记需求，不能以球探报告结束交易任务");if(args.has("questionKind")||args.has("metricGroup"))throw new DomainException("INVALID_INPUT","解释报告不接受澄清问题");AgentScoutingContext.Selection selected=AgentScoutingContext.latest(r,repo.steps(id),true);String reportId=Requests.text(args,"reportId");if(selected==null||!reportId.equals(selected.report.path("reportId").asText()))throw new DomainException("AGENT_SCOUTING_STALE","只能解释本轮最新报告，请重新查询并使用其reportId");scoutingReport=scoutingAnswer(r,actor,selected,userText);result=node(Json.map("verified",true,"reportId",scoutingReport.report.path("reportId"),"latestUserSequence",r.lastUserSequence,"explanation",scoutingReport.explanation));}
    else throw new DomainException("INVALID_INPUT","解释模式须为EXPLAIN或CLARIFY");r.status="WAITING_INPUT";
   }
   else if("set_requirements".equals(name)){if(r.requirementsJson==null||r.requirementsSequence!=r.lastUserSequence||AgentModelGateway.parse(r.requirementsJson).path("unresolved").size()>0)args=AgentOptionalTerms.bind(args,repo.messages(id));AgentMandate.validate(args,r,repo.messages(id));AgentPurchaseRight.authorization(r,args,AgentRecruitment.current(r,repo.steps(id)),repo.messages(id));AgentRecruitment.mandate(r,args,repo.steps(id));if(r.requirementsJson==null||r.requirementsSequence!=r.lastUserSequence||AgentModelGateway.parse(r.requirementsJson).path("unresolved").size()>0){r.requirementsJson=args.toString();r.requirementsSequence=r.lastUserSequence;}result=node(Json.map("recorded",true,"unresolved",args.path("unresolved")));}
@@ -317,7 +362,12 @@ import java.util.*;
   }else throw new DomainException("FORBIDDEN","模型请求了未开放的能力");
   step(r,name,args,result,"SUCCEEDED");
   if("trade_read".equals(name)&&"candidates".equals(args.path("resource").asText())&&AgentRecruitment.current(r,repo.steps(id))==null){JsonNode named=AgentRecruitment.namedCurrent(r,repo.messages(id),repo.steps(id));if(named!=null){ObjectNode select=Json.MAPPER.createObjectNode().put("playerId",named.path("id").asText()).put("sourceQuote",AgentRecruitment.latestText(r,repo.messages(id)));JsonNode selected=selectCandidate(r,actor,select,false);step(r,"recruitment_select",select,selected,"SUCCEEDED");}}
-  toolMessage(r,call,result);if(questionReport!=null){ObjectNode wire=AgentProjectAnswers.canonical(questionReport);message(r,"assistant",wire.path("content").asText(),wire,null);}if(tradeReport!=null){ObjectNode wire=AgentTradeFacts.canonical(tradeReport);message(r,"assistant",wire.path("content").asText(),wire,null);}if(scoutingReport!=null)scoutingNote(r,scoutingReport);if(scoutingQuestion!=null){ObjectNode wire=Json.MAPPER.createObjectNode();wire.put("role","assistant").put("content",scoutingQuestion).put("scoutingQuestion",args.path("questionKind").asText());message(r,"assistant",scoutingQuestion,wire,null);}if("RUNNING".equals(r.status))r.status="READY";r.leaseId=null;r.leaseUntil=0;r.updatedAt=System.currentTimeMillis();repo.flush();
+  toolMessage(r,call,result);
+  if(!handoff&&"trade_read".equals(name)&&AgentScoutingContext.completeCombinedRead(userText,result)){
+   scoutingReport=scoutingAnswer(r,actor,AgentScoutingContext.currentReport(r,repo.steps(id),"candidates"),userText);
+   r.status="WAITING_INPUT";
+  }
+  if(questionReport!=null){ObjectNode wire=AgentProjectAnswers.canonical(questionReport);message(r,"assistant",wire.path("content").asText(),wire,null);}if(tradeReport!=null){ObjectNode wire=AgentTradeFacts.canonical(tradeReport);message(r,"assistant",wire.path("content").asText(),wire,null);}if(scoutingReport!=null)message(r,"assistant",scoutingReport.text(),AgentScoutingContext.canonical(scoutingReport.text(),scoutingReport.report),null);if(scoutingQuestion!=null){ObjectNode wire=Json.MAPPER.createObjectNode();wire.put("role","assistant").put("content",scoutingQuestion).put("scoutingQuestion",args.path("questionKind").asText());message(r,"assistant",scoutingQuestion,wire,null);}if("RUNNING".equals(r.status))r.status="READY";r.leaseId=null;r.leaseUntil=0;r.updatedAt=System.currentTimeMillis();repo.flush();
  }
  private boolean useBuyNegotiation(AgentRun r,JsonNode args,JsonNode previous){
   if(negotiations==null)return false;if(negotiations.hasForRun(r))return true;

@@ -22,6 +22,13 @@ final class AgentTradeClarification {
   return !informationOnly(AgentRecruitment.latestText(run,messages));
  }
  static boolean informationOnly(String text){return AgentContractSearch.requested(text)&&!Pattern.compile("买入|签下|买下|购买|卖出|租入|租出|开始谈判|继续谈判|确认成交").matcher(text).find()||AgentDialogue.informationQuestion(text)||AgentFollowupFacts.onlyQuery(text)||Pattern.compile("为什么|解释|说明|怎么算|费用构成|资金明细|查看|先别|暂停|停止|取消交易").matcher(text).find()&&!AgentFollowupFacts.requestsExecution(text)&&!Pattern.compile("(?:开始|继续|自动)(?:买入|交换|租借|出售|卖出|租入|租出)?(?:谈判|报价|交易|推进)|直接(?:推进|谈判|报价)").matcher(text).find();}
+ static boolean needsNamedBuyer(AgentRun run,List<AgentMessage> messages){
+  String text=AgentRecruitment.latestText(run,messages);
+  return Pattern.compile("出售|卖出|转出|卖掉|租出").matcher(text).find()
+    && !Pattern.compile("卖给|出售给|转给|转出给|租给|租出给|买方(?:是|为)|接收球队(?:是|为)").matcher(text).find()
+    && Pattern.compile("(?:替我|帮我|由你|你来|自行|自动).{0,24}(?:找|挑|选|确定).{0,12}(?:买方|买家|接收球队|接收方)|(?:买方|买家|接收球队|接收方).{0,10}(?:由你|你来|交给你)(?:选|决定|确定)").matcher(text).find()
+    && gate(run,messages);
+ }
  static ObjectNode state(AgentRun run){return (ObjectNode)Json.MAPPER.valueToTree(Json.map("currentTermsRecorded",run.requirementsJson!=null&&run.requirementsSequence==run.lastUserSequence,"policy","交易阶段提问前必须set_requirements登记已知条件，再clarify_trade。缺失字段才问；已知0/false不是缺失。旧合同与用户指定新合同不同不构成冲突。条件完整必须工具推进至最终确认，不能再次索要开始授权。冲突须同一最新用户消息的两个不同明确值，或当前真实失败步骤。"));}
  static ObjectNode state(AgentRun run,List<AgentStep> steps){ObjectNode state=state(run);ArrayNode missing=state.putArray("missingFields");if(run.requirementsJson!=null&&run.requirementsSequence==run.lastUserSequence){JsonNode terms=AgentModelGateway.parse(run.requirementsJson);for(JsonNode field:terms.path("unresolved"))if(FIELDS.containsKey(field.asText())&&applicable(field.asText(),terms)&&!known(terms,field.asText()))missing.add(field);}state.set("allowedQuestionFields",Json.MAPPER.valueToTree(FIELDS.keySet()));for(int i=steps.size()-1;i>=0;i--){AgentStep step=steps.get(i);if(step.sequenceNumber<=run.lastUserSequence)break;if(!"prepare_trade".equals(step.toolName))continue;if("SUCCEEDED".equals(step.status))break;if("FAILED".equals(step.status)){JsonNode error=AgentModelGateway.parse(step.resultJson).path("error");state.set("latestFailedTrade",Json.MAPPER.valueToTree(Json.map("blockedStepId",step.id,"code",error.path("code").asText(),"message",error.path("message").asText(),"instruction","若该错误确实阻塞交易，用clarify_trade引用这个blockedStepId；已知预算不属于missingFields，不得扩大授权。")));break;}}return state;}
  static ObjectNode missingQuestion(AgentRun run,List<AgentMessage> messages,List<AgentStep> steps){

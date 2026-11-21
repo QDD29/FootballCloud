@@ -5,10 +5,13 @@ import cloud.football.persistence.agent.*;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.*;
+import java.util.regex.Pattern;
 
 /** Deterministic limits supplement the model's interpretation of user intent. */
 public final class AgentMandate {
  private AgentMandate(){}
+ private static final Pattern OPENING_SALARY=Pattern.compile("先报|首报|起报|先提|先出|起薪|开价|首次报价|起始报价|初始报价");
+ private static final Pattern CEILING=Pattern.compile("上限|最高|最多|不超过|封顶");
  static DomainException denied(String s){return new DomainException("AGENT_CLARIFICATION_REQUIRED",s);}
  static BigDecimal money(JsonNode n,String key){
   try{String raw=n.path(key).asText();if(!raw.matches("[0-9]{1,16}(\\.[0-9]{1,2})?"))throw new IllegalArgumentException();return new BigDecimal(raw);}catch(Exception e){throw denied(key+" 须明确为非负金额，不能视为不限");}
@@ -47,12 +50,15 @@ public final class AgentMandate {
   for(int i=0;i<fields.length;i++){
    java.math.BigDecimal bound=null;String amount="([0-9]+(?:[,，][0-9]{3})*(?:\\.[0-9]{1,2})?)\\s*(万|亿|千|[kKmM])?";
    java.util.regex.Pattern[] patterns={java.util.regex.Pattern.compile("(?:"+labels[i]+")[^0-9，,。；;、\\n]{0,12}"+amount),java.util.regex.Pattern.compile(amount+"\\s*(?:英镑|GBP)?\\s*(?:的)?\\s*(?:完整|总)?(?:"+labels[i]+")",java.util.regex.Pattern.CASE_INSENSITIVE)};
-   for(AgentMessage message:history)if("user".equals(message.role)&&message.text!=null){java.util.SortedMap<Integer,java.math.BigDecimal> mentions=new java.util.TreeMap<Integer,java.math.BigDecimal>();for(java.util.regex.Pattern pattern:patterns){java.util.regex.Matcher found=pattern.matcher(message.text);while(found.find()){
+   for(AgentMessage message:history)if("user".equals(message.role)&&message.text!=null){SortedMap<Integer,BigDecimal> mentions=new TreeMap<>(),openingSalaries=new TreeMap<>();for(java.util.regex.Pattern pattern:patterns){java.util.regex.Matcher found=pattern.matcher(message.text);while(found.find()){
     if(i==1&&"SWAP".equals(m.path("operation").asText())){int start=Math.max(message.text.lastIndexOf('；',found.start()),Math.max(message.text.lastIndexOf(';',found.start()),message.text.lastIndexOf('。',found.start())));String prefix=message.text.substring(start+1,found.start());int outgoing=Math.max(prefix.lastIndexOf("送出"),Math.max(prefix.lastIndexOf("换出"),Math.max(prefix.lastIndexOf("转出"),prefix.lastIndexOf("筹码"))));int incoming=Math.max(prefix.lastIndexOf("转入"),Math.max(prefix.lastIndexOf("签入"),prefix.lastIndexOf("目标球员")));if(outgoing>=0&&outgoing>incoming)continue;}
     if(found.group(2)==null&&message.text.substring(found.end()).matches("^\\s*(?:年|%|％|个月|期|人|名).*$"))continue;java.math.BigDecimal value=new java.math.BigDecimal(found.group(1).replace(",","").replace("，",""));String unit=found.group(2);
     if("万".equals(unit))value=value.multiply(new java.math.BigDecimal("10000"));else if("亿".equals(unit))value=value.multiply(new java.math.BigDecimal("100000000"));else if("千".equals(unit)||"k".equalsIgnoreCase(unit))value=value.multiply(new java.math.BigDecimal("1000"));else if("m".equalsIgnoreCase(unit))value=value.multiply(new java.math.BigDecimal("1000000"));
-    mentions.put(found.start(),value);
-   }}if(!mentions.isEmpty())bound=mentions.get(mentions.lastKey());}
+    String phrase=found.group();
+    String lead=message.text.substring(Math.max(0,found.start()-12),found.start()).replaceFirst("^.*[，,。；;\\n]","");
+    if(i==1&&OPENING_SALARY.matcher(lead+phrase).find()&&!CEILING.matcher(phrase).find())openingSalaries.put(found.start(),value);
+    else mentions.put(found.start(),value);
+   }}if(!mentions.isEmpty())bound=mentions.get(mentions.lastKey());else if(bound==null&&!openingSalaries.isEmpty())bound=openingSalaries.get(openingSalaries.lastKey());}
    if(bound!=null&&(i==2?money(m,fields[i]).compareTo(bound)<0:money(m,fields[i]).compareTo(bound)>0))throw denied("需求中的"+fields[i]+"超出用户原文中明确的数值限制，外部资料和模型不能扩大授权");
   }
  }

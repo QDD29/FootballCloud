@@ -55,3 +55,16 @@ const questionRun={lineupId:'save-A',messages:[{role:'user',sequence:10,text:'�
 assert.equal(context.scoutingCards(questionRun).length,0,'Intermediate roster reads must not turn a short question into a report');
 questionRun.messages.push({role:'assistant',scoutingBasis:{reportId:'internal-only',latestUserSequence:10}});
 assert.equal(context.scoutingCards(questionRun).length,1,'An explicitly published analysis still has its report and selection controls');
+
+const pairedCandidate={...detailed,reportId:'paired',scenarioId:'scenario',clubId:'team',latestUserSequence:10};
+const pairedSquad={...squad,scenarioId:'scenario',clubId:'team'};
+const pairedSteps=[
+ {...step(pairedSquad),toolName:'verified_scouting_read',sequenceNumber:12},
+ {toolName:'scouting_reply',status:'SUCCEEDED',sequenceNumber:13,resultJson:'{}'},
+ {...step(pairedCandidate),toolName:'verified_scouting_read',sequenceNumber:13}
+];
+const pairedMessage={role:'assistant',text:'本队短板与外队候选',scoutingBasis:{reportId:'paired',latestUserSequence:10}};
+const pairedView=context.reportForMessage({lineupId:'save-A',steps:pairedSteps},pairedMessage);
+bubble=context.messageBubble(pairedMessage,10,'paired',pairedView);
+assert.match(text(bubble),/本队短板与外队候选/);
+assert.ok(!tags(bubble).includes('details'),'The combined result must stay visible without expanding the explanation');

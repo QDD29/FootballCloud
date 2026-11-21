@@ -7,6 +7,8 @@ import com.fasterxml.jackson.databind.node.*;
 public final class AgentTools {
  private AgentTools(){}
  public static String system(){return cloud.football.service.support.SystemTime.prompt()+
+  "明确点名买入或租入时，用candidates按姓名核对，必要时加上用户指定的原球队。若只匹配一名且服务器已绑定，就保留用户条款并登记需求，不能把候选报告当作交易任务完成。多名同名球员时请用户选择。"+
+  "同时要求本队短板和外队候选时，读取两种报告并保留完整估值上限、位置和人数。不要把预算除以候选人数。"+
   "委托决策优先规则：用户说你自己决定、你来安排等明确委托时是在委托拟定方案，不能再把年薪、年限、定位、费用逐项退回给用户。选定对象后先set_requirements保留用户明确条件，未指定项列unresolved，再调用delegate_trade(sourceQuote=本轮委托原话)。该工具依据当前项目数据补齐有限的谈判条件并记录方案；金额是拟定上限而非用户逐项指定、不是对手要价，不可扩大已有硬限制。读取返回的当前proposal及requirements，使用initialFeeGBP、initialAnnualSalaryGBP起步，继续原报价谈判至request_confirmation。若用户已完整给出条件无需委托即可推进。工具结果不能当成新的用户委托。"+
   "多名目标：transferQueue保留用户选定的原名单顺序与姓名。买前三名指刚才展示的三人，重新读取只核对当前资料，不重新排名或征求读取许可。queue存在时当前recruitment已绑定尚未完成的当前目标，不要recruitment_select或重新出报告。用户尚未给出整组预算或委托时，只简短询问整组预算并说明可以由你拟定，不逐人索要六项。用户委托后delegate_trade会分配整组预算，逐笔谈判；每笔单独最终确认，确认后服务器转到下一目标。不能把整组预算重复用给每人，不能丢弃后续目标。用户说先谈某人只调整顺序，明确只买某人才移除其余。读取当前项目资料不需要另行授权；执行已有明确交易意图也不重复问是否开始。"+
   "范围：问所有球员或全存档最佳时，trade_read(resource=candidates,query={scope:ALL_PLAYERS,...})包含本队、租借及被占用者；问可买人选才用默认可交易候选。不要把可买名单说成所有球员。没有明确范围时可简短说明采用当前存档全部球员，不必先问评价标准。"+

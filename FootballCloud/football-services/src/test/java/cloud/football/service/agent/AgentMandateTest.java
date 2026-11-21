@@ -16,6 +16,19 @@ public class AgentMandateTest {
  @Test public void fractionalContractLimitCannotBecomeAnIntegerSilently(){ObjectNode m=mandate();m.put("maxContractYears",2.5);AgentRun r=new AgentRun();r.lastUserSequence=1;AgentMessage u=new AgentMessage();u.role="user";u.text="买一名中场";denied(()->AgentMandate.validate(m,r,Arrays.asList(u)));}
  @Test public void followupCannotSwitchToAnotherPlayersClauseOrInstallment(){ObjectNode m=mandate();m.put("allowSelection",false);m.withArray("allowedPlayerIds").add("target");AgentMandate.followupPlayer(m,"target");denied(()->AgentMandate.followupPlayer(m,"other-player"));m.put("allowSelection",true);AgentMandate.followupPlayer(m,"other-player");}
  @Test public void salaryAndYearsCannotExceedMandate(){ObjectNode m=mandate(),o=offer();((ObjectNode)o.get("terms")).put("annualSalary","21");denied(()->AgentMandate.offer(m,"mine",o));((ObjectNode)o.get("terms")).put("annualSalary","20").put("contractYears",4);denied(()->AgentMandate.offer(m,"mine",o));}
+ @Test public void exchangeOpeningSalaryCannotReplaceTheExplicitCeiling(){
+  AgentRun run=new AgentRun();run.lastUserSequence=1;
+  for(String text:Arrays.asList("转入球员完整年薪上限500万英镑，年薪先报300万英镑。",
+      "转入球员年薪先报300万英镑，完整年薪上限500万英镑。",
+      "转入球员完整年薪上限500万英镑，先报300万英镑年薪。")){
+   AgentMessage user=new AgentMessage();user.role="user";user.text=text;
+   ObjectNode terms=mandate().put("operation","SWAP").put("maxAnnualSalary","5000000");
+   terms.putArray("sourceQuotes").add(text);
+   AgentMandate.validate(terms,run,Arrays.asList(user));
+   terms.put("maxAnnualSalary","6000000");
+   denied(()->AgentMandate.validate(terms,run,Arrays.asList(user)));
+  }
+ }
  @Test public void arbitraryTargetRequiresSelectionAuthority(){ObjectNode m=mandate();m.put("allowSelection",false);denied(()->AgentMandate.offer(m,"mine",offer()));m.withArray("allowedPlayerIds").add("target");AgentMandate.offer(m,"mine",offer());}
  @Test public void reversingTheCashPayerCannotBypassMinimumIncome(){ObjectNode m=mandate(),o=offer();m.put("operation","SELL").put("minIncome","10");o.put("fromClub","mine").put("toClub","other").put("playerId","outgoing");((ObjectNode)o.get("terms")).put("cashPayerClub","mine");denied(()->AgentMandate.offer(m,"mine",o));}
  @Test public void sellDirectionAndOutgoingProtectionAreEnforced(){ObjectNode m=mandate(),o=offer();m.put("operation","SELL").put("minIncome","81");o.put("fromClub","mine").put("toClub","other").put("playerId","outgoing");((ObjectNode)o.get("terms")).put("cashPayerClub","other");denied(()->AgentMandate.offer(m,"mine",o));m.put("minIncome","80");AgentMandate.offer(m,"mine",o);o.put("playerId","protected");denied(()->AgentMandate.offer(m,"mine",o));}

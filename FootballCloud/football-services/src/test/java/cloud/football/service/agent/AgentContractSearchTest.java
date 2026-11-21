@@ -10,6 +10,24 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class AgentContractSearchTest {
+ @Test public void earliestThreeLimitsAllVisibleGroupsAndDoesNotInventAnEndDate(){
+  String text="只列合同最早到期的三名外队球员。如果只有FC年份，注明仅年份。";
+  assertTrue(AgentContractSearch.requested("只列合同最早到期的3名球员"));
+  ObjectNode query=AgentContractSearch.query(json("{\"query\":{\"contractDaysMax\":36500}}"),text);
+  assertEquals(3,query.path("resultLimit").asInt());
+  assertEquals("TRADABLE",query.path("scope").asText());
+  assertFalse(query.has("contractDaysMax"));
+  ArrayNode rows=Json.MAPPER.createArrayNode();
+  for(int i=0;i<6;i++)rows.addObject().put("id","year-"+i).put("name","Year "+i).put("gameContractEndYear",2028+i);
+  rows.addObject().put("id","current-year").put("name","Current Year").put("gameContractEndYear",2026);
+  ObjectNode result=AgentContractExpiry.classify(query,rows,java.time.Instant.parse("2026-11-21T00:00:00Z").toEpochMilli(),java.time.ZoneOffset.UTC);
+  JsonNode card=AgentContractExpiry.card(result);
+  assertEquals(6,card.path("yearTotal").asInt());
+  assertEquals(2,card.path("yearPlayers").size());
+  assertEquals(1,card.path("possiblePlayers").size());
+  assertFalse(AgentContractExpiry.summary(result,query).contains("Year 2"));
+  assertFalse(AgentContractExpiry.summary(result,query).contains("2126"));
+ }
  @Test public void chineseTensAreNotMisreadAsTheLastDigit(){ObjectNode q=AgentContractSearch.query(json("{}"),"搜索合同十五年内到期的中锋",java.time.Instant.parse("2026-10-24T00:00:00Z").toEpochMilli(),Collections.emptyList(),1);assertEquals("2041-10-24",q.path("calendarWindow").path("endDate").asText());assertEquals(15,q.path("calendarWindow").path("amount").asInt());}
  @Test public void twoCalendarYearsAcrossLeapDayPreserveEarlierPositionAndScope(){cloud.football.persistence.agent.AgentStep step=new cloud.football.persistence.agent.AgentStep();step.toolName="search_contracts";step.status="SUCCEEDED";step.sequenceNumber=3;step.argumentsJson="{}";step.resultJson="{\"query\":{\"position\":\"ST\",\"scope\":\"ALL_PLAYERS\",\"contractDaysMin\":0,\"contractDaysMax\":150}}";ObjectNode q=AgentContractSearch.query(json("{\"query\":{\"contractDaysMax\":730}}"),"两年呢",java.time.Instant.parse("2026-10-24T14:09:50Z").toEpochMilli(),Arrays.asList(step),5);assertEquals(731,q.path("contractDaysMax").asInt());assertEquals(0,q.path("contractDaysMin").asInt());assertEquals("ST",q.path("position").asText());assertEquals("ALL_PLAYERS",q.path("scope").asText());assertEquals("2028-10-24",q.path("calendarWindow").path("endDate").asText());}
  @Test public void monthEndUsesCalendarAndDoesNotTreatAnExactYearAsWithin(){long clock=java.time.Instant.parse("2028-01-31T00:00:00Z").toEpochMilli();assertEquals(29,AgentContractSearch.query(json("{}"),"搜索所有合同1个月内到期的中锋",clock,Collections.emptyList(),1).path("contractDaysMax").asInt());ObjectNode q=AgentContractSearch.query(json("{}"),"搜索合同两年到期的中锋",clock,Collections.emptyList(),1);assertEquals(731,q.path("contractDaysMin").asInt());assertEquals(731,q.path("contractDaysMax").asInt());}
