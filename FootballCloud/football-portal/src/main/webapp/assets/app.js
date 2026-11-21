@@ -28,16 +28,22 @@
   function staleSession() { const error = new Error('登录状态已变化，旧请求已丢弃。'); error.stale = true; return error; }
   function applySession(user, csrfToken, workspaces) {
     const changed = !sessionKnown || JSON.stringify([session.user, session.csrfToken, session.workspaces]) !== JSON.stringify([user, csrfToken, workspaces]);
-    sessionKnown = true; if (!changed) return;
-    if (changed) session.revision++;
-    session.user = user; session.csrfToken = csrfToken; session.workspaces = workspaces;
+    sessionKnown = true;
+    if (!changed) return;
+    session.revision++;
+    session.user = user;
+    session.csrfToken = csrfToken;
+    session.workspaces = workspaces;
+    renderSession(user);
+    window.dispatchEvent(new CustomEvent('fc:session', { detail: { user, workspaces, revision: session.revision } }));
+  }
+  function renderSession(user) {
     els.userLabel.textContent = user ? safeText(user.displayName || user.username, '已登录') : '访客';
     els.userLabel.title = els.userLabel.textContent;
     $('#logout-button').hidden = !user; $('#account-action').hidden = Boolean(user); $('#account-action').textContent = '登录';
     const role = user && user.role;
     applyPortalAudience($('[data-nav="admin"]'), role, ['ADMIN', 'MAINTAINER']);
     applyPortalAudience($('[data-nav="users"]'), role, ['ADMIN']);
-    window.dispatchEvent(new CustomEvent('fc:session', { detail: { user, workspaces, revision: session.revision } }));
   }
   function applyPortalAudience(link, role, templateRoles) {
     const audience = link.dataset?.portalRoles;
@@ -185,10 +191,7 @@
     const identityRequest = path === '/me' || path === '/session' || path === '/me/password';
     const identityWrite = method !== 'GET' && (path === '/session' || path === '/me/password');
     if (identityWrite) sessionReadSerial++;
-    const isForm = typeof FormData !== 'undefined' && options.body instanceof FormData;
-    const headers = { Accept: 'application/json', ...(options.body && !isForm ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) };
-    if (owner && privateRequest && path !== '/me') headers['X-Actor-Id'] = owner;
-    if (!['GET', 'HEAD', 'OPTIONS'].includes(method) && session.csrfToken) headers['X-CSRF-Token'] = session.csrfToken;
+    const headers = requestHeaders(options, method, owner, privateRequest && path !== '/me');
     const response = await fetch(`${API_BASE}${path}`, { ...options, method, credentials: 'same-origin', headers });
     let body;
     try { body = await response.json(); } catch (_) { body = null; }
@@ -206,6 +209,18 @@
     if (identityWrite) { clearSession(); if (sessionChannel) sessionChannel.postMessage({ changed: true }); }
     setConnection('ready', '业务服务已连接');
     return body;
+  }
+
+  function requestHeaders(options, method, owner, sendActor) {
+    const isForm = typeof FormData !== 'undefined' && options.body instanceof FormData;
+    const headers = {
+      Accept: 'application/json',
+      ...(options.body && !isForm ? { 'Content-Type': 'application/json' } : {}),
+      ...(options.headers || {})
+    };
+    if (owner && sendActor) headers['X-Actor-Id'] = owner;
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(method) && session.csrfToken) headers['X-CSRF-Token'] = session.csrfToken;
+    return headers;
   }
 
   function updateWarnings(warnings) {
@@ -1276,29 +1291,23 @@
     try { await api('/session', { method: 'DELETE' }); await loadUser(); announce('已退出登录。', false); }
     catch (error) { announce(failureMessage(error)); }
   });
-  const initialFragment = location.hash.slice(1);
-  if (['competitions', 'teams', 'players', 'schedule', 'leaderboards', 'standings'].includes(initialFragment)) navigate('real', initialFragment, initialFragment === 'schedule' ? 'matches' : initialFragment);
-  else if (initialFragment === 'home') navigate('home', 'home');
-  else if (initialFragment === 'market') navigate('simulation', 'market');
-  else if (initialFragment === 'training') navigate('training', 'training');
-  else if (initialFragment === 'workspace') navigate('personal', 'workspace');
-  else if (initialFragment === 'admin') navigate('admin', 'admin');
-  else if (initialFragment === 'users') navigate('users', 'users');
-  else if (initialFragment === 'game-comparison') navigate('game', 'game-comparison');
-  else if (initialFragment === 'game') navigate('game', 'game');
-  else if (initialFragment === 'analysis') navigate('analytics', 'analysis');
-  else navigate('home', 'home');
-
-  // Keep directly edited/bookmarked hash routes in sync without handling the skip link.
-  window.addEventListener('hashchange', () => {
+  const hashViews = {
+    'game-comparison': 'game', home: 'home', training: 'training', market: 'simulation',
+    workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics'
+  };
+  function navigateFromHash(initial) {
     const fragment = location.hash.slice(1);
     if (['competitions', 'teams', 'players', 'schedule', 'leaderboards', 'standings'].includes(fragment)) {
       navigate('real', fragment, fragment === 'schedule' ? 'matches' : fragment);
-    } else {
-      const targets = { 'game-comparison': 'game', home: 'home', training: 'training', market: 'simulation', workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics' };
-      if (targets[fragment]) navigate(targets[fragment], fragment);
+    } else if (initial && !Object.prototype.hasOwnProperty.call(hashViews, fragment)) {
+      navigate('home', 'home');
+    } else if (hashViews[fragment]) {
+      navigate(hashViews[fragment], fragment);
     }
-  });
+  }
+  navigateFromHash(true);
+  // 地址栏变化时同步已支持的视图，跳过页面内部锚点。
+  window.addEventListener('hashchange', () => navigateFromHash(false));
 
   els.filters.addEventListener('submit', event => {
     event.preventDefault();

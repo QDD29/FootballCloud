@@ -455,6 +455,9 @@
     const root = $('#trade-budget-readout'), finance = state.finance;state.workspace?.setFinance(finance);
     if (!root) return;
     renderWorkbenchFinance();
+    renderBudgetReadout(root, finance);
+  }
+  function renderBudgetReadout(root, finance) {
     root.replaceChildren();
     if (!finance) { root.textContent = '预算尚未读取。'; return; }
     if (!finance.initialized) { root.textContent = '该存档预算未就绪，请在我的空间完成创建。'; return; }
@@ -465,7 +468,6 @@
       const number = document.createElement('strong'); number.textContent = money(value);
       item.append(name, number); root.append(item);
     });
-
   }
   function renderTradeRoster() {
     syncTradeDesk();
@@ -994,6 +996,21 @@
       return false;
     }
   }
+  function resetScenarioDirectories() {
+    state.editingOffer = null;
+    state.rules = null;
+    renderTradeWorkbench(null);
+    state.candidates = [];
+    state.offers = [];
+    els.marketRows.replaceChildren();
+    els.offerRows.replaceChildren();
+    els.transfers.replaceChildren();
+    els.shortlistPlayer.replaceChildren();
+    els.offerPlayer.replaceChildren(new Option('选择可报价球员', ''));
+    els.offerPlayer.disabled = false;
+    els.targetClub.disabled = false;
+    refreshOfferButton();
+  }
   async function selectScenario(id, navigation) {
     if (!id || !state.selectedSave || state.selectedSave.saveManaged !== true || state.selectedSave.contextId !== id) return false;
     navigation = navigation || beginTradeEntry();
@@ -1001,7 +1018,7 @@
     const serial = ++state.serial;
     state.scenarioLoading = !state.scenario || state.scenario.id !== id; syncTradeDesk();
     invalidateDirectories(); state.playerCandidates.clear();
-    if (!state.scenario || state.scenario.id !== id) { state.editingOffer = null; state.rules = null; renderTradeWorkbench(null); state.candidates = []; state.offers = []; els.marketRows.replaceChildren(); els.offerRows.replaceChildren(); els.transfers.replaceChildren(); els.shortlistPlayer.replaceChildren(); els.offerPlayer.replaceChildren(new Option('选择可报价球员', '')); els.offerPlayer.disabled = false; els.targetClub.disabled = false; refreshOfferButton(); }
+    if (!state.scenario || state.scenario.id !== id) resetScenarioDirectories();
     showStatus($('#trade-context-status'), '正在加载存档球队与交易状态…');
     try {
       const [scenarioResponse, clubResponse, clockResponse, rulesResponse] = await Promise.all([
@@ -1239,11 +1256,7 @@
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? '' : date.toISOString();
   }
-  async function createOffer(event) {
-    event.preventDefault();
-    if (!state.scenario || state.savingOffer) return;
-    const operation = tradeOperationContext(null); if (!operation) return;
-    const draft = state.draftGeneration || 0, editingAtStart = state.editingOffer && state.editingOffer.id || null;
+  function readOfferDraft() {
     const form = new FormData(els.offerForm);
     const toClub = els.targetClub.value || '';
     const actingClub = selectedClubId();
@@ -1274,6 +1287,16 @@
     if (Math.abs(sum - Number(fee)) > 0.001) { showStatus(els.offerStatus, '立即支付与后续分期之和必须等于模拟总费用。', true); return; }
     const extras = readTradeExtras(els.offerForm.tradeExtrasHost, els.offerStatus); if (!extras) return;
     if (extras.useReleaseClause && Number(fee)<Number(els.offerForm.tradeExtrasHost.releaseAmount)) {showStatus(els.offerStatus,'报价须达到已设定的模拟解约金。',true);return;}
+    return { candidate, toClub, actingClub, type, fee, upfrontAmount, installments, extras, expiresAt, loanEndAt };
+  }
+  async function createOffer(event) {
+    event.preventDefault();
+    if (!state.scenario || state.savingOffer) return;
+    const operation = tradeOperationContext(null); if (!operation) return;
+    const draft = state.draftGeneration || 0, editingAtStart = state.editingOffer && state.editingOffer.id || null;
+    const values = readOfferDraft();
+    if (!values) return;
+    const { candidate, toClub, actingClub, type, fee, upfrontAmount, installments, extras, expiresAt, loanEndAt } = values;
     const navigation=state.workspace?.version();
     const saveSerial = state.offerSaveSerial = (state.offerSaveSerial || 0) + 1;
     const current = () => saveSerial === state.offerSaveSerial && operation.isContextCurrent() && draft === (state.draftGeneration || 0)
