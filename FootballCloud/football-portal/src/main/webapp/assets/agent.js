@@ -386,7 +386,7 @@
   });sourceInfo.append(el('p',report.note,'agent-hint'));if(report.metricNote)sourceInfo.append(el('p',report.metricNote,'agent-hint'));card.append(list,sourceInfo);return card;
  }
  function scoutingBrief(report) {
-  if(!report||!report.verifiedExplanation||!['SCOUTING_FACTS_V1','SCOUTING_FACTS_V2'].includes(report.verifiedExplanation.version))return null;
+  if(!report||report.includesSquadAnalysis||!report.verifiedExplanation||!['SCOUTING_FACTS_V1','SCOUTING_FACTS_V2'].includes(report.verifiedExplanation.version))return null;
   const players=report.players||[],kind=report.reportType;
   if(kind==='squad_analysis'){const s=report.summary||{},f=report.finance||{},a=report.squadAssessment;let text=`球队共有 ${s.totalPlayers} 人${s.complete?'':'，本次只读取其中 '+s.observedPlayers+' 人'}，已知总评均值 ${s.meanKnownOverall==null?'—':s.meanKnownOverall}。\n可用预算 ${money(f.availableBudget)}。`;if(a&&a.version==='SQUAD_ASSESSMENT_V1'){text+='\n'+a.coverageText;const recommendations=a.recommendations||[],lines=[...recommendations.filter(r=>['POSITION_GAP','DEPTH'].includes(r.kind)).slice(0,1),...recommendations.filter(r=>!['COVERAGE','POSITION_GAP','DEPTH'].includes(r.kind)).slice(0,3)];for(const r of lines)text+='\n'+r.text;}else if(!Object.keys(s.knownPositions||{}).length)text+='\n缺少位置资料，暂时无法判断哪个位置需要补强。';return text;}
   if(kind==='candidates'&&players.length&&report.criteria&&report.criteria.sortBy==='overallrating'&&report.criteria.sortDirection==='desc'){return (report.criteria.scope==='ALL_PLAYERS'?'在当前存档全部球员中':'在当前可交易候选中')+'，按总评降序：'+players.map(p=>p.name+'（'+(p.gameAttributes&&p.gameAttributes.overallrating!=null?p.gameAttributes.overallrating:'—')+'）').join('、')+'。同分球员不分高下。';}
@@ -405,7 +405,23 @@
  }
  function reportForMessage(run,message){
   if(!message.scoutingBasis||!message.scoutingBasis.reportId)return null;
-  for(let i=run.steps.length-1;i>=0;i--){const s=run.steps[i];if(s.status!=='SUCCEEDED'||!['trade_read','verified_scouting_read'].includes(s.toolName))continue;try{const r=JSON.parse(s.resultJson);if(r.saveId===run.lineupId&&r.reportId===message.scoutingBasis.reportId&&Number(r.latestUserSequence)===Number(message.scoutingBasis.latestUserSequence))return r;}catch(_){} }return null;
+  for(let i=run.steps.length-1;i>=0;i--){
+   const step=run.steps[i];
+   if(step.status!=='SUCCEEDED'||!['trade_read','verified_scouting_read'].includes(step.toolName))continue;
+   try{
+    const report=JSON.parse(step.resultJson);
+    if(report.saveId!==run.lineupId||report.reportId!==message.scoutingBasis.reportId||Number(report.latestUserSequence)!==Number(message.scoutingBasis.latestUserSequence))continue;
+    const prior=run.steps.find(candidate=>candidate.status==='SUCCEEDED'&&candidate.toolName==='verified_scouting_read'&&Number(candidate.sequenceNumber)===Number(step.sequenceNumber)-1);
+    if(report.reportType==='candidates'&&step.toolName==='verified_scouting_read'&&prior){
+     try{
+      const squad=JSON.parse(prior.resultJson);
+      report.includesSquadAnalysis=squad.reportType==='squad_analysis'&&squad.saveId===report.saveId&&squad.scenarioId===report.scenarioId&&squad.clubId===report.clubId&&Number(squad.latestUserSequence)===Number(report.latestUserSequence);
+     }catch(_){}
+    }
+    return report;
+   }catch(_){}
+  }
+  return null;
  }
  function messageBubble(m, latest, currentReportId, report) {
   if(m.internal||m.text==='需求已更新，正在按本轮条件重新查询；旧报告不作为当前推荐或比较依据。'||m.role==='tool'||m.role==='assistant'&&m.toolName)return null;

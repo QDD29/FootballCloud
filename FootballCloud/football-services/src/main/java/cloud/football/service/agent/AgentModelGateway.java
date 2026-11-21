@@ -58,8 +58,14 @@ public class AgentModelGateway {
    }
    ArrayNode declarations=b.putArray("tools").addObject().putArray("functionDeclarations");for(JsonNode tool:tools)declarations.add(tool.path("function"));if(tools.size()==0)b.remove("tools");return b;
   }
-  b.put("stream",false);b.put("max_tokens",4096);if("DEEPSEEK".equals(s.provider))b.putObject("thinking").put("type","disabled");
-  if("OPENAI_CHAT".equals(s.provider))b.put("parallel_tool_calls",false);
+  b.put("stream",false);
+  if("OPENAI_CHAT".equals(s.provider)){
+   b.put("max_completion_tokens",4096);
+   if(tools.size()>0)b.put("parallel_tool_calls",false);
+   // Luna's Chat endpoint only accepts function calls with reasoning disabled.
+   if(tools.size()>0&&s.modelName.matches("gpt-6-luna(?:-[0-9]{4}-[0-9]{2}-[0-9]{2})?"))b.put("reasoning_effort","none");
+  }else b.put("max_tokens",4096);
+  if("DEEPSEEK".equals(s.provider))b.putObject("thinking").put("type","disabled");
   ArrayNode history=b.putArray("messages");history.addObject().put("role","system").put("content",system);
   for(JsonNode m:messages){ObjectNode copy=m.deepCopy();copy.remove("native");copy.remove("nativeProvider");copy.remove("name");if(!"DEEPSEEK".equals(s.provider))copy.remove("reasoning_content");if("assistant".equals(copy.path("role").asText())&&copy.path("content").asText().isEmpty()&&copy.has("tool_calls"))copy.putNull("content");history.add(copy);}
   if(tools.size()>0)b.set("tools",tools);return b;

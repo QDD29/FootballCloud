@@ -51,5 +51,22 @@ public class AgentRecruitmentTest {
  @Test public void handoffRequiresExplicitFeesRoleAndDuration()throws Exception{Fixture f=new Fixture();f.select();for(String field:new String[]{"contractYears","signingFee","agentFee","squadRole"}){ObjectNode m=f.mandate();m.remove(field);reject(()->AgentRecruitment.mandate(f.repo.run,m,f.repo.steps));}}
  @Test public void recordedContractTermsCannotSilentlyChangeDuringNegotiation()throws Exception{Fixture f=new Fixture();f.select();ObjectNode m=f.mandate();ObjectNode offer=json("{\"type\":\"PERMANENT\",\"fromClub\":\"other\",\"toClub\":\"club\",\"playerId\":\"a\",\"fee\":\"100\",\"terms\":{\"annualSalary\":\"1000\",\"contractYears\":2,\"signingFee\":\"200\",\"agentFee\":\"100\",\"squadRole\":\"ROTATION\"}}");AgentMandate.offer(m,"club",offer);for(String field:new String[]{"contractYears","signingFee","agentFee","squadRole"}){ObjectNode changed=offer.deepCopy();((ObjectNode)changed.path("terms")).put(field,"squadRole".equals(field)?"CORE":"1");reject(()->AgentMandate.offer(m,"club",changed));}}
  @Test public void fullNameBuyCanBindOneVerifiedCurrentTurnMatchWithoutSecondSelection()throws Exception{Fixture f=new Fixture();f.user("买入Alice，预算十万，开始谈判");ObjectNode current=f.report.deepCopy();current.put("latestUserSequence",f.repo.run.lastUserSequence);current.putArray("players").addObject().put("id","a").put("name","Alice");current.putObject("meta").put("total",1);f.addReport(current);assertNotNull(AgentRecruitment.namedCurrent(f.repo.run,f.repo.messages,f.repo.steps));ObjectNode args=json("{\"playerId\":\"a\",\"sourceQuote\":\"买入Alice\"}");JsonNode result=AgentRecruitment.select(f.repo.run,args,f.repo.messages,f.repo.steps,false);assertEquals("a",result.path("playerId").asText());assertFalse(result.path("financialAuthorization").asBoolean());}
+ @Test public void namedLoanInBindsOnlyTheCurrentVerifiedCandidate()throws Exception{
+  Fixture f=new Fixture();f.user("我要租入 Alice，成交先让我确认。");
+  ObjectNode current=f.report.deepCopy().put("latestUserSequence",f.repo.run.lastUserSequence);
+  current.putArray("players").addObject().put("id","a").put("name","Alice");
+  current.putObject("meta").put("total",1);f.addReport(current);
+  JsonNode selected=AgentRecruitment.select(f.repo.run,json("{\"playerId\":\"a\",\"sourceQuote\":\"租入 Alice\"}"),f.repo.messages,f.repo.steps,false);
+  assertEquals("a",selected.path("playerId").asText());assertFalse(selected.path("financialAuthorization").asBoolean());
+ }
+ @Test public void buyerDelegationStopsWithOneSpecificQuestionAndNoOffer()throws Exception{
+  Fixture f=new Fixture();f.user("卖出 Alice，最低收入100万英镑，你可在本存档替我选合适买方。");
+  assertNull(f.store.claim("agent-test",f.actor));
+  assertEquals("WAITING_INPUT",f.repo.run.status);
+  assertTrue(f.repo.messages.get(f.repo.messages.size()-1).text.contains("接收球队"));
+  assertEquals(0,f.reads.prepared);
+  f.user("买方是 Sunderland，其他条件保留。");
+  assertNotNull(f.store.claim("agent-test",f.actor));
+ }
  @Test public void currentTurnOrdinalOrPartialPageCannotSilentlyBindANewRanking()throws Exception{for(String text:new String[]{"买入第1名Alice","先别买入Alice","只查Alice，不买"}){Fixture f=new Fixture();f.user(text);ObjectNode current=f.report.deepCopy();current.put("latestUserSequence",f.repo.run.lastUserSequence);current.putArray("players").addObject().put("id","a").put("name","Alice");current.putObject("meta").put("total",1);f.addReport(current);assertNull(AgentRecruitment.namedCurrent(f.repo.run,f.repo.messages,f.repo.steps));}Fixture f=new Fixture();f.user("买入Alice");ObjectNode current=f.report.deepCopy();current.put("latestUserSequence",f.repo.run.lastUserSequence);current.putArray("players").addObject().put("id","a").put("name","Alice");current.putObject("meta").put("total",2);f.addReport(current);assertNull(AgentRecruitment.namedCurrent(f.repo.run,f.repo.messages,f.repo.steps));}
 }

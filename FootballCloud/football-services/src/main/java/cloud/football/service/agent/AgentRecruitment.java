@@ -32,9 +32,9 @@ final class AgentRecruitment {
   throw clarify("只能选择这份报告中的球员，请明确姓名或序号");
  }
  static String latestText(AgentRun run,List<AgentMessage> messages){for(AgentMessage m:messages)if("user".equals(m.role)&&m.sequenceNumber==run.lastUserSequence)return m.text;return "";}
- /** A full-name purchase can bind a unique fresh lookup without asking the user to select it again. */
+ /** An explicit purchase or loan-in of a full name may bind one verified current-turn candidate. */
  static JsonNode namedCurrent(AgentRun run,List<AgentMessage> messages,List<AgentStep> steps){
-  String text=latestText(run,messages);if(!Pattern.compile("买入|买下|签下|购买").matcher(text).find()||Pattern.compile("只看|只查|先看|不要报价|不买|别买|第[一二三四五六七八九十0-9]|前[一二三四五六七八九十0-9]").matcher(text).find())return null;
+  String text=latestText(run,messages);if(!Pattern.compile("买入|买下|签下|购买|租入|租进|租来|租下").matcher(text).find()||Pattern.compile("只看|只查|先看|只分析|不要报价|不买|别买|不租|别租|第[一二三四五六七八九十0-9]|前[一二三四五六七八九十0-9]").matcher(text).find())return null;
   AgentScoutingContext.Selection latest=AgentScoutingContext.latest(run,steps,true);if(latest==null||latest.report.path("latestUserSequence").asLong()!=run.lastUserSequence||!"candidates".equals(latest.report.path("reportType").asText())||latest.report.path("players").size()!=1||latest.report.path("meta").path("total").asInt()!=1)return null;
   JsonNode player=latest.report.path("players").get(0);String name=player.path("name").asText();if(name.length()<2||!text.toLowerCase(Locale.ROOT).contains(name.toLowerCase(Locale.ROOT)))return null;
   try{return player.path("id").asText().equals(choice(latest.report,text))?player:null;}catch(DomainException ambiguous){return null;}
