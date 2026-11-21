@@ -40,16 +40,111 @@ import javax.ejb.*;import java.nio.file.*;import java.util.*;import com.fasterxm
  public void checkPublishedMapping(String version){if(version==null)return;for(ReleaseManifest release:repo.releases())if(version.equals(release.identityMappingVersion))return;throw new DomainException("DATASET_INVALID","身份映射版本尚未被发布清单固定");}
  public ApiResponse handle(ApiRequest r,Actor actor){if(r.path.equals("/releases/active")){Requests.method(r,"GET");return Json.ok(r,active());}Requests.maintainer(actor);JsonNode b=Json.body(r);
   if(r.path.equals("/admin/artifacts")){Requests.method(r,"POST");String type=Requests.text(b,"type");if(!Arrays.asList("REAL","GAME","CATALOG").contains(type))throw new DomainException("INVALID_INPUT","来源类型无效");Path path;String source=b.path("source").asText("");if(source.equals("BUNDLED_REAL")&&type.equals("REAL"))path=Paths.get(System.getProperty("football.real.zip"));else if(source.equals("BUNDLED_GAME")&&type.equals("GAME"))path=Paths.get(System.getProperty("football.game.zip"));else{String upload=Requests.text(b,"uploadId");if(!upload.matches("[a-f0-9-]{36}"))throw new DomainException("INVALID_INPUT","uploadId无效");path=Paths.get(System.getProperty("football.uploads")).resolve(upload+".zip");}try{long size=Files.size(path);if(size<=0||size>80L*1024*1024)throw new DomainException("DATASET_INVALID","包大小须在80MB以内");SourceArtifact a=new SourceArtifact();a.id="artifact-"+UUID.randomUUID();a.type=type;a.localPath=path.toString();a.packageHash=SafeArchives.hash(path);a.size=size;a.createdAt=System.currentTimeMillis();a.name=type+" ZIP";repo.save(a);return Json.ok(r,Json.map("id",a.id,"artifactId",a.id,"type",a.type,"packageHash",a.packageHash,"size",a.size));}catch(java.io.IOException e){throw new DomainException("DATASET_INVALID","上传文件不存在");}}
-  if(r.path.equals("/admin/imports")){if(r.method.equals("GET"))return Json.ok(r,repo.batches());Requests.method(r,"POST");SourceArtifact a=repo.artifact(Requests.text(b,"artifactId"));if(a==null)throw new DomainException("NOT_FOUND","资料包不存在");String key=Passwords.digest(a.type+"|"+a.packageHash+"|PARSER_V1|RULE_V1"+(b.path("reprocess").asBoolean(false)?"|"+UUID.randomUUID():""));ImportBatch existing=repo.byKey(key);if(existing!=null)return Json.ok(r,existing);ImportBatch batch=new ImportBatch();batch.id="batch-"+UUID.randomUUID();batch.importKey=key;batch.artifactId=a.id;batch.type=a.type;batch.status="VALIDATING";batch.parserVersion="PARSER_V1";batch.ruleVersion="RULE_V1";batch.dataVersion=a.type.toLowerCase(Locale.ROOT)+"-"+UUID.randomUUID();batch.createdAt=System.currentTimeMillis();repo.save(batch);repo.flush();return Json.ok(r,batch);}
-  if(r.path.matches("/admin/imports/[^/]+/start")){Requests.method(r,"POST");ImportBatch batch=repo.batch(r.path.split("/")[3]);if(batch==null)throw new DomainException("NOT_FOUND","批次不存在");if(!batch.status.equals("VALIDATING"))return Json.ok(r,batch);batch.status="IMPORTING";repo.flush();return Json.ok(r,batch);}
-  if(r.path.startsWith("/admin/imports/")){Requests.method(r,"GET");ImportBatch batch=repo.batch(r.path.substring(15));if(batch==null)throw new DomainException("NOT_FOUND","批次不存在");return Json.ok(r,batch);}
+  if(r.path.equals("/admin/imports"))return imports(r,b);
+  if(r.path.matches("/admin/imports/[^/]+/start"))return startImport(r);
+  if(r.path.startsWith("/admin/imports/"))return importStatus(r);
   if(r.path.equals("/admin/conflicts")){Requests.method(r,"GET");return Json.ok(r,repo.issues(r.parameter("batchId")));}
-  if(r.path.matches("/admin/conflicts/[^/]+/resolve")){Requests.method(r,"POST");ValidationIssue i=repo.issue(r.path.split("/")[3]);if(i==null)throw new DomainException("NOT_FOUND","审查项不存在");ImportBatch reviewBatch=repo.batch(i.batchId);if(!"REVIEW_REQUIRED".equals(reviewBatch.status)||!"OPEN".equals(i.status))throw new DomainException("VERSION_CONFLICT","此批次或审查项已不在待审查状态");TransferRules.version(i.version,Requests.version(b));i.decision=Requests.text(b,"reason");i.reviewer=actor.id;i.status="RESOLVED";ImportBatch batch=repo.batch(i.batchId);boolean all=true;for(ValidationIssue item:repo.issues(batch.id))if(!item.status.equals("RESOLVED"))all=false;if(all)batch.status="READY";audit.audit(actor.id,"REVIEW_IMPORT",i.id,r.requestId);repo.flush();return Json.ok(r,i);}
-  if(r.path.equals("/admin/publications")){Requests.method(r,"POST");ImportBatch batch=repo.batch(Requests.text(b,"batchId"));if(batch==null)throw new DomainException("NOT_FOUND","批次不存在");if(!Arrays.asList("READY","PUBLISHED").contains(batch.status))throw new DomainException("DATASET_INVALID","仅完成审查的批次可发布");batch.status="PUBLISHED";audit.audit(actor.id,"PUBLISH_DATA_VERSION",batch.dataVersion,r.requestId);return Json.ok(r,Json.map("publicationId",batch.dataVersion,"type",batch.type));}
+  if(r.path.matches("/admin/conflicts/[^/]+/resolve"))return resolveConflict(r,actor,b);
+  if(r.path.equals("/admin/publications"))return publishVersion(r,actor,b);
   if(r.path.equals("/admin/releases")){if(r.method.equals("GET")){List<Object> releases=new ArrayList<Object>();for(ReleaseManifest item:repo.releases())releases.add(view(item,0));return Json.ok(r,releases);}Requests.method(r,"POST");lockMappingRegistry();ReleaseManifest m=new ReleaseManifest();m.id="release-"+UUID.randomUUID();m.realPublicationId=optional(b,"realPublicationId");m.catalogPublicationId=optional(b,"catalogPublicationId");m.gameSnapshotId=optional(b,"gameSnapshotId");m.identityMappingVersion=b.path("identityMappingVersion").asText("UNMATCHED_V1");if(m.realPublicationId==null&&m.gameSnapshotId==null)throw new DomainException("INVALID_INPUT","发布清单至少包含一种数据版本");checkPublished(m.realPublicationId,"REAL");checkPublished(m.catalogPublicationId,"REAL","CATALOG");checkPublished(m.gameSnapshotId,"GAME");m.createdBy=actor.id;m.createdAt=System.currentTimeMillis();repo.save(m);return Json.ok(r,view(m,0));}
   if(r.path.matches("/admin/releases/[^/]+/activate")){Requests.method(r,"POST");ReleaseManifest m=repo.release(r.path.split("/")[3]);if(m==null)throw new DomainException("NOT_FOUND","发布清单不存在");ActiveRelease active=repo.active(true);String key=Passwords.digest(actor.id+"|activate|"+Requests.text(b,"idempotencyKey")),hash=Passwords.digest(r.path+Json.canonical(b));ReleaseReceipt previous=repo.receipt(key);if(previous!=null){if(!previous.requestHash.equals(hash))throw new DomainException("IDEMPOTENCY_CONFLICT","发布幂等键冲突");return new ApiResponse(200,previous.resultJson);}TransferRules.version(active.version,Requests.version(b));active.releaseId=m.id;repo.flush();ApiResponse response=Json.ok(r,view(m,active.version));ReleaseReceipt receipt=new ReleaseReceipt();receipt.id=key;receipt.requestHash=hash;receipt.resultJson=response.json;repo.save(receipt);audit.audit(actor.id,"ACTIVATE_RELEASE",m.id,r.requestId);return response;}
   throw new DomainException("NOT_FOUND","管理接口不存在");
  }
+
+ private ApiResponse imports(ApiRequest request, JsonNode body) {
+  if (request.method.equals("GET")) {
+   return Json.ok(request, repo.batches());
+  }
+  Requests.method(request, "POST");
+  SourceArtifact artifact = repo.artifact(Requests.text(body, "artifactId"));
+  if (artifact == null) {
+   throw new DomainException("NOT_FOUND", "资料包不存在");
+  }
+  String key = Passwords.digest(artifact.type + "|" + artifact.packageHash + "|PARSER_V1|RULE_V1"
+      + (body.path("reprocess").asBoolean(false) ? "|" + UUID.randomUUID() : ""));
+  ImportBatch existing = repo.byKey(key);
+  if (existing != null) {
+   return Json.ok(request, existing);
+  }
+  ImportBatch batch = new ImportBatch();
+  batch.id = "batch-" + UUID.randomUUID();
+  batch.importKey = key;
+  batch.artifactId = artifact.id;
+  batch.type = artifact.type;
+  batch.status = "VALIDATING";
+  batch.parserVersion = "PARSER_V1";
+  batch.ruleVersion = "RULE_V1";
+  batch.dataVersion = artifact.type.toLowerCase(Locale.ROOT) + "-" + UUID.randomUUID();
+  batch.createdAt = System.currentTimeMillis();
+  repo.save(batch);
+  repo.flush();
+  return Json.ok(request, batch);
+ }
+
+ private ApiResponse startImport(ApiRequest request) {
+  Requests.method(request, "POST");
+  ImportBatch batch = requireBatch(request.path.split("/")[3]);
+  if (!batch.status.equals("VALIDATING")) {
+   return Json.ok(request, batch);
+  }
+  batch.status = "IMPORTING";
+  repo.flush();
+  return Json.ok(request, batch);
+ }
+
+ private ApiResponse importStatus(ApiRequest request) {
+  Requests.method(request, "GET");
+  return Json.ok(request, requireBatch(request.path.substring(15)));
+ }
+
+ private ImportBatch requireBatch(String id) {
+  ImportBatch batch = repo.batch(id);
+  if (batch == null) {
+   throw new DomainException("NOT_FOUND", "批次不存在");
+  }
+  return batch;
+ }
+
+ private ApiResponse resolveConflict(ApiRequest request, Actor actor, JsonNode body) {
+  Requests.method(request, "POST");
+  ValidationIssue issue = repo.issue(request.path.split("/")[3]);
+  if (issue == null) {
+   throw new DomainException("NOT_FOUND", "审查项不存在");
+  }
+  ImportBatch reviewBatch = repo.batch(issue.batchId);
+  if (!"REVIEW_REQUIRED".equals(reviewBatch.status) || !"OPEN".equals(issue.status)) {
+   throw new DomainException("VERSION_CONFLICT", "此批次或审查项已不在待审查状态");
+  }
+  TransferRules.version(issue.version, Requests.version(body));
+  issue.decision = Requests.text(body, "reason");
+  issue.reviewer = actor.id;
+  issue.status = "RESOLVED";
+  ImportBatch batch = repo.batch(issue.batchId);
+  boolean completed = true;
+  for (ValidationIssue item : repo.issues(batch.id)) {
+   if (!item.status.equals("RESOLVED")) {
+    completed = false;
+   }
+  }
+  if (completed) {
+   batch.status = "READY";
+  }
+  audit.audit(actor.id, "REVIEW_IMPORT", issue.id, request.requestId);
+  repo.flush();
+  return Json.ok(request, issue);
+ }
+
+ private ApiResponse publishVersion(ApiRequest request, Actor actor, JsonNode body) {
+  Requests.method(request, "POST");
+  ImportBatch batch = requireBatch(Requests.text(body, "batchId"));
+  if (!Arrays.asList("READY", "PUBLISHED").contains(batch.status)) {
+   throw new DomainException("DATASET_INVALID", "仅完成审查的批次可发布");
+  }
+  batch.status = "PUBLISHED";
+  audit.audit(actor.id, "PUBLISH_DATA_VERSION", batch.dataVersion, request.requestId);
+  return Json.ok(request, Json.map("publicationId", batch.dataVersion, "type", batch.type));
+ }
+
  @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED) public void dispatchImport(String id){worker.execute(id);}
  private String optional(JsonNode b,String key){return b.hasNonNull(key)?Requests.text(b,key):null;}
  public void checkPublished(String id,String... types){if(id==null)return;for(ImportBatch b:repo.batches())if(id.equals(b.dataVersion)&&"PUBLISHED".equals(b.status)&&Arrays.asList(types).contains(b.type))return;throw new DomainException("DATASET_INVALID","所选数据版本尚未发布");}

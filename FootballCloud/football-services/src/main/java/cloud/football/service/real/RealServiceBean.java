@@ -6,7 +6,6 @@ import cloud.football.contracts.ApiRequest;
 import cloud.football.contracts.ApiResponse;
 import cloud.football.domain.DomainException;
 import cloud.football.domain.real.StandingsCalculator;
-import cloud.football.ingestion.real.RealIds;
 import cloud.football.persistence.real.RealMatch;
 import cloud.football.persistence.real.RealPlayerMatch;
 import cloud.football.persistence.real.RealPlayerSeason;
@@ -18,13 +17,9 @@ import cloud.football.service.support.Requests;
 import cloud.football.service.catalog.CatalogSearch;
 import cloud.football.persistence.catalog.CatalogEntry;
 import cloud.football.persistence.catalog.CatalogRepository;
-import com.fasterxml.jackson.databind.JsonNode;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.nio.file.Path;
@@ -57,37 +52,35 @@ public class RealServiceBean implements DomainEndpoint {
     }
     private ApiResponse matches(ApiRequest r,String pub) {
         int page=Requests.page(r),size=Requests.size(r);
-        String season=r.parameter("seasonId"),stage=r.parameter("stageId"),team=r.parameter("teamId"),date=r.parameter("date"),gw=r.parameter("gameweek");
-        if(date!=null && !date.matches("\\d{4}-\\d{2}-\\d{2}"))throw new DomainException("INVALID_INPUT","date格式无效");
-        if(gw!=null)try{int n=Integer.parseInt(gw);if(n<1||n>100)throw new NumberFormatException();}catch(NumberFormatException e){throw new DomainException("INVALID_INPUT","gameweek范围无效");}
+        MatchFilter filter = new MatchFilter(r);
         List<Map<String,Object>> list=new ArrayList<Map<String,Object>>();
         String query=CatalogSearch.query(r);
         if(query==null) {
-            for(RealMatch m:real.matches(pub,season,stage,team,date,gw,(page-1)*size,size))list.add(matchMap(m));
-            return Json.ok(r,list,Json.map("page",page,"pageSize",size,"total",real.countMatches(pub,season,stage,team,date,gw)),Collections.emptyList());
+            for(RealMatch m:fixtures(pub,filter,(page-1)*size,size))list.add(RealMatchView.fixture(m));
+            return Json.ok(r,list,Json.map("page",page,"pageSize",size,"total",
+                real.countMatches(pub,filter.season,filter.stage,filter.team,filter.date,filter.gameweek)),Collections.emptyList());
         }
         String catalogPub=required(r,"catalogPublicationId");
         List<String> playerIds=new ArrayList<>(CatalogSearch.matchingPlayerIds(catalog,catalogPub,query));
         java.util.Set<String> played=new java.util.HashSet<>(real.appearedMatches(pub,playerIds));
         java.util.Set<String> teamIds=new java.util.HashSet<>();
-        for(CatalogEntry entry:catalog.entries(catalogPub,"TEAM",season,null,0,Integer.MAX_VALUE))if(CatalogSearch.nameMatches(entry,query))teamIds.add(entry.publicId);
+        for(CatalogEntry entry:catalog.entries(catalogPub,"TEAM",filter.season,null,0,Integer.MAX_VALUE))if(CatalogSearch.nameMatches(entry,query))teamIds.add(entry.publicId);
         List<RealMatch> selected=new ArrayList<>();
-        for(RealMatch match:real.matches(pub,season,stage,team,date,gw,0,Integer.MAX_VALUE))
+        for(RealMatch match:fixtures(pub,filter,0,Integer.MAX_VALUE))
             if(played.contains(match.publicId)||teamIds.contains(match.homeTeamId)||teamIds.contains(match.awayTeamId)
                 ||match.kickoffUtc!=null&&match.kickoffUtc.startsWith(query))selected.add(match);
         int from=Math.min(selected.size(),(page-1)*size),to=Math.min(selected.size(),from+size);
-        for(RealMatch match:selected.subList(from,to))list.add(matchMap(match));
+        for(RealMatch match:selected.subList(from,to))list.add(RealMatchView.fixture(match));
         return Json.ok(r,list,Json.map("page",page,"pageSize",size,"total",selected.size()),Collections.emptyList());
     }
     private ApiResponse match(ApiRequest r,String pub,String id) {
         RealMatch m=real.match(pub,id);
         if(m==null)throw new DomainException("NOT_FOUND","比赛不存在");
-        Map<String,Object> out=matchMap(m);
+        Map<String,Object> out=RealMatchView.fixture(m);
         List<Map<String,Object>> teams=new ArrayList<Map<String,Object>>();
-        for(RealTeamMatch s:real.teamStats(pub,id))teams.add(Json.map("teamId",s.teamId,"venue",s.venue,
-            "metrics",teamMetrics(s),"rawFields",parseRaw(s.rawJson),"sourcePath",s.sourcePath,"logicalRow",s.logicalRow));
+        for(RealTeamMatch s:real.teamStats(pub,id))teams.add(RealMatchView.team(s));
         List<Map<String,Object>> players=new ArrayList<Map<String,Object>>();
-        for(RealPlayerMatch s:real.matchPlayers(pub,id))players.add(playerMatchMap(s));
+        for(RealPlayerMatch s:real.matchPlayers(pub,id))players.add(RealMatchView.player(s));
         out.put("teamStatistics",teams);out.put("playerStatistics",players);
         return Json.ok(r,out);
     }
@@ -162,14 +155,14 @@ public class RealServiceBean implements DomainEndpoint {
         Map<String,RealMatch> fixtures=PlayerStatisticsView.fixtures(playerRows.isEmpty()?Collections.emptyList():real.matches(pub,requestedSeason,null,null,null,null,0,Integer.MAX_VALUE));
         for(RealPlayerMatch s:playerRows) {
             if(requestedSeason!=null&&(fixtures.get(s.matchId)==null||!requestedSeason.equals(fixtures.get(s.matchId).seasonId)))continue;
-            Map<String,Object> row=playerMatchMap(s);
+            Map<String,Object> row=RealMatchView.player(s);
             PlayerStatisticsView.attachFixture(row,s,fixtures.get(s.matchId));
             matches.add(row);
         }
         List<Map<String,Object>> seasons=new ArrayList<Map<String,Object>>();
         for(RealPlayerSeason s:real.playerSeasons(pub,id))seasons.add(Json.map("seasonId",s.seasonId,"sourceGroupingTeamId",s.sourceGroupingTeamId,
             "plGoals",s.plGoals,"plGoalAssists",s.plGoalAssists,"appearances",s.appearances,"timePlayed",s.timePlayed,
-            "rawFields",parseRaw(s.rawJson),"sourcePath",s.sourcePath,"logicalRow",s.logicalRow));
+            "rawFields",RealMatchView.rawFields(s.rawJson),"sourcePath",s.sourcePath,"logicalRow",s.logicalRow));
         if(matches.isEmpty()&&seasons.isEmpty()&&catalog.entry(required(r,"catalogPublicationId"),id,"PLAYER")==null)throw new DomainException("NOT_FOUND","球员统计不存在");
         return Json.ok(r,Json.map("playerId",id,"fplDerived",PlayerStatisticsView.totals(playerRows),
             "playerMatches",matches,"plSeasonObservations",seasons));
@@ -190,38 +183,36 @@ public class RealServiceBean implements DomainEndpoint {
             case "saves":return s.saves;case "fplCleanSheets":return s.fplCleanSheets;default:return null;
         }
     }
-    private static Map<String,Object> matchMap(RealMatch m) {
-        return Json.map("id",m.publicId,"seasonId",m.seasonId,"stageId",m.stageId,"homeTeamId",m.homeTeamId,
-            "awayTeamId",m.awayTeamId,"kickoffUtc",m.kickoffUtc,"sourceGameweek",m.gameweek,"finished",m.finished,
-            "homeGoals",m.homeGoals,"awayGoals",m.awayGoals,"rawFields",parseRaw(m.rawJson),
-            "sourcePath",m.sourcePath,"logicalRow",m.logicalRow,
-            "packageHash",m.packageHash);
+    private List<RealMatch> fixtures(String publication, MatchFilter filter, int offset, int limit) {
+        return real.matches(publication, filter.season, filter.stage, filter.team, filter.date, filter.gameweek,
+            offset, limit);
     }
-    private static Map<String,Object> playerMatchMap(RealPlayerMatch s) {
-        return Json.map("playerId",s.playerId,"matchId",s.matchId,"sourceGroupingTeamId",s.sourceGroupingTeamId,
-            "matchTeamId",s.matchTeamId,"attributionQuality",s.attributionQuality,"minutes",s.minutes,"starts",s.starts,
-            "goals",s.goals,"fplAssists",s.fplAssists,"ownGoals",s.ownGoals,"yellowCards",s.yellowCards,
-            "redCards",s.redCards,"saves",s.saves,"fplCleanSheets",s.fplCleanSheets,"fplElement",s.fplElement,
-            "rawFields",parseRaw(s.rawJson),"sourcePath",s.sourcePath,"logicalRow",s.logicalRow);
-    }
-    private static Object parseRaw(String raw) {
-        try{return Json.MAPPER.readTree(raw);}catch(Exception e){throw new DomainException("DATASET_INVALID","存储的来源记录无法解析");}
-    }
-    private static Map<String,Object> teamMetrics(RealTeamMatch stat) {
-        JsonNode raw=(JsonNode)parseRaw(stat.rawJson);
-        Map<String,Object> metrics=new LinkedHashMap<String,Object>();
-        for(String code:new String[]{"possessionPercentage","totalScoringAtt","ontargetScoringAtt","totalPass",
-                "accuratePass","totalTackle","expectedGoals","totalYelCard","totalRedCard","saves"}) {
-            String value=raw.has(code)?raw.path(code).asText():null;
-            BigDecimal number=null;
-            if(value!=null&&!value.trim().isEmpty())try{number=new BigDecimal(value);}catch(NumberFormatException e){
-                throw new DomainException("DATASET_INVALID","球队统计数值无效: "+code);
+
+    private static final class MatchFilter {
+        final String season, stage, team, date, gameweek;
+
+        MatchFilter(ApiRequest request) {
+            season = request.parameter("seasonId");
+            stage = request.parameter("stageId");
+            team = request.parameter("teamId");
+            date = request.parameter("date");
+            gameweek = request.parameter("gameweek");
+            if (date != null && !date.matches("\\d{4}-\\d{2}-\\d{2}")) {
+                throw new DomainException("INVALID_INPUT", "date格式无效");
             }
-            metrics.put(code,Json.map("value",number,"raw",value,"quality",number==null?"UNKNOWN":"AVAILABLE",
-                "sourceDefinition","PL_R3","definitionVersion",stat.definitionVersion));
+            if (gameweek != null) {
+                try {
+                    int round = Integer.parseInt(gameweek);
+                    if (round < 1 || round > 100) {
+                        throw new NumberFormatException();
+                    }
+                } catch (NumberFormatException e) {
+                    throw new DomainException("INVALID_INPUT", "gameweek范围无效");
+                }
+            }
         }
-        return metrics;
     }
+
     private static String required(ApiRequest r,String key) {
         String v=r.parameter(key);if(v==null||v.trim().isEmpty())throw new DomainException("INVALID_INPUT",key+"必填");return v;
     }
