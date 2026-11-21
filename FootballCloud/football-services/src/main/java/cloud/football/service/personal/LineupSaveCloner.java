@@ -62,6 +62,15 @@ public final class LineupSaveCloner {
   try{return remapJson(Json.MAPPER.readTree(value),ids).toString();}
   catch(Exception e){throw new DomainException("DATASET_INVALID","存档包含无法复制的JSON，未创建新存档");}
  }
+
+ static List<Object> copySnapshot(List<Object> source, Map<String, String> ids, String newScenario) {
+  List<Object> snapshot = new ArrayList<>();
+  for (Object entity : source) {
+   snapshot.add(copy(entity, ids, newScenario));
+  }
+  return snapshot;
+ }
+
  public static Object copy(Object source,Map<String,String> ids,String newScenario) {
   try {
    Object target=source.getClass().newInstance();
@@ -69,24 +78,59 @@ public final class LineupSaveCloner {
     if(Modifier.isStatic(field.getModifiers()))continue;
     Object value=field.get(source);
     if(field.isAnnotationPresent(Version.class)){field.set(target,0L);continue;}
-    if(value instanceof String&&!EXTERNAL.contains(field.getName())) {
-     String text=(String)value;
-     if(field.getName().endsWith("Json")||field.getName().equals("eventPayload"))value=json(text,ids);
-     else if(field.getName().equals("commandType")) {
-      for(Map.Entry<String,String> id:ids.entrySet())if(text.endsWith(":"+id.getKey())) {text=text.substring(0,text.length()-id.getKey().length())+id.getValue();break;}
-      value=text;
-     }else value=reference(text,ids);
-    }
-    field.set(target,value);
+    field.set(target, copyValue(field.getName(), value, ids));
    }
-   if(target instanceof TrainingSession){TrainingSession session=(TrainingSession)target;if(session.activeKey!=null)session.activeKey=session.scenarioId+"|"+session.playerId;}
-   if(target instanceof CommandReceipt) {
-    CommandReceipt receipt=(CommandReceipt)target;
-    // Retain history without making a copied receipt an executable command in the new branch.
-    receipt.requestHash=Passwords.digest("ARCHIVED_COPY|"+newScenario+"|"+receipt.requestHash);
-   }
-   if(target instanceof BuyNegotiation){BuyNegotiation n=(BuyNegotiation)target;n.sourceRunId=null;n.leaseId=null;n.leaseUntil=0;n.approvalId=null;n.approvalHash=null;n.approvalUntil=0;n.settingsFingerprint=null;n.control="PAUSED";n.requestHash=Passwords.digest("ARCHIVED_COPY|"+newScenario+"|"+n.requestHash);}
+   prepareCopiedState(target, newScenario);
    return target;
   }catch(ReflectiveOperationException e){throw new IllegalStateException("Cannot copy "+source.getClass().getName(),e);}
+ }
+
+ private static Object copyValue(String field, Object value, Map<String, String> ids) {
+  if (!(value instanceof String) || EXTERNAL.contains(field)) {
+   return value;
+  }
+  String text = (String) value;
+  if (field.endsWith("Json") || field.equals("eventPayload")) {
+   return json(text, ids);
+  }
+  if (field.equals("commandType")) {
+   for (Map.Entry<String, String> id : ids.entrySet()) {
+    if (text.endsWith(":" + id.getKey())) {
+     return text.substring(0, text.length() - id.getKey().length()) + id.getValue();
+    }
+   }
+   return text;
+  }
+  return reference(text, ids);
+ }
+
+ private static void prepareCopiedState(Object target, String newScenario) {
+  if (target instanceof TrainingSession) {
+   TrainingSession session = (TrainingSession) target;
+   if (session.activeKey != null) {
+    session.activeKey = session.scenarioId + "|" + session.playerId;
+   }
+  }
+  if (target instanceof CommandReceipt) {
+   // 保留历史回执，但使用归档摘要防止在新存档重放旧命令。
+   CommandReceipt receipt = (CommandReceipt) target;
+   receipt.requestHash = archivedHash(newScenario, receipt.requestHash);
+  }
+  if (target instanceof BuyNegotiation) {
+   BuyNegotiation negotiation = (BuyNegotiation) target;
+   negotiation.sourceRunId = null;
+   negotiation.leaseId = null;
+   negotiation.leaseUntil = 0;
+   negotiation.approvalId = null;
+   negotiation.approvalHash = null;
+   negotiation.approvalUntil = 0;
+   negotiation.settingsFingerprint = null;
+   negotiation.control = "PAUSED";
+   negotiation.requestHash = archivedHash(newScenario, negotiation.requestHash);
+  }
+ }
+
+ private static String archivedHash(String scenario, String hash) {
+  return Passwords.digest("ARCHIVED_COPY|" + scenario + "|" + hash);
  }
 }

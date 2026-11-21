@@ -156,7 +156,7 @@ import java.util.*;
   List<Object> entities=new ArrayList<Object>();for(Class<?> type:LineupSaveCloner.SNAPSHOT_TYPES)entities.addAll(saves.snapshot(type,source.id));
   String planId=id("lineup-");Map<String,String> ids=LineupSaveCloner.allocate(entities,source.id,target.id,original.id,planId);ids.put(source.workspaceId,target.workspaceId);
   // Validate and remap every historical JSON document before publishing any new entity.
-  List<Object> cloned=new ArrayList<Object>();for(Object entity:entities)cloned.add(LineupSaveCloner.copy(entity,ids,target.id));
+  List<Object> cloned=LineupSaveCloner.copySnapshot(entities,ids,target.id);
   simulation.save(target);for(Object entity:cloned)saves.persist(entity);
   String clubId=LineupSaveCloner.reference(original.actingClub,ids);
   LineupPlan plan=new LineupPlan();plan.id=planId;plan.ownerId=actor.id;plan.workspaceId=target.workspaceId;plan.name=name;plan.contextType="SIMULATION";plan.contextId=target.id;plan.actingClub=clubId;plan.formation=original.formation;plan.slotsJson=LineupSaveCloner.json(original.slotsJson,ids);plan.note=original.note;personal.save(plan);
