@@ -10,6 +10,20 @@ import static org.junit.Assert.*;
 public class AgentProtocolTest {
  private static JsonNode json(String s){return AgentModelGateway.parse(s);}
  private AgentSettings config(String provider){AgentSettings s=new AgentSettings();s.provider=provider;s.modelName="model-test";return s;}
+ @Test public void lunaChatUsesCompletionLimitAndDisablesReasoningOnlyForTools(){
+  AgentSettings luna=config("OPENAI_CHAT");luna.modelName="gpt-6-luna";
+  ArrayNode empty=Json.MAPPER.createArrayNode();
+  JsonNode text=AgentModelGateway.encode(luna,"system",empty,empty);
+  assertEquals(4096,text.path("max_completion_tokens").asInt());
+  assertFalse(text.has("max_tokens"));
+  assertFalse(text.has("reasoning_effort"));
+  assertFalse(text.has("parallel_tool_calls"));
+  JsonNode withTools=AgentModelGateway.encode(luna,"system",empty,AgentTools.schemas());
+  assertEquals("none",withTools.path("reasoning_effort").asText());
+  assertFalse(withTools.path("parallel_tool_calls").asBoolean(true));
+  assertFalse(AgentModelGateway.encode(config("OPENAI_CHAT"),"system",empty,AgentTools.schemas()).has("reasoning_effort"));
+  assertEquals(4096,AgentModelGateway.encode(config("DEEPSEEK"),"system",empty,empty).path("max_tokens").asInt());
+ }
  private ObjectNode call(){return (ObjectNode)json("{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call-1\",\"type\":\"function\",\"function\":{\"name\":\"trade_read\",\"arguments\":\"{\\\"resource\\\":\\\"context\\\"}\"}}]}");}
  @Test public void deepseekUsesNonThinkingToolsAndNoLocalMetadata(){ArrayNode history=Json.MAPPER.createArrayNode();ObjectNode m=call();m.putArray("native");m.put("nativeProvider","GEMINI");history.add(m);JsonNode body=AgentModelGateway.encode(config("DEEPSEEK"),"system",history,AgentTools.schemas());assertEquals("disabled",body.path("thinking").path("type").asText());assertFalse(body.toString().contains("nativeProvider"));assertTrue(body.path("messages").get(1).path("content").isNull());assertTrue(body.path("tools").size()>3);}
  @Test public void responsesAndAnthropicDecodeFunctionCalls(){AgentModelGateway.Reply a=AgentModelGateway.decode("OPENAI",json("{\"output\":[{\"type\":\"function_call\",\"call_id\":\"c\",\"name\":\"trade_read\",\"arguments\":\"{}\"}],\"usage\":{\"input_tokens\":11,\"output_tokens\":3}}"));assertEquals(11,a.inputTokens);assertEquals("c",a.message.path("tool_calls").get(0).path("id").asText());AgentModelGateway.Reply b=AgentModelGateway.decode("ANTHROPIC",json("{\"content\":[{\"type\":\"tool_use\",\"id\":\"a\",\"name\":\"trade_read\",\"input\":{}}]}"));assertEquals("ANTHROPIC",b.message.path("nativeProvider").asText());}
