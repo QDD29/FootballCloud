@@ -43,21 +43,65 @@ public class AnalyticsServiceBean implements DomainEndpoint {
         data.put("REAL".equals(domain)?"seasonId":"snapshotId","REAL".equals(domain)?season:version);
         if("REAL".equals(domain))data.put("catalogPublicationId",catalogVersion);
         if("/analytics/players".equals(request.path)) {
-            String mode=request.parameter("valueMode");if(mode==null)mode="total";
-            if(!"total".equals(mode)&&!"per90".equals(mode))throw new DomainException("INVALID_INPUT","valueMode无效");
-            boolean per90="per90".equals(mode);if(per90&&"GAME".equals(domain))throw new DomainException("INVALID_INPUT","FC能力值不支持每90分钟");
-            int min=Requests.integer(request,"minMinutes","REAL".equals(domain)?900:0,0,20000);
-            if("GAME".equals(domain)&&min!=0)throw new DomainException("INVALID_INPUT","FC能力没有现实出场分钟阈值");
-            String position=trim(request.parameter("position")),team=trim(request.parameter("teamId"));
-            if(position!=null&&!Arrays.asList("GKP","DEF","MID","FWD","UNKNOWN").contains(position))throw new DomainException("INVALID_INPUT","position无效");
-            if(team!=null&&!team.startsWith("REAL".equals(domain)?"REAL:":"GAME:FC26:TEAM:"))throw new DomainException("INVALID_INPUT","球队ID与分析数据域不一致");
-            List<AnalyticsMetric> axes=new ArrayList<>();axes.add(AnalyticsMetric.require(domain,required(request,"x")));axes.add(AnalyticsMetric.require(domain,required(request,"y")));
-            String z=trim(request.parameter("z"));if(z!=null)axes.add(AnalyticsMetric.require(domain,z));
-            for(AnalyticsMetric metric:axes)if(per90&&!metric.per90)throw new DomainException("UNSUPPORTED_METRIC",metric.label+"不支持每90分钟");
-            data.putAll(AnalyticsProjection.project(players,domain,axes,per90,min,position,team));data.put("valueMode",mode);
-            List<Map<String,Object>> selected=new ArrayList<>();for(AnalyticsMetric axis:axes)selected.add(axis.view());data.put("axes",selected);
+            appendProjection(request, domain, players, data);
         }
         return Json.ok(request,data,Json.map("version",version,"cachePolicy","immutable-published-version-lru-4"),Collections.emptyList());
+    }
+    private static void appendProjection(ApiRequest request, String domain, List<AnalyticsPlayer> players,
+                                         Map<String, Object> data) {
+        ProjectionQuery query = new ProjectionQuery(request, domain);
+        data.putAll(AnalyticsProjection.project(players, domain, query.axes, query.per90, query.minMinutes,
+            query.position, query.team));
+        data.put("valueMode", query.mode);
+        List<Map<String, Object>> selected = new ArrayList<>();
+        for (AnalyticsMetric axis : query.axes) {
+            selected.add(axis.view());
+        }
+        data.put("axes", selected);
+    }
+
+    private static final class ProjectionQuery {
+        final String mode, position, team;
+        final boolean per90;
+        final int minMinutes;
+        final List<AnalyticsMetric> axes;
+
+        ProjectionQuery(ApiRequest request, String domain) {
+            String suppliedMode = request.parameter("valueMode");
+            mode = suppliedMode == null ? "total" : suppliedMode;
+            if (!"total".equals(mode) && !"per90".equals(mode)) {
+                throw new DomainException("INVALID_INPUT", "valueMode无效");
+            }
+            per90 = "per90".equals(mode);
+            boolean realDomain = "REAL".equals(domain);
+            if (per90 && !realDomain) {
+                throw new DomainException("INVALID_INPUT", "FC能力值不支持每90分钟");
+            }
+            minMinutes = Requests.integer(request, "minMinutes", realDomain ? 900 : 0, 0, 20000);
+            if (!realDomain && minMinutes != 0) {
+                throw new DomainException("INVALID_INPUT", "FC能力没有现实出场分钟阈值");
+            }
+            position = trim(request.parameter("position"));
+            team = trim(request.parameter("teamId"));
+            if (position != null && !Arrays.asList("GKP", "DEF", "MID", "FWD", "UNKNOWN").contains(position)) {
+                throw new DomainException("INVALID_INPUT", "position无效");
+            }
+            if (team != null && !team.startsWith(realDomain ? "REAL:" : "GAME:FC26:TEAM:")) {
+                throw new DomainException("INVALID_INPUT", "球队ID与分析数据域不一致");
+            }
+            axes = new ArrayList<>();
+            axes.add(AnalyticsMetric.require(domain, required(request, "x")));
+            axes.add(AnalyticsMetric.require(domain, required(request, "y")));
+            String optionalAxis = trim(request.parameter("z"));
+            if (optionalAxis != null) {
+                axes.add(AnalyticsMetric.require(domain, optionalAxis));
+            }
+            for (AnalyticsMetric metric : axes) {
+                if (per90 && !metric.per90) {
+                    throw new DomainException("UNSUPPORTED_METRIC", metric.label + "不支持每90分钟");
+                }
+            }
+        }
     }
     private List<AnalyticsPlayer> load(String domain,String version,String catalogVersion,String season) {
         if("GAME".equals(domain)) {

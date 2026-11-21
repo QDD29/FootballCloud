@@ -44,7 +44,7 @@ public class InjuryServiceBean implements DomainEndpoint {
         if (catalogPub == null) catalogPub = pub;
         Integer gameweek = gameweek(request);
         String path = request.path;
-        if ("/injury/model".equals(path)) return Json.ok(request, model(), meta(pub, null), notices(null));
+        if ("/injury/model".equals(path)) return Json.ok(request, InjuryRiskView.model(), InjuryRiskView.meta(pub, null), InjuryRiskView.notices(null));
         if (path.startsWith(PLAYER_PREFIX)) return player(request, pub, catalogPub, path.substring(PLAYER_PREFIX.length()), gameweek);
         if (path.startsWith(TEAM_PREFIX)) return team(request, pub, catalogPub, path.substring(TEAM_PREFIX.length()), gameweek);
         throw new DomainException("NOT_FOUND", "伤病风险接口不存在");
@@ -92,11 +92,11 @@ public class InjuryServiceBean implements DomainEndpoint {
                 "positionGroup", risk.position,
                 "teamId", teamId,
                 "teamName", teamName(catalogPub, teamId),
-                "risk", riskMap(risk),
-                "factors", factorsMap(risk),
+                "risk", InjuryRiskView.score(risk),
+                "factors", InjuryRiskView.factors(risk),
                 "timeline", timeline,
-                "dataCoverage", coverage(risk));
-        return Json.ok(r, data, meta(pub, gameweek), notices(risk));
+                "dataCoverage", InjuryRiskView.coverage(risk));
+        return Json.ok(r, data, InjuryRiskView.meta(pub, gameweek), InjuryRiskView.notices(risk));
     }
 
     private ApiResponse team(ApiRequest r, String pub, String catalogPub, String teamId, Integer gameweek) {
@@ -163,78 +163,9 @@ public class InjuryServiceBean implements DomainEndpoint {
                 "scoredPlayers", scored,
                 "reliablePlayers", reliable,
                 "players", players);
-        List<String> warnings = new ArrayList<String>(notices(null));
+        List<String> warnings = new ArrayList<String>(InjuryRiskView.notices(null));
         if (reliable < scored) warnings.add("有 " + (scored - reliable) + " 名球员样本不足，分数仅供参考");
-        return Json.ok(r, data, meta(pub, gameweek), warnings);
-    }
-
-    private Map<String, Object> model() {
-        Map<String, Object> weights = Json.map(
-                "loadSpike", 0.50, "matchVolume", 0.35, "consecutiveAppearances", 0.15);
-        return Json.map(
-                "ruleVersion", InjuryRiskRules.VERSION,
-                "anchor", "该球员最近一场比赛；窗口全部按场次与轮次计数",
-                "windows", Json.map("acuteMatches", InjuryRiskRules.ACUTE_MATCHES,
-                        "chronicMatches", InjuryRiskRules.CHRONIC_MATCHES),
-                "thresholds", Json.map("high", InjuryRiskRules.HIGH_THRESHOLD, "medium", InjuryRiskRules.MEDIUM_THRESHOLD, "loadRatioFrom", 1.0,
-                        "appearanceMinutes", InjuryRiskRules.APPEARANCE_MINUTES,
-                        "consecutiveFloor", InjuryRiskRules.CONSECUTIVE_FLOOR,
-                        "consecutiveFull", InjuryRiskRules.CONSECUTIVE_FULL),
-                "weights", weights,
-                "positionMultipliers", Json.map("GK", 0.85, "DEF", 0.95, "MID", 1.05, "FWD", 1.12),
-                "reliability", Json.map("minMinutes", InjuryRiskRules.MIN_RELIABLE_MINUTES,
-                        "minAppearances", InjuryRiskRules.MIN_RELIABLE_APPEARANCES,
-                        "minComparableChronicPerMatch", InjuryRiskRules.MIN_COMPARABLE_CHRONIC_PER_MATCH),
-                "limits", "仅基于公开逐场出场分钟；不是医学诊断；不预测具体伤病部位或复出时间");
-    }
-
-    private Map<String, Object> riskMap(InjuryRiskRules.Risk risk) {
-        return Json.map(
-                "score", risk.score,
-                "level", risk.level,
-                "reliable", risk.reliable,
-                "acuteMinutes", risk.acuteMinutes,
-                "acuteMatches", risk.acuteMatches,
-                "chronicMinutes", risk.chronicMinutes,
-                "chronicPerMatch", risk.chronicPerMatch,
-                "loadRatio", risk.loadRatio,
-                "consecutiveAppearances", risk.consecutiveAppearances,
-                "loadComparable", risk.loadComparable,
-                "appearances", risk.appearances,
-                "totalMinutes", risk.totalMinutes,
-                "anchorGameweek", risk.anchorGameweek,
-                "anchorMatchId", risk.anchorMatchId);
-    }
-
-    private List<Map<String, Object>> factorsMap(InjuryRiskRules.Risk risk) {
-        List<Map<String, Object>> list = new ArrayList<Map<String, Object>>();
-        for (InjuryRiskRules.Factor factor : risk.factors) {
-            list.add(Json.map("code", factor.code, "label", factor.label, "weight", factor.weight,
-                    "value", factor.value, "describe", factor.describe()));
-        }
-        return list;
-    }
-
-    private Map<String, Object> coverage(InjuryRiskRules.Risk risk) {
-        return Json.map("appearances", risk.appearances, "totalMinutes", risk.totalMinutes,
-                "reliable", risk.reliable);
-    }
-
-    private Map<String, Object> meta(String pub, Integer gameweek) {
-        return Json.map("ruleVersion", InjuryRiskRules.VERSION,
-                "realPublicationId", pub,
-                "asOfGameweek", gameweek,
-                "disclaimer", "负荷风险提示，不是医学诊断");
-    }
-
-    private List<String> notices(InjuryRiskRules.Risk risk) {
-        List<String> list = new ArrayList<String>();
-        list.add("窗口按场次计算：近 " + InjuryRiskRules.ACUTE_MATCHES + " 场与近 "
-                + InjuryRiskRules.CHRONIC_MATCHES + " 场，锚点为该球员最近一场比赛");
-        list.add("风险分只基于公开逐场出场分钟，不代表医学结论");
-        if (risk != null && !risk.reliable) list.add("样本不足（不足 450 分钟或不足 6 次出场），分数仅供参考");
-        if (risk != null && !risk.loadComparable) list.add("近 8 场场均分钟过低，负荷突增指标不参与评分");
-        return list;
+        return Json.ok(r, data, InjuryRiskView.meta(pub, gameweek), warnings);
     }
 
     private String teamName(String catalogPub, String teamId) {
