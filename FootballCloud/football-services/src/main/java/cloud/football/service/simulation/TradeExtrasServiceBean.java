@@ -4,7 +4,6 @@ import cloud.football.contracts.Actor;
 import cloud.football.contracts.ApiRequest;
 import cloud.football.contracts.ApiResponse;
 import cloud.football.domain.DomainException;
-import cloud.football.domain.identity.Passwords;
 import cloud.football.domain.simulation.TransferRules;
 import cloud.football.persistence.simulation.*;
 import cloud.football.service.game.GameServiceBean;
@@ -260,7 +259,7 @@ import java.util.*;
  private ApiResponse simulate(ApiRequest request,Actor actor,Scenario s,JsonNode body){
   Requests.method(request,"POST");String club=Requests.text(body,"actingClub");access.manager(s,club,actor);
   String playerId=Requests.text(body,"playerId");access.player(s,playerId);
-  String command="extras:event:simulate:"+playerId;CommandReceipt previous=existing(request,s,actor,body,command);
+  String command="extras:event:simulate:"+playerId;CommandReceipt previous=SimulationReceipts.lookup(repo,request,s,actor,body,command);
   if(previous!=null)return new ApiResponse(previous.responseStatus,previous.responseJson);
   Registration registration=repo.registration(playerId);
   if(registration==null||!club.equals(registration.playingClub))throw conflict("只能模拟当前球队可用球员的表现");
@@ -292,13 +291,13 @@ import java.util.*;
    }
   repo.flush();ApiResponse result=Json.ok(request,Json.map("event",event,"totals",cumulative,
     "triggeredClauseIds",triggered,"settlement","MANUAL_REQUIRED","context","SIMULATION"));
-  saveReceipt(request,s,actor,body,command,result);return result;
+  SimulationReceipts.save(repo,request,s,actor,body,command,result);return result;
  }
 
  private ApiResponse marketEvent(ApiRequest request,Actor actor,Scenario scenario,JsonNode body){
   Requests.method(request,"POST");String acting=Requests.text(body,"actingClub");access.manager(scenario,acting,actor);
   String offerId=Requests.text(body,"offerId"),command="extras:market:"+offerId;
-  CommandReceipt cached=existing(request,scenario,actor,body,command);
+  CommandReceipt cached=SimulationReceipts.lookup(repo,request,scenario,actor,body,command);
   if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
   TransferOffer offer=repo.lockedOffer(offerId);
   if(offer==null||!scenario.id.equals(offer.scenarioId)||!acting.equals(offer.fromClub)&&!acting.equals(offer.toClub))
@@ -317,7 +316,7 @@ import java.util.*;
   event.simulationTime=cloud.football.service.support.SystemTime.now(scenario);event.recordedAt=System.currentTimeMillis();repo.save(event);repo.flush();
   ApiResponse result=Json.ok(request,Json.map("event",event,"simulation",simulation,"offerId",offerId,
     "negotiationImpact","NEXT_CLUB_PROPOSAL","ownershipChanged",false,"moneyMoved",false));
-  saveReceipt(request,scenario,actor,body,command,result);return result;
+  SimulationReceipts.save(repo,request,scenario,actor,body,command,result);return result;
  }
 
  private Map<String,Integer> performance(Scenario s,String playerId,long since){
@@ -342,7 +341,7 @@ import java.util.*;
 
  private ApiResponse settleClause(ApiRequest request,Actor actor,Scenario s,JsonNode body,String clauseId){
   Requests.method(request,"POST");String club=Requests.text(body,"actingClub");access.manager(s,club,actor);
-  String command="extras:clause:settle:"+clauseId;CommandReceipt cached=existing(request,s,actor,body,command);
+  String command="extras:clause:settle:"+clauseId;CommandReceipt cached=SimulationReceipts.lookup(repo,request,s,actor,body,command);
   if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
   TradeClause clause=findClause(s,clauseId);
   if(clause==null||!club.equals(clause.debtorClub))throw new DomainException("NOT_FOUND","待结算条款不存在");
@@ -357,12 +356,12 @@ import java.util.*;
   audit(s,clause.transferId,null,actor,request,"CLAUSE_SETTLED","SETTLED",clause.id,null);
   repo.flush();ApiResponse result=Json.ok(request,Json.map("clause",clause,"obligation",obligation,
     "payerBalance",payer.cashBalance,"currency","GBP"));
-  saveReceipt(request,s,actor,body,command,result);return result;
+  SimulationReceipts.save(repo,request,s,actor,body,command,result);return result;
  }
 
  private ApiResponse buyout(ApiRequest request,Actor actor,Scenario s,JsonNode body,String loanId){
   Requests.method(request,"POST");String club=Requests.text(body,"actingClub");access.manager(s,club,actor);
-  String command="extras:loan:buyout:"+loanId;CommandReceipt cached=existing(request,s,actor,body,command);
+  String command="extras:loan:buyout:"+loanId;CommandReceipt cached=SimulationReceipts.lookup(repo,request,s,actor,body,command);
   if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
   LoanAgreement loan=null;for(LoanAgreement item:repo.loans(s.id))if(loanId.equals(item.id))loan=item;
   if(loan==null||!club.equals(loan.borrowerClub))throw new DomainException("NOT_FOUND","可买断租借不存在");
@@ -412,12 +411,12 @@ import java.util.*;
   audit(s,loan.transferId,loan.playerId,actor,request,"LOAN_BUYOUT","COMPLETED",loan.id,null);
   repo.flush();ApiResponse result=Json.ok(request,Json.map("loan",loan,"registration",registration,
     "clause",clause,"obligation",obligation,"currency","GBP"));
-  saveReceipt(request,s,actor,body,command,result);return result;
+  SimulationReceipts.save(repo,request,s,actor,body,command,result);return result;
  }
 
  private ApiResponse exercise(ApiRequest request,Actor actor,Scenario s,JsonNode body,String clauseId){
   Requests.method(request,"POST");String club=Requests.text(body,"actingClub");access.manager(s,club,actor);
-  String command="extras:clause:exercise:"+clauseId;CommandReceipt cached=existing(request,s,actor,body,command);
+  String command="extras:clause:exercise:"+clauseId;CommandReceipt cached=SimulationReceipts.lookup(repo,request,s,actor,body,command);
   if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
   TradeClause clause=findClause(s,clauseId);
   if(clause==null||!club.equals(clause.beneficiaryClub))throw new DomainException("NOT_FOUND","购买权不存在");
@@ -432,7 +431,7 @@ import java.util.*;
     "申请已记录；须另行谈判、签约并结算才改变模拟归属");
   repo.flush();ApiResponse result=Json.ok(request,Json.map("clause",clause,
     "settled",false,"ownershipChanged",false,"nextStep","CREATE_TRANSFER_OFFER"));
-  saveReceipt(request,s,actor,body,command,result);return result;
+  SimulationReceipts.save(repo,request,s,actor,body,command,result);return result;
  }
 
  private void triggerSellOn(Scenario s,Transfer next,long now,Actor actor){
@@ -551,25 +550,5 @@ import java.util.*;
   event.dataOrigin="SIMULATED";event.eventPayload=Json.stringify(Json.map("reference",reference,"source","SIMULATED"));
   event.requestId=request.requestId;event.simulationTime=cloud.football.service.support.SystemTime.now(s);
   event.recordedAt=System.currentTimeMillis();repo.save(event);
- }
- private String receiptId(String actor,String scenario,String command,String key){
-  return Passwords.digest(actor+"|"+scenario+"|"+command+"|"+key);
- }
- private String requestHash(ApiRequest request){
-  return Passwords.digest(request.method+"|"+request.path+"|"+Json.canonical(Json.body(request)));
- }
- private CommandReceipt existing(ApiRequest request,Scenario s,Actor actor,JsonNode body,String command){
-  String key=Requests.text(body,"idempotencyKey");if(key.length()>80)throw invalid("幂等键过长");
-  CommandReceipt receipt=repo.receipt(receiptId(actor.id,s.id,command,key));
-  if(receipt!=null&&!receipt.requestHash.equals(requestHash(request)))
-   throw new DomainException("IDEMPOTENCY_CONFLICT","相同幂等键对应不同请求");
-  return receipt;
- }
- private void saveReceipt(ApiRequest request,Scenario s,Actor actor,JsonNode body,String command,ApiResponse result){
-  CommandReceipt receipt=new CommandReceipt();receipt.actorId=actor.id;receipt.scenarioId=s.id;
-  receipt.commandType=command;receipt.idempotencyKey=Requests.text(body,"idempotencyKey");
-  receipt.id=receiptId(actor.id,s.id,command,receipt.idempotencyKey);
-  receipt.requestHash=requestHash(request);receipt.responseJson=result.json;
-  receipt.responseStatus=result.status;receipt.recordedAt=System.currentTimeMillis();repo.save(receipt);
  }
 }

@@ -5,7 +5,6 @@ import cloud.football.contracts.Actor;
 import cloud.football.contracts.ApiRequest;
 import cloud.football.contracts.ApiResponse;
 import cloud.football.domain.DomainException;
-import cloud.football.domain.identity.Passwords;
 import cloud.football.domain.simulation.TransferRules;
 import cloud.football.persistence.simulation.*;
 import cloud.football.service.game.GameServiceBean;
@@ -73,7 +72,7 @@ import java.util.*;
   if("commands".equals(route)&&parts.length==5){
    Requests.method(r,"GET");String command=r.parameter("commandType");
    if(command==null)throw invalid("commandType必填");
-   CommandReceipt receipt=repo.receipt(receiptId(actor.id,scenario.id,command,parts[4]));
+   CommandReceipt receipt=repo.receipt(SimulationReceipts.id(actor.id,scenario.id,command,parts[4]));
    if(receipt==null)throw new DomainException("NOT_FOUND","命令回执不存在");
    return new ApiResponse(receipt.responseStatus,receipt.responseJson);
   }
@@ -93,7 +92,7 @@ import java.util.*;
    return paged(r,out);
   }
   Requests.method(r,"POST");
-  if(body.hasNonNull("idempotencyKey")){CommandReceipt cached=existing(r,s,actor,body,"offer:create");if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);}
+  if(body.hasNonNull("idempotencyKey")){CommandReceipt cached=SimulationReceipts.lookup(repo,r,s,actor,body,"offer:create");if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);}
   TransferOffer o=new TransferOffer();o.id=id("offer-");o.scenarioId=s.id;
   o.playerId=Requests.text(body,"playerId");o.fromClub=Requests.text(body,"fromClub");o.toClub=Requests.text(body,"toClub");
   String acting=Requests.text(body,"actingClub");access.manager(s,acting,actor);
@@ -106,7 +105,7 @@ import java.util.*;
   updateStructure(extra,o,body);repo.save(extra);
   event(s,o,actor,acting,null,"DRAFT","CREATE",null,null,r.requestId);
   repo.flush();ApiResponse created=Json.ok(r,offerView(o,acting.equals(o.fromClub),acting.equals(o.toClub)));
-  if(body.hasNonNull("idempotencyKey"))saveReceipt(r,s,actor,body,"offer:create",created);
+  if(body.hasNonNull("idempotencyKey"))SimulationReceipts.save(repo,r,s,actor,body,"offer:create",created);
   return created;
  }
 
@@ -135,7 +134,7 @@ import java.util.*;
   Requests.method(r,"POST");String command="finance:initialize:"+club;
   if(lineupSaves!=null&&lineupSaves.byScenario(s.id)!=null)
    throw new DomainException("BUDGET_LOCKED","存档预算已在创建时设定，不能重新初始化");
-  CommandReceipt cached=existing(r,s,actor,body,command);if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
+  CommandReceipt cached=SimulationReceipts.lookup(repo,r,s,actor,body,command);if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
   BigDecimal newBalance=TradeMath.optional(body,"initialBudget",TradeMath.DEFAULT_BUDGET);
   FinanceAccount account=repo.finance(club,true);long now=System.currentTimeMillis();
   if(account==null){
@@ -152,7 +151,7 @@ import java.util.*;
    financeEntry(s,account,null,null,actor,"INITIAL_BUDGET_ADJUSTMENT",newBalance.subtract(old),
     body.hasNonNull("reason")?Requests.text(body,"reason"):"首次成交前调整模拟初始资金",now);
   }
-  repo.flush();ApiResponse result=Json.ok(r,financeResponse(s,club,account));saveReceipt(r,s,actor,body,command,result);return result;
+  repo.flush();ApiResponse result=Json.ok(r,financeResponse(s,club,account));SimulationReceipts.save(repo,r,s,actor,body,command,result);return result;
  }
 
  private ApiResponse valuation(ApiRequest r,Actor actor,Scenario s){
@@ -161,29 +160,13 @@ import java.util.*;
   return Json.ok(r,valuationView(s,player));
  }
 
- private Map<String,Object> financeView(FinanceAccount a){return Json.map("clubId",a.clubId,"cashBalance",a.cashBalance.toPlainString(),
-  "initialBalance",a.initialBalance.toPlainString(),"reservedObligations",a.reservedObligations.toPlainString(),
-  "availableBudget",TradeMath.available(a.cashBalance,a.reservedObligations).toPlainString(),"firstSettlementAt",a.firstSettlementAt,
-  "version",a.version,"currency","GBP","source","SIMULATED","budgetOrigin",a.budgetOrigin);}
-
- private Map<String,Object> financeResponse(Scenario s,String club,FinanceAccount account){
-  BigDecimal salary=repo.annualSalaryCommitment(s.id,club);
-  List<FinanceEntry> entries=repo.financeEntries(s.id,club);
-  BigDecimal income=TradeMath.ZERO,expenses=TradeMath.ZERO;
-  for(FinanceEntry entry:entries)if(entry.transferId!=null&&entry.amount!=null){
-   if(entry.amount.signum()>0)income=income.add(entry.amount);
-   else expenses=expenses.subtract(entry.amount);
-  }
-  return Json.map("initialized",account!=null,"canEditInitialBudget",(lineupSaves==null||lineupSaves.byScenario(s.id)==null)&&(account==null||account.firstSettlementAt==null),
-   "clubId",club,"cashBalance",account==null?TradeMath.ZERO.toPlainString():account.cashBalance.toPlainString(),
-   "initialBalance",account==null?null:account.initialBalance.toPlainString(),
-   "reservedObligations",account==null?TradeMath.ZERO.toPlainString():account.reservedObligations.toPlainString(),
-   "availableBudget",account==null?TradeMath.ZERO.toPlainString():TradeMath.available(account.cashBalance,account.reservedObligations).toPlainString(),
-   "suggestedInitialBudget",TradeMath.DEFAULT_BUDGET.toPlainString(),"suggestionSource","SIMULATED_DEFAULT",
-   "annualSalaryCommitment",salary.toPlainString(),"version",account==null?null:account.version,
-   "budgetOrigin",account==null?null:account.budgetOrigin,"currency","GBP","entries",entries,
-   "settledIncome",income.toPlainString(),"settledExpenses",expenses.toPlainString(),
-   "netCashFlow",income.subtract(expenses).toPlainString());
+ private Map<String,Object> financeResponse(Scenario scenario,String club,FinanceAccount account){
+  BigDecimal salary = repo.annualSalaryCommitment(scenario.id, club);
+  List<FinanceEntry> entries = repo.financeEntries(scenario.id, club);
+  TradeFinanceView.SettledCashFlow cashFlow = new TradeFinanceView.SettledCashFlow(entries);
+  boolean editable = (lineupSaves == null || lineupSaves.byScenario(scenario.id) == null)
+      && (account == null || account.firstSettlementAt == null);
+  return TradeFinanceView.summary(club, account, editable, salary, entries, cashFlow);
  }
 
  private Map<String,Object> offerView(TransferOffer o,boolean from,boolean to){
@@ -240,19 +223,19 @@ import java.util.*;
   if(sourceAction&&!isFrom||!sourceAction&&!isFrom&&!isTo)
    throw new DomainException("FORBIDDEN","代表球队不允许执行此报价操作");
   if("PUT".equals(action)){
-   Requests.method(r,"PUT");CommandReceipt cached=body.hasNonNull("idempotencyKey")?existing(r,s,actor,body,"offer:revise"):null;if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
+   Requests.method(r,"PUT");CommandReceipt cached=body.hasNonNull("idempotencyKey")?SimulationReceipts.lookup(repo,r,s,actor,body,"offer:revise"):null;if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
    TransferRules.version(o.version,Requests.version(body));TransferRules.state(o.status,"DRAFT","COUNTERED","ACCEPTED","READY_TO_SETTLE");String old=o.status;boolean reopen=Arrays.asList("ACCEPTED","READY_TO_SETTLE").contains(old);OfferTerms extra=requiredTerms(o);
    if(reopen&&(extra.clubRound>=(dialogueOffer(extra)?6:TradeAiPolicy.MAX_CLUB_ROUNDS)||extra.contractRound>=(dialogueOffer(extra)?4:TradeAiPolicy.MAX_CONTRACT_ROUNDS)))throw new DomainException("NEGOTIATION_LIMIT","修改方案后仍需重新取得双方同意，剩余谈判轮次不足；不能重建报价绕过上限");
    if(reopen)ownership(s,o,repo.registration(o.playerId));terms(o,body);updateStructure(extra,o,body);
    if(reopen){o.status="DRAFT";extra.annualSalary=null;extra.contractYears=null;extra.squadRole=null;extra.signingFee=TradeMath.ZERO;extra.agentFee=TradeMath.ZERO;extra.aiResponse="REOPENED";event(s,o,actor,acting,old,o.status,"revise","用户修改已同意条款，原同意失效，需重新谈判",null,r.requestId);}
-   repo.flush();ApiResponse result=Json.ok(r,offerView(o,from,to));if(body.hasNonNull("idempotencyKey"))saveReceipt(r,s,actor,body,"offer:revise",result);return result;
+   repo.flush();ApiResponse result=Json.ok(r,offerView(o,from,to));if(body.hasNonNull("idempotencyKey"))SimulationReceipts.save(repo,r,s,actor,body,"offer:revise",result);return result;
   }
   if("DELETE".equals(action)){
    Requests.method(r,"DELETE");TransferRules.version(o.version,Requests.version(body));TransferRules.state(o.status,"DRAFT");
    repo.delete(o);return Json.ok(r,Json.map("deleted",true));
   }
   Requests.method(r,"POST");String command="offer:"+action;
-  CommandReceipt cached=existing(r,s,actor,body,command);if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
+  CommandReceipt cached=SimulationReceipts.lookup(repo,r,s,actor,body,command);if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
   TransferRules.version(o.version,Requests.version(body));Registration reg=repo.registration(o.playerId);
   String old=o.status;OfferTerms extra=requiredTerms(o);
   if("negotiate".equals(action)&&(body.has("fee")||body.has("upfrontAmount")||body.has("installments")||body.has("exchangeAssets")||body.has("clauses")||body.has("cashPayerClub")||body.has("useReleaseClause"))){
@@ -279,7 +262,7 @@ import java.util.*;
   }else throw invalid("未知报价操作");
   event(s,o,actor,acting,old,o.status,action,reason,null,r.requestId);
   repo.flush();ApiResponse result=Json.ok(r,Json.map("offer",offerView(o,from,to),"registration",reg,"context","SIMULATION"));
-  saveReceipt(r,s,actor,body,command,result);return result;
+  SimulationReceipts.save(repo,r,s,actor,body,command,result);return result;
  }
 
  private void terms(TransferOffer o,JsonNode body){
@@ -664,7 +647,7 @@ import java.util.*;
   }
   if(parts.length!=6||!"settle".equals(parts[5]))throw new DomainException("NOT_FOUND","待办结算接口不存在");
   Requests.method(r,"POST");String acting=Requests.text(body,"actingClub");access.manager(s,acting,actor);
-  String command="obligation:settle:"+parts[4];CommandReceipt cached=existing(r,s,actor,body,command);
+  String command="obligation:settle:"+parts[4];CommandReceipt cached=SimulationReceipts.lookup(repo,r,s,actor,body,command);
   if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
   TradeObligation obligation=repo.obligation(parts[4],true);
   if(obligation==null||!s.id.equals(obligation.scenarioId)||!acting.equals(obligation.clubId))throw new DomainException("NOT_FOUND","待办义务不存在");
@@ -684,8 +667,8 @@ import java.util.*;
    "手动结算"+obligation.type,now).obligationId=obligation.id;
   receiver.cashBalance=receiver.cashBalance.add(obligation.amount);financeEntry(s,receiver,repo.offer(transfer.offerId),transfer,actor,"OBLIGATION_INCOME",obligation.amount,"模拟交易出售收入",now).obligationId=obligation.id;
   obligation.status="SETTLED";obligation.settledAt=now;repo.flush();
-  ApiResponse result=Json.ok(r,Json.map("obligation",obligation,"payer",financeView(payer),"receiverClub",payee));
-  saveReceipt(r,s,actor,body,command,result);return result;
+  ApiResponse result=Json.ok(r,Json.map("obligation",obligation,"payer",TradeFinanceView.account(payer),"receiverClub",payee));
+  SimulationReceipts.save(repo,r,s,actor,body,command,result);return result;
  }
 
  private Transfer findTransfer(Scenario s,String id){for(Transfer transfer:repo.transfers(s.id))if(transfer.id.equals(id))return transfer;return null;}
@@ -699,7 +682,7 @@ import java.util.*;
   }
   if(parts.length!=6||!"return".equals(parts[5]))throw new DomainException("NOT_FOUND","租借接口不存在");
   Requests.method(r,"POST");String acting=Requests.text(body,"actingClub");access.manager(s,acting,actor);
-  String command="loan:return:"+parts[4];CommandReceipt cached=existing(r,s,actor,body,command);
+  String command="loan:return:"+parts[4];CommandReceipt cached=SimulationReceipts.lookup(repo,r,s,actor,body,command);
   if(cached!=null)return new ApiResponse(cached.responseStatus,cached.responseJson);
   LoanAgreement selected=null;for(LoanAgreement loan:repo.loans(s.id))if(loan.id.equals(parts[4]))selected=loan;
   if(selected==null||!acting.equals(selected.ownerClub)&&!acting.equals(selected.borrowerClub))throw new DomainException("NOT_FOUND","活跃租借不存在");
@@ -722,7 +705,7 @@ import java.util.*;
   event.operation="LOAN_RETURN";event.beforeState="ACTIVE";event.afterState="RETURNED";
   event.simulationTime=cloud.football.service.support.SystemTime.now(s);event.recordedAt=System.currentTimeMillis();event.requestId=r.requestId;repo.save(event);
   repo.flush();ApiResponse result=Json.ok(r,Json.map("loan",selected,"registration",reg));
-  saveReceipt(r,s,actor,body,command,result);return result;
+  SimulationReceipts.save(repo,r,s,actor,body,command,result);return result;
  }
 
  private BigDecimal salaryCommitment(TransferOffer offer,OfferTerms terms){
@@ -766,19 +749,6 @@ import java.util.*;
   TransferEvent e=new TransferEvent();e.id=id("event-");e.scenarioId=s.id;e.offerId=o.id;e.playerId=o.playerId;
   e.actorId=actor.id;e.actingClub=club;e.beforeState=before;e.afterState=after;e.operation=operation;
   e.reason=reason;e.transferId=transfer;e.requestId=request;e.simulationTime=cloud.football.service.support.SystemTime.now(s);e.recordedAt=System.currentTimeMillis();repo.save(e);
- }
- private String receiptId(String actor,String scenario,String command,String key){return Passwords.digest(actor+"|"+scenario+"|"+command+"|"+key);}
- private String hash(ApiRequest r){return Passwords.digest(r.method+"|"+r.path+"|"+Json.canonical(Json.body(r)));}
- private CommandReceipt existing(ApiRequest r,Scenario s,Actor actor,JsonNode body,String command){
-  String key=Requests.text(body,"idempotencyKey");if(key.length()>80)throw invalid("幂等键过长");
-  CommandReceipt c=repo.receipt(receiptId(actor.id,s.id,command,key));
-  if(c!=null&&!c.requestHash.equals(hash(r)))throw new DomainException("IDEMPOTENCY_CONFLICT","相同幂等键对应不同请求");
-  return c;
- }
- private void saveReceipt(ApiRequest r,Scenario s,Actor actor,JsonNode body,String command,ApiResponse result){
-  CommandReceipt c=new CommandReceipt();c.actorId=actor.id;c.scenarioId=s.id;c.commandType=command;
-  c.idempotencyKey=Requests.text(body,"idempotencyKey");c.id=receiptId(actor.id,s.id,command,c.idempotencyKey);
-  c.requestHash=hash(r);c.responseJson=result.json;c.responseStatus=result.status;c.recordedAt=System.currentTimeMillis();repo.save(c);
  }
  private ApiResponse paged(ApiRequest r,List<Object> list){
   int page=Requests.page(r),size=Requests.size(r),start=Math.min((page-1)*size,list.size());

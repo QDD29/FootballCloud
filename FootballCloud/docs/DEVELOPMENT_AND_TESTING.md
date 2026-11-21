@@ -46,6 +46,30 @@ Get-ChildItem tools/test_*.cjs | ForEach-Object {
 
 Node控制器回归使用VM/DOM夹具验证竞态、分页、分析、合同、交易台和存档交互，不写数据库，也不等于浏览器E2E。JS语法另用 `node --check <文件>`。仓库检查覆盖权威Markdown相对链接、模块依赖、HTML/CSS资源、目录manifest及第三方校验和；冻结审计和原始资料内的历史链接按证据原文保留。
 
+## 保行为重构验收
+
+用原版和候选版分别构建 Java 8 WAR、EAR，保存提交号和产物 SHA-256。将同一份公开数据和验收种子导入两个空的独立测试库，核对发布清单、初始行数和实例端口。按同一顺序回放请求。正在使用的开发库只供读取公开数据。
+
+从工程根目录执行以下检查。仓库检查会比对 Maven 模块、共享接口、持久化配置、迁移、原始资料和受保护的门户资源，并检查课程组件仍接入真实门户入口。
+
+```powershell
+./tools/build_peer.ps1 -Goal verify -Offline
+python -B tools/check_repository.py --refactor-baseline 815a990
+python -B tools/compare_refactor_replay.py <基线清单.json> <候选清单.json> --pixel-proof <像素对照.json>
+```
+
+两份清单各自指向实测 JSON，路径相对于清单本身。使用下列键保存对应报告。凭据、隔离库和带会话的请求留在本地。
+
+| 键 | 报告内容 |
+| --- | --- |
+| `http` | 路径、状态码、响应、Cookie 和缓存检查。仅替换本次请求生成的请求号、令牌等动态值。 |
+| `trade`、`lineup`、`training`、`injury` | 隔离交易、阵容复制、训练及伤病回放各自的 `checks`。保留结果、金额、业务状态和来源版本。 |
+| `browser` | 固定浏览器场景的 `observations`、`calls`、`errors` 和 `screens`。浏览器版本、主题、视口、字体与输入数据一致。 |
+| `liveBrowser`、`marketDraft` | 实际部署的可见内容、交互、写入状态和草稿回放。训练的预览时间使用实际响应进行核对。 |
+| `database`、`restart` | 业务表的行数和状态分布，以及重启后的训练、回执、伤情和任务恢复断言。 |
+
+像素对照文件记录差异截图的文件名 `file`，以及原版重复截图中未复现的差异像素数 `outsideBaselineRepeats`。为每张差异截图核对像素位置。页面文字、位置、样式、焦点和操作差异单独处理。交叉部署时各测一次上一版 WAR 配候选 EAR、候选 WAR 配上一版 EAR。每批在 PR 中记录通过、失败及跳过的项目。
+
 ## 独立验收环境
 
 完整HTTP脚本可能创建账号、阵容、报价、发布、故障夹具或停启服务，必须先读脚本。不得对现有开发库运行写入验收。`verify_analytics.py`和`verify_discovery.py`主要为只读查询，其余按各脚本边界判断。

@@ -166,10 +166,10 @@ clauses最多3项：SELL_ON含percentage（>0且≤40）；BUYBACK含正amount�
 
 BUYBACK/FIRST_REFUSAL申请行使时，当前模拟owner必须仍为条款debtorClub且球员没有活跃租借；重复申请返回状态冲突。申请仅置EXERCISE_REQUESTED。BUYBACK后续独立PERMANENT报价必须由原受益球队购回、fee精确等于约定amount、无交换且回购方付款；俱乐部谈判按约定固定金额接受，不再被普通市场目标价阻断。FIRST_REFUSAL仍走普通价格谈判。两者均须另行取得个人合同同意并成功结算，才将权利置EXERCISED、记录triggeredByTransferId并改变归属；申请、俱乐部接受或个人合同同意均不会直接转队。
 
-`POST /scenarios/{id}/clock` 仍需owner、expectedVersion、newTime、idempotencyKey；时钟只前进，不自动归还、付款或批量修改报价（响应expiredOffers=0、returnedLoans=0）。后续报价命令仍检查截止时间，不能用过期报价成交。GET clock/transfers用于核对活跃租借、报价、成交及事件。
+场景的当前时间取服务器系统时钟。对有权限的所有者，`POST /scenarios/{id}/clock` 返回 `400 INVALID_INPUT`，提示当前时间无法手动修改。报价命令以服务器时间检查截止时间，归还、付款和结算均由用户确认。使用 `GET /scenarios/{id}/clock` 和 `GET /scenarios/{id}/transfers` 核对活跃租借、报价、成交及事件。
 
 错误状态按FootballFacade：INVALID_INPUT=400、未登录401、FORBIDDEN=403、NOT_FOUND=404；VERSION_CONFLICT、IDEMPOTENCY_CONFLICT、TRANSFER_STATE_CONFLICT、OWNERSHIP_CHANGED、PLAYER_RESERVED、ACTIVE_LOAN、BUDGET_LOCKED为409。INSUFFICIENT_BUDGET、UNKNOWN_MEMBERSHIP、TRADE_CONTEXT_REQUIRED、NEGOTIATION_LIMIT、MARKET_EVENT_LIMIT、FILTER_UNAVAILABLE等业务拒绝为422；不可用服务为503。重试须保留原请求和幂等键；真实编辑使用新键及最新版本。
 
 ### 验证与迁移
 
-当前迁移链为V001–V013。执行范围、历史验收与未执行项见 [当前状态](PROJECT_STATUS.md)，数据库升级、固定备份工具边界和Release恢复见 [运维](OPERATIONS.md)。
+当前迁移链为 V001–V019。执行范围、历史验收与未执行项见[当前状态](PROJECT_STATUS.md)，数据库升级、备份和发布恢复见[运维](OPERATIONS.md)。
