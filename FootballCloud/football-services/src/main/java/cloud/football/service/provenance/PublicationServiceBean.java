@@ -47,7 +47,7 @@ import javax.ejb.*;import java.nio.file.*;import java.util.*;import com.fasterxm
   if(r.path.matches("/admin/conflicts/[^/]+/resolve"))return resolveConflict(r,actor,b);
   if(r.path.equals("/admin/publications"))return publishVersion(r,actor,b);
   if(r.path.equals("/admin/releases")){if(r.method.equals("GET")){List<Object> releases=new ArrayList<Object>();for(ReleaseManifest item:repo.releases())releases.add(view(item,0));return Json.ok(r,releases);}Requests.method(r,"POST");lockMappingRegistry();ReleaseManifest m=new ReleaseManifest();m.id="release-"+UUID.randomUUID();m.realPublicationId=optional(b,"realPublicationId");m.catalogPublicationId=optional(b,"catalogPublicationId");m.gameSnapshotId=optional(b,"gameSnapshotId");m.identityMappingVersion=b.path("identityMappingVersion").asText("UNMATCHED_V1");if(m.realPublicationId==null&&m.gameSnapshotId==null)throw new DomainException("INVALID_INPUT","发布清单至少包含一种数据版本");checkPublished(m.realPublicationId,"REAL");checkPublished(m.catalogPublicationId,"REAL","CATALOG");checkPublished(m.gameSnapshotId,"GAME");m.createdBy=actor.id;m.createdAt=System.currentTimeMillis();repo.save(m);return Json.ok(r,view(m,0));}
-  if(r.path.matches("/admin/releases/[^/]+/activate")){Requests.method(r,"POST");ReleaseManifest m=repo.release(r.path.split("/")[3]);if(m==null)throw new DomainException("NOT_FOUND","发布清单不存在");ActiveRelease active=repo.active(true);String key=Passwords.digest(actor.id+"|activate|"+Requests.text(b,"idempotencyKey")),hash=Passwords.digest(r.path+Json.canonical(b));ReleaseReceipt previous=repo.receipt(key);if(previous!=null){if(!previous.requestHash.equals(hash))throw new DomainException("IDEMPOTENCY_CONFLICT","发布幂等键冲突");return new ApiResponse(200,previous.resultJson);}TransferRules.version(active.version,Requests.version(b));active.releaseId=m.id;repo.flush();ApiResponse response=Json.ok(r,view(m,active.version));ReleaseReceipt receipt=new ReleaseReceipt();receipt.id=key;receipt.requestHash=hash;receipt.resultJson=response.json;repo.save(receipt);audit.audit(actor.id,"ACTIVATE_RELEASE",m.id,r.requestId);return response;}
+  if(r.path.matches("/admin/releases/[^/]+/activate"))return activateRelease(r,actor,b);
   throw new DomainException("NOT_FOUND","管理接口不存在");
  }
 
@@ -143,6 +143,36 @@ import javax.ejb.*;import java.nio.file.*;import java.util.*;import com.fasterxm
   batch.status = "PUBLISHED";
   audit.audit(actor.id, "PUBLISH_DATA_VERSION", batch.dataVersion, request.requestId);
   return Json.ok(request, Json.map("publicationId", batch.dataVersion, "type", batch.type));
+ }
+
+
+ private ApiResponse activateRelease(ApiRequest request, Actor actor, JsonNode body) {
+  Requests.method(request, "POST");
+  ReleaseManifest manifest = repo.release(request.path.split("/")[3]);
+  if (manifest == null) {
+   throw new DomainException("NOT_FOUND", "发布清单不存在");
+  }
+  ActiveRelease active = repo.active(true);
+  String key = Passwords.digest(actor.id + "|activate|" + Requests.text(body, "idempotencyKey"));
+  String requestHash = Passwords.digest(request.path + Json.canonical(body));
+  ReleaseReceipt previous = repo.receipt(key);
+  if (previous != null) {
+   if (!previous.requestHash.equals(requestHash)) {
+    throw new DomainException("IDEMPOTENCY_CONFLICT", "发布幂等键冲突");
+   }
+   return new ApiResponse(200, previous.resultJson);
+  }
+  TransferRules.version(active.version, Requests.version(body));
+  active.releaseId = manifest.id;
+  repo.flush();
+  ApiResponse response = Json.ok(request, view(manifest, active.version));
+  ReleaseReceipt receipt = new ReleaseReceipt();
+  receipt.id = key;
+  receipt.requestHash = requestHash;
+  receipt.resultJson = response.json;
+  repo.save(receipt);
+  audit.audit(actor.id, "ACTIVATE_RELEASE", manifest.id, request.requestId);
+  return response;
  }
 
  @TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED) public void dispatchImport(String id){worker.execute(id);}
