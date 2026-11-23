@@ -25,14 +25,22 @@
     const root = document.createElement('nav'); root.className = 'pagination'; root.style.cssText = 'display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:18px'; root.setAttribute('aria-label', kind === 'market' ? '模拟市场分页' : '模拟报价分页');
     const prev = document.createElement('button'), next = document.createElement('button'), text = document.createElement('span');
     prev.type = next.type = 'button'; prev.className = next.className = 'pager-button'; prev.textContent = '‹'; next.textContent = '›'; prev.setAttribute('aria-label', '上一页'); next.setAttribute('aria-label', '下一页');
-    const jump = document.createElement('div'); jump.className = 'fc-page-jump'; const label = document.createElement('label'); label.textContent = '跳至';
-    const input = document.createElement('input'); input.id = `${kind}-page-jump`; input.type = 'number'; input.min = '1'; input.step = '1'; input.setAttribute('aria-label', kind === 'market' ? '模拟市场页码' : '模拟报价页码');
-    const button = document.createElement('button'); button.type = 'button'; button.className = 'quiet-button'; button.textContent = '跳转'; label.append(input); jump.append(label, button); root.append(prev, text, next, jump); rows.closest('.table-scroll').after(root);
-    function pages() { return Math.max(1, Math.ceil(state[`${kind}Total`] / state[`${kind}PageSize`])); }
-    function update(busy = false) { const page = state[`${kind}Page`], total = state[`${kind}Total`], count = pages(); text.textContent = `第 ${page} / ${count} 页 · 共 ${total} 项`; input.value = String(page); input.max = String(count); prev.disabled = busy || page <= 1; next.disabled = busy || page >= count; input.disabled = button.disabled = busy || total === 0; }
-    function go() { const page = Number(input.value); if (!/^\d+$/.test(input.value.trim()) || !Number.isSafeInteger(page) || page < 1 || page > pages()) { showStatus(status, `请输入 1 到 ${pages()} 之间的整数页码。`, true); return; } load(page); }
-    prev.addEventListener('click', () => load(state[`${kind}Page`] - 1)); next.addEventListener('click', () => load(state[`${kind}Page`] + 1)); button.addEventListener('click', go);
-    input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); go(); } }); update(); return { update };
+    const numbers = document.createElement('div');
+    numbers.className = 'coach-pages';
+    root.append(prev,numbers,next,text);
+    rows.closest('.table-scroll').after(root);
+    function update(busy = false) {
+      const page = state[`${kind}Page`], total = state[`${kind}Total`];
+      const count = Math.max(1,Math.ceil(total/state[`${kind}PageSize`]));
+      text.textContent = `第 ${page} / ${count} 页 · 共 ${total} 项`;
+      prev.disabled = busy || page <= 1;
+      next.disabled = busy || page >= count;
+      window.fcCoachShell?.renderPages(numbers,page,count,load,busy || total===0);
+    }
+    prev.addEventListener('click', () => load(state[`${kind}Page`] - 1));
+    next.addEventListener('click', () => load(state[`${kind}Page`] + 1));
+    update();
+    return { update };
   }
   const marketPager = createDirectoryPager('market', els.marketRows, els.marketStatus, loadMarket);
   const offersPager = createDirectoryPager('offers', els.offerRows, els.offersStatus, loadOffers);

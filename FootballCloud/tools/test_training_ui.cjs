@@ -5,7 +5,11 @@ const vm = require('node:vm');
 const source = fs.readFileSync(require('node:path').join(__dirname, '../football-portal/src/main/webapp/assets/training.js'), 'utf8');
 class Node {
   constructor(tag = 'div') { this.nodes = new Map(); this.tagName = tag; this.children = []; this.listeners = {}; this.dataset={}; this.value = ''; this.disabled = false; this.hidden = false; this.textContent = ''; this.classList = { toggle() {} }; }
-  append(...nodes) { this.children.push(...nodes); if (this.tagName === 'select' && !this.value && nodes.length) this.value = nodes[0].value; }
+  append(...nodes) { nodes.filter(n=>n && typeof n==='object').forEach(n=>{n.remove();n.parent=this;}); this.children.push(...nodes); if (this.tagName === 'select' && !this.value && nodes.length) this.value = nodes[0].value; }
+  remove() { if (this.parent) this.parent.children=this.parent.children.filter(n=>n!==this); }
+  createTHead() { const head=new Node('thead');this.append(head);return head; }
+  createTBody() { const body=new Node('tbody');this.append(body);return body; }
+  insertRow() { const row=new Node('tr');this.append(row);return row; }
   replaceChildren(...nodes) { this.children = nodes; if (this.tagName === 'select') this.value = nodes[0]?.value || ''; }
   addEventListener(name, fn) { this.listeners[name] = fn; }
   setAttribute(name, value) { (this.attributes ||= {})[name] = String(value); }
@@ -31,16 +35,17 @@ function fixture(config={}) {
   } };
   const portraits=[],charts=[];class TrainingDate extends Date{constructor(...args){super(...(args.length?args:[clock.now]));}static now(){return clock.now;}};
   const window = {fcAbilityChart:{render(host,input){charts.push(input);}},fcMedia:{image(kind,id){portraits.push(id);return new Node('img');}}, fcTrainingCommand:require('../football-portal/src/main/webapp/assets/training-command.js'), fcApp: app, addEventListener: (name, fn) => { handlers[name] = fn; }, crypto: { randomUUID: () => 'key-1' } };
-  const document = { querySelector: () => host, createElement: tag => new Node(tag) };
+  const document = { body:new Node('body'), querySelector: () => host, createElement: tag => new Node(tag) };
   const context = { window, document, Event: class { constructor(type) { this.type=type; } }, setInterval: () => ++timerCount, clearInterval() {}, Date:TrainingDate, URL, URLSearchParams, console };
   vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname, '../football-portal/src/main/webapp/assets/selection-controls.js'), 'utf8'), context);
   host.nodes = new Map();
   const originalAppend = host.append.bind(host);
   host.append = (...nodes) => { nodes.forEach(node => { node.nodes = new Map(); }); originalAppend(...nodes); };
   vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname, '../football-portal/src/main/webapp/assets/chat-markdown.js'), 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname, '../football-portal/src/main/webapp/assets/coach-report.js'), 'utf8'), context);
   vm.runInNewContext(source, context);
   const panel = host.children[0], el = name => panel.querySelector('#training-' + name);
-  return { handlers, calls, portraits,charts,clock,app, panel, el, user, timerCount: () => timerCount, open: () => handlers['fc:open-training']({ detail: { saveId: 'save-a', name: '存档 A' } }) };
+  return { handlers, calls, portraits,charts,clock,app, panel, el, body:document.body, window, user, timerCount: () => timerCount, open: () => handlers['fc:open-training']({ detail: { saveId: 'save-a', name: '存档 A' } }) };
 }
 module.exports = { fixture };
 if (require.main === module) (async () => {
@@ -75,12 +80,12 @@ if (require.main === module) (async () => {
   assert.equal(t.el('start').disabled, true);
   const cancelled = fixture(); await cancelled.open(); cancelled.app.confirm = async () => false; await cancelled.el('start').listeners.click(); assert.equal(cancelled.calls.filter(c => c.options?.method === 'POST').length, 0);
   const unavailable = fixture(), original = unavailable.app.request;
-  const reading=fixture();await reading.open();reading.el('abilities').textContent='旧球员能力';reading.app.request=()=>new Promise(()=>{});reading.el('player').listeners.change();assert.equal(reading.el('abilities').textContent,'正在读取能力…');assert.equal(reading.el('baselines').textContent,'正在读取原始基准…');reading.el('close').listeners.click();
+  const reading=fixture();await reading.open();reading.el('abilities').textContent='旧球员能力';reading.app.request=()=>new Promise(()=>{});reading.el('player').listeners.change();assert.equal(reading.el('abilities').children[0].attributes['aria-label'],'载入球员能力');assert.equal(reading.el('baselines').children[0].attributes['aria-label'],'载入能力基线');reading.el('close').listeners.click();
   unavailable.app.request = url => url.includes('/training?') ? Promise.reject(new Error('history unavailable')) : original(url);
   await unavailable.open(); assert.equal(unavailable.el('start').disabled, true);
   const evidence = fixture(), evidenceRequest = evidence.app.request;
   evidence.app.request = url => url.includes('/recommendations') ? Promise.resolve({ data: { source: 'REAL_FIXED_PUBLICATION', recommendations: [{ direction: 'PASSING', reasonCode: 'ZERO_FPL_ASSISTS', knownCount: 3, total: 0 }], matches: [] } }) : evidenceRequest(url);
-  await evidence.open(); assert.match(evidence.el('recommendations').children[0].children[1].textContent, /FPL.*0/);
+  await evidence.open(); assert.match(evidence.el('recommendations').children[0].children[1].textContent, /赛季助攻合计 0/);
   const completed = fixture(), completedRequest = completed.app.request;
   const countdown = fixture(), countdownRequest = countdown.app.request;
   countdown.app.request = url => url.includes('/training?') ? Promise.resolve({ data: [{ id:'active',status:'ACTIVE',direction:'PASSING',tier:'MEDIUM',finishesAt:Date.now()+3*86400000-1000 }] }) : countdownRequest(url);

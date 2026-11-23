@@ -2,6 +2,23 @@
 
 基线为 2026-11-21 合入 PR #10 后的 main。项目接口和实现以当前代码及[技术架构与 API 契约](ARCHITECTURE.md)为准。
 
+## 2026-11-23 暂停点 · 教练工作台与三类助教
+
+用户已要求暂停。主任务与三个子任务均已保存，后续收到恢复指令再继续。开发工作区为 `FootballCloud-coach/FootballCloud`，分支为 `coach-workbench-20261123`，基于本轮从 GitHub 获取的 `origin/main` 提交 `b787db5`。正式数据库、部署和远端分支均未写入。
+
+| 负责人 | 已落盘的实现 | 验证与未完成事项 |
+|---|---|---|
+| 主任务 | 复核课程八模块与 Tomcat → 远程 EJB → WildFly → JPA/JNDI → MySQL 调用边界。生成四张 PNG。训练提交与历史返回专项报告，使用既有训练证据 JSON 保存归档；同一助教端点生成个性化报告，严格校验五天课表与服务器指标并提供降级。引援助教提示、谈判风险与意向备忘录接入原服务。 | Maven 最近一次 verify 在 `AgentSafetyTest.explicitReadOnlyMessageAlwaysBlocksTradeAndConfirmation` 发生 1 个错误，后续模块跳过。优先复核 `AgentDialogue.informationQuestion` 对含“分析/评估”的复合授权语句的判定，保留原权限断言。更早一轮的 5 个谈判测试使用旧提示词识别对手，已改为按工具 schema 识别；最近一轮未再报告这 5 个失败。修复后的数值兼容测试与最终代码仍需重新构建。 |
+| workspace_ui | 首页 Bento、全局词样式与导航、工作台、引援工作桌、悬浮层/遮罩、焦点处理、骨架、分页器、四图接入。主要文件为 `index.html`、`coach-shell.js`、`coach-workbench.css`、`app.js`、`theme.js` 及工作台模块。 | 8 项相关 Node 测试通过。独立静态 Chrome 在 1440、1024、390、320 像素验证无横向溢出，导航、悬浮球、抽屉层级与 Escape 通过，静态资源错误为 0。该测试未连接业务 API。最后的 simulation.js 分页与两项样式微调待复跑。 |
+| data_ui | `coach-formatter.js`、`coach-data.css`、`real.js`、`player-profiles.js`、`analytics.js` 已实现名称映射、赛程、翻转、战力徽章、领奖台、中位数分区、球员悬浮提示与胶囊分页。 | 分析、真实数据浏览、球员档案三项 Node 回归通过。隔离浏览器组件核过中文名、0:0 比分、翻转背面与溢出属性。实际 526px 下布局比视口窄 15px，检查脚本误将负差值当作失败。390/1440px 正式数据页、悬浮提示与领奖台浏览器核验待完成。 |
+| report_ui | `training.js`、`coach-report.js`、`coach-report.css` 及对应测试已实现提交后立即展示、异步模型优化、防竞态、归档、历史重看和打印。 | 7 项 Node 回归通过。真实 Chrome 验证 526px 下长内容滚动、标题焦点、body 挂载和层级；两页 PDF 保留报告结尾且未混入背景。发现并已在后端修正 75.0 与 75 的 JSON 数值等价校验，专项回归已写入，最终集成待跑。 |
+
+**模型验证。** 用户授权的项目密钥可访问 OpenAI 官方模型目录中的 `gpt-6.1-terra`。自动审批拒绝向外部发送完整生产提示词与工具定义，相关材料未发送。使用独立编写的三道虚构题，按 `reasoning.effort=high`、`service_tier=priority` 请求，三次均收到 HTTP 429 `credit_balance_exhausted`，未获得生成结果。没有在途外部请求。
+
+**隔离环境。** 已将停机的课程验收库复制到本工作区忽略目录，配置独立本机数据库 19406、WildFly 19180、Tomcat 19188。为兼容 MySQL 5.7 的中文路径，临时映射 W: 后启动了测试数据库。暂停时已通过核对 PID、可执行文件和端口后正常停库，并释放 W:。未启动新版 WildFly/Tomcat。保留本机忽略目录中的配置、数据和 QA 结果；这些内容与凭据均未纳入提交。恢复时先核对 W: 是否空闲，仅在需要时为当前工程重建映射。
+
+**恢复顺序。** 修复上述只读授权识别并跑完整 Maven verify、Node 及语法检查；核对启动后完整新 WAR/EAR、真实 HTTP 三类助教及降级、归档的幂等与权限；完成布局、旧术语与来源标识的逐项审计，复核旧数据。此暂停点尚未完成交付验收。
+
 ## 当前整合范围
 
 - 门户通过 Tomcat、WildFly 远程 EJB 与 JPA／JNDI 访问 MySQL。英超统计、FC26 能力和模拟存档各自独立。

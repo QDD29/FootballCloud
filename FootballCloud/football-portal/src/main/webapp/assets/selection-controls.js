@@ -63,7 +63,7 @@
     }
     search.addEventListener('input', () => { page = 1; render(); });
     dialog.addEventListener('close', () => trigger.focus());
-    select.addEventListener('change', sync); host.append(trigger, dialog); sync();
+    select.addEventListener('change', sync); host.append(trigger); document.body.append(dialog); sync();
     return { sync, close, trigger, dialog, search, list, next, prev };
   }
   window.fcSelectionControls = Object.freeze({ group, player });

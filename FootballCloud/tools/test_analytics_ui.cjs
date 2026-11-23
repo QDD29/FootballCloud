@@ -63,7 +63,7 @@ function setup(preferences){
  const context={window,document,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},location:{hash:''},URLSearchParams,Intl,console,setTimeout,clearTimeout,
    requestAnimationFrame:fn=>{fn();return 1;},cancelAnimationFrame(){},getComputedStyle:()=>({getPropertyValue:()=>''}),MutationObserver:class{observe(){}disconnect(){}},
    CustomEvent:class{constructor(type,init){this.type=type;this.detail=init.detail;}},Option:function(label,value){const option=new Element('option',registry);option.textContent=label;option.value=value;return option;}};
- vm.createContext(context);vm.runInContext(source,context);
+ vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../football-portal/src/main/webapp/assets/coach-formatter.js'),'utf8'),context);vm.runInContext(source,context);
  const emit=(name,detail)=>window.dispatchEvent({type:name,detail});
  function all(node=root){return [node,...node.children.flatMap(child=>all(child))];}
  return {registry,requests,pending,plots,root,emit,all,release:value=>{release=value;},Plotly};
@@ -109,7 +109,7 @@ const response=(name='Álvaro Alpha')=>({data:{domain:'REAL',version:'real-v1',m
  // FC switches retain independent filters and every 2D/3D ability axis spans 0..100.
  {
    const game=setup();game.emit('fc:navigate',{view:'analytics'});await until(()=>game.pending.length===1,'real before game');
-   game.all().find(node=>node.tagName==='button'&&node.textContent==='FC 能力').dispatch('click');await until(()=>game.pending.length===2,'game metadata');
+   game.all().find(node=>node.tagName==='button'&&node.textContent==='技战术能力').dispatch('click');await until(()=>game.pending.length===2,'game metadata');
    const initial=new URL(game.pending[1].url,'http://local');assert.equal(initial.searchParams.get('domain'),'GAME');assert.equal(initial.searchParams.get('minMinutes'),'0');assert.equal(initial.searchParams.get('x'),'acceleration');assert.equal(game.registry.get('analysis-mode'),undefined);
    const gameResponse=version=>({data:{domain:'GAME',version,metrics:gameMetrics,points:[{id:'GAME:FC26:PLAYER:a',name:'Game player',teamIds:[],teamNames:[],x:0,y:70,z:90}],excluded:[],representativeIds:['GAME:FC26:PLAYER:a'],summary:{eligible:1,total:1,valid:1}}});
    game.pending[1].resolve(gameResponse('game-v1'));await until(()=>game.plots.length===1,'game plot');const gameChart=game.registry.get('analysis-plot');assert.deepEqual(Array.from(gameChart.layout.xaxis.range),[0,100]);assert.deepEqual(Array.from(gameChart.layout.yaxis.range),[0,100]);

@@ -14,7 +14,7 @@ class Element {
   focus() { this.focused=true; }
   fire(type) { this.dispatchEvent({type}); }
 }
-const window={},document={createElement:tag=>new Element(tag)};
+const window={},document={body:new Element("body"),createElement:tag=>new Element(tag)};
 const file=require('node:path').join(__dirname,'../football-portal/src/main/webapp/assets/selection-controls.js');
 // Missing the shipped controller must fail the feature assertion, not a module-loader error.
 if(fs.existsSync(file))vm.runInNewContext(fs.readFileSync(file,'utf8'),{window,document,Event:class{constructor(type){this.type=type;}}});
@@ -29,6 +29,7 @@ select.disabled=false;select.value='LONG';group.sync();assert.equal(host.childre
 const players=new Element('select'),pickerHost=new Element('div');let selected=0;
 players.children=Array.from({length:15},(_,i)=>({value:'p'+i,textContent:i===14?'长姓名球员 · 门将':'球员 '+i}));players.value='p0';players.addEventListener('change',()=>selected++);
 const picker=window.fcSelectionControls.player({host:pickerHost,select:players,pageSize:12});
+assert.ok(document.body.children.includes(picker.dialog),'player dialog mounts directly on body');
 assert.equal(picker.trigger.textContent,'更换球员','the change action is its own button');
 picker.trigger.fire('click');assert.equal(picker.dialog.open,true);assert.equal(picker.list.children.length,12);
 picker.next.fire('click');assert.equal(picker.list.children.length,3);

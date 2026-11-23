@@ -111,6 +111,15 @@ import java.util.*;
  public Object view(BuyNegotiation n,Actor actor){
   ObjectNode v=obj(summary(n));v.put("kind","BUY_NEGOTIATION").put("offerId",n.offerId).put("busy",n.leaseId!=null&&n.leaseUntil>System.currentTimeMillis());v.set("limits",parse(n.limitsJson));v.set("dialogue",n.dialogueJson==null?Json.MAPPER.createArrayNode():parse(n.dialogueJson));v.set("counter",parse(n.counterJson));v.set("lastProposal",parse(n.proposalJson));v.set("offer",offer(n,actor));v.put("clubRounds",n.clubRounds).put("playerRounds",n.playerRounds).put("clubRoundLimit",BuyNegotiationPolicy.CLUB_LIMIT).put("playerRoundLimit",BuyNegotiationPolicy.PLAYER_LIMIT);boolean pending=false;String lastClient=null;for(JsonNode entry:parse(n.requestsJson)){lastClient=entry.path("id").asText();if("PENDING".equals(entry.path("status").asText()))pending=true;}v.put("pendingInput",pending).put("lastClientMessageId",lastClient);v.put("error",n.errorMessage);v.set("systemTime",obj(SystemTime.facts(null)));
   v.set("counter",currentCounter(n,v.path("offer")));if("PAUSED".equals(n.control)&&n.errorMessage==null)v.put("pauseReason",pauseReason(n,actor));else if("PAUSED".equals(n.control))v.put("pauseReason",n.errorMessage);
+  for(JsonNode row:v.path("dialogue")) {
+   if(!row.isObject() || "human".equals(row.path("role").asText()))continue;
+   if(row.hasNonNull("text"))((ObjectNode)row).put("text",cloud.football.service.support.CoachLanguage.display(row.get("text").asText()));
+   if(row.path("aiReason").hasNonNull("summary"))((ObjectNode)row.get("aiReason")).put("summary",
+       cloud.football.service.support.CoachLanguage.display(row.path("aiReason").get("summary").asText()));
+  }
+  ObjectNode assessment=RecruitmentAssessment.evaluate(v,parse(n.policyJson).path("valuationGBP"));
+  v.set("assessment",assessment);
+  if("WAITING_CONFIRMATION".equals(n.status)||"COMPLETED".equals(n.status))v.set("recruitment_memo",assessment.deepCopy());
   if(n.approvalId!=null&&"WAITING_CONFIRMATION".equals(n.status)){ObjectNode snap=trade.snapshot(run(n),actor,"settle",n.offerId);v.set("approval",obj(Json.map("id",n.approvalId,"expiresAt",n.approvalUntil,"stale",!hash(snap).equals(n.approvalHash))));}return v;
  }
  private void version(BuyNegotiation n,JsonNode b){if(Requests.version(b)!=n.version)throw new DomainException("VERSION_CONFLICT","谈判已被其他页面更新，请刷新后操作");}

@@ -94,7 +94,7 @@
       const heading=node('div','training-info-heading');heading.append(node('h2','','候选名单'));
       const refresh=shortlistPanel.querySelector('#load-shortlist');if(refresh)heading.append(refresh);heading.append(button('关闭','quiet-button',close));
       shortlistDialog.append(heading,shortlistPanel);
-      quick.append(button('候选名单','quiet-button market-shortlist-trigger',()=>shortlistDialog.showModal()));host.append(shortlistDialog);
+      quick.append(button('候选名单','quiet-button market-shortlist-trigger',()=>shortlistDialog.showModal()));document.body.append(shortlistDialog);
       window.addEventListener?.('fc:navigate',event=>{if(event.detail?.view!=='simulation')close();});
     }
     const content=node('div','market-content');tabs.after(content);
@@ -221,7 +221,9 @@
     }
     function closePicker() {
       ++pickerGeneration;
-      if (picker.open) picker.close();picker.hidden=true;
+      if (picker.open) picker.close();
+      picker.hidden=true;
+      if (picker.parentNode === document.body) content.append(picker);
     }
     async function openPicker(role, scope) {
       if (!ready() || busy) return;
@@ -232,7 +234,15 @@
       const request = ++pickerGeneration, key = contextKey, token = generation;
       pickerTitle.textContent = role === 'exchange' ? `添加交换球员 · ${adapter.clubName(scope)}` : scope ? `选择球员 · ${adapter.clubName(scope)}` : '找球员';
       picker.dataset.pickRole = role;
-      if (!picker.open) {if(inline)picker.show();else picker.showModal();}
+      if (!picker.open) {
+        if (inline) {
+          if (desk.parentNode && picker.parentNode !== desk.parentNode) desk.after(picker);
+          picker.show();
+        } else {
+          document.body.append(picker);
+          picker.showModal();
+        }
+      }
       refreshPicker();
       quickSelect.disabled = quickPrev.disabled = quickNext.disabled = true;
       try {

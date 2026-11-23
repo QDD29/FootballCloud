@@ -49,6 +49,7 @@ function setup() {
   const window = { fcApp: app, addEventListener(name, callback) { events[name] = callback; }, scrollTo() {} };
   const context = { window, document, HTMLElement: Element, Option, URLSearchParams, location: { hash: '#players' }, setTimeout, clearTimeout, Map, Set, Intl, console };
   vm.createContext(context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../football-portal/src/main/webapp/assets/coach-formatter.js'),'utf8'),context);
   vm.runInContext(source.replace('  const initialTabs =', '  window.testReal = { state, els, loadCurrentTab, setTab, pageJump, playerMatchHistory, showTeam, showPlayer, changeStructure };\n  const initialTabs ='), context);
   return { ...window.testReal, pending, nodes, root, events };
 }
@@ -62,7 +63,7 @@ const settle = async (t, index, data) => { t.pending[index].resolve(data); await
     const t = setup(); t.setTab('matches', false); t.els.keyword.value = 'Haaland'; t.els.teamFilter.value = 'CITY'; t.state.page = 2;
     const job = t.loadCurrentTab(); const query = new URL(t.pending[0].url, 'http://local').searchParams;
     assert.equal(query.get('q'), 'Haaland'); assert.equal(query.get('teamId'), 'CITY'); assert.equal(query.get('page'), '2');
-    await settle(t, 0, response([], 35, 2)); await job; assert.equal(t.els.pageJump.querySelector('input').max, '2');
+    await settle(t, 0, response([], 35, 2)); await job; assert.equal(t.els.pageJump.querySelectorAll('button').at(-1).textContent, '2');
   }
   // Sorting goes to the full-directory API; stale responses cannot replace a
   // newer search or change its pagination.
@@ -79,9 +80,12 @@ const settle = async (t, index, data) => { t.pending[index].resolve(data); await
   // Invalid page inputs are rejected locally; valid Enter/form submission
   // navigates directly to the requested page including the last partial page.
   {
-    const t = setup(); const pages = [], jump = t.pageJump('页码', page => pages.push(page)); jump.update(1, 41, 20); const input = jump.querySelector('input');
-    for (const value of ['0', '-1', '1.5', '4', 'NaN']) { input.value = value; await jump.emit('submit'); }
-    assert.deepEqual(pages, []); input.value = '3'; await jump.emit('submit'); assert.deepEqual(pages, [3]);
+    const t = setup(); const pages = [], jump = t.pageJump('页码', page => pages.push(page)); jump.update(1, 41, 20);
+    const buttons=jump.querySelectorAll('button');
+    assert.deepEqual(buttons.map(b=>b.textContent),['1','2','3']);
+    assert.equal(buttons[0].disabled,true);
+    assert.equal(buttons[0].attributes['aria-current'],'page');
+    await buttons[2].emit('click'); assert.deepEqual(pages,[3]);
   }
   // A searched leaderboard keeps global rank and lets the user locate that
   // player in the full ranking, even when the original rank is off-page.
@@ -104,9 +108,9 @@ const settle = async (t, index, data) => { t.pending[index].resolve(data); await
   // Player history uses slices, and toggling the record set resets pagination.
   {
     const t = setup(); const matches = Array.from({ length: 24 }, (_, i) => ({ matchId: `m${i}`, minutes: i < 22 ? 90 : 0, gameweek: i + 1, kickoffUtc: `2026-01-${String(i + 1).padStart(2, '0')}T12:00:00Z` }));
-    const panel = t.playerMatchHistory(matches); const jump = panel.querySelector('.real-page-jump'); jump.querySelector('input').value = '3'; await jump.emit('submit');
+    const panel = t.playerMatchHistory(matches); const jump = panel.querySelector('.real-page-jump'); await jump.querySelectorAll('button').find(b=>b.textContent==='3').emit('click');
     assert.equal(panel.querySelector('.real-performance-list').children.length, 2);
-    await panel.querySelector('.real-glass-button').emit('click'); assert.equal(jump.querySelector('input').value, '1'); assert.equal(panel.querySelector('.real-performance-list').children.length, 10);
+    await panel.querySelector('.real-glass-button').emit('click'); assert.equal(jump.querySelectorAll('button').find(b=>b.attributes['aria-current']==='page').textContent, '1'); assert.equal(panel.querySelector('.real-performance-list').children.length, 10);
   }
   // Season switching is guarded separately from list requests: a slow previous
   // season must never replace a more recently selected season's stages/names.
@@ -125,9 +129,9 @@ const settle = async (t, index, data) => { t.pending[index].resolve(data); await
     await settle(t, 0, response({ id: 'CITY', name: 'City', statistics: { standings: { rank: 2, points: 78, played: 38, wins: 23, draws: 9, losses: 6, goalsFor: 75, goalsAgainst: 35, goalDifference: 40 }, teamMetrics: { expectedGoals: { value: null, aggregation: 'SUM', knownRows: 0, totalRows: 38 }, saves: { value: 0, aggregation: 'SUM', knownRows: 38, totalRows: 38 } } } }));
     await settle(t, 1, response([{ player: { id: 'first', name: 'First roster player' } }], 25));
     await settle(t, 2, response({ entries: [] })); await settle(t, 3, response([], 0)); await settle(t, 4, response({ entries: [] })); await job;
-    assert.match(t.els.detail.textContent, /23/); const expectedGoals = t.els.detail.querySelector('.real-team-technical').children[0]; assert.equal(expectedGoals.querySelector('strong').textContent, '-'); assert.match(expectedGoals.title, /0\/38/); assert.match(t.els.detail.querySelector('.real-stat-sources').textContent, /xG：已知记录合计 · 0\/38/);
+    assert.match(t.els.detail.textContent, /23/); const expectedGoals = t.els.detail.querySelector('.real-team-technical').children[0]; assert.equal(expectedGoals.querySelector('strong').textContent, '-'); assert.match(expectedGoals.title, /0\/38/); assert.match(t.els.detail.querySelector('.real-stat-sources').textContent, /\(xG\)：已知记录合计 · 0\/38/);
     const roster = t.els.detail.querySelector('.real-roster-grid'), section = roster.parentElement, jump = section.querySelector('.real-page-jump');
-    jump.querySelector('input').value = '3'; const changing = jump.emit('submit'); assert.match(t.pending[5].url, /page=3/);
+    const changing = jump.querySelectorAll('button').find(b=>b.textContent==='3').emit('click'); assert.match(t.pending[5].url, /page=3/);
     t.state.detailSerial += 1; await settle(t, 5, response([{ player: { id: 'stale', name: 'Stale roster player' } }], 25, 3)); await changing;
     assert.match(roster.textContent, /First roster player/); assert.doesNotMatch(roster.textContent, /Stale/);
   }

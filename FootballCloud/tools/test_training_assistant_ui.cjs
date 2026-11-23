@@ -1,8 +1,8 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { fixture } = require('./test_training_ui.cjs');
-function coach(f) { return f.panel.children.find(n=>n.id==='training-assistant-launch'); }
-function dialog(f) { return f.panel.children.find(n => n.tagName === 'dialog'); }
+function coach(f) { return f.body.children.find(n=>n.id==='training-assistant-launch'); }
+function dialog(f) { return f.body.children.find(n => n.className?.includes('training-assistant-panel')); }
 (async () => {
   const f = fixture();assert.equal(coach(f).hidden,true); await f.open();assert.equal(coach(f).hidden,false); coach(f).listeners.click(); const d = dialog(f), original = f.app.request;
   d.querySelector('textarea').value = '**改善传球**，安排三天';

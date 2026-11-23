@@ -12,12 +12,23 @@ final class TrainingSessionView {
     private TrainingSessionView() {}
 
     static Map<String, Object> session(TrainingSession session) {
-        return Json.map("id", session.id, "saveId", session.lineupId, "playerId", session.playerId,
+        JsonNode evidence = read(session.evidenceJson);
+        if (evidence == null) evidence = Json.MAPPER.createObjectNode();
+        return Json.map("report",report(session,evidence),"reportArchived",evidence.has("archivedReport"),"id", session.id, "saveId", session.lineupId, "playerId", session.playerId,
             "direction", session.direction, "tier", session.tier, "status", session.status,
             "ready", "ACTIVE".equals(session.status) && SystemTime.now() >= session.finishesAt,
             "startedAt", session.startedAt, "finishesAt", session.finishesAt, "completedAt", session.completedAt,
             "version", session.version, "planned", read(session.plannedJson), "actual", read(session.actualJson),
             "source", "SIMULATED");
+    }
+
+    static JsonNode report(TrainingSession session, JsonNode evidence) {
+        JsonNode planned=read(session.plannedJson);
+        JsonNode standard=CoachTrainingReport.standard(evidence.path("playerName").asText("该球员"),
+            evidence.path("position").asText(),cloud.football.domain.training.TrainingRules.Direction.valueOf(session.direction),
+            planned == null ? Json.MAPPER.createObjectNode() : planned);
+        JsonNode archived=evidence.get("archivedReport");
+        return CoachTrainingReport.valid(archived,standard) ? archived : standard;
     }
 
     static JsonNode read(String json) {

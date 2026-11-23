@@ -91,6 +91,22 @@ import java.util.*;
    if("abilities".equals(parts[7]))return Json.ok(r,Json.map("playerId",p.id,"attributes",TrainingAbilityView.attributes(bases(scope,p),training.bonuses(scope.scenario.id,p.id)),"source","SIMULATED"));
    if("recommendations".equals(parts[7]))return recommendations(r,scope,p);
   }
+  if(parts.length==7 && "archive-report".equals(parts[6])) {
+   Requests.method(r,"POST");
+   TrainingSession session=training.find(parts[5],true);
+   if(session==null || !scope.save.lineupId.equals(session.lineupId) || !scope.scenario.id.equals(session.scenarioId))
+    throw new DomainException("NOT_FOUND","训练记录不存在");
+   player(scope,session.playerId,true);
+   com.fasterxml.jackson.databind.node.ObjectNode evidence=(com.fasterxml.jackson.databind.node.ObjectNode)TrainingSessionView.read(session.evidenceJson);
+   if(!evidence.has("archivedReport")) {
+    JsonNode template=TrainingSessionView.report(session,evidence);
+    if(!CoachTrainingReport.valid(body.path("report"),template)) throw invalid("报告内容与本次专项训练不一致");
+    evidence.set("archivedReport",body.get("report"));
+    session.evidenceJson=evidence.toString();
+    training.flush();
+   }
+   return Json.ok(r,TrainingSessionView.session(session));
+  }
   if(parts.length==7&&"complete".equals(parts[6])){
    return complete(r,actor,scope,body,parts[5]);
   }
@@ -129,8 +145,16 @@ import java.util.*;
   session.startedAt = SystemTime.now();
   session.finishesAt = TrainingCommands.deadline(session.startedAt, TrainingRules.hours(tier));
   session.plannedJson = Json.stringify(calculated.get("attributes"));
+  String position="";
+  if ("GAME".equals(player.originType) && scope.scenario.gameSnapshotId!=null) {
+   cloud.football.ingestion.game.GamePositionDictionary.Profile profile=game.marketPositions(scope.scenario.gameSnapshotId).get(player.subjectRef);
+   if(profile!=null && profile.display()!=null) position=profile.display();
+  } else {
+   CatalogEntry entry=catalog.entry(scope.scenario.catalogPublicationId,player.subjectRef,"PLAYER");
+   if(entry!=null && entry.position!=null) position=entry.position;
+  }
   session.evidenceJson = Json.stringify(Json.map("catalogPublicationId", scope.scenario.catalogPublicationId,
-      "gameSnapshotId", scope.scenario.gameSnapshotId, "identityMappingVersion", scope.scenario.identityMappingVersion));
+      "gameSnapshotId", scope.scenario.gameSnapshotId, "identityMappingVersion", scope.scenario.identityMappingVersion, "playerName",player.displayName,"position",position));
   Map<String, Object> baseline = new LinkedHashMap<>();
   Map<String, BigDecimal> base = bases(scope, player);
   for (String code : TrainingRules.codes(direction)) {

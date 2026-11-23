@@ -11,24 +11,15 @@
     context: $('#lineup-context'), snapshot: $('#lineup-snapshot'), scenario: $('#lineup-scenario'), club: $('#lineup-acting-club')
   };
   const state = { user: null, release: null, draftRelease: null, draftTouched: false, structureSerial: 0, playerRequestSerial: 0, seasons: [], players: [], playerPage: 1, playerPageSize: 30, playerTotal: 0, playerNames: new Map(), playerMediaRefs: new Map(), slotValues: new Map(), editingLineup: null, favorites: [], lineups: [], lineupListSerial: 0, mutationSerial: 0, saving: false, commandKeys: new Map(), busyItems: new Set() };
-  const playerJump = document.createElement('div'); playerJump.className = 'fc-page-jump';
-  const playerJumpLabel = document.createElement('label'); playerJumpLabel.textContent = '跳至';
-  const playerJumpInput = document.createElement('input'); playerJumpInput.id = 'lineup-player-jump'; playerJumpInput.type = 'number'; playerJumpInput.min = '1'; playerJumpInput.step = '1'; playerJumpInput.value = '1'; playerJumpInput.setAttribute('aria-label', '阵容球员目录页码');
-  const playerJumpButton = document.createElement('button'); playerJumpButton.type = 'button'; playerJumpButton.className = 'quiet-button'; playerJumpButton.textContent = '跳转';
-  playerJumpLabel.append(playerJumpInput); playerJump.append(playerJumpLabel, playerJumpButton); els.playerPage.parentNode.style.flexWrap = 'wrap'; els.playerPage.parentNode.append(playerJump);
+  const playerPages = document.createElement('nav');
+  playerPages.className = 'coach-pages'; playerPages.setAttribute('aria-label','阵容球员分页');
+  els.playerPage.parentNode.append(playerPages);
   function renderPlayerPager(busy = false) {
     const pages = Math.max(1, Math.ceil(state.playerTotal / state.playerPageSize));
     els.playerPage.textContent = `第 ${state.playerPage} / ${pages} 页 · ${state.playerTotal} 名球员`;
     els.playerPrev.disabled = busy || state.playerPage <= 1; els.playerNext.disabled = busy || state.playerPage >= pages;
-    playerJumpInput.max = String(pages); playerJumpInput.value = String(state.playerPage); playerJumpInput.disabled = busy || !state.playerTotal; playerJumpButton.disabled = busy || !state.playerTotal;
+    window.fcCoachShell?.renderPages(playerPages,state.playerPage,pages,loadPlayers,busy || !state.playerTotal);
   }
-  function jumpToPlayerPage() {
-    const page = Number(playerJumpInput.value), pages = Math.max(1, Math.ceil(state.playerTotal / state.playerPageSize));
-    if (!/^\d+$/.test(playerJumpInput.value.trim()) || !Number.isSafeInteger(page) || page < 1 || page > pages) { setStatus(`请输入 1 到 ${pages} 之间的整数页码。`, true); return; }
-    loadPlayers(page);
-  }
-  playerJumpButton.addEventListener('click', jumpToPlayerPage);
-  playerJumpInput.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); jumpToPlayerPage(); } });
   renderPlayerPager();
   function display(value, fallback = '未提供') { return value === undefined || value === null || value === '' ? fallback : String(value); }
   function list(data) { return Array.isArray(data) ? data : data && Array.isArray(data.items) ? data.items : []; }
@@ -537,7 +528,7 @@
     if (typeof lineupId === 'string' && lineupId) openLineup({ id: lineupId });
   });
   function markDraftTouched(event) {
-    if (event && event.target && event.target.closest('.fc-page-jump')) return;
+    if (event && event.target && event.target.closest('.coach-pages')) return;
     state.openLineupSerial = (state.openLineupSerial || 0) + 1;
     state.structureSerial += 1;
     state.lineupDirty = true;

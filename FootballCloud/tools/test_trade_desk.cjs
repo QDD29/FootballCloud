@@ -55,11 +55,13 @@ function simple(el, selector) {
 }
 function el(tag, className = '', id) { const item = new Element(tag); item.className = className; if (id) item.id = id; return item; }
 function field(input) { const label = el('label', 'filter-field'); label.append(input); return label; }
-const window = {};
+const window = {}, document = {body: null, createElement: tag => el(tag)};
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../football-portal/src/main/webapp/assets/market-workspace.js'), 'utf8'), {window});
-vm.runInNewContext(source, { window, document: { createElement: tag => el(tag) }, console, Event: class { constructor(type, options) { this.type = type; Object.assign(this, options); } } });
+vm.runInNewContext(source, { window, document, console, Event: class { constructor(type, options) { this.type = type; Object.assign(this, options); } } });
 function fixture() {
+  document.body = el('body');
   const host = el('div'), tabs = el('nav'), marketPanel = el('section', 'market-panel'), shortlistPanel = el('section', 'shortlist-panel'), composePanel = el('section', 'offer-compose-panel'), form = el('form');
+  document.body.append(host);
   const tab = el('button'); tab.dataset.simTab = 'market'; tabs.append(tab);
   marketPanel.dataset.simSection = composePanel.dataset.simSection = shortlistPanel.dataset.simSection = 'market';
   const clubSelect = el('select', '', 'market-club'), keyword = el('input', '', 'market-keyword'); marketPanel.append(clubSelect, keyword);
@@ -102,7 +104,7 @@ function fixture() {
   const selecting=late.desk.choose(late.player('late-player','their'));await new Promise(setImmediate);navigation++;late.desk.leave('hub');finish();await selecting;
   assert.notEqual(late.calls.tabs.at(-1),'desk','a delayed selection must not reopen a page after returning home');
   const shortlist=fixture();await shortlist.click('候选名单');
-  const savedList=shortlist.host.querySelector('.trade-shortlist-dialog');assert.equal(savedList.open,true);
+  const savedList=document.body.querySelector('.trade-shortlist-dialog');assert.equal(savedList.open,true);
   assert.equal(savedList.querySelector('.shortlist-panel'),shortlist.adapter.shortlistPanel,'the existing shortlist controls remain inside the clean dialog');
   shortlist.setContext({scenarioId:'another'});assert.equal(savedList.open,false,'changing saves closes old shortlist');
   const dropdown = fixture(), selectable = dropdown.player('dropdown-target', 'their');

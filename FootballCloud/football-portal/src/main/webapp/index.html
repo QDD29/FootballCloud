@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f5f5f8">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F4F6F5">
   <script src="assets/theme.js?v=20261019-analysis1"></script>
-  <title>绿茵云 Football Cloud · 英超数据与球员</title>
+  <title>绿茵云 Football Cloud · 教练战术工作台</title>
   <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/bootstrap-utilities-scoped.css">
   <link rel="stylesheet" href="assets/app.css?v=course-saas1">
@@ -34,14 +34,29 @@
   <link rel="stylesheet" href="assets/workspace-experience.css?v=20261105-detail5">
   <link rel="stylesheet" href="assets/market-layout.css?v=20261104-clean1">
   <link rel="stylesheet" href="assets/ui-refinements.css?v=20261104-clean1">
+  <link rel="stylesheet" href="assets/registration.css?v=20261110-register1">
+  <link rel="stylesheet" href="assets/training.css?v=20261110-compare1">
+  <link rel="stylesheet" href="assets/data-sync.css?v=20261110-avatar1">
+  <link rel="stylesheet" href="assets/agent.css?v=20261110-theme1">
+  <link rel="stylesheet" href="assets/coach-workbench.css">
+  <link rel="stylesheet" href="assets/coach-data.css">
+  <link rel="stylesheet" href="assets/coach-report.css">
 </head>
 <body>
+      <dialog id="fc-dialog" class="fc-dialog" aria-labelledby="fc-dialog-title" aria-describedby="fc-dialog-message">
+        <form id="fc-dialog-form" method="dialog" class="fc-dialog-form">
+          <h2 id="fc-dialog-title">请确认</h2>
+          <p id="fc-dialog-message"></p>
+          <label id="fc-dialog-input-row" class="fc-dialog-input-row" hidden><span id="fc-dialog-input-label"></span><input id="fc-dialog-input" type="text" autocomplete="off"></label>
+          <div class="fc-dialog-actions"><button id="fc-dialog-cancel" class="quiet-button" type="submit" value="cancel">取消</button><button id="fc-dialog-confirm" class="primary-button" type="submit" value="confirm">确认</button></div>
+        </form>
+      </dialog>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
   <div class="app-shell">
 <!-- portal:header -->
     <header class="site-header" aria-label="主导航">
-      <a class="brand" href="#home" data-view-target="home" aria-label="FC 绿茵云 Football Cloud 首页">
-        <span class="brand-mark">FC</span>
+      <a class="brand" href="#home" data-view-target="home" aria-label="绿茵云 Football Cloud 首页">
+        <img class="coach-brand-mark" src="assets/brand-mark.svg" width="42" height="42" alt="">
         <span><strong>绿茵云</strong><small>Football Cloud</small></span>
       </a>
 <!-- portal:service-portfolio -->
@@ -53,15 +68,14 @@
         <a href="#leaderboards" data-view-target="real" data-real-tab="leaderboards" data-nav="leaderboards">榜单</a>
         <a href="#analysis" data-view-target="analytics" data-nav="analysis">分析</a>
         <a href="#injury" data-view-target="injury" data-nav="injury">体能健康</a>
-        <a href="#market" data-view-target="simulation" data-nav="market">模拟市场</a>
+        <a href="#market" data-view-target="simulation" data-nav="market">引援评估</a>
         <a href="#workspace" data-view-target="personal" data-nav="workspace">我的空间</a>
       </nav>
       <div class="header-actions">
         <div class="user-menu-wrap">
-          <button id="user-menu-toggle" class="user-chip" type="button" aria-label="用户设置" aria-expanded="false" aria-controls="user-menu"><span class="user-avatar" aria-hidden="true"><img src="assets/chat-avatars/user-default.svg" alt="" width="28" height="28"></span><span id="user-label">访客</span><span class="chevron" aria-hidden="true">⌄</span></button>
+          <button id="user-menu-toggle" class="user-chip" type="button" aria-label="用户设置" aria-expanded="false" aria-controls="user-menu"><span class="user-avatar" aria-hidden="true"><img src="assets/chat-avatars/user-default.svg" alt="" width="28" height="28"></span><span id="user-label">主教练工作台</span><span class="chevron" aria-hidden="true">⌄</span></button>
           <div id="user-menu" class="user-menu" role="group" aria-label="用户设置" hidden>
             <strong class="user-menu-title">用户设置</strong>
-            <label class="user-theme-field" for="theme-mode"><span>外观</span><select id="theme-mode"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
             <button id="account-action" class="quiet-button" type="button">登录</button>
             <a href="#admin" data-view-target="admin" data-nav="admin" hidden>数据管理</a>
             <a href="#users" data-view-target="users" data-nav="users" hidden>账号管理</a>
@@ -82,14 +96,7 @@
       </div>
 
       <div id="global-notice" class="notice" role="status" aria-live="polite" hidden></div>
-      <dialog id="fc-dialog" class="fc-dialog" aria-labelledby="fc-dialog-title" aria-describedby="fc-dialog-message">
-        <form id="fc-dialog-form" method="dialog" class="fc-dialog-form">
-          <h2 id="fc-dialog-title">请确认</h2>
-          <p id="fc-dialog-message"></p>
-          <label id="fc-dialog-input-row" class="fc-dialog-input-row" hidden><span id="fc-dialog-input-label"></span><input id="fc-dialog-input" type="text" autocomplete="off"></label>
-          <div class="fc-dialog-actions"><button id="fc-dialog-cancel" class="quiet-button" type="submit" value="cancel">取消</button><button id="fc-dialog-confirm" class="primary-button" type="submit" value="confirm">确认</button></div>
-        </form>
-      </dialog>
+
 
       <div id="view-startup" class="view-startup" role="status">正在准备页面…</div>
       <noscript><p>请启用 JavaScript，以浏览足球云的实时数据与图表。</p></noscript>
@@ -98,29 +105,35 @@
       <section id="training-view" class="view" hidden aria-label="球员训练"><p id="training-empty" class="notice">请从“我的空间”的存档卡点击“球员训练”。 <a href="#workspace" data-view-target="personal">返回我的空间</a></p></section>
       <section id="home-view" class="view" hidden aria-labelledby="welcome-title">
         <div class="home-hero">
-          <div><h1 id="welcome-title">欢迎来到足球云</h1><p>看比赛，读懂球员，经营你的球队。</p></div>
-          <img class="home-illustration" src="assets/artwork/football-cloud-welcome.png" width="1536" height="1024" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+          <div class="home-hero-copy">
+            <h1 id="welcome-title">教练，欢迎回来。</h1>
+            <p>回看比赛表现，研判引援目标，安排下一堂训练课。</p>
+            <div class="home-hero-actions">
+              <a class="primary-button" href="#workspace" data-view-target="personal">进入备战方案 <span aria-hidden="true">↗</span></a>
+              <a class="home-schedule-link" href="#schedule" data-view-target="real" data-real-tab="matches">查看赛程 <span aria-hidden="true">→</span></a>
+            </div></div>
+          <img class="home-illustration" src="assets/artwork/hero-pitch.png" width="1536" height="1024" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
         </div>
         <nav class="home-entries" aria-label="开始探索">
           <a class="home-entry" href="#schedule" data-view-target="real" data-real-tab="matches">
             <svg class="home-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
-            <span class="home-entry-copy"><strong class="home-entry-title">比赛</strong><span class="home-entry-description">赛程、赛果与逐场表现</span></span>
+            <span class="home-entry-copy"><strong class="home-entry-title">比赛赛程</strong><span class="home-entry-description">赛程、赛果与逐场表现</span></span>
           </a>
           <a class="home-entry" href="#teams" data-view-target="real" data-real-tab="teams">
             <svg class="home-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6c0 5-4 8-8 11C8 19 4 16 4 11V5Z"/><path d="m8 11 3 3 5-5"/></svg>
-            <span class="home-entry-copy"><strong class="home-entry-title">球队</strong><span class="home-entry-description">球队战绩与赛季阵容</span></span>
+            <span class="home-entry-copy"><strong class="home-entry-title">球队目录</strong><span class="home-entry-description">球队战绩与赛季阵容</span></span>
           </a>
           <a class="home-entry" href="#players" data-view-target="real" data-real-tab="players">
             <svg class="home-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v3M9 18h6"/></svg>
-            <span class="home-entry-copy"><strong class="home-entry-title">球员</strong><span class="home-entry-description">现实表现与FC能力</span></span>
+            <span class="home-entry-copy"><strong class="home-entry-title">球员档案</strong><span class="home-entry-description">位置职责与技战术评估</span></span>
           </a>
           <a class="home-entry" href="#leaderboards" data-view-target="real" data-real-tab="leaderboards">
             <svg class="home-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v5a4 4 0 0 1-8 0Zm0 2H4v3a4 4 0 0 0 5 4m7-7h4v3a4 4 0 0 1-5 4m-3 0v6m-4 3h8m-6-3h4v3"/></svg>
-            <span class="home-entry-copy"><strong class="home-entry-title">榜单</strong><span class="home-entry-description">比较赛季各项指标</span></span>
+            <span class="home-entry-copy"><strong class="home-entry-title">指标榜单</strong><span class="home-entry-description">比较赛季各项指标</span></span>
           </a>
           <a class="home-entry" href="#analysis" data-view-target="analytics">
             <svg class="home-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16l4-6 4 3 5-7"/><circle cx="7" cy="16" r="1"/><circle cx="11" cy="10" r="1"/><circle cx="15" cy="13" r="1"/><circle cx="20" cy="6" r="1"/></svg>
-            <span class="home-entry-copy"><strong class="home-entry-title">分析</strong><span class="home-entry-description">从多维数据发现特点</span></span>
+            <span class="home-entry-copy"><strong class="home-entry-title">球员分析</strong><span class="home-entry-description">对照赛季指标，识别不同战术角色</span></span>
           </a>
           <a class="home-entry" href="#injury" data-view-target="injury">
             <svg class="home-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 11 2-6h6"/><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Z"/></svg>
@@ -128,11 +141,11 @@
           </a>
           <a class="home-entry" href="#market" data-view-target="simulation">
             <svg class="home-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg>
-            <span class="home-entry-copy"><strong class="home-entry-title">模拟市场</strong><span class="home-entry-description">谈判、签约与球队经营</span></span>
+            <span class="home-entry-copy"><strong class="home-entry-title">引援评估</strong><span class="home-entry-description">对照阵容缺口与可用预算</span></span>
           </a>
           <a class="home-entry home-entry--workspace" href="#workspace" data-view-target="personal">
             <svg class="home-entry-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18m-9-9v18"/><circle cx="12" cy="12" r="3"/></svg>
-            <span class="home-entry-copy"><strong class="home-entry-title">我的空间</strong><span class="home-entry-description">创建阵容、继续存档，安排球员训练；收藏喜欢的球员与球队。</span></span>
+            <span class="home-entry-copy"><strong class="home-entry-title">我的空间</strong><span class="home-entry-description">管理备战方案与专项训练。</span></span>
             <svg class="home-entry-pitch" viewBox="0 0 112 76" aria-hidden="true"><rect x="1" y="1" width="110" height="74" rx="5"/><path d="M56 1v74M1 21h18v34H1m110-34H93v34h18"/><circle cx="56" cy="38" r="13"/><circle cx="29" cy="25" r="3"/><circle cx="37" cy="54" r="3"/><circle cx="76" cy="20" r="3"/><circle cx="83" cy="48" r="3"/></svg>
           </a>
         </nav>
@@ -209,7 +222,7 @@
           <div><div class="eyebrow"><span class="eyebrow-dot"></span>英超数据</div><h1 id="real-title">赛事与球员</h1><p class="page-lede">查询赛事、比赛、球队和球员记录。</p></div>
         </div>
         <section class="filter-panel" aria-label="现实赛事筛选">
-          <div class="filter-topline"><div><span id="real-status" class="subtle">正在读取真实目录</span></div><button id="real-refresh" class="quiet-button" type="button">↻ 刷新</button></div>
+          <div class="filter-topline"><div><span id="real-status" class="subtle">加载赛事目录…</span></div><button id="real-refresh" class="quiet-button" type="button">↻ 刷新</button></div>
           <div class="filters real-filters">
             <label class="filter-field"><span>赛事</span><select id="real-competition"></select></label>
             <label class="filter-field"><span>赛季</span><select id="real-season"></select></label>
@@ -232,8 +245,8 @@
       </section>
 
       <section id="simulation-view" class="view" hidden aria-labelledby="simulation-title">
-        <div class="page-heading sr-only"><div><div class="eyebrow"><span class="eyebrow-dot"></span>模拟转会 <span class="eyebrow-sep">/</span> 用户场景</div><h1 id="simulation-title">模拟市场</h1><p class="page-lede"></p></div><div class="context-card"><span class="context-label">当前操作空间</span><strong><i class="context-dot"></i>模拟转会</strong><small>金额以 GBP 记录</small></div></div>
-        <section id="login-panel" class="panel auth-panel"><div><span class="section-kicker">账户</span><h2 id="auth-title">登录 Football Cloud</h2><p id="auth-description">登录后选择或创建阵容存档。</p></div><form id="login-form" class="login-form"><label class="filter-field"><span>用户名</span><input name="username" autocomplete="username" required></label><label class="filter-field"><span>密码</span><input name="password" type="password" autocomplete="current-password" required></label><button class="primary-button" type="submit">登录 <span>→</span></button><button id="registration-open" class="quiet-button auth-switch" type="button">还没有账号？注册账号</button><div id="login-status" class="form-status" role="status"></div></form><form id="registration-form" class="login-form" hidden><label class="filter-field"><span>用户名</span><input name="username" autocomplete="username" minlength="3" maxlength="64" pattern="[A-Za-z0-9_.\-]{3,64}" aria-describedby="registration-help" required></label><label class="filter-field"><span>密码</span><input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" aria-describedby="registration-help" required></label><label class="filter-field"><span>确认密码</span><input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label><p id="registration-help" class="auth-help">用户名为3–64位字母、数字或_.-；密码为12–128个字符，首尾不含空白。注册账号为普通用户。</p><div class="registration-actions"><button class="primary-button" type="submit">创建账号 <span>→</span></button><button id="registration-back" class="quiet-button" type="button">返回登录</button></div><div id="registration-status" class="form-status" role="status"></div></form></section>
+        <div class="page-heading sr-only"><div><div class="eyebrow"><span class="eyebrow-dot"></span>模拟转会 <span class="eyebrow-sep">/</span> 用户场景</div><h1 id="simulation-title">引援评估</h1><p class="page-lede"></p></div><div class="context-card"><span class="context-label">当前操作空间</span><strong><i class="context-dot"></i>模拟转会</strong><small>金额以 GBP 记录</small></div></div>
+        <section id="login-panel" class="panel auth-panel"><div><span class="section-kicker">账户</span><h2 id="auth-title">登录 Football Cloud</h2><p id="auth-description">登录后选择备战方案，查看引援目标与球队预算。</p><img class="coach-login-art" src="assets/artwork/tactical-board.png" width="480" height="250" alt="" loading="lazy"></div><form id="login-form" class="login-form"><label class="filter-field"><span>用户名</span><input name="username" autocomplete="username" required></label><label class="filter-field"><span>密码</span><input name="password" type="password" autocomplete="current-password" required></label><button class="primary-button" type="submit">登录 <span>→</span></button><button id="registration-open" class="quiet-button auth-switch" type="button">还没有账号？注册账号</button><div id="login-status" class="form-status" role="status"></div></form><form id="registration-form" class="login-form" hidden><label class="filter-field"><span>用户名</span><input name="username" autocomplete="username" minlength="3" maxlength="64" pattern="[A-Za-z0-9_.\-]{3,64}" aria-describedby="registration-help" required></label><label class="filter-field"><span>密码</span><input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" aria-describedby="registration-help" required></label><label class="filter-field"><span>确认密码</span><input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label><p id="registration-help" class="auth-help">用户名为3–64位字母、数字或_.-；密码为12–128个字符，首尾不含空白。注册账号为普通用户。</p><div class="registration-actions"><button class="primary-button" type="submit">创建账号 <span>→</span></button><button id="registration-back" class="quiet-button" type="button">返回登录</button></div><div id="registration-status" class="form-status" role="status"></div></form></section>
         <div id="signed-in-panel" hidden>
 <div id="save-clock-source" hidden><div id="scenario-summary"></div><div class="clock-row"><label class="filter-field"><span>系统时间</span><input id="clock-new-time" type="datetime-local"></label><button id="advance-clock" class="small-action" type="button" disabled>系统时间自动同步</button></div><div id="clock-status" role="status"></div><div id="clock-preview"></div></div>
           <nav class="simulation-tabs" aria-label="存档操作"><button type="button" data-sim-tab="market" class="active">市场与候选名单</button><button type="button" data-sim-tab="offers">报价与交易</button><button type="button" data-sim-tab="history">成交历史</button></nav>
@@ -257,6 +270,8 @@
     <footer class="page-footer"><a href="media-credits.html">图片来源与署名</a></footer>
   </main>
   </div>
+  <script src="assets/coach-formatter.js" defer></script>
+  <script src="assets/coach-shell.js" defer></script>
   <script src="assets/media-index.js?v=20261008-2" defer></script>
   <script src="assets/media-display-map.js?v=20261009142031-integrity" defer></script>
   <script src="assets/portrait-crops.js?v=20261009142031-integrity" defer></script>
@@ -274,25 +289,26 @@
   <script src="assets/trade-desk.js?v=20261104-clean1" defer></script>
   <script src="assets/market-workspace.js?v=20261104-clean1" defer></script>
   <script src="assets/simulation.js?v=20261119-team1" defer></script>
-  <link rel="stylesheet" href="assets/registration.css?v=20261110-register1">
+  
   <script src="assets/registration.js?v=20261110-register1" defer></script>
   <script src="assets/lineup-picker.js?v=20261105-pagination4" defer></script>
   <script src="assets/personal-workspace.js?v=20261105-detail5" defer></script>
   <script src="assets/personal.js?v=20261119-team1" defer></script>
-  <link rel="stylesheet" href="assets/training.css?v=20261110-compare1">
+  
   <script src="assets/training-command.js?v=20261102-2" defer></script>
   <script src="assets/selection-controls.js?v=20261103-focus1" defer></script>
   <script src="assets/floating-launcher.js?v=20261105-flow1" defer></script>
   <script src="assets/chat-markdown.js?v=20261105-md1" defer></script>
+  <script src="assets/coach-report.js" defer></script>
   <script src="assets/training.js?v=20261110-avatar1" defer></script>
   <script src="assets/admin.js?v=20261105-publication1" defer></script>
-  <link rel="stylesheet" href="assets/data-sync.css?v=20261110-avatar1">
+  
   <script src="assets/data-sync.js?v=20261105-open1" defer></script>
   <script src="assets/data-update.js?v=20261105-open1" defer></script>
   <script src="assets/vendor/plotly.min.js" defer></script>
   <script src="assets/analytics-model.js?v=20261104-clean1" defer></script>
   <script src="assets/analytics.js?v=20261105-selection2" defer></script>
-  <link rel="stylesheet" href="assets/agent.css?v=20261110-theme1">
+  
   <script src="assets/injury.js?v=20261118-24" defer></script>
   <script src="assets/negotiation.js?v=20261027-attitude1" defer></script>
   <script src="assets/agent.js?v=20261119-team1" defer></script>

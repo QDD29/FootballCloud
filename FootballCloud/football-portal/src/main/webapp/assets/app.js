@@ -38,8 +38,8 @@
     window.dispatchEvent(new CustomEvent('fc:session', { detail: { user, workspaces, revision: session.revision } }));
   }
   function renderSession(user) {
-    els.userLabel.textContent = user ? safeText(user.displayName || user.username, '已登录') : '访客';
-    els.userLabel.title = els.userLabel.textContent;
+    els.userLabel.textContent = '主教练工作台';
+    els.userLabel.title = user ? safeText(user.displayName || user.username, '已登录') : '账户设置';
     $('#logout-button').hidden = !user; $('#account-action').hidden = Boolean(user); $('#account-action').textContent = '登录';
     const role = user && user.role;
     applyPortalAudience($('[data-nav="admin"]'), role, ['ADMIN', 'MAINTAINER']);
@@ -469,11 +469,10 @@
     rangeHelp.append(node('summary', '', '条件说明'), node('p', '', '同时满足所有条件；空白上下限按 0 和 100 处理。'));
     ranges.append(header, rows, rangeHelp);
     els.filters.append(ranges);
-    const jump = node('form', 'fc-page-jump'); const label = node('label', '', '跳至');
-    const input = node('input'); input.id = 'game-page-jump'; input.type = 'number'; input.min = 1; input.step = 1; input.value = 1; input.required = true; input.setAttribute('aria-label', '能力目录页码'); label.append(input);
-    const button = node('button', 'quiet-button', '跳转'); button.id = 'game-jump-button'; button.type = 'submit'; jump.append(label, node('span', '', '页'), button);
-    jump.addEventListener('submit', event => { event.preventDefault(); if (jump.reportValidity()) loadPlayers(Number(input.value)); });
-    els.pageLabel.parentElement.append(jump);
+    const pages = node('nav', 'coach-pages');
+    pages.id = 'game-page-controls';
+    pages.setAttribute('aria-label', '能力目录分页');
+    els.pageLabel.parentElement.append(pages);
     const dialog = node('dialog', 'fc-ability-preview'); dialog.id = 'game-preview'; dialog.setAttribute('aria-labelledby', 'game-preview-title');
     const heading = node('div', 'fc-preview-heading'); const title = node('h2'); title.id = 'game-preview-title';
     const close = node('button', 'quiet-button', '关闭'); close.type = 'button'; close.onclick = () => dialog.close();
@@ -502,7 +501,7 @@
     });
     setDirectoryState('正在读取球员…', false);
     els.previous.disabled = true; els.next.disabled = true;
-    $('#game-page-jump').disabled = true; $('#game-jump-button').disabled = true;
+    $('#game-page-controls').inert = true;
     els.rows.replaceChildren();
     try {
       const response = await api(`/game/players?${params}`);
@@ -515,9 +514,9 @@
       const pageCount = Math.max(1, Math.ceil(state.total / PAGE_SIZE));
       els.count.textContent = Number.isFinite(state.total) ? String(state.total) : '—';
       els.pageLabel.textContent = `第 ${page} / ${pageCount} 页`;
-      $('#game-page-jump').max = pageCount; $('#game-page-jump').value = page;
-      $('#game-page-jump').disabled = state.total === 0;
-      $('#game-jump-button').disabled = state.total === 0;
+      const pages = $('#game-page-controls');
+      pages.inert = false;
+      window.fcCoachShell.renderPages(pages,page,pageCount,loadPlayers,state.total===0);
       els.previous.disabled = page <= 1;
       els.next.disabled = page >= pageCount || state.players.length === 0;
       setDirectoryState(state.players.length ? '' : '没有符合筛选条件的球员。', false);

@@ -10,7 +10,7 @@ class Node {
  replaceChildren(...nodes){this.children.forEach(n=>n.parentNode=null);this.children=[];this.textContent='';this.append(...nodes);}
  showModal(){this.open=true;} close(){this.open=false;}
 }
-const window={};vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../football-portal/src/main/webapp/assets/market-workspace.js'),'utf8'),{window,document:{createElement:t=>new Node(t)}});
+const window={};vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../football-portal/src/main/webapp/assets/market-workspace.js'),'utf8'),{window,document:{body:new Node("body"),createElement:t=>new Node(t)}});
 const host=new Node(),content=new Node(),tabs=new Node(),context=new Node(),budget=new Node();
 const sections=['desk','offers','detail','pending','history','select'].map(view=>{const n=new Node();n.dataset.simSection=view;content.append(n);return n;});host.append(context,tabs,content);context.append(budget);
 const routes=[],departures=[];
