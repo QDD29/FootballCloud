@@ -1,1 +1,10 @@
-const assert=require('node:assert/strict');const {fixture}=require('./test_agent_recovery_ui.cjs');const f=fixture();f.t.root.hidden=true;f.emit('fc:navigate',{detail:{view:'simulation'}});assert.equal(f.t.launcher.hidden,false);f.t.root.hidden=false;f.emit('fc:navigate',{detail:{view:'training'}});assert.equal(f.t.launcher.hidden,true);assert.equal(f.t.root.hidden,true);for(const view of ['real','personal','analytics','players']){f.emit('fc:navigate',{detail:{view}});assert.equal(f.t.launcher.hidden,true);}f.emit('fc:navigate',{detail:{view:'simulation'}});assert.equal(f.t.launcher.hidden,false);console.log('PASS trade launcher scoped to market, panel hidden on exit, visibility restored on return');
+const assert = require('node:assert/strict');
+const { fixture } = require('./test_agent_recovery_ui.cjs');
+const f = fixture();
+for (const view of ['simulation', 'training', 'real', 'personal', 'analytics', 'players']) {
+  f.t.root.hidden = false;
+  f.emit('fc:navigate', { detail: { view } });
+  assert.equal(f.t.launcher.hidden, false, `launcher available in ${view}`);
+  assert.equal(f.t.root.hidden, true, `navigation closes the panel in ${view}`);
+}
+console.log('PASS global trade launcher remains available and navigation closes its panel');

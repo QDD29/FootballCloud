@@ -3,7 +3,8 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../football-portal/src/main/webapp/assets/real.js'), 'utf8');
-const fragment = source.slice(source.indexOf('  const previewRawFields'), source.indexOf('  function action('));
+const fragment = source.slice(source.indexOf('  const matchMetric'), source.indexOf('\n', source.indexOf('  const matchMetric')))
+  + source.slice(source.indexOf('  const previewRawFields'), source.indexOf('  function action('));
 const calls = [];
 const context = { window: {fcMetricPreview: {attach(element, options) { calls.push(options); }}},
   detailField: (label,value) => ({label,value}), metricText: value => String(value) };

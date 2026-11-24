@@ -89,7 +89,7 @@ html.fc-design #training-view .training-value-table :is(th,td) { padding:12px 10
 }
 
 /* Reserve a separate desktop rail; the launcher cannot cover table values by default. */
-#training-panel .training-assistant-launch { right:24px; bottom:24px; max-width:156px; padding:12px 16px; }
+#training-assistant-launch { right:24px; bottom:24px; max-width:156px; padding:12px 16px; }
 @media(max-width:700px) {
  html.fc-design[data-workspace-view="training"] .main-content { padding-inline:16px; padding-bottom:40px; }
  #training-panel .training-assistant-launch:not([hidden]) { position:static; display:block; width:max-content; max-width:100%; margin:24px 0 0 auto; touch-action:auto; cursor:pointer; }

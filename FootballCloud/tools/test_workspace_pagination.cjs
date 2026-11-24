@@ -4,6 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const personal = fs.readFileSync(path.join(__dirname, '../football-portal/src/main/webapp/assets/personal.js'), 'utf8');
 const simulation = fs.readFileSync(path.join(__dirname, '../football-portal/src/main/webapp/assets/simulation.js'), 'utf8');
+const shell = fs.readFileSync(path.join(__dirname, '../football-portal/src/main/webapp/assets/coach-shell.js'), 'utf8');
 class Element {
   constructor(tag = 'div') { this.tagName = tag; this.children = []; this.listeners = {}; this.value = ''; this.textContent = ''; this.disabled = false; this.style = {}; this.classList = { toggle() {} }; this.parentNode = { append() {}, style: {} }; }
   append(...nodes) { this.children.push(...nodes); }
@@ -24,6 +25,7 @@ function slice(source, start, end) { const a = source.indexOf(start), b = source
 function base() {
   const pending = [], nodes = new Map(), statuses = [];
   const context = {
+    window: {},
     document: { createElement: tag => { const node = new Element(tag); nodes.set(nodes.size, node); return node; } },
     Option: function(text, value) { const node = new Element('option'); node.textContent = text; node.value = value; return node; },
     app: { failureMessage: error => error.message },
@@ -38,6 +40,9 @@ function base() {
     canQuotePlayer: player => player.availability === 'AVAILABLE' && Boolean(player.owningClub),
     explicitFreeAgent: player => player.contractStatus === 'FREE_AGENT' && player.availability === 'FREE_AGENT'
   };
+  vm.createContext(context);
+  vm.runInContext(slice(shell, '  function renderPages(', '  function openModal('), context);
+  context.window.fcCoachShell = { renderPages: context.renderPages };
   return { context, pending, nodes, statuses };
 }
 function personalSetup() {
@@ -48,8 +53,8 @@ function personalSetup() {
   context.app.getRelease = () => ({}); context.app.request = context.api;
   context.renderSlots = () => {}; context.setStatus = (text,error = false) => t.statuses.push({text,error});
   vm.createContext(context);
-  vm.runInContext(slice(personal, '  const playerJump =', '  function display(') + slice(personal, '  async function loadPlayers(', '  function renderSlots('), context);
-  t.input = [...t.nodes.values()].find(node => node.id === 'lineup-player-jump'); return t;
+  vm.runInContext(slice(personal, '  const playerPages =', '  function display(') + slice(personal, '  async function loadPlayers(', '  function renderSlots('), context);
+  return t;
 }
 function simulationSetup() {
   const t = base(), { context } = t, selectors = new Map();
@@ -62,20 +67,33 @@ function simulationSetup() {
   context.state.attributeRanges=[];
   vm.createContext(context);
   vm.runInContext(slice(simulation, '  function formNumber(', '  function tradeLimit(') + slice(simulation, '  function createDirectoryPager(', '  function display(') + slice(simulation, '  function marketOptions(', '  async function loadMarketDefinitions(') + slice(simulation, '  async function loadMarket(', '  function cell(') + slice(simulation, '  function offersContext(', '  async function actOnOffer('), context);
-  t.marketInput = [...t.nodes.values()].find(node => node.id === 'market-page-jump'); t.offersInput = [...t.nodes.values()].find(node => node.id === 'offers-page-jump'); return t;
+  return t;
 }
 function marketResponse(total = 150, name = 'Current') { return { data:[{id:name,name,availability:'AVAILABLE',owningClub:'owner'}],meta:{total} }; }
 function offersResponse(total = 65, id = 'current') { return { data:[{id,playerId:'p',allowedActions:[]}],meta:{total} }; }
 (async () => {
-  // A lineup jump remains a button operation inside the existing save form.
+  // Page buttons load the destination without submitting the surrounding save form.
   {
-    const t = personalSetup(), first = t.context.loadPlayers(); t.pending[0].resolve({data:{items:[{gamePlayerId:'a',name:'A'}],total:95}}); await first;
-    let prevented = false, stopped = false; t.input.value = '3'; t.input.listeners.keydown({key:'Enter',preventDefault(){prevented=true;},stopPropagation(){stopped=true;}});
-    assert.ok(prevented && stopped); assert.equal(new URL(t.pending[1].url,'http://local').searchParams.get('page'),'3');
-    t.pending[1].resolve({data:{items:[{gamePlayerId:'b',name:'B'}],total:95}}); await tick(); assert.equal(t.context.state.playerPage,3);
-    for(const invalid of ['0','5','1.5','1e1','']) { const before = t.pending.length; t.input.value=invalid; t.input.listeners.keydown({key:'Enter',preventDefault(){},stopPropagation(){}}); assert.equal(t.pending.length,before); assert.equal(t.statuses.at(-1).error,true); }
+    const t = personalSetup(), first = t.context.loadPlayers();
+    t.pending[0].resolve({data:{items:[{gamePlayerId:'a',name:'A'}],total:95}}); await first;
+    const pager = [...t.nodes.values()].find(node => node.className === 'coach-pages');
+    const fourth = pager.children.find(node => node.textContent === '4');
+    assert.equal(fourth.type, 'button'); fourth.listeners.click();
+    assert.equal(new URL(t.pending[1].url,'http://local').searchParams.get('page'),'4');
+    t.pending[1].resolve({data:{items:[{gamePlayerId:'b',name:'B'}],total:95}});
+    await tick(); assert.equal(t.context.state.playerPage,4);
+    assert.equal(pager.children.find(node => node.textContent === '4').disabled,true);
+    assert.equal(pager.children.find(node => node.textContent === '4')['aria-current'],'page');
+    for (const invalid of [0,-1,1.5,1000001,NaN]) {
+      const before=t.pending.length; await t.context.loadPlayers(invalid);
+      assert.equal(t.pending.length,before); assert.equal(t.statuses.at(-1).error,true);
+    }
+    const beyond=t.context.loadPlayers(5);
+    t.pending[2].resolve({data:{items:[],total:95}}); await tick();
+    assert.equal(new URL(t.pending[3].url,'http://local').searchParams.get('page'),'4');
+    t.pending[3].resolve({data:{items:[{gamePlayerId:'last',name:'Last'}],total:95}});
+    await beyond; assert.equal(t.context.state.playerPage,4);
     assert.equal([...t.nodes.values()].some(node => node.tagName === 'form'),false);
-    assert.equal([...t.nodes.values()].find(node => node.textContent === '跳转').type,'button');
   }
   // The latest lineup request owns data and disabled controls.
   {
@@ -109,7 +127,10 @@ function offersResponse(total = 65, id = 'current') { return { data:[{id,playerI
     const third=t.context.loadMarket(3);const query=new URL(t.pending[1].url,'http://local').searchParams;assert.equal(query.get('page'),'3');assert.equal(query.get('pageSize'),'30');assert.equal(query.get('keyword'),'Haaland');assert.equal(query.get('clubId'),'club-filter');assert.equal(query.get('overallMin'),'80');
     t.pending[1].resolve(marketResponse());await third;assert.equal(t.context.state.marketPage,3);assert.equal(t.context.state.marketTotal,150);
     t.context.els.marketKeyword.value='Salah';const changed=t.context.loadMarket({type:'click'});assert.equal(new URL(t.pending[2].url,'http://local').searchParams.get('page'),'1');t.pending[2].resolve(marketResponse());await changed;
-    const before=t.pending.length;t.marketInput.value='100';t.marketInput.listeners.keydown({key:'Enter',preventDefault(){},stopPropagation(){}});assert.equal(t.pending.length,before);assert.equal(t.statuses.at(-1).error,true);
+    const before=t.pending.length; await t.context.loadMarket(0); assert.equal(t.pending.length,before); assert.equal(t.statuses.at(-1).error,true);
+    const pages=[...t.nodes.values()].filter(node => node.className === 'coach-pages');
+    assert.ok(pages[0].children.some(node => node.textContent === '5'));
+    assert.ok(pages[0].children.filter(node => node.tagName === 'button').every(node => node.type === 'button'));
   }
   // A filtered empty/shrunk last page returns to its current last valid page.
   {

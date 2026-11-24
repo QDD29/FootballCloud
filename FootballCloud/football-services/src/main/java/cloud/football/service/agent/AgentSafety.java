@@ -48,7 +48,7 @@ public final class AgentSafety {
   boolean readOnly=false;
   for(AgentMessage m:history)if("user".equals(m.role)&&m.sequenceNumber<=run.lastUserSequence&&m.text!=null){
    String text=m.text.replace("不要只分析","").replace("不再只看","").replace("不是只读","").replace("取消只读","").replace("不再只读","");
-   if(Pattern.compile("只读|仅查看|只查看|仅分析|只分析|不要报价|不创建(?:或修改)?报价|不操作|仅做分析|(?:先|暂时)?(?:别|不)(?:要)?(?:开始|继续|自动)?(?:交换|卖出|租入|租出|租借|购买|出售)?(?:报价|谈判|交易)",Pattern.CASE_INSENSITIVE).matcher(text).find()||AgentFollowupFacts.negativeOnly(m.text))readOnly=true;
+   if(Pattern.compile("只读|仅查看|只查看|仅分析|只分析|不要报价|不(?:要)?(?:创建|修改)(?:或修改)?报价|不操作|仅做分析|(?:先|暂时)?(?:别|不)(?:要)?(?:开始|继续|自动)?(?:交换|卖出|租入|租出|租借|购买|出售)?(?:报价|谈判|交易)",Pattern.CASE_INSENSITIVE).matcher(text).find()||AgentFollowupFacts.negativeOnly(m.text))readOnly=true;
    else if(Pattern.compile("取消只读|不再只读|不要只分析|不再只看|(?:开始|自动)(?:交换|卖出|租入|租出|租借|购买|出售)?谈判|开始报价|允许报价|授权报价|可以报价|创建报价|修改报价|开始交易|继续交易|买入|卖出|租入|租出|生成.*确认卡|支付.*分期").matcher(m.text).find()||AgentFollowupFacts.requestsExecution(m.text))readOnly=false;
   }
   if(AgentTradeClarification.informationOnly(AgentRecruitment.latestText(run,history)))readOnly=true;
