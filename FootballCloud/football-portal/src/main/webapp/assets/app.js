@@ -184,6 +184,23 @@
     return `${message}${requestId}`;
   }
 
+  // 按钮不可用时说明原因：标题始终写入，页面上只给主要操作留一行可见提示。
+  function explain(target, reason, options = {}) {
+    if (!target) return;
+    let hint = target.nextElementSibling;
+    if (!hint || !hint.classList.contains('blocked-hint')) hint = null;
+    if (!reason) {
+      target.disabled = false; target.removeAttribute('title'); target.removeAttribute('aria-describedby');
+      target.classList.remove('is-blocked');
+      if (hint) hint.remove();
+      return;
+    }
+    target.disabled = true; target.title = reason; target.classList.add('is-blocked');
+    if (options.inline === false) { if (hint) hint.remove(); return; }
+    if (!hint) { hint = document.createElement('p'); hint.className = 'blocked-hint'; target.after(hint); }
+    hint.textContent = reason;
+  }
+
   async function api(path, options = {}) {
     const method = String(options.method || 'GET').toUpperCase();
     const revision = session.revision, owner = session.user && session.user.id;
@@ -1247,6 +1264,7 @@
     confirm: message => requestDialog('confirm', message),
     prompt: (message, defaultValue = '') => requestDialog('prompt', message, defaultValue),
     notify: announce,
+    explain,
     failureMessage
   };
   document.querySelectorAll('[data-view-target]').forEach(link => {

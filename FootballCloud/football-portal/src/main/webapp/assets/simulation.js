@@ -358,14 +358,30 @@
       }
     });
     const ready = Boolean(state.scenario && selectedClubId() && !state.saveLoading);
+    const reason = ready ? '' : !state.scenario ? '先选择一份模拟场景，才能读取挂牌名单与报价。' : !selectedClubId() ? '先选择一份已启用的阵容方案，才能读取挂牌名单与报价。' : '正在读取这份方案…';
     els.marketSearch.disabled = !ready; els.loadOffers.disabled = !ready; els.loadTransfers.disabled = !ready;
     $('#load-shortlist').disabled = !ready; refreshOfferButton();
+    if (typeof app.explain === 'function') [els.loadOffers, els.loadTransfers, $('#load-shortlist')].forEach(button => app.explain(button, reason, { inline: false }));
+  }
+  function offerBlockReason(selected) {
+    if (!state.user || !state.user.id) return '登录后才能保存报价草稿。';
+    if (!state.scenario) return '先选择一份模拟场景。';
+    if (state.saveLoading || state.scenarioLoading) return '正在读取阵容方案，稍等再试。';
+    if (!state.selectedSave) return '先在交易台选择一份已启用的阵容方案。';
+    if (!state.context || state.context.lineupId !== state.selectedSave.id) return '阵容方案还在读取，稍等再试。';
+    if (!state.clubs.some(club => club.id === selectedClubId() && club.canManage === true)) return '这份方案对应的球队没有管理权限。';
+    if (state.savingOffer) return '正在保存上一份草稿。';
+    if (state.editingOffer) return '';
+    if (!selected) return '先在「候选球员」里选一名球员。';
+    return quoteBlockReason(selected);
   }
   function refreshOfferButton() {
     const button = els.offerForm.querySelector('button[type="submit"]');
     const selected = state.playerCandidates.get(els.offerPlayer.value);
-    button.disabled = state.saveLoading || state.scenarioLoading || !state.context || state.context.lineupId !== (state.selectedSave && state.selectedSave.id) || !state.scenario || !state.clubs.some(club => club.id === selectedClubId() && club.canManage === true)
+    const blocked = state.saveLoading || state.scenarioLoading || !state.context || state.context.lineupId !== (state.selectedSave && state.selectedSave.id) || !state.scenario || !state.clubs.some(club => club.id === selectedClubId() && club.canManage === true)
       || !(state.editingOffer || canQuotePlayer(selected)) || Boolean(state.savingOffer);
+    button.disabled = blocked;
+    if (typeof app.explain === 'function') app.explain(button, offerBlockReason(selected));
   }
   function syncTradeDesk() {
     if (!state.desk) return;
@@ -728,6 +744,71 @@
     };
     showPlayerDetail(player, { hideQuote: true });
   }
+  // 报价按钮被挡住时说清楚缺哪一步，而不是只变灰。
+  function quoteBlockReason(player) {
+    if (!state.user || !state.user.id) return '登录后才能起草报价。';
+    if (!state.scenario) return '先在「我的工作台」选择一份模拟场景。';
+    if (!player || !player.id) return '这名球员在场景里没有身份，暂时不能报价。';
+    const club = selectedClubId();
+    if (!club) return '先在交易台选择一份已启用的阵容方案。';
+    if (player.owningClub && player.owningClub === club) return '他已经在你的球队里，不需要报价。';
+    if (explicitFreeAgent(player)) return '';
+    if (!player.owningClub) return '他还没有归属球队，等归属核对后再报价。';
+    if (player.availability !== 'AVAILABLE') return `${clubName(player.owningClub)}没有把他挂牌，不能直接报价。`;
+    return '';
+  }
+  const squadGroupLabels = { GK: '门将', DEF: '后卫', MID: '中场', FWD: '前锋' };
+  function squadOverall(player) {
+    const known = Number(player && player.overall);
+    if (Number.isFinite(known)) return known;
+    const attributes = player && (player.gameAttributes || player.simulatedAttributes) || {};
+    const value = Number(attributes.overallrating);
+    return Number.isFinite(value) ? value : null;
+  }
+  // 队内同位置对照只用手上已读到的名单，不额外请求接口。
+  function squadPeers(player) {
+    const roster = Array.isArray(state.roster) ? state.roster : [];
+    if (!state.selectedSave || !roster.length) return null;
+    const own = squadOverall(player);
+    if (own === null) return null;
+    const group = squadGroup(player);
+    if (!squadGroupLabels[group]) return null;
+    const starters = new Set((Array.isArray(state.selectedSave.slots) ? state.selectedSave.slots : [])
+      .filter(slot => slot.playerId && slot.starter !== false).map(slot => slot.playerId));
+    const cohort = roster.map(squadRow).filter(row => row.group === group && row.overall !== null)
+      .map(row => ({ ...row, starter: starters.has(row.id), self: row.id === player.id }));
+    if (cohort.length < 2) return null;
+    const rank = 1 + cohort.filter(row => row.overall > own).length;
+    const starter = cohort.filter(row => row.starter).sort((left, right) => right.overall - left.overall)[0] || null;
+    return { label: squadGroupLabels[group], own, rank, total: cohort.length, starter, selfRow: cohort.find(row => row.self) || null };
+  }
+  function renderSquadCompare(root, player) {
+    const peers = squadPeers(player);
+    if (!peers) return;
+    const section = document.createElement('section'); section.className = 'trade-compare';
+    const title = document.createElement('h4'); title.textContent = `队内同位置 · ${peers.label}`;
+    const line = document.createElement('p'); line.className = 'trade-compare-line';
+    const total = document.createElement('span'); total.textContent = `${peers.total} 人`;
+    const rank = document.createElement('strong'); rank.textContent = `能力第 ${peers.rank}`;
+    const share = document.createElement('span');
+    share.textContent = `高于 ${Math.round((peers.total - peers.rank) / Math.max(1, peers.total - 1) * 100)}% 的同位置队友`;
+    line.append(total, rank, share);
+    const note = document.createElement('p'); note.className = 'trade-compare-note';
+    const starter = peers.starter, diff = starter ? starter.overall - peers.own : 0;
+    const who = peers.selfRow ? '你' : '这名球员';
+    if (starter && starter.id === player.id) note.textContent = '他现在就在这个位置的首发名单里。';
+    else if (starter) {
+      const link = document.createElement('button'); link.type = 'button'; link.className = 'trade-compare-link'; link.textContent = starter.name;
+      link.title = `查看 ${starter.name} 的资料`;
+      link.addEventListener('click', () => openRosterPlayer(starter));
+      const lead = document.createElement('span');
+      lead.textContent = `${peers.selfRow ? '同位置首发' : '若加盟，同位置首发'} `;
+      const tail = document.createElement('span');
+      tail.textContent = diff === 0 ? `（${starter.overall}），能力持平。` : `（${starter.overall}），比${who}${diff > 0 ? '高' : '低'} ${Math.abs(diff)} 分。`;
+      note.append(lead, link, tail);
+    } else note.textContent = '这份方案还没有指定这个位置的首发。';
+    section.append(title, line, note); root.append(section);
+  }
   function showPlayerDetail(player, options = {}) {
     const root = $('#trade-player-detail'); root.replaceChildren(); root.dataset.playerId = player.id;
     const heading = document.createElement('div'); heading.className = 'trade-player-heading';
@@ -743,10 +824,15 @@
     facts.forEach(([label, value]) => { const term = document.createElement('dt'); term.textContent = label; const detail = document.createElement('dd'); detail.textContent = display(value, '—'); grid.append(term, detail); });
     root.append(grid);
     const valuationCell = grid.querySelectorAll('dd')[5];
+    renderSquadCompare(root, player);
     const action = document.createElement('button'); action.type = 'button'; action.className = 'primary-button'; action.textContent = '起草报价';
-    action.disabled = !canQuotePlayer(player);
+    const blocked = quoteBlockReason(player);
+    action.disabled = Boolean(blocked);
     action.addEventListener('click', () => { $('#trade-player-dialog').close(); selectOfferPlayer(player); });
-    if (!options.hideQuote) root.append(action);
+    if (!options.hideQuote) {
+      root.append(action);
+      if (blocked && typeof app.explain === 'function') app.explain(action, blocked); else if (blocked) action.title = blocked;
+    }
     $('#trade-player-dialog').showModal();
     loadPlayerProfile(root,player,action);
     if (state.scenario) api(`${currentScenarioPath()}/valuation?${query({ playerId: player.id })}`)
@@ -788,7 +874,7 @@
           if (!state.scenario || state.scenario.id!==scenarioId || root.dataset.playerId!==player.id) return;
           Object.assign(profile,saved.data && (saved.data.profile || saved.data) || body);
           Object.assign(player,{contractStatus:profile.contractStatus,annualSalary:profile.annualSalary,releaseClauseAmount:profile.releaseClauseAmount,simulatedValuation:profile.simulatedValue,contractSource:'SIMULATED',...(profile.contractStatus==='FREE_AGENT'?{owningClub:null,playingClub:null,availability:'FREE_AGENT'}:{})});
-          quoteButton.disabled=!canQuotePlayer(player);info.textContent=`合同：${contractLabels[profile.contractStatus] || '—'} · 模拟身价：${money(profile.simulatedValue)} · 解约金：${money(profile.releaseClauseAmount)}`;
+          quoteButton.disabled=!canQuotePlayer(player);if(typeof app.explain==='function')app.explain(quoteButton,quoteBlockReason(player));info.textContent=`合同：${contractLabels[profile.contractStatus] || '—'} · 模拟身价：${money(profile.simulatedValue)} · 解约金：${money(profile.releaseClauseAmount)}`;
           showStatus(status,'模拟资料已保存。');await Promise.all([loadMarket(1),loadTradeContext()]);button.disabled=false;
         } catch(error) {showStatus(status,app.failureMessage(error),true);button.disabled=false;}
       });

@@ -72,6 +72,16 @@ html.fc-design #simulation-view .trade-signing-card > a { display: inline-flex; 
 .trade-player-facts { display: grid; grid-template-columns: minmax(90px,.8fr) 1fr; gap: 10px; padding: 14px 0; }
 .trade-player-facts dt { color: var(--fc-muted); }
 .trade-player-facts dd { margin: 0; font-weight: 600; }
+/* 队内同位置对照：进队前先看清他和现有首发的差距。 */
+.trade-compare { border-top: 1px solid var(--fc-line); padding: 14px 0 4px; margin-top: 4px; }
+.trade-compare h4 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--fc-muted); }
+.trade-compare-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 6px; font-size: 13px; color: var(--fc-muted); }
+.trade-compare-line strong { font-size: 17px; color: var(--fc-text); font-variant-numeric: tabular-nums; }
+.trade-compare-line span + strong::before { content: '·'; margin-right: 10px; color: var(--fc-line); }
+.trade-compare-note { margin: 0; font-size: 13px; line-height: 1.7; color: var(--fc-muted); }
+.trade-compare-link { border: 0; padding: 0; background: none; color: var(--fc-text); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.trade-compare-link:hover { color: var(--fc-accent); }
+.trade-compare + .primary-button { margin-top: 14px; }
 .trade-profile-editor { border-top: 1px solid var(--fc-line); margin-top: 20px; padding-top: 14px; }
 .trade-profile-editor summary { cursor: pointer; color: var(--fc-accent); font-weight: 600; }
 .trade-profile-editor p { color: var(--fc-muted); font-size: 13px; line-height: 1.7; }

@@ -32,6 +32,14 @@ html.fc-design #simulation-view .market-unified .market-content > .offers-panel 
 html.fc-design #simulation-view .market-unified .offer-filters { margin-top:0; }
 .detail-note:empty,.profiles-source:empty { display:none; }
 
+/* 按钮不可用时补一行规则说明，避免"为什么点不动"的猜测。 */
+.blocked-hint {
+ margin:6px 0 0; color:var(--fc-muted); font-size:12.5px; line-height:1.6; max-width:46em;
+}
+
+button.is-blocked { cursor:not-allowed; }
+#offer-form > .blocked-hint { grid-column:1 / -1; margin:0; }
+
 @media(min-width:1160px) {
  html.fc-design .site-header .main-nav a { padding-inline:10px; }
 }
