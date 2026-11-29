@@ -636,7 +636,11 @@
     });
     ordered.forEach(player => {
       const row = document.createElement('tr');
-      const nameCell = document.createElement('td'); nameCell.textContent = player.name; nameCell.className = 'squad-name';
+      const nameCell = document.createElement('td'); nameCell.className = 'squad-name';
+      const nameButton = document.createElement('button'); nameButton.type = 'button'; nameButton.className = 'squad-player-link';
+      nameButton.textContent = player.name; nameButton.title = `查看 ${player.name} 的资料`;
+      nameButton.addEventListener('click', () => openRosterPlayer(player));
+      nameCell.append(nameButton);
       row.append(nameCell,
         structureCell(player.position ? app.positionLabel(player.position) : '未标注'),
         structureCell(player.age === null ? '—' : String(player.age), 'squad-num'),
@@ -707,7 +711,24 @@
     if (result) showSimTab('market');
     return result;
   }
-  function showPlayerDetail(player) {
+  // 阵容表里的球员不在候选目录中，先把名单字段还原成详情所需的形状再打开同一张资料卡。
+  function openRosterPlayer(row) {
+    const cached = state.playerCandidates.get(row.id) || {};
+    const save = state.selectedSave || {};
+    const player = {
+      ...cached,
+      id: row.id, name: cached.name || row.name,
+      position: row.position || cached.position,
+      age: row.age === null ? cached.age : row.age,
+      gameAttributes: { ...(cached.gameAttributes || {}), overallrating: row.overall, potential: row.potential },
+      annualSalary: row.salary === null ? cached.annualSalary : row.salary,
+      simulatedValuation: row.value === null ? cached.simulatedValuation : row.value,
+      contractStatus: row.status || cached.contractStatus,
+      clubName: cached.clubName || (cached.playingClub ? clubName(cached.playingClub) : null) || save.teamName || save.name
+    };
+    showPlayerDetail(player, { hideQuote: true });
+  }
+  function showPlayerDetail(player, options = {}) {
     const root = $('#trade-player-detail'); root.replaceChildren(); root.dataset.playerId = player.id;
     const heading = document.createElement('div'); heading.className = 'trade-player-heading';
     const name = document.createElement('h3'); name.textContent = display(player.name); heading.append(media('player', originalPlayerId(player), display(player.name)), name); root.append(heading);
@@ -725,7 +746,8 @@
     const action = document.createElement('button'); action.type = 'button'; action.className = 'primary-button'; action.textContent = '起草报价';
     action.disabled = !canQuotePlayer(player);
     action.addEventListener('click', () => { $('#trade-player-dialog').close(); selectOfferPlayer(player); });
-    root.append(action); $('#trade-player-dialog').showModal();
+    if (!options.hideQuote) root.append(action);
+    $('#trade-player-dialog').showModal();
     loadPlayerProfile(root,player,action);
     if (state.scenario) api(`${currentScenarioPath()}/valuation?${query({ playerId: player.id })}`)
       .then(response => { if (root.dataset.playerId !== player.id) return; const value = response.data || {}; valuationCell.textContent = money(value.amount); })
@@ -1216,7 +1238,7 @@
     state.scenarioLoading = !state.scenario || state.scenario.id !== id; syncTradeDesk();
     invalidateDirectories(); state.playerCandidates.clear();
     if (!state.scenario || state.scenario.id !== id) resetScenarioDirectories();
-    showStatus($('#trade-context-status'), '正在加载方案球队与交易状态…');
+    showStatus($('#trade-context-status'), '正在读取方案…');
     try {
       const [scenarioResponse, clubResponse, clockResponse, rulesResponse] = await Promise.all([
         api(`/scenarios/${encodeURIComponent(id)}`),
@@ -1230,24 +1252,19 @@
       state.rules = rulesResponse.data && (rulesResponse.data.defaults || rulesResponse.data) || null;
       state.clubs = array(clubResponse.data);
       state.clubNames.clear(); state.clubs.forEach(club => { if (club.id && club.name) state.clubNames.set(club.id, club.name); });
-      await loadScenarioNames(id, serial);
-      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
       if (clockResponse.data && state.scenario) state.scenario.clockState = clockResponse.data;
       renderScenarioSummary(); renderClubs(); resetDraftExtras();
+      // 方案骨架到手就收掉“加载中”，目录姓名与名单细节随后补，不占用户等待时间。
+      showStatus($('#trade-context-status'), '');
+      loadScenarioNames(id, serial).catch(() => {});
       if (!state.clubs.some(club => club.id === selectedClubId() && club.canManage === true)) throw new Error('你没有该方案球队的操作权限。');
       if (!(await loadTradeContext())) return false;
       if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
       renderHistoryFinance();
-      await loadMarketDefinitions();
-      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
-      await loadMarket();
-      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
-      await loadOffers();
-      if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
-      await restoreSelectedOffer();
+      await Promise.all([loadMarketDefinitions(), loadMarket(), loadOffers(), loadTransfers()]);
       if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
       persistTradeSelection();
-      await loadTransfers();
+      await restoreSelectedOffer();
       if (serial !== state.serial || !tradeEntryCurrent(navigation)) return false;
       if (els.shortlistClub.value) await loadShortlist();
       return serial === state.serial && tradeEntryCurrent(navigation);
@@ -1266,19 +1283,20 @@
     els.marketLeague.replaceChildren(new Option('英超场景范围内全部联赛', ''));
     [...leagues].forEach(([id, name]) => els.marketLeague.add(new Option(name, id)));
     [els.marketClub, els.transferClub].forEach(select => { const first = select.options[0] ? select.options[0].cloneNode(true) : new Option('全部球队', ''); select.replaceChildren(first); state.clubs.forEach(club => select.add(new Option(club.name, club.id))); });
-    state.playerNames.clear();
+    // 目录姓名只用于把球员 ID 还原成名字，分两批并发取完即可，不再逐页串行。
+    const collect = response => {
+      const data = response && response.data || {};
+      array(data).forEach(player => { if (player.id) state.playerCandidates.set(player.id, player); if (player.id && player.name) state.playerNames.set(player.id, player.name); });
+      return Number(data.total ?? (response && response.meta && response.meta.total) ?? 0);
+    };
     try {
-      for (let page = 1; page <= 20; page++) {
-        const response = await api(`/scenarios/${encodeURIComponent(scenarioId)}/market?${query({ page, pageSize: 100 })}`);
-        if (serial !== state.serial) return;
-        const items = array(response.data);
-        items.forEach(player => {
-          if (player.id) state.playerCandidates.set(player.id, player);
-          if (player.id && player.name) state.playerNames.set(player.id, player.name);
-        });
-        const data = response.data || {}; const total = Number(data.total ?? (response.meta && response.meta.total) ?? 0);
-        if (!items.length || (total && page * 100 >= total) || items.length < 100) break;
-      }
+      const first = await api(`/scenarios/${encodeURIComponent(scenarioId)}/market?${query({ page: 1, pageSize: 100 })}`).catch(() => null);
+      if (serial !== state.serial || !first) return;
+      const total = collect(first), pages = Math.min(20, Math.ceil(total / 100));
+      if (pages <= 1) return;
+      const rest = await Promise.all(Array.from({ length: pages - 1 }, (_, index) => api(`/scenarios/${encodeURIComponent(scenarioId)}/market?${query({ page: index + 2, pageSize: 100 })}`).catch(() => null)));
+      if (serial !== state.serial) return;
+      rest.forEach(collect);
     } catch (_) { /* Directory interaction remains available if name preloading is unavailable. */ }
   }
   function marketOptions(page = state.marketPage) {

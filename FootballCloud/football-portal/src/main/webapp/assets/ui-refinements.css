@@ -32,21 +32,8 @@ html.fc-design #simulation-view .market-unified .market-content > .offers-panel 
 html.fc-design #simulation-view .market-unified .offer-filters { margin-top:0; }
 .detail-note:empty,.profiles-source:empty { display:none; }
 
-/* Navigation is grouped by reading, judging and acting, so labels stay as quiet separators. */
-html.fc-design .main-nav .nav-group-label {
- align-self:center; flex:0 0 auto; display:inline-flex; align-items:center; padding:0 4px 0 10px;
- color:var(--fc-muted); font-size:11px; line-height:1; letter-spacing:.1em; white-space:nowrap;
-}
-html.fc-design .main-nav .nav-group-label::before {
- content:''; width:1px; height:13px; margin-right:8px; background:var(--fc-line);
-}
-html.fc-design .main-nav .nav-group-label:first-of-type { padding-left:2px; }
-html.fc-design .main-nav .nav-group-label:first-of-type::before { display:none; }
 @media(min-width:1160px) {
  html.fc-design .site-header .main-nav a { padding-inline:10px; }
-}
-@media(max-width:1023px) {
- html.fc-design .main-nav .nav-group-label { display:none; }
 }
 
 /* Team directory is a scannable list rather than a card gallery. */

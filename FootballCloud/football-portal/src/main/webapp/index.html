@@ -31,11 +31,11 @@
   <link rel="stylesheet" href="assets/compact-workspace.css?v=20261101-1">
   <link rel="stylesheet" href="assets/workspace-controls.css?v=course-saas1">
   <link rel="stylesheet" href="assets/player-profiles.css?v=20261128-coach2">
-  <link rel="stylesheet" href="assets/home.css?v=20261129-copy2">
+  <link rel="stylesheet" href="assets/home.css?v=20261129-copy3">
   <link rel="stylesheet" href="assets/workspace-experience.css?v=20261105-detail5">
   <link rel="stylesheet" href="assets/market-layout.css?v=20261104-clean1">
-  <link rel="stylesheet" href="assets/squad-structure.css?v=20261129-squad3">
-  <link rel="stylesheet" href="assets/ui-refinements.css?v=20261129-copy2">
+  <link rel="stylesheet" href="assets/squad-structure.css?v=20261129-squad4">
+  <link rel="stylesheet" href="assets/ui-refinements.css?v=20261129-copy3">
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -49,15 +49,12 @@
 <!-- portal:service-portfolio -->
       <nav class="main-nav" aria-label="主导航">
         <a href="#home" data-view-target="home" data-nav="home">总览</a>
-        <span class="nav-group-label" aria-hidden="true">看</span>
         <a href="#schedule" data-view-target="real" data-real-tab="matches" data-nav="schedule">比赛</a>
         <a href="#teams" data-view-target="real" data-real-tab="teams" data-nav="teams">球队</a>
         <a href="#players" data-view-target="real" data-real-tab="players" data-nav="players">球员</a>
         <a href="#leaderboards" data-view-target="real" data-real-tab="leaderboards" data-nav="leaderboards">榜单</a>
-        <span class="nav-group-label" aria-hidden="true">判</span>
         <a href="#analysis" data-view-target="analytics" data-nav="analysis">分析</a>
         <a href="#injury" data-view-target="injury" data-nav="injury">体能健康</a>
-        <span class="nav-group-label" aria-hidden="true">做</span>
         <a href="#market" data-view-target="simulation" data-nav="market">转会与合同</a>
         <a href="#workspace" data-view-target="personal" data-nav="workspace">我的工作台</a>
       </nav>
@@ -107,32 +104,31 @@
             <div class="home-head-copy">
               <span class="home-kicker">总览</span>
               <h1 id="welcome-title">工作台</h1>
-              <p>数据、判断与经营分三条线推进：先看清事实，再形成判断，最后落到具体操作。</p>
             </div>
           </header>
           <div class="home-columns">
             <section class="home-column" aria-labelledby="home-see">
-              <header class="home-column-head"><span class="home-step" aria-hidden="true">看</span><div><h2 id="home-see">浏览数据</h2><p>赛程、球队与球员的原始记录</p></div></header>
+              <header class="home-column-head"><h2 id="home-see">浏览数据</h2></header>
               <div class="home-links">
-                <a class="home-link" href="#schedule" data-view-target="real" data-real-tab="matches"><span class="home-link-name">比赛</span><span class="home-link-note">赛程、赛果与逐场表现</span></a>
-                <a class="home-link" href="#teams" data-view-target="real" data-real-tab="teams"><span class="home-link-name">球队</span><span class="home-link-note">战绩、阵容与赛季走势</span></a>
-                <a class="home-link" href="#players" data-view-target="real" data-real-tab="players"><span class="home-link-name">球员</span><span class="home-link-note">现实表现与 FC 能力</span></a>
-                <a class="home-link" href="#competitions" data-view-target="real" data-real-tab="competitions"><span class="home-link-name">赛事中心</span><span class="home-link-note">赛事、赛季与阶段设置</span></a>
+                <a class="home-link" href="#schedule" data-view-target="real" data-real-tab="matches"><span class="home-link-name">比赛</span></a>
+                <a class="home-link" href="#teams" data-view-target="real" data-real-tab="teams"><span class="home-link-name">球队</span></a>
+                <a class="home-link" href="#players" data-view-target="real" data-real-tab="players"><span class="home-link-name">球员</span></a>
+                <a class="home-link" href="#competitions" data-view-target="real" data-real-tab="competitions"><span class="home-link-name">赛事中心</span></a>
               </div>
             </section>
             <section class="home-column" aria-labelledby="home-judge">
-              <header class="home-column-head"><span class="home-step" aria-hidden="true">判</span><div><h2 id="home-judge">分析判断</h2><p>把数据变成可执行的结论</p></div></header>
+              <header class="home-column-head"><h2 id="home-judge">分析判断</h2></header>
               <div class="home-links">
-                <a class="home-link" href="#leaderboards" data-view-target="real" data-real-tab="leaderboards"><span class="home-link-name">榜单</span><span class="home-link-note">赛季指标与积分对比</span></a>
-                <a class="home-link" href="#analysis" data-view-target="analytics"><span class="home-link-name">分析</span><span class="home-link-note">多维指标散点与投影</span></a>
-                <a class="home-link" href="#injury" data-view-target="injury"><span class="home-link-name">体能健康</span><span class="home-link-note">负荷风险与伤病康复</span></a>
+                <a class="home-link" href="#leaderboards" data-view-target="real" data-real-tab="leaderboards"><span class="home-link-name">榜单</span></a>
+                <a class="home-link" href="#analysis" data-view-target="analytics"><span class="home-link-name">分析</span></a>
+                <a class="home-link" href="#injury" data-view-target="injury"><span class="home-link-name">体能健康</span></a>
               </div>
             </section>
             <section class="home-column" aria-labelledby="home-act">
-              <header class="home-column-head"><span class="home-step" aria-hidden="true">做</span><div><h2 id="home-act">经营操作</h2><p>报价、签约与阵容管理</p></div></header>
+              <header class="home-column-head"><h2 id="home-act">经营操作</h2></header>
               <div class="home-links">
-                <a class="home-link" href="#market" data-view-target="simulation"><span class="home-link-name">转会与合同</span><span class="home-link-note">报价、谈判、签约与结算</span></a>
-                <a class="home-link" href="#workspace" data-view-target="personal"><span class="home-link-name">我的工作台</span><span class="home-link-note">阵容方案、考察名单与训练</span></a>
+                <a class="home-link" href="#market" data-view-target="simulation"><span class="home-link-name">转会与合同</span></a>
+                <a class="home-link" href="#workspace" data-view-target="personal"><span class="home-link-name">我的工作台</span></a>
               </div>
             </section>
           </div>
@@ -269,32 +265,32 @@
   <script src="assets/ability-chart.js?v=20261110-compare1" defer></script>
   <script src="assets/money.js?v=20261119-team1" defer></script>
   <script src="assets/vendor/jquery-3.7.1.slim.min.js" defer></script>
-  <script src="assets/app.js?v=20261129-copy2" defer></script>
-  <script src="assets/auth-gate.js?v=20261129-copy2" defer></script>
-  <script src="assets/player-profiles.js?v=20261129-copy2" defer></script>
-  <script src="assets/real.js?v=20261129-copy2" defer></script>
-  <script src="assets/trade-desk.js?v=20261129-copy2" defer></script>
-  <script src="assets/market-workspace.js?v=20261129-copy2" defer></script>
-  <script src="assets/simulation.js?v=20261129-copy2" defer></script>
+  <script src="assets/app.js?v=20261129-copy3" defer></script>
+  <script src="assets/auth-gate.js?v=20261129-copy3" defer></script>
+  <script src="assets/player-profiles.js?v=20261129-copy3" defer></script>
+  <script src="assets/real.js?v=20261129-copy3" defer></script>
+  <script src="assets/trade-desk.js?v=20261129-copy3" defer></script>
+  <script src="assets/market-workspace.js?v=20261129-copy3" defer></script>
+  <script src="assets/simulation.js?v=20261129-copy3" defer></script>
   <link rel="stylesheet" href="assets/registration.css?v=20261110-register1">
-  <script src="assets/registration.js?v=20261129-copy2" defer></script>
-  <script src="assets/lineup-picker.js?v=20261129-copy2" defer></script>
-  <script src="assets/personal-workspace.js?v=20261129-copy2" defer></script>
-  <script src="assets/personal.js?v=20261129-copy2" defer></script>
+  <script src="assets/registration.js?v=20261129-copy3" defer></script>
+  <script src="assets/lineup-picker.js?v=20261129-copy3" defer></script>
+  <script src="assets/personal-workspace.js?v=20261129-copy3" defer></script>
+  <script src="assets/personal.js?v=20261129-copy3" defer></script>
   <link rel="stylesheet" href="assets/training.css?v=20261129-navy1">
   <script src="assets/training-command.js?v=20261102-2" defer></script>
   <script src="assets/selection-controls.js?v=20261103-focus1" defer></script>
-  <script src="assets/floating-launcher.js?v=20261129-copy2" defer></script>
+  <script src="assets/floating-launcher.js?v=20261129-copy3" defer></script>
   <script src="assets/chat-markdown.js?v=20261105-md1" defer></script>
-  <script src="assets/training.js?v=20261129-copy2" defer></script>
-  <script src="assets/admin.js?v=20261129-copy2" defer></script>
+  <script src="assets/training.js?v=20261129-copy3" defer></script>
+  <script src="assets/admin.js?v=20261129-copy3" defer></script>
   <link rel="stylesheet" href="assets/data-sync.css?v=20261129-navy1">
-  <script src="assets/data-sync.js?v=20261129-copy2" defer></script>
+  <script src="assets/data-sync.js?v=20261129-copy3" defer></script>
   <script src="assets/data-update.js?v=20261105-open1" defer></script>
   <script src="assets/vendor/plotly.min.js" defer></script>
   <script src="assets/analytics-model.js?v=20261104-clean1" defer></script>
-  <script src="assets/analytics.js?v=20261129-copy2" defer></script>
-  <script src="assets/injury.js?v=20261129-copy2" defer></script>
-  <script src="assets/negotiation.js?v=20261129-copy2" defer></script>
+  <script src="assets/analytics.js?v=20261129-copy3" defer></script>
+  <script src="assets/injury.js?v=20261129-copy3" defer></script>
+  <script src="assets/negotiation.js?v=20261129-copy3" defer></script>
 </body>
 </html>
