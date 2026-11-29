@@ -287,6 +287,26 @@ html.fc-design #real-view .real-player-row { grid-template-columns: 32px minmax(
 html.fc-design #real-view .real-player-row strong { color: var(--fc-text); font-size: 14px; white-space: normal; overflow-wrap: anywhere; }
 html.fc-design #real-view .real-match-player-photo { width: 30px; height: 30px; border-radius: 8px; background: var(--fc-surface-soft); }
 
+/* 逐场记录：两队并排，每队内部再分首发与替补。 */
+html.fc-design #real-view .real-match-lineups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 10px; align-items: start; }
+html.fc-design #real-view .real-match-side { padding: 12px; border: 1px solid var(--fc-line); border-radius: var(--fc-radius); background: var(--fc-surface); }
+html.fc-design #real-view .real-match-side-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 2px 9px; border-bottom: 1px solid var(--fc-line); }
+html.fc-design #real-view .real-match-side-head strong { color: var(--fc-text); font-size: 14px; }
+html.fc-design #real-view .real-match-side-head span { color: var(--fc-muted); font-size: 12px; }
+html.fc-design #real-view .real-match-group-title { margin: 10px 2px 4px; color: var(--fc-muted); font-size: 12px; font-weight: 600; }
+html.fc-design #real-view .real-match-squad { display: grid; gap: 3px; padding: 0; }
+html.fc-design #real-view .real-match-player { display: grid; grid-template-columns: 24px minmax(0,1fr); align-items: center; gap: 9px; width: 100%; padding: 3px 6px; line-height: 1.3; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--fc-muted); font: inherit; font-size: 12.5px; text-align: left; cursor: pointer; }
+html.fc-design #real-view .real-match-player:hover { background: var(--fc-surface-soft); border-color: var(--fc-line); }
+html.fc-design #real-view .real-match-player .real-match-player-photo { width: 24px; height: 24px; border-radius: 7px; }
+html.fc-design #real-view .real-match-player-copy { display: grid; min-width: 0; line-height: 1.35; }
+html.fc-design #real-view .real-match-player-copy strong { color: var(--fc-text); font-size: 13px; font-weight: 500; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.fc-design #real-view .real-match-player-meta { color: var(--fc-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+html.fc-design #real-view .real-match-player.is-unused { opacity: .72; }
+html.fc-design #real-view .real-match-bench { margin-top: 6px; }
+html.fc-design #real-view .real-match-bench > summary { padding: 6px 2px; color: var(--fc-muted); font-size: 12px; cursor: pointer; }
+html.fc-design #real-view .real-match-bench > summary:hover { color: var(--fc-text); }
+html.fc-design #real-view .real-match-bench[open] > summary { margin-bottom: 4px; }
+
 html.fc-design #real-view .real-calendar { padding: 16px; border: 1px solid var(--fc-line); border-radius: var(--fc-radius); background: var(--fc-surface); }
 html.fc-design #real-view .real-calendar-nav strong { color: var(--fc-text); font-size: 22px; }
 html.fc-design #real-view :is(.real-calendar-weekday,.real-calendar-pad,.real-calendar-day) { color: var(--fc-muted); border-color: var(--fc-line); background: var(--fc-surface); font-size: 15px; padding: 10px; }
@@ -348,6 +368,7 @@ html.fc-design #real-view .real-stat-sources > p { max-width: 90ch; }
   html.fc-design #real-view .real-performance-output { grid-column: 2; }
   html.fc-design #real-view .real-player-row { grid-template-columns: 32px minmax(0,1fr); }
   html.fc-design #real-view .real-player-row > :nth-child(n+3) { grid-column: 2; }
+  html.fc-design #real-view .real-match-lineups { grid-template-columns: minmax(0,1fr); }
   html.fc-design #real-view .real-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:639px) {

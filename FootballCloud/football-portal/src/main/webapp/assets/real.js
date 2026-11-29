@@ -644,25 +644,60 @@
     section.append(sourceDisclosure('统计口径', node('p', '', '条形按双方较大值缩放，控球率按 100% 缩放。')));
     return section;
   }
+  // 逐场记录按两支球队分栏，各栏再分首发与替补，不再用跨队排序分页。
   function matchPlayers(players, seasonId, homeId, awayId, publicationVersion) {
-    const section = detailSection(`球员逐场记录 · ${players.length} 条`); const list = document.createElement('div'); list.className = 'real-player-list';
-    const order = id => id === homeId ? 0 : id === awayId ? 1 : 2;
-    const ordered = [...players].sort((a, b) => order(a.matchTeamId) - order(b.matchTeamId) || (b.minutes || 0) - (a.minutes || 0));
-    let page = 1; const size = 15;
-    const pager = localPager('比赛球员记录跳转页码', value => { page = value; render(); });
-    function render() {
-      list.replaceChildren();
-      ordered.slice((page - 1) * size, page * size).forEach(item => {
-      const row = document.createElement('button'); row.type = 'button'; row.className = 'real-player-row';
-      const name = named('strong', '', playerName(item.playerId));
-      const team = named('span', '', item.matchTeamId ? teamName(item.matchTeamId) : '比赛球队归属待核对');
-      const stats = document.createElement('span'); stats.textContent = `${metricText(item.minutes, '′')} · 进球 ${metricText(item.goals)} · FPL助攻 ${metricText(item.fplAssists)}${item.yellowCards ? ' · 黄牌 ' + item.yellowCards : ''}${item.redCards ? ' · 红牌 ' + item.redCards : ''}`;
-      row.append(media('player', item.playerId, playerName(item.playerId), 'real-match-player-photo'), name, team, stats); row.addEventListener('click', () => showPlayer(item.playerId, seasonId, publicationVersion)); list.append(row);
-      });
-      if (!players.length) list.append(node('p', 'detail-note', '此比赛没有逐场球员记录。'));
-      pager.update(page, ordered.length, size);
+    const section = detailSection(`球员逐场记录 · ${players.length} 条`);
+    const hasStarts = players.some(item => item.starts !== null && item.starts !== undefined && item.starts !== '');
+    const minutes = item => { const value = Number(item.minutes); return Number.isFinite(value) ? value : -1; };
+    const byMinutes = (a, b) => minutes(b) - minutes(a) || playerName(a.playerId).localeCompare(playerName(b.playerId), 'zh-CN');
+    const isStarter = item => hasStarts ? Number(item.starts) >= 1 : false;
+    const sides = [{ id: homeId, venue: '主场' }, { id: awayId, venue: '客场' }, { id: null, venue: '' }].map(side => {
+      const rows = players.filter(item => (item.matchTeamId || null) === side.id).sort(byMinutes);
+      const starters = hasStarts ? rows.filter(isStarter) : rows.slice(0, 11);
+      const bench = hasStarts ? rows.filter(item => !isStarter(item)) : rows.slice(11);
+      return { ...side, rows, starters, bench, label: side.id ? teamName(side.id) : '归属待核对' };
+    }).filter(side => side.rows.length);
+    function row(item) {
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'real-match-player';
+      const copy = node('span', 'real-match-player-copy');
+      copy.append(named('strong', '', playerName(item.playerId)));
+      const played = minutes(item) > 0;
+      const pieces = [played ? metricText(item.minutes, '′') : '未出场'];
+      if (Number(item.goals) > 0) pieces.push(`进球 ${item.goals}`);
+      if (Number(item.fplAssists) > 0) pieces.push(`助攻 ${item.fplAssists}`);
+      if (Number(item.yellowCards) > 0) pieces.push(`黄牌 ${item.yellowCards}`);
+      if (Number(item.redCards) > 0) pieces.push(`红牌 ${item.redCards}`);
+      if (!played) button.classList.add('is-unused');
+      copy.append(node('span', 'real-match-player-meta', pieces.join(' · ')));
+      button.append(media('player', item.playerId, playerName(item.playerId), 'real-match-player-photo'), copy);
+      button.addEventListener('click', () => showPlayer(item.playerId, seasonId, publicationVersion));
+      return button;
     }
-    render(); section.append(list, pager, sourceDisclosure('记录口径', node('p', '', '逐场记录包含未出场球员；暂不提供换人与进球时间线。'))); return section;
+    const grid = node('div', 'real-match-lineups');
+    sides.forEach(side => {
+      const column = node('section', 'real-match-side');
+      const head = node('div', 'real-match-side-head');
+      head.append(named('strong', '', side.label), node('span', '', `${side.rows.length} 人 · ${side.venue}`.trim()));
+      const starterHeading = node('p', 'real-match-group-title', `首发 ${side.starters.length}`);
+      const starterList = node('div', 'real-match-squad');
+      side.starters.forEach(item => starterList.append(row(item)));
+      if (!side.starters.length) starterList.append(node('p', 'detail-note', '来源没有提供首发名单。'));
+      column.append(head, starterHeading, starterList);
+      if (side.bench.length) {
+        const bench = document.createElement('details'); bench.className = 'real-match-bench';
+        const unused = side.bench.filter(item => minutes(item) <= 0).length;
+        bench.append(node('summary', '', `替补 ${side.bench.length} 人${unused ? `（含未出场 ${unused} 人）` : ''}`));
+        const list = node('div', 'real-match-squad'); side.bench.forEach(item => list.append(row(item))); bench.append(list);
+        column.append(bench);
+      }
+      grid.append(column);
+    });
+    section.append(grid);
+    if (!players.length) section.append(node('p', 'detail-note', '此比赛没有逐场球员记录。'));
+    section.append(sourceDisclosure('记录口径', node('p', '', hasStarts
+      ? '首发按来源的首发标记划分，替补包含未出场球员；暂不提供换人与进球时间线。'
+      : '来源没有首发标记，首发按出场时间前 11 名推断，其余列为替补；暂不提供换人与进球时间线。')));
+    return section;
   }
   function showDetail(title, fields, note, favorite, extra) {
     els.detail.replaceChildren();
