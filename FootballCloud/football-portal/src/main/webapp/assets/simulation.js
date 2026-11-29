@@ -148,6 +148,10 @@
     tabs.parentNode.insertBefore(pending, $('.transfer-history-panel'));
     pending.append(els.scenarioSummary);
     oldManagement?.remove(); $('#save-clock-source')?.remove();
+    const structure = document.createElement('section'); structure.className = 'panel squad-structure-panel'; structure.dataset.simSection = 'structure'; structure.hidden = true;
+    structure.innerHTML = '<div class="squad-structure-bar"><div class="squad-structure-title"><span class="section-kicker">经理视角 · 阵容规划</span><span id="squad-structure-save" class="subtle"></span></div><button id="squad-structure-refresh" class="quiet-button" type="button">↻ 更新</button></div><div id="squad-structure-body" class="squad-structure-body" role="status">选择存档后读取阵容结构。</div>';
+    tabs.parentNode.insertBefore(structure, $('.market-panel'));
+    $('#squad-structure-refresh').addEventListener('click', async () => { const ok = await loadTradeContext(); if (ok) renderSquadStructure(); });
     const workbench = document.createElement('section'); workbench.className = 'panel trade-workbench'; workbench.dataset.simSection = 'offers'; workbench.hidden = true;
     workbench.innerHTML = '<div class="panel-heading"><div><h2>交易工作台</h2></div><span id="trade-stage" class="state-tag">选择报价</span></div><div id="trade-workbench-summary" class="trade-workbench-summary"></div><div class="trade-workbench-grid"><div id="trade-workbench-main"></div><aside id="trade-workbench-aside"></aside></div><div id="trade-workbench-status" class="form-status" role="status"></div>';
     offerPanel.parentNode.insertBefore(workbench, offerPanel.nextSibling);
@@ -261,11 +265,13 @@
   function addClauseRow(root, tradeType, clause = {}) {
     const row = document.createElement('div'); row.className = 'trade-extra-row'; root.append(row);
     const kinds = Object.entries(clauseLabels).filter(([id]) => tradeType === 'LOAN' || id !== 'BUYOUT');
-    const type = tradeSelect(kinds, clause.type || kinds[0][0]); type.dataset.extra = 'clause-type';
+    const type = tradeSelect(kinds, clause.type || ''); type.dataset.extra = 'clause-type';
+    type.add(new Option('选择条款类型…', ''), 0); type.value = clause.type || '';
     const fields = document.createElement('div'); fields.className = 'trade-clause-fields';
     row.append(tradeField('附加条款', type), fields); removeExtraRow(row);
     function render() {
       fields.replaceChildren();
+      if (!type.value) { fields.append(tradeField('条款详情', Object.assign(document.createElement('span'), { className: 'subtle', textContent: '选择类型后填写具体数值' }))); return; }
       function input(label, key, value, kind) { const node = tradeInput(value, kind); node.dataset.extra = key; fields.append(tradeField(label,node)); return node; }
       if (['BUYBACK','BONUS','BUYOUT'].includes(type.value)) input('金额（GBP）','amount',clause.amount || '');
       if (type.value === 'SELL_ON') input('转售金额分成（0–40%）','percentage',clause.percentage || '');
@@ -284,14 +290,16 @@
       const exchangeAssets = [...get(host,'assets').children].map(row => ({ playerId:text(row,'player'), annualSalary:text(row,'salary'), contractYears:Number(text(row,'years')), squadRole:text(row,'role') }));
       if (exchangeAssets.length > tradeLimit('maxExchangePlayers', offer) || (offer.type === 'LOAN' && exchangeAssets.length) || exchangeAssets.some(asset => !asset.playerId || asset.playerId === offer.playerId || !formNumber(asset.annualSalary) || !Number.isInteger(asset.contractYears) || asset.contractYears < 1 || asset.contractYears > 5 || !['CORE','STARTER','ROTATION','BENCH'].includes(asset.squadRole)) || new Set(exchangeAssets.map(asset => asset.playerId)).size !== exchangeAssets.length) throw new Error('请检查交换球员、年薪和 1–5 年合同，不能重复选择球员。');
       const clauses = [...get(host,'clauses').children].map(row => {
-        const type = text(row,'clause-type'), result = { type };
+        const type = text(row,'clause-type');
+        if (!type) return null; // 未选择条款类型的空行，提交时忽略
+        const result = { type };
         if (!Object.hasOwn(clauseLabels,type) || (type === 'BUYOUT' && offer.type !== 'LOAN')) throw new Error('不支持此交易类型的附加条款。');
         if (['BUYBACK','BONUS','BUYOUT'].includes(type)) { result.amount=text(row,'amount'); if (!formNumber(result.amount) || Number(result.amount)<=0) throw new Error('条款金额须为正数 GBP。'); }
         if (type === 'SELL_ON') { result.percentage=text(row,'percentage'); if (!formNumber(result.percentage) || Number(result.percentage)<=0 || Number(result.percentage)>40) throw new Error('转售分成须大于 0 且不超过 40%。'); }
         if (type === 'BONUS') { result.conditionType=text(row,'condition'); result.threshold=text(row,'threshold'); if (!Object.hasOwn(conditionLabels,result.conditionType) || !/^\d+$/.test(result.threshold) || Number(result.threshold)<1 || Number(result.threshold)>10000) throw new Error('奖金指标须有效，触发次数须为 1–10000 的整数。'); }
         if (type === 'BUYOUT') { result.buyoutType=text(row,'buyout-type'); if (!['OPTIONAL','MANDATORY'].includes(result.buyoutType)) throw new Error('请选择有效买断方式。'); }
         return result;
-      });
+      }).filter(Boolean);
       const keys = clauses.map(clause => clause.type === 'BONUS' ? `${clause.type}:${clause.conditionType}` : clause.type);
       if (clauses.length>3 || new Set(keys).size!==keys.length) throw new Error('最多三项条款，同类条款不能重复。');
       const cashPayerClub=text(host,'payer');
@@ -478,9 +486,198 @@
     const title = document.createElement('strong'); title.textContent = `可用球员 ${state.rosterTotal !== undefined ? state.rosterTotal : players.length} 名`;
     root.append(title);
   }
+  // ---- 阵容结构（经理视角）：年龄、位置深度、合同与工资，全部来自 roster 只读字段 ----
+  const SQUAD_GROUPS = [
+    { key: 'GK', label: '门将', codes: ['GK', 'GKP', 'GOALKEEPER'] },
+    { key: 'DEF', label: '后卫', codes: ['CB', 'LCB', 'RCB', 'LB', 'RB', 'LWB', 'RWB', 'DEF', 'DEFENDER', 'CENTRE-BACK', 'CENTER-BACK'] },
+    { key: 'MID', label: '中场', codes: ['CDM', 'DM', 'CM', 'CAM', 'AM', 'LM', 'RM', 'MID', 'MIDFIELDER', 'DEFENSIVE MIDFIELD', 'CENTRAL MIDFIELD', 'ATTACKING MIDFIELD'] },
+    { key: 'FWD', label: '前锋', codes: ['ST', 'CF', 'SS', 'LW', 'RW', 'FW', 'FWD', 'FORWARD', 'STRIKER', 'LEFT WINGER', 'RIGHT WINGER', 'CENTRE-FORWARD', 'CENTER-FORWARD'] }
+  ];
+  function squadGroup(player) {
+    const primary = String(player.primaryPosition || '').toUpperCase();
+    for (const group of SQUAD_GROUPS) if (group.codes.includes(primary)) return group.key;
+    const codes = String(player.position || '').split(/[,/;|]/).map(code => code.trim().toUpperCase()).filter(Boolean);
+    for (const code of codes) for (const group of SQUAD_GROUPS) if (group.codes.includes(code)) return group.key;
+    return 'UNKNOWN';
+  }
+  function formationNeeds(formation) {
+    const parts = String(formation || '').split('-').map(Number).filter(value => Number.isInteger(value) && value >= 0);
+    const needs = { GK: 1, DEF: 0, MID: 0, FWD: 0 };
+    if (parts.length >= 3) { needs.DEF = parts[0]; needs.FWD = parts[parts.length - 1]; needs.MID = parts.slice(1, -1).reduce((sum, value) => sum + value, 0); }
+    return needs;
+  }
+  function compactMoney(value) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return '—';
+    const sign = number < 0 ? '-' : '', size = Math.abs(number);
+    if (size >= 1e9) return `${sign}£${(size / 1e9).toFixed(2)}b`;
+    if (size >= 1e6) return `${sign}£${(size / 1e6).toFixed(1)}m`;
+    if (size >= 1e3) return `${sign}£${Math.round(size / 1e3)}k`;
+    return `${sign}£${Math.round(size)}`;
+  }
+  function average(values) { const known = values.filter(value => Number.isFinite(value)); return known.length ? known.reduce((sum, value) => sum + value, 0) / known.length : null; }
+  // 接口用 null 表示"没有登记"，Number(null) 会变成 0，必须先判空再转换。
+  function squadNumber(value) { if (value === null || value === undefined || value === '') return null; const number = Number(value); return Number.isFinite(number) ? number : null; }
+  function squadRow(player) {
+    const attributes = player.simulatedAttributes || {};
+    const endAt = player.contractEndAt ? new Date(player.contractEndAt) : null;
+    return {
+      id: player.id, name: player.name, position: player.position, group: squadGroup(player),
+      age: squadNumber(player.age), overall: squadNumber(attributes.overallrating), potential: squadNumber(attributes.potential),
+      value: squadNumber(player.simulatedValue), salary: squadNumber(player.annualSalary), years: squadNumber(player.contractYears),
+      role: player.squadRole, status: player.contractStatus || 'UNKNOWN',
+      endAt: endAt && !Number.isNaN(endAt.getTime()) ? endAt : null,
+      daysRemaining: squadNumber(player.contractDaysRemaining)
+    };
+  }
+  function structureCell(text, className) { const cell = document.createElement('td'); if (className) cell.className = className; cell.textContent = display(text); return cell; }
+  function structureHead(labels, alignments) { const row = document.createElement('tr'); labels.forEach((label, index) => { const cell = document.createElement('th'); cell.textContent = label; cell.style.textAlign = alignments[index] || 'left'; row.append(cell); }); return row; }
+  function renderSquadStructure() {
+    // 单元测试按片段执行本文件，没有 DOM 时直接跳过，不参与交易状态机。
+    const root = typeof document === 'undefined' ? null : $('#squad-structure-body'); if (!root) return;
+    const caption = $('#squad-structure-save');
+    const save = state.selectedSave;
+    if (caption) caption.textContent = save ? `${save.teamName || save.name}${save.formation ? ' · ' + save.formation : ''}` : '';
+    root.replaceChildren();
+    if (!save) { root.textContent = '先在上方选择一份阵容存档。'; return; }
+    if (save.saveManaged !== true) { root.textContent = '只有启用后的独立存档才有预算与合同，请先在「我的空间」启用存档。'; return; }
+    if (!state.roster) { root.textContent = '阵容尚未读取，请点「更新」重试。'; return; }
+    const players = array(state.roster).map(squadRow);
+    if (!players.length) { root.textContent = '这份存档暂时没有可用球员。'; return; }
+    const slots = Array.isArray(save.slots) ? save.slots : [];
+    const starters = slots.filter(slot => slot.starter !== false).length;
+    const needs = formationNeeds(save.formation);
+    const ages = players.map(player => player.age);
+    const salaries = players.map(player => player.salary).filter(value => Number.isFinite(value));
+    const values = players.map(player => player.value).filter(value => Number.isFinite(value));
+    const contracts = players.filter(player => player.years !== null);
+    const averageAge = average(ages), averageOverall = average(players.map(player => player.overall));
+    const totalValue = values.length ? values.reduce((sum, value) => sum + value, 0) : null;
+    const salaryTotal = salaries.length ? salaries.reduce((sum, value) => sum + value, 0) : null;
+
+    const metrics = document.createElement('div'); metrics.className = 'squad-metrics';
+    const metric = (label, value, hint) => {
+      const card = document.createElement('article'); card.className = 'squad-metric';
+      const name = document.createElement('span'); name.textContent = label;
+      const number = document.createElement('strong'); number.textContent = value;
+      const note = document.createElement('em'); note.textContent = hint;
+      card.append(name, number, note); metrics.append(card);
+    };
+    metric('阵容人数', String(players.length), `首发 ${starters} 人 · 替补 ${Math.max(0, players.length - starters)} 人`);
+    metric('平均年龄', averageAge === null ? '—' : averageAge.toFixed(1), ages.filter(Number.isFinite).length ? `已知 ${ages.filter(Number.isFinite).length} 人 · 平均能力 ${averageOverall === null ? '—' : averageOverall.toFixed(1)}` : '年龄数据未提供');
+    metric('阵容身价', compactMoney(totalValue), values.length === players.length ? '全部球员已估值' : `${values.length} / ${players.length} 人有估值`);
+    metric('年薪总额', salaryTotal === null ? '未登记' : compactMoney(salaryTotal), salaryTotal === null ? '合同资料尚未初始化' : `${salaries.length} 人已登记 · 均薪 ${compactMoney(salaryTotal / salaries.length)}`);
+    metric('合同年限', `${contracts.length} / ${players.length}`, contracts.length ? '已登记到期日的合同' : '尚无签约合同，到期分析待登记');
+    root.append(metrics);
+
+    const columns = document.createElement('div'); columns.className = 'squad-columns';
+
+    const depth = document.createElement('section'); depth.className = 'squad-block';
+    const depthTitle = document.createElement('h3'); depthTitle.textContent = '位置深度';
+    const depthNote = document.createElement('p'); depthNote.className = 'squad-hint'; depthNote.textContent = `按 ${save.formation || '当前'} 阵型核对首发需求；同一球员只计入其首选位置。`;
+    const depthTable = document.createElement('table'); depthTable.className = 'squad-table';
+    const depthHead = document.createElement('thead'); depthHead.append(structureHead(['位置', '人数', '首发需求', '平均能力', '平均年龄', '身价合计', '判断'], ['left', 'right', 'right', 'right', 'right', 'right', 'left']));
+    const depthBody = document.createElement('tbody');
+    [...SQUAD_GROUPS, { key: 'UNKNOWN', label: '未标注' }].forEach(group => {
+      const groupPlayers = players.filter(player => player.group === group.key);
+      if (group.key === 'UNKNOWN' && !groupPlayers.length) return;
+      const need = needs[group.key] || 0;
+      const gap = group.key === 'UNKNOWN' ? 0 : need - groupPlayers.length;
+      const verdict = group.key === 'UNKNOWN' ? '待补位置资料' : gap > 0 ? `缺 ${gap} 人` : gap < 0 ? `富余 ${-gap} 人` : '正好够用';
+      const row = document.createElement('tr');
+      row.append(structureCell(group.label), structureCell(String(groupPlayers.length), 'squad-num'), structureCell(String(need), 'squad-num'),
+        structureCell(average(groupPlayers.map(player => player.overall)) === null ? '—' : average(groupPlayers.map(player => player.overall)).toFixed(1), 'squad-num'),
+        structureCell(average(groupPlayers.map(player => player.age)) === null ? '—' : average(groupPlayers.map(player => player.age)).toFixed(1), 'squad-num'),
+        structureCell(groupPlayers.some(player => Number.isFinite(player.value)) ? compactMoney(groupPlayers.filter(player => Number.isFinite(player.value)).reduce((sum, player) => sum + player.value, 0)) : '—', 'squad-num'));
+      const stateCell = document.createElement('td'); stateCell.textContent = verdict;
+      stateCell.className = group.key !== 'UNKNOWN' && gap > 0 ? 'squad-gap' : group.key !== 'UNKNOWN' && gap < 0 ? 'squad-surplus' : '';
+      row.append(stateCell); depthBody.append(row);
+    });
+    depthTable.append(depthHead, depthBody); const depthScroll = document.createElement('div'); depthScroll.className = 'squad-table-scroll'; depthScroll.append(depthTable); depth.append(depthTitle, depthNote, depthScroll);
+
+    const ageBlock = document.createElement('section'); ageBlock.className = 'squad-block';
+    const ageTitle = document.createElement('h3'); ageTitle.textContent = '年龄结构';
+    const buckets = [{ label: '20 岁及以下', test: age => age <= 20 }, { label: '21–23 岁', test: age => age >= 21 && age <= 23 }, { label: '24–26 岁', test: age => age >= 24 && age <= 26 }, { label: '27–29 岁', test: age => age >= 27 && age <= 29 }, { label: '30–32 岁', test: age => age >= 30 && age <= 32 }, { label: '33 岁及以上', test: age => age >= 33 }];
+    const maxCount = Math.max(1, ...buckets.map(bucket => players.filter(player => Number.isFinite(player.age) && bucket.test(player.age)).length));
+    const ageChart = document.createElement('div'); ageChart.className = 'squad-ages';
+    buckets.forEach(bucket => {
+      const count = players.filter(player => Number.isFinite(player.age) && bucket.test(player.age)).length;
+      const line = document.createElement('div'); line.className = 'squad-age-line';
+      const label = document.createElement('span'); label.textContent = bucket.label;
+      const track = document.createElement('div'); track.className = 'squad-age-track';
+      const bar = document.createElement('div'); bar.className = 'squad-age-bar'; bar.style.width = `${(count / maxCount) * 100}%`;
+      if (bucket.label === '33 岁及以上') bar.classList.add('is-old');
+      if (bucket.label === '20 岁及以下') bar.classList.add('is-young');
+      track.append(bar);
+      const value = document.createElement('strong'); value.textContent = String(count);
+      line.append(label, track, value); ageChart.append(line);
+    });
+    const ageNote = document.createElement('p'); ageNote.className = 'squad-hint';
+    const oldCount = players.filter(player => Number.isFinite(player.age) && player.age >= 30).length;
+    const youngCount = players.filter(player => Number.isFinite(player.age) && player.age <= 21).length;
+    ageNote.textContent = `30 岁以上 ${oldCount} 人，21 岁及以下 ${youngCount} 人。`;
+    ageBlock.append(ageTitle, ageChart, ageNote);
+
+    columns.append(depth, ageBlock); root.append(columns);
+
+    const contractBlock = document.createElement('section'); contractBlock.className = 'squad-block';
+    const contractTitle = document.createElement('h3'); contractTitle.textContent = '合同与到期';
+    const contractNote = document.createElement('p'); contractNote.className = 'squad-hint';
+    contractNote.textContent = contracts.length ? '按合同到期日排序；未登记年限的球员列在最后，不会推算日期。' : '这份存档还没有签约合同，只有初始化过的年薪会显示在「年薪」列。';
+    const contractTable = document.createElement('table'); contractTable.className = 'squad-table squad-contract-table';
+    const contractHead = document.createElement('thead'); contractHead.append(structureHead(['球员', '位置', '年龄', '能力', '年薪', '合同', '到期', '角色'], ['left', 'left', 'right', 'right', 'right', 'right', 'right', 'left']));
+    const contractBody = document.createElement('tbody');
+    const roleLabels = { CORE: '核心', STARTER: '首发', ROTATION: '轮换', BENCH: '替补' };
+    const ordered = [...players].sort((left, right) => {
+      if (left.endAt && right.endAt) return left.endAt - right.endAt;
+      if (left.endAt) return -1;
+      if (right.endAt) return 1;
+      return (right.age || 0) - (left.age || 0);
+    });
+    ordered.forEach(player => {
+      const row = document.createElement('tr');
+      const nameCell = document.createElement('td'); nameCell.textContent = player.name; nameCell.className = 'squad-name';
+      row.append(nameCell,
+        structureCell(player.position ? app.positionLabel(player.position) : '未标注'),
+        structureCell(player.age === null ? '—' : String(player.age), 'squad-num'),
+        structureCell(player.overall === null ? '—' : String(player.overall), 'squad-num'),
+        structureCell(Number.isFinite(player.salary) ? compactMoney(player.salary) : '—', 'squad-num'),
+        structureCell(player.years === null ? '未登记' : `${player.years} 年`, 'squad-num'),
+        structureCell(player.endAt ? player.endAt.toISOString().slice(0, 10) : player.years === null ? '—' : '待签约日期', 'squad-num'),
+        structureCell(player.role ? roleLabels[player.role] || player.role : '—'));
+      if (player.daysRemaining !== null && player.daysRemaining <= 365) row.classList.add('squad-expiring');
+      contractBody.append(row);
+    });
+    contractTable.append(contractHead, contractBody); const contractScroll = document.createElement('div'); contractScroll.className = 'squad-table-scroll'; contractScroll.append(contractTable); contractBlock.append(contractTitle, contractNote, contractScroll); root.append(contractBlock);
+
+    const notes = [];
+    if (averageAge !== null && averageAge >= 28) notes.push({ level: 'warn', text: `阵容平均年龄 ${averageAge.toFixed(1)} 岁，30 岁以上 ${oldCount} 人；轮换与接班需要提前安排。` });
+    if (averageAge !== null && averageAge < 25 && oldCount <= 2) notes.push({ level: 'ok', text: `阵容平均年龄 ${averageAge.toFixed(1)} 岁，处于建设期；即战力与经验可能不足。` });
+    SQUAD_GROUPS.forEach(group => {
+      const count = players.filter(player => player.group === group.key).length;
+      const need = needs[group.key] || 0;
+      if (need && count < need) notes.push({ level: 'warn', text: `${group.label}只有 ${count} 人，${save.formation || '当前阵型'} 需要 ${need} 人，缺 ${need - count} 人。` });
+      else if (need && count - need >= 3) notes.push({ level: 'muted', text: `${group.label} ${count} 人而阵型只用 ${need} 人，多出的 ${count - need} 人需要出场时间，可考虑轮换或外租。` });
+    });
+    const expiring = players.filter(player => player.daysRemaining !== null && player.daysRemaining <= 365);
+    if (expiring.length) notes.push({ level: 'warn', text: `${expiring.length} 人合同一年内到期：${expiring.map(player => player.name).join('、')}。` });
+    const missingContracts = players.filter(player => player.years === null).length;
+    if (missingContracts) notes.push({ level: 'muted', text: `${missingContracts} 人没有登记合同年限，工资与到期结论只覆盖已登记部分。` });
+    if (values.length === players.length && totalValue) {
+      const top = [...players].filter(player => Number.isFinite(player.value)).sort((left, right) => right.value - left.value).slice(0, 3);
+      const share = top.reduce((sum, player) => sum + player.value, 0) / totalValue;
+      if (share >= 0.4) notes.push({ level: 'muted', text: `身价最高的三人（${top.map(player => player.name).join('、')}）占全队 ${Math.round(share * 100)}%，资产集中度偏高。` });
+    }
+    if (!notes.length) notes.push({ level: 'ok', text: '阵容人数、年龄与位置分布都没有明显缺口。' });
+    const noteBlock = document.createElement('section'); noteBlock.className = 'squad-block squad-notes';
+    const noteTitle = document.createElement('h3'); noteTitle.textContent = '结论与建议';
+    const noteList = document.createElement('ul');
+    notes.slice(0, 5).forEach(note => { const item = document.createElement('li'); item.className = `squad-note is-${note.level}`; item.textContent = note.text; noteList.append(item); });
+    noteBlock.append(noteTitle, noteList); root.append(noteBlock);
+  }
   async function loadTradeContext() {
     const serial = ++state.tradeSerial, save = state.selectedSave;
-    if (!save || save.saveManaged !== true || !state.scenario || !selectedClubId()) { state.finance = state.context = state.roster = null; renderTradeFinance(); renderTradeRoster(); return false; }
+    if (!save || save.saveManaged !== true || !state.scenario || !selectedClubId()) { state.finance = state.context = state.roster = null; renderTradeFinance(); renderTradeRoster(); if (typeof renderSquadStructure === 'function') renderSquadStructure(); return false; }
     const scenarioId = state.scenario.id, actingClub = selectedClubId(), path = currentScenarioPath(), suffix = `?${query({ actingClub })}`;
     const current = () => serial === state.tradeSerial && state.selectedSave && state.selectedSave.id === save.id && state.scenario && state.scenario.id === scenarioId && selectedClubId() === actingClub;
     const results = await Promise.allSettled([api(`${path}/context${suffix}`), api(`${path}/finance${suffix}`), api(`${path}/roster${suffix}`)]);
@@ -498,7 +695,7 @@
     $('#trade-lineup').replaceChildren(new Option(save.name, save.id)); $('#trade-lineup').value = save.id;
     state.finance = finance.value.data || null; state.roster = roster.value.data || null;
     state.rosterTotal = roster.value.meta && roster.value.meta.total;
-    renderTradeFinance(); renderTradeRoster(); refreshOfferButton(); return true;
+    renderTradeFinance(); renderTradeRoster(); if (typeof renderSquadStructure === 'function') renderSquadStructure(); refreshOfferButton(); return true;
   }
   async function openTradeLineup(detail) {
     if (!state.user || !state.user.id) { showStatus($('#trade-context-status'), '请先登录。', true); return false; }
@@ -1527,6 +1724,7 @@
   function openMarketView(view){
     if(view==='select')return state.desk.enter();
     showSimTab(view);
+    if(view==='structure')renderSquadStructure();
     if(view==='offers')loadOffers();
     if(view==='pending')loadObligations();
     if(view==='history'){loadTransfers();renderHistoryFinance();}
@@ -1557,6 +1755,7 @@
   }
   document.querySelectorAll('[data-sim-tab]').forEach(button => button.addEventListener('click', () => {
     showSimTab(button.dataset.simTab);
+    if (button.dataset.simTab === 'structure') renderSquadStructure();
     if (button.dataset.simTab === 'offers') loadOffers();
     if (button.dataset.simTab === 'pending') loadObligations();
     if (button.dataset.simTab === 'history') { loadTransfers(); renderHistoryFinance(); }

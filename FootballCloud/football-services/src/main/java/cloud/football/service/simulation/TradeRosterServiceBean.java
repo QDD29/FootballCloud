@@ -64,13 +64,54 @@ import java.util.*;
    List<SimulationPlayer> players=simulation.players(scenario.id);
    Map<String,Map<String,java.math.BigDecimal>> bases=scenario.gameSnapshotId==null?Collections.emptyMap():game.marketAttributes(scenario.gameSnapshotId,scenario.identityMappingVersion);
    Map<String,Map<String,java.math.BigDecimal>> simulated=cloud.football.service.training.TrainingAttributeOverlay.apply(bases,training.bonuses(scenario.id),players);
+   // Squad structure needs the same read-only facts the market view already exposes: position, age,
+   // contract terms and valuation. Nothing here writes or invents a contract.
+   Map<String,cloud.football.ingestion.game.GamePositionDictionary.Profile> positions=scenario.gameSnapshotId==null
+     ?Collections.<String,cloud.football.ingestion.game.GamePositionDictionary.Profile>emptyMap():game.marketPositions(scenario.gameSnapshotId);
+   Map<String,cloud.football.ingestion.game.GameBioDictionary.Profile> biographies=scenario.gameSnapshotId==null
+     ?Collections.<String,cloud.football.ingestion.game.GameBioDictionary.Profile>emptyMap():game.marketBiographies(scenario.gameSnapshotId,scenario.identityMappingVersion);
+   List<Transfer> transfers=simulation.transfers(scenario.id);
+   Map<String,List<OfferAsset>> assets=new HashMap<String,List<OfferAsset>>();
+   for(Transfer transfer:transfers)assets.put(transfer.id,simulation.assets(transfer.id));
+   List<LoanAgreement> loans=simulation.loanHistory(scenario.id);
+   long clock=cloud.football.service.support.SystemTime.now(scenario);
+   java.time.ZoneId zone=cloud.football.service.support.SystemTime.zone(scenario);
    for(SimulationPlayer player:players) {
     Registration reg=simulation.registration(player.id);
-    if(reg!=null&&clubId.equals(reg.playingClub))
+    if(reg!=null&&clubId.equals(reg.playingClub)) {
+     SimulationPlayerProfile profile=simulation.profile(player.id);
+     PlayerContract contract=simulation.contract(player.id);
+     boolean owned=contract!=null&&"ACTIVE".equals(contract.status)&&clubId.equals(contract.clubId);
+     cloud.football.ingestion.game.GamePositionDictionary.Profile position=positions.get(player.subjectRef);
+     cloud.football.ingestion.game.GameBioDictionary.Profile biography=biographies.get(player.subjectRef);
+     Integer age=profile==null?null:profile.age;String ageSource=age==null?"UNKNOWN":"SIMULATED";
+     if(age==null&&biography!=null){age=biography.ageAt(clock,zone);if(age!=null)ageSource="GAME_BIRTH_DATE_AT_SYSTEM_DATE";}
+     SimulationContractDates.Dates dates=owned?SimulationContractDates.resolve(contract,clubId,clock,transfers,assets,loans,zone):null;
+     Map<String,java.math.BigDecimal> attributes=simulated.get(player.id);
+     java.math.BigDecimal value=profile==null?null:profile.simulatedValue;
+     if(value==null&&attributes!=null)value=TradeMath.valuation(attributes.get("overallrating"),attributes.get("potential"));
      rows.add(Json.map("id",player.id,"name",player.displayName,"owningClub",reg.owningClub,
        "playingClub",reg.playingClub,"originType",player.originType,"source","SIMULATION",
-       "contractStatus",simulation.contract(player.id)==null?"UNKNOWN":simulation.contract(player.id).status,
-       "simulatedAttributes",simulated.get(player.id)));
+       "contractStatus",contract==null?"UNKNOWN":contract.status,
+       "simulatedAttributes",attributes,
+       "position",position==null?null:position.display(),
+       "primaryPosition",position==null?null:position.primary,
+       "secondaryPositions",position==null?Collections.emptyList():position.secondary,
+       "positionOrigin",position==null?"UNKNOWN":"GAME_FC26",
+       "positionComplete",position!=null&&position.complete,
+       "age",age,"ageSource",ageSource,
+       "contractYears",owned?contract.years:null,
+       "squadRole",owned?contract.squadRole:null,
+       "annualSalary",owned?contract.annualSalary:(profile==null?null:profile.annualSalary),
+       "annualSalarySource",owned?"SIMULATED_SIGNED_CONTRACT":profile==null||profile.annualSalary==null?"UNKNOWN":"SIMULATED_PROFILE",
+       "signingFee",owned?contract.signingFee:null,"agentFee",owned?contract.agentFee:null,
+       "contractStartAt",dates==null||dates.startAt==null?null:java.time.Instant.ofEpochMilli(dates.startAt).toString(),
+       "contractEndAt",dates==null||dates.endAt==null?null:java.time.Instant.ofEpochMilli(dates.endAt).toString(),
+       "contractDaysRemaining",dates==null?null:dates.daysRemaining,
+       "contractDateSource",dates==null?"UNKNOWN":dates.source,
+       "simulatedValue",value,
+       "version",reg.version));
+    }
    }
    int page=Requests.page(request),size=Requests.size(request),start=Math.min((page-1)*size,rows.size());
    return Json.ok(request,rows.subList(start,Math.min(start+size,rows.size())),

@@ -31,7 +31,7 @@
   words.append(node('h2','','为你的球队，谈下一笔好交易。'));
   const art=node('img','market-hub-art');art.src='assets/artwork/football-workspace-tactics.png';art.alt='';art.width=art.height=180;intro.append(words,art);
   const grid=node('div','market-hub-grid');
-  const choices=[['select','发起交易','挑选球员，制定报价'],['offers','我的谈判','继续报价与合同协商'],['pending','待办结算','处理到期付款与租借'],['history','转会记录','查看成交与财务流水']];
+  const choices=[['structure','阵容结构','年龄、合同与位置深度'],['select','发起交易','挑选球员，制定报价'],['offers','我的谈判','继续报价与合同协商'],['pending','待办结算','处理到期付款与租借'],['history','转会记录','查看成交与财务流水']];
   const buttons=choices.map(([target,label,description])=>{
    const b=button('','market-hub-entry',()=>{if(ready)adapter.open(target);});b.dataset.marketTarget=target;
    const icon=node('span','market-hub-icon');icon.setAttribute('aria-hidden','true');
@@ -43,13 +43,13 @@
   const dialog=node('dialog','market-finance-dialog');dialog.setAttribute('aria-label','存档财务明细');
   const heading=node('div','market-dialog-heading');heading.append(node('h2','','财务明细'),button('关闭','quiet-button',()=>dialog.close()));dialog.append(heading,budget);host.append(dialog);
   wallet.append(amount,button('财务明细','quiet-button',()=>dialog.showModal()));context.append(wallet);
-  const titles={hub:'模拟市场',select:'挑选交易球员',desk:'制定报价',offers:'我的谈判',detail:'交易详情',pending:'待办结算',history:'转会记录'};
+  const titles={hub:'模拟市场',structure:'阵容结构',select:'挑选交易球员',desk:'制定报价',offers:'我的谈判',detail:'交易详情',pending:'待办结算',history:'转会记录'};
   function show(next){
    next=next==='market'?'hub':next;if(!Object.prototype.hasOwnProperty.call(titles,next))next='hub';
    revision++;view=next;adapter.leave?.(next);if(dialog.open)dialog.close();membership.close();ledger.close();performance.close();
    content.dataset.activeTab=next;host.dataset.marketPage=next;
    [...content.children].forEach(section=>{if(section.dataset.simSection)section.hidden=section.dataset.simSection!==next;});
-   const list=['offers','pending','history'].includes(next);context.hidden=list;saveName.hidden=!list;
+   const list=['offers','pending','history'].includes(next);context.hidden=list;saveName.hidden=!['offers','pending','history','structure'].includes(next);
    home.hidden=next==='hub';back.hidden=next!=='detail';title.textContent=titles[next];
    return revision;
   }

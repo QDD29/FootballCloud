@@ -3,21 +3,21 @@
    Layers: content 0, navigation 20, toast 40, native dialog top layer. */
 html.fc-design {
   color-scheme: light;
-  --fc-bg: #f5f5f8;
-  --fc-surface: #fefefe;
-  --fc-surface-soft: #efeff4;
-  --fc-glass: rgba(254,254,254,.88);
-  --fc-text: #252331;
-  --fc-muted: #666373;
-  --fc-line: #dedde6;
-  --fc-accent: #7041bd;
-  --fc-accent-hover: #5a309e;
-  --fc-accent-soft: #eee7f8;
-  --fc-on-accent: #fefcff;
+  --fc-bg: #f4f5f7;
+  --fc-surface: #ffffff;
+  --fc-surface-soft: #eef0f3;
+  --fc-glass: rgba(255,255,255,.92);
+  --fc-text: #1b1f24;
+  --fc-muted: #5d6570;
+  --fc-line: #d9dde3;
+  --fc-accent: #1d4d7c;
+  --fc-accent-hover: #143b62;
+  --fc-accent-soft: #e6eef6;
+  --fc-on-accent: #fbfdff;
   --fc-success: #23745b;
   --fc-danger: #ad304c;
-  --fc-warning: #8d5b16;
-  --fc-shadow: 0 8px 28px rgba(40,31,60,.045);
+  --fc-warning: #8a5a10;
+  --fc-shadow: 0 8px 28px rgba(18,28,42,.05);
   --fc-radius: 20px;
   --fc-radius-control: 10px;
   --fc-space: 24px;
@@ -34,12 +34,12 @@ html.fc-design {
 }
 html.fc-design[data-theme="dark"] {
   color-scheme: dark;
-  --fc-bg: #17161c; --fc-surface: #222129; --fc-surface-soft: #2c2a35;
-  --fc-glass: rgba(34,33,41,.92); --fc-text: #f0eef5; --fc-muted: #b5b0c3;
-  --fc-line: #403c4d; --fc-accent: #bea1f0; --fc-accent-hover: #d0b9f7;
-  --fc-accent-soft: #3b2e50; --fc-on-accent: #211332;
+  --fc-bg: #14181d; --fc-surface: #1d2329; --fc-surface-soft: #262d34;
+  --fc-glass: rgba(29,35,41,.94); --fc-text: #e9edf2; --fc-muted: #a3adb9;
+  --fc-line: #333b44; --fc-accent: #7fb0dd; --fc-accent-hover: #9cc6ec;
+  --fc-accent-soft: #22364a; --fc-on-accent: #0a1a2a;
   --fc-success: #83ceb1; --fc-danger: #ffa5b7; --fc-warning: #eac28a;
-  --fc-shadow: 0 8px 28px rgba(8,6,15,.15);
+  --fc-shadow: 0 8px 28px rgba(0,0,0,.18);
 }
 html.fc-design body { min-width: 320px; min-height: 100dvh; background: var(--fc-bg); color: var(--fc-text); font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; }
 html.fc-design body::before { display: none; }
@@ -130,7 +130,7 @@ html.fc-design .fc-filter-help { color: var(--fc-muted); font-size: 12px; margin
 html.fc-design .fc-filter-help summary { width: fit-content; cursor: pointer; }
 html.fc-design .fc-filter-help p { margin: 8px 0 0; overflow-wrap: anywhere; }
 /* Preserve the original dark lettering on verified badges in dark mode. */
-html.fc-design[data-theme="dark"] :is(.real-league-mark,.real-score-crest,.real-fixture-crest,.real-team-card-crest,.real-standing-crest,.real-team-hero-crest,.real-player-association-crest,.fc-directory-crest,.fc-game-team-crest) { background: #f6f4f9; border-radius: 8px; padding: 4px; }
+html.fc-design[data-theme="dark"] :is(.real-league-mark,.real-score-crest,.real-fixture-crest,.real-team-card-crest,.real-standing-crest,.real-team-hero-crest,.real-player-association-crest,.fc-directory-crest,.fc-game-team-crest) { background: #f4f7f9; border-radius: 8px; padding: 4px; }
 @media (max-width:1279px) {
   html.fc-design .site-header { padding: 14px 24px; gap: 16px; }
   html.fc-design .main-content { padding-inline: 24px; }

@@ -95,4 +95,4 @@ html.fc-design #training-view .training-value-table :is(th,td) { padding:12px 10
  #training-panel .training-assistant-launch:not([hidden]) { position:static; display:block; width:max-content; max-width:100%; margin:24px 0 0 auto; touch-action:auto; cursor:pointer; }
 }
 
-#training-assistant-launch[aria-disabled="true"] { background:var(--fc-muted,#887d99); opacity:.7; box-shadow:none; cursor:not-allowed; }
+#training-assistant-launch[aria-disabled="true"] { background:var(--fc-muted,#7d8b99); opacity:.7; box-shadow:none; cursor:not-allowed; }

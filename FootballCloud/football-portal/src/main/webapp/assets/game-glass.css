@@ -236,7 +236,7 @@ html.fc-design #game-view .fc-compare-scale-mark { position: absolute; top: 0; b
 html.fc-design #game-view .fc-compare-axis-dot,
 html.fc-design #game-view .fc-compare-axis-dot[data-player-index] { top: calc(11px + var(--player-index) * 20px); width: 23px; height: 23px; border-width: 2px; transform: translate(-50%,-50%); display: grid; place-items: center; color: var(--fc-surface); font-size: 11px; font-weight: 800; line-height: 1; }
 html.fc-design #game-view .fc-compare-axis-connector { display: none; }
-.fc-ability-preview { width: min(560px,calc(100vw - 28px)); max-height: calc(100dvh - 36px); overflow: auto; box-sizing: border-box; border: 1px solid var(--fc-line,#615b73); border-radius: 20px; padding: 24px; color: var(--fc-text,#eee); background: var(--fc-surface,#24212d); box-shadow: 0 24px 80px #0007; }
+.fc-ability-preview { width: min(560px,calc(100vw - 28px)); max-height: calc(100dvh - 36px); overflow: auto; box-sizing: border-box; border: 1px solid var(--fc-line,#5b6773); border-radius: 20px; padding: 24px; color: var(--fc-text,#eee); background: var(--fc-surface,#21272d); box-shadow: 0 24px 80px #0007; }
 .fc-ability-preview::backdrop { background: #080611a8; backdrop-filter: blur(4px); }
 .fc-preview-heading { display: flex; align-items: start; justify-content: space-between; gap: 18px; }
 .fc-preview-heading h2 { min-width: 0; margin: 0; font-size: 20px; overflow-wrap: anywhere; }
@@ -249,8 +249,8 @@ html.fc-design #game-view .fc-compare-axis-connector { display: none; }
 .fc-ability-preview svg { display: block; width: 100%; height: min(36dvh,270px); margin: 8px auto; }
 .fc-preview-values { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 18px; }
 .fc-preview-values span { min-width: 0; padding: 8px; border: 1px solid var(--fc-line); border-radius: 8px; font-size: 14px; overflow-wrap: anywhere; }
-.fc-ability-preview .radar-area { fill: var(--fc-accent-soft,#9e79d333); stroke: var(--fc-accent,#b9a0ea); }
-.fc-ability-preview .radar-point { fill: var(--fc-accent,#b9a0ea); }
+.fc-ability-preview .radar-area { fill: var(--fc-accent-soft,#9e79d333); stroke: var(--fc-accent,#a0c5ea); }
+.fc-ability-preview .radar-point { fill: var(--fc-accent,#a0c5ea); }
 .fc-ability-preview .radar-label,.fc-ability-preview .radar-value-label { fill: var(--fc-text,#eee); font-size: 13px; }
 @media (max-width:1099px) {
  html.fc-design #game-view .fc-compare-hero { grid-template-columns: minmax(0,1fr); grid-template-rows: 142px minmax(0,1fr); height: 340px; padding: 20px 12px 12px; text-align: center; }

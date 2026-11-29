@@ -7,12 +7,25 @@
 .profiles-layout { display: grid; grid-template-columns: minmax(0,1fr); min-height: 0; gap: 24px; }
 .profiles-directory { min-width: 0; min-height: 0; }
 #profiles-list { min-height: 0; flex: 1; }
-.profiles-row { gap: 10px; padding: 14px 4px; border-bottom: 1px solid var(--fc-line); }
-.profiles-name { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; min-width: 0; flex: 1; border: 0; background: transparent; color: var(--fc-text); text-align: left; cursor: pointer; }
+.profiles-row { display: grid; grid-template-columns: minmax(0,1fr) 112px 96px; align-items: center; column-gap: 12px; padding: 12px 6px; border-bottom: 1px solid var(--fc-line); }
+.profiles-row:hover { background: var(--fc-surface-soft); }
+.profiles-name { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; min-width: 0; border: 0; background: transparent; color: var(--fc-text); text-align: left; cursor: pointer; }
 .profiles-name strong { overflow-wrap: anywhere; font-size: 16px; }
 .profiles-name small { grid-column: 2; color: var(--fc-muted); }
+.profiles-chips { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.profiles-chip { display: inline-flex; align-items: center; padding: 1px 9px; border: 1px solid var(--fc-accent-soft); border-radius: 999px; background: var(--fc-accent-soft); color: var(--fc-accent); font-size: 12px; line-height: 1.7; white-space: nowrap; }
+.profiles-compare { flex-shrink: 0; padding: 8px 14px; border: 1px solid var(--fc-line); border-radius: 8px; background: var(--fc-surface-soft); color: var(--fc-text); font: inherit; font-size: 13px; cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.profiles-compare:hover { background: var(--fc-accent); border-color: var(--fc-accent); color: var(--fc-on-accent, #fff); }
+.profiles-compare:focus-visible { outline: 2px solid var(--fc-accent); outline-offset: 2px; }
+.profiles-compare.is-active { background: var(--fc-accent-soft); border-color: var(--fc-accent); color: var(--fc-accent); }
+.profiles-compare.is-active:hover { background: var(--fc-accent); color: var(--fc-on-accent, #fff); }
+.profiles-compare.is-primary { align-self: flex-start; margin: 10px 0 4px; background: var(--fc-accent); border-color: var(--fc-accent); color: var(--fc-on-accent, #fff); }
+.profiles-compare.is-primary:hover { background: var(--fc-accent-hover); border-color: var(--fc-accent-hover); }
 .profiles-portrait { width: 44px; height: 52px; object-fit: contain; grid-row: span 2; }
-.profiles-row-info { display: grid; gap: 4px; font-size: 13px; color: var(--fc-muted); max-width: 38%; }
+.profiles-row-info { display: grid; gap: 3px; min-width: 0; font-size: 12.5px; line-height: 1.45; color: var(--fc-muted); font-variant-numeric: tabular-nums; }
+.profiles-row-info > span,.profiles-row-info > strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profiles-row-info > strong { color: var(--fc-text); font-size: 13px; }
+.profiles-row > .profiles-compare { width: 96px; padding: 8px 0; text-align: center; }
 .profiles-pager { padding: 12px 0; gap: 12px; flex-shrink: 0; }
 .profiles-detail { min-width: 0; overflow: auto; padding: 0 12px 24px; border-left: 1px solid var(--fc-line); }
 .profiles-detail-title { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
@@ -30,4 +43,8 @@
  #players-view.has-profile-detail .profiles-layout { grid-template-columns: minmax(320px,.9fr) minmax(0,1.1fr); }
 }
 @media(max-width:1099px),(max-height:699px) { .profiles-detail { border-left: 0; padding: 20px 0; } #players-view.has-profile-detail .profiles-detail { grid-row: 1; } }
-@media(max-width:600px) { .profiles-row { flex-wrap: wrap; } .profiles-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } .profiles-row-info { max-width: 100%; } }
+@media(max-width:600px) { .profiles-row { grid-template-columns: minmax(0,1fr) auto; row-gap: 8px; } .profiles-name { grid-column: 1 / -1; } .profiles-row-info { grid-column: 1; grid-row: 2; } .profiles-row > .profiles-compare { grid-column: 2; grid-row: 2; } .profiles-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@supports (container-type: inline-size) {
+ .profiles-directory { container-type: inline-size; }
+ @container (max-width:430px) { .profiles-row { grid-template-columns: minmax(0,1fr) auto; row-gap: 8px; } .profiles-name { grid-column: 1 / -1; } .profiles-row-info { grid-column: 1; grid-row: 2; } .profiles-row > .profiles-compare { grid-column: 2; grid-row: 2; } }
+}

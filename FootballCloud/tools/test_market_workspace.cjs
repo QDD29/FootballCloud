@@ -12,7 +12,7 @@ class Node {
 }
 const window={};vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../football-portal/src/main/webapp/assets/market-workspace.js'),'utf8'),{window,document:{createElement:t=>new Node(t)}});
 const host=new Node(),content=new Node(),tabs=new Node(),context=new Node(),budget=new Node();
-const sections=['desk','offers','detail','pending','history','select'].map(view=>{const n=new Node();n.dataset.simSection=view;content.append(n);return n;});host.append(context,tabs,content);context.append(budget);
+const sections=['desk','offers','detail','pending','history','structure','select'].map(view=>{const n=new Node();n.dataset.simSection=view;content.append(n);return n;});host.append(context,tabs,content);context.append(budget);
 const routes=[],departures=[];
 const app=window.fcMarketWorkspace.create({host,content,tabs,context,budget,open:v=>routes.push(v),leave:v=>departures.push(v)});
 assert.equal(app.current(),'hub','fresh entry starts at the market home');
@@ -20,8 +20,13 @@ for(const view of ['offers','pending','history']){app.show(view);assert.equal(co
 app.show('hub');assert.equal(context.hidden,false,'market home retains the save selector');
 assert.ok(sections.every(n=>n.hidden),'no task screen leaks into the home');
 assert.equal(tabs.hidden,true,'old persistent tabs are replaced by a single entrance');
-app.setReady(false);app.buttons[0].listeners.click();assert.equal(routes.length,0,'loading a save blocks entering an old context');
-app.setReady(true);app.buttons[0].listeners.click();assert.equal(routes.at(-1),'select','start trading begins with player selection');
+const start=app.buttons.find(b=>b.dataset.marketTarget==='select'),structure=app.buttons.find(b=>b.dataset.marketTarget==='structure');
+assert.ok(start&&structure,'hub exposes both the squad screen and the trading entry');
+app.setReady(false);structure.listeners.click();assert.equal(routes.length,0,'loading a save blocks entering an old context');
+app.setReady(true);app.buttons[0].listeners.click();assert.equal(routes.at(-1),'structure','the squad screen is the first entry');
+app.show('structure');assert.equal(context.hidden,false,'squad structure keeps the save selector');
+assert.equal(sections.find(n=>n.dataset.simSection==='structure').hidden,false,'squad structure renders as its own screen');
+start.listeners.click();assert.equal(routes.at(-1),'select','start trading begins with player selection');
 app.show('desk');const token=app.version();assert.equal(sections[0].hidden,false);
 app.show('hub');assert.equal(app.isCurrent(token),false,'a late response cannot navigate back into a task after returning home');
 assert.equal(sections[0].hidden,true);

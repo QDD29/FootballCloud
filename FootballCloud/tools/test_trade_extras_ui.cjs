@@ -47,6 +47,9 @@ function read(options) { return context.readTradeExtras(extras(options),{}); }
  assert.equal(read({type:'LOAN',share:'100.01'}),null);
  assert.equal(read({type:'LOAN',share:'40.25'}).borrowerSalarySharePercent,'40.25');
  assert.equal(read({clauses:[{type:'SELL_ON',percentage:'40.01'}]}),null);
+ // 未选择条款类型的空行在提交时被忽略，不再误报转售分成等错误。
+ assert.equal(read({clauses:[{type:''}]}).clauses.length,0);
+ assert.equal(read({clauses:[{type:'SELL_ON',percentage:'20'},{type:''}]}).clauses.length,1);
  assert.equal(read({clauses:[{type:'BONUS',amount:'100',conditionType:'GOALS',threshold:'1.5'}]}),null);
  assert.equal(read({clauses:[{type:'BUYBACK',amount:'0'}]}),null);
  assert.equal(read({clauses:[{type:'FIRST_REFUSAL'},{type:'FIRST_REFUSAL'}]}),null);

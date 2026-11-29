@@ -12,32 +12,53 @@
     squads: [], squadId: null, squadListSerial: 0, availability: null, writes: new Map() };
 
   host.innerHTML = `
-    <div class="page-heading">
-      <div class="eyebrow">智能数据 / 体能健康</div>
-      <h1 id="injury-title">体能健康</h1>
-      <p class="page-lede">按公开逐场出场分钟评估负荷风险，全部口径以「场次」计数：近 2 场为短期窗口，近 8 场为基准窗口，锚点是球员最近一场比赛。可切换数据范围与轮次截面，切到第 38 轮即为赛季末。</p>
-    </div>
-    <nav class="injury-modes" aria-label="数据范围">
-      <button type="button" data-mode="mine" aria-pressed="false">我的球队</button>
-      <button type="button" data-mode="pro" aria-pressed="true">现实英超球队</button>
-    </nav>
-    <section class="filter-panel" aria-label="负荷视图筛选">
-      <div class="filter-topline">
-        <div><span class="section-kicker">负荷视图</span><span id="injury-meta" class="subtle">正在读取…</span></div>
-        <button id="injury-refresh" class="quiet-button" type="button">↻ 刷新</button>
+    <header class="injury-hero">
+      <div class="injury-hero-copy">
+        <div class="eyebrow">智能数据 / 体能健康</div>
+        <h1 id="injury-title">体能健康</h1>
+        <p class="injury-lede">按公开逐场出场分钟评估负荷：近 2 场为短期窗口，近 8 场为基准窗口，锚点是最近一场比赛；切到第 38 轮即为赛季末。</p>
       </div>
-      <form id="injury-filters" class="filters injury-filters">
+      <nav class="injury-modes" aria-label="数据范围">
+        <button type="button" data-mode="mine" aria-pressed="false">我的球队</button>
+        <button type="button" data-mode="pro" aria-pressed="true">现实英超球队</button>
+      </nav>
+    </header>
+    <section class="injury-controls" aria-label="负荷视图筛选">
+      <form id="injury-filters" class="injury-filters">
         <label class="filter-field" id="injury-squad-field" hidden><span>我的阵容</span><select id="injury-squad" aria-label="我的阵容"><option value="">读取中…</option></select></label>
         <label class="filter-field" id="injury-team-field"><span>球队</span><select id="injury-team" aria-label="球队"><option value="">读取中…</option></select></label>
         <label class="filter-field"><span>轮次截面</span><select id="injury-gw" aria-label="轮次截面"><option value="20">第 20 轮</option></select></label>
         <button class="primary-button filter-submit" type="submit">应用视图 <span aria-hidden="true">→</span></button>
       </form>
+      <div class="injury-controls-side">
+        <span id="injury-meta" class="subtle">正在读取…</span>
+        <button id="injury-refresh" class="quiet-button" type="button">↻ 刷新</button>
+      </div>
     </section>
-    <div class="injury-metrics">
-      <div class="injury-metric"><div class="k">阵容健康指数</div><div class="v" id="injury-health">—</div><div class="s" id="injury-health-note">按可靠出场样本计算</div></div>
-      <div class="injury-metric is-high"><div class="k">高风险</div><div class="v" id="injury-high">—</div><div class="s">建议轮休或降低负荷</div></div>
-      <div class="injury-metric is-medium"><div class="k">中风险</div><div class="v" id="injury-medium">—</div><div class="s">关注近 2 场负荷变化</div></div>
-      <div class="injury-metric is-thin"><div class="k">出场样本不足</div><div class="v" id="injury-thin">—</div><div class="s">出场场次或分钟不足，分数仅供参考</div></div>
+    <div class="injury-layout">
+      <div class="injury-main">
+        <div class="injury-metrics">
+          <div class="injury-metric"><div class="k">阵容健康指数</div><div class="v" id="injury-health">—</div><div class="s" id="injury-health-note">按可靠出场样本计算</div></div>
+          <div class="injury-metric is-high"><div class="k">高风险</div><div class="v" id="injury-high">—</div><div class="s">建议轮休或降低负荷</div></div>
+          <div class="injury-metric is-medium"><div class="k">中风险</div><div class="v" id="injury-medium">—</div><div class="s">关注近 2 场负荷变化</div></div>
+          <div class="injury-metric is-thin"><div class="k">出场样本不足</div><div class="v" id="injury-thin">—</div><div class="s">场次或分钟不足，仅供参考</div></div>
+        </div>
+        <section class="panel injury-board" aria-labelledby="injury-board-title">
+          <div class="panel-heading"><div><span class="section-kicker">名单</span><h2 id="injury-board-title">负荷看板</h2></div><span id="injury-count" class="count-badge">未提供</span></div>
+          <div id="injury-status" class="directory-status" role="status" aria-live="polite">正在读取…</div>
+          <div class="table-scroll">
+            <table class="data-table injury-table" hidden aria-label="球员负荷风险">
+              <thead><tr><th scope="col">球员</th><th scope="col">位置</th><th scope="col">风险分</th><th scope="col">等级</th><th scope="col">负荷比</th><th scope="col">近 8 场场均</th><th scope="col">近 2 场</th></tr></thead>
+              <tbody id="injury-rows"></tbody>
+            </table>
+          </div>
+          <div class="injury-board-foot"><span id="injury-foot-left">—</span><span>点击球员查看因子分解</span></div>
+        </section>
+      </div>
+      <aside class="panel injury-detail" id="injury-detail" aria-labelledby="injury-detail-title">
+        <div class="panel-heading"><div><span class="section-kicker">选中球员</span><h2 id="injury-detail-title">健康档案</h2></div><span class="subtle" id="injury-detail-tag">未选择</span></div>
+        <div class="injury-detail-body" id="injury-detail-body"><div class="injury-empty">点击左侧球员查看因子分解与近期负荷。</div></div>
+      </aside>
     </div>
     <section class="panel injury-availability" id="injury-availability" hidden aria-labelledby="injury-availability-title">
       <div class="panel-heading">
@@ -46,23 +67,6 @@
       </div>
       <div class="injury-availability-body" id="injury-availability-body"><div class="injury-empty">读取阵容后显示。</div></div>
     </section>
-    <div class="injury-grid">
-      <section class="panel injury-board" aria-labelledby="injury-board-title">
-        <div class="panel-heading"><div><span class="section-kicker">名单</span><h2 id="injury-board-title">负荷看板</h2></div><span id="injury-count" class="count-badge">未提供</span></div>
-        <div id="injury-status" class="directory-status" role="status" aria-live="polite">正在读取…</div>
-        <div class="table-scroll">
-          <table class="data-table injury-table" hidden aria-label="球员负荷风险">
-            <thead><tr><th scope="col">球员</th><th scope="col">位置</th><th scope="col">风险分</th><th scope="col">等级</th><th scope="col">负荷比</th><th scope="col">近 8 场场均</th><th scope="col">近 2 场</th></tr></thead>
-            <tbody id="injury-rows"></tbody>
-          </table>
-        </div>
-        <div class="injury-board-foot"><span id="injury-foot-left">—</span><span>点击球员查看因子分解</span></div>
-      </section>
-      <aside class="panel injury-detail" id="injury-detail" aria-labelledby="injury-detail-title">
-        <div class="panel-heading"><div><span class="section-kicker">选中球员</span><h2 id="injury-detail-title">健康档案</h2></div><span class="subtle" id="injury-detail-tag">未选择</span></div>
-        <div class="injury-detail-body" id="injury-detail-body"><div class="injury-empty">点击左侧球员查看因子分解与近期负荷。</div></div>
-      </aside>
-    </div>
     <details class="panel injury-model">
       <summary>模型说明 · 窗口、权重与阈值</summary>
       <div class="injury-model-body" id="injury-model-body"><div class="injury-empty">正在读取…</div></div>
@@ -204,6 +208,7 @@
         tbody.querySelectorAll('tr').forEach(other => other.setAttribute('aria-selected', 'false'));
         row.setAttribute('aria-selected', 'true');
         state.playerId = player.playerId;
+        state.autoPick = false;
         loadPlayer(player.playerId);
       };
       row.addEventListener('click', choose);
@@ -212,6 +217,16 @@
     });
     el('status').hidden = true;
     host.querySelector('.injury-table').hidden = false;
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const active = state.playerId && rows.find(row => row.dataset.player === state.playerId);
+    if (active) active.setAttribute('aria-selected', 'true');
+    else if (rows.length) {
+      const first = rows[0];
+      first.setAttribute('aria-selected', 'true');
+      state.playerId = first.dataset.player;
+      state.autoPick = true;
+      loadPlayer(state.playerId);
+    }
   }
 
   function renderBoard(data) {
@@ -267,13 +282,9 @@
   function renderAvailability() {
     const panel = el('availability');
     if (!panel) return;
-    panel.hidden = false;
+    panel.hidden = state.mode !== 'mine';
+    if (state.mode !== 'mine') return;
     const body = el('availability-body');
-    if (state.mode !== 'mine') {
-      el('availability-count').textContent = '—';
-      body.innerHTML = '<div class="injury-empty">伤情与康复只作用于「我的球队」存档，现实英超数据只读。切到「我的球队」即可登记。</div>';
-      return;
-    }
     const availability = state.availability;
     el('availability-count').textContent = '—';
     if (el('squad').value && el('squad').value !== state.squadId) {
@@ -289,13 +300,7 @@
       return;
     }
     const players = availability?.players || [];
-    if (!players.length) {
-      el('availability-count').textContent = '—';
-      body.innerHTML = '<div class="injury-empty">' + (app.getSession().user
-        ? '这个阵容还没有可登记的球员，请先在「我的空间」补全首发。'
-        : '登录后即可为「我的球队」登记伤情与康复状态。') + '</div>';
-      return;
-    }
+    if (!players.length) { panel.hidden = true; return; }
     const records = new Map(availability.records.map(record => [record.playerId, record]));
     const counts = { HEALTHY: 0, RECOVERING: 0, READY: 0 };
     body.innerHTML = players.map(player => {
@@ -498,7 +503,7 @@
   function timelineHtml(rows) {
     if (!rows || !rows.length) return '<div class="injury-empty">暂无出场记录</div>';
     const max = Math.max.apply(null, rows.map(row => Number(row.minutes) || 0).concat([1]));
-    const BAR_HEIGHT = 42;
+    const BAR_HEIGHT = 63;
     const bars = rows.slice().reverse().map(row => {
       const minutes = Number(row.minutes) || 0;
       const height = Math.max(Math.round((minutes / max) * BAR_HEIGHT), 2);
@@ -542,7 +547,7 @@
     if (headSlot) headSlot.replaceWith(portrait(data, 'injury-head-large'));
     const detail = host.querySelector('#injury-detail');
     const rect = detail.getBoundingClientRect();
-    if (rect.top > window.innerHeight - 160 || rect.bottom < 80) detail.scrollIntoView({ block: 'start' });
+    if (!state.autoPick && window.matchMedia('(max-width: 1180px)').matches && (rect.top > window.innerHeight - 160 || rect.bottom < 80)) detail.scrollIntoView({ block: 'start' });
   }
 
   async function loadPlayer(playerId) {

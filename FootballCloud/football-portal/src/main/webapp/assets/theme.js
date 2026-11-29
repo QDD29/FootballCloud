@@ -11,7 +11,7 @@
     const control = document.getElementById('theme-mode');
     if (control) control.value = preference;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = root.dataset.theme === 'dark' ? '#17161c' : '#f5f5f8';
+    if (meta) meta.content = root.dataset.theme === 'dark' ? '#14181d' : '#f4f5f7';
   }
   apply();
   system.addEventListener('change', apply);

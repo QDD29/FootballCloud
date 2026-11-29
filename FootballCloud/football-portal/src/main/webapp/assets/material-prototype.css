@@ -2,15 +2,15 @@
 
 /* Opt-in material study. The page layout and typography stay with the base styles. */
 html.material-prototype {
-  --material-glass-fill: rgba(250, 247, 255, .68);
-  --material-glass-edge: rgba(255, 255, 255, .86);
-  --material-solid-fill: rgba(252, 250, 255, .93);
-  --material-solid-edge: rgba(145, 119, 197, .16);
-  --material-shadow-soft: 0 12px 34px rgba(75, 47, 126, .085);
-  --material-shadow-float: 0 25px 75px rgba(60, 31, 99, .22);
+  --material-glass-fill: rgba(247,251,255,.68);
+  --material-glass-edge: rgba(255, 255, 255,.86);
+  --material-solid-fill: rgba(250,253,255,.93);
+  --material-solid-edge: rgba(119,158,197,.16);
+  --material-shadow-soft: 0 12px 34px rgba(47,87,126,.085);
+  --material-shadow-float: 0 25px 75px rgba(31,65,99,.22);
   --material-motion-quick: 150ms;
   --material-motion-settle: 270ms;
-  --material-motion-ease: cubic-bezier(.2, .8, .2, 1);
+  --material-motion-ease: cubic-bezier(.2,.8, .2, 1);
 }
 
 /* Navigation is a single glass shell. JS positions one persistent indicator. */
@@ -25,8 +25,8 @@ html.material-prototype .main-nav,
 html.material-prototype #real-view .real-tabs {
   border-color: var(--material-glass-edge);
   background: var(--material-glass-fill);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95),
-    0 10px 28px rgba(77, 48, 135, .09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255,.95),
+    0 10px 28px rgba(48,92,135,.09);
   -webkit-backdrop-filter: blur(18px) saturate(1.12);
   backdrop-filter: blur(18px) saturate(1.12);
 }
@@ -47,11 +47,11 @@ html.material-prototype #real-view .real-detail-tabs.material-segments .material
   left: 0;
   width: 100px;
   height: 36px;
-  border: 1px solid rgba(143, 104, 211, .27);
+  border: 1px solid rgba(104,158,211,.27);
   border-radius: 999px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, .95), rgba(208, 186, 250, .78));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .96),
-    0 4px 13px rgba(92, 56, 157, .12);
+  background: linear-gradient(145deg, rgba(255, 255, 255,.95), rgba(186,218,250,.78));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255,.96),
+    0 4px 13px rgba(56,107,157,.12);
   pointer-events: none;
   transform-origin: 0 0;
   will-change: transform;
@@ -76,7 +76,7 @@ html.material-prototype #real-view .real-detail-tabs.material-segments button:ho
 html.material-prototype .main-nav.material-segments a:not(.active):hover,
 html.material-prototype #real-view .real-tabs.material-segments button:not(.active):hover,
 html.material-prototype #real-view .real-detail-tabs.material-segments button:not(.active):hover {
-  border-color: rgba(143, 104, 211, .12);
+  border-color: rgba(104,158,211,.12);
 }
 
 /* Scores and editorial cards are readable surfaces, not more frosted layers. */
@@ -85,29 +85,29 @@ html.material-prototype #real-view .real-match-hero,
 html.material-prototype #real-view .real-stat-compare {
   border-color: var(--material-solid-edge);
   background: var(--material-solid-fill);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .98), var(--material-shadow-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255,.98), var(--material-shadow-soft);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
 html.material-prototype #real-view .real-home-grid .real-home-hero {
-  background: radial-gradient(ellipse at 49% 70%, rgba(187, 166, 245, .22), transparent 58%),
+  background: radial-gradient(ellipse at 49% 70%, rgba(166,206,245,.22), transparent 58%),
     var(--material-solid-fill);
 }
 
 html.material-prototype #real-view .real-home-grid .real-home-feature {
-  background: radial-gradient(circle at 50% 64%, rgba(161, 226, 207, .18), transparent 49%),
+  background: radial-gradient(circle at 50% 64%, rgba(161, 226, 207,.18), transparent 49%),
     var(--material-solid-fill);
 }
 
 html.material-prototype #real-view .real-score-state {
-  border: 1px solid rgba(130, 95, 190, .12);
-  background: rgba(151, 118, 207, .1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
+  border: 1px solid rgba(95,143,190,.12);
+  background: rgba(118,163,207,.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255,.7);
 }
 
 html.material-prototype #real-view .real-score-number {
-  text-shadow: 0 2px 9px rgba(98, 55, 144, .08);
+  text-shadow: 0 2px 9px rgba(55,100,144,.08);
 }
 
 html.material-prototype #real-view .real-fixture-line {
@@ -117,19 +117,19 @@ html.material-prototype #real-view .real-fixture-line {
 }
 
 html.material-prototype #real-view .real-fixture-line:hover {
-  border-color: rgba(140, 104, 211, .24);
-  background: rgba(232, 221, 252, .22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8),
-    0 5px 16px rgba(94, 64, 153, .07);
+  border-color: rgba(104,158,211,.24);
+  background: rgba(221,237,252,.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255,.8),
+    0 5px 16px rgba(64,109,153,.07);
 }
 
 /* Keep the button's geometry steady; JS owns the press scale. */
 html.material-prototype #real-view .primary-button,
 html.material-prototype .fc-dialog .primary-button {
-  border-color: rgba(121, 77, 205, .32);
-  background: linear-gradient(145deg, #956be6, #7742d0);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .43),
-    0 6px 15px rgba(106, 65, 179, .16);
+  border-color: rgba(77,141,205,.32);
+  background: linear-gradient(145deg, #6ba9e6, #4289d0);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255,.43),
+    0 6px 15px rgba(65,122,179,.16);
   transition: filter var(--material-motion-quick) ease,
     background-color var(--material-motion-quick) ease,
     box-shadow var(--material-motion-quick) ease;
@@ -139,15 +139,15 @@ html.material-prototype #real-view .primary-button:hover:not(:disabled),
 html.material-prototype .fc-dialog .primary-button:hover:not(:disabled) {
   filter: brightness(1.035);
   transform: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .53),
-    0 8px 19px rgba(106, 65, 179, .19);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255,.53),
+    0 8px 19px rgba(65,122,179,.19);
 }
 
 html.material-prototype #real-view .primary-button[data-pressed="true"]:not(:disabled),
 html.material-prototype .fc-dialog .primary-button[data-pressed="true"]:not(:disabled) {
   filter: brightness(.97);
-  box-shadow: inset 0 2px 5px rgba(67, 33, 126, .18),
-    0 2px 7px rgba(106, 65, 179, .11);
+  box-shadow: inset 0 2px 5px rgba(33,80,126,.18),
+    0 2px 7px rgba(65,122,179,.11);
 }
 
 html.material-prototype #real-view .primary-button:disabled,
@@ -157,20 +157,20 @@ html.material-prototype .fc-dialog .primary-button:disabled {
 
 /* Native dialog remains in the top layer. Only sibling page regions recede. */
 html.material-prototype .fc-dialog {
-  border-color: rgba(255, 255, 255, .94);
-  background: rgba(250, 247, 255, .94);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .98), var(--material-shadow-float);
+  border-color: rgba(255, 255, 255,.94);
+  background: rgba(247,251,255,.94);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255,.98), var(--material-shadow-float);
   -webkit-backdrop-filter: blur(20px) saturate(1.1);
   backdrop-filter: blur(20px) saturate(1.1);
 }
 
 html.material-prototype .fc-dialog::backdrop {
-  background: rgba(45, 25, 67, .23);
+  background: rgba(45, 25, 67,.23);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 
-html.material-prototype .fc-dialog h2 { color: #28103e; }
+html.material-prototype .fc-dialog h2 { color: #10273e; }
 
 html.material-prototype .site-header,
 html.material-prototype .view {
@@ -187,7 +187,7 @@ html.material-prototype.material-modal-open .view:not([hidden]) {
 html.material-prototype #real-view .real-data-panel { backdrop-filter: none; }
 html.material-prototype #real-view [aria-busy="true"] { cursor: progress; }
 html.material-prototype #real-data-content[aria-busy="true"] { opacity: .65; }
-html.material-prototype #real-view .real-glass-button[data-pressed="true"] { box-shadow: inset 0 1px 3px rgba(70,35,110,.12); background: rgba(237,229,249,.9); }
+html.material-prototype #real-view .real-glass-button[data-pressed="true"] { box-shadow: inset 0 1px 3px rgba(35,73,110,.12); background: rgba(229,239,249,.9); }
 
 html.material-prototype .main-nav :focus-visible,
 html.material-prototype #real-view .real-tabs :focus-visible,
@@ -195,7 +195,7 @@ html.material-prototype #real-view .real-detail-tabs :focus-visible,
 html.material-prototype #real-view .real-fixture-line:focus-visible,
 html.material-prototype #real-view .primary-button:focus-visible,
 html.material-prototype .fc-dialog :focus-visible {
-  outline: 2px solid #7441cf;
+  outline: 2px solid #4188cf;
   outline-offset: 2px;
 }
 

@@ -1,0 +1,49 @@
+/* 登录闸门：进入站点先登录，品牌说明在左、表单在右。 */
+.auth-gate { width: min(840px, calc(100vw - 40px)); max-width: 840px; max-height: calc(100vh - 40px); padding: 0; overflow: auto; border: 0; background: transparent; color: var(--fc-text); }
+.auth-gate::backdrop { background: rgba(16, 12, 28,.58); backdrop-filter: blur(6px); }
+.auth-gate[open] { animation: auth-gate-in 220ms cubic-bezier(.2,.8, .2, 1) both; }
+@keyframes auth-gate-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+
+.auth-gate-card { display: grid; grid-template-columns: 312px minmax(0, 1fr); overflow: hidden; border: 1px solid var(--fc-line); border-radius: 22px; background: var(--fc-surface); box-shadow: 0 30px 90px rgba(15, 10, 30,.34); }
+
+.auth-gate-brand { display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-right: 1px solid var(--fc-line); background: linear-gradient(165deg, var(--fc-accent-soft), var(--fc-surface) 72%); }
+html.fc-design[data-theme="dark"] .auth-gate-brand { background: linear-gradient(165deg, var(--fc-accent-soft), var(--fc-surface) 76%); }
+.auth-gate-logo { display: inline-flex; align-items: center; gap: 10px; }
+.auth-gate-logo .brand-mark { width: auto; color: var(--fc-accent); font-size: 30px; }
+.auth-gate-logo-copy { display: grid; line-height: 1.15; }
+.auth-gate-logo-copy strong { font-size: 17px; letter-spacing: .02em; }
+.auth-gate-logo-copy small { color: var(--fc-muted); font-size: 10px; letter-spacing: .07em; }
+.auth-gate-brand h2 { margin: 8px 0 0; font-size: 25px; line-height: 1.25; letter-spacing: -.02em; }
+.auth-gate-brand > p { margin: 0; color: var(--fc-muted); font-size: 12.5px; line-height: 1.6; }
+.auth-gate-points { display: grid; gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
+.auth-gate-points li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; color: var(--fc-muted); font-size: 12px; line-height: 1.55; }
+.auth-gate-points i { padding-top: 1px; color: var(--fc-accent); font-size: 10px; font-style: normal; font-weight: 700; letter-spacing: .06em; }
+.auth-gate-points strong { display: block; margin-bottom: 1px; color: var(--fc-text); font-size: 12.5px; }
+.auth-gate-note { margin: auto 0 0; padding-top: 18px; color: var(--fc-muted); font-size: 10.5px; line-height: 1.5; opacity: .8; }
+
+.auth-gate-panel { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 26px 28px 18px; }
+.auth-gate-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--fc-muted); font-size: 12px; line-height: 1; cursor: pointer; }
+.auth-gate-close:hover { border-color: var(--fc-line); background: var(--fc-surface-soft); color: var(--fc-text); }
+.auth-gate-close:focus-visible { outline: 2px solid var(--fc-accent); outline-offset: 1px; }
+.auth-gate-head { margin-bottom: 16px; }
+.auth-gate-head h2 { margin: 2px 0 4px; font-size: 22px; letter-spacing: -.02em; }
+.auth-gate-head p { margin: 0; color: var(--fc-muted); font-size: 12.5px; line-height: 1.55; }
+.auth-gate-form { display: grid; gap: 10px; }
+.auth-gate-form .filter-field { gap: 4px; }
+.auth-gate-form .filter-field > span { font-size: 11.5px; }
+.auth-gate-form input { min-height: 38px; padding: 7px 11px; font-size: 14px; }
+.auth-gate-form .primary-button { min-height: 40px; margin-top: 2px; }
+.auth-gate-form .form-status { min-height: 18px; font-size: 12px; }
+.auth-gate-form .form-status.error { color: var(--fc-danger); }
+.auth-gate-help { margin: 0; color: var(--fc-muted); font-size: 11px; line-height: 1.55; }
+.auth-gate-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; }
+.auth-gate-link { padding: 4px 0; border: 0; background: none; color: var(--fc-accent); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.auth-gate-link:hover { color: var(--fc-accent-hover); text-decoration: underline; }
+.auth-gate-skip { color: var(--fc-muted); font-weight: 500; }
+.auth-gate-skip:hover { color: var(--fc-text); }
+
+@media (max-width: 720px) {
+  .auth-gate-card { grid-template-columns: 1fr; }
+  .auth-gate-brand { display: none; }
+  .auth-gate-panel { padding: 22px 20px 16px; }
+}

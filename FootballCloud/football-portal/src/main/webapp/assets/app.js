@@ -1277,6 +1277,7 @@
       $('#personal-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
+    if (window.fcAuthGate && typeof window.fcAuthGate.open === 'function') { closeUserMenu(); window.fcAuthGate.open(); return; }
     navigate('simulation', 'market');
     window.setTimeout(() => {
       $('#login-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1284,6 +1285,7 @@
     }, 0);
   });
   $('#personal-login-button').addEventListener('click', () => {
+    if (window.fcAuthGate && typeof window.fcAuthGate.open === 'function') { window.fcAuthGate.open(); return; }
     navigate('simulation', 'market');
     window.setTimeout(() => { $('#login-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#login-form input[name="username"]').focus({ preventScroll: true }); }, 0);
   });
@@ -1293,7 +1295,7 @@
   });
   const hashViews = {
     'game-comparison': 'game', home: 'home', training: 'training', market: 'simulation',
-    workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics'
+    workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics', injury: 'injury'
   };
   function navigateFromHash(initial) {
     const fragment = location.hash.slice(1);
