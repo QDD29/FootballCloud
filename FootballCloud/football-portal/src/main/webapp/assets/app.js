@@ -1205,7 +1205,7 @@
   }
 
   const viewElements = {
-    players: $('#players-view'), home: $('#home-view'), training: $('#training-view'), game: $('#game-view'), real: $('#real-view'), analytics: $('#analytics-view'), injury: $('#injury-view'), simulation: $('#simulation-view'), personal: $('#personal-view'), admin: $('#admin-view'), users: $('#users-view')
+    players: $('#players-view'), home: $('#home-view'), training: $('#training-view'), game: $('#game-view'), real: $('#real-view'), analytics: $('#analytics-view'), injury: $('#injury-view'), tactics: $('#tactics-view'), simulation: $('#simulation-view'), personal: $('#personal-view'), admin: $('#admin-view'), users: $('#users-view')
   };
   function navigate(view, fragment, realTab, confirmedLeave = false) {
     if (!confirmedLeave && view !== 'personal' && document.documentElement.dataset.workspaceView === 'personal' && window.fcPersonalWorkspace?.shouldConfirmLeave?.()) {window.fcPersonalWorkspace.confirmLeave().then(ok=>{if(ok)navigate(view,fragment,realTab,true);});return;}
@@ -1221,8 +1221,8 @@
       || links.find(link => link.dataset.nav === activeKey)
       || links.find(link => visible(link) && link.dataset.viewTarget === target);
     links.forEach(link => { const active = link === activeLink; link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
-    const viewLabels = { players: '球员', home: '工作台', training: '球员训练', game: '能力', analytics: '球员分析', injury: '体能健康', real: ({ home: '英超首页', competitions: '赛事中心', teams: '英超球队', players: '英超球员', schedule: '英超赛程', leaderboards: '英超榜单' }[activeKey] || '英超数据'), simulation: '转会与合同', personal: '我的工作台', admin: '数据管理', users: '账号管理' };
-    const contextLabels = { players: '统一球员资料', home: '足球云', training: '模拟训练', game: '球员能力', analytics: '综合分析', injury: '负荷风险', real: '足球数据', simulation: '转会操作', personal: '个人空间', admin: '平台维护', users: '平台维护' };
+    const viewLabels = { players: '球员', home: '工作台', training: '球员训练', game: '能力', analytics: '球员分析', injury: '体能健康', tactics: '战术', real: ({ home: '英超首页', competitions: '赛事中心', teams: '英超球队', players: '英超球员', schedule: '英超赛程', leaderboards: '英超榜单' }[activeKey] || '英超数据'), simulation: '转会与合同', personal: '我的工作台', admin: '数据管理', users: '账号管理' };
+    const contextLabels = { players: '统一球员资料', home: '足球云', training: '模拟训练', game: '球员能力', analytics: '综合分析', injury: '负荷风险', tactics: '战术分析', real: '足球数据', simulation: '转会操作', personal: '个人空间', admin: '平台维护', users: '平台维护' };
     const playerModes = $('#player-mode-tabs');
     playerModes.hidden = true;
     playerModes.querySelectorAll('a').forEach(link => { const selected = link.dataset.playerMode === target; link.classList.toggle('active', selected); if (selected) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
@@ -1295,7 +1295,7 @@
   });
   const hashViews = {
     'game-comparison': 'game', home: 'home', training: 'training', market: 'simulation',
-    workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics', injury: 'injury'
+    workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics', injury: 'injury', tactics: 'tactics'
   };
   function navigateFromHash(initial) {
     const fragment = location.hash.slice(1);

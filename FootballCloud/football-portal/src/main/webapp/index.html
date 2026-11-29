@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="assets/workspace-polish.css?v=20261102-2">
   <link rel="stylesheet" href="assets/metric-preview.css?v=20261019-analysis1">
   <link rel="stylesheet" href="assets/analytics.css?v=20261102-2">
+  <link rel="stylesheet" href="assets/tactics.css?v=20261129-tactics1">
 <link rel="stylesheet" href="assets/injury.css?v=20261129-scale2">
   <link rel="stylesheet" href="assets/auth-gate.css?v=20261128-gate2">
   <link rel="stylesheet" href="assets/simulation-trade.css?v=20261020-trade2">
@@ -54,6 +55,7 @@
         <a href="#players" data-view-target="real" data-real-tab="players" data-nav="players">球员</a>
         <a href="#leaderboards" data-view-target="real" data-real-tab="leaderboards" data-nav="leaderboards">榜单</a>
         <a href="#analysis" data-view-target="analytics" data-nav="analysis">分析</a>
+        <a href="#tactics" data-view-target="tactics" data-nav="tactics">战术</a>
         <a href="#injury" data-view-target="injury" data-nav="injury">体能健康</a>
         <a href="#market" data-view-target="simulation" data-nav="market">转会与合同</a>
         <a href="#workspace" data-view-target="personal" data-nav="workspace">我的工作台</a>
@@ -121,6 +123,7 @@
               <div class="home-links">
                 <a class="home-link" href="#leaderboards" data-view-target="real" data-real-tab="leaderboards"><span class="home-link-name">榜单</span></a>
                 <a class="home-link" href="#analysis" data-view-target="analytics"><span class="home-link-name">分析</span></a>
+                <a class="home-link" href="#tactics" data-view-target="tactics"><span class="home-link-name">战术</span></a>
                 <a class="home-link" href="#injury" data-view-target="injury"><span class="home-link-name">体能健康</span></a>
               </div>
             </section>
@@ -136,6 +139,7 @@
       </section>
       <section id="players-view" class="view" data-fc-bootstrap hidden aria-label="统一球员资料"></section>
       <section id="analytics-view" class="view" hidden aria-label="球员分析"><div id="analytics-root"></div></section>
+      <section id="tactics-view" class="view" hidden aria-label="体系适配"><div id="tactics-root"></div></section>
       <section id="injury-view" class="view" hidden aria-labelledby="injury-title"></section>
       <section id="game-view" class="view" hidden aria-labelledby="page-title">
         <div class="page-heading sr-only">
@@ -265,7 +269,7 @@
   <script src="assets/ability-chart.js?v=20261110-compare1" defer></script>
   <script src="assets/money.js?v=20261119-team1" defer></script>
   <script src="assets/vendor/jquery-3.7.1.slim.min.js" defer></script>
-  <script src="assets/app.js?v=20261129-copy3" defer></script>
+  <script src="assets/app.js?v=20261129-copy4" defer></script>
   <script src="assets/auth-gate.js?v=20261129-copy3" defer></script>
   <script src="assets/player-profiles.js?v=20261129-copy3" defer></script>
   <script src="assets/real.js?v=20261129-copy3" defer></script>
@@ -290,6 +294,8 @@
   <script src="assets/vendor/plotly.min.js" defer></script>
   <script src="assets/analytics-model.js?v=20261104-clean1" defer></script>
   <script src="assets/analytics.js?v=20261129-copy3" defer></script>
+  <script src="assets/tactics-model.js?v=20261129-tactics1" defer></script>
+  <script src="assets/tactics.js?v=20261129-tactics1" defer></script>
   <script src="assets/injury.js?v=20261129-copy3" defer></script>
   <script src="assets/negotiation.js?v=20261129-copy3" defer></script>
 </body>
