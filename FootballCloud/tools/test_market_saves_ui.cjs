@@ -70,12 +70,12 @@ function fixture() {
   {
     const h = fixture(); assert.equal(await h.sandbox.loadLineupSaves(), false);
     assert.equal(h.state.selectedSave, null); assert.deepEqual(h.calls.map(call => call.path), ['/me/lineup-saves']);
-    assert.match(h.messages.at(-1).text, /选择一份阵容存档/);
+    assert.match(h.messages.at(-1).text, /选择一份阵容方案/);
   }
   for (const id of ['legacy', 'missing']) {
     const h = fixture(); assert.equal(await h.sandbox.loadLineupSaves(id), false);
     assert.equal(h.calls.some(call => call.options), false);
-    assert.equal(h.state.scenario, null); assert.match(h.messages.at(-1).text, id === 'legacy' ? /我的空间/ : /不可访问/);
+    assert.equal(h.state.scenario, null); assert.match(h.messages.at(-1).text, id === 'legacy' ? /我的工作台/ : /不可访问/);
   }
   {
     const h = fixture(); const opened = await h.sandbox.openTradeLineup({ lineupId: 'b', scenarioId: 'spoofed', clubId: 'spoofed' }); assert.equal(opened, true);

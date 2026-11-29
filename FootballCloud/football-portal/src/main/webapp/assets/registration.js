@@ -22,7 +22,7 @@
     form.reset(); message(status, ''); message(loginStatus, '');
     login.hidden = register; form.hidden = !register;
     title.textContent = register ? '注册 Football Cloud' : '登录 Football Cloud';
-    description.textContent = register ? '创建普通用户账号，开始管理自己的模拟球队。' : '登录后选择或创建阵容存档。';
+    description.textContent = register ? '创建普通用户账号，开始管理自己的模拟球队。' : '登录后选择或创建阵容方案。';
     if (focus) (register ? form : login).querySelector('input[name="username"]').focus({ preventScroll: true });
   }
   open.addEventListener('click', () => show(true));

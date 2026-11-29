@@ -1,4 +1,4 @@
-// 用途：展示个人收藏和独立阵容存档，连接阵容编辑与预算。
+// 用途：展示考察名单和独立阵容方案，连接阵容编辑与预算。
 (() => {
   'use strict';
   const app = window.fcApp;
@@ -77,7 +77,7 @@
     const button = document.createElement('button'); button.type = 'button'; button.className = 'delete-personal'; button.textContent = '删除'; button.addEventListener('click', onDelete); row.append(button); container.append(row);
   }
   async function loadFavorites() {
-    if (!state.user) { els.favorites.textContent = '请登录后读取收藏。'; return; }
+    if (!state.user) { els.favorites.textContent = '请登录后读取考察名单。'; return; }
     const serial = state.favoriteSerial = (state.favoriteSerial || 0) + 1, userId = state.user.id;
     const current = () => serial === state.favoriteSerial && state.user && state.user.id === userId;
     els.favorites.textContent = '正在读取…';
@@ -90,13 +90,13 @@
         const mediaKind = item.type === 'TEAM' ? 'team' : 'player';
         const mediaId = ['GAME_PLAYER', 'PLAYER', 'TEAM'].includes(item.type) ? item.subjectId : null;
         row.append(media(mediaKind, mediaId, title));
-        const text = document.createElement('div'); const strong = document.createElement('strong'); strong.textContent = title; strong.title = title; const small = document.createElement('small'); small.textContent = [favoriteTypeLabels[item.type] || '收藏记录', detail, new Date(item.createdAt || 0).toLocaleString()].filter(Boolean).join(' · '); text.append(strong, small); row.append(text);
+        const text = document.createElement('div'); const strong = document.createElement('strong'); strong.textContent = title; strong.title = title; const small = document.createElement('small'); small.textContent = [favoriteTypeLabels[item.type] || '考察记录', detail, new Date(item.createdAt || 0).toLocaleString()].filter(Boolean).join(' · '); text.append(strong, small); row.append(text);
         const actions = document.createElement('div'); actions.className = 'personal-actions';
         const open = document.createElement('button'); open.type = 'button'; open.className = 'small-action'; open.textContent = '打开详情'; open.addEventListener('click', () => openFavorite(item));
         const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'delete-personal'; remove.textContent = '删除'; remove.addEventListener('click', async () => { try { await app.request(`/me/favorites/${encodeURIComponent(item.id)}`, { method: 'DELETE' }); await loadFavorites(); } catch (error) { els.favorites.textContent = app.failureMessage(error); } });
         actions.append(open, remove); row.append(actions); els.favorites.append(row);
       }));
-      if (current() && !state.favorites.length) els.favorites.textContent = '还没有收藏。可在球员、球队或比赛详情中点击收藏。';
+      if (current() && !state.favorites.length) els.favorites.textContent = '考察名单还是空的。可在球员、球队或比赛详情中加入。';
     } catch (error) { if (current()) els.favorites.textContent = app.failureMessage(error); }
   }
   async function resolveFavorite(item) {
@@ -113,27 +113,27 @@
         const [homeName, awayName] = await Promise.all([fetchTeam(data.homeTeamId), fetchTeam(data.awayTeamId)]);
         title = `${homeName || '主队'} vs ${awayName || '客队'}`;
       }
-      title ||= `${favoriteTypeLabels[item.type] || '收藏对象'}名称暂不可用`;
+      title ||= `${favoriteTypeLabels[item.type] || '考察对象'}名称暂不可用`;
       return { title, detail: item.type === 'MATCH' ? [data.kickoffUtc && new Date(data.kickoffUtc).toLocaleString(), data.matchStatus].filter(Boolean).join(' · ') : '' };
-    } catch (_) { return { title: `${favoriteTypeLabels[item.type] || '收藏对象'}名称暂不可用`, detail: '源记录暂时无法读取' }; }
+    } catch (_) { return { title: `${favoriteTypeLabels[item.type] || '考察对象'}名称暂不可用`, detail: '源记录暂时无法读取' }; }
   }
   function openFavorite(item) {
     if (item.type === 'GAME_PLAYER') { app.navigate('game', 'game'); window.dispatchEvent(new CustomEvent('fc:open-game-player', { detail: { subjectId: item.subjectId, version: item.dataVersion } })); }
     else window.dispatchEvent(new CustomEvent('fc:open-real-record', { detail: { type: item.type, subjectId: item.subjectId, version: item.dataVersion } }));
   }
   async function addFavorite(detail) {
-    if (!state.user) { app.notify('请先登录，再保存收藏。', true); return; }
+    if (!state.user) { app.notify('请先登录，再加入考察名单。', true); return; }
     const release = state.release || app.getRelease() || {};
     const versionKey = detail.type === 'GAME_PLAYER' ? 'gameSnapshotId' : detail.type === 'MATCH' ? 'realPublicationId' : 'catalogPublicationId';
     const version = detail.version || release[versionKey];
-    if (!detail.subjectId || !version) { app.notify('当前发布版本或收藏对象 ID 不完整，无法保存。', true); return; }
+    if (!detail.subjectId || !version) { app.notify('当前发布版本或考察对象 ID 不完整，无法保存。', true); return; }
     try {
       await app.request(`/me/favorites?${query({ [versionKey]: version })}`, { method: 'POST', body: JSON.stringify({ type: detail.type, subjectId: detail.subjectId }) });
-      app.notify('已添加到个人收藏。', false); await loadFavorites();
+      app.notify('已加入考察名单。', false); await loadFavorites();
     } catch (error) { app.notify(app.failureMessage(error), true); }
   }
   async function loadLineups() {
-    if (!state.user) { els.lineups.textContent = '请登录后读取阵容。'; return; }
+    if (!state.user) { els.lineups.textContent = '请登录后读取阵容方案。'; return; }
     const serial = ++state.lineupListSerial, userId = state.user.id;
     const current = () => serial === state.lineupListSerial && state.user && state.user.id === userId;
     els.lineups.textContent = '正在读取…';
@@ -151,7 +151,7 @@
         const entry = document.createElement('div'); entry.className = 'personal-entry lineup-save-entry'; entry.dataset.lineupId = item.id;
         const text = document.createElement('div'); const strong = document.createElement('strong'); strong.textContent = item.name; strong.title = item.name;
         const small = document.createElement('small'); const warningCount = item.warnings && item.warnings.length || 0;
-        small.textContent = [item.teamName, item.formation, `${(item.slots || []).length} 名球员`, saveManaged(item) ? `可用 ${money(item.availableBudget)} · 余额 ${money(item.cashBalance)}` : ({ REAL: '英超历史阵容', GAME: 'FC 26 历史阵容', SIMULATION: '待启用存档' })[item.contextType], warningCount ? `${warningCount} 项阵容提醒` : ''].filter(Boolean).join(' · ');
+        small.textContent = [item.teamName, item.formation, `${(item.slots || []).length} 名球员`, saveManaged(item) ? `可用 ${money(item.availableBudget)} · 余额 ${money(item.cashBalance)}` : ({ REAL: '英超历史阵容', GAME: 'FC 26 历史阵容', SIMULATION: '待启用方案' })[item.contextType], warningCount ? `${warningCount} 项阵容提醒` : ''].filter(Boolean).join(' · ');
         text.append(strong, small); entry.append(text);
         const actions = document.createElement('div'); actions.className = 'personal-actions';
         const action = (label, fn, className = 'small-action') => { const button = document.createElement('button'); button.type = 'button'; button.className = className; button.textContent = label; button.disabled = state.busyItems.has(item.id); button.addEventListener('click', () => fn(button)); actions.append(button); return button; };
@@ -161,7 +161,7 @@
           window.dispatchEvent(new CustomEvent('fc:open-training', { detail: { saveId: item.id, name: item.name } }));
         });
         if (item.contextType === 'SIMULATION' && item.contextId && item.actingClub) {
-          action('进入模拟市场', button => runItemCommand(item, button, async current => {
+          action('进入转会与合同', button => runItemCommand(item, button, async current => {
             const selected = saveManaged(item) ? item : await activateSave(item, current);
             if (!selected || !current()) return;
             app.navigate('simulation', 'market');
@@ -169,7 +169,7 @@
             if (!saveManaged(item)) await loadLineups();
           }));
         }
-        action(saveManaged(item) ? '另存为' : item.contextType === 'SIMULATION' ? '启用独立存档' : '另存为交易存档', button => runItemCommand(item, button, current => copySave(item, current)));
+        action(saveManaged(item) ? '另存为' : item.contextType === 'SIMULATION' ? '启用独立方案' : '另存为交易方案', button => runItemCommand(item, button, current => copySave(item, current)));
         if (item.contextType !== 'SIMULATION') action('复制历史阵容', button => runItemCommand(item, button, async current => {
           const name = await app.prompt('复制后的阵容名称', `${item.name}（副本）`); if (!current() || name === null || !name.trim()) return;
           await app.request(`/me/lineups/${encodeURIComponent(item.id)}/copy`, { method: 'POST', body: JSON.stringify({ name: name.trim() }) });
@@ -177,7 +177,7 @@
         }));
         action(saveManaged(item) || item.contextType === 'SIMULATION' ? '归档' : '删除', button => runItemCommand(item, button, async current => {
           const archive = saveManaged(item) || item.contextType === 'SIMULATION';
-          if (!await app.confirm(`${archive ? '归档' : '删除'}“${item.name}”？${archive ? '归档后将从可操作存档中移除，历史交易记录仍保留。' : ''}`) || !current()) return;
+          if (!await app.confirm(`${archive ? '归档' : '删除'}“${item.name}”？${archive ? '归档后将从可操作方案中移除，历史交易记录仍保留。' : ''}`) || !current()) return;
           await app.request(`/me/${archive ? 'lineup-saves' : 'lineups'}/${encodeURIComponent(item.id)}`, { method: 'DELETE', body: JSON.stringify({ expectedVersion: item.version }) });
           if (!current()) return;
           if (state.editingLineup && state.editingLineup.id === item.id) resetLineupForm();
@@ -185,7 +185,7 @@
         }), 'delete-personal');
         entry.append(actions); els.lineups.append(entry);
       });
-      if (!state.lineups.length) els.lineups.textContent = '还没有存档。创建球队、设置预算并保存第一份阵容。';
+      if (!state.lineups.length) els.lineups.textContent = '还没有方案。创建球队、设置预算并保存第一份阵容。';
     } catch (error) { if (current()) els.lineups.textContent = app.failureMessage(error); }
   }
   async function runItemCommand(item, button, action) {
@@ -217,9 +217,9 @@
   }
   async function copySave(item, current) {
     if (item.contextType === 'SIMULATION' && !saveManaged(item)) {
-      const selected = await activateSave(item, current); if (selected && current()) { await loadLineups(); setStatus('已启用独立存档。'); } return;
+      const selected = await activateSave(item, current); if (selected && current()) { await loadLineups(); setStatus('已启用独立阵容方案。'); } return;
     }
-    const name = await app.prompt('新存档名称', `${item.name}（副本）`);
+    const name = await app.prompt('新方案名称', `${item.name}（副本）`);
     if (!current() || name === null || !name.trim()) return;
     let body, path;
     if (saveManaged(item)) {
@@ -232,7 +232,7 @@
     }
     body.idempotencyKey = commandKey(`copy:${item.id}`, body);
     await app.request(path, { method: 'POST', body: JSON.stringify(body) });
-    if (current()) { await loadLineups(); setStatus(saveManaged(item) ? '已复制全部进度，包括余额、成交交易、合同及未结义务。' : '已创建独立交易存档，原阵容仍保留。'); }
+    if (current()) { await loadLineups(); setStatus(saveManaged(item) ? '已复制全部进度，包括余额、成交交易、合同及未结义务。' : '已创建独立交易方案，原阵容仍保留。'); }
   }
   function validBudget(value) { return /^(?:0|[1-9]\d{0,11})(?:\.\d{1,2})?$/.test(String(value).trim()); }
   async function loadStructure() {
@@ -266,7 +266,7 @@
         if (!els.snapshot.value) throw new Error('当前没有可用 FC 快照。');
         response = await app.request(`/game/players?${query({ ...common, snapshotId: els.snapshot.value })}`);
       } else if (kind === 'SIMULATION') {
-        if (!els.scenario.value || !els.club.value) throw new Error('存档的球队信息不完整，请重新打开存档。');
+        if (!els.scenario.value || !els.club.value) throw new Error('方案的球队信息不完整，请重新打开方案。');
         response = await app.request(`/scenarios/${encodeURIComponent(els.scenario.value)}/market?${query({ ...common, clubId: els.club.value })}`);
       } else {
         const catalogPublicationId = state.editingLineup && state.editingLineup.contextType === 'REAL' ? state.editingLineup.contextId : release.catalogPublicationId;
@@ -419,12 +419,12 @@
       els.form.elements.namedItem('name').value = lineup.name || '';
       els.form.elements.namedItem('note').value = lineup.note || '';
       if (els.teamName) els.teamName.value = lineup.teamName || '';
-      ensureOption(els.context, lineup.contextType, lineup.contextType === 'SIMULATION' ? '交易存档' : lineup.contextType === 'GAME' ? 'FC 26' : '英超');
+      ensureOption(els.context, lineup.contextType, lineup.contextType === 'SIMULATION' ? '交易方案' : lineup.contextType === 'GAME' ? 'FC 26' : '英超');
       const release = state.release || app.getRelease() || {};
       if (lineup.contextType === 'GAME') ensureOption(els.snapshot, lineup.contextId, '已保存的 FC 快照');
       if (lineup.contextType === 'SIMULATION') {
-        ensureOption(els.scenario, lineup.contextId, '存档环境');
-        ensureOption(els.club, lineup.actingClub, lineup.teamName || '存档球队');
+        ensureOption(els.scenario, lineup.contextId, '方案环境');
+        ensureOption(els.club, lineup.actingClub, lineup.teamName || '方案球队');
       }
       if (lineup.contextType === 'REAL' && !els.season.value && els.season.options.length) els.season.selectedIndex = 0;
       if (!release.catalogPublicationId && lineup.contextType === 'REAL') throw new Error('当前暂无可用英超数据。');
@@ -434,7 +434,7 @@
       await loadPlayers(1);
       if (!current()) return;
       renderSlots(); updateLineupContext();
-      els.saveButton.textContent = lineup.saveManaged ? '更新存档' : '更新阵容'; els.cancelEdit.hidden = false;
+      els.saveButton.textContent = lineup.saveManaged ? '更新方案' : '更新阵容'; els.cancelEdit.hidden = false;
       setStatus(`已打开“${lineup.name}”。`);
       state.workspace?.setLineups?.(state.lineups, lineup.id);
       state.workspace?.open('create',true);
@@ -450,13 +450,13 @@
     if (els.initialBudget) els.initialBudget.value = '100000000';
     [...els.context.options].filter(option => option.value === 'SIMULATION').forEach(option => option.remove());
     els.context.value = 'GAME'; els.context.disabled = false; els.snapshot.disabled = false;
-    els.saveButton.textContent = '创建存档'; els.cancelEdit.hidden = true;
+    els.saveButton.textContent = '创建方案'; els.cancelEdit.hidden = true;
     updateLineupContext(); renderSlots();
   }
   function cancelLineupEdit() {
     if (state.saving) return;
     resetLineupForm();
-    loadStructure().then(() => setStatus('可以创建新的阵容存档。'), error => setStatus(app.failureMessage(error), true));
+    loadStructure().then(() => setStatus('可以创建新的阵容方案。'), error => setStatus(app.failureMessage(error), true));
   }
   async function createLineup(event) {
     event.preventDefault();
@@ -477,7 +477,7 @@
     if (!contextId) { setStatus('当前阵容上下文尚无有效版本或场景。', true); return; }
     const editing = state.editingLineup;
     const body = { name: String(fields.get('name') || '').trim(), formation: fields.get('formation'), slots, note: fields.get('note') || '' };
-    if (!body.name) { setStatus('请输入存档名称。', true); return; }
+    if (!body.name) { setStatus('请输入方案名称。', true); return; }
     let path = '/me/lineup-saves', method = 'POST';
     if (editing) {
       body.expectedVersion = editing.version; method = 'PUT';
@@ -500,7 +500,7 @@
       resetLineupForm();
       await loadLineups();
       if (!state.user || state.user.id !== userId || serial !== state.mutationSerial) return;
-      const savedMessage = editing ? '阵容已更新。' : '独立阵容存档已创建。';
+      const savedMessage = editing ? '阵容已更新。' : '独立阵容方案已创建。';
       if (!editing) { state.workspace?.reset(); app.notify?.(savedMessage, false); }
       try { await loadStructure(); setStatus(savedMessage); }
       catch (error) { setStatus(`${savedMessage} 空白表单刷新失败：${app.failureMessage(error)}`, true); }
@@ -524,7 +524,7 @@
     state.user = event.detail && event.detail.user;
     if (!state.user) { state.playerRequestSerial++; state.players = []; state.playerTotal = 0; state.playerPage = 1; renderPlayerPager(); }
     els.saveButton.disabled = !state.user || state.saving;
-    if (state.user) { loadFavorites(); loadLineups(); if (!state.editingLineup && !state.draftTouched) loadStructure().catch(error => setStatus(app.failureMessage(error), true)); } else { els.favorites.textContent = '请登录后读取收藏。'; els.lineups.textContent = '请登录后读取阵容。'; }
+    if (state.user) { loadFavorites(); loadLineups(); if (!state.editingLineup && !state.draftTouched) loadStructure().catch(error => setStatus(app.failureMessage(error), true)); } else { els.favorites.textContent = '请登录后读取考察名单。'; els.lineups.textContent = '请登录后读取阵容方案。'; }
   }
   function onPersonalNavigate(event) {
     state.openLineupSerial = (state.openLineupSerial || 0) + 1;
@@ -574,9 +574,9 @@
   if(window.fcPersonalWorkspace){
     state.workspace=window.fcPersonalWorkspace.mount({host:$('#personal-view'),form:els.form,lineupsPanel:els.lineups.closest('.panel'),favoritesPanel:els.favorites.closest('.panel'),isDirty:()=>state.lineupDirty||state.draftTouched,confirm:message=>app.confirm(message),onEdit:async item=>{await openLineup(item);state.workspace.setLineups(state.lineups,state.editingLineup?.id);},onCreate:async()=>{if(state.editingLineup){if(state.lineupDirty&&!await app.confirm('开始创建新阵容？当前编辑的未保存修改将被替换。'))return false;resetLineupForm();await loadStructure();}return true;}});
     window.fcPersonalWorkspace.shouldConfirmLeave=()=>state.workspace.current()==='create'&&(state.lineupDirty||state.draftTouched);
-    window.fcPersonalWorkspace.confirmLeave=()=>app.confirm('离开阵容编辑页面？草稿会保留，可从我的空间继续。');
+    window.fcPersonalWorkspace.confirmLeave=()=>app.confirm('离开阵容编辑页面？草稿会保留，可从我的工作台继续。');
     const tabs=document.createElement('div');tabs.className='personal-favorite-tabs';
-    [['all','全部'],['players','球员'],['teams','球队'],['other','其他收藏']].forEach(([key,label])=>{const button=document.createElement('button');button.type='button';button.className='quiet-button';button.textContent=label;button.addEventListener('click',()=>{state.favoriteFilter=key;els.favorites.querySelectorAll('[data-favorite-type]').forEach(row=>{row.hidden=key!=='all'&&window.fcPersonalWorkspace.favoriteGroup(row.dataset.favoriteType)!==key;});tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));});tabs.append(button);});els.favorites.before(tabs);
+    [['all','全部'],['players','球员'],['teams','球队'],['other','其他考察对象']].forEach(([key,label])=>{const button=document.createElement('button');button.type='button';button.className='quiet-button';button.textContent=label;button.addEventListener('click',()=>{state.favoriteFilter=key;els.favorites.querySelectorAll('[data-favorite-type]').forEach(row=>{row.hidden=key!=='all'&&window.fcPersonalWorkspace.favoriteGroup(row.dataset.favoriteType)!==key;});tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));});tabs.append(button);});els.favorites.before(tabs);
   }
   onSession({ detail: app.getSession() });
   updateLineupContext();

@@ -435,7 +435,7 @@
       const overview = node('div');
       overview.append(node('h3', '', playerName(data) === '未命名球员' ? playerName(player) : playerName(data)),
         node('p', 'subtle', state.teamNames.get(String(data.gameTeamId || player.gameTeamId)) || '球队未标注'),
-        node('strong', '', `总评 ${displayNumber(approvedValue(attributes.find(a => a.rawCode === 'overallrating')))} · 潜力 ${displayNumber(approvedValue(attributes.find(a => a.rawCode === 'potential')))}`));
+        node('strong', '', `综合评分 ${displayNumber(approvedValue(attributes.find(a => a.rawCode === 'overallrating')))} · 成长空间 ${displayNumber(approvedValue(attributes.find(a => a.rawCode === 'potential')))}`));
       hero.append(overview);
       const chart = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); chart.setAttribute('role', 'img'); chart.setAttribute('aria-label', `${playerName(player)} 的六项能力雷达图`);
       const caption = node('div', 'fc-preview-caption'); renderRadar(chart, attributes, caption, true);
@@ -795,7 +795,7 @@
     els.detailOverall.textContent = displayNumber(firstDefined(player.overallrating, data.overallrating, overall));
     els.detailPotential.textContent = displayNumber(firstDefined(player.potential, data.potential, potential));
     if (window.fcMetricPreview) {
-      [[els.detailOverall.closest('.rating-orb'), 'overallrating', '总评', overall], [els.detailPotential.parentElement, 'potential', '潜力', potential]].forEach(([element, metric, label, value]) => {
+      [[els.detailOverall.closest('.rating-orb'), 'overallrating', '综合评分', overall], [els.detailPotential.parentElement, 'potential', '成长空间', potential]].forEach(([element, metric, label, value]) => {
         window.fcMetricPreview.attach(element, { domain: 'GAME', playerId: state.selectedId, name: els.detailName.textContent,
           version: state.snapshotId, metric, label, value, source: 'FC26', series: [] });
       });
@@ -974,7 +974,7 @@
       const name = node('h3', '', safeText(player.name, playerName(local))); name.title = name.textContent;
       info.append(crest, name);
       const ratings = node('div', 'fc-compare-ratings');
-      ratings.append(node('span', '', `总评 ${displayNumber(local.overallrating)}`), node('span', '', `潜力 ${displayNumber(local.potential)}`));
+      ratings.append(node('span', '', `综合评分 ${displayNumber(local.overallrating)}`), node('span', '', `成长空间 ${displayNumber(local.potential)}`));
       info.append(ratings); card.append(info); hero.append(card);
     });
     const board = node('section', 'fc-compare-board');
@@ -1221,8 +1221,8 @@
       || links.find(link => link.dataset.nav === activeKey)
       || links.find(link => visible(link) && link.dataset.viewTarget === target);
     links.forEach(link => { const active = link === activeLink; link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
-    const viewLabels = { players: '球员', home: '欢迎来到足球云', training: '球员训练', game: '能力', analytics: '球员分析', injury: '体能健康', real: ({ home: '英超首页', competitions: '赛事中心', teams: '英超球队', players: '英超球员', schedule: '英超赛程', leaderboards: '英超榜单' }[activeKey] || '英超数据'), simulation: '模拟市场', personal: '我的空间', admin: '数据管理', users: '账号管理' };
-    const contextLabels = { players: '统一球员资料', home: '足球云', training: '模拟训练', game: '球员能力', analytics: '综合分析', injury: '负荷风险', real: '足球数据', simulation: '模拟转会', personal: '个人空间', admin: '平台维护', users: '平台维护' };
+    const viewLabels = { players: '球员', home: '工作台', training: '球员训练', game: '能力', analytics: '球员分析', injury: '体能健康', real: ({ home: '英超首页', competitions: '赛事中心', teams: '英超球队', players: '英超球员', schedule: '英超赛程', leaderboards: '英超榜单' }[activeKey] || '英超数据'), simulation: '转会与合同', personal: '我的工作台', admin: '数据管理', users: '账号管理' };
+    const contextLabels = { players: '统一球员资料', home: '足球云', training: '模拟训练', game: '球员能力', analytics: '综合分析', injury: '负荷风险', real: '足球数据', simulation: '转会操作', personal: '个人空间', admin: '平台维护', users: '平台维护' };
     const playerModes = $('#player-mode-tabs');
     playerModes.hidden = true;
     playerModes.querySelectorAll('a').forEach(link => { const selected = link.dataset.playerMode === target; link.classList.toggle('active', selected); if (selected) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
@@ -1338,7 +1338,7 @@
       state.snapshotId = version;
       ++state.directorySerial;
       resetPlayerDetail();
-      if (![...els.snapshotSelect.options].some(option => option.value === version)) els.snapshotSelect.add(new Option('已收藏的数据日期', version));
+      if (![...els.snapshotSelect.options].some(option => option.value === version)) els.snapshotSelect.add(new Option('已保存的数据日期', version));
       els.snapshotSelect.value = version; state.compared = []; state.selectedId = ''; state.playerById.clear(); state.players = []; renderCompareSelection();
       await Promise.all([loadGameTeams(), loadAttributeDefinitions()]);
       if (state.snapshotId !== version) return;

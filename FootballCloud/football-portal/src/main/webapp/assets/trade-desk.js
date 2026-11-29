@@ -171,7 +171,7 @@
       const label = own ? '我方提供' : '对方提供';
       if (clubId) head.append(media('team', club(clubId), adapter.clubName(clubId)));
       const text = node('div', 'trade-desk-club-text'); text.append(node('span', 'trade-desk-side', label));
-      if (own || readOnly) text.append(node('h3', '', clubId ? adapter.clubName(clubId) : '选择阵容存档'));
+      if (own || readOnly) text.append(node('h3', '', clubId ? adapter.clubName(clubId) : '选择阵容方案'));
       else {
         const select = node('select', 'trade-desk-opponent'); select.setAttribute('aria-label', '交易对象俱乐部');
         const placeholder = node('option', '', '选择对象俱乐部'); placeholder.value = ''; select.append(placeholder);
@@ -248,7 +248,7 @@
       [...steps.children].forEach((item, index) => item.classList.toggle('is-active', index === activeStep));
       const submit = form.querySelector('button[type="submit"]');
       if (submit && primary) submit.textContent = editing ? '保存草稿修改 →' : '保存草稿，继续谈判 →';
-      if (!ready()) inform('先选择一份阵容存档。');
+      if (!ready()) inform('先选择一份阵容方案。');
       else inform(primary && free(primary) ? '自由签约仍需谈妥个人合同。' : '');
     }
     function closePicker() {

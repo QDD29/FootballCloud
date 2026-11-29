@@ -19,7 +19,7 @@
   const {host,content,tabs,context,budget}=adapter;
   let view='hub',revision=0,ready=false;
   host.className+=' market-unified';tabs.hidden=true;
-  const frame=node('header','market-task-heading'),title=node('h1','','模拟市场');
+  const frame=node('header','market-task-heading'),title=node('h1','','转会与合同');
   const home=button('返回市场首页','quiet-button',()=>adapter.open('hub'));
   const back=button('返回我的谈判','quiet-button',()=>adapter.open('offers'));
   const saveName=node('span','market-save-name');frame.append(home,title,saveName,back);context.before(frame);
@@ -40,10 +40,10 @@
   });hub.append(intro,grid);content.append(hub);
   const wallet=node('div','market-wallet'),amount=node('div');
   const balance=node('strong','','预算未就绪');amount.append(node('span','','可用预算'),balance);
-  const dialog=node('dialog','market-finance-dialog');dialog.setAttribute('aria-label','存档财务明细');
+  const dialog=node('dialog','market-finance-dialog');dialog.setAttribute('aria-label','方案财务明细');
   const heading=node('div','market-dialog-heading');heading.append(node('h2','','财务明细'),button('关闭','quiet-button',()=>dialog.close()));dialog.append(heading,budget);host.append(dialog);
   wallet.append(amount,button('财务明细','quiet-button',()=>dialog.showModal()));context.append(wallet);
-  const titles={hub:'模拟市场',structure:'阵容结构',select:'挑选交易球员',desk:'制定报价',offers:'我的谈判',detail:'交易详情',pending:'待办结算',history:'转会记录'};
+  const titles={hub:'转会与合同',structure:'阵容结构',select:'挑选交易球员',desk:'制定报价',offers:'我的谈判',detail:'交易详情',pending:'待办结算',history:'转会记录'};
   function show(next){
    next=next==='market'?'hub':next;if(!Object.prototype.hasOwnProperty.call(titles,next))next='hub';
    revision++;view=next;adapter.leave?.(next);if(dialog.open)dialog.close();membership.close();ledger.close();performance.close();

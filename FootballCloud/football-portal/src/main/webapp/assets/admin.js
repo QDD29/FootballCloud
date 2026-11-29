@@ -226,7 +226,7 @@
       const root = $(`#${view}-view`); let note = root.querySelector('.workspace-access-note');
       if (!note) { note = document.createElement('p'); note.className = 'workspace-access-note'; note.setAttribute('role', 'status'); root.querySelector('.page-heading').after(note); }
       const allowed = view === 'admin' ? role === 'ADMIN' || role === 'MAINTAINER' : role === 'ADMIN';
-      note.textContent = state.user ? `当前账户：${state.user.username} · ${roleLabel}。${allowed ? '可使用本页管理功能。' : view === 'users' ? '账号管理需要管理员权限；可在下方修改自己的密码。' : '数据管理需要维护员或管理员权限。'}` : '请先在模拟市场登录，再使用账户功能。';
+      note.textContent = state.user ? `当前账户：${state.user.username} · ${roleLabel}。${allowed ? '可使用本页管理功能。' : view === 'users' ? '账号管理需要管理员权限；可在下方修改自己的密码。' : '数据管理需要维护员或管理员权限。'}` : '请先登录，再使用账户功能。';
     });
     if (role === 'ADMIN' || role === 'MAINTAINER') { refreshImports(); refreshReleases(); initMatchSelectors().catch(error => status('#admin-match-status', app.failureMessage(error), true)); loadIdentityMatches(); }
     if (role === 'ADMIN') loadUsers();

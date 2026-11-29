@@ -15,7 +15,7 @@
         <ul class="auth-gate-points">
           <li><i>01</i><span><strong>阵容方案</strong>保存首发、替补与预算，随时接着调。</span></li>
           <li><i>02</i><span><strong>考察名单</strong>把想看的球员收进名单，跨赛季对比。</span></li>
-          <li><i>03</i><span><strong>模拟市场</strong>报价、合同与伤情记录都归属于你的账号。</span></li>
+          <li><i>03</i><span><strong>转会与合同</strong>报价、合同与伤情记录都归属于你的账号。</span></li>
         </ul>
         <p class="auth-gate-note">数据口径：英超公开逐场记录 · FC 26 能力快照</p>
       </aside>

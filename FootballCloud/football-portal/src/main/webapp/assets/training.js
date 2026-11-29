@@ -8,7 +8,7 @@
   panel.id = 'training-panel';
   panel.className = 'panel training-panel';
   panel.hidden = true;
-  panel.innerHTML = `<div class="panel-heading"><div class="workspace-illustrated-heading"><div><span class="section-kicker">当前模拟存档</span><h2 id="training-title">球员训练</h2></div><img class="workspace-heading-art" src="assets/artwork/football-workspace-tactics.png" alt="" width="72" height="72"></div><button id="training-close" type="button" class="quiet-button">返回我的空间</button></div>
+  panel.innerHTML = `<div class="panel-heading"><div class="workspace-illustrated-heading"><div><span class="section-kicker">当前模拟方案</span><h2 id="training-title">球员训练</h2></div><img class="workspace-heading-art" src="assets/artwork/football-workspace-tactics.png" alt="" width="72" height="72"></div><button id="training-close" type="button" class="quiet-button">返回我的工作台</button></div>
     <div id="training-status" class="directory-status" role="status"></div>
     <div class="training-target"><div class="training-target-person"><span>目标球员：</span><span id="training-target-avatar"></span><strong id="training-target-name">尚未选择</strong><span id="training-target-state" role="status"></span></div><select id="training-player" hidden aria-label="当前训练球员"></select><div id="training-player-choice"></div></div>
     <nav class="training-mobile-tabs" aria-label="训练页面"><button id="training-setup-tab" type="button">训练设置</button><button id="training-ability-tab" type="button">能力与进度</button></nav>
@@ -203,7 +203,7 @@
     if (!user || !detail.saveId) return;
     state.userId = user.id; state.saveId = detail.saveId;
     try {let storage;try{storage=window.sessionStorage;}catch(_){}state.commands=window.fcTrainingCommand.create({storage,ownerId:user.id,saveId:detail.saveId});pendingCommand();}catch(e){state.pendingError=e.message;} app.navigate('training', 'training'); panel.hidden = false; const empty = document.querySelector('#training-empty'); if (empty) empty.hidden = true;
-    el('title').textContent = `${detail.name || '当前存档'} · 球员训练`; setStatus('正在读取球队球员…');
+    el('title').textContent = `${detail.name || '当前方案'} · 球员训练`; setStatus('正在读取球队球员…');
     showTab('setup');
     const generation = state.generation;
     try {

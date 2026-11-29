@@ -112,7 +112,7 @@
   }
   function hasMedia(kind, id) { return Boolean(id && window.fcMedia && window.fcMedia.url(kind, id)); }
   function scoreText(match) { return match.finished && match.homeGoals != null && match.awayGoals != null ? `${match.homeGoals} : ${match.awayGoals}` : '- : -'; }
-  function favoriteButton(type, subjectId, version, label = '♡ 收藏') {
+  function favoriteButton(type, subjectId, version, label = '♡ 考察') {
     return action(label, 'real-glass-button real-favorite-button', () => window.dispatchEvent(new CustomEvent('fc:add-favorite', { detail: { type, subjectId, ...(version ? { version } : {}) } })));
   }
   function seasonLabel() { return (els.season.selectedOptions[0] && els.season.selectedOptions[0].textContent || '已发布赛季').split(' · ')[0]; }
@@ -669,7 +669,7 @@
     const heading = document.createElement('div'); heading.className = 'panel-heading';
     const inner = document.createElement('div'); const h3 = document.createElement('h3'); h3.textContent = title; inner.append(h3); heading.append(inner);
     const controls = document.createElement('div'); controls.className = 'detail-controls';
-    if (favorite) { const save = document.createElement('button'); save.type = 'button'; save.className = 'quiet-button'; save.textContent = '♡ 收藏'; save.addEventListener('click', () => window.dispatchEvent(new CustomEvent('fc:add-favorite', { detail: favorite }))); controls.append(save); }
+    if (favorite) { const save = document.createElement('button'); save.type = 'button'; save.className = 'quiet-button'; save.textContent = '♡ 考察'; save.addEventListener('click', () => window.dispatchEvent(new CustomEvent('fc:add-favorite', { detail: favorite }))); controls.append(save); }
     const close = document.createElement('button'); close.type = 'button'; close.className = 'quiet-button'; close.textContent = '关闭'; close.addEventListener('click', () => { state.detailSerial += 1; els.detail.hidden = true; $('#real-view').classList.remove('real-detail-open'); }); controls.append(close); heading.append(controls);
     const grid = document.createElement('div'); grid.className = 'detail-grid'; fields.forEach(([label, value]) => grid.append(detailField(label, value)));
     const p = document.createElement('p'); p.className = 'detail-note'; p.textContent = note;
@@ -685,7 +685,7 @@
       if (window.fcMotion?.closeMatch(els.detail, close)) return;
       close(); window.scrollTo({top:0,behavior:window.fcMotion?.reduced() ? 'instant' : 'smooth'});
     }));
-    if (favorite) toolbar.append(favoriteButton(favorite.type, favorite.subjectId, favorite.version, '♡ 收藏'));
+    if (favorite) toolbar.append(favoriteButton(favorite.type, favorite.subjectId, favorite.version, '♡ 考察'));
     els.detail.append(toolbar, hero);
     if (sections.length > 1) {
       const tabs = node('nav', 'real-detail-tabs'); tabs.setAttribute('aria-label', '详情视图'); tabs.setAttribute('role', 'tablist');

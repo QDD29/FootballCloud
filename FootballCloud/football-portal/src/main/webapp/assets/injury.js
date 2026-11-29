@@ -1,5 +1,5 @@
-// 用途：展示现实负荷风险和个人存档的伤情、康复操作。
-/* 现实英超负荷按轮次聚合，个人伤情写入当前阵容存档。 */
+// 用途：展示现实负荷风险和个人方案的伤情、康复操作。
+/* 现实英超负荷按轮次聚合，个人伤情写入当前阵容方案。 */
 (() => {
   'use strict';
   const app = window.fcApp;
@@ -164,7 +164,7 @@
     const items = [...merged.values()];
     state.squads = items;
     if (!merged.has(state.squadId)) state.squadId = items[0]?.id || null;
-    if (!items.length) { squadPlaceholder('无阵容存档'); return false; }
+    if (!items.length) { squadPlaceholder('无阵容方案'); return false; }
     const select = el('squad');
     select.replaceChildren(...items.map(item => {
       const option = document.createElement('option');
@@ -416,8 +416,8 @@
     host.querySelector('.injury-table').hidden = true;
     if (!squad) {
       el('status').textContent = app.getSession().user
-        ? '还没有阵容存档。请到「我的空间」创建阵容后再回来。'
-        : '未登录。请先登录，并在「我的空间」创建阵容存档。';
+        ? '还没有阵容方案。请到「我的工作台」创建阵容后再回来。'
+        : '未登录。请先登录，并在「我的工作台」创建阵容方案。';
       el('meta').textContent = '我的球队 · 无可用阵容';
       el('health').textContent = '—';
       el('high').textContent = '—';
