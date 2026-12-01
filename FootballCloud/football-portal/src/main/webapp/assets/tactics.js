@@ -133,6 +133,20 @@
     });
   }
 
+  // 头像优先用市场行带来的身份映射，取不到就退回姓首字母，不让位置卡空着。
+  function photo(player) {
+    const reference = state.subjectRefs.get(player.id) || '';
+    const node = reference && window.fcMedia ? window.fcMedia.image('player', reference, player.name, 'tactics-slot-photo') : null;
+    if (node instanceof HTMLElement) {
+      if (node.tagName === 'IMG') node.alt = '';
+      else node.setAttribute('aria-hidden', 'true');
+      return node;
+    }
+    const initial = tag('span', 'tactics-slot-photo tactics-slot-initial', (player.name || '?').slice(0, 1).toUpperCase());
+    initial.setAttribute('aria-hidden', 'true');
+    return initial;
+  }
+
   function renderPitch() {
     const system = state.data && state.data.systems.find(item => item.id === state.systemId);
     el.slots.replaceChildren();
@@ -148,6 +162,7 @@
       const title = tag('span', 'tactics-slot-role', slot.label);
       const name = tag('span', 'tactics-slot-name', slot.player ? slot.player.name : '缺人');
       const score = tag('span', 'tactics-slot-score', slot.player ? String(slot.fit) : '—');
+      if (slot.player) chip.append(photo(slot.player));
       chip.append(title, name, score);
       chip.title = slot.player ? `${slot.player.name} · ${slot.label} · 适格 ${slot.fit}` : `${slot.label}没有可用球员`;
       el.slots.append(chip);
@@ -309,6 +324,8 @@
       return;
     }
     if (serial !== state.serial) return;
+    // 身份映射到齐后重绘一次，位置卡才有头像可挂。
+    if (state.coverage.matched) renderPitch();
     await loadRealStats(serial);
   }
 
