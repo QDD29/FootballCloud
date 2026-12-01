@@ -39,6 +39,16 @@
     try { sessionStorage.setItem(REAL_CACHE + id, JSON.stringify({ at: Date.now(), value })); } catch (_) { /* 缓存可缺省。 */ }
   }
 
+  // 草皮标线：中线、中圈、两端禁区与小禁区、点球点与弧线，纯装饰不参与读屏。
+  const PITCH_MARKS = ['pitch-half', 'pitch-center', 'pitch-spot', 'pitch-box is-top', 'pitch-box is-bottom',
+    'pitch-goal is-top', 'pitch-goal is-bottom', 'pitch-spot is-top', 'pitch-spot is-bottom', 'pitch-arc is-top', 'pitch-arc is-bottom'];
+  function pitchMarkings() {
+    const lines = tag('div', 'tactics-pitch-lines');
+    lines.setAttribute('aria-hidden', 'true');
+    PITCH_MARKS.forEach(name => lines.append(tag('span', name)));
+    return lines;
+  }
+
   function mount() {
     if (state.mounted) return;
     state.mounted = true;
@@ -69,7 +79,7 @@
     el.pitch = tag('div', 'tactics-pitch');
     el.pitch.setAttribute('role', 'group');
     el.pitch.setAttribute('aria-label', '首发位置图');
-    el.pitch.append(tag('div', 'tactics-pitch-lines'));
+    el.pitch.append(pitchMarkings());
     el.slots = tag('div', 'tactics-slots');
     el.pitch.append(el.slots);
     boardPanel.append(el.boardTitle, el.boardSub, el.pitch);
