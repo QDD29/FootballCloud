@@ -10,46 +10,46 @@ html.fc-design dialog.coach-report {
   padding: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  border: 1px solid rgba(10,46,37,.12);
+  border: 1px solid rgba(40,31,60,.12);
   border-radius: 22px;
-  color: #123c31;
-  background: #fff;
-  box-shadow: 0 18px 75px rgba(10,46,37,.22);
+  color: var(--fc-text);
+  background: var(--fc-surface);
+  box-shadow: 0 18px 75px rgba(40,31,60,.22);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-.coach-report::backdrop { z-index:65; background:rgba(10,34,28,.44); backdrop-filter:blur(4px); }
-.coach-report-head { position:relative; isolation:isolate; padding:34px clamp(22px,5vw,42px) 30px; background:#0a2e25 url("artwork/training-report-header.png") center / cover; color:white; }
+.coach-report::backdrop { z-index:65; background:rgba(40,31,60,.44); backdrop-filter:blur(4px); }
+.coach-report-head { position:relative; isolation:isolate; padding:34px clamp(22px,5vw,42px) 30px; background:linear-gradient(105deg,rgba(52,27,96,.96),rgba(80,40,139,.56)),url("artwork/training-report-header.png") center / cover; color:white; }
 .coach-report-head::before { content:""; position:absolute; inset:auto 0 0; height:2px; background:linear-gradient(105deg,transparent 15%,#ee6c29 50%,transparent 85%) 0 / 200% 100%; pointer-events:none; animation:report-beam 5s ease infinite alternate; }
 @keyframes report-beam { to { background-position:100% 0; } }
 .coach-report-head h2 { max-width:95%; margin:8px 0 12px; color:inherit; font-size:clamp(22px,3vw,32px); line-height:1.3; }
-.coach-report-player,.coach-report-context { margin:0; color:#e2ede6; font-size:14px; }
+.coach-report-player,.coach-report-context { margin:0; color:#e5d9fa; font-size:14px; }
 .coach-report-player { padding-right:42px; }
-.coach-report-dismiss { position:absolute; inset:12px 14px auto auto; z-index:1; min-width:44px; min-height:44px; border:1px solid #ffffff45; border-radius:50%; color:white; background:#0a2e25c7; font:24px/1 sans-serif; cursor:pointer; }
+.coach-report-dismiss { position:absolute; inset:12px 14px auto auto; z-index:1; min-width:44px; min-height:44px; border:1px solid #ffffff45; border-radius:50%; color:white; background:rgba(42,21,74,.8); font:24px/1 sans-serif; cursor:pointer; }
 .coach-report :focus-visible { outline:3px solid #ee6c29; outline-offset:2px; }
 .coach-report-content,.coach-report-status,.coach-report-actions { padding-inline:clamp(20px,5vw,42px); }
 .coach-report-content { padding-block:8px 20px; line-height:1.7; }
-.coach-report-content h3 { margin:24px 0 10px; color:#0a2e25; font-size:17px; }
+.coach-report-content h3 { margin:24px 0 10px; color:var(--fc-text); font-size:17px; }
 .coach-report-summary,.coach-report-advice,.coach-report-week p { margin:0; white-space:pre-line; }
-.coach-report-advice { border-inline-start:3px solid #ee6c29; padding:8px 14px; background:#f6f8f5; }
+.coach-report-advice { border-inline-start:3px solid #ee6c29; padding:8px 14px; background:var(--fc-surface-soft); }
 .coach-report-metrics { width:100%; border-collapse:collapse; table-layout:fixed; text-align:left; font-size:14px; }
-.coach-report-metrics th,.coach-report-metrics td { padding:9px 10px; border-bottom:1px solid #dce5df; }
-.coach-report-metrics thead { color:#405950; background:#f4f6f5; }
+.coach-report-metrics th,.coach-report-metrics td { padding:9px 10px; border-bottom:1px solid var(--fc-line); }
+.coach-report-metrics thead { color:var(--fc-muted); background:var(--fc-bg); }
 .coach-report-metrics tr :not(:first-child) { text-align:right; }
-.coach-report-metrics td:last-child { font-weight:700; color:#12634d; }
+.coach-report-metrics td:last-child { font-weight:700; color:var(--fc-success); }
 .coach-report-week { margin:0; padding:0; list-style:none; }
-.coach-report-week li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; gap:12px; padding:12px 0; border-bottom:1px solid #e1e9e4; }
-.coach-report-day { padding-top:2px; color:#52665e; font-size:14px; }
-.coach-report-week p { font-size:14px; color:#41574f; }
+.coach-report-week li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; gap:12px; padding:12px 0; border-bottom:1px solid var(--fc-line); }
+.coach-report-day { padding-top:2px; color:var(--fc-muted); font-size:14px; }
+.coach-report-week p { font-size:14px; color:var(--fc-text); }
 .coach-report-load { border-radius:99px; padding:2px 9px; font-size:12px; white-space:nowrap; }
 .coach-report-load[data-load=low] { background:#e0f4e9; color:#175438; }
 .coach-report-load[data-load=moderate] { background:#fff1ce; color:#76500f; }
 .coach-report-load[data-load=high] { background:#ffe6d8; color:#8d3d12; }
-.coach-report-status { margin:0; line-height:1.6; color:#475c52; font-size:14px; }
+.coach-report-status { margin:0; line-height:1.6; color:var(--fc-muted); font-size:14px; }
 .coach-report-status:not(:empty) { padding-block:8px; }
-.coach-report-pending::after,.training-skeleton::before { content:""; display:block; width:min(16rem,80%); height:.85em; border-radius:8px; background:linear-gradient(100deg,#e1e7e3 20%,#f4f6f5 49%,#e1e7e3 75%) 100% / 240% 100%; animation:training-sheen 1.5s ease-in-out infinite; }
+.coach-report-pending::after,.training-skeleton::before { content:""; display:block; width:min(16rem,80%); height:.85em; border-radius:8px; background:linear-gradient(100deg,var(--fc-line) 20%,var(--fc-bg) 49%,var(--fc-line) 75%) 100% / 240% 100%; animation:training-sheen 1.5s ease-in-out infinite; }
 @keyframes training-sheen { to { background-position:-70% 0; } }
-.coach-report-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; padding-block:16px 22px; border-top:1px solid #e1e9e4; background:white; }
+.coach-report-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; padding-block:16px 22px; border-top:1px solid var(--fc-line); background:white; }
 .coach-report-actions button { min-height:44px; max-width:100%; white-space:normal; }
 @media (max-width:500px) {
   html.fc-design dialog.coach-report { width:calc(100vw - 16px); max-height:94dvh; border-radius:16px; }
@@ -65,9 +65,9 @@ html.fc-design dialog.coach-report {
   body:has(> .coach-report[open]) > :not(.coach-report) { display:none!important; }
   html.fc-design dialog.coach-report[open] { position:static!important; display:block!important; width:100%!important; height:auto!important; max-height:none!important; margin:0!important; padding:0; overflow:visible!important; box-shadow:none; border:none; border-radius:0; font-size:10pt; }
   .coach-report::backdrop,.coach-report-dismiss,.coach-report-actions,.coach-report-status,.coach-report-head::before { display:none!important; }
-  .coach-report-head { padding:0 0 14px; color:#0a2e25; background:white; border-bottom:2px solid #0a2e25; }
-  .coach-report-head p { color:#34594a; }
-  .coach-report-head h2 { color:#0a2e25; }
+  .coach-report-head { padding:0 0 14px; color:var(--fc-text); background:white; border-bottom:2px solid currentColor; }
+  .coach-report-head p { color:var(--fc-text); }
+  .coach-report-head h2 { color:var(--fc-text); }
   .coach-report-content { padding:4px 0; }
   .coach-report-content h3 { break-after:avoid; }
   .coach-report-metrics tr,.coach-report-week li { break-inside:avoid; }

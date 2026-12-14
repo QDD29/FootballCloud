@@ -31,7 +31,7 @@
   words.append(node('h2','','引援决策室'));
   const art=node('img','market-hub-art');art.src='assets/artwork/tactical-board.png';art.alt='';art.width=480;art.height=250;intro.append(words,art);
   const grid=node('div','market-hub-grid');
-  const choices=[['select','引援提案','研判球员特点，拟定引援条件'],['offers','目标跟进','查看目标进展与薪资协商'],['pending','预算审计','核对到期付款与租借承诺'],['history','阵容变动记录','追踪合同与人员归属变化']];
+  const choices=[['select','引援提案','研判球员特点，拟定引援条件'],['offers','目标跟进','查看目标进展与薪资协商'],['pending','预算审计','核对到期付款与租借承诺'],['history','阵容变动记录','追踪合同与人员归属变化'],['structure','阵容结构','查看年龄、合同与位置深度']];
   const buttons=choices.map(([target,label,description])=>{
    const b=button('','market-hub-entry',()=>{if(ready)adapter.open(target);});b.dataset.marketTarget=target;
    const icon=node('span','market-hub-icon');icon.setAttribute('aria-hidden','true');
@@ -43,13 +43,14 @@
   const dialog=node('dialog','market-finance-dialog');dialog.setAttribute('aria-label','备战方案财务明细');
   const heading=node('div','market-dialog-heading');heading.append(node('h2','','财务明细'),button('关闭','quiet-button',()=>dialog.close()));dialog.append(heading,budget);document.body.append(dialog);
   wallet.append(amount,button('财务明细','quiet-button',()=>dialog.showModal()));context.append(wallet);
-  const titles={hub:'引援评估',select:'筛选引援目标',desk:'引援提案',offers:'目标跟进',detail:'提案详情',pending:'预算审计',history:'阵容变动记录'};
+  const titles={structure:'阵容结构',hub:'引援评估',select:'筛选引援目标',desk:'引援提案',offers:'目标跟进',detail:'提案详情',pending:'预算审计',history:'阵容变动记录'};
   function show(next){
    next=next==='market'?'hub':next;if(!Object.prototype.hasOwnProperty.call(titles,next))next='hub';
    revision++;view=next;adapter.leave?.(next);if(dialog.open)dialog.close();membership.close();ledger.close();performance.close();
+   content.scrollTop=0;
    content.dataset.activeTab=next;host.dataset.marketPage=next;
    [...content.children].forEach(section=>{if(section.dataset.simSection)section.hidden=section.dataset.simSection!==next;});
-   const list=['offers','pending','history'].includes(next);context.hidden=list;saveName.hidden=!list;
+   const list=['offers','pending','history'].includes(next);context.hidden=list;saveName.hidden=!['offers','pending','history','structure'].includes(next);
    home.hidden=next==='hub';back.hidden=next!=='detail';title.textContent=titles[next];
    return revision;
   }

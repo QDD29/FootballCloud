@@ -43,6 +43,13 @@ public final class AnalyticsMetric {
         pl("plSuccessfulDribbles","PL成功盘带","successfulDribbles","次","HIGH",true);pl("plSavesMade","PL扑救","savesMade","次","HIGH",true);
         pl("plCleanSheets","PL零封","cleanSheets","场","HIGH",true);pl("plYellowCards","PL黄牌","yellowCards","张","LOW",true);
         pl("plRedCards","PL红牌","totalRedCards","张","LOW",true);
+        pl("plLeftSidePasses","PL向左传球","leftsidePasses","次","NEUTRAL",true);
+        pl("plRightSidePasses","PL向右传球","rightsidePasses","次","NEUTRAL",true);
+        pl("plForwardPasses","PL向前传球","forwardPasses","次","NEUTRAL",true);
+        pl("plBackwardPasses","PL回传","backwardPasses","次","NEUTRAL",true);
+        pl("plPassesOwnHalf","PL本方半场成功传球","successfulPassesOwnHalf","次","NEUTRAL",true);
+        pl("plPassesOppositionHalf","PL对方半场成功传球","successfulPassesOppositionHalf","次","NEUTRAL",true);
+        pl("plTouchesOppositionBox","PL对方禁区触球","totalTouchesInOppositionBox","次","HIGH",true);
         for(GameFieldDictionary.Definition definition:GameFieldDictionary.approved().values())
             GAME.put(definition.code,new AnalyticsMetric(definition.code,definition.label,"FC26_DIRECT",definition.code,"能力值","HIGH",false));
     }

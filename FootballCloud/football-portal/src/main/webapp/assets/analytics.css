@@ -23,7 +23,7 @@
 .analysis-chart-panel { padding:16px; overflow:hidden; }
 .analysis-chart-head { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:0 8px 10px; }
 .analysis-summary { margin-right:auto; color:var(--fc-muted); font-size:13px; }
-.analysis-chart { width:100%; height:560px; min-height:400px; min-width:0; }
+.analysis-chart { width:100%; height:clamp(340px,44vh,520px); min-height:340px; min-width:0; }
 .analysis-detail h2 { margin:0 0 16px; font-size:19px; }
 .analysis-person { display:grid; grid-template-columns:64px minmax(0,1fr); align-items:center; gap:12px; }
 .analysis-portrait { width:64px; min-width:64px; height:78px; flex:0 0 64px; }
@@ -83,17 +83,28 @@ html.fc-design .analysis-toolbar,html.fc-design .analysis-chart-panel,html.fc-de
 .analysis-formula[open] > div { position:absolute; right:0; top:24px; width:min(420px,75vw); max-height:45vh; overflow:auto; padding:16px; z-index:30; border:1px solid var(--fc-line); background:var(--fc-surface); border-radius:10px; box-shadow:var(--fc-shadow); white-space:pre-line; }
 .workspace-drawer .analysis-filters { display:grid; grid-template-columns:1fr; gap:16px; }
 .workspace-drawer .analysis-field { display:grid; }
-@media(min-width:1100px) and (min-height:700px) {
- html.fc-design #analytics-view:not([hidden]) { overflow:hidden; }
- #analytics-root { height:100%; min-height:0; }
- .analysis-workbench { height:100%; min-height:0; display:grid; grid-template-rows:auto minmax(210px,1fr) minmax(150px,.55fr) auto; }
- .analysis-main { min-height:0; align-items:stretch; }
+/* 图表高度由窗口高度决定，结果列表固定 292px 并自带滚动。
+   以前把整页塞进一屏，图表行是 minmax(0,1fr)+min-height:0，
+   窗口一矮（1366×768 只剩 98px）散点图就被压成一条线，宁可可整页滚动。 */
+@media(min-width:1100px) {
  .analysis-chart-panel { display:flex; flex-direction:column; min-height:0; }
- .analysis-chart-head { flex-shrink:0; }
- .analysis-chart { flex:1; height:100%; min-height:0; }
- .analysis-detail { min-height:0; overflow:auto; }
- .analysis-table-panel { min-height:0; display:flex; flex-direction:column; overflow:hidden; border-top:1px solid var(--fc-line); }
+ .analysis-chart-head { flex:0 0 auto; }
+ .analysis-chart { flex:0 0 auto; }
+ .analysis-table-panel { min-height:0; display:flex; flex-direction:column; height:292px; overflow:hidden; border-top:1px solid var(--fc-line); }
  .analysis-table-scroll { flex:1; min-height:0; overflow:auto; }
  .analysis-list-tools,.analysis-pager { flex-shrink:0; }
+ .analysis-detail { min-height:0; overflow:auto; }
  .analysis-exclusions { min-height:0; max-height:120px; overflow:auto; }
 }
+
+/* 分析图可读性：控件收成一行，图例与说明各归其位 */
+#analytics-view .analysis-chart-controls { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-left:auto; }
+#analytics-view .analysis-chart-head .analysis-view-mode { display:flex; align-items:center; gap:2px; padding:2px; border:1px solid var(--fc-line); border-radius:10px; background:var(--fc-surface); }
+#analytics-view .analysis-chart-head .analysis-projection { display:flex; gap:2px; margin-left:2px; padding-left:6px; border-left:1px solid var(--fc-line); }
+#analytics-view .analysis-chart-group { display:flex; gap:2px; padding:2px; border:1px solid var(--fc-line); border-radius:10px; background:var(--fc-surface); }
+#analytics-view .analysis-chart-head button { min-height:30px; padding:3px 10px; border:0; border-radius:7px; background:transparent; font-size:12.5px; }
+#analytics-view .analysis-chart-head button[aria-pressed="true"] { background:var(--fc-accent-soft); color:var(--fc-accent); box-shadow:inset 0 0 0 1px var(--fc-accent); }
+#analytics-view .analysis-chart-head .analysis-settings-button { min-height:34px; padding:4px 14px; border:1px solid var(--fc-accent); border-radius:9px; background:var(--fc-accent); color:var(--fc-on-accent); font-size:13.5px; }
+#analytics-view .analysis-chart-foot { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:8px 6px 0; color:var(--fc-muted); font-size:12px; }
+#analytics-view .analysis-chart-foot .analysis-formula { margin-left:auto; padding:0; }
+#analytics-view .analysis-chart-foot .analysis-formula summary { font-size:12px; }

@@ -1,2 +1,27 @@
-/* The coaching workspace uses the same light canvas for charts and controls. */
-document.documentElement.dataset.theme = 'light';
+/* Runs before styles to keep the saved/system theme stable during first paint. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const labels = { system: '跟随系统', light: '浅色', dark: '深色' };
+  let preference = 'light';
+  try { const saved = localStorage.getItem('fc-theme'); if (Object.hasOwn(labels, saved)) preference = saved; } catch (_) { /* Private browsing may deny storage. */ }
+  function apply() {
+    root.dataset.theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
+    const control = document.getElementById('theme-mode');
+    if (control) control.value = preference;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = root.dataset.theme === 'dark' ? '#17161c' : '#f5f5f8';
+  }
+  apply();
+  system.addEventListener('change', apply);
+  document.addEventListener('DOMContentLoaded', () => {
+    apply();
+    document.getElementById('theme-mode')?.addEventListener('change', event => {
+      if (!Object.hasOwn(labels, event.target.value)) return;
+      preference = event.target.value;
+      try { localStorage.setItem('fc-theme', preference); } catch (_) { /* Theme still works without persistence. */ }
+      apply();
+    });
+  });
+})();

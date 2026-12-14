@@ -32,6 +32,19 @@
   function escape(value) { return String(value==null?'':value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
   function metric(axis) { return state.metrics.find(item=>item.code===config()[axis]); }
   function metricName(axis) { const definition=metric(axis);return definition?`${coach.metric(definition.code,definition.label)}${config().valueMode==='per90'?' / 90分钟':''}`:axis.toUpperCase(); }
+  // 指标标签自带 FPL/PL 前缀，直接放到坐标轴上又长又难认；这里去掉前缀，重名时补来源标记。
+  const SOURCE_TAG={FPL_R2:'FPL',PL_R4:'PL'};
+  function stripSource(label) { return String(label||'').replace(/^(?:FPL|PL)\s*/,'').trim(); }
+  function metricShort(axis) {
+    const definition=metric(axis);if(!definition)return axis.toUpperCase();
+    const base=stripSource(definition.label)||String(definition.label);
+    const duplicated=state.metrics.filter(item=>stripSource(item.label)===base).length>1;
+    const tag=duplicated?`（${SOURCE_TAG[definition.source]||definition.source||'来源'}）`:'';
+    return base+tag+(config().valueMode==='per90'?'/90':''); }
+  function shortName(name) { const parts=String(name||'').trim().split(/\s+/);return parts.length>1?parts[parts.length-1]:parts[0]||''; }
+  // 位置配色：同一批球员里先按位置分色，读者能立刻看出前锋/中场/后卫的分布差异。
+  const POSITIONS=[{key:'GKP',label:'门将',color:'#c99327'},{key:'DEF',label:'后卫',color:'#4179bd'},{key:'MID',label:'中场',color:'#2f9068'},{key:'FWD',label:'前锋',color:'#c05240'},{key:'UNKNOWN',label:'位置未知',color:'#8e8e8e'}];
+  function positionKey(point) { const value=String(point&&point.position||'UNKNOWN').toUpperCase();return POSITIONS.some(item=>item.key===value)?value:'UNKNOWN'; }
   function exclusionReason(reason) { const code=String(reason||'');const labels={BELOW_MIN_MINUTES:'低于出场分钟下限',MINUTES_UNKNOWN:'出场分钟缺失',POSITION_FILTER:'不符合位置筛选',TEAM_FILTER:'不符合球队筛选'};if(labels[code])return labels[code];const match=/^MISSING_([XYZ]):(.+)$/.exec(code);if(match){const definition=state.metrics.find(item=>item.code===match[2]);return `${match[1]} 轴缺少${definition?definition.label:match[2]}`;}return code||'原因未提供'; }
   function media(point,className) { if(window.fcMedia&&typeof window.fcMedia.image==='function')return window.fcMedia.image('player',point.id,point.name,className);const fallback=node('span',className,point.name.slice(0,1));fallback.setAttribute('aria-label',point.name);return fallback; }
   function mount() {
@@ -48,21 +61,37 @@
     el.position=select('analysis-position');filters.append(field('位置',el.position));
     el.team=select('analysis-team');filters.append(field('所属球队',el.team));
     el.search=node('input');el.search.id='analysis-search';el.search.type='search';el.search.placeholder='仅高亮球员';filters.append(field('姓名搜索',el.search));toolbar.append(filters);
-    const actions=node('div','analysis-actions');el.apply=button('应用筛选',()=>applyFilters(),'analysis-apply');actions.append(el.apply);
-    const viewModes=node('div','analysis-view-mode');viewModes.setAttribute('aria-label','图表维度');el.modes={};[['2d','二维'],['3d','三维']].forEach(([mode,label])=>{const control=button(label,()=>setDimension(mode));el.modes[mode]=control;viewModes.append(control);});actions.append(viewModes);
-    el.projections=node('div','analysis-projection');[['xy','XY'],['xz','XZ'],['yz','YZ']].forEach(([projection,label])=>{const control=button(label,()=>setProjection(projection));control.dataset.projection=projection;el.projections.append(control);});actions.append(el.projections);
-    el.reset=button('重置视角',()=>{state.camera=null;state.dragMode=null;queuePlot(true);});actions.append(el.reset);toolbar.append(actions);
+    const actions=node('div','analysis-actions');el.apply=button('应用筛选',()=>applyFilters(),'analysis-apply');actions.append(el.apply);toolbar.append(actions);
+    // 维度、投影、缩放、拖动全部收进图上方一行紧凑控件，给图形留出纵向空间。
+    el.reset=button('重置',()=>{state.camera=null;state.dragMode=null;queuePlot(true);});el.reset.title='重置视角与拖动方式';
+    el.rotate=button('旋转',()=>setDragMode('orbit'));el.rotate.title='三维：拖拽旋转';
+    el.pan=button('平移',()=>setDragMode('pan'));el.pan.title='拖拽平移画面';
+    el.fullscreen=button('全屏',()=>toggleFullscreen(),'analysis-fullscreen');
     el.status=node('div','analysis-status');el.status.setAttribute('role','status');toolbar.append(el.status);
     el.locks=node('div','analysis-locks');toolbar.append(el.locks);shell.append(toolbar);
     const main=node('div','analysis-main'), chartPanel=node('section','analysis-chart-panel'), chartHead=node('div','analysis-chart-head');
     el.summary=node('span','analysis-summary');chartHead.append(el.summary);
-    chartHead.append(button('放大',()=>zoomView(0.8)),button('缩小',()=>zoomView(1.25)),el.reset);el.rotate=button('旋转',()=>setDragMode('orbit'));chartHead.append(el.rotate);
-    el.pan=button('平移',()=>setDragMode('pan'));chartHead.append(el.pan);chartPanel.append(chartHead);
+    const controls=node('div','analysis-chart-controls');
+    const viewModes=node('div','analysis-view-mode');viewModes.setAttribute('aria-label','图表维度');el.modes={};
+    [['2d','二维'],['3d','三维']].forEach(([mode,label])=>{const control=button(label,()=>setDimension(mode));el.modes[mode]=control;viewModes.append(control);});
+    el.projections=node('div','analysis-projection');el.projections.setAttribute('aria-label','投影平面');
+    [['xy','XY'],['xz','XZ'],['yz','YZ']].forEach(([projection,label])=>{const control=button(label,()=>setProjection(projection));control.dataset.projection=projection;control.title=`二维投影到 ${label} 平面`;el.projections.append(control);});
+    viewModes.append(el.projections);controls.append(viewModes);
+    const zoomGroup=node('div','analysis-chart-group');zoomGroup.append(button('放大',()=>zoomView(0.8)),button('缩小',()=>zoomView(1.25)),el.reset);controls.append(zoomGroup);
+    const dragGroup=node('div','analysis-chart-group');dragGroup.append(el.rotate,el.pan);controls.append(dragGroup);
+    el.group = button('按位置分色', () => {
+      state.byPosition = !state.byPosition;
+      el.group.setAttribute('aria-pressed', String(state.byPosition));
+      if (state.data) queuePlot();
+    });
+    el.group.setAttribute('aria-pressed','false');
+    controls.append(el.group,el.fullscreen);chartHead.append(controls);chartPanel.append(chartHead);
     el.chart=node('div','analysis-chart');el.chart.id='analysis-plot';el.chart.setAttribute('role','img');el.chart.setAttribute('aria-label','球员指标散点图');chartPanel.append(el.chart);
     el.chart.addEventListener('webglcontextlost',event=>{event.preventDefault();if(config().dimension==='3d')fallback2D('三维图形上下文已丢失，已切换二维。');},true);
     el.hover=node('aside','coach-plot-tip');
     el.hover.hidden=true; el.hover.setAttribute('role','tooltip');
     (document.body || chartPanel).append(el.hover);
+    const chartFoot=node('div','analysis-chart-foot');el.hint=node('span','analysis-hint');chartFoot.append(el.hint);chartPanel.append(chartFoot);
     main.append(chartPanel);el.detail=node('dialog','analysis-detail');el.detail.setAttribute('aria-label','球员分析详情');
     el.detail.addEventListener('cancel',event=>{event.preventDefault();closeDetail();});
     el.detail.addEventListener('click',event=>{if(event.target===el.detail&&event.clientX!==undefined){const r=el.detail.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDetail();}});
@@ -84,7 +113,7 @@
       analysisDrawer.content.append(filters);el.apply.hidden=true;
       filters.addEventListener('change',event=>{if(analysisDrawer.dialog.open){if(event.target===el.preset){const pair=el.preset.value.split('|');if(pair.length===2){el.x.value=pair[0];el.y.value=pair[1];}}event.stopPropagation();}},true);
     }
-    el.sources.classList.add('analysis-formula');el.sources.querySelector('summary').textContent='计算公式与口径';chartHead.append(el.sources);
+    el.sources.classList.add('analysis-formula');el.sources.querySelector('summary').textContent='计算公式与口径';chartFoot.append(el.sources);
 
     el.context.addEventListener('change',()=>{const cfg=config();if(state.domain==='REAL')cfg.seasonId=el.context.value;else cfg.snapshotId=el.context.value;cfg.teamId='';persist();initializeContext();});
     [el.x,el.y,el.z,el.position,el.team,el.minutes].forEach(control=>control.addEventListener('change',()=>applyFilters()));
@@ -241,22 +270,57 @@
       missing.forEach(code=>copy.append(node('span','',coach.metric(code)+' · 赛季　'+number(stats[code]))));place();
     },200);
   }
-  function theme() { const style=getComputedStyle(document.documentElement),color=name=>style.getPropertyValue(name).trim();return {text:color('--fc-text')||'#eee',muted:color('--fc-muted')||'#aaa',line:color('--fc-line')||'#444',accent:color('--fc-accent')||'#ad8be1',surface:color('--fc-surface')||'#222',warning:color('--fc-warning')||'#e1b65c',success:color('--fc-success')||'#7dc9af'}; }
-  function traces() {
+  function theme() { const style=getComputedStyle(document.documentElement),color=name=>style.getPropertyValue(name).trim();return {text:color('--fc-text')||'#eee',muted:color('--fc-muted')||'#aaa',line:color('--fc-line')||'#444',accent:color('--fc-accent')||'#8bb6e1',surface:color('--fc-surface')||'#222',warning:color('--fc-warning')||'#e1b65c',success:color('--fc-success')||'#7dc9af'}; }
+  // 按位置拆成多条轨迹：颜色区分位置，图例可点选隐藏某组，先看结构再看个体。
+  function coachTraces() {
     const cfg=config(),colors=theme(),three=cfg.dimension==='3d',fields=model.axes(cfg.dimension,cfg.projection),representatives=new Set((state.data&&state.data.representativeIds||[]).slice(0,20));
     const labelId=state.focusedId || state.points.find(p=>state.search && model.matches(p,state.search))?.id || state.locks.find(lock=>lock.domain===cfg.domain)?.id || [...representatives][0];
     const trace=(rows,color,size,labels=false)=>({...model.coordinates(rows,cfg.dimension,cfg.projection),type:three?'scatter3d':'scatter',mode:labels?'markers+text':'markers',customdata:rows.map(point=>point.id),text:rows.map((point,index)=>labels&&point.id===labelId?escape(point.name):''),textposition:rows.map((_,index)=>['top center','bottom center','middle right','middle left'][index%4]),textfont:{color:colors.text,size:11},marker:{color,size,opacity:labels?.95:.42,line:{color:colors.surface,width:labels?1:0}},hovertext:rows.map(point=>`${escape(point.name)}<br>${escape(point.teamNames.map(coach.team).join(' / '))}<br>${fields.map(axis=>`${escape(metricName(axis))}: ${number(point[axis])}`).join('<br>')}`),hoverinfo:'none',showlegend:false});
     const highlighted=state.points.filter(point=>state.search&&model.matches(point,state.search)||point.id===state.focusedId||state.locks.some(lock=>lock.domain===state.domain&&lock.id===point.id));const highlightedIds=new Set(highlighted.map(point=>point.id));
-    const out=[trace(state.points,colors.muted,three?3:6)];const reps=state.points.filter(point=>representatives.has(point.id)&&!highlightedIds.has(point.id));if(reps.length)out.push(trace(reps,'#0A2E25',three?4:8,true));
+    const out=[trace(state.points,colors.muted,three?3:6)];const reps=state.points.filter(point=>representatives.has(point.id)&&!highlightedIds.has(point.id));if(reps.length)out.push(trace(reps,colors.accent,three?4:8,true));
     if(highlighted.length)out.push(trace(highlighted,'#EE6C29',three?6:12,true));return out;
   }
+  function traces() {
+    if (!state.byPosition) return coachTraces();
+    const cfg=config(),colors=theme(),three=cfg.dimension==='3d',fields=model.axes(cfg.dimension,cfg.projection);
+    const representatives=new Set((state.data&&state.data.representativeIds||[]).slice(0,three?12:24));
+    // 只给明显偏离中位的代表球员加文字：密集堆在中间的那批人标出来反而互相压字。
+    const notable=point=>['X','Y','Z'].some(axis=>{const value=point[`percentile${axis}`];return typeof value==='number'&&Math.abs(value-50)>=35;});
+    const highlighted=state.points.filter(point=>(state.search&&model.matches(point,state.search))||point.id===state.focusedId||state.locks.some(lock=>lock.domain===state.domain&&lock.id===point.id));
+    const highlightedIds=new Set(highlighted.map(point=>point.id));
+    const tip=rows=>rows.map(point=>`<b>${escape(point.name)}</b><br>${escape(point.teamNames.join(' / ')||'球队未提供')}<br>${fields.map(axis=>`${escape(metricName(axis))}: ${number(point[axis])}`).join('<br>')}`);
+    const out=[];
+    POSITIONS.forEach(group=>{
+      const rows=state.points.filter(point=>positionKey(point)===group.key);if(!rows.length)return;
+      const labels=rows.map(point=>!highlightedIds.has(point.id)&&representatives.has(point.id)&&notable(point));
+      // 标注交错到上下左右四个方向，避免几名代表球员坐标接近时文字叠在一起。
+      let slot=0;const anchors=rows.map((point,index)=>{if(!labels[index])return 'top center';return ['top center','bottom center','middle right','middle left'][(slot++)%4];});
+      out.push({...model.coordinates(rows,cfg.dimension,cfg.projection),type:three?'scatter3d':'scatter',mode:'markers+text',name:`${group.label} ${rows.length}`,legendgroup:group.key,
+        text:rows.map((point,index)=>labels[index]?escape(three?shortName(point.name):point.name):''),textposition:anchors,textfont:{color:colors.text,size:three?10.5:11.5},cliponaxis:false,
+        customdata:rows.map(point=>point.id),hovertext:tip(rows),hoverinfo:'none',
+        marker:{color:group.color,size:rows.map((point,index)=>labels[index]?(three?4.4:9):(three?2.8:6)),opacity:three?.72:.52,line:{color:colors.surface,width:rows.map((point,index)=>labels[index]?1.2:0)}}});
+    });
+    if(highlighted.length)out.push({...model.coordinates(highlighted,cfg.dimension,cfg.projection),type:three?'scatter3d':'scatter',mode:'markers+text',name:'高亮',legendgroup:'focus',showlegend:false,
+      text:highlighted.map(point=>escape(three?shortName(point.name):point.name)),textposition:'top center',textfont:{color:colors.text,size:12.5},cliponaxis:false,
+      customdata:highlighted.map(point=>point.id),hovertext:tip(highlighted),hoverinfo:'none',
+      marker:{color:colors.warning,size:three?6.5:12,opacity:1,line:{color:colors.surface,width:1.6}}});
+    return out;
+  }
   function layout(reset) {
-    const cfg=config(),colors=theme(),fields=model.axes(cfg.dimension,cfg.projection),axis=field=>({title:{text:escape(metricName(field)),font:{size:13}},color:colors.muted,gridcolor:'rgba(10,46,37,.16)',zerolinecolor:colors.line,automargin:true,showspikes:false,...(cfg.domain==='GAME'?{range:[0,100],autorange:false}:{})});
-    const options={autosize:true,paper_bgcolor:colors.surface,plot_bgcolor:colors.surface,font:{family:'Segoe UI, Microsoft YaHei, sans-serif',color:colors.text},margin:{l:62,r:30,t:32,b:62},hovermode:'closest',showlegend:false,uirevision:reset?Date.now():model.fingerprint(cfg,state.releaseId),dragmode:state.dragMode||(cfg.dimension==='3d'?'orbit':'pan')};
-    if(cfg.dimension==='3d'){options.scene={dragmode:state.dragMode||'orbit',xaxis:axis('x'),yaxis:axis('y'),zaxis:axis('z'),aspectmode:'cube',bgcolor:colors.surface,camera:state.camera||{eye:{x:1.5,y:1.5,z:1.2}}};return options;}
-    options.xaxis=axis(fields[0]);options.yaxis=axis(fields[1]);options.xaxis.griddash=options.yaxis.griddash='dot';const mx=model.median(state.points.map(point=>point[fields[0]])),my=model.median(state.points.map(point=>point[fields[1]]));options.shapes=[];
-    if(mx!==null)options.shapes.push({type:'line',x0:mx,x1:mx,y0:0,y1:1,yref:'paper',line:{color:colors.line,width:1,dash:'dot'}});
-    if(my!==null)options.shapes.push({type:'line',y0:my,y1:my,x0:0,x1:1,xref:'paper',line:{color:colors.line,width:1,dash:'dot'}});
+    const cfg=config(),colors=theme(),fields=model.axes(cfg.dimension,cfg.projection),three=cfg.dimension==='3d';
+    const magnitude=field=>{let max=0;state.points.forEach(point=>{const value=model.finite(point[field]);if(value!==null)max=Math.max(max,Math.abs(value));});return max;};
+    const axis=field=>{const max=magnitude(field);const tickformat=max>=1000?'~s':max>=10?'.0f':max>=1?'.1f':'.2f';return {title:{text:escape(metricShort(field)),font:{size:12}},color:colors.muted,gridcolor:colors.line,gridwidth:1,zeroline:false,tickfont:{size:10.5},tickformat,automargin:true,showspikes:false,...(cfg.domain==='GAME'?{range:[0,100],autorange:false}:{})};};
+    const groups=new Set(state.points.map(positionKey)).size;
+    const options={autosize:true,paper_bgcolor:colors.surface,plot_bgcolor:colors.surface,font:{family:'Segoe UI, Microsoft YaHei, sans-serif',color:colors.text},
+      margin:three?{l:30,r:14,t:38,b:16}:{l:66,r:24,t:44,b:64},hovermode:'closest',
+      hoverlabel:{bgcolor:colors.surface,bordercolor:colors.line,font:{color:colors.text,size:12},align:'left'},
+      showlegend:Boolean(state.byPosition && groups>1),legend:{orientation:'h',x:three?0.5:0,xanchor:three?'center':'left',y:1.004,yanchor:'bottom',font:{size:11.5},bgcolor:'rgba(0,0,0,0)',itemsizing:'constant',traceorder:'normal'},
+      uirevision:reset?Date.now():model.fingerprint(cfg,state.releaseId),dragmode:state.dragMode||(three?'orbit':'pan')};
+    if(three){options.scene={dragmode:state.dragMode||'orbit',xaxis:axis('x'),yaxis:axis('y'),zaxis:axis('z'),aspectmode:'manual',aspectratio:{x:1,y:1,z:.9},bgcolor:colors.surface,camera:state.camera||{eye:{x:1.3,y:1.35,z:1}}} ;return options;}
+    options.xaxis=axis(fields[0]);options.yaxis=axis(fields[1]);
+    const mx=model.median(state.points.map(point=>point[fields[0]])),my=model.median(state.points.map(point=>point[fields[1]]));options.shapes=[];
+    if(mx!==null)options.shapes.push({type:'line',x0:mx,x1:mx,y0:0,y1:1,yref:'paper',layer:'below',line:{color:colors.line,width:1,dash:'dot'}});
+    if(my!==null)options.shapes.push({type:'line',y0:my,y1:my,x0:0,x1:1,xref:'paper',layer:'below',line:{color:colors.line,width:1,dash:'dot'}});
     const pair=new Set(fields.map(field=>cfg[field]));
     if(mx!==null && my!==null && state.points.length>1){
       const attacking=pair.has('expectedGoals') && pair.has('expectedAssists');
@@ -267,16 +331,30 @@
     return options;
   }
   function setDragMode(mode) { if(!window.Plotly)return;if(config().dimension==='3d'&&!['orbit','pan'].includes(mode))return;state.dragMode=mode;[el.pan,el.rotate].forEach((control,i)=>control?.setAttribute('aria-pressed',String(state.dragMode===['pan','orbit'][i])));window.Plotly.relayout(el.chart,config().dimension==='3d'?{'scene.dragmode':state.dragMode}:{dragmode:state.dragMode}); }
-  function zoomView(factor) { if(!window.Plotly||!state.data)return;const full=el.chart._fullLayout||el.chart.layout||{};if(config().dimension==='3d'){const camera=state.camera||full.scene?.camera||{eye:{x:1.5,y:1.5,z:1.2}};state.camera={...camera,eye:model.zoom3D(camera.eye,factor)};window.Plotly.relayout(el.chart,{'scene.camera':state.camera});}else{const ranges=model.zoom2D({xRange:full.xaxis?.range,yRange:full.yaxis?.range},factor);window.Plotly.relayout(el.chart,{'xaxis.range':ranges.xRange,'yaxis.range':ranges.yRange,'xaxis.autorange':false,'yaxis.autorange':false});} }
+  function zoomView(factor) { if(!window.Plotly||!state.data)return;const full=el.chart._fullLayout||el.chart.layout||{};if(config().dimension==='3d'){const camera=state.camera||full.scene?.camera||{eye:{x:1.3,y:1.35,z:1}};state.camera={...camera,eye:model.zoom3D(camera.eye,factor)};window.Plotly.relayout(el.chart,{'scene.camera':state.camera});}else{const ranges=model.zoom2D({xRange:full.xaxis?.range,yRange:full.yaxis?.range},factor);window.Plotly.relayout(el.chart,{'xaxis.range':ranges.xRange,'yaxis.range':ranges.yRange,'xaxis.autorange':false,'yaxis.autorange':false});} }
+  function setFullscreen(active) {
+    if (!document.body || !active && !document.body.classList.contains('fc-analysis-fullscreen')) return;
+    document.body.classList.toggle('fc-analysis-fullscreen',Boolean(active));
+    if(el.fullscreen){el.fullscreen.textContent=active?'退出全屏':'全屏';el.fullscreen.setAttribute('aria-pressed',String(Boolean(active)));}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(state.active&&window.Plotly&&el.chart&&el.chart.data)window.Plotly.Plots.resize(el.chart);}));
+  }
+  function toggleFullscreen() { setFullscreen(!document.body.classList.contains('fc-analysis-fullscreen')); }
 
   function fallback2D(message) { config().dimension='2d';config().projection='xy';state.camera=null;syncControls();persist();status(message,true);queuePlot(true); }
   function webglAvailable() { if(webglSupport!==null)return webglSupport;const canvas=document.createElement('canvas');if(typeof canvas.getContext!=='function')return true;try{const context=canvas.getContext('webgl2')||canvas.getContext('webgl')||canvas.getContext('experimental-webgl');webglSupport=Boolean(context);if(context){const extension=context.getExtension('WEBGL_lose_context');if(extension)extension.loseContext();}return webglSupport;}catch(_){webglSupport=false;return false;} }
+  function updateHint() {
+    const cfg=config();
+    el.hint.textContent=cfg.dimension==='3d'
+      ?'拖拽旋转视角 · 点击圆点查看球员'
+      :`虚线为样本中位数 · 点击圆点查看球员${cfg.valueMode==='per90'?' · 数值为每 90 分钟':''}`;
+  }
   function queuePlot(reset=false) {
     const revision=++state.plotRevision;if(!state.active)return;plotQueue=plotQueue.catch(()=>{}).then(async()=>{
       if(revision!==state.plotRevision||!state.active||!state.data)return;
       if(!window.Plotly){status('图表组件未加载，球员列表仍可查看。',true);el.chart.textContent='图表组件不可用。';return;}
       if(!state.points.length){purge();el.chart.textContent='当前筛选没有有效坐标。';return;}
       if(config().dimension==='3d'&&!webglAvailable()){fallback2D('当前浏览器不支持三维图形，已切换二维。');return;}
+      updateHint();el.chart.classList.toggle('is-3d',config().dimension==='3d');
       try {
         await window.Plotly.react(el.chart,traces(),layout(reset),{responsive:false,scrollZoom:false,doubleClick:false,displaylogo:false,displayModeBar:false,showTips:false});
         if(revision!==state.plotRevision||!state.active){purge();return;}
@@ -290,7 +368,8 @@
   }
   window.addEventListener('scroll',hideHover,true);
   mount();
-  window.addEventListener('fc:navigate',event=>{const active=event.detail&&event.detail.view==='analytics';if(active){state.active=true;if(state.ready&&state.data)queuePlot(true);else initialize();}else if(state.active){state.active=false;closeDetail();structureGate.invalidate();dataGate.invalidate();state.plotRevision++;purge();}});
+  window.addEventListener('fc:navigate',event=>{const active=event.detail&&event.detail.view==='analytics';if(active){state.active=true;if(state.ready&&state.data)queuePlot(true);else initialize();}else if(state.active){state.active=false;setFullscreen(false);closeDetail();structureGate.invalidate();dataGate.invalidate();state.plotRevision++;purge();}});
+  window.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.body.classList.contains('fc-analysis-fullscreen')){event.preventDefault();setFullscreen(false);}});
   window.addEventListener('fc:release',event=>{const id=event.detail&&event.detail.releaseId||null;if(id===state.releaseId)return;state.releaseId=id;invalidate();if(state.active)initialize();});
   window.addEventListener('fc:analysis-focus',event=>openAnalysisFocus(event.detail));
   window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{if(state.active&&window.Plotly&&el.chart.data)window.Plotly.Plots.resize(el.chart);});});

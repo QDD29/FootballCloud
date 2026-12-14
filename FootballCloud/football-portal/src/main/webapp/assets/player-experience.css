@@ -1,0 +1,249 @@
+@charset "UTF-8";
+/* 2026-12-03 阅读体验调整：球员比较、能力热力图、球队详情、分析全屏。 */
+
+/* 球员比较：筛选与表格同处一条滚动流，单屏可见行数尽量多。 */
+html.fc-design #game-view .fc-compare-detail-controls { align-items:center; gap:10px; }
+html.fc-design #game-view .fc-compare-count { color:var(--fc-muted); font-size:13px; }
+html.fc-design #game-view .fc-compare-table-tools { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:0; padding:12px 14px; border-bottom:1px solid var(--fc-line); background:var(--fc-surface-soft); border-radius:12px 12px 0 0; }
+html.fc-design #game-view .fc-compare-table-tools .fc-compare-tabs { padding:3px; }
+html.fc-design #game-view .fc-compare-table-tools .fc-compare-tabs button { min-height:32px; padding:5px 12px; font-size:13px; }
+html.fc-design #game-view .fc-compare-attribute-filter { flex:1 1 220px; width:auto; max-width:340px; min-height:34px; padding:6px 11px; border:1px solid var(--fc-line); border-radius:9px; color:var(--fc-text); background:var(--fc-surface); font:inherit; font-size:13px; }
+html.fc-design #game-view .fc-compare-diff-toggle { display:inline-flex; align-items:center; gap:8px; color:var(--fc-muted); font-size:13px; cursor:pointer; }
+html.fc-design #game-view .fc-compare-diff-toggle input { width:15px; height:15px; min-height:0; margin:0; }
+html.fc-design #game-view .compare-table-wrap { max-height:none; overflow:visible; border:1px solid var(--fc-line); border-radius:12px; }
+html.fc-design #game-view .compare-table { width:100%; min-width:560px; border-collapse:separate; border-spacing:0; font-size:14px; }
+html.fc-design #game-view .compare-table th:first-child { width:34%; }
+html.fc-design #game-view .compare-table th:last-child { width:92px; }
+html.fc-design #game-view .compare-table th { position:sticky; top:0; z-index:2; padding:10px 12px; color:var(--fc-muted); background:var(--fc-surface-soft); border-bottom:1px solid var(--fc-line); font-weight:600; white-space:nowrap; }
+html.fc-design #game-view .compare-table td { padding:8px 12px; border-bottom:1px solid var(--fc-line); vertical-align:middle; }
+html.fc-design #game-view .compare-table tbody tr:nth-child(even) { background:color-mix(in srgb,var(--fc-surface-soft) 55%,var(--fc-surface)); }
+html.fc-design #game-view .compare-table tbody tr:hover { background:var(--fc-accent-soft); }
+html.fc-design #game-view .compare-table tbody tr[hidden] { display:none; }
+html.fc-design #game-view .compare-table td.number { text-align:right; font-variant-numeric:tabular-nums; }
+html.fc-design #game-view .compare-table td.number.is-best { color:var(--fc-success); font-weight:750; }
+html.fc-design #game-view .compare-table td:last-child { text-align:right; color:var(--fc-muted); }
+html.fc-design #game-view .compare-table td.missing { color:var(--fc-muted); }
+html.fc-design #game-view .fc-compare-hero-info h3 { font-size:clamp(17px,1.55vw,23px); }
+html.fc-design #game-view .fc-compare-ratings span { font-size:13px; }
+/* 比较头部压扁，把纵向空间让给属性表。 */
+html.fc-design #game-view .fc-compare-heroes { gap:14px; }
+html.fc-design #game-view .fc-compare-hero { grid-template-columns:88px minmax(0,1fr); column-gap:10px; height:160px; padding:0 12px 0 10px; border-radius:16px; }
+html.fc-design #game-view .fc-compare-portrait { width:88px; min-width:88px; max-width:88px; height:132px; }
+html.fc-design #game-view .fc-compare-player-index { left:10px; top:10px; width:24px; height:24px; font-size:12px; }
+html.fc-design #game-view .fc-compare-hero-info { grid-template-rows:26px 48px 30px; gap:6px; padding:12px 0; }
+html.fc-design #game-view .fc-compare-hero-info h3 { font-size:clamp(15px,1.25vw,19px); height:2.6em; }
+html.fc-design #game-view .fc-compare-ratings { font-size:11px; gap:4px; }
+html.fc-design #game-view .fc-compare-ratings span { padding:5px 2px; font-size:11.5px; }
+html.fc-design #game-view .fc-compare-details { margin-top:16px; padding:18px 18px 14px; border-radius:16px; }
+html.fc-design #game-view .fc-compare-visuals { margin-top:14px; border:1px solid var(--fc-line); border-radius:16px; background:var(--fc-surface); }
+html.fc-design #game-view .fc-compare-visuals > summary { padding:14px 18px; color:var(--fc-text); font-size:15px; font-weight:650; cursor:pointer; }
+html.fc-design #game-view .fc-compare-visuals[open] > summary { border-bottom:1px solid var(--fc-line); }
+html.fc-design #game-view .fc-compare-visuals > .fc-compare-board { margin:16px 18px 0; padding:16px; }
+html.fc-design #game-view .fc-compare-visuals > .fc-compare-radars { margin:16px 18px 18px; }
+html.fc-design #game-view .fc-compare-axis-row { min-height:74px; padding-block:10px; }
+html.fc-design #game-view .fc-compare-axis-values { margin-top:10px; font-size:14px; }
+html.fc-design #game-view .fc-compare-axis-rail { margin-top:10px; }
+
+/* 能力热力图：FC 数值字段的强度分布，不冒充跑位热区。 */
+.fc-attribute-heatmap,.profiles-heatmap { margin:18px 0 22px; padding:18px; border:1px solid var(--fc-line); border-radius:14px; background:var(--fc-surface); min-width:0; }
+.fc-attribute-heatmap[hidden] { display:none; }
+.fc-heat-heading,.profiles-heatmap > h3 { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:0 0 8px; color:var(--fc-text); font-size:18px; font-weight:700; }
+.profiles-heatmap > h3 { margin-bottom:8px; }
+.fc-heat-heading .subtle { font-size:13px; font-weight:400; }
+.fc-heat-legend,.profiles-heat-legend { display:flex; align-items:center; gap:8px; margin-left:auto; color:var(--fc-muted); font-size:12px; }
+.fc-heat-ramp,.profiles-heat-ramp { display:inline-block; width:96px; height:9px; border:1px solid var(--fc-line); border-radius:99px; background:linear-gradient(90deg,var(--fc-surface-soft),var(--fc-accent)); }
+.fc-heat-note,.profiles-heat-note { margin:0 0 14px; color:var(--fc-muted); font-size:13px; line-height:1.6; }
+.fc-heat-summary,.profiles-heat-summary { display:grid; gap:4px; margin-bottom:16px; padding:10px 12px; border-radius:10px; background:var(--fc-surface-soft); color:var(--fc-text); font-size:13px; line-height:1.5; }
+.fc-heat-groups { display:grid; gap:14px; }
+.fc-heat-group,.profiles-heat-group { min-width:0; }
+.fc-heat-group h4,.profiles-heat-group h4 { display:flex; align-items:baseline; gap:8px; margin:0 0 8px; color:var(--fc-muted); font-size:13px; font-weight:600; }
+.fc-heat-group h4 small,.profiles-heat-group h4 small { font-size:11px; font-weight:400; }
+.fc-heat-cells,.profiles-heat-cells { display:grid; grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:7px; }
+.fc-heat-cell,.profiles-heat-cell { display:flex; align-items:center; justify-content:space-between; gap:6px; min-width:0; padding:8px 9px; border:1px solid var(--fc-line); border-radius:9px; background:color-mix(in srgb,var(--fc-accent) var(--heat-pct,12%),var(--fc-surface)); color:var(--fc-text); font-size:12px; }
+.fc-heat-cell span,.profiles-heat-cell span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fc-heat-cell strong,.profiles-heat-cell strong { color:var(--fc-accent); font-size:15px; font-variant-numeric:tabular-nums; }
+.profiles-detail .profiles-heatmap { margin:18px 0; }
+
+/* 球队详情：队徽、队名、射手和数据并排，去掉巨幅头像造成的遮挡。 */
+html.fc-design #real-view .real-team-hero { grid-template-columns:minmax(160px,.85fr) minmax(210px,.7fr) minmax(340px,1.5fr); align-items:center; gap:18px; min-height:0; padding:20px 22px; overflow:visible; }
+html.fc-design #real-view .real-team-identity { display:grid; grid-template-columns:84px minmax(0,1fr); align-items:center; gap:14px; min-width:0; }
+html.fc-design #real-view .real-team-hero-crest { width:84px; height:84px; object-fit:contain; }
+html.fc-design #real-view .real-team-hero-copy h2 { font-size:clamp(25px,2.5vw,36px); line-height:1.2; letter-spacing:-.02em; }
+html.fc-design #real-view .real-team-spotlight { display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:12px; width:100%; height:auto; min-width:0; }
+html.fc-design #real-view .real-team-hero-player { position:static; flex:0 0 76px; width:76px; height:96px; max-width:76px; object-fit:cover; object-position:top center; border-radius:12px; opacity:1; }
+html.fc-design #real-view .real-team-scorer { display:grid; gap:2px; width:auto; min-width:0; flex:1; padding:10px 12px; text-align:left; }
+html.fc-design #real-view .real-team-scorer small { font-size:11px; }
+html.fc-design #real-view .real-team-scorer strong { font-size:14px; }
+html.fc-design #real-view .real-team-scorer span { font-size:17px; }
+html.fc-design #real-view .real-team-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-content:center; gap:8px 10px; min-height:0; padding:14px 16px; }
+html.fc-design #real-view .real-team-facts > div { min-width:0; text-align:center; }
+html.fc-design #real-view .real-team-facts span { font-size:12px; }
+html.fc-design #real-view .real-team-facts strong { margin-top:2px; font-size:25px; line-height:1.25; }
+html.fc-design #real-view .real-team-record { grid-column:1/-1; margin:0; padding-top:8px; font-size:12px; }
+/* 点击球队后立即出现骨架，数据到位再替换，减少“点了没反应”的等待感。 */
+html.fc-design #real-view .real-team-skeleton { grid-template-columns:minmax(0,1fr); align-items:start; gap:16px; }
+html.fc-design #real-view .real-skeleton-lines { display:grid; gap:10px; max-width:520px; }
+html.fc-design #real-view .real-skeleton-lines span,
+html.fc-design #real-view .real-skeleton-block { display:block; border-radius:10px; background:linear-gradient(90deg,var(--fc-surface-soft),color-mix(in srgb,var(--fc-accent) 14%,var(--fc-surface-soft)),var(--fc-surface-soft)); background-size:200% 100%; animation:fc-skeleton 1.4s ease-in-out infinite; }
+html.fc-design #real-view .real-skeleton-lines span { height:12px; }
+html.fc-design #real-view .real-skeleton-lines span:nth-child(2) { width:72%; }
+html.fc-design #real-view .real-skeleton-lines span:nth-child(3) { width:44%; }
+html.fc-design #real-view .real-skeleton-body { display:grid; gap:16px; margin-top:18px; }
+html.fc-design #real-view .real-skeleton-block { height:150px; border:1px solid var(--fc-line); }
+@keyframes fc-skeleton { 0% { background-position:0% 50%; } 100% { background-position:-200% 50%; } }
+@media (prefers-reduced-motion: reduce) {
+ html.fc-design #real-view .real-skeleton-lines span,html.fc-design #real-view .real-skeleton-block { animation:none; }
+}
+@media(max-width:1199px) {
+ html.fc-design #real-view .real-team-hero { grid-template-columns:minmax(150px,1fr) minmax(220px,.8fr); gap:16px; }
+ html.fc-design #real-view .real-team-facts { grid-column:1/-1; }
+}
+@media(max-width:767px) {
+ html.fc-design #real-view .real-team-hero { grid-template-columns:minmax(0,1fr); }
+ html.fc-design #real-view .real-team-identity { grid-template-columns:64px minmax(0,1fr); }
+ html.fc-design #real-view .real-team-hero-crest { width:64px; height:64px; }
+ html.fc-design #real-view .real-team-spotlight { justify-content:flex-start; }
+ html.fc-design #real-view .real-team-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+/* 分析图：全屏模式只保留图表与工具条，Plotly 在切换后自动 resize。 */
+#analytics-view .analysis-fullscreen { color:var(--fc-accent); border-color:var(--fc-accent); background:var(--fc-accent-soft); font-weight:650; }
+body.fc-analysis-fullscreen #analytics-view { position:fixed; inset:0; z-index:90; padding:16px 24px 20px; background:var(--fc-bg); overflow:hidden; box-shadow:0 0 0 100vmax rgba(0,0,0,.12); }
+body.fc-analysis-fullscreen #analytics-root { height:100%; min-height:0; }
+body.fc-analysis-fullscreen .analysis-workbench { height:100%; min-height:0; grid-template-rows:auto minmax(0,1fr); gap:8px; }
+body.fc-analysis-fullscreen .analysis-toolbar { padding-bottom:6px; }
+body.fc-analysis-fullscreen .analysis-main { grid-template-columns:minmax(0,1fr); min-height:0; align-items:stretch; }
+body.fc-analysis-fullscreen .analysis-table-panel,body.fc-analysis-fullscreen .analysis-exclusions { display:none; }
+body.fc-analysis-fullscreen .analysis-chart-panel { display:flex; flex-direction:column; min-height:0; align-self:stretch; }
+body.fc-analysis-fullscreen .analysis-chart { flex:1; height:100%; min-height:0; }
+body.fc-analysis-fullscreen .analysis-chart-head { flex:0 0 auto; padding:4px 0 8px; }
+@media(max-width:767px) { body.fc-analysis-fullscreen #analytics-view { padding:10px 12px; } body.fc-analysis-fullscreen .analysis-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+@media(max-width:767px) {
+ html.fc-design #game-view .compare-table-wrap { overflow-x:auto; }
+ html.fc-design #game-view .fc-compare-hero { grid-template-columns:72px minmax(0,1fr); height:auto; min-height:132px; }
+ html.fc-design #game-view .fc-compare-portrait { width:72px; min-width:72px; max-width:72px; height:108px; }
+}
+
+/* 球员详情 · 活动区域热图：复用 FCPitchHeat，需自带球场容器样式 */
+html.fc-design .fc-pitch{position:relative;border-radius:12px;overflow:hidden;background:#dfe8e2;box-shadow:inset 0 0 0 1px rgba(20,50,34,.14)}
+html.fc-design .fc-pitch[data-pitch-theme="dark"]{background:#0d1a14;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+html.fc-design .fc-pitch-layers{position:relative;width:100%;aspect-ratio:3/2}
+html.fc-design .fc-pitch-heat,html.fc-design .fc-pitch-lines{position:absolute;inset:0;width:100%;height:100%;display:block}
+html.fc-design .fc-pitch-axis{position:absolute;left:10px;top:9px;display:flex;align-items:center;gap:7px;padding:3px 9px;border-radius:999px;font-size:11px;letter-spacing:.06em;background:rgba(12,24,18,.42);color:rgba(255,255,255,.92);backdrop-filter:blur(3px)}
+html.fc-design .fc-pitch-axis i{display:block;width:22px;height:1px;background:currentColor;position:relative}
+html.fc-design .fc-pitch-axis i::after{content:"";position:absolute;right:-1px;top:-3px;border:4px solid transparent;border-left-color:currentColor}
+
+html.fc-design .real-zone-host{display:grid;gap:12px}
+html.fc-design .real-zone{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.6fr);gap:18px;align-items:start}
+html.fc-design .real-zone-status{margin:0;padding:22px 16px;border:1px dashed var(--fc-line);border-radius:12px;color:var(--fc-muted);font-size:13px;text-align:center}
+html.fc-design .real-zone-panel{display:grid;gap:10px;min-width:0}
+html.fc-design .real-zone-caption{margin:0;color:var(--fc-muted);font-size:12.5px;line-height:1.6}
+html.fc-design .real-zone-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+html.fc-design .real-zone-row{display:grid;grid-template-columns:minmax(92px,auto) minmax(36px,1fr) auto auto;align-items:center;gap:8px;font-size:12.5px}
+html.fc-design .real-zone-name{color:var(--fc-text);white-space:nowrap}
+html.fc-design .real-zone-bar{height:7px;border-radius:999px;background:var(--fc-line);position:relative;overflow:hidden}
+html.fc-design .real-zone-bar::after{content:"";position:absolute;inset:0;width:calc(var(--zone-share,0) * 100%);border-radius:inherit;background:linear-gradient(90deg,#2f7fd4,#25b39a 55%,#e0a83a)}
+html.fc-design .real-zone-value{font-variant-numeric:tabular-nums;color:var(--fc-text)}
+html.fc-design .real-zone-share{min-width:44px;text-align:right;color:var(--fc-muted);font-variant-numeric:tabular-nums}
+html.fc-design .real-zone-note{margin:0;padding-top:8px;border-top:1px solid var(--fc-line);color:var(--fc-muted);font-size:11.5px;line-height:1.6}
+@media(max-width:900px){html.fc-design .real-zone{grid-template-columns:minmax(0,1fr)}}
+/* 球员资料侧栏内的热图：容器较窄，改为上下堆叠 */
+html.fc-design .profiles-zonemap{display:grid;gap:10px;margin:14px 0 18px;padding:14px 14px 12px;border:1px solid var(--fc-line);border-radius:14px;background:var(--fc-surface-soft)}
+html.fc-design .profiles-zonemap>h3{margin:0;font-size:15px}
+html.fc-design .profiles-zonemap .real-zone-note{padding-top:0;border-top:0}
+html.fc-design .profiles-detail .real-zone{grid-template-columns:minmax(0,1fr)}
+html.fc-design .profiles-detail .real-zone-pitch{min-height:0}
+html.fc-design .profiles-detail .real-zone-caption{margin:0}
+
+/* 比赛双方统计对比：用语义色区分占优（绿）/接近（黄）/落后（红），
+   覆盖 real-polish.css 里左右统一的强调色，让读者一眼看出这一项谁更好。 */
+html.fc-design { --fc-good:#1f8a5b; --fc-bad:#c0473f; --fc-even:#c4922a; }
+html.fc-design[data-theme="dark"] { --fc-good:#4ec48f; --fc-bad:#f0796f; --fc-even:#e0b155; }
+html.fc-design #real-view .real-stat-bar.home,
+html.fc-design #real-view .real-stat-bar.away { background: var(--fc-even); }
+html.fc-design #real-view .real-stat-bar.is-better { background: var(--fc-good); }
+html.fc-design #real-view .real-stat-bar.is-worse { background: var(--fc-bad); }
+html.fc-design #real-view .real-stat-bar.is-even { background: var(--fc-even); }
+html.fc-design #real-view .real-stat-bar.is-better,
+html.fc-design #real-view .real-stat-bar.is-worse,
+html.fc-design #real-view .real-stat-bar.is-even { opacity:1; }
+html.fc-design #real-view .real-stat-row.is-left-ahead>span:first-child,
+html.fc-design #real-view .real-stat-row.is-right-ahead>span:last-child { font-weight:600; color: var(--fc-good); }
+html.fc-design #real-view .real-stat-row.is-left-ahead>span:last-child,
+html.fc-design #real-view .real-stat-row.is-right-ahead>span:first-child { color: var(--fc-muted); }
+.real-stat-legend { display:flex; gap:14px; justify-content:center; align-items:center; margin:10px 0 2px; color:var(--fc-muted); font-size:12px; }
+.real-stat-legend-item { display:inline-flex; align-items:center; gap:6px; }
+.real-stat-legend-item::before { content:""; width:18px; height:5px; border-radius:999px; background: currentColor; }
+.real-stat-legend-item.is-better { color: var(--fc-good); }
+.real-stat-legend-item.is-even { color: var(--fc-even); }
+.real-stat-legend-item.is-worse { color: var(--fc-bad); }
+
+/* 分析页：散点图值得整行宽度。之前图表被压成 420px 的方框，
+   537 名球员挤在一起完全看不出结构；改为图表在上、列表在下。 */
+html.fc-design .analysis-main,
+html.fc-design .analysis-main:has(.analysis-detail[hidden]) { grid-template-columns:minmax(0,1fr); }
+html.fc-design .analysis-chart { aspect-ratio:auto; width:100%; height:clamp(360px,46vh,560px); min-height:360px; }
+html.fc-design .analysis-table-panel { border-top:1px solid var(--fc-line); }
+@media(min-width:1100px) {
+ html.fc-design .analysis-table-panel { height:clamp(320px,44vh,440px); }
+ html.fc-design .analysis-table-scroll { mask-image:linear-gradient(180deg,#000 calc(100% - 16px),transparent); }
+ html.fc-design .analysis-list-tools { align-items:center; gap:16px; margin-bottom:8px; }
+ html.fc-design .analysis-list-tools .analysis-field { flex:0 1 auto; flex-direction:row; align-items:center; gap:8px; }
+ html.fc-design .analysis-list-tools .analysis-field > span { white-space:nowrap; font-size:12.5px; }
+ html.fc-design #analytics-view .analysis-list-tools :is(select,input) { width:auto; min-width:124px; min-height:32px; height:32px; padding:4px 8px; font-size:13px; }
+ html.fc-design .analysis-list-tools h2 { font-size:17px; }
+ html.fc-design .analysis-table :is(th,td) { padding:8px 10px; }
+ html.fc-design .analysis-pager { margin-top:6px; }
+ html.fc-design .analysis-table-portrait { flex-basis:28px; width:28px; min-width:28px; height:32px; }
+ html.fc-design .analysis-chart.is-3d { max-width:660px; margin-inline:auto; }
+}
+/* 全屏时图表铺满剩余高度，不被上面的 clamp 高度锁住 */
+body.fc-analysis-fullscreen .analysis-chart { flex:1; height:auto; min-height:0; }
+
+/* 赛程行：时间压成一行并缩小字号，胜方队名加重、平局弱化，视线不用在中间来回跳 */
+html.fc-design #real-view .real-fixture-date { flex: 0 0 104px; width: 104px; font-size: 13px; line-height: 1.35; white-space: nowrap; color: var(--fc-muted); font-variant-numeric: tabular-nums; }
+html.fc-design #real-view .real-fixture-club.is-winner .real-fixture-club-name { color: var(--fc-text); font-weight: 700; }
+html.fc-design #real-view .real-fixture-club.is-draw .real-fixture-club-name { color: var(--fc-muted); font-weight: 500; }
+html.fc-design #real-view .real-fixture-result.is-decided { color: var(--fc-text); }
+@media (max-width: 720px) {
+  html.fc-design #real-view .real-fixture-date { flex: 1 1 auto; width: auto; }
+}
+
+/* 战术页空态：空球场看着像坏了，补一句说明；左右两栏顶齐 */
+html.fc-design .tactics-pitch-empty { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); margin: 0; padding: 9px 20px; border-radius: 999px; background: rgba(8,32,20,.55); color: rgba(255,255,255,.94); font-size: 13.5px; letter-spacing: .02em; white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+html.fc-design .tactics-empty { margin: 10px 0 0; padding: 18px 14px; border: 1px dashed var(--fc-line); border-radius: 10px; color: var(--fc-muted); font-size: 13px; line-height: 1.6; }
+html.fc-design .tactics-grid { align-items: start; }
+html.fc-design .tactics-rank-panel { position: sticky; top: 12px; }
+
+/* 顶部同步提示不必占满整行抢注意力，缩成一条轻提示 */
+html.fc-design .site-update-status { padding:7px 14px; margin:6px 0 10px; border-radius:10px; font-size:12.5px; line-height:1.45; background:var(--fc-surface-soft); }
+html.fc-design .site-update-status .quiet-button { padding:3px 10px; font-size:12px; }
+
+/* 首页下半：射手榜与赛季规模，用真实数据填补原来的大片留白 */
+.home-insights { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:18px; align-items:start; }
+.home-insight { display:flex; flex-direction:column; min-width:0; border:1px solid var(--fc-line); border-radius:14px; background:var(--fc-surface); overflow:hidden; }
+.home-insight-meta { margin-left:auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--fc-muted); font-size:12px; }
+.home-insight-hint { margin:0; padding:18px; color:var(--fc-muted); font-size:13px; list-style:none; }
+.home-scorer-list { flex:1 1 auto; margin:0; padding:4px 0; list-style:none; }
+.home-scorer { display:grid; grid-template-columns:26px 34px minmax(0,1fr) minmax(0,96px) 56px; align-items:center; gap:12px; padding:7px 18px; }
+.home-scorer + .home-scorer { border-top:1px solid var(--fc-line); }
+.home-scorer:hover { background:var(--fc-surface-soft); }
+.home-scorer-rank { color:var(--fc-muted); font-size:13px; font-variant-numeric:tabular-nums; text-align:center; }
+.home-scorer:first-child .home-scorer-rank { color:var(--fc-accent); font-weight:700; }
+.home-scorer-portrait { width:34px; height:40px; border-radius:6px; object-fit:contain; background:var(--fc-surface-soft); }
+.home-scorer-copy { display:grid; gap:6px; min-width:0; }
+.home-scorer-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:14px; font-weight:600; }
+.home-scorer-bar { display:block; height:4px; border-radius:999px; background:var(--fc-surface-soft); overflow:hidden; }
+.home-scorer-bar-fill { display:block; height:100%; border-radius:999px; background:var(--fc-accent); }
+.home-scorer-team { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--fc-muted); font-size:12.5px; }
+.home-scorer-value { text-align:right; font-size:13.5px; font-variant-numeric:tabular-nums; }
+.home-fact-grid { margin:0; padding:16px 18px 14px; display:grid; gap:14px; grid-template-columns:repeat(3,minmax(0,1fr)); align-content:start; }
+.home-fact { display:grid; gap:4px; min-width:0; }
+.home-fact dt { color:var(--fc-muted); font-size:12px; }
+.home-fact-value { display:flex; align-items:baseline; gap:3px; margin:0; }
+.home-fact-value strong { font-size:23px; line-height:1.1; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+.home-fact-value small { color:var(--fc-muted); font-size:11.5px; }
+.home-fact-note { grid-column:1 / -1; margin:4px 0 0; padding-top:12px; border-top:1px solid var(--fc-line); color:var(--fc-muted); font-size:12px; }
+@media(max-width:1023px) { .home-insights { grid-template-columns:minmax(0,1fr); } }
+html.fc-design .tactics-pitch:has(.tactics-pitch-empty) { height: clamp(250px, 30vh, 320px); }

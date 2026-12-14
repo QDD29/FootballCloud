@@ -5,6 +5,9 @@ import cloud.football.contracts.*;
 import cloud.football.domain.DomainException;
 import cloud.football.persistence.catalog.CatalogRepository;
 import cloud.football.persistence.real.RealRepository;
+import cloud.football.persistence.real.RealPlayerSeason;
+import cloud.football.persistence.provenance.PublicationRepository;
+import cloud.football.persistence.provenance.ReleaseManifest;
 import cloud.football.persistence.game.*;
 import cloud.football.service.support.*;
 import java.util.*;
@@ -15,6 +18,37 @@ public class AnalyticsServiceBean implements DomainEndpoint {
     @EJB private CatalogRepository catalog;
     @EJB private RealRepository real;
     @EJB private GameRepository game;
+    @EJB private PublicationRepository publications;
+
+    /** Keep published PL passing data independent of the selected FPL season and all current metrics. */
+    public Map<String,Object> archivedPassing(String playerId,String selectedSeason) {
+        if(playerId==null || !playerId.startsWith("REAL:PL:PLAYER:") || selectedSeason==null)return null;
+        Set<String> checked=new HashSet<>();
+        for(ReleaseManifest release:publications.releases()){
+            String pub=release.realPublicationId;
+            // Live FPL releases contain match records only.
+            if(pub==null || pub.startsWith("live-") || release.catalogPublicationId==null || !checked.add(pub))continue;
+            SortedSet<String> seasons=new TreeSet<>(Comparator.reverseOrder());
+            for(RealPlayerSeason row:real.playerSeasons(pub,playerId))
+                if(row.seasonId!=null && row.seasonId.compareTo(selectedSeason)<0)seasons.add(row.seasonId);
+            for(String season:seasons){
+                for(AnalyticsPlayer player:load("REAL",pub,release.catalogPublicationId,season)){
+                    if(!player.id.equals(playerId))continue;
+                    Map<String,Object> metrics=new LinkedHashMap<>();
+                    for(String key:Arrays.asList("plTotalPasses","plLeftSidePasses","plRightSidePasses",
+                            "plPassesOwnHalf","plPassesOppositionHalf","plTouchesOppositionBox","plAppearances","plMinutes")){
+                        AnalyticsPlayer.Cell cell=player.metrics.get(key);
+                        if(cell!=null && cell.total!=null)metrics.put(key,cell.total);
+                    }
+                    if(metrics.keySet().containsAll(Arrays.asList("plTotalPasses","plLeftSidePasses","plRightSidePasses",
+                            "plPassesOwnHalf","plPassesOppositionHalf"))){
+                        return Json.map("seasonId",season,"publicationId",pub,"source","PL_R4","metrics",metrics);
+                    }
+                }
+            }
+        }
+        return null;
+    }
     /** Agent uses the same source-aligned accumulator as charts, preserving unknown cells. */
     public Map<String,Object> realFacts(String publication,String catalogPublication,String season,List<String> codes,boolean per90) {
         List<AnalyticsMetric> selected=new ArrayList<>();for(String code:codes){AnalyticsMetric m=AnalyticsMetric.require("REAL",code);if(per90&&!m.per90)throw new DomainException("UNSUPPORTED_METRIC",m.label+"不支持每90分钟");selected.add(m);}

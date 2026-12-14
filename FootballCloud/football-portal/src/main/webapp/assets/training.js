@@ -29,7 +29,7 @@
   information.forEach(name=>{el(name+'-open').addEventListener('click',()=>el(name+'-dialog').showModal());el(name+'-close').addEventListener('click',()=>el(name+'-dialog').close());});
   function showTab(tab,scroll=false){if(scroll)panel.querySelector(tab==='ability'?'.training-ability-pane':'.training-setup-pane').scrollIntoView({block:'start',behavior:'smooth'});panel.dataset.trainingTab=tab;el('setup-tab').setAttribute('aria-pressed',tab==='setup');el('ability-tab').setAttribute('aria-pressed',tab==='ability');}
   el('setup-tab').addEventListener('click',()=>showTab('setup',true));el('ability-tab').addEventListener('click',()=>showTab('ability',true));showTab('setup');
-  const attributes = { finishing: '射门精度', shotpower: '射门力量', longshots: '远射', shortpassing: '短传', longpassing: '长传', vision: '视野', stamina: '耐力', acceleration: '加速', sprintspeed: '冲刺速度', defensiveawareness: '防守意识', interceptions: '拦截', standingtackle: '站立抢断', gkdiving: '门将鱼跃', gkhandling: '门将接球', gkreflexes: '门将反应' };
+  const attributes = { volleys: '凌空射门', penalties: '点球', finishing: '射门精度', shotpower: '射门力量', longshots: '远射', shortpassing: '短传', longpassing: '长传', vision: '视野', stamina: '耐力', acceleration: '加速', sprintspeed: '冲刺速度', defensiveawareness: '防守意识', interceptions: '拦截', standingtackle: '站立抢断', gkdiving: '门将鱼跃', gkhandling: '门将接球', gkreflexes: '门将反应' };
   const tiers = { SHORT: '短期 · 1 天', MEDIUM: '中期 · 3 天', LONG: '长期 · 7 天' };
   const reasonLabels = { GOALS:'进球合计', ASSISTS:'赛季助攻合计', CLEAN_SHEETS:'零封合计（团队指标）', SAVES:'扑救记录合计' };
   function reasonLabel(code) { return Object.entries(reasonLabels).find(([suffix]) => code?.endsWith('_'+suffix))?.[1] || '对应指标合计'; }
@@ -165,7 +165,7 @@
     const plan=displayPlan(),codes=Object.keys(plan?.attributes||{}),current={},expected={},base=el('baselines');base.replaceChildren();
     for(const [code,v] of Object.entries(state.abilityValues)){line(base,v.label||attributes[code]||code,`原始 ${v.baselineKnown?v.baselineValue:'—'} · 累计训练变化 +${v.simulationBonus??0} · 当前 ${v.baselineKnown?v.value:'—'}`);}
     for(const code of codes){const v=state.abilityValues[code],preview=plan.attributes[code];current[code]=v?.baselineKnown?v.value:preview.baselineKnown?preview.currentValue:null;expected[code]=preview.baselineKnown?preview.expectedValue:null;}
-    if(window.fcAbilityChart)window.fcAbilityChart.render(el('abilities'),{comparison:true,showLegend:true,showTable:false,axes:codes.map(code=>({code,label:attributes[code]||code})),series:[{label:'当前训练评估',values:current},{label:'本次训练后预计',values:expected}]});
+    if(window.fcAbilityChart)window.fcAbilityChart.render(el('abilities'),{comparison:true,trainingScale:true,showLegend:true,showTable:false,axes:codes.map(code=>({code,label:attributes[code]||code})),series:[{label:'当前训练评估',values:current},{label:'本次训练后预计',values:expected}]});
   }
   function renderTarget(){
     const player=state.players.get(el('player').value);el('target-name').textContent=player?.name||'尚未选择';el('target-avatar').replaceChildren();

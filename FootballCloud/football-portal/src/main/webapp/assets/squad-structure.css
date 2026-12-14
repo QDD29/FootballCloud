@@ -1,0 +1,77 @@
+/* 用途：模拟市场「阵容结构」视图——年龄、位置深度、合同与工资的经理视角。 */
+html.fc-design #simulation-view .squad-structure-panel { padding: 18px 20px 20px; }
+html.fc-design #simulation-view .squad-structure-panel .panel-heading { align-items: flex-start; margin-bottom: 14px; }
+.squad-structure-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--fc-line); }
+.squad-structure-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.squad-structure-title .section-kicker { font-size: 11.5px; letter-spacing: .06em; color: var(--fc-muted); }
+.squad-structure-title .subtle { font-size: 13px; color: var(--fc-text); font-weight: 600; }
+.squad-structure-body { display: grid; gap: 16px; color: var(--fc-text); }
+
+.squad-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.squad-metric { display: grid; gap: 3px; padding: 11px 13px 12px; border: 1px solid var(--fc-line); border-radius: 6px; background: var(--fc-surface-soft); }
+.squad-metric span { font-size: 12px; color: var(--fc-muted); }
+.squad-metric strong { font-size: 23px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.squad-metric em { font-style: normal; font-size: 11.5px; line-height: 1.35; color: var(--fc-muted); }
+
+.squad-columns { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.squad-block { padding: 13px 15px 14px; border: 1px solid var(--fc-line); border-radius: 6px; background: var(--fc-surface); }
+.squad-block h3 { margin: 0 0 4px; font-size: 14px; font-weight: 650; letter-spacing: -.01em; }
+.squad-hint { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: var(--fc-muted); }
+
+.squad-table-scroll { overflow-x: auto; }
+.squad-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.squad-table th { padding: 5px 8px; border-bottom: 1px solid var(--fc-line); color: var(--fc-muted); font-size: 11.5px; font-weight: 600; letter-spacing: .02em; text-align: left; white-space: nowrap; }
+.squad-table td { padding: 5px 8px; border-bottom: 1px solid color-mix(in srgb, var(--fc-line) 55%, transparent); white-space: nowrap; }
+.squad-table tbody tr:last-child td { border-bottom: 0; }
+.squad-table tbody tr:hover td { background: var(--fc-surface-soft); }
+.squad-num { text-align: right; font-variant-numeric: tabular-nums; }
+.squad-gap { color: var(--fc-danger); font-weight: 600; }
+.squad-surplus { color: var(--fc-muted); }
+.squad-contract-table { table-layout: fixed; }
+.squad-contract-table th:nth-child(1) { width: 20%; }
+.squad-contract-table th:nth-child(2) { width: 22%; }
+.squad-contract-table th:nth-child(3) { width: 6%; }
+.squad-contract-table th:nth-child(4) { width: 6%; }
+.squad-contract-table th:nth-child(5) { width: 12%; }
+.squad-contract-table th:nth-child(6) { width: 9%; }
+.squad-contract-table th:nth-child(7) { width: 16%; }
+.squad-contract-table th:nth-child(8) { width: 9%; }
+.squad-contract-table td { overflow: hidden; text-overflow: ellipsis; }
+.squad-contract-table td.squad-name { max-width: none; }
+.squad-player-link { display: block; max-width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; cursor: pointer; }
+.squad-player-link:hover { color: var(--fc-accent); text-decoration: underline; }
+.squad-player-link:focus-visible { outline: 2px solid var(--fc-accent); outline-offset: 2px; border-radius: 3px; }
+.squad-contract-table tr.squad-expiring td:first-child { box-shadow: inset 2px 0 0 var(--fc-warning); }
+
+.squad-ages { display: grid; gap: 7px; }
+.squad-age-line { display: grid; grid-template-columns: 88px minmax(0, 1fr) 26px; gap: 10px; align-items: center; font-size: 12.5px; color: var(--fc-muted); }
+.squad-age-track { height: 8px; border-radius: 2px; background: var(--fc-surface-soft); overflow: hidden; }
+.squad-age-bar { height: 100%; border-radius: 2px; background: var(--fc-accent); transition: width .3s ease; }
+.squad-age-bar.is-old { background: var(--fc-warning); }
+.squad-age-bar.is-young { background: var(--fc-success); }
+.squad-age-line strong { text-align: right; font-variant-numeric: tabular-nums; color: var(--fc-text); }
+
+.squad-notes ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.squad-note { position: relative; padding-left: 14px; font-size: 13px; line-height: 1.5; }
+.squad-note::before { content: ""; position: absolute; left: 1px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--fc-muted); }
+.squad-note.is-warn::before { background: var(--fc-danger); }
+.squad-note.is-ok::before { background: var(--fc-success); }
+.squad-note.is-muted { color: var(--fc-muted); }
+
+/* 市场首页把「阵容结构」做成整行入口：先看阵容，再谈交易。 */
+html.fc-design #simulation-view .market-hub-entry[data-market-target="structure"] { grid-column: 1 / -1; min-height: 104px; }
+.market-hub-entry[data-market-target="structure"] { --market-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M4 5h16M4 12h16M4 19h16M9 5v14'/%3E%3C/svg%3E"); }
+
+@media (max-width: 1180px) {
+  .squad-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .squad-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  html.fc-design #simulation-view .squad-structure-panel { padding: 14px; }
+  .squad-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .squad-block { padding: 12px; }
+  .squad-table { font-size: 12px; }
+  .squad-table-scroll .squad-table { min-width: 520px; }
+  .squad-contract-table { min-width: 720px !important; }
+  .squad-age-line { grid-template-columns: 76px minmax(0, 1fr) 22px; }
+}

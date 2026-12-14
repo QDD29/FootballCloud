@@ -1,5 +1,5 @@
 # 用途：启动项目的 MySQL、WildFly 与 Tomcat 并检查就绪。
-param([ValidateRange(30,600)][int]$TimeoutSeconds = 180)
+param([ValidateRange(30,600)][int]$TimeoutSeconds = 180,[switch]$OpenBrowser)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot 'runtime_ownership.ps1')
@@ -116,6 +116,10 @@ try {
     if (!$healthy) { throw 'Services started, but application health is not UP. Check FootballCloud/.runtime logs; no services were stopped.' }
     Write-Host '[SUCCESS] Football Cloud is ready.' -ForegroundColor Green
     Write-Host ($portalBase + '#home')
+    if ($OpenBrowser) {
+        try { Start-Process ($portalBase + '#home') -ErrorAction Stop; Write-Host '[OK] Opened the portal in the default browser.' }
+        catch { Write-Warning 'Services are ready, but the browser could not be opened. Use the URL above.' }
+    }
     Write-Host 'You may close this window. The services will keep running.'
     $result = 0
 } catch {

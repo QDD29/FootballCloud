@@ -1,0 +1,133 @@
+/* Coach portal panels share the same layout and color tokens at all widths. */
+html.fc-design[data-workspace-view="tactics"],
+html.fc-design[data-workspace-view="tactics"] body { height:auto; min-height:100%; overflow-y:auto; }
+html.fc-design[data-workspace-view="tactics"] :is(.app-shell,.main-content,#tactics-view:not([hidden])) {
+  display:block; height:auto; min-height:0; overflow:visible;
+}
+html.fc-design .home-insights { gap:12px; align-items:stretch; margin-top:12px; }
+html.fc-design :is(.home-insight,.tactics-panel,.tactics-notes,.tactics-detail,.squad-card) {
+  border:var(--coach-border); border-radius:var(--fc-radius); box-shadow:var(--fc-shadow); background:var(--fc-surface);
+}
+.home-column-head { display:flex; gap:10px; align-items:baseline; padding:20px 22px 10px; }
+.home-column-head h2,html.fc-design .tactics-panel-title { font-size:17px; font-weight:700; margin:0; }
+.home-insight > a.primary-button { margin:auto 20px 20px; display:flex; justify-content:center; align-items:center; min-height:42px; }
+html.fc-design .user-theme-field { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:8px 12px; font-size:14px; }
+html.fc-design #theme-mode { width:112px; min-height:36px; padding:5px 8px; font:inherit; }
+html.fc-design .tactics-title { font-size:clamp(24px,3vw,34px); font-weight:750; }
+html.fc-design .tactics-controls { flex-wrap:wrap; min-width:0; }
+html.fc-design .tactics-controls :is(button,select) { min-height:40px; font:inherit; font-size:14px; max-width:100%; min-width:0; }
+html.fc-design .tactics-viewport { max-width:100%; overflow:auto; overscroll-behavior-inline:contain; container-type:inline-size; }
+html.fc-design .tactics-pitch:not(:has(.tactics-pitch-empty)) { min-width:510px; height:clamp(565px,67vh,720px); }
+html.fc-design .tactics-slot {
+  --card:clamp(90px,17.6cqi,142px);
+  left:clamp(calc(var(--card)/2 + 3px),var(--x),calc(100% - var(--card)/2 - 3px));
+  min-width:0; width:var(--card); min-height:0; height:58px; font-size:12px; line-height:1.2;
+  border-radius:12px; padding:5px 6px; gap:3px 4px;
+}
+html.fc-design .tactics-slot-name { font-size:12px; }
+html.fc-design .tactics-slot.is-selected { outline:2px solid var(--coach-orange); outline-offset:1px; }
+html.fc-design .tactics-system { min-height:0; text-align:left; white-space:normal; border-radius:14px; }
+.tactics-detail:empty,.tactics-notes:empty { display:none; }
+html.fc-design dialog.auth-gate { box-sizing:border-box; width:min(840px,calc(100vw - 28px)); padding:0; border:0; border-radius:22px; overflow:auto; }
+.auth-gate-card > * { min-width:0; }
+html.fc-design .auth-gate-brand :is(h2,strong) { color:#fff; }
+html.fc-design .auth-gate-brand :is(small,p,li,span) { color:#e5d9fa; }
+html.fc-design .auth-gate-brand li i { color:#ffad78; }
+html.fc-design .auth-gate-form :is(button,input) { width:100%; min-height:44px; font-size:14px; }
+html.fc-design .auth-gate-actions { flex-wrap:wrap; }
+html.fc-design .auth-gate-actions button { font-size:13px; min-height:36px; }
+html.fc-design dialog:is(.analysis-detail,.market-data-dialog,.market-finance-dialog,.trade-shortlist-dialog,.training-info-dialog,.coach-report) {
+  max-height:calc(100dvh - 28px); max-width:calc(100vw - 24px); overflow:auto; overscroll-behavior:contain;
+}
+html.fc-design dialog:is(.market-data-dialog,.analysis-detail,.market-finance-dialog) { width:min(920px,calc(100vw - 28px)); }
+html.fc-design .market-data-body,html.fc-design .squad-table-wrap { min-width:0; max-width:100%; overflow:auto; }
+html.fc-design .market-hub-entry[data-market-target="structure"] { grid-column:1/-1; }
+html.fc-design .analysis-chart-controls,html.fc-design .analysis-chart-head,
+html.fc-design .ability-scale-controls,html.fc-design .squad-structure-bar { flex-wrap:wrap; gap:8px; }
+html.fc-design :is(.analysis-chart-controls,.ability-scale-controls,.fc-page-jump,.squad-structure-bar) button {
+  font-family:inherit; font-size:13px; line-height:1.4; min-height:36px; padding:7px 14px; white-space:nowrap;
+}
+html.fc-design #training-abilities .ability-chart-comparison svg { display:block; width:100%; max-width:550px; margin:auto; height:auto; overflow:visible; }
+html.fc-design .fc-page-jump { display:inline-flex; align-items:center; gap:6px; flex:0 0 auto; }
+html.fc-design .fc-page-jump label { display:inline-flex; align-items:center; gap:6px; font-size:13px; }
+html.fc-design .fc-page-jump input { width:68px; min-height:36px; }
+html.fc-design .match-player-views > button { margin:8px 0; }
+html.fc-design .match-player-views [hidden] { display:none!important; }
+html.fc-design[data-theme="dark"] :is(.tactics-system,.real-match-card,.real-team-card) { background:var(--fc-surface); color:var(--fc-text); border-color:var(--fc-line); }
+html.fc-design[data-theme="dark"] .site-header .main-nav { background:var(--fc-surface-soft); }
+@media(max-width:720px) {
+  .home-scorer { grid-template-columns:20px 30px minmax(0,1fr) 44px; gap:8px; padding:8px 12px; }
+  .home-scorer-team { display:none; }
+  html.fc-design :is(.tactics-panel,.tactics-notes,.tactics-detail) { padding:12px; }
+  html.fc-design .tactics-controls .tactics-save { width:0; flex:1 1 125px; }
+  html.fc-design :is(.squad-columns,.tactics-grid,.home-insights) { grid-template-columns:minmax(0,1fr); }
+  html.fc-design .tactics-rank { display:flex; overflow:auto; padding:2px; }
+  html.fc-design .tactics-system { flex:0 0 min(245px,85%); }
+}
+@media(max-height:540px) {
+  html.fc-design .site-header { position:relative; top:auto; }
+  html.fc-design .auth-gate-panel { padding-block:18px; }
+  html.fc-design .auth-gate-brand { gap:8px; padding-block:20px; }
+}
+
+/* Keep the card list and the selected player independently scrollable. */
+@media(min-width:1100px) and (min-height:700px) {
+  html.fc-design #players-view .profiles-layout { grid-template-rows:minmax(0,1fr); }
+  html.fc-design #players-view #profiles-list.overflow-auto { overflow:auto!important; min-height:0; }
+  html.fc-design #players-view .profiles-pager { background:var(--fc-bg); padding:8px 4px; }
+  html.fc-design #players-view .profiles-detail { min-height:0; overflow:auto; padding-bottom:88px; }
+}
+html.fc-design #players-view .profiles-detail-title { position:sticky; top:0; padding:8px 0; background:var(--fc-bg); z-index:2; }
+html.fc-design #simulation-view :is(.squad-structure-body,.squad-block,.squad-columns,.squad-metrics,.squad-metric,.squad-table-scroll) { min-width:0; max-width:100%; }
+html.fc-design #simulation-view .squad-structure-body { grid-template-columns:minmax(0,1fr); }
+html.fc-design #simulation-view .squad-table-scroll { overflow:auto; }
+html.fc-design #simulation-view .squad-block { border-radius:16px; }
+html.fc-design #simulation-view .squad-table { min-width:620px; }
+html.fc-design .home-insights { padding-bottom:64px; }
+html.fc-design .tactics-slot { top:clamp(36px,var(--y),calc(100% - 34px)); }
+html.fc-design[data-theme=dark] :is(.home-illustration,.market-hub-art,.coach-login-art) {
+  mix-blend-mode:normal; filter:url("#fc-dark-art") brightness(1.2);
+}
+html.fc-design[data-theme=dark] #players-view .profiles-toolbar,
+html.fc-design[data-theme=dark] #real-view .real-filters,
+html.fc-design[data-theme=dark] :is(.coach-report-body,.training-setup-pane,.training-ability-pane) {
+  background:var(--fc-surface-soft); color:var(--fc-text); border-color:var(--fc-line);
+}
+html.fc-design[data-theme=dark] #players-view .profiles-row > .quiet-button { color:var(--fc-accent); }
+html.fc-design body.fc-analysis-fullscreen #analytics-view:not([hidden]) { display:block; height:100dvh; max-height:none; width:100%; max-width:none; margin:0; overflow:auto; }
+html.fc-design body.fc-analysis-fullscreen :is(#analytics-root,.analysis-main,.analysis-workbench,.analysis-chart-panel) { display:flex; flex-direction:column; align-items:stretch; min-width:0; width:100%; max-width:none; flex:1; gap:0; padding:0; }
+html.fc-design body.fc-analysis-fullscreen :is(.analysis-toolbar,.analysis-table-panel,.analysis-exclusions,.analysis-chart-foot,.analysis-formula,.fc-agent-launch) { display:none; }
+html.fc-design body.fc-analysis-fullscreen .analysis-chart { width:100%; max-width:none; flex:1 0 265px; min-height:265px; }
+html.fc-design body.fc-analysis-fullscreen .analysis-chart-head { display:flex; justify-content:space-between; padding:0 0 8px; gap:6px; }
+html.fc-design #analytics-view .analysis-chart-controls { max-width:100%; min-width:0; flex-wrap:wrap; }
+html.fc-design #analytics-view .analysis-chart-controls button { min-height:34px; font-size:13px; padding:6px 10px; }
+@media(max-width:700px) {
+  html.fc-design #simulation-view .squad-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html.fc-design #simulation-view .squad-structure-panel { padding-inline:10px; }
+  html.fc-design #simulation-view .squad-structure-bar { display:flex; }
+  html.fc-design #analytics-view .analysis-chart-controls button { font-size:12px; padding-inline:7px; }
+  html.fc-design .profiles-detail-title h2 { font-size:20px; }
+}
+
+/* The footer leaves a free corner for the draggable shortcut. Training has a second launcher. */
+html.fc-design:not([data-workspace-view="training"]) .fc-agent-launch { bottom:8px; right:18px; }
+html.fc-design #real-view .real-stat-head { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:16px; }
+html.fc-design #real-view .real-stat-head > span:first-child { text-align:left; }
+html.fc-design #real-view .real-stat-head > span:last-child { text-align:right; }
+
+/* A hidden pane leaves the layout immediately. Opening it restarts only its own animation. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .view.active:not([hidden]), .personal-workspace > section:not([hidden]),
+  [data-sim-section]:not([hidden]) { animation:fc-enter-view 260ms var(--fc-ease); }
+  .user-menu:not([hidden]), dialog[open]:not(#fc-dialog,.workspace-drawer) {
+    animation:fc-enter-panel 220ms var(--fc-ease);
+  }
+  .workspace-drawer[open], .fc-agent:not([hidden]), .fc-buy-negotiation:not([hidden]) {
+    animation:fc-enter-drawer 260ms var(--fc-ease);
+  }
+  dialog[open]::backdrop, .coach-drawer-backdrop { animation:fc-fade-in 180ms ease-out; }
+}
+@keyframes fc-enter-view { from { opacity:.35; translate:0 10px; } }
+@keyframes fc-enter-panel { from { opacity:0; translate:0 8px; scale:.985; } }
+@keyframes fc-enter-drawer { from { opacity:0; translate:28px 0; } }
+@keyframes fc-fade-in { from { opacity:0; } }

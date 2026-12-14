@@ -13,6 +13,12 @@ import cloud.football.service.support.Json;
 import cloud.football.service.support.Requests;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import cloud.football.ingestion.game.GameBioDictionary;
+import cloud.football.ingestion.game.GamePositionDictionary;
+import cloud.football.persistence.catalog.CatalogEntry;
+import cloud.football.persistence.catalog.CatalogRepository;
+import cloud.football.service.support.SystemTime;
+import java.math.BigDecimal;
 import javax.ejb.EJB;
 import javax.ejb.LocalBean;
 import javax.ejb.Stateless;
@@ -20,6 +26,8 @@ import java.util.*;
 
 /** Binds one saved SIMULATION lineup to the current manager's trade centre. */
 @Stateless @LocalBean public class TradeRosterServiceBean {
+ @EJB private SimulationPlayerLinks playerLinks;
+ @EJB private CatalogRepository catalog;
  @EJB private SimulationAccess access;
  @EJB private SimulationRepository simulation;
  @EJB private PersonalRepository personal;
@@ -64,13 +72,45 @@ import java.util.*;
    List<SimulationPlayer> players=simulation.players(scenario.id);
    Map<String,Map<String,java.math.BigDecimal>> bases=scenario.gameSnapshotId==null?Collections.emptyMap():game.marketAttributes(scenario.gameSnapshotId,scenario.identityMappingVersion);
    Map<String,Map<String,java.math.BigDecimal>> simulated=cloud.football.service.training.TrainingAttributeOverlay.apply(bases,training.bonuses(scenario.id),players);
+   Map<String,GamePositionDictionary.Profile> positions=scenario.gameSnapshotId==null?Collections.emptyMap():game.marketPositions(scenario.gameSnapshotId);
+   Map<String,GameBioDictionary.Profile> bios=scenario.gameSnapshotId==null?Collections.emptyMap():game.marketBiographies(scenario.gameSnapshotId,scenario.identityMappingVersion);
+   Map<String,SimulationPlayerProfile> profiles=new HashMap<>();
+   for(SimulationPlayerProfile profile:simulation.profiles(scenario.id))profiles.put(profile.playerId,profile);
+   Map<String,PlayerContract> signed=new HashMap<>();
+   for(PlayerContract contract:simulation.contracts(scenario.id))
+    if("ACTIVE".equals(contract.status)&&clubId.equals(contract.clubId))signed.put(contract.playerId,contract);
+   List<Transfer> transfers=signed.isEmpty()?Collections.emptyList():simulation.transfers(scenario.id);
+   Map<String,List<OfferAsset>> assets=new HashMap<>();
+   for(Transfer transfer:transfers)assets.put(transfer.id,simulation.assets(transfer.id));
+   List<LoanAgreement> loans=signed.isEmpty()?Collections.emptyList():simulation.loanHistory(scenario.id);
+   Map<String,String> confirmedLinks=playerLinks.confirmed(scenario);
+   long now=SystemTime.now(scenario);
+   java.time.ZoneId zone=SystemTime.zone(scenario);
    for(SimulationPlayer player:players) {
     Registration reg=simulation.registration(player.id);
-    if(reg!=null&&clubId.equals(reg.playingClub))
-     rows.add(Json.map("id",player.id,"name",player.displayName,"owningClub",reg.owningClub,
-       "playingClub",reg.playingClub,"originType",player.originType,"source","SIMULATION",
-       "contractStatus",simulation.contract(player.id)==null?"UNKNOWN":simulation.contract(player.id).status,
-       "simulatedAttributes",simulated.get(player.id)));
+    if(reg==null||!clubId.equals(reg.playingClub))continue;
+    GamePositionDictionary.Profile gamePosition=positions.get(player.subjectRef);
+    CatalogEntry real="REAL".equals(player.originType)?catalog.entry(scenario.catalogPublicationId,player.subjectRef,"PLAYER"):null;
+    GameBioDictionary.Profile bio=bios.get(player.subjectRef);
+    SimulationPlayerProfile profile=profiles.get(player.id);
+    Integer age=profile==null?null:profile.age;
+    if(age==null&&bio!=null)age=bio.ageAt(now,zone);
+    Map<String,BigDecimal> values=simulated.getOrDefault(player.id,Collections.emptyMap());
+    BigDecimal value=profile!=null&&profile.simulatedValue!=null?profile.simulatedValue:
+      TradeMath.valuation(values.get("overallrating"),values.get("potential"));
+    PlayerContract contract=signed.get(player.id);
+    SimulationContractDates.Dates dates=contract==null?null:SimulationContractDates.resolve(contract,clubId,now,transfers,assets,loans,zone);
+    PlayerContract current=simulation.contract(player.id);
+    rows.add(Json.map("id",player.id,"name",player.displayName,"owningClub",reg.owningClub,
+      "playingClub",reg.playingClub,"originType",player.originType,"source","SIMULATION",
+      "contractStatus",current==null?"UNKNOWN":current.status,"simulatedAttributes",simulated.get(player.id),
+      "playerProfile",SimulationPlayerLinks.profile(scenario,player,confirmedLinks),
+      "age",age,"position",real!=null?real.position:gamePosition==null?null:gamePosition.display(),
+      "primaryPosition",gamePosition==null?null:gamePosition.primary,
+      "secondaryPositions",gamePosition==null?Collections.emptyList():gamePosition.secondary,
+      "simulatedValue",value,"annualSalary",contract!=null?contract.annualSalary:profile==null?null:profile.annualSalary,
+      "contractYears",contract==null?null:contract.years,"squadRole",contract==null?null:contract.squadRole,
+      "contractEndAt",dates==null?null:dates.endAt,"contractDaysRemaining",dates==null?null:dates.daysRemaining));
    }
    int page=Requests.page(request),size=Requests.size(request),start=Math.min((page-1)*size,rows.size());
    return Json.ok(request,rows.subList(start,Math.min(start+size,rows.size())),

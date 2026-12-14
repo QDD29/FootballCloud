@@ -43,10 +43,16 @@
     const shelves = node('div', 'trade-desk-shelves');
     const ownShelf = node('section', 'trade-desk-club trade-desk-own'); ownShelf.setAttribute('aria-label', '我方提供');
     const otherShelf = node('section', 'trade-desk-club trade-desk-other'); otherShelf.setAttribute('aria-label', '对方提供');
-    const separator = node('div', 'trade-desk-direction', '⇄'); separator.setAttribute('aria-hidden', 'true');
+    const separator = node('div', 'trade-desk-direction', '⇄'); separator.setAttribute('aria-hidden', 'true'); separator.title = '左：我方提供 · 右：对方提供';
+    const directionNote = node('p', 'trade-desk-direction-note', '左为「我方提供」，右为「对方提供」');
     shelves.append(ownShelf, separator, otherShelf);
     const cash = node('div', 'trade-desk-cash'); cash.setAttribute('aria-live', 'polite');
-    selection.append(shelves, cash, status); body.append(selection); desk.append(heading, body);
+    selection.append(shelves, directionNote, cash, status); body.append(selection);
+    const steps = node('ol', 'trade-desk-steps'); steps.setAttribute('aria-label', '发起交易步骤');
+    [['选球员', '从目录挑选主球员与可交换球员'], ['定对象', '确认对手俱乐部或自由球员'], ['填条件', '设置类型、费用、到期与附加条款'], ['保存草稿', '保存后在我的谈判继续']].forEach(([title, text]) => {
+      const item = node('li', 'trade-desk-step'); item.append(node('strong', '', title), node('span', '', text)); steps.append(item);
+    });
+    desk.append(heading, steps, body);
     tabs.after(desk);
     const marketTab = tabs.querySelector('[data-sim-tab="market"]');
     if (marketTab) { marketTab.dataset.simTab = 'desk'; marketTab.textContent = '发起交易'; }
@@ -85,6 +91,18 @@
     ['#offer-player', '#offer-target-club'].forEach(selector => {
       const input = form.querySelector(selector), label = input && input.closest('.filter-field');
       if (label) label.hidden = true;
+    });
+    const fieldHelp = {
+      type: '永久转会：一次性买断；租借：临时使用、可含买断条款。',
+      fee: '你愿意为这笔交易支付或收取的总价，单位 GBP。',
+      expiresAt: '报价有效期，过期后对方不再接受此报价。'
+    };
+    Object.entries(fieldHelp).forEach(([name, text]) => {
+      const field = form.querySelector(`[name="${name}"]`), label = field && field.closest('.filter-field');
+      if (!label) return;
+      const existing = label.querySelector('.trade-desk-field-help');
+      if (existing) return;
+      const help = node('small', 'trade-desk-field-help', text); label.append(help);
     });
     let shortlistDialog=null;
     if (shortlistPanel) {
@@ -153,7 +171,7 @@
       const label = own ? '我方提供' : '对方提供';
       if (clubId) head.append(media('team', club(clubId), adapter.clubName(clubId)));
       const text = node('div', 'trade-desk-club-text'); text.append(node('span', 'trade-desk-side', label));
-      if (own || readOnly) text.append(node('h3', '', clubId ? adapter.clubName(clubId) : '选择阵容存档'));
+      if (own || readOnly) text.append(node('h3', '', clubId ? adapter.clubName(clubId) : '选择阵容方案'));
       else {
         const select = node('select', 'trade-desk-opponent'); select.setAttribute('aria-label', '交易对象俱乐部');
         const placeholder = node('option', '', '选择对象俱乐部'); placeholder.value = ''; select.append(placeholder);
@@ -174,12 +192,24 @@
       if (primary && exchangeClub() === clubId) exchange.forEach(player => assets.append(assetCard(player, 'exchange', false)));
       let role = primary ? (primaryOnSide ? 'primary' : 'exchange') : 'primary';
       const add = !primary || (!primaryOnSide && canExchange() && exchange.length < limit());
+      if (!primary && own) {
+        const guide = node('p', 'trade-desk-guide');
+        guide.append(node('span', 'trade-desk-empty-step', '第 1 步'), node('span', '', '先从「找球员」或「+ 添加球员」挑选你想要的球员'));
+        assets.append(guide);
+      }
       if (add) {
         const plus = button(primary ? '添加交换球员' : '添加球员', 'trade-desk-plus', () => openPicker(role, clubId), `添加${own ? '我方' : '对方'}球员`);
         plus.disabled = !ready() || busy || !opponent || !clubId || (opponent === FREE && own);
         assets.append(plus);
       }
-      if (!assets.children.length) assets.append(node('p', 'trade-desk-empty', !primary ? '' : free(primary) ? '转会费 £0' : form.elements.type.value === 'LOAN' ? '租借不含交换球员' : '仅现金交易'));
+      if (!assets.children.length) {
+        const hint = node('p', 'trade-desk-empty');
+        if (!primary) hint.textContent = own ? '从「找球员」开始选择一名球员' : '对方尚未提供球员';
+        else if (free(primary)) hint.textContent = '自由签约 · 转会费 £0，仍需谈妥个人合同';
+        else if (form.elements.type.value === 'LOAN') hint.textContent = '租借不含交换球员';
+        else hint.textContent = '仅现金交易，可点「添加交换球员」补充';
+        assets.append(hint);
+      }
       if(primary && !primaryOnSide && canExchange()){const options=node('details','market-exchange-options');options.open=exchange.length>0;options.append(node('summary','','交换球员（可选）'),assets);shelf.append(options);}else shelf.append(assets);
     }
     function renderCash() {
@@ -214,9 +244,11 @@
       renderShelf(ownShelf, c.actingClub, true); renderShelf(otherShelf, opponent, false);
       composePanel.hidden = !primary;
       renderCash(); decorateCanonical();
+      const activeStep = !primary ? 0 : !opponent ? 1 : 2;
+      [...steps.children].forEach((item, index) => item.classList.toggle('is-active', index === activeStep));
       const submit = form.querySelector('button[type="submit"]');
       if (submit && primary) submit.textContent = editing ? '保存草稿修改 →' : '保存草稿，继续谈判 →';
-      if (!ready()) inform('先选择一份阵容存档。');
+      if (!ready()) inform('先选择一份阵容方案。');
       else inform(primary && free(primary) ? '自由签约仍需谈妥个人合同。' : '');
     }
     function closePicker() {

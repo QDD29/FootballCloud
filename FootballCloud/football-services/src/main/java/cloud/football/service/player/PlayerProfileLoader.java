@@ -39,7 +39,8 @@ public class PlayerProfileLoader {
  }
  @SuppressWarnings("unchecked") protected void loadReal(Data d,ApiRequest request){
   String cat=request.parameter("catalogPublicationId"),real=request.parameter("realPublicationId"),season=request.parameter("seasonId");
-  if(cat!=null){List<CatalogEntry> seasons=catalog.entries(cat,"SEASON",null,null,0,Integer.MAX_VALUE);seasons.sort((a,b)->b.publicId.compareTo(a.publicId));
+  if(cat!=null){List<CatalogEntry> seasons=catalog.entries(cat,"SEASON",null,null,0,Integer.MAX_VALUE);seasons.sort(Comparator.comparing((CatalogEntry entry)->entry.startDate,Comparator.nullsLast(Comparator.reverseOrder()))
+    .thenComparing(entry->entry.publicId,Comparator.reverseOrder()));
    for(CatalogEntry s:seasons)d.seasons.add(Json.map("id",s.publicId,"name",s.name));
    if(season==null&&!seasons.isEmpty())season=seasons.get(0).publicId;
    if(season!=null&&catalog.entry(cat,season,"SEASON")==null)throw new DomainException("INVALID_INPUT","赛季不属于所选目录");
@@ -64,7 +65,11 @@ public class PlayerProfileLoader {
  }
  public Map<String,Object> detail(Data data,String id){for(Map<String,Object> row:PlayerProfileQuery.merge(data.realRows,data.gameRows,data.confirmedGameToReal))if(id.equals(row.get("id"))||id.equals(row.get("gamePlayerId"))){
   Map<String,Object> real=null,fc=null;for(Map<String,Object> r:data.realRows)if(r.get("id").equals(row.get("realPlayerId")))real=r;for(Map<String,Object> r:data.gameRows)if(r.get("id").equals(row.get("gamePlayerId")))fc=r;
-  return Json.map("identity",row,"real",real,"game",fc,"sources",data.sources,"availability",data.availability,"errors",data.errors,"metricDefinitions",data.metricDefinitions,"attributeDefinitions",data.attributeDefinitions);
+  Object passing=null;
+  if(real!=null && analytics!=null && data.sources.get("seasonId")!=null && real.get("realMetrics") instanceof Map
+     && ((Map<?,?>)real.get("realMetrics")).get("plPassesOwnHalf")==null)
+   passing=analytics.archivedPassing((String)real.get("id"),(String)data.sources.get("seasonId"));
+  return Json.map("archivedPassing",passing,"identity",row,"real",real,"game",fc,"sources",data.sources,"availability",data.availability,"errors",data.errors,"metricDefinitions",data.metricDefinitions,"attributeDefinitions",data.attributeDefinitions);
  }throw new DomainException("NOT_FOUND","所选发布中没有此球员");}
  private static String text(String json,String key){try{return Json.MAPPER.readTree(json).path(key).asText(null);}catch(Exception e){throw new DomainException("DATASET_INVALID","球员来源记录无法解析");}}
 }

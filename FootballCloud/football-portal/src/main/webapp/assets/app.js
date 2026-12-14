@@ -66,6 +66,7 @@
     detailPotential: $('#detail-potential'), matchStatus: $('#match-status'), detailDate: $('#detail-date'),
     detailBatch: $('#detail-batch'), detailDictionary: $('#detail-dictionary'), radar: $('#radar-chart'),
     radarCaption: $('#radar-caption'), attributeGroups: $('#attribute-groups'), attributeCount: $('#attribute-count'),
+    heatmap: $('#fc-attribute-heatmap'),
     provenance: $('#provenance-summary'), compareSelection: $('#compare-selection'), compareButton: $('#compare-button'),
     compareResult: $('#comparison-result'), warningCount: $('#warning-count'), userLabel: $('#user-label')
   };
@@ -182,6 +183,23 @@
     else if (error instanceof TypeError) message = '无法连接到 Football Cloud 服务，请检查服务状态后重试。';
     const requestId = error.requestId ? ` 请求编号：${error.requestId}` : '';
     return `${message}${requestId}`;
+  }
+
+  // 按钮不可用时说明原因：标题始终写入，页面上只给主要操作留一行可见提示。
+  function explain(target, reason, options = {}) {
+    if (!target) return;
+    let hint = target.nextElementSibling;
+    if (!hint || !hint.classList.contains('blocked-hint')) hint = null;
+    if (!reason) {
+      target.disabled = false; target.removeAttribute('title'); target.removeAttribute('aria-describedby');
+      target.classList.remove('is-blocked');
+      if (hint) hint.remove();
+      return;
+    }
+    target.disabled = true; target.title = reason; target.classList.add('is-blocked');
+    if (options.inline === false) { if (hint) hint.remove(); return; }
+    if (!hint) { hint = document.createElement('p'); hint.className = 'blocked-hint'; target.after(hint); }
+    hint.textContent = reason;
   }
 
   async function api(path, options = {}) {
@@ -435,7 +453,7 @@
       const overview = node('div');
       overview.append(node('h3', '', playerName(data) === '未命名球员' ? playerName(player) : playerName(data)),
         node('p', 'subtle', state.teamNames.get(String(data.gameTeamId || player.gameTeamId)) || '球队未标注'),
-        node('strong', '', `总评 ${displayNumber(approvedValue(attributes.find(a => a.rawCode === 'overallrating')))} · 潜力 ${displayNumber(approvedValue(attributes.find(a => a.rawCode === 'potential')))}`));
+        node('strong', '', `综合评分 ${displayNumber(approvedValue(attributes.find(a => a.rawCode === 'overallrating')))} · 成长空间 ${displayNumber(approvedValue(attributes.find(a => a.rawCode === 'potential')))}`));
       hero.append(overview);
       const chart = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); chart.setAttribute('role', 'img'); chart.setAttribute('aria-label', `${playerName(player)} 的六项能力雷达图`);
       const caption = node('div', 'fc-preview-caption'); renderRadar(chart, attributes, caption, true);
@@ -695,8 +713,57 @@
     });
   }
 
+  const HEAT_GROUP_ORDER = ['综合能力', '速度 / 动作', '射门', '传球', '控球', '防守', '身体', '门将', '待解释原始字段', '未分组'];
+
+  function renderHeatmap(attributes) {
+    if (!els.heatmap) return;
+    const rated = attributes.filter(attribute => attribute.interpretationStatus === 'APPROVED'
+      && Number.isFinite(attribute.numericValue) && attribute.numericValue >= 0 && attribute.numericValue <= 100
+      && !['overallrating', 'potential'].includes(attribute.rawCode));
+    els.heatmap.replaceChildren();
+    if (!rated.length) { els.heatmap.hidden = true; return; }
+    els.heatmap.hidden = false;
+    const heading = node('div', 'fc-heat-heading');
+    heading.append(node('strong', '', '能力热力图'), node('span', 'subtle', 'FC26 已发布属性 · 0–100'));
+    const legend = node('div', 'fc-heat-legend');
+    legend.append(node('span', '', '低'), node('span', 'fc-heat-ramp'), node('span', '', '高'));
+    heading.append(legend);
+    els.heatmap.append(heading, node('p', 'fc-heat-note', '按 FC 能力值着色，颜色越深表示该项能力越高。'));
+    const ranked = [...rated].sort((a, b) => b.numericValue - a.numericValue);
+    const summary = node('div', 'fc-heat-summary');
+    const strongest = ranked.slice(0, 3).map(item => `${safeText(item.label, item.rawCode)} ${displayNumber(item.numericValue)}`).join(' · ');
+    const weakest = ranked.slice(-3).reverse().map(item => `${safeText(item.label, item.rawCode)} ${displayNumber(item.numericValue)}`).join(' · ');
+    summary.append(node('span', '', `最强：${strongest}`), node('span', '', `最弱：${weakest}`));
+    els.heatmap.append(summary);
+    const grouped = new Map();
+    rated.forEach(attribute => {
+      const key = groupLabel(attribute.group);
+      if (!grouped.has(key)) grouped.set(key, []);
+      grouped.get(key).push(attribute);
+    });
+    const groups = node('div', 'fc-heat-groups');
+    [...grouped.entries()].sort(([a], [b]) => {
+      const ai = HEAT_GROUP_ORDER.indexOf(a), bi = HEAT_GROUP_ORDER.indexOf(b);
+      return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
+    }).forEach(([label, items]) => {
+      const section = node('section', 'fc-heat-group');
+      const title = node('h4', '', label); title.append(node('small', '', `${items.length} 项`)); section.append(title);
+      const cells = node('div', 'fc-heat-cells');
+      items.sort((a, b) => b.numericValue - a.numericValue).forEach(attribute => {
+        const cell = node('span', 'fc-heat-cell');
+        cell.style.setProperty('--heat-pct', `${(8 + attribute.numericValue * 0.38).toFixed(1)}%`);
+        cell.title = `${safeText(attribute.label, attribute.rawCode)} · ${displayNumber(attribute.numericValue)}`;
+        cell.append(node('span', 'fc-heat-label', safeText(attribute.label, attribute.rawCode)), node('strong', '', displayNumber(attribute.numericValue)));
+        cells.append(cell);
+      });
+      section.append(cells); groups.append(section);
+    });
+    els.heatmap.append(groups);
+  }
+
   function renderAttributes(attributes) {
     attributes = attributes.filter(attribute => attribute.interpretationStatus === 'APPROVED');
+    renderHeatmap(attributes);
     const groups = new Map();
     attributes.forEach(attribute => {
       const key = groupLabel(attribute.group);
@@ -794,7 +861,7 @@
     els.detailOverall.textContent = displayNumber(firstDefined(player.overallrating, data.overallrating, overall));
     els.detailPotential.textContent = displayNumber(firstDefined(player.potential, data.potential, potential));
     if (window.fcMetricPreview) {
-      [[els.detailOverall.closest('.rating-orb'), 'overallrating', '总评', overall], [els.detailPotential.parentElement, 'potential', '潜力', potential]].forEach(([element, metric, label, value]) => {
+      [[els.detailOverall.closest('.rating-orb'), 'overallrating', '综合评分', overall], [els.detailPotential.parentElement, 'potential', '成长空间', potential]].forEach(([element, metric, label, value]) => {
         window.fcMetricPreview.attach(element, { domain: 'GAME', playerId: state.selectedId, name: els.detailName.textContent,
           version: state.snapshotId, metric, label, value, source: 'FC26', series: [] });
       });
@@ -973,7 +1040,7 @@
       const name = node('h3', '', safeText(player.name, playerName(local))); name.title = name.textContent;
       info.append(crest, name);
       const ratings = node('div', 'fc-compare-ratings');
-      ratings.append(node('span', '', `总评 ${displayNumber(local.overallrating)}`), node('span', '', `潜力 ${displayNumber(local.potential)}`));
+      ratings.append(node('span', '', `综合评分 ${displayNumber(local.overallrating)}`), node('span', '', `成长空间 ${displayNumber(local.potential)}`));
       info.append(ratings); card.append(info); hero.append(card);
     });
     const board = node('section', 'fc-compare-board');
@@ -1052,11 +1119,11 @@
     });
     const details = node('section', 'fc-compare-details');
     const controls = node('div', 'fc-compare-detail-controls');
-    controls.append(node('h3', '', '逐项属性'));
+    controls.append(node('h3', '', '逐项属性'), node('span', 'fc-compare-count', `${series.length} 项属性`));
     const tabs = node('div', 'fc-compare-tabs');
     const keyButton = node('button', 'is-active', '关键属性'); keyButton.type = 'button';
     const allButton = node('button', '', `全部属性 · ${series.length}`); allButton.type = 'button';
-    tabs.append(keyButton, allButton); controls.append(tabs); details.append(controls);
+    tabs.append(keyButton, allButton); details.append(controls);
     const tableWrap = node('div', 'compare-table-wrap');
     const table = node('table', 'compare-table');
     const thead = document.createElement('thead'); const headerRow = document.createElement('tr');
@@ -1065,28 +1132,57 @@
     const tbody = document.createElement('tbody');
     series.forEach(item => {
       const row = document.createElement('tr'); row.dataset.keyAttribute = String(selectedCodes.includes(item.rawCode));
+      row.dataset.search = `${safeText(item.label, item.rawCode)} ${item.rawCode}`.toLocaleLowerCase('zh-CN');
       row.append(node('td', '', safeText(item.label, item.rawCode)));
-      const numbers = [];
-      players.forEach(player => {
-        const value = valueFor(item, player.gamePlayerId);
+      const values = players.map(player => valueFor(item, player.gamePlayerId));
+      const numbers = values.filter(value => value !== null);
+      const low = numbers.length ? Math.min(...numbers) : null;
+      const best = numbers.length > 1 ? Math.max(...numbers) : null;
+      row.dataset.spread = numbers.length > 1 ? String(best - low) : '0';
+      values.forEach((value, index) => {
         const cell = node('td', value === null ? 'missing' : 'number', value === null ? '未提供' : displayNumber(value));
-        if (value !== null) numbers.push(value);
+        if (value !== null && best !== null && best > low && value === best) cell.classList.add('is-best');
+        cell.title = value === null ? `${safeText(players[index].name)}：未提供` : `${safeText(players[index].name)}：${displayNumber(value)}`;
         row.append(cell);
       });
-      row.append(node('td', numbers.length > 1 ? 'number' : 'missing', numbers.length > 1 ? displayNumber(Math.max(...numbers) - Math.min(...numbers)) : '未提供'));
+      row.append(node('td', numbers.length > 1 ? 'number' : 'missing', numbers.length > 1 ? displayNumber(best - low) : '未提供'));
       tbody.append(row);
     });
-    table.append(tbody); tableWrap.append(table); details.append(tableWrap);
+    table.append(tbody);
+    const tools = node('div', 'fc-compare-table-tools');
+    const attributeSearch = node('input', 'fc-compare-attribute-filter');
+    attributeSearch.type = 'search'; attributeSearch.placeholder = '搜索能力名称，例如：传球';
+    attributeSearch.setAttribute('aria-label', '筛选对比能力');
+    const diffToggle = node('input'); diffToggle.type = 'checkbox'; diffToggle.id = 'fc-compare-diff-only';
+    const diffLabel = node('label', 'fc-compare-diff-toggle'); diffLabel.append(diffToggle, node('span', '', '仅看有差异'));
+    tools.append(tabs, attributeSearch, diffLabel);
+    tableWrap.append(tools, table); details.append(tableWrap);
+    let tableMode = 'all';
+    const applyRows = () => {
+      const query = attributeSearch.value.trim().toLocaleLowerCase('zh-CN');
+      const onlyDifferent = diffToggle.checked;
+      [...tbody.rows].forEach(row => {
+        const inTab = tableMode === 'all' || row.dataset.keyAttribute === 'true';
+        const inSearch = !query || row.dataset.search.includes(query);
+        const inDiff = !onlyDifferent || Number(row.dataset.spread) > 0;
+        row.hidden = !(inTab && inSearch && inDiff);
+      });
+    };
     const setMode = mode => {
+      tableMode = mode;
       const all = mode === 'all';
       keyButton.classList.toggle('is-active', !all); allButton.classList.toggle('is-active', all);
       keyButton.setAttribute('aria-pressed', String(!all)); allButton.setAttribute('aria-pressed', String(all));
-      [...tbody.rows].forEach(row => { row.hidden = !all && row.dataset.keyAttribute !== 'true'; });
+      applyRows();
     };
     keyButton.addEventListener('click', () => setMode('key'));
     allButton.addEventListener('click', () => setMode('all'));
-    setMode('key');
-    els.compareResult.append(metadata, hero, board, radarGrid, details);
+    attributeSearch.addEventListener('input', applyRows);
+    diffToggle.addEventListener('change', applyRows);
+    setMode('all');
+    const visuals = node('details', 'fc-compare-visuals');
+    visuals.append(node('summary', '', `雷达与刻度对比 · ${selectedCodes.length} 项关键能力`), board, radarGrid);
+    els.compareResult.append(metadata, hero, details, visuals);
   }
 
   async function comparePlayers() {
@@ -1204,7 +1300,7 @@
   }
 
   const viewElements = {
-    players: $('#players-view'), home: $('#home-view'), training: $('#training-view'), game: $('#game-view'), real: $('#real-view'), analytics: $('#analytics-view'), injury: $('#injury-view'), simulation: $('#simulation-view'), personal: $('#personal-view'), admin: $('#admin-view'), users: $('#users-view')
+    players: $('#players-view'), home: $('#home-view'), training: $('#training-view'), game: $('#game-view'), real: $('#real-view'), analytics: $('#analytics-view'), injury: $('#injury-view'), tactics: $('#tactics-view'), simulation: $('#simulation-view'), personal: $('#personal-view'), admin: $('#admin-view'), users: $('#users-view')
   };
   function navigate(view, fragment, realTab, confirmedLeave = false) {
     if (!confirmedLeave && view !== 'personal' && document.documentElement.dataset.workspaceView === 'personal' && window.fcPersonalWorkspace?.shouldConfirmLeave?.()) {window.fcPersonalWorkspace.confirmLeave().then(ok=>{if(ok)navigate(view,fragment,realTab,true);});return;}
@@ -1220,8 +1316,8 @@
       || links.find(link => link.dataset.nav === activeKey)
       || links.find(link => visible(link) && link.dataset.viewTarget === target);
     links.forEach(link => { const active = link === activeLink; link.classList.toggle('active', active); if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
-    const viewLabels = { players: '球员', home: '欢迎来到足球云', training: '球员训练', game: '能力', analytics: '球员分析', injury: '体能健康', real: ({ home: '英超首页', competitions: '赛事中心', teams: '英超球队', players: '英超球员', schedule: '英超赛程', leaderboards: '英超榜单' }[activeKey] || '英超数据'), simulation: '模拟市场', personal: '我的空间', admin: '数据管理', users: '账号管理' };
-    const contextLabels = { players: '统一球员资料', home: '足球云', training: '模拟训练', game: '球员能力', analytics: '综合分析', injury: '负荷风险', real: '足球数据', simulation: '模拟转会', personal: '个人空间', admin: '平台维护', users: '平台维护' };
+    const viewLabels = { players: '球员', home: '工作台', training: '球员训练', game: '能力', analytics: '球员分析', injury: '体能健康', tactics: '战术', real: ({ home: '英超首页', competitions: '赛事中心', teams: '英超球队', players: '英超球员', schedule: '英超赛程', leaderboards: '英超榜单' }[activeKey] || '英超数据'), simulation: '引援评估', personal: '我的空间', admin: '数据管理', users: '账号管理' };
+    const contextLabels = { players: '统一球员资料', home: '足球云', training: '模拟训练', game: '球员能力', analytics: '综合分析', injury: '负荷风险', tactics: '战术分析', real: '足球数据', simulation: '转会操作', personal: '个人空间', admin: '平台维护', users: '平台维护' };
     const playerModes = $('#player-mode-tabs');
     playerModes.hidden = true;
     playerModes.querySelectorAll('a').forEach(link => { const selected = link.dataset.playerMode === target; link.classList.toggle('active', selected); if (selected) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
@@ -1246,6 +1342,7 @@
     confirm: message => requestDialog('confirm', message),
     prompt: (message, defaultValue = '') => requestDialog('prompt', message, defaultValue),
     notify: announce,
+    explain,
     failureMessage
   };
   document.querySelectorAll('[data-view-target]').forEach(link => {
@@ -1276,6 +1373,7 @@
       $('#personal-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
+    if (window.fcAuthGate && typeof window.fcAuthGate.open === 'function') { closeUserMenu(); window.fcAuthGate.open(); return; }
     navigate('simulation', 'market');
     window.setTimeout(() => {
       $('#login-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1283,6 +1381,7 @@
     }, 0);
   });
   $('#personal-login-button').addEventListener('click', () => {
+    if (window.fcAuthGate && typeof window.fcAuthGate.open === 'function') { window.fcAuthGate.open(); return; }
     navigate('simulation', 'market');
     window.setTimeout(() => { $('#login-panel').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#login-form input[name="username"]').focus({ preventScroll: true }); }, 0);
   });
@@ -1292,7 +1391,7 @@
   });
   const hashViews = {
     'game-comparison': 'game', home: 'home', training: 'training', market: 'simulation',
-    workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics'
+    workspace: 'personal', admin: 'admin', users: 'users', game: 'game', analysis: 'analytics', injury: 'injury', tactics: 'tactics'
   };
   function navigateFromHash(initial) {
     const fragment = location.hash.slice(1);
@@ -1335,7 +1434,7 @@
       state.snapshotId = version;
       ++state.directorySerial;
       resetPlayerDetail();
-      if (![...els.snapshotSelect.options].some(option => option.value === version)) els.snapshotSelect.add(new Option('已收藏的数据日期', version));
+      if (![...els.snapshotSelect.options].some(option => option.value === version)) els.snapshotSelect.add(new Option('已保存的数据日期', version));
       els.snapshotSelect.value = version; state.compared = []; state.selectedId = ''; state.playerById.clear(); state.players = []; renderCompareSelection();
       await Promise.all([loadGameTeams(), loadAttributeDefinitions()]);
       if (state.snapshotId !== version) return;
