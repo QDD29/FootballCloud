@@ -13,6 +13,6 @@ import javax.ejb.Stateless;import javax.persistence.*;import java.util.*;
  public void revokeAll(String uid){em.createQuery("update UserSession s set s.revoked=true where s.userId=:u").setParameter("u",uid).executeUpdate();}
  public void lock(UserAccount u){em.refresh(u,LockModeType.PESSIMISTIC_WRITE);}
  public WorkspaceMember member(String workspace,String user){return em.find(WorkspaceMember.class,workspace+"|"+user);}
- public List<WorkspaceMember> memberships(String user){return em.createQuery("select m from WorkspaceMember m where m.userId=:u and m.active=true",WorkspaceMember.class).setParameter("u",user).getResultList();}
+ public List<WorkspaceMember> memberships(String user){return em.createQuery("select m from WorkspaceMember m where m.userId=:u and m.active=true and m.workspaceId not like 'org-%'",WorkspaceMember.class).setParameter("u",user).getResultList();}
  public void audit(String actor,String op,String object,String request){AuditEvent e=new AuditEvent();e.id=UUID.randomUUID().toString();e.actorId=actor;e.operation=op;e.objectId=object;e.requestId=request;e.recordedAt=System.currentTimeMillis();e.result="SUCCESS";em.persist(e);}
 }

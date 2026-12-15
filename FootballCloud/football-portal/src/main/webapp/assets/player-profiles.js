@@ -123,7 +123,9 @@
   }
   function stats(target,title,entries){const section=node('section','profiles-data');section.append(node('h3','',title));const grid=node('dl','profiles-metrics');entries.forEach(([label,value])=>{const cell=node('div');cell.append(node('dt','',label),node('dd','',number(value)));grid.append(cell);});section.append(grid);target.append(section);}
   function seasonLabel(data){const sources=(data&&data.sources)||{};const id=(currentDetail&&currentDetail.seasonId)||sources.seasonId||'';const option=[...season.options].find(item=>item.value===id);return option&&option.value?option.textContent:(id||'');}
-  function renderDetail(data){definitions=data.metricDefinitions||definitions;fcDefinitions=data.attributeDefinitions||fcDefinitions;const target=el('detail');target.hidden=false;target.replaceChildren();target.scrollTop=0;const id=data.identity,title=node('div','profiles-detail-title');title.append(node('h2','',id.name),button('关闭',()=>{target.hidden=true;host.classList.remove('has-profile-detail');}));target.append(title);host.classList.add('has-profile-detail');sourceErrors(target,data,()=>controller.open(currentDetail));
+  function renderDetail(data){definitions=data.metricDefinitions||definitions;fcDefinitions=data.attributeDefinitions||fcDefinitions;const target=el('detail');target.hidden=false;target.replaceChildren();target.scrollTop=0;const id=data.identity,title=node('div','profiles-detail-title');title.append(node('h2','',id.name),button('关闭',()=>{target.hidden=true;host.classList.remove('has-profile-detail');}));target.append(title);
+   target.append(button('推荐至俱乐部',()=>window.fcClubs.recommend(id,data.sources),'quiet-button club-recommend'));
+   host.classList.add('has-profile-detail');sourceErrors(target,data,()=>controller.open(currentDetail));
    if(data.real){const archive=data.archivedPassing;
     const label=archive?archive.seasonId.split(':').pop().replace('-','/')+' · 英超归档':seasonLabel(data);
     target.append(zoneHeatmap(archive?.metrics||data.real.realMetrics||{},node,label));

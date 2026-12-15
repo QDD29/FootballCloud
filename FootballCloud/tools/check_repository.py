@@ -269,7 +269,7 @@ def run(baseline=None, refactor_baseline=None):
     counts['catalogChecksums'] = len(manifest['files'])
     migrations = sorted((PROJECT/'football-persistence/src/main/resources/db/migration').glob('V*.sql'))
     numbers = [int(p.name[1:4]) for p in migrations]
-    check(numbers==list(range(1,20)), '迁移应按 V001–V019 连续排列，每个版本只出现一次')
+    check(numbers==list(range(1,21)), '迁移应按 V001–V020 连续排列，每个版本只出现一次')
     counts['migrations'] = len(migrations)
     if refactor_baseline:
         counts['refactorProtectedFiles'] = check_refactor_baseline(refactor_baseline, modules, check)

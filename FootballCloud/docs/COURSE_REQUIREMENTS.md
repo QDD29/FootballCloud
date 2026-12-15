@@ -14,7 +14,7 @@
 |---|---|---|
 | SaaS/PaaS/EIS分层、SOA契约 | WAR → FootballRemote → EAR/EJB → JPA/JNDI → MySQL | 单机分进程不等于多机云集群 |
 | 工厂与门户装配 | `CloudServiceFactory.produce` 提供体育领域的 `ICloud`，由 `PortalServlet` 和 `ApiServlet` 使用。`ServicePortalDirector` 指导建造者装配原有门户及角色菜单，`UserProfileServiceFacade` 协调注册、会话与资料请求。 | 课程通用多领域示例是否单独验收，按老师的要求核对。 |
-| 组织、岗位、角色与治理 | 用户、空间成员、存档、球队管理权限 | 不等于完整租户组织/部门岗位模型 |
+| 组织、岗位、角色与治理 | 俱乐部经理与球探、多组织推荐与审核、存档和球队管理权限 | 不等于完整租户组织/部门岗位模型 |
 | 实验二门户 | Bootstrap CSS 实际提供统一球员工具栏、筛选控件和赛事列表的布局规则。jQuery 绑定真实筛选、搜索和门户导航事件。 | 核对同一页面使用的计算样式、真实控制器和请求记录。 |
 | MyEclipse导入、编译、部署与Console | 保留Maven工程 | 需实际IDE操作取证，不能用命令行构建替代 |
 | PowerDesigner、PRM/BRM/SRM/TRM/DRM及UML/SOA/SCA | 源码与课程审计依据保留，环境图已按用户要求移除 | 原生模型和报告需另行核对，历史审计排除范围不作为“不存在”结论 |

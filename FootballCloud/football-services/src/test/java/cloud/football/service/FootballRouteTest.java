@@ -22,6 +22,8 @@ public class FootballRouteTest {
     public void specificRoutesKeepPriorityOverBroaderPrefixesAndSuffixes() {
         Object[][] cases = {
             {"/health", FootballRoute.HEALTH},
+            {"/me/clubs", FootballRoute.CLUBS},
+            {"/me/clubs/org-x/members", FootballRoute.CLUBS},
             {"/admin/sync", FootballRoute.SYNC},
             {"/admin/sync/fixture/game-links", FootballRoute.SYNC},
             {"/admin/users-legacy", FootballRoute.IDENTITY},

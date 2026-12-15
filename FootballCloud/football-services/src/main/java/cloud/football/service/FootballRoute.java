@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 enum FootballRoute {
     HEALTH, SYNC, TRAINING_ASSISTANT, AGENT, ANALYTICS, IDENTITY, PLAYER_PROFILES, INJURY, GAME,
-    TRAINING, INJURY_ROSTER, LINEUP_SAVES, PERSONAL, PUBLICATION, TRADE_ROSTER, TRADE_PROFILES,
+    TRAINING, INJURY_ROSTER, LINEUP_SAVES, CLUBS, PERSONAL, PUBLICATION, TRADE_ROSTER, TRADE_PROFILES,
     TRADE_EXTRAS, TRANSFERS, SCENARIOS, REAL, PROVENANCE, CATALOG;
 
     private static final Pattern ASSISTANT_PATH = Pattern.compile("/me/lineup-saves/[^/]+/training/assistant");
@@ -34,6 +34,7 @@ enum FootballRoute {
         if (TRAINING_PATH.matcher(path).matches()) return TRAINING;
         if (INJURY_PATH.matcher(path).matches()) return INJURY_ROSTER;
         if (path.equals("/me/lineup-saves") || path.startsWith("/me/lineup-saves/")) return LINEUP_SAVES;
+        if (path.equals("/me/clubs") || path.startsWith("/me/clubs/")) return CLUBS;
         if (path.startsWith("/me/")) return PERSONAL;
         if (path.startsWith("/admin/") || path.equals("/releases/active")) return PUBLICATION;
         if (TRADE_ROSTER_PATH.matcher(path).matches()) return TRADE_ROSTER;

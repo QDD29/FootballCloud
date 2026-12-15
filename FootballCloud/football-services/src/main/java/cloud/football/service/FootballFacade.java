@@ -9,6 +9,7 @@ import cloud.football.domain.DomainException;
 import cloud.football.service.agent.AgentServiceBean;
 import cloud.football.service.analytics.AnalyticsServiceBean;
 import cloud.football.service.catalog.CatalogServiceBean;
+import cloud.football.service.club.ClubServiceBean;
 import cloud.football.service.game.GameServiceBean;
 import cloud.football.service.identity.IdentityServiceBean;
 import cloud.football.service.injury.InjuryRosterServiceBean;
@@ -53,6 +54,7 @@ public class FootballFacade implements FootballRemote {
     @EJB private CatalogServiceBean catalog;
     @EJB private RealServiceBean real;
     @EJB private GameServiceBean game;
+    @EJB private ClubServiceBean clubs;
     @EJB private PersonalServiceBean personal;
     @EJB private ScenarioServiceBean scenarios;
     @EJB private TransferServiceBean transfers;
@@ -144,6 +146,8 @@ public class FootballFacade implements FootballRemote {
                 return injuryRoster.handle(request, actor);
             case LINEUP_SAVES:
                 return lineupSaves.handle(request, actor);
+            case CLUBS:
+                return clubs.handle(request, actor);
             case PERSONAL:
                 return personal.handle(request, actor);
             case PUBLICATION:

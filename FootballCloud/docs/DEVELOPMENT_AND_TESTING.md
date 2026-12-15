@@ -161,7 +161,7 @@ Tomcat日志见 `.runtime/tomcat/logs/console.err`；WildFly见 `.runtime/wildfl
 
 ## 迁移链
 
-迁移目录为 `football-persistence/src/main/resources/db/migration/`，**当前链为 V001–V019**。已发布的主线迁移文件按原名和校验和保留。JPA仅validate，不自动迁移。
+迁移目录为 `football-persistence/src/main/resources/db/migration/`，**当前链为 V001–V020**。已发布的主线迁移文件按原名和校验和保留。JPA仅validate，不自动迁移。
 
 | 范围 | 内容 |
 |---|---|
@@ -175,10 +175,13 @@ Tomcat日志见 `.runtime/tomcat/logs/console.err`；WildFly见 `.runtime/wildfl
 | V017 | 球员伤病与康复表 |
 | V018 | 允许个人阵容伤情没有模拟场景或俱乐部 |
 | V019 | FPL 同步设置、来源快照、发布控制与人工更正 |
+| V020 | 俱乐部与球员推荐，成员复用独立的组织工作空间 |
 
-当前configure_peer生成的peer-bootstrap.sql包含完整 V001–V019，并在每份执行后登记原文件SHA256。仅对新库执行一次，之后不重复迁移DDL。旧版本生成物可能只含V001/V002：先核对结构、原SQL摘要与已执行情况，登记基线历史，再依次应用缺失迁移。按迁移账本逐项核对，已执行的迁移只复核原校验和。
+当前configure_peer生成的peer-bootstrap.sql包含完整 V001–V020，并在每份执行后登记原文件SHA256。仅对新库执行一次，之后不重复迁移DDL。旧版本生成物可能只含V001/V002：先核对结构、原SQL摘要与已执行情况，登记基线历史，再依次应用缺失迁移。按迁移账本逐项核对，已执行的迁移只复核原校验和。
 
 已有主线库按账本补齐尚未登记的伤病 V017、V018，并执行 V019。已有 v261111 库的 V017 同步迁移全名为 V017__football_sync.sql。先补主线 V017、V018，再以常规 migrate 命令指定 V019__football_sync.sql。工具核验旧同名记录、原 SQL 校验和、两张同步表的字段、索引和设置行，再沿用原执行时间登记 V019；同步数据和旧账本行留存。发现缺表、结构差异或账本不匹配时，先核对备份和实际结构。
+
+已有 V019 的数据库备份后，使用下方命令指定 `V020__club_scouting.sql`，再部署配套的 EAR 和 WAR。
 
 每次明确指定一份迁移及目标：
 
@@ -223,7 +226,7 @@ python ../release/20261013/verify_package.py --root "<原Release解压根目录>
 
 ## 自动同步上线
 
-新库使用 V001–V019 引导 SQL。已有库升级前先备份，按完整文件名核对缺项，应用到 V019 后再部署。
+新库使用 V001–V020 引导 SQL。已有库升级前先备份，按完整文件名核对缺项，应用到 V020 后再部署。
 
 数据库 `max_allowed_packet` 至少64M（configure_peer 新配置已写入），为完整赛季快照预留空间；每次有变化的发布保留来源和有效 JSON，数据库空间随历史批次增长，不自动删除。服务器需能通过 HTTPS 访问 `fantasy.premierleague.com`，无需 FPL API Key。后台按来源请求节流并对临时网络错误有限重试；完整同步可能持续数分钟。定时任务依赖 WildFly 运行，主机关机期间不会获取；重启把中断获取标失败，保留旧公开版本，错过的计划补执行一次。
 

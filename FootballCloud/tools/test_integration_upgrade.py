@@ -16,6 +16,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 MIGRATIONS = PROJECT / "football-persistence/src/main/resources/db/migration"
 LEGACY = "V017__football_sync.sql"
 CURRENT = "V019__football_sync.sql"
+CLUBS = "V020__club_scouting.sql"
 
 
 def verify(mysql_home):
@@ -106,13 +107,17 @@ def verify(mysql_home):
                         time.sleep(0.5)
                 query(f"CREATE USER '{user}'@'127.0.0.1' IDENTIFIED BY '{password}';")
 
-                bootstrap("fc_empty", 19, False)
-                assert account_ledger("fc_empty") == 19
+                bootstrap("fc_empty", 20, False)
+                assert account_ledger("fc_empty") == 20
                 assert "Already applied" in apply("fc_empty", CURRENT)
-                print("空库 19 份迁移和重复执行通过", flush=True)
+                assert "Already applied" in apply("fc_empty", CLUBS)
+                print("空库 20 份迁移和重复执行通过", flush=True)
 
                 bootstrap("fc_main", 18, True)
                 apply("fc_main", CURRENT)
+                apply("fc_main", CLUBS)
+                assert query("SELECT COUNT(*) FROM club_organization", "fc_main") == "0"
+                assert query("SELECT COUNT(*) FROM club_recommendation", "fc_main") == "0"
                 assert query("SELECT COUNT(*) FROM sim_injury", "fc_main") == "0"
                 assert query("SELECT COUNT(*) FROM meta_sync_settings", "fc_main") == "1"
                 print("已有主线库升级通过", flush=True)
@@ -141,9 +146,16 @@ def verify(mysql_home):
                 assert "旧同步迁移" in apply("fc_partial", CURRENT, succeeds=False)
                 print("缺失账本的半迁移库拒绝登记通过", flush=True)
             finally:
+                # On Windows MySQL 8 can spawn a child that retains the data files.
                 if server.poll() is None:
-                    server.terminate()
-                server.wait(timeout=20)
+                    try:
+                        if Path(query("SELECT @@datadir")).samefile(data):
+                            query("SHUTDOWN")
+                            server.wait(timeout=20)
+                    finally:
+                        if server.poll() is None:
+                            server.terminate()
+                            server.wait(timeout=20)
 
 
 if __name__ == "__main__":
