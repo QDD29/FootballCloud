@@ -48,7 +48,7 @@ public final class PlayerProfileQuery {
   List<Map<String,Object>> result=new ArrayList<>();Set<String> used=new HashSet<>();
   for(Map.Entry<String,Map<String,Object>> entry:real.entrySet()){
    Map<String,Object> row=new LinkedHashMap<>(entry.getValue());row.put("realPlayerId",entry.getKey());row.put("source","REAL");
-   String gid=unique.get(entry.getKey());if(gid!=null){Map<String,Object> fc=game.get(gid);row.put("gamePlayerId",gid);row.put("source","LINKED");row.put("fcAttributes",fc.get("fcAttributes"));row.put("gameTeamId",fc.get("gameTeamId"));row.put("gameTeamName",fc.get("gameTeamName"));row.put("gamePositions",fc.get("positions"));used.add(gid);}
+   String gid=unique.get(entry.getKey());if(gid!=null){Map<String,Object> fc=game.get(gid);row.put("gamePlayerId",gid);row.put("gameName",fc.get("name"));row.put("source","LINKED");row.put("fcAttributes",fc.get("fcAttributes"));row.put("gameTeamId",fc.get("gameTeamId"));row.put("gameTeamName",fc.get("gameTeamName"));row.put("gamePositions",fc.get("positions"));used.add(gid);}
    result.add(row);
   }
   for(Map.Entry<String,Map<String,Object>> entry:game.entrySet())if(!used.contains(entry.getKey())){Map<String,Object> row=new LinkedHashMap<>(entry.getValue());row.put("gamePlayerId",entry.getKey());row.put("source","GAME");result.add(row);}
@@ -65,7 +65,9 @@ public final class PlayerProfileQuery {
  }
  private static boolean matches(Map<String,Object> row,Query q){
   String s=String.valueOf(row.get("source"));if(!"ALL".equals(q.source)&&!(q.source.equals(s)||"LINKED".equals(s)&&Arrays.asList("REAL","GAME").contains(q.source)))return false;
-  String name=normalize((String)row.get("name"));for(String token:q.keyword.split(" "))if(!name.contains(token))return false;
+  String name=normalize((String)row.get("name"));
+  String gameName=normalize((String)row.get("gameName"));
+  for(String token:q.keyword.split(" "))if(!name.contains(token)&&!gameName.contains(token))return false;
   if(q.teamId!=null&&!("GAME".equals(q.teamSource)?q.teamId.equals(row.get("gameTeamId")):contains(row.get("realTeamIds"),q.teamId)))return false;
   if(q.position!=null&&!contains(row.get("positions"),q.position)&&!contains(row.get("gamePositions"),q.position)&&!contains(row.get("position"),q.position))return false;
   for(ApprovedAttributeRange r:q.ranges.values())if(!r.includes(number(map(row.get("fcAttributes")).get(r.code))))return false;

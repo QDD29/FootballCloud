@@ -126,11 +126,37 @@
   function renderDetail(data){definitions=data.metricDefinitions||definitions;fcDefinitions=data.attributeDefinitions||fcDefinitions;const target=el('detail');target.hidden=false;target.replaceChildren();target.scrollTop=0;const id=data.identity,title=node('div','profiles-detail-title');title.append(node('h2','',id.name),button('关闭',()=>{target.hidden=true;host.classList.remove('has-profile-detail');}));target.append(title);
    target.append(button('推荐至俱乐部',()=>window.fcClubs.recommend(id,data.sources),'quiet-button club-recommend'));
    host.classList.add('has-profile-detail');sourceErrors(target,data,()=>controller.open(currentDetail));
-   if(data.real){const archive=data.archivedPassing;
+   const modes=node('div','profile-modes');
+   modes.setAttribute('role','group');
+   modes.setAttribute('aria-label','资料来源');
+   const section=node('div','profile-source-panel');
+   const choices=[];
+   function select(source){
+    if(section.dataset.source===source)return;
+    section.dataset.source=source;
+    choices.forEach(item=>item.control.setAttribute('aria-pressed',String(item.source===source)));
+    section.replaceChildren();
+    if(source==='GAME')renderAbilities(section);
+    else renderSeason(section);
+    target.scrollTop=0;
+   }
+   function addMode(source,label){
+    const control=button(label,()=>select(source),'profile-mode');
+    choices.push({source,control});
+    modes.append(control);
+   }
+   if(data.real)addMode('REAL','现实赛季表现');
+   if(data.game)addMode('GAME','FC 能力属性');
+   if(!choices.length)return;
+   if(choices.length>1)target.append(modes);
+   target.append(section);
+   select(data.game&&(!data.real||currentDetail?.id===id.gamePlayerId||applied.source==='GAME')?'GAME':'REAL');
+   function renderSeason(target){const archive=data.archivedPassing;
     const label=archive?archive.seasonId.split(':').pop().replace('-','/')+' · 英超归档':seasonLabel(data);
-    target.append(zoneHeatmap(archive?.metrics||data.real.realMetrics||{},node,label));
-    stats(target,['赛季表现',seasonLabel(data)].filter(Boolean).join(' · '),definitions.length?definitions.filter(m=>!zoneCodes.includes(m.code)).map(m=>[coach.metric(m.code,m.label),data.real.realMetrics?.[m.code]]):Object.entries(data.real.realMetrics||{}));target.append(button('收藏现实球员',()=>window.dispatchEvent(new CustomEvent('fc:add-favorite',{detail:favorite(id,'REAL',data.sources)}))));const matches=button('查看逐场表现',()=>window.dispatchEvent(new CustomEvent('fc:open-real-performance',{detail:{id:id.realPlayerId,seasonId:data.sources.seasonId,version:data.sources.realPublicationId}})));target.append(matches);}else target.append(node('p','','暂无赛季数据'));
-   if(data.game){const values=data.game.fcAttributes||{};target.append(abilityHeatmap(values,fcDefinitions,node));stats(target,'技战术评估',[['总评',values.overallrating],['潜力',values.potential]]);const codes=data.game.positions?.includes('GK')?['gkdiving','gkhandling','gkreflexes','gkpositioning','gkkicking']:['acceleration','sprintspeed','finishing','shortpassing','stamina','standingtackle'];const chart=node('div');target.append(chart);window.fcAbilityChart.render(chart,{axes:codes.map(code=>({code,label:labels[code]||code})),series:[{label:'能力基线',values}]});const detail=node('details');detail.append(node('summary','','全部能力属性'));stats(detail,'原始属性',(fcDefinitions.length?fcDefinitions.map(d=>[d.label,values[d.code]]):Object.entries(values)));target.append(detail,button('收藏能力档案',()=>window.dispatchEvent(new CustomEvent('fc:add-favorite',{detail:favorite(id,'GAME',data.sources)}))));}else target.append(node('p','','暂无能力评估'));
+    const heat=zoneHeatmap(archive?.metrics||data.real.realMetrics||{},node,label);
+    if(heat.querySelector('.real-zone'))target.append(heat);
+    stats(target,['赛季表现',seasonLabel(data)].filter(Boolean).join(' · '),definitions.length?definitions.filter(m=>!zoneCodes.includes(m.code)&&data.real.realMetrics?.[m.code]!=null).map(m=>[coach.metric(m.code,m.label),data.real.realMetrics?.[m.code]]):Object.entries(data.real.realMetrics||{}));target.append(button('收藏现实球员',()=>window.dispatchEvent(new CustomEvent('fc:add-favorite',{detail:favorite(id,'REAL',data.sources)}))));const matches=button('查看逐场表现',()=>window.dispatchEvent(new CustomEvent('fc:open-real-performance',{detail:{id:id.realPlayerId,seasonId:data.sources.seasonId,version:data.sources.realPublicationId}})));target.append(matches);}
+   function renderAbilities(target){const values=data.game.fcAttributes||{};target.append(abilityHeatmap(values,fcDefinitions,node));stats(target,'技战术评估',[['总评',values.overallrating],['潜力',values.potential]]);const codes=data.game.positions?.includes('GK')?['gkdiving','gkhandling','gkreflexes','gkpositioning','gkkicking']:['acceleration','sprintspeed','finishing','shortpassing','stamina','standingtackle'];const chart=node('div');target.append(chart);window.fcAbilityChart.render(chart,{axes:codes.map(code=>({code,label:labels[code]||code})),series:[{label:'能力基线',values}]});const detail=node('details');detail.append(node('summary','','全部能力属性'));stats(detail,'原始属性',(fcDefinitions.length?fcDefinitions.map(d=>[d.label,values[d.code]]):Object.entries(values)));target.append(detail,button('收藏能力档案',()=>window.dispatchEvent(new CustomEvent('fc:add-favorite',{detail:favorite(id,'GAME',data.sources)}))));}
   }
   const api={open:async detail=>{currentDetail=detail;app.navigate('players','players');el('detail').hidden=false;el('detail').replaceChildren(node('div','coach-data-skeleton'));host.classList.add('has-profile-detail');await controller.open(detail);},load};
   Object.assign(window.fcPlayerProfiles,api);

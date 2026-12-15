@@ -16,6 +16,12 @@ public class PlayerProfileQueryTest {
   links.put("g2","r1");assertEquals(3,PlayerProfileQuery.merge(Arrays.asList(real),Arrays.asList(game,other),links).size());
   assertEquals(3,PlayerProfileQuery.merge(Arrays.asList(real),Arrays.asList(game,other),Collections.<String,String>emptyMap()).size());
  }
+ @Test public void bothNamesFindTheSameConfirmedProfile(){
+  List<Map<String,Object>> rows=PlayerProfileQuery.merge(Collections.singletonList(row("r","Sávio Moreira",null)),
+      Collections.singletonList(row("g","Savinho",80)),Collections.singletonMap("g","r"));
+  for(String name:Arrays.asList("Savio","Savinho"))
+   assertEquals("r",PlayerProfileQuery.select(rows,query("keyword",name)).items.get(0).get("id"));
+ }
  @Test public void sortBeforePaginationAndKeepNullLast(){
   List<Map<String,Object>> rows=Arrays.asList(row("g0","Z",0),row("g1","A",null),row("g3","B",100),row("g2","C",100));
   PlayerProfileQuery.Page desc=PlayerProfileQuery.select(rows,query("sortBy","fc.overallrating","sortDirection","desc","pageSize","1"));
