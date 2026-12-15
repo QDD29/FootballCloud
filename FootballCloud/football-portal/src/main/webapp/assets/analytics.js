@@ -51,7 +51,7 @@
     const shell=node('div','analysis-workbench'), toolbar=node('section','analysis-toolbar'), top=node('div','analysis-topline');
     top.append(node('h1','','球员分析'));
     const domains=node('div','analysis-domain');domains.setAttribute('aria-label','数据分区');el.domains={};
-    [['REAL','现实赛季'],['GAME','技战术能力']].forEach(([domain,label])=>{const control=button(label,()=>switchDomain(domain));control.setAttribute('aria-pressed',String(domain===state.domain));el.domains[domain]=control;domains.append(control);});top.append(domains);toolbar.append(top);
+    [['REAL','现实赛季'],['GAME','FC 26 能力']].forEach(([domain,label])=>{const control=button(label,()=>switchDomain(domain));control.textContent=label;control.setAttribute('aria-pressed',String(domain===state.domain));el.domains[domain]=control;domains.append(control);});top.append(domains);toolbar.append(top);
     const filters=node('div','analysis-filters');
     el.context=select('analysis-context');el.contextField=field('赛季',el.context);filters.append(el.contextField);
     el.preset=select('analysis-preset');el.preset.append(new Option('自定义坐标',''));filters.append(field('指标组合',el.preset));
@@ -205,7 +205,7 @@
   }
   function lockPoint(point) { try { state.locks=model.toggleLock(state.locks,point,config());persist();renderLocks();renderDetail();renderList();queuePlot(); } catch(error) { status(error.message,true); } }
   function renderLocks() {
-    el.locks.replaceChildren();state.locks.forEach(lock=>{const chip=node('span','analysis-lock');const visible=lock.domain===state.domain&&state.points.some(point=>point.id===lock.id);const label=node('span','',`${lock.name}${visible?'':' · 筛选外'}`);label.title=`${lock.name} · ${lock.domain==='REAL'?'现实赛季':'技战术能力'}${visible?'':' · 不在当前样本'}`;chip.append(label,button('×',()=>{state.locks=state.locks.filter(item=>item!==lock);persist();renderLocks();renderDetail();renderList();queuePlot();}));el.locks.append(chip);});
+    el.locks.replaceChildren();state.locks.forEach(lock=>{const chip=node('span','analysis-lock');const visible=lock.domain===state.domain&&state.points.some(point=>point.id===lock.id);const label=node('span','',`${lock.name}${visible?'':' · 筛选外'}`);label.title=`${lock.name} · ${lock.domain==='REAL'?'现实赛季':'FC 26 能力'}${visible?'':' · 不在当前样本'}`;chip.append(label,button('×',()=>{state.locks=state.locks.filter(item=>item!==lock);persist();renderLocks();renderDetail();renderList();queuePlot();}));el.locks.append(chip);});
     const gameLocks=state.locks.filter(lock=>lock.domain==='GAME'&&lock.snapshotId===config().snapshotId);if(state.domain==='GAME'&&gameLocks.length>=2)el.locks.append(button('加入能力比较',()=>window.dispatchEvent(new CustomEvent('fc:analysis-compare-game',{detail:{ids:gameLocks.map(lock=>lock.id),snapshotId:config().snapshotId}}))));
   }
   function focus(id) { hideHover();state.focusedId=id;renderDetail();queuePlot(); }
@@ -217,7 +217,7 @@
     const values=node('div','analysis-detail-values');model.axes(config().dimension,config().projection).forEach(axis=>{const row=node('div','analysis-detail-value');row.append(node('span','',metricName(axis)),node('strong','',number(point[axis])));values.append(row);const percentile=point[`percentile${axis.toUpperCase()}`];if(percentile!==null&&percentile!==undefined){const line=node('div','analysis-detail-value');line.append(node('span','',`${axis.toUpperCase()} 轴分位数`),node('strong','',`${number(percentile)}%`));values.append(line);}});el.detail.append(values);
     const actions=node('div','analysis-detail-actions'), locked=state.locks.some(lock=>lock.domain===state.domain&&lock.id===point.id);actions.append(button(locked?'取消锁定':'锁定球员',()=>lockPoint(point)),button('完整资料',()=>{closeDetail();if(state.domain==='REAL')window.dispatchEvent(new CustomEvent('fc:analysis-open-real',{detail:{id:point.id,seasonId:config().seasonId}}));else{app.navigate('game','game');window.dispatchEvent(new CustomEvent('fc:open-game-player',{detail:{subjectId:point.id,version:config().snapshotId}}));}}));el.detail.append(actions);
     const overlap=model.overlapping(state.points,point,config().dimension,config().projection);if(overlap.length>1){const disclosure=node('details','analysis-overlaps');disclosure.open=true;disclosure.append(node('summary','',`相同坐标 ${overlap.length} 人`));const choices=node('div');overlap.forEach(item=>choices.append(button(item.name,()=>focus(item.id))));disclosure.append(choices);el.detail.append(disclosure);}
-    const source=node('details','analysis-source');source.append(node('summary','','样本与口径'));if(point.minutes!==null&&point.minutes!==undefined)source.append(node('p','',`${number(point.minutes)} 分钟 · ${point.minutesSource||'出场分钟'}`));point.reasons.forEach(reason=>source.append(node('p','',reason)));['x','y','z'].forEach(axis=>{const coverage=point[`coverage${axis.toUpperCase()}`];if(coverage)source.append(node('p','',`${axis.toUpperCase()} 覆盖 ${coverage.knownRows??'—'} / ${coverage.totalRows??'—'} 行 · ${coverage.quality||'未提供'}${coverage.minutes!==null&&coverage.minutes!==undefined?' · '+number(coverage.minutes)+' 分钟':''}`));});el.detail.append(source);showDetail();
+    showDetail();
   }
   function listedPoints() { return model.sorted(state.points,state.sort,state.order); }
   function goPage(value) { const target=model.page(value,listedPoints().length,state.size);if(target===null){status(`请输入 1 到 ${model.pages(listedPoints().length,state.size)} 之间的整数页码。`,true);return;}state.page=target;renderList(); }
@@ -309,7 +309,7 @@
   function layout(reset) {
     const cfg=config(),colors=theme(),fields=model.axes(cfg.dimension,cfg.projection),three=cfg.dimension==='3d';
     const magnitude=field=>{let max=0;state.points.forEach(point=>{const value=model.finite(point[field]);if(value!==null)max=Math.max(max,Math.abs(value));});return max;};
-    const axis=field=>{const max=magnitude(field);const tickformat=max>=1000?'~s':max>=10?'.0f':max>=1?'.1f':'.2f';return {title:{text:escape(metricShort(field)),font:{size:12}},color:colors.muted,gridcolor:colors.line,gridwidth:1,zeroline:false,tickfont:{size:10.5},tickformat,automargin:true,showspikes:false,...(cfg.domain==='GAME'?{range:[0,100],autorange:false}:{})};};
+    const axis=field=>{const max=magnitude(field);const tickformat=max>=1000?'~s':max>=10?'.0f':max>=1?'.1f':'.2f';return {title:{text:escape(window.fcLanguage?.translate(metricShort(field)) ?? metricShort(field)),font:{size:12}},color:colors.muted,gridcolor:colors.line,gridwidth:1,zeroline:false,tickfont:{size:10.5},tickformat,automargin:true,showspikes:false,...(cfg.domain==='GAME'?{range:[0,100],autorange:false}:{})};};
     const groups=new Set(state.points.map(positionKey)).size;
     const options={autosize:true,paper_bgcolor:colors.surface,plot_bgcolor:colors.surface,font:{family:'Segoe UI, Microsoft YaHei, sans-serif',color:colors.text},
       margin:three?{l:30,r:14,t:38,b:16}:{l:66,r:24,t:44,b:64},hovermode:'closest',
@@ -372,6 +372,7 @@
   window.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.body.classList.contains('fc-analysis-fullscreen')){event.preventDefault();setFullscreen(false);}});
   window.addEventListener('fc:release',event=>{const id=event.detail&&event.detail.releaseId||null;if(id===state.releaseId)return;state.releaseId=id;invalidate();if(state.active)initialize();});
   window.addEventListener('fc:analysis-focus',event=>openAnalysisFocus(event.detail));
+  window.addEventListener('fc:language',()=>{if(state.active && state.ready) queuePlot();});
   window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{if(state.active&&window.Plotly&&el.chart.data)window.Plotly.Plots.resize(el.chart);});});
   const themeObserver=new MutationObserver(()=>{if(state.active&&state.data)queuePlot();});themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   window.addEventListener('pagehide',()=>{state.active=false;state.plotRevision++;structureGate.invalidate();dataGate.invalidate();purge();themeObserver.disconnect();});

@@ -85,7 +85,7 @@ html.fc-design #simulation-view .squad-block { border-radius:16px; }
 html.fc-design #simulation-view .squad-table { min-width:620px; }
 html.fc-design .home-insights { padding-bottom:64px; }
 html.fc-design .tactics-slot { top:clamp(36px,var(--y),calc(100% - 34px)); }
-html.fc-design[data-theme=dark] :is(.home-illustration,.market-hub-art,.coach-login-art) {
+html.fc-design[data-theme=dark] .home-illustration {
   mix-blend-mode:normal; filter:url("#fc-dark-art") brightness(1.2);
 }
 html.fc-design[data-theme=dark] #players-view .profiles-toolbar,
@@ -109,8 +109,25 @@ html.fc-design #analytics-view .analysis-chart-controls button { min-height:34px
   html.fc-design .profiles-detail-title h2 { font-size:20px; }
 }
 
-/* The footer leaves a free corner for the draggable shortcut. Training has a second launcher. */
-html.fc-design:not([data-workspace-view="training"]) .fc-agent-launch { bottom:8px; right:18px; }
+/* Both assistants use the same floating control and a separate saved position. */
+html.fc-design .fc-agent-launch {
+  bottom:12px; right:18px; min-width:122px; font-family:inherit;
+  font-size:15px; font-weight:600; line-height:1.4; white-space:nowrap;
+}
+html.fc-design:not([data-workspace-view="simulation"]) :is(.fc-agent-launch:not(.training-assistant-launch),.fc-agent,.fc-buy-negotiation),
+html.fc-design:not([data-workspace-view="training"]) .training-assistant-launch,
+html.fc-design:has(#signed-in-panel[hidden]) .fc-agent-launch:not(.training-assistant-launch),
+html.fc-design .fc-agent-launch[hidden] { display:none!important; }
+html.fc-design :is(button,[role="button"],input[type="submit"],input[type="button"],.primary-button,.quiet-button,
+  .small-action,.pager-button,.main-nav a,.material-indicator,.player-mode-switch a,.home-schedule-link,.user-chip) {
+  border-radius:var(--fc-radius-control)!important;
+}
+/* The light board has pale markings across its entire face. Keep the complete image. */
+html.fc-design :is(.market-hub-art,.coach-login-art) {
+  display:block; justify-self:center; width:auto; max-width:100%; object-fit:contain;
+  border-radius:18px; mask-image:none; mix-blend-mode:normal; filter:none; background:#edf1f0;
+}
+html.fc-design[data-theme="dark"] :is(.market-hub-art,.coach-login-art) { filter:brightness(.88); }
 html.fc-design #real-view .real-stat-head { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:16px; }
 html.fc-design #real-view .real-stat-head > span:first-child { text-align:left; }
 html.fc-design #real-view .real-stat-head > span:last-child { text-align:right; }
@@ -131,3 +148,72 @@ html.fc-design #real-view .real-stat-head > span:last-child { text-align:right; 
 @keyframes fc-enter-panel { from { opacity:0; translate:0 8px; scale:.985; } }
 @keyframes fc-enter-drawer { from { opacity:0; translate:28px 0; } }
 @keyframes fc-fade-in { from { opacity:0; } }
+
+html.fc-design #real-view .team-season-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+html.fc-design #real-view .team-season-grid > div { min-width:0; padding:14px 18px; }
+html.fc-design #real-view .team-season-grid strong { font-size:24px; }
+.team-recent-games { display:grid; gap:6px; }
+html.fc-design #real-view :is(.team-recent-games,.real-team-results) .coach-fixture-meta { flex-wrap:wrap; justify-content:start; gap:8px; }
+.score-provisional { display:block; text-align:center; color:var(--fc-muted); font-size:11px; }
+.match-timeline { padding:0; list-style:none; margin:4px auto 16px; max-width:880px; }
+.timeline-event { display:grid; grid-template-columns:72px minmax(0,1fr) minmax(88px,26%); align-items:center; gap:14px; padding:14px 12px; border-bottom:1px solid var(--fc-line); }
+.timeline-event time { color:var(--fc-accent); font-weight:700; font-variant-numeric:tabular-nums; }
+.timeline-event[data-type$="goal"] { background:var(--fc-accent-soft); border-radius:10px; }
+.timeline-copy { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 16px; }
+.timeline-copy strong { min-width:56px; }
+.timeline-team { font-size:14px; color:var(--fc-muted); text-align:right; }
+.timeline-event[data-type$="card"] strong::before { content:""; display:inline-block; width:10px; height:14px; margin-right:6px; background:#efb630; border-radius:2px; }
+.timeline-event:is([data-type="red card"],[data-type="second yellow card"]) strong::before { background:#e44a5a; }
+@media(max-width:700px) {
+  html.fc-design #real-view .team-season-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .timeline-event { grid-template-columns:54px minmax(0,1fr); padding:12px 6px; gap:4px 8px; }
+  .timeline-team { grid-column:2; text-align:left; }
+  .timeline-team:empty { display:none; }
+  .timeline-copy { flex-direction:column; }
+}
+
+@media(max-width:700px) {
+  html.fc-design:is([data-workspace-view="training"],[data-workspace-view="simulation"]) .workspace-toolbar:has(.fc-agent-launch:not([hidden])) {
+    display:flex; justify-content:flex-end; padding:0; min-height:0;
+  }
+  html.fc-design:is([data-workspace-view="training"],[data-workspace-view="simulation"]) .workspace-toolbar .utility-nav { display:none; }
+  html.fc-design .workspace-toolbar .fc-agent-launch { position:relative; inset:auto!important; cursor:pointer; touch-action:auto; }
+}
+.timeline-score { color:var(--fc-accent); font-weight:700; white-space:nowrap; }
+
+/* Comparison is a focused view. The unified directory owns search and filtering. */
+html.fc-design #game-view > .filter-panel,
+html.fc-design #game-view .directory-panel { display:none!important; }
+html.fc-design #game-view .content-grid { display:flex; flex-direction:column; align-items:stretch; overflow:visible; }
+html.fc-design #game-view:not([hidden]) { display:block; overflow:auto; }
+html.fc-design #comparison-back { display:none; }
+html.fc-design[data-workspace-view="game"] .workspace-toolbar { justify-content:space-between; }
+html.fc-design[data-workspace-view="game"] #comparison-back { display:inline-flex; align-items:center; gap:8px; margin:0; padding:8px 14px; text-decoration:none; }
+html.fc-design #game-view .selected-player .comparison-profile { min-width:0; width:auto; height:auto; flex-shrink:1; font:inherit; background:transparent; color:var(--fc-accent); }
+html.fc-design #game-view .compare-table :is(th,td):not(:first-child) { text-align:center; padding-inline:10px; vertical-align:middle; overflow-wrap:anywhere; white-space:normal; }
+html.fc-design #game-view .compare-table :is(th,td):first-child { text-align:left; }
+html.fc-design #game-view .compare-table th:last-child { width:110px; }
+html.fc-design #game-view .compare-table { min-width:640px; table-layout:fixed; }
+html.fc-design #game-view .compare-table-wrap { overflow:auto; max-width:100%; }
+html.fc-design #injury-view .injury-filters { grid-template-columns:repeat(2,minmax(130px,220px)) repeat(2,minmax(105px,160px)); }
+html.fc-design #injury-view .injury-filters button { height:38px; width:100%; grid-column:auto; display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:6px 10px; }
+html.fc-design #injury-view .injury-controls { flex-wrap:wrap; }
+html.fc-design #injury-view .injury-controls-side { min-height:38px; }
+@media(max-width:760px) {
+  html.fc-design #injury-view .injury-filters { grid-template-columns:repeat(2,minmax(0,1fr)); flex-basis:100%; }
+  html.fc-design #injury-view .injury-controls-side { min-height:0; }
+}
+html.fc-design[data-theme="dark"] img[src$="/tactical-board.png"] {
+  content:url("artwork/tactical-board-dark.png"); background:none; filter:none; mix-blend-mode:normal; mask:none; object-fit:contain;
+}
+html.fc-design #language-mode { width:112px; min-height:36px; padding:5px 8px; font:inherit; }
+html.fc-design:lang(en) .site-header .main-nav a { font-size:13px; padding-inline:9px; }
+html.fc-design:lang(en) .site-header .brand strong { font-size:17px; white-space:nowrap; }
+html.fc-design:lang(en) .brand small { display:none; }
+html.fc-design:lang(en) :is(.primary-button,.quiet-button,.small-action,.user-chip) { white-space:normal; overflow-wrap:normal; }
+html.fc-design:lang(en) .user-menu { width:min(295px,calc(100vw - 30px)); }
+
+html.fc-design:lang(en) #injury-view .injury-table { min-width:740px; }
+html.fc-design:lang(en) #injury-view .injury-table :is(th,td):first-child { min-width:156px; }
+html.fc-design:lang(en) .fc-agent-launch { min-width:145px; }
+html.fc-design:lang(en) .home-hero h1 { font-size:clamp(30px,3.4vw,54px); }

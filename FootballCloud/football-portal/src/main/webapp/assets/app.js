@@ -973,7 +973,11 @@
 
   function toggleCompared(player) {
     const id = identifier(player);
-    if (state.compared.includes(id)) state.compared = state.compared.filter(item => item !== id);
+    if (state.compared.includes(id)) {
+      if (state.selectedId === id) resetPlayerDetail();
+      state.compared = state.compared.filter(item => item !== id);
+      window.dispatchEvent(new CustomEvent('fc:comparison-remove', { detail: { id } }));
+    }
     else if (state.compared.length < 3) state.compared.push(id);
     renderCompareSelection();
     renderPlayerRows();
@@ -997,10 +1001,12 @@
     state.compared.forEach(id => {
       const player = comparedPlayer(id);
       const chip = document.createElement('span'); chip.className = 'selected-player';
-      const label = document.createElement('span'); label.textContent = player ? playerName(player) : id;
+      const label = node('button','comparison-profile',player ? playerName(player) : id);
+      label.type = 'button';
+      label.addEventListener('click', () => loadAttributes(comparedPlayer(id), true));
       label.title = label.textContent;
       const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', `移除 ${label.textContent}`);
-      remove.addEventListener('click', () => { state.compared = state.compared.filter(item => item !== id); renderCompareSelection(); renderPlayerRows(); });
+      remove.addEventListener('click', () => toggleCompared(comparedPlayer(id)));
       chip.append(mediaImage('player', id, label.textContent, 'fc-selected-portrait'), label, remove); els.compareSelection.append(chip);
     });
     const status = node('span', 'fc-selection-count', `${state.compared.length} / 3 人`);
@@ -1010,7 +1016,7 @@
 
   function renderComparison(data) {
     els.compareResult.replaceChildren();
-    const players = Array.isArray(data.players) ? data.players : [];
+    const players = Array.isArray(data.players) ? data.players.filter(player => state.compared.includes(player.gamePlayerId)) : [];
     const series = Array.isArray(data.series) ? data.series : [];
     const byCode = new Map(series.map(item => [item.rawCode, item]));
     const selectedCodes = RADAR_FIELDS.map(field => field.code);
@@ -1210,7 +1216,7 @@
       if (!isCurrent()) return;
       renderComparison(response.data || {});
       updateWarnings(response.warnings);
-      els.compareResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      (els.compareResult.closest?.('.compare-panel') || els.compareResult).scrollIntoView({block:'start'});
     } catch (error) {
       if (!isCurrent()) return;
       const panel = document.createElement('div'); panel.className = 'compare-error'; panel.textContent = failureMessage(error); els.compareResult.append(panel);
@@ -1397,6 +1403,8 @@
     const fragment = location.hash.slice(1);
     if (['competitions', 'teams', 'players', 'schedule', 'leaderboards', 'standings'].includes(fragment)) {
       navigate('real', fragment, fragment === 'schedule' ? 'matches' : fragment);
+    } else if (fragment === 'game-comparison' && !state.compared.length) {
+      navigate('players', 'players');
     } else if (initial && !Object.prototype.hasOwnProperty.call(hashViews, fragment)) {
       navigate('home', 'home');
     } else if (hashViews[fragment]) {
@@ -1451,7 +1459,12 @@
     const ids = [...new Set(Array.isArray(detail.ids) ? detail.ids : [])].filter(id => typeof id === 'string' && /^GAME:FC26:PLAYER:\d+$/.test(id));
     if (!snapshotId || ids.length < 2 || ids.length > 3) { announce('请选择同一快照中的 2–3 名 FC 球员。'); return; }
     const serial = ++analysisComparisonSerial;
+    ++state.directorySerial;
+    resetPlayerDetail();
+    state.compared = [];
+    renderCompareSelection();
     navigate('game', 'game-comparison');
+    els.compareResult.textContent = '正在读取所选球员…';
     try {
       if (state.snapshotId !== snapshotId) {
         state.snapshotId = snapshotId; ++state.directorySerial; resetPlayerDetail();
@@ -1470,7 +1483,7 @@
         state.playerById.set(ids[index], player); state.playerNameById.set(ids[index], playerName(player));
       });
       state.compared = ids; renderPlayerRows(); renderCompareSelection(); await comparePlayers();
-    } catch (error) { if (serial === analysisComparisonSerial && !$('#game-view').hidden) announce(failureMessage(error)); }
+    } catch (error) { if (serial === analysisComparisonSerial && !$('#game-view').hidden) els.compareResult.textContent = failureMessage(error); }
   });
   els.refresh.addEventListener('click', () => loadPlayers(state.page));
   els.previous.addEventListener('click', () => { if (state.page > 1) loadPlayers(state.page - 1); });

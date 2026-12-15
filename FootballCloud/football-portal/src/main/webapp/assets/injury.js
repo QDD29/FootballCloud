@@ -16,7 +16,6 @@
       <div class="injury-hero-copy">
         <div class="eyebrow">智能数据 / 体能健康</div>
         <h1 id="injury-title">体能健康</h1>
-        <p class="injury-lede">按公开逐场出场分钟评估负荷：近 2 场为短期窗口，近 8 场为基准窗口，锚点是最近一场比赛；切到第 38 轮即为赛季末。</p>
       </div>
       <nav class="injury-modes" aria-label="数据范围">
         <button type="button" data-mode="mine" aria-pressed="false">我的球队</button>
@@ -29,10 +28,10 @@
         <label class="filter-field" id="injury-team-field"><span>球队</span><select id="injury-team" aria-label="球队"><option value="">读取中…</option></select></label>
         <label class="filter-field"><span>轮次截面</span><select id="injury-gw" aria-label="轮次截面"><option value="20">第 20 轮</option></select></label>
         <button class="primary-button filter-submit" type="submit">应用视图 <span aria-hidden="true">→</span></button>
+        <button id="injury-refresh" class="primary-button" type="button">↻ 刷新</button>
       </form>
       <div class="injury-controls-side">
         <span id="injury-meta" class="subtle">正在读取…</span>
-        <button id="injury-refresh" class="quiet-button" type="button">↻ 刷新</button>
       </div>
     </section>
     <div class="injury-layout">

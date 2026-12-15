@@ -28,7 +28,7 @@
 
   function closeTop() {
     const drawer = topDrawer();
-    const close = drawer && [...drawer.querySelectorAll('header button')].find(button => button.textContent.trim() === '关闭');
+    const close = drawer && [...drawer.querySelectorAll('header button')].find(button => (window.fcLanguage?.sourceText(button) ?? button.textContent).trim() === '关闭');
     close?.click();
   }
   backdrop.addEventListener('click', closeTop);

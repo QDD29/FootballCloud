@@ -9,7 +9,7 @@
   const TEMPLATE = `
     <div class="auth-gate-card" role="document">
       <aside class="auth-gate-brand">
-        <span class="auth-gate-logo"><img class="coach-brand-mark" src="assets/brand-mark.svg" width="42" height="42" alt=""><span class="auth-gate-logo-copy"><strong>绿茵云</strong><small>Football Cloud</small></span></span>
+        <span class="auth-gate-logo"><img class="coach-brand-mark" src="assets/brand-mark.svg" width="42" height="42" alt=""><span class="auth-gate-logo-copy"><strong>足球云</strong><small>Football Cloud</small></span></span>
         <h2>登录后进入你的球队</h2>
         <p>查看赛季表现，安排训练，规划下一场比赛。</p>
         <ul class="auth-gate-points">

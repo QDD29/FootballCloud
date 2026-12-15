@@ -19,3 +19,7 @@
 最终提示词：
 
 > Use case: stylized-concept. Asset type: a transparent decorative illustration for the personal workspace of Football Cloud, an existing Chinese football data and simulation portal. Create one cohesive, compact still life of a small football tactics board made from frosted mint glass with softly drawn pitch markings, three tactile lavender and muted forest-green lineup magnets, a white football and a small brushed-metal bookmark ribbon resting beside it. Refined editorial 3D illustration, matte ceramic, subtle realistic material texture, soft studio lighting, restrained sophistication. Palette lavender #b49adc, forest green #426c58, pale mint #bcd8c4, porcelain #f0f3ef. Genuine transparent background and clean full silhouette with generous margin; no backdrop, no drawn checkerboard. Near-square composition with all objects fully visible, suitable as a 180px-wide ornament on both light and charcoal-purple backgrounds. No text, numbers, letters, logos, people or real team crests. This is decorative art, not data or a screenshot.
+
+## 深色战术板
+
+`tactical-board-dark.png` 是 2026-12-15 使用内置 imagegen 基于 `tactical-board.png` 生成的深色透明背景版本。引援决策室、训练页及登录区按主题切换这两张装饰图。

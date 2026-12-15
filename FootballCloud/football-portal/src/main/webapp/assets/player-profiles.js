@@ -137,6 +137,11 @@
     else control.addEventListener(type, handler);
   };
   let searchTimer;bindControl(el('search'),'input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{page=1;load().catch(e=>error(e,'list'));},300);});['sort','order'].forEach(name=>bindControl(el(name),'change',()=>{page=1;load().catch(e=>error(e,'list'));}));el('prev').addEventListener('click',()=>{page=Math.max(1,page-1);load().catch(e=>error(e,'list'));});el('next').addEventListener('click',()=>{if(page*30<total){page++;load().catch(e=>error(e,'list'));}});
+  window.addEventListener('fc:comparison-remove', event => compared.delete(event.detail.id));
+  document.getElementById('comparison-back')?.addEventListener('click', () => {
+    el('detail').hidden = true;
+    host.classList.remove('has-profile-detail');
+  });
   window.addEventListener('fc:navigate',event=>{if(event.detail?.view==='players'){if(location.hash==='#game')applied.source='GAME';load().catch(e=>error(e,'list'));}});window.addEventListener('fc:release',()=>{controller.reset();compared.clear();el('detail').hidden=true;if(!host.hidden)load().catch(e=>error(e,'list'));});if(!host.hidden)load().catch(e=>error(e,'list'));
  }
  const api={createController,favorite,mount};return api;

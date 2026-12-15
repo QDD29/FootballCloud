@@ -102,7 +102,16 @@
     return fallback;
   }
   function hasMedia(kind, id) { return Boolean(id && window.fcMedia && window.fcMedia.url(kind, id)); }
-  function scoreText(match) { return match.finished && match.homeGoals != null && match.awayGoals != null ? `${match.homeGoals} : ${match.awayGoals}` : '- : -'; }
+  function hasScore(match) {
+    return (match.finished || match.provisional === true || match.rawFields?.finished_provisional === true)
+      && match.homeGoals != null && match.awayGoals != null;
+  }
+  function matchStatus(match) {
+    if (match.finished) return '完场';
+    if (hasScore(match)) return '暂定完场';
+    return match.rawFields?.started ? '进行中' : '待开赛';
+  }
+  function scoreText(match) { return hasScore(match) ? `${match.homeGoals} : ${match.awayGoals}` : '- : -'; }
   function favoriteButton(type, subjectId, version, label = '♡ 收藏') {
     return action(label, 'real-glass-button real-favorite-button', () => window.dispatchEvent(new CustomEvent('fc:add-favorite', { detail: { type, subjectId, ...(version ? { version } : {}) } })));
   }
@@ -155,7 +164,7 @@
     const home = node('div', 'real-score-club');
     home.append(media('team', match.homeTeamId, teamName(match.homeTeamId), 'real-score-crest'), named('strong', '', teamName(match.homeTeamId)));
     const center = node('div', 'real-score-center');
-    center.append(node('span', 'real-score-state', match.finished ? '已结束' : '赛果待确认'), node('strong', 'real-score-number', scoreText(match)));
+    center.append(node('span', 'real-score-state', matchStatus(match)), node('strong', 'real-score-number', scoreText(match)));
     const away = node('div', 'real-score-club');
     away.append(media('team', match.awayTeamId, teamName(match.awayTeamId), 'real-score-crest'), named('strong', '', teamName(match.awayTeamId)));
     const body = node('div', 'real-score-body'); body.append(home, center, away); stage.append(meta, body);
@@ -169,7 +178,7 @@
     home.append(media('team', match.homeTeamId, teamName(match.homeTeamId), 'real-fixture-crest'), named('span', 'real-fixture-club-name', teamName(match.homeTeamId)));
     const away = node('span', 'real-fixture-club away');
     away.append(media('team', match.awayTeamId, teamName(match.awayTeamId), 'real-fixture-crest'), named('span', 'real-fixture-club-name', teamName(match.awayTeamId)));
-    const finished = match.finished && match.homeGoals != null && match.awayGoals != null;
+    const finished = hasScore(match);
     if (finished) {
       if (match.homeGoals > match.awayGoals) home.classList.add('is-winner');
       else if (match.awayGoals > match.homeGoals) away.classList.add('is-winner');
@@ -178,7 +187,7 @@
     teams.append(home, node('strong', 'real-fixture-result' + (finished ? ' is-decided' : ''), scoreText(match)), away);
     row.title = '查看比赛详情';
     const meta = node('span','coach-fixture-meta');
-    meta.append(date,node('span','coach-fixture-state',match.finished?'完场':'待赛果'));
+    meta.append(date,node('span','coach-fixture-state',matchStatus(match)));
     row.append(meta, teams, node('span', 'real-fixture-chevron', '›'));
     return row;
   }
@@ -197,7 +206,7 @@
     const standingsResponse = standingsResult.response;
     const leadersResponse = leadersResult.response;
     const matches = items(matchesResponse.data);
-    const featured = matches.find(match => match.finished && match.homeGoals != null && match.awayGoals != null) || matches[0];
+    const featured = matches.find(hasScore) || matches[0];
     const standings = standingsResponse && standingsResponse.data && standingsResponse.data.entries || [];
     const leaders = leadersResponse && leadersResponse.data && leadersResponse.data.entries || [];
     const people = await Promise.all(leaders.slice(0, 2).map(async leader => {
@@ -348,7 +357,8 @@
       dayMatches.forEach(match => {
         const button = action('', 'real-calendar-fixture', () => showMatch(match.id));
         button.append(media('team', match.homeTeamId, teamName(match.homeTeamId), 'real-calendar-crest'), node('strong', '', scoreText(match)), media('team', match.awayTeamId, teamName(match.awayTeamId), 'real-calendar-crest'));
-        button.title = `${teamName(match.homeTeamId)} ${scoreText(match)} ${teamName(match.awayTeamId)}`; box.append(button);
+        if (hasScore(match) && !match.finished) button.querySelector('strong').append(node('small','score-provisional','暂定'));
+        button.title = `${teamName(match.homeTeamId)} ${scoreText(match)} ${teamName(match.awayTeamId)} · ${matchStatus(match)}`; box.append(button);
       });
       grid.append(box);
     }
@@ -501,8 +511,28 @@
         response = await request('/competitions?page=1&pageSize=100');
         if (serial !== state.serial) return;
         const records = items(response.data); state.total = records.length;
-        renderTable(['赛事', '地区', '类型', '目录覆盖', '赛程', '积分', '游戏属性'], records, (row, item) => {
-          row.append(cell(item.name), cell(item.region), cell(item.type), cell(item.coverage), cell(item.capabilities && item.capabilities.fixtures), cell(item.capabilities && item.capabilities.standings), cell(item.capabilities && item.capabilities.gameAttributes));
+        const directory = await Promise.all(records.map(async item => {
+          const entry = { ...item, season:'—', fixtures:'—', clubs:'—' };
+          try {
+            const selected = item.id === els.competition.value;
+            const seasons = selected ? state.seasons : items((await request('/seasons?' + baseQuery({competitionId:item.id,page:1,pageSize:100}))).data);
+            const season = (selected && seasons.find(s => s.id === els.season.value)) || seasons[0];
+            if (!season) return entry;
+            entry.season = season.name;
+            const params = {seasonId:season.id, stageId:selected ? els.stage.value : ''};
+            const [games, table] = await Promise.allSettled([
+              request('/matches?' + baseQuery({...params,page:1,pageSize:1})),
+              request('/standings?' + baseQuery(params))
+            ]);
+            entry.fixtures = games.status === 'fulfilled' ? metaTotal(games.value, items(games.value.data).length) : '读取失败';
+            entry.clubs = table.status === 'fulfilled' ? items(table.value.data?.entries).length : '读取失败';
+          } catch (_) { entry.season = '读取失败'; }
+          return entry;
+        }));
+        if (serial !== state.serial) return;
+        renderTable(['赛事', '地区', '类型', '赛季', '比赛场数', '积分榜球队数'], directory, (row, item) => {
+          row.append(cell(item.name), cell(item.region), cell(item.type === 'LEAGUE' ? '联赛' : item.type),
+            cell(item.season), cell(item.fixtures), cell(item.clubs));
         });
         setStatus(records.length ? '' : '暂无赛事。');
       } else if (state.tab === 'matches') {
@@ -666,7 +696,7 @@
       const left = home?.metrics?.[code], right = away?.metrics?.[code];
       return [code, label, unit, valid(left) ? Number(left.value) : null, valid(right) ? Number(right.value) : null];
     }) : [];
-    if (!hasTeamStats && match.finished) {
+    if (!hasTeamStats && hasScore(match)) {
       const sum = (team, key) => {
         const records = players.filter(item => item.matchTeamId === team);
         if (!records.length || records.some(item => !Number.isFinite(item[key]))) return null;
@@ -680,7 +710,7 @@
       section.append(node('p','real-source-note','FPL 比分与两队球员逐场数据汇总'));
     }
     if (!rows.some(row => row[3] !== null || row[4] !== null)) {
-      section.append(node('p','real-source-note',match.finished ? '本场暂无技术统计。' : '比赛结束后展示双方统计。'));
+      section.append(node('p','real-source-note',hasScore(match) ? '本场暂无技术统计。' : '比赛结束后展示双方统计。'));
       return section;
     }
     rows.forEach(([code,label,unit,lv,rv]) => {
@@ -727,7 +757,7 @@
       if (!players.length) list.append(node('p', 'detail-note', '此比赛没有逐场球员记录。'));
       pager.update(page, ordered.length, size);
     }
-    render(); section.append(list, pager, sourceDisclosure('记录口径', node('p', '', '逐场记录包含未出场球员；暂不提供换人与进球时间线。'))); return section;
+    render(); section.append(list, pager, sourceDisclosure('记录口径', node('p', '', '逐场记录包含未出场球员。'))); return section;
   }
   function matchPlayers(...args) {
     const root = node('div','match-player-views');
@@ -792,8 +822,8 @@
     section.append(grid);
     if (!players.length) section.append(node('p', 'detail-note', '此比赛没有逐场球员记录。'));
     section.append(sourceDisclosure('记录口径', node('p', '', hasStarts
-      ? '首发按来源的首发标记划分，替补包含未出场球员；暂不提供换人与进球时间线。'
-      : '来源没有首发标记，首发按出场时间前 11 名推断，其余列为替补；暂不提供换人与进球时间线。')));
+      ? '首发按来源的首发标记划分，替补包含未出场球员。'
+      : '来源没有首发标记，首发按出场时间前 11 名推断，其余列为替补。')));
     return section;
   }
   function showDetail(title, fields, note, favorite, extra) {
@@ -855,6 +885,7 @@
       const panels = node('div', 'real-detail-panels');
       const select = index => {
         [...tabs.querySelectorAll('button')].forEach((button, i) => { button.classList.toggle('active', i === index); button.setAttribute('aria-selected', String(i === index)); button.tabIndex = i === index ? 0 : -1; });
+        sections[index].load?.();
         [...panels.children].forEach((panel, i) => { const entering = panel.hidden && i === index; panel.hidden = i !== index; if (entering) window.fcMotion?.reveal(panel); });
       };
       sections.forEach((section, index) => {
@@ -893,12 +924,12 @@
       const rosterSize = 12, matchSize = 10;
       const cacheKey = `${revision}|${publicationVersion || ''}|${seasonId || ''}|${id}`;
       const rosterPath = page => publishedQuery(`/teams/${encodeURIComponent(id)}/players?${baseQuery({ seasonId, page, pageSize: rosterSize, associationType: 'SEASON_ROSTER' })}`, 'catalogPublicationId', publicationVersion);
-      const resultsPath = page => `/matches?${baseQuery({ seasonId, teamId: id, page, pageSize: matchSize })}`;
+      const resultsPath = (page, pageSize = matchSize) => `/matches?${baseQuery({ seasonId, teamId: id, page, pageSize })}`;
       const teamRequests = [
         request(publishedQuery(`/teams/${encodeURIComponent(id)}?${baseQuery({ seasonId })}`, 'catalogPublicationId', publicationVersion)),
         request(rosterPath(1)),
         publicationVersion ? Promise.resolve(null) : cachedDetail(`standings|${cacheKey}`, () => request(`/standings?${baseQuery({ seasonId })}`)).catch(() => null),
-        publicationVersion ? Promise.resolve(null) : cachedDetail(`matches|${cacheKey}`, () => request(resultsPath(1))).catch(() => null)
+        publicationVersion ? Promise.resolve(null) : cachedDetail(`matches|${cacheKey}`, () => request(resultsPath(1, 100))).catch(() => null)
       ];
       const scorerPromise = publicationVersion ? Promise.resolve({}) : cachedDetail(`scorer|${cacheKey}`, () => request(`/leaderboards?${baseQuery({ seasonId, teamId: id, metricDefinitionId: matchMetric('goals'), page: 1, pageSize: 1 })}`)).then(response => ({ response })).catch(error => ({ error }));
       const [teamRes, playersRes, standingsRes, matchesRes] = await Promise.all(teamRequests);
@@ -955,20 +986,23 @@
       }, detailSerial, revision);
       const overview = detailSection('球队概览');
       overview.append(node('p', 'real-roster-count', `赛季球员 ${display(playersRes.meta && playersRes.meta.total, memberships.length)} 人`));
+      const seasonMatches = items(matchesRes?.data);
+      teamSeasonSummary(overview, id, standing, seasonMatches);
       const teamMetrics = team.statistics && team.statistics.teamMetrics || {};
       const technical = node('div', 'real-player-metrics real-team-technical');
       const coverage = node('ul', 'real-coverage-list');
       [['expectedGoals', '赛季预期进球 (xG)'], ['expectedAssists', '赛季预期助攻 (xA)'], ['possessionPercentage', '场均控球率'], ['totalScoringAtt', '射门'], ['ontargetScoringAtt', '射正'], ['bigChanceCreated', '创造绝佳机会'], ['bigChanceMissed', '错失绝佳机会'], ['totalPass', '传球'], ['accuratePass', '成功传球'], ['totalTackle', '抢断'], ['interception', '拦截'], ['totalClearance', '解围'], ['duelWon', '对抗成功'], ['duelLost', '对抗失败'], ['wonCorners', '角球'], ['saves', '扑救'], ['totalYelCard', '黄牌'], ['totalRedCard', '红牌']].forEach(([code, label]) => {
         const metric = teamMetrics[code];
+        if (metric?.value == null && !metric?.totalRows) return;
         const field = detailField(label, metricText(metric && metric.value, code === 'possessionPercentage' && metric && metric.value != null ? '%' : ''));
         const note = metric ? `${metric.aggregation === 'AVERAGE' ? '场均' : '已知记录合计'} · ${metric.knownRows}/${metric.totalRows} 场有值` : '此版本未提供球队统计';
         field.title = note; coverage.append(node('li', '', `${label}：${note}`));
         if (metric && metric.knownRows > 0 && metric.knownRows < metric.totalRows) field.append(node('small', 'real-metric-coverage', '部分场次'));
         technical.append(field);
       });
-      overview.append(node('h4', 'real-metric-group-title', '技术统计 · PL'), technical, sourceDisclosure('统计来源与覆盖', node('p', '', '排名与胜平负由已发布赛果计算；技术统计来自 PL_R3，控球率取已知场次平均，其余按已知记录累加。覆盖不足时不将空值当作 0。'), coverage));
+      if (technical.children.length) overview.append(node('h4', 'real-metric-group-title', '技术统计 · PL'), technical, sourceDisclosure('统计来源与覆盖', node('p', '', '排名与胜平负由已发布赛果计算；技术统计来自 PL_R3，控球率取已知场次平均，其余按已知记录累加。覆盖不足时不将空值当作 0。'), coverage));
       const results = detailSection('比赛结果');
-      if (matchesRes) remoteDetailList(results, node('div', 'real-team-results'), matchesRes, matchSize, resultsPath, (list, match) => list.append(fixtureLine(match)), detailSerial, revision);
+      if (matchesRes) remoteDetailList(results, node('div', 'real-team-results'), { ...matchesRes, data:seasonMatches.slice(0,matchSize) }, matchSize, resultsPath, (list, match) => list.append(fixtureLine(match)), detailSerial, revision);
       else results.append(node('p', 'real-empty', publicationVersion ? '历史目录版本未绑定此页的比赛结果。' : '比赛结果暂时无法读取，请重试。'));
       if (revision !== state.releaseRevision || detailSerial !== state.detailSerial) return;
       mountGlassDetail('team', hero, [{ label: '球队概览', element: overview }, { label: '赛季球员', element: roster }, { label: '比赛结果', element: results }], '', { type: 'TEAM', subjectId: id, version: publicationVersion }, '球队概览');
@@ -1200,10 +1234,10 @@
           opponent.append(media('team', match.opponentTeamId, teamName(match.opponentTeamId), 'real-fixture-crest'), named('strong', '', teamName(match.opponentTeamId)), node('small', '', match.venue === 'HOME' ? '主场' : '客场'));
         } else opponent.append(node('strong', '', match.homeTeamId && match.awayTeamId ? `${teamName(match.homeTeamId)} / ${teamName(match.awayTeamId)}` : '比赛信息待补'), node('small', '', match.attributionQuality === 'NOT_APPLICABLE' ? '来源零分钟观察 · 该场归属不适用' : '球员归属待核对'));
         const score = node('span', 'real-performance-score');
-        const known = match.finished && match.homeGoals != null && match.awayGoals != null;
+        const known = hasScore(match);
         const own = match.venue === 'AWAY' ? match.awayGoals : match.homeGoals;
         const other = match.venue === 'AWAY' ? match.homeGoals : match.awayGoals;
-        score.append(node('strong', '', known ? `${own} : ${other}` : '- : -'), node('small', '', known && match.venue ? (own > other ? '胜' : own < other ? '负' : '平') : '主队 : 客队'));
+        score.append(node('strong', '', known ? `${own} : ${other}` + (match.finished ? '' : ' 暂定') : '- : -'), node('small', '', known && match.venue ? (own > other ? '胜' : own < other ? '负' : '平') : '主队 : 客队'));
         if (known && match.venue) score.dataset.result = own > other ? 'win' : own < other ? 'loss' : 'draw';
         const minutes = node('span', 'real-performance-stat');
         minutes.append(node('strong', '', match.minutes == null ? '-' : match.minutes === 0 ? '未出场' : `${match.minutes}′`), node('small', '', match.minutes > 0 ? (match.starts === 1 ? '首发' : match.starts === 0 ? '替补' : '上场时间') : '上场时间'));
@@ -1217,6 +1251,109 @@
     }
     render(); return recent;
   }
+  function teamSeasonSummary(overview, teamId, standing, matches) {
+    const confirmed = matches.filter(match => match.finished && hasScore(match));
+    const fields = [];
+    if (standing) {
+      fields.push(['已完赛',standing.played],['胜',standing.wins],['平',standing.draws],['负',standing.losses],
+        ['进球',standing.goalsFor],['失球',standing.goalsAgainst],['净胜球',standing.goalDifference],['积分',standing.points]);
+      if (standing.played > 0) fields.push(['胜率',Math.round(100*standing.wins/standing.played)+'%'],
+        ['场均进球',metricText(standing.goalsFor/standing.played)],['场均失球',metricText(standing.goalsAgainst/standing.played)]);
+    }
+    if (confirmed.length) {
+      const clean = confirmed.filter(m => (m.homeTeamId === teamId ? m.awayGoals : m.homeGoals) === 0).length;
+      fields.push(['零封',clean]);
+      for (const [key,label] of [['assists','助攻'],['saves','扑救'],['yellow_cards','黄牌'],['red_cards','红牌']]) {
+        let total = 0, known = 0;
+        for (const m of confirmed) {
+          const stat = m.rawFields?.stats?.find(s => s.identifier === key);
+          const rows = stat?.[m.homeTeamId === teamId ? 'h' : 'a'];
+          if (!Array.isArray(rows) || rows.some(r => !Number.isFinite(r.value))) continue;
+          known++;
+          total += rows.reduce((n,row) => n + row.value,0);
+        }
+        if (known === confirmed.length) fields.push([label,total]);
+      }
+    }
+    if (fields.length) {
+      const grid = node('div','real-player-metrics team-season-grid');
+      fields.forEach(([k,v]) => grid.append(detailField(k,v)));
+      overview.append(node('h4','real-metric-group-title','赛季战绩 · 正式完场'),grid);
+    }
+    const recent = matches.filter(hasScore).sort((a,b) => b.kickoffUtc.localeCompare(a.kickoffUtc)).slice(0,5);
+    if (recent.length) {
+      const list = node('div','team-recent-games');
+      recent.forEach(m => list.append(fixtureLine(m)));
+      overview.append(node('h4','real-metric-group-title','最近五场'),list);
+    }
+  }
+  function matchTimeline(match, version) {
+    const section = detailSection('比赛时间线');
+    const body = node('div', 'match-timeline-body');
+    section.append(body);
+    let loaded = false;
+    async function load() {
+      if (loaded) return;
+      if (!hasScore(match) && !match.rawFields?.started) {
+        body.replaceChildren(node('p', 'real-source-note', '开球时间 · ' + kickoff(match.kickoffUtc)));
+        return;
+      }
+      loaded = true;
+      body.replaceChildren(node('p', 'real-source-note', '正在读取比赛事件…'));
+      try {
+        const result = await request(publishedQuery('/matches/' + encodeURIComponent(match.id) + '/timeline', 'realPublicationId', version));
+        if (result.data.matchId !== match.id) throw new Error('Match changed');
+        const events = result.data.events;
+        if (!events?.length) {
+          loaded = false;
+          body.replaceChildren(node('p', 'real-source-note', '本场尚无事件记录。'), action('刷新', 'quiet-button', load));
+          return;
+        }
+        const labels = {goal:'进球', 'own goal':'乌龙球', 'penalty goal':'点球命中', 'penalty saved':'点球被扑',
+          'penalty missed':'点球罚失', 'penalty won':'赢得点球', 'yellow card':'黄牌', 'second yellow card':'两黄变红',
+          'red card':'红牌', substitution:'换人', 'contentious referee decisions':'VAR 判罚',
+          'end 1':'上半场结束', 'end 2':'下半场结束', 'end 14':'全场结束', 'added time':'进入补时'};
+        const list = node('ol','match-timeline');
+        // Show the running score only when every goal agrees with the published fixture.
+        const scoringSide = e => {
+          if (!['goal','penalty goal','own goal'].includes(e.type)) return null;
+          if (e.teamId !== match.homeTeamId && e.teamId !== match.awayTeamId) return null;
+          return (e.teamId === match.homeTeamId) !== (e.type === 'own goal') ? 'home' : 'away';
+        };
+        const sides = events.map(scoringSide);
+        const showScore = hasScore(match) && sides.filter(s => s === 'home').length === match.homeGoals
+          && sides.filter(s => s === 'away').length === match.awayGoals;
+        let half = 0, home = 0, away = 0;
+        const name = id => id && state.playerNames.get(id);
+        for (const event of events) {
+          const type = event.type;
+          const label = type === 'start' ? (++half === 1 ? '上半场开球' : '下半场开球') : labels[type];
+          if (!label) continue;
+          const item = node('li','timeline-event');
+          item.dataset.type = type;
+          const time = event.minute ? event.minute + '′' : type === 'start' ? (half === 1 ? '开球' : '易边') : type === 'end 14' ? '终场' : '—';
+          const team = event.teamId ? coach.team(teamName(event.teamId)) : '';
+          const who = name(event.playerId), other = name(event.otherPlayerId);
+          const names = type === 'substitution' ? [who && '上场 ' + who, other && '下场 ' + other].filter(Boolean).join(' · ') : who;
+          const description = node('div','timeline-copy');
+          description.append(node('strong','',label));
+          const side = scoringSide(event);
+          if (showScore && side) {
+            if (side === 'home') home++; else away++;
+            description.append(node('span','timeline-score',home+' : '+away));
+          }
+          if (names) description.append(node('span','',names));
+          item.append(node('time','',time),description,node('span','timeline-team',team || ''));
+          list.append(item);
+        }
+        body.replaceChildren(list,node('p','real-source-note','事件来源 · Premier League'));
+      } catch (_) {
+        loaded = false;
+        body.replaceChildren(node('p', 'real-source-note', '比赛事件加载失败。'),action('重新加载','quiet-button',load));
+      }
+    }
+    return { label:'时间线', element:section, load };
+  }
   async function showMatch(id, publicationVersion, source) {
     const motionOrigin = window.fcMotion?.beginMatch(source);
     const detailSerial = ++state.detailSerial;
@@ -1229,10 +1366,10 @@
       const hero = scoreStage(data); hero.classList.add('real-match-hero', 'real-glass-surface');
       const overview = detailSection('比赛概览');
       const facts = node('div', 'real-glass-facts');
-      [['开球时间', kickoff(data.kickoffUtc)], ['比赛轮次', data.sourceGameweek], ['赛果状态', data.finished ? '已结束' : '赛果待确认']].forEach(([label, value]) => facts.append(detailField(label, value)));
-      overview.append(facts, node('p', 'real-source-note', '暂不提供进球、换人与射门位置时间线。'));
+      [['开球时间', kickoff(data.kickoffUtc)], ['比赛轮次', data.sourceGameweek], ['赛果状态', matchStatus(data)]].forEach(([label, value]) => facts.append(detailField(label, value)));
+      overview.append(facts);
       if (revision !== state.releaseRevision || detailSerial !== state.detailSerial) return;
-      mountGlassDetail('match', hero, [{ label: '概览', element: overview }, { label: '技术统计', element: comparison(teams, data.homeTeamId, data.awayTeamId, players, data) }, { label: '球员记录', element: matchPlayers(players, data.seasonId, data.homeTeamId, data.awayTeamId, publicationVersion) }], '球队与球员统计口径不同；缺少的记录保持空白。', { type: 'MATCH', subjectId: id, version: publicationVersion }, '技术统计', motionOrigin);
+      mountGlassDetail('match', hero, [{ label: '概览', element: overview }, { label: '技术统计', element: comparison(teams, data.homeTeamId, data.awayTeamId, players, data) }, { label: '球员记录', element: matchPlayers(players, data.seasonId, data.homeTeamId, data.awayTeamId, publicationVersion) }, matchTimeline(data, publicationVersion)], '球队与球员统计口径不同；缺少的记录保持空白。', { type: 'MATCH', subjectId: id, version: publicationVersion }, '技术统计', motionOrigin);
     } catch (error) { if (revision === state.releaseRevision && detailSerial === state.detailSerial) showDetail('比赛详情不可用', [['比赛ID', id]], app.failureMessage(error)); }
     finally { window.fcMotion?.endTicket(motionOrigin); }
   }

@@ -50,13 +50,30 @@ function setup() {
   const context = { window, document, HTMLElement: Element, Option, URLSearchParams, location: { hash: '#players' }, setTimeout, clearTimeout, Map, Set, Intl, console };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../football-portal/src/main/webapp/assets/coach-formatter.js'),'utf8'),context);
-  vm.runInContext(source.replace('  const initialTabs =', '  window.testReal = { state, els, loadCurrentTab, setTab, pageJump, playerMatchHistory, showTeam, showPlayer, changeStructure };\n  const initialTabs ='), context);
+  vm.runInContext(source.replace('  const initialTabs =', '  window.testReal = { state, els, loadCurrentTab, setTab, pageJump, playerMatchHistory, showTeam, showPlayer, changeStructure, scoreText, matchStatus, matchTimeline };\n  const initialTabs ='), context);
   return { ...window.testReal, pending, nodes, root, events };
 }
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const response = (data, total = Array.isArray(data) ? data.length : 1, page = 1) => ({ data, meta: { total, page } });
 const settle = async (t, index, data) => { t.pending[index].resolve(data); await tick(); };
 (async () => {
+  {
+    const t = setup();
+    const draw = {finished:false, homeGoals:0, awayGoals:0, rawFields:{finished_provisional:true}};
+    assert.equal(t.scoreText(draw),'0 : 0');
+    assert.equal(t.matchStatus(draw),'暂定完场');
+    assert.equal(t.scoreText({...draw, rawFields:{started:true}}),'- : -');
+    assert.equal(t.scoreText({...draw, awayGoals:null}),'- : -');
+    assert.equal(t.scoreText({...draw, finished:true,rawFields:{}}),'0 : 0');
+    const tab = t.matchTimeline({...draw,id:'REAL:PL:MATCH:123', homeTeamId:'A', awayTeamId:'B',homeGoals:1},'real-version');
+    assert.equal(t.pending.length,0);
+    const job = tab.load();
+    assert.match(t.pending[0].url,/timeline.*realPublicationId=real-version/);
+    await settle(t,0,response({matchId:'REAL:PL:MATCH:123',events:[{type:'own goal',teamId:'B',minute:'90+4'}]}));
+    await job;
+    assert.match(tab.element.textContent,/90\+4′/);
+    assert.match(tab.element.textContent,/1 : 0/);
+  }
   // Match searches must reach the server with q, combine filters, and retain
   // the requested page rather than filtering only the currently visible page.
   {

@@ -227,7 +227,7 @@
       if (rows) [...rows.children].forEach(row => {
         const selection = row.querySelector('[data-extra="player"]');
         if (selection && selection.closest('.filter-field')) selection.closest('.filter-field').hidden = true;
-        row.querySelectorAll('button').forEach(el => { if (el.textContent === '移除') el.hidden = true; });
+        row.querySelectorAll('button').forEach(el => { if ((window.fcLanguage?.sourceText(el) ?? el.textContent) === '移除') el.hidden = true; });
         const player = exchange.find(item => item.id === (selection && selection.value));
         if (player) {
           let heading = row.querySelector('.trade-desk-contract-name');
@@ -235,7 +235,7 @@
           heading.textContent = `${nameOf(player)} · 新合同`;
         }
       });
-      extras.querySelectorAll('button').forEach(el => { if (el.textContent.startsWith('添加交换球员')) el.hidden = true; });
+      extras.querySelectorAll('button').forEach(el => { if ((window.fcLanguage?.sourceText(el) ?? el.textContent).startsWith('添加交换球员')) el.hidden = true; });
     }
     function render() {
       const c = knownContext(); browse.disabled = !ready() || busy; newTrade.hidden = !primary;

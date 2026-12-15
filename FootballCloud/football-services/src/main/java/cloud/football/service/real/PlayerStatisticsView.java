@@ -27,6 +27,9 @@ public final class PlayerStatisticsView {
         row.put("homeGoals", fixture.homeGoals);
         row.put("awayGoals", fixture.awayGoals);
         row.put("finished", fixture.finished);
+        if (!fixture.finished && fixture.rawJson != null && fixture.rawJson.contains("finished_provisional")) {
+            row.put("provisional", RealMatchView.rawFields(fixture.rawJson).path("finished_provisional").asBoolean(false));
+        }
         boolean home = Objects.equals(stat.matchTeamId, fixture.homeTeamId);
         boolean away = Objects.equals(stat.matchTeamId, fixture.awayTeamId);
         row.put("opponentTeamId", home ? fixture.awayTeamId : away ? fixture.homeTeamId : null);

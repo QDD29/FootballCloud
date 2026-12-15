@@ -6,6 +6,13 @@
 })(typeof window!=='undefined'?window:this,function(){
  'use strict';
  function attach(button,win,options={}){
+  const toolbar=win.document?.querySelector('.workspace-toolbar');
+  const compact=toolbar && win.matchMedia('(max-width: 700px)');
+  if(compact){
+   const mount=()=>{(compact.matches ? toolbar : win.document.body).append(button);};
+   compact.addEventListener('change',mount);
+   mount();
+  }
   const key=options.storageKey||'footballcloud-agent-position-v1';
   let pointer=null,ignoreClick=false,width=0,height=0,position=null;
   const bounds=()=>{const rect=button.getBoundingClientRect();width=rect.width||width;height=rect.height||height;return rect;};
@@ -18,7 +25,7 @@
   try{const saved=JSON.parse(win.localStorage.getItem(key));if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y))place(saved.x,saved.y);}catch(_){}
   button.setAttribute('title',options.title||'点击打开'+(options.label||'交易 Agent')+'；按住可拖动位置');
   button.addEventListener('pointerdown',event=>{
-   if(event.button!==0||event.isPrimary===false||options.canDrag&&!options.canDrag())return;
+   if(compact?.matches||event.button!==0||event.isPrimary===false||options.canDrag&&!options.canDrag())return;
    const rect=bounds();ignoreClick=false;
    pointer={id:event.pointerId,x:event.clientX,y:event.clientY,left:rect.left,top:rect.top,moved:false};
    button.setPointerCapture(event.pointerId);
@@ -45,7 +52,7 @@
    if(ignoreClick&&event.detail!==0){event.preventDefault();event.stopImmediatePropagation();}
    ignoreClick=false;
   },true);
-  win.addEventListener('resize',()=>{if(position){place(position.x,position.y);save();}});
+  win.addEventListener('resize',()=>{if(position&&!compact?.matches){place(position.x,position.y);save();}});
  }
  return {attach};
 });

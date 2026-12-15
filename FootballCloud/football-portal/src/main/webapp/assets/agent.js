@@ -38,11 +38,16 @@
  const settingsPane = el('form', null, 'agent-settings'); settingsPane.hidden = true;
  chatColumn.append(messages,taskPane,composer); workspace.append(chatColumn,tradePanel); root.append(header, scope, errorBox, workspace, settingsPane); document.body.append(launcher, root);
  if(window.fcFloatingLauncher)window.fcFloatingLauncher.attach(launcher,window);
- function syncLauncher(){launcher.hidden=!root.hidden;}
- window.addEventListener('fc:navigate',()=>{invalidateView();root.hidden=true;syncLauncher();});syncLauncher();
+ let marketView = document.documentElement?.dataset?.workspaceView === 'simulation';
+ function syncLauncher(){launcher.hidden=!marketView||!root.hidden;}
+ window.addEventListener('fc:navigate',event=>{
+  marketView=event.detail?.view==='simulation';
+  invalidateView();root.hidden=true;syncLauncher();
+ });
+ syncLauncher();
  function passwordRequired() { const user=app.getSession().user;return Boolean(user&&user.mustChangePassword); }
  function passwordError() { return Object.assign(new Error('当前账号须先修改初始密码，重新登录后再配置模型和使用交易 Agent。'),{status:403,code:'PASSWORD_CHANGE_REQUIRED'}); }
- function openPasswordChange() { invalidateView();root.hidden=true;launcher.hidden=false;app.navigate('users','users');const form=document.querySelector&&document.querySelector('#password-form');if(form&&form.scrollIntoView)form.scrollIntoView({block:'start'}); }
+ function openPasswordChange() { invalidateView();root.hidden=true;syncLauncher();app.navigate('users','users');const form=document.querySelector&&document.querySelector('#password-form');if(form&&form.scrollIntoView)form.scrollIntoView({block:'start'}); }
  function showPasswordRequirement() { settingsPane.hidden=scope.hidden=composer.hidden=taskPane.hidden=tradePanel.hidden=true;workspace.hidden=messages.hidden=false;errorBox.hidden=true;messages.replaceChildren(el('h3','请先修改初始密码'),el('p','当前账号仍使用初始密码。请先修改密码并重新登录，再测试、保存模型配置或推进交易。','agent-hint'),button('前往修改密码',openPasswordChange,'primary')); }
  async function api(path, method = 'GET', body) {
   if(method!=='GET'&&passwordRequired())throw passwordError();
@@ -79,6 +84,7 @@
  function invalidateView() { state.generation++; state.busy = false; }
  async function pauseOld() { invalidateView(); if (state.run && ['READY', 'RUNNING'].includes(state.run.status)) await api('/runs/' + state.run.id + '/pause', 'POST', {}); }
  async function open() {
+  if (document.documentElement?.dataset?.workspaceView && !marketView) return;
   root.hidden = false; launcher.hidden = true; input.focus(); const epoch = state.identityEpoch;
   if (!app.getSession().user) { renderStatus(); messages.replaceChildren(el('p', '请先登录，再配置模型和选择自己的阵容存档。', 'agent-empty')); send.disabled = true; return; }
   if(passwordRequired()){showPasswordRequirement();return;}

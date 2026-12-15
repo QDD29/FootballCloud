@@ -56,6 +56,7 @@
   if(n.approval&&n.status==='WAITING_CONFIRMATION'){card.append(node('p','俱乐部和球员均已同意。请核对完整费用与合同，点击后才会成交。'));if(n.approval.stale||n.approval.expiresAt<Date.now())card.append(node('p','方案需要重新核对'),button('重新核对方案',()=>command('review')));else {const id=n.approval.id,confirm=button('确认这笔买入并成交',async()=>{if(state.text.trim()||state.limitDirty)throw new Error('请先发送或清空未提交的消息，并保存修改的条件，再核对成交');confirm.disabled=true;try{await command('confirm',{approvalId:id});}finally{confirm.disabled=false;}},'primary');confirm.setAttribute('data-buy-confirm','true');confirm.disabled=Boolean(state.text.trim()||state.limitDirty||state.network||state.commandBusy);card.append(confirm);}}
   if(!['COMPLETED','CANCELLED','REJECTED'].includes(n.status))card.append(button('取消本次谈判',()=>command('cancel')));if(n.status==='COMPLETED')card.append(node('p','已成交，完整合同与名单已保存。','buy-success'));layout.append(chat,card);content.append(layout);dialogue.scrollTop=dialogue.scrollHeight;
  }
+ window.addEventListener('fc:navigate',event=>{if(event.detail?.view!=='simulation'&&!root.hidden)close();});
  window.fcBuyNegotiation={open:options=>attempt(()=>open(options))};
  window.addEventListener('fc:session',()=>{if(state.owner!==(app.getSession().user||{}).id){reset();root.hidden=true;}});
 })();

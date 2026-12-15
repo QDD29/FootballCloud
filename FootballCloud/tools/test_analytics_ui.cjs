@@ -109,7 +109,7 @@ const response=(name='Álvaro Alpha')=>({data:{domain:'REAL',version:'real-v1',m
  // FC switches retain independent filters and every 2D/3D ability axis spans 0..100.
  {
    const game=setup();game.emit('fc:navigate',{view:'analytics'});await until(()=>game.pending.length===1,'real before game');
-   game.all().find(node=>node.tagName==='button'&&node.textContent==='技战术能力').dispatch('click');await until(()=>game.pending.length===2,'game metadata');
+   game.all().find(node=>node.tagName==='button'&&node.textContent==='FC 26 能力').dispatch('click');await until(()=>game.pending.length===2,'game metadata');
    const initial=new URL(game.pending[1].url,'http://local');assert.equal(initial.searchParams.get('domain'),'GAME');assert.equal(initial.searchParams.get('minMinutes'),'0');assert.equal(initial.searchParams.get('x'),'acceleration');assert.equal(game.registry.get('analysis-mode'),undefined);
    const gameResponse=version=>({data:{domain:'GAME',version,metrics:gameMetrics,points:[{id:'GAME:FC26:PLAYER:a',name:'Game player',teamIds:[],teamNames:[],x:0,y:70,z:90}],excluded:[],representativeIds:['GAME:FC26:PLAYER:a'],summary:{eligible:1,total:1,valid:1}}});
    game.pending[1].resolve(gameResponse('game-v1'));await until(()=>game.plots.length===1,'game plot');const gameChart=game.registry.get('analysis-plot');assert.deepEqual(Array.from(gameChart.layout.xaxis.range),[0,100]);assert.deepEqual(Array.from(gameChart.layout.yaxis.range),[0,100]);

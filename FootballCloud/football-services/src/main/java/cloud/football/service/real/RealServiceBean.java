@@ -30,6 +30,7 @@ import javax.ejb.Stateless;
 @Stateless @LocalBean
 public class RealServiceBean implements DomainEndpoint {
     @EJB private RealRepository real;
+    @EJB private MatchTimeline timeline;
     @EJB private RealImportService importer;
     @EJB private CatalogRepository catalog;
     public Map<String,Integer> importDirectory(Path root,String publicationId,String packageHash) {
@@ -42,6 +43,14 @@ public class RealServiceBean implements DomainEndpoint {
         Requests.method(request,"GET");
         String pub=required(request,"realPublicationId");
         String path=request.path;
+        if(path.matches("/matches/REAL:PL:MATCH:[0-9]{1,10}/timeline")) {
+            String id = path.substring(9, path.lastIndexOf('/'));
+            RealMatch fixture = real.match(pub,id);
+            if(fixture==null)throw new DomainException("NOT_FOUND","比赛不存在");
+            List<Map<String,Object>> events = timeline.load(id.substring(id.lastIndexOf(':')+1),fixture.finished);
+            if(events==null)return Json.error(request,503,"TIMELINE_UNAVAILABLE","比赛时间线加载失败，请重试");
+            return Json.ok(request,Json.map("matchId",id,"source","Premier League","events",events));
+        }
         if("/matches".equals(path))return matches(request,pub);
         if(path.startsWith("/matches/") && path.indexOf('/',9)<0)return match(request,pub,path.substring(9));
         if("/standings".equals(path))return standings(request,pub);

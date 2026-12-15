@@ -25,7 +25,6 @@
   function renderSummary(host, data) {
     host.replaceChildren();
     [['数据来源', data.source], ['当前发布数据获取时间', date(data.activeFetchedAt)], ['同步状态', data.running ? '正在同步' : labels[data.lastStatus] || '空闲'], ['最近检查', date(data.lastCheckedAt)], ['最近成功获取', date(data.lastSuccessAt)], ['每日同步', data.enabled ? `${data.times}（${data.timeZone}）` : '已暂停'], ['下次检查', data.enabled ? date(data.nextRunAt) : '—']].forEach(([name, value]) => { const row = node('div', null, 'training-row'); row.append(node('strong', name), node('span', value)); host.append(row); });
-    host.append(node('p', data.activeFetchedAt ? data.coverage : '当前发布不是自动同步版本，获取时间未知。', 'sync-note'));
   }
   async function refreshPublic() { const serial = ++publicSerial; summary.textContent = '正在读取…'; try { const response = await app.request('/data-status'); if (serial === publicSerial && dialog.open) renderSummary(summary, response.data); } catch (error) { if (serial === publicSerial) summary.textContent = app.failureMessage(error); } }
   async function refreshAdmin() {

@@ -6,8 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f5f5f8">
+  <script defer src="assets/locales.js"></script>
+  <script defer src="assets/language.js"></script>
   <script src="assets/theme.js?v=20261019-analysis1"></script>
-  <title>绿茵云 Football Cloud · 教练战术工作台</title>
+  <title>足球云 Football Cloud · 教练战术工作台</title>
   <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/bootstrap-utilities-scoped.css">
   <link rel="stylesheet" href="assets/app.css?v=course-saas1">
@@ -70,9 +72,9 @@
   <div class="app-shell">
 <!-- portal:header -->
     <header class="site-header" aria-label="主导航">
-      <a class="brand" href="#home" data-view-target="home" aria-label="绿茵云 Football Cloud 首页">
+      <a class="brand" href="#home" data-view-target="home" aria-label="足球云 Football Cloud 首页">
         <img class="coach-brand-mark" src="assets/brand-mark.svg" width="42" height="42" alt="">
-        <span><strong>绿茵云</strong><small>Football Cloud</small></span>
+        <span><strong>足球云</strong><small>Football Cloud</small></span>
       </a>
 <!-- portal:service-portfolio -->
       <nav class="main-nav" aria-label="足球数据">
@@ -92,6 +94,7 @@
           <button id="user-menu-toggle" class="user-chip" type="button" aria-label="用户设置" aria-expanded="false" aria-controls="user-menu"><span class="user-avatar" aria-hidden="true"><img src="assets/chat-avatars/user-default.svg" alt="" width="28" height="28"></span><span id="user-label">主教练工作台</span><span class="chevron" aria-hidden="true">⌄</span></button>
           <div id="user-menu" class="user-menu" role="group" aria-label="用户设置" hidden>
             <strong class="user-menu-title">用户设置</strong>
+            <label class="user-theme-field" for="language-mode"><span>语言</span><select id="language-mode" translate="no"><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option></select></label>
             <label class="user-theme-field" for="theme-mode"><span>外观</span><select id="theme-mode"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
             <button id="account-action" class="quiet-button" type="button">登录</button>
             <a href="#admin" data-view-target="admin" data-nav="admin" hidden>数据管理</a>
@@ -105,7 +108,8 @@
 <!-- portal:content-nav -->
     <main id="main-content" class="main-content" tabindex="-1">
       <div class="workspace-toolbar">
-        <div class="crumbs" hidden><span class="mode-pill real-pill" id="global-context"><i></i><span id="global-context-label">Football Cloud</span></span><strong id="global-view-name">绿茵云</strong></div>
+        <a id="comparison-back" class="quiet-button" href="#players" data-view-target="players">← 返回球员列表</a>
+        <div class="crumbs" hidden><span class="mode-pill real-pill" id="global-context"><i></i><span id="global-context-label">Football Cloud</span></span><strong id="global-view-name">足球云</strong></div>
         <nav class="utility-nav" aria-label="平台工具">
           <a class="primary-button competitions-button" href="#competitions" data-view-target="real" data-real-tab="competitions" data-nav="competitions">赛事中心 <span aria-hidden="true">→</span></a>
           <span id="connection-state" class="connection" role="status" hidden><i></i>正在连接服务</span>
@@ -192,7 +196,7 @@
 
         </div>
 
-        <section class="filter-panel" aria-label="球员筛选">
+        <section class="filter-panel" hidden aria-label="球员筛选">
           <div class="filter-topline"><div><span class="section-kicker">目录筛选</span><span id="snapshot-meta" class="subtle">正在读取球员</span></div><button id="refresh-button" class="quiet-button" type="button">↻ 更新目录</button></div>
           <form id="player-filters" class="filters">
             <label class="filter-field snapshot-field"><span>数据日期</span><select id="snapshot-select" name="snapshotId" required><option value="">读取中…</option></select></label>
@@ -206,7 +210,7 @@
 
 
         <div class="content-grid">
-          <section class="directory-panel panel" aria-labelledby="directory-title">
+          <section class="directory-panel panel" hidden aria-labelledby="directory-title">
             <div class="panel-heading"><div><h2 id="directory-title">球员</h2></div><span id="player-count" class="count-badge">未提供</span></div>
             <div class="directory-status" id="directory-status" role="status" aria-live="polite">正在读取目录…</div>
             <div class="player-list-wrap">
