@@ -18,6 +18,7 @@
     const exact = locale.en[text];
     if (exact) return exact;
     const source = text
+      .replace(/^第(\d+)天$/, 'Day $1')
       .replace(/最近\s*(\d+)\s*场出场分钟（按轮次）/g,'Minutes played in the last $1 matches')
       .replace(/近 8 场场均 ＜ ([\d.]+) 分钟时，负荷突增不参与评分/g,'Workload spikes are excluded below an eight-match average of $1 minutes')
       .replace(/(\d+) 场 · (\d+) 胜 · (\d+) 平 · (\d+) 负 · (\d+) 失球/g,'Played $1 · W $2 · D $3 · L $4 · GA $5')

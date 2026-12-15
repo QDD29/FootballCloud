@@ -91,11 +91,54 @@
   state.settings = await api('/settings'); await loadSaves(); if (epoch !== state.identityEpoch) return; render(); if(followup.view)await loadTasks();
   if (!state.settings.configured && !followup.view) await showSettings();
  }
+ // Start a separate conversation; the server resolves the simulation player in the owned save.
+ async function openPlayer(lineupId,playerId) {
+  if (!marketView || !lineupId || !playerId || !app.getSession().user) return;
+  if (state.busy || state.localCommands || state.switchToken || state.submitting || state.pendingMessage ||
+      state.pendingCreate || state.needsSync || followup.pending) {
+   root.hidden=false; syncLauncher(); render(); fail(new Error('请先处理当前对话中的待办操作。')); return;
+  }
+  const epoch=state.identityEpoch, before=state.generation;
+  if (input.value.trim() && !await app.confirm('要放弃未发送的内容并为这名球员新建对话吗？')) return;
+  if (!marketView || epoch!==state.identityEpoch || before!==state.generation) return;
+  root.hidden=false; syncLauncher(); errorBox.hidden=true;
+  if (passwordRequired()) { showPasswordRequirement(); return; }
+  settingsPane.hidden=true; scope.hidden=false; followup.view=false;
+  try {
+   await changeScope(lineupId,'');
+   if (!marketView || root.hidden || epoch!==state.identityEpoch || state.selected!==lineupId) return;
+   const token=uid(), generation=state.generation;
+   state.switchToken=token; render();
+   try {
+    const settings=await api('/settings');
+    if (!inView(generation,lineupId)) return;
+    state.settings=settings;
+    await loadSaves(lineupId);
+    if (!inView(generation,lineupId) || root.hidden || state.switchToken!==token) return;
+   } finally { if (state.switchToken===token) { state.switchToken=null; render(); } }
+   const run=await createRun(playerId);
+   if (!run || root.hidden || !marketView || epoch!==state.identityEpoch || state.selected!==lineupId) return;
+   if (state.run.recruitment?.playerId!==playerId) throw new Error('当前存档已更新，请重新选择球员。');
+   if (!state.settings.configured) await showSettings();
+   else if (run.status==='READY') await pump();
+  } catch (e) {
+   if (epoch===state.identityEpoch && !root.hidden && !e.stale) fail(e);
+  }
+ }
+ window.fcTradeAgent = {openPlayer};
  async function close() { await pauseOld(); root.hidden = true; syncLauncher(); if(!launcher.hidden)launcher.focus(); }
- async function loadSaves() {
+ async function loadSaves(targetLineup) {
   const generation = state.generation, user = app.getSession().user; const data = (await app.request('/me/lineup-saves')).data; if (generation !== state.generation || !user || !app.getSession().user || user.id !== app.getSession().user.id) return; state.saves = (Array.isArray(data) ? data : data.items || []).filter(s => s.saveManaged && !s.archived);
   const old = state.selected; saveSelect.replaceChildren(new Option('选择存档', ''));
   for (const save of state.saves) saveSelect.add(new Option(`${save.name} · ${save.teamName}`, save.id));
+  if (targetLineup) {
+   historySelect.replaceChildren(new Option('选择历史对话',''));
+   if (!state.saves.some(s=>s.id===targetLineup)) {
+    state.selected=''; throw new Error('当前存档已更新，请重新选择球员。');
+   }
+   saveSelect.value=targetLineup;
+   return;
+  }
   state.selected = state.saves.some(s => s.id === old) ? old : state.saves.length === 1 ? state.saves[0].id : ''; saveSelect.value = state.selected;
   if (state.selected) await loadHistory(); else { state.run = null; historySelect.replaceChildren(new Option('暂无对话', '')); }
  }
@@ -105,13 +148,14 @@
   const current = state.run && runs.some(r => r.id === state.run.id) ? state.run.id : runs.length ? runs[0].id : '';
   const selectedRun = current ? await api('/runs/' + current) : null; if (!inView(generation, id)) return; if (selectedRun && selectedRun.lineupId !== id) throw new Error('会话与当前存档不一致。'); state.run = selectedRun; historySelect.value = current; render();
  }
- async function createRun() {
+ async function createRun(marketPlayerId) {
   if (!state.selected) throw new Error('请先选择一个阵容存档。'); if (state.needsSync || state.switchToken) throw new Error('请先完成存档切换或恢复连接。');
   if(followup.pending)throw new Error('请先恢复连接并核对正在创建的事项任务。');
   const selected = state.selected, previous = state.run; invalidateView(); const generation = state.generation;
   if (previous && ['READY', 'RUNNING'].includes(previous.status)) await api('/runs/' + previous.id + '/pause', 'POST', {});
   if (!inView(generation, selected)) return null;
-  if (!state.pendingCreate || state.pendingCreate.lineupId !== selected) state.pendingCreate = { lineupId: selected, clientId: uid() };
+  if (!state.pendingCreate || state.pendingCreate.lineupId !== selected || state.pendingCreate.marketPlayerId !== marketPlayerId)
+   state.pendingCreate = { lineupId: selected, clientId: uid(), ...(marketPlayerId ? {marketPlayerId} : {}) };
   const result = await api('/runs', 'POST', state.pendingCreate); if (generation !== state.generation || selected !== state.selected) return;
   state.pendingCreate = null; state.run = result; await loadHistory(); if (selected !== state.selected || !state.run || state.run.id !== result.id) return null; render(); input.focus(); return result;
  }

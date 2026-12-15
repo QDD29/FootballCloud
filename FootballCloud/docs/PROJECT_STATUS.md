@@ -29,7 +29,7 @@
 
 | 负责人 | 已落盘的实现 | 验证与未完成事项 |
 |---|---|---|
-| 主任务 | 复核课程八模块与 Tomcat → 远程 EJB → WildFly → JPA/JNDI → MySQL 调用边界。生成四张 PNG。训练提交与历史返回专项报告，使用既有训练证据 JSON 保存归档；同一助教端点生成个性化报告，严格校验五天课表与服务器指标并提供降级。引援助教提示、谈判风险与意向备忘录接入原服务。 | Maven 最近一次 verify 在 `AgentSafetyTest.explicitReadOnlyMessageAlwaysBlocksTradeAndConfirmation` 发生 1 个错误，后续模块跳过。优先复核 `AgentDialogue.informationQuestion` 对含“分析/评估”的复合授权语句的判定，保留原权限断言。更早一轮的 5 个谈判测试使用旧提示词识别对手，已改为按工具 schema 识别；最近一轮未再报告这 5 个失败。修复后的数值兼容测试与最终代码仍需重新构建。 |
+| 主任务 | 复核课程八模块与 Tomcat → 远程 EJB → WildFly → JPA/JNDI → MySQL 调用边界。生成四张 PNG。训练提交与历史返回专项报告，使用既有训练证据 JSON 保存归档；同一助教端点生成个性化报告，按训练时长逐日生成课表，校验天数、顺序与服务器指标并提供降级。引援助教提示、谈判风险与意向备忘录接入原服务。 | Maven 最近一次 verify 在 `AgentSafetyTest.explicitReadOnlyMessageAlwaysBlocksTradeAndConfirmation` 发生 1 个错误，后续模块跳过。优先复核 `AgentDialogue.informationQuestion` 对含“分析/评估”的复合授权语句的判定，保留原权限断言。更早一轮的 5 个谈判测试使用旧提示词识别对手，已改为按工具 schema 识别；最近一轮未再报告这 5 个失败。修复后的数值兼容测试与最终代码仍需重新构建。 |
 | workspace_ui | 首页 Bento、全局词样式与导航、工作台、引援工作桌、悬浮层/遮罩、焦点处理、骨架、分页器、四图接入。主要文件为 `index.html`、`coach-shell.js`、`coach-workbench.css`、`app.js`、`theme.js` 及工作台模块。 | 8 项相关 Node 测试通过。独立静态 Chrome 在 1440、1024、390、320 像素验证无横向溢出，导航、悬浮球、抽屉层级与 Escape 通过，静态资源错误为 0。该测试未连接业务 API。最后的 simulation.js 分页与两项样式微调待复跑。 |
 | data_ui | `coach-formatter.js`、`coach-data.css`、`real.js`、`player-profiles.js`、`analytics.js` 已实现名称映射、赛程、翻转、战力徽章、领奖台、中位数分区、球员悬浮提示与胶囊分页。 | 分析、真实数据浏览、球员档案三项 Node 回归通过。隔离浏览器组件核过中文名、0:0 比分、翻转背面与溢出属性。实际 526px 下布局比视口窄 15px，检查脚本误将负差值当作失败。390/1440px 正式数据页、悬浮提示与领奖台浏览器核验待完成。 |
 | report_ui | `training.js`、`coach-report.js`、`coach-report.css` 及对应测试已实现提交后立即展示、异步模型优化、防竞态、归档、历史重看和打印。 | 7 项 Node 回归通过。真实 Chrome 验证 526px 下长内容滚动、标题焦点、body 挂载和层级；两页 PDF 保留报告结尾且未混入背景。发现并已在后端修正 75.0 与 75 的 JSON 数值等价校验，专项回归已写入，最终集成待跑。 |

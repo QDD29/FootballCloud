@@ -159,6 +159,9 @@
           const review = status => change(seq,'/'+data.club.id+'/review',{id:r.id,status});
           info.append(action('采纳',()=>review('ACCEPTED'),'primary-button'),action('驳回',()=>review('REJECTED')));
         }
+        if (data.owner && r.status==='ACCEPTED') {
+          info.append(action('前往引援',()=>recruit(r),'primary-button club-recruit'));
+        }
         box.append(row);
       }
       return box;
@@ -180,21 +183,66 @@
     return {setVisible};
   }
 
-  async function recommend(player,sources) {
-    if (dialog?.open) return;
+  function playerDialog(heading,name) {
     const modal = dialog = node('dialog',null,'club-dialog');
-    const title = node('h2','推荐至俱乐部');
+    const title = node('h2',heading);
     title.id = 'club-dialog-title';
     modal.setAttribute('aria-labelledby',title.id);
     const form = node('form'), note = node('div','读取中…','club-status');
     note.setAttribute('role','status');
     const actions = node('div',null,'club-line');
     actions.append(action('取消',()=>modal.close()));
-    form.append(title,literal('strong',player.name),note,actions);
+    form.append(title,literal('strong',name),note,actions);
     modal.append(form);
     modal.addEventListener('close',()=>modal.remove(),{once:true});
     document.body.append(modal);
     modal.showModal();
+    return {modal,form,note,actions};
+  }
+
+  async function recruit(player) {
+    if (dialog?.open) return;
+    const {modal,form,note,actions} = playerDialog('前往引援',player.playerName);
+    try {
+      const response = await app.request('/me/lineup-saves');
+      if (!modal.open) return;
+      const saves = response.data.filter(s=>s.saveManaged && s.contextId && s.actingClub && !s.archived);
+      if (!saves.length) {
+        note.textContent = '请先在“我的空间”创建阵容，或为已有阵容启用独立存档。';
+        actions.append(action('返回我的空间',()=>app.navigate('personal','workspace'),'primary-button'));
+        return;
+      }
+      const label = node('label','选择个人存档'), select = node('select');
+      saves.sort((x,y)=>Number(y.sourceType===player.sourceType)-Number(x.sourceType===player.sourceType));
+      for (const save of saves) {
+        const source = save.sourceType==='GAME' ? 'FC 26' : window.fcLanguage.translate('现实赛季');
+        const caption = [save.name,save.teamName,source].filter(Boolean).join(' · ');
+        const opt = literal('option',caption);
+        opt.value = save.id;
+        select.append(opt);
+      }
+      label.append(select);
+      note.before(label);
+      note.textContent = '';
+      const enter = node('button','进入引援决策室','primary-button');
+      enter.type = 'submit';
+      actions.append(enter);
+      form.addEventListener('submit',e=>{
+        e.preventDefault();
+        if (!modal.open || !select.value) return;
+        modal.close();
+        app.navigate('simulation','market');
+        window.dispatchEvent(new CustomEvent('fc:open-trade-lineup',{detail:{
+          lineupId:select.value, recommendation:{playerId:player.playerId,sourceType:player.sourceType}
+        }}));
+      });
+      select.focus();
+    } catch (e) { note.textContent = message(e); }
+  }
+
+  async function recommend(player,sources) {
+    if (dialog?.open) return;
+    const {modal,form,note,actions} = playerDialog('推荐至俱乐部',player.name);
     try {
       const list = await read('');
       if (!modal.open) return;

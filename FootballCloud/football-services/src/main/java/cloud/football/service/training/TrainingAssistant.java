@@ -45,14 +45,14 @@ import com.fasterxml.jackson.databind.*;import com.fasterxml.jackson.databind.no
    answer="";
   }
   JsonNode report=null;
-  if(preview!=null)report=CoachTrainingReport.standard("该球员","",TrainingRules.Direction.valueOf(preview.path("direction").asText()),preview.path("attributes"));
+  if(preview!=null)report=CoachTrainingReport.standard("该球员","",TrainingRules.Direction.valueOf(preview.path("direction").asText()),CoachTrainingReport.days(preview.path("tier").asText()),preview.path("attributes"));
   else if(answer.trim().isEmpty()){
    for(JsonNode session:freshHistory)if(session.has("report")){report=session.get("report");break;}
    if(report==null){
     String goal=message.contains("传")?"PASSING":message.contains("射")?"SHOOTING":message.contains("门将")?"GOALKEEPING":message.contains("防")?"DEFENDING":"FITNESS";
     ObjectNode args=Json.MAPPER.createObjectNode().put("direction",goal).put("tier","SHORT");
     JsonNode basis=read(base,"/preview",player,current,r,args);
-    report=CoachTrainingReport.standard("该球员","",TrainingRules.Direction.valueOf(goal),basis.path("attributes"));
+    report=CoachTrainingReport.standard("该球员","",TrainingRules.Direction.valueOf(goal),CoachTrainingReport.days(basis.path("tier").asText()),basis.path("attributes"));
    }
    answer=report.path("summary").asText()+" "+report.path("tactical_advice").asText();
   }

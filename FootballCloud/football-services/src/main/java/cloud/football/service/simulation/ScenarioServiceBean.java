@@ -66,7 +66,13 @@ import cloud.football.service.catalog.CatalogSearch;
   Map<String,Map<String,BigDecimal>> simulatedValues=cloud.football.service.training.TrainingAttributeOverlay.apply(attributeIndex,training.bonuses(scenario.id),scenarioPlayers);
   List<MarketFilters.Candidate> selected=new ArrayList<MarketFilters.Candidate>();
   Set<String> availablePositions=new TreeSet<String>();
+  Map<String,String> confirmedLinks=playerLinks==null?Collections.<String,String>emptyMap():playerLinks.confirmed(scenario);
+  String targetId=request.parameter("targetPlayerId"),targetSource=request.parameter("targetSource");
+  if((targetId!=null||targetSource!=null) && (targetId==null||targetId.trim().isEmpty()||
+      !("REAL".equals(targetSource)||"GAME".equals(targetSource))))
+   throw new DomainException("INVALID_INPUT","请选择有效的球员来源和编号");
   for(SimulationPlayer player:scenarioPlayers){
+   if(targetId!=null&&!SimulationPlayerLinks.matchesTarget(player,targetSource,targetId,confirmedLinks))continue;
    Registration registration=repo.registration(player.id);
    if(registration==null)throw new DomainException("DATASET_INVALID","场景球员缺少模拟注册记录: "+player.id);
    SimulationClub club=clubs.get(registration.playingClub);
@@ -107,7 +113,6 @@ import cloud.football.service.catalog.CatalogSearch;
   long offset=((long)page-1L)*size;
   int from=(int)Math.min(offset,total),to=Math.min(total,from+size);
   List<Object> out=new ArrayList<Object>();
-  Map<String,String> confirmedLinks=playerLinks==null?Collections.<String,String>emptyMap():playerLinks.confirmed(scenario);
   for(MarketFilters.Candidate candidate:selected.subList(from,to)){
    SimulationPlayer player=playerIndex.get(candidate.id);
    Registration registration=registrationIndex.get(candidate.id);

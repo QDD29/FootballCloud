@@ -62,34 +62,34 @@
 
   const SYSTEMS = [
     { id: '4-2-3-1', label: '4-2-3-1', shape: '双后腰 + 前腰', slots: [
-      slot('gk', 'GK', 'C', 0.5, 0.93),
-      slot('lb', 'FB', 'L', 0.11, 0.72), slot('lcb', 'CB', 'L', 0.36, 0.79), slot('rcb', 'CB', 'R', 0.64, 0.79), slot('rb', 'FB', 'R', 0.89, 0.72),
-      slot('ldm', 'DM', 'L', 0.34, 0.53), slot('rdm', 'DM', 'R', 0.66, 0.53),
-      slot('lw', 'W', 'L', 0.13, 0.28), slot('am', 'AM', 'C', 0.5, 0.36), slot('rw', 'W', 'R', 0.87, 0.28),
+      slot('gk', 'GK', 'C', 0.5, 0.91),
+      slot('lb', 'FB', 'L', 0.11, 0.61), slot('lcb', 'CB', 'L', 0.36, 0.67), slot('rcb', 'CB', 'R', 0.64, 0.67), slot('rb', 'FB', 'R', 0.89, 0.61),
+      slot('ldm', 'DM', 'L', 0.34, 0.46), slot('rdm', 'DM', 'R', 0.66, 0.46),
+      slot('lw', 'W', 'L', 0.13, 0.24), slot('am', 'AM', 'C', 0.5, 0.30), slot('rw', 'W', 'R', 0.87, 0.24),
       slot('st', 'ST', 'C', 0.5, 0.11)
     ] },
     { id: '4-3-3', label: '4-3-3', shape: '单后腰 + 双边锋', slots: [
-      slot('gk', 'GK', 'C', 0.5, 0.93),
-      slot('lb', 'FB', 'L', 0.11, 0.72), slot('lcb', 'CB', 'L', 0.36, 0.79), slot('rcb', 'CB', 'R', 0.64, 0.79), slot('rb', 'FB', 'R', 0.89, 0.72),
-      slot('dm', 'DM', 'C', 0.5, 0.56), slot('lcm', 'CM', 'L', 0.27, 0.46), slot('rcm', 'CM', 'R', 0.73, 0.46),
-      slot('lw', 'W', 'L', 0.14, 0.22), slot('st', 'ST', 'C', 0.5, 0.1), slot('rw', 'W', 'R', 0.86, 0.22)
+      slot('gk', 'GK', 'C', 0.5, 0.91),
+      slot('lb', 'FB', 'L', 0.11, 0.61), slot('lcb', 'CB', 'L', 0.36, 0.67), slot('rcb', 'CB', 'R', 0.64, 0.67), slot('rb', 'FB', 'R', 0.89, 0.61),
+      slot('dm', 'DM', 'C', 0.5, 0.47), slot('lcm', 'CM', 'L', 0.27, 0.37), slot('rcm', 'CM', 'R', 0.73, 0.37),
+      slot('lw', 'W', 'L', 0.14, 0.20), slot('st', 'ST', 'C', 0.5, 0.1), slot('rw', 'W', 'R', 0.86, 0.20)
     ] },
     { id: '3-5-2', label: '3-5-2', shape: '三中卫 + 双翼卫', slots: [
-      slot('gk', 'GK', 'C', 0.5, 0.93),
-      slot('lcb', 'CB', 'L', 0.27, 0.79), slot('ccb', 'CB', 'C', 0.5, 0.75), slot('rcb', 'CB', 'R', 0.73, 0.79),
-      slot('lwb', 'FB', 'L', 0.07, 0.5), slot('lcm', 'CM', 'L', 0.31, 0.5), slot('dm', 'DM', 'C', 0.5, 0.57), slot('rcm', 'CM', 'R', 0.69, 0.5), slot('rwb', 'FB', 'R', 0.93, 0.5),
+      slot('gk', 'GK', 'C', 0.5, 0.91),
+      slot('lcb', 'CB', 'L', 0.27, 0.67), slot('ccb', 'CB', 'C', 0.5, 0.65), slot('rcb', 'CB', 'R', 0.73, 0.67),
+      slot('lwb', 'FB', 'L', 0.07, 0.42), slot('lcm', 'CM', 'L', 0.31, 0.42), slot('dm', 'DM', 'C', 0.5, 0.48), slot('rcm', 'CM', 'R', 0.69, 0.42), slot('rwb', 'FB', 'R', 0.93, 0.42),
       slot('lst', 'ST', 'L', 0.38, 0.12), slot('rst', 'ST', 'R', 0.62, 0.12)
     ] },
     { id: '4-4-2', label: '4-4-2', shape: '平行中场 + 双前锋', slots: [
-      slot('gk', 'GK', 'C', 0.5, 0.93),
-      slot('lb', 'FB', 'L', 0.11, 0.73), slot('lcb', 'CB', 'L', 0.36, 0.79), slot('rcb', 'CB', 'R', 0.64, 0.79), slot('rb', 'FB', 'R', 0.89, 0.73),
-      slot('lm', 'W', 'L', 0.13, 0.45), slot('lcm', 'CM', 'L', 0.38, 0.5), slot('rcm', 'CM', 'R', 0.62, 0.5), slot('rm', 'W', 'R', 0.87, 0.45),
+      slot('gk', 'GK', 'C', 0.5, 0.91),
+      slot('lb', 'FB', 'L', 0.11, 0.61), slot('lcb', 'CB', 'L', 0.36, 0.67), slot('rcb', 'CB', 'R', 0.64, 0.67), slot('rb', 'FB', 'R', 0.89, 0.61),
+      slot('lm', 'W', 'L', 0.13, 0.35), slot('lcm', 'CM', 'L', 0.38, 0.42), slot('rcm', 'CM', 'R', 0.62, 0.42), slot('rm', 'W', 'R', 0.87, 0.35),
       slot('lst', 'ST', 'L', 0.38, 0.14), slot('rst', 'ST', 'R', 0.62, 0.14)
     ] },
     { id: '5-3-2', label: '5-3-2', shape: '五后卫 + 双前锋', slots: [
-      slot('gk', 'GK', 'C', 0.5, 0.93),
-      slot('lwb', 'FB', 'L', 0.07, 0.63), slot('lcb', 'CB', 'L', 0.28, 0.8), slot('ccb', 'CB', 'C', 0.5, 0.75), slot('rcb', 'CB', 'R', 0.72, 0.8), slot('rwb', 'FB', 'R', 0.93, 0.63),
-      slot('lcm', 'CM', 'L', 0.29, 0.44), slot('dm', 'DM', 'C', 0.5, 0.5), slot('rcm', 'CM', 'R', 0.71, 0.44),
+      slot('gk', 'GK', 'C', 0.5, 0.91),
+      slot('lwb', 'FB', 'L', 0.07, 0.55), slot('lcb', 'CB', 'L', 0.28, 0.67), slot('ccb', 'CB', 'C', 0.5, 0.65), slot('rcb', 'CB', 'R', 0.72, 0.67), slot('rwb', 'FB', 'R', 0.93, 0.55),
+      slot('lcm', 'CM', 'L', 0.29, 0.36), slot('dm', 'DM', 'C', 0.5, 0.42), slot('rcm', 'CM', 'R', 0.71, 0.36),
       slot('lst', 'ST', 'L', 0.38, 0.13), slot('rst', 'ST', 'R', 0.62, 0.13)
     ] }
   ];

@@ -40,8 +40,8 @@
   }
 
   // 草皮标线：中线、中圈、两端禁区与小禁区、点球点与弧线，纯装饰不参与读屏。
-  const PITCH_MARKS = ['pitch-half', 'pitch-center', 'pitch-spot', 'pitch-box is-top', 'pitch-box is-bottom',
-    'pitch-goal is-top', 'pitch-goal is-bottom', 'pitch-spot is-top', 'pitch-spot is-bottom', 'pitch-arc is-top', 'pitch-arc is-bottom'];
+  // Own half, attacking towards the halfway line at the top.
+  const PITCH_MARKS = ['pitch-center', 'pitch-spot', 'pitch-box', 'pitch-goal', 'pitch-spot is-bottom', 'pitch-arc'];
   function pitchMarkings() {
     const lines = tag('div', 'tactics-pitch-lines');
     lines.setAttribute('aria-hidden', 'true');

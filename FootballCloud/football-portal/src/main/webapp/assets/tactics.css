@@ -43,23 +43,19 @@ html.fc-design .tactics-title { margin:0; font-size:clamp(24px,2.2vw,32px); line
     repeating-linear-gradient(180deg, rgba(255,255,255,.055) 0 52px, rgba(0,0,0,.06) 52px 104px);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.07), inset 0 16px 36px rgba(0,0,0,.18); }
 html.fc-design[data-theme="dark"] .tactics-pitch { --pitch-grass:#22603c; --pitch-line:rgba(255,255,255,.32); }
-.tactics-pitch-lines { position:absolute; inset:14px; border:1px solid var(--pitch-line); border-radius:3px; }
-.tactics-pitch-lines > span { position:absolute; box-sizing:border-box; }
-.pitch-half { left:0; right:0; top:50%; border-top:1px solid var(--pitch-line); }
-.pitch-center { left:50%; top:50%; height:22%; aspect-ratio:1; transform:translate(-50%,-50%); border:1px solid var(--pitch-line); border-radius:50%; }
-.pitch-spot { left:50%; top:50%; width:5px; height:5px; margin:-2px 0 0 -2px; border-radius:50%; background:var(--pitch-line); }
-.pitch-box, .pitch-goal { left:50%; transform:translateX(-50%); border:1px solid var(--pitch-line); }
-.pitch-box.is-top { top:0; width:56%; height:17%; border-top:0; }
-.pitch-box.is-bottom { bottom:0; width:56%; height:17%; border-bottom:0; }
-.pitch-goal.is-top { top:0; width:26%; height:6.5%; border-top:0; }
-.pitch-goal.is-bottom { bottom:0; width:26%; height:6.5%; border-bottom:0; }
-.pitch-spot.is-top { top:11.5%; left:50%; margin:0; transform:translate(-50%,-50%); }
-.pitch-spot.is-bottom { top:auto; bottom:11.5%; left:50%; margin:0; transform:translate(-50%,50%); }
-.pitch-arc { left:50%; height:18%; aspect-ratio:1; transform:translateX(-50%); border:1px solid var(--pitch-line); border-radius:50%; }
-.pitch-arc.is-top { top:2.5%; clip-path:inset(80% 0 0 0); }
-.pitch-arc.is-bottom { bottom:2.5%; clip-path:inset(0 0 80% 0); }
+/* The upper boundary is the halfway line. Clip the centre circle at that line. */
+.tactics-pitch-lines { position:absolute; inset:14px; overflow:hidden; border:1px solid var(--pitch-line); border-radius:3px; }
+.tactics-pitch-lines > span { position:absolute; box-sizing:border-box; left:50%; transform:translateX(-50%); }
+.pitch-center, .pitch-arc { height:34%; aspect-ratio:1; border:1px solid var(--pitch-line); border-radius:50%; }
+.pitch-center { top:-17%; }
+.pitch-spot { top:-3px; width:6px; height:6px; border-radius:50%; background:var(--pitch-line); }
+.pitch-box, .pitch-goal { bottom:0; border:1px solid var(--pitch-line); border-bottom:0; }
+.pitch-box { width:59%; height:31%; }
+.pitch-goal { width:27%; height:10.5%; }
+.pitch-spot.is-bottom { top:auto; bottom:calc(21% - 3px); }
+.pitch-arc { bottom:4%; clip-path:inset(0 0 79.41% 0); }
 
-.tactics-slots { position:absolute; inset:0; }
+.tactics-slots { position:absolute; inset:14px 0; }
 .tactics-slot { position:absolute; left:clamp(73px,var(--x),calc(100% - 73px)); top:clamp(42px,var(--y),calc(100% - 44px)); transform:translate(-50%,-50%); display:grid; grid-template-columns:24px minmax(0,1fr) auto; grid-template-areas:'photo role role' 'name name score'; gap:2px 6px; width:142px; padding:5px 7px; border:1px solid var(--fc-line); border-radius:9px; background:var(--fc-surface); color:var(--fc-text); font:inherit; text-align:left; cursor:pointer; box-shadow:0 3px 12px rgba(6,26,16,.28); transition:border-color .14s,box-shadow .14s; }
 .tactics-slot-photo { grid-area:photo; width:22px; height:22px; border-radius:7px; overflow:hidden; object-fit:cover; object-position:center top; background:var(--fc-surface-soft); font-size:10px; line-height:22px; }
 .tactics-slot-initial { display:grid; place-items:center; color:var(--fc-muted); font-weight:600; }

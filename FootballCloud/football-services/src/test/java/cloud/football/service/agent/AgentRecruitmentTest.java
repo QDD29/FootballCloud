@@ -10,6 +10,38 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class AgentRecruitmentTest {
+ @Test public void marketEntryUsesSaveIdentityAndDoesNotAuthorizeMoney()throws Exception{
+  AgentLifecycleTest.Fixture f=new AgentLifecycleTest.Fixture();
+  f.repo.messages.clear();f.repo.steps.clear();
+  AgentLifecycleTest.inject(f.store,"trade",new AgentLifecycleTest.Trades(){
+   @Override public JsonNode read(AgentRun run,Actor actor,JsonNode args){
+    assertEquals("scene",run.scenarioId);
+    String id=args.path("id").asText();
+    return Json.MAPPER.valueToTree(Json.map("player",Json.map("id",id,"displayName","Market Player",
+      "scenarioId","foreign".equals(id)?"other":"scene"),"registration",Json.map("owningClub",
+      "own".equals(id)?"club":"other","playingClub","own".equals(id)?"club":"other",
+      "reservedOfferId","reserved".equals(id)?"offer":null)));
+   }
+  });
+  for(String id:Arrays.asList("own","foreign","reserved"))
+   reject(()->f.store.create(f.actor,Json.MAPPER.valueToTree(Json.map("lineupId","save","clientId","bad","marketPlayerId",id))));
+  ObjectNode request=Json.MAPPER.createObjectNode().put("lineupId","save").put("marketPlayerId","target").put("clientId","market");
+  JsonNode result=Json.MAPPER.valueToTree(f.store.create(f.actor,request));
+  assertEquals("READY",result.path("status").asText());
+  assertEquals("target",result.at("/recruitment/playerId").asText());
+  assertEquals("Market Player",result.at("/recruitment/playerName").asText());
+  assertFalse(result.at("/recruitment/financialAuthorization").asBoolean(true));
+  assertEquals("NEEDS_TERMS",result.at("/recruitment/phase").asText());
+  f.store.create(f.actor,request);
+  assertEquals(1,f.repo.messages.size());
+  assertEquals(1,f.repo.steps.size());
+  reject(()->f.store.create(f.actor,request.put("marketPlayerId","different")));
+  f.repo.settings=null;f.repo.messages.clear();f.repo.steps.clear();
+  JsonNode setup=Json.MAPPER.valueToTree(f.store.create(f.actor,request.put("clientId","setup")));
+  assertEquals("WAITING_INPUT",setup.path("status").asText());
+  assertEquals("different",setup.at("/recruitment/playerId").asText());
+ }
+
  @Test public void ownedSquadCanBeSelectedForSale()throws Exception{Fixture f=new Fixture();f.report.put("reportType","squad_analysis");f.repo.steps.get(0).resultJson=f.report.toString();f.user("选Alice卖出，开始谈判");ObjectNode args=f.args();args.put("sourceQuote","选Alice卖出");JsonNode selected=AgentRecruitment.select(f.repo.run,args,f.repo.messages,f.repo.steps,false);ObjectNode player=json("{\"registration\":{\"owningClub\":\"club\",\"playingClub\":\"club\"}}");AgentRecruitment.eligible(f.repo.run,player);assertEquals("a",selected.path("playerId").asText());}
  @Test public void explicitReplacementIgnoresNegatedOldPlayer(){JsonNode r=json("{\"players\":[{\"id\":\"a\",\"name\":\"Alice\"},{\"id\":\"b\",\"name\":\"Ben\"}]}");assertEquals("b",AgentRecruitment.choice(r,"不租Alice了。交易目标改为Ben，开始谈判。"));}
  static ObjectNode json(String s){return (ObjectNode)AgentModelGateway.parse(s);}

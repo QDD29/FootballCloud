@@ -215,5 +215,17 @@ html.fc-design:lang(en) .user-menu { width:min(295px,calc(100vw - 30px)); }
 
 html.fc-design:lang(en) #injury-view .injury-table { min-width:740px; }
 html.fc-design:lang(en) #injury-view .injury-table :is(th,td):first-child { min-width:156px; }
+html.fc-design .trade-quote-actions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:stretch;
+}
+html.fc-design .trade-quote-actions button {
+  width:100%; min-height:42px; height:auto; margin:0; padding:9px 12px;
+  font-size:14px; font-weight:600; line-height:1.45; white-space:normal;
+}
+.trade-quote-actions .blocked-hint { grid-column:1/-1; grid-row:2; }
+@media (max-width:540px) {
+  html.fc-design .trade-quote-actions { grid-template-columns:1fr; }
+  .trade-quote-actions .blocked-hint { grid-row:3; }
+}
 html.fc-design:lang(en) .fc-agent-launch { min-width:145px; }
 html.fc-design:lang(en) .home-hero h1 { font-size:clamp(30px,3.4vw,54px); }

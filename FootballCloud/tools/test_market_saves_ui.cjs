@@ -68,6 +68,37 @@ function fixture() {
 }
 (async () => {
   {
+    const h=fixture(), opened=[];
+    const ctx=h.sandbox;
+    ctx.document={documentElement:{dataset:{workspaceView:'simulation'}}};
+    ctx.state.workspace={show(){},current:()=>'hub',version:()=>1,isCurrent:t=>t===1,setSaveName(){}};
+    ctx.showPlayerDetail=p=>opened.push(p.id);
+    const original=ctx.api;
+    let rows=[{id:'sim-42'}], matches=0;
+    ctx.api=async (path,opts)=>{
+      if (!path.includes('/market?')) return original(path,opts);
+      matches++;
+      assert.ok(path.startsWith('/scenarios/scene-b/market?'));
+      const params=new URLSearchParams(path.split('?')[1]);
+      assert.equal(params.get('targetSource'),'REAL');
+      assert.equal(params.get('targetPlayerId'),'REAL:PL:42');
+      assert.equal(opts,undefined);
+      return {data:rows,meta:{total:rows.length}};
+    };
+    const entry={lineupId:'b',recommendation:{sourceType:'REAL',playerId:'REAL:PL:42'}};
+    assert.equal(await ctx.openTradeLineup(entry),true);
+    assert.deepEqual(opened,['sim-42']);
+    rows=[];
+    assert.equal(await ctx.openTradeLineup(entry),false);
+    rows=[{id:'first'},{id:'second'}];
+    assert.equal(await ctx.openTradeLineup(entry),false);
+    assert.equal(matches,3);
+    assert.deepEqual(opened,['sim-42']);
+    ctx.api=async()=>{ctx.state.serial++;return {data:[{id:'stale'}]};};
+    assert.equal(await ctx.locateRecommendation(entry.recommendation),false);
+    assert.deepEqual(opened,['sim-42']);
+  }
+  {
     const h = fixture(); assert.equal(await h.sandbox.loadLineupSaves(), false);
     assert.equal(h.state.selectedSave, null); assert.deepEqual(h.calls.map(call => call.path), ['/me/lineup-saves']);
     assert.match(h.messages.at(-1).text, /选择一份阵容存档/);

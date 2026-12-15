@@ -113,8 +113,44 @@ import java.util.*;
  }
  public Object list(Actor actor,String lineup){save(lineup,actor);List<Object> out=new ArrayList<Object>();for(AgentRun r:repo.runs(actor.id,lineup))out.add(header(r));return out;}
  public Object create(Actor actor,JsonNode body){
-  String lineup=AgentTradeTools.id(body,"lineupId"),client=AgentTradeTools.id(body,"clientId");if(client.length()>60)throw new DomainException("INVALID_INPUT","clientId过长");String id="agent-"+client;AgentRun old=repo.run(id,true);if(old!=null){if(!old.ownerId.equals(actor.id)||!old.lineupId.equals(lineup))throw new DomainException("VERSION_CONFLICT","创建请求标识已使用");return view(id,actor);}
-  LineupSave s=save(lineup,actor);AgentRun r=new AgentRun();r.id=id;r.ownerId=actor.id;r.lineupId=lineup;r.scenarioId=s.scenarioId;r.clubId=s.clubId;r.title="交易助手 · "+AgentModelGateway.clip(s.teamName,100);r.status="WAITING_INPUT";r.createdAt=r.updatedAt=System.currentTimeMillis();r.nextSequence=1;repo.save(r);repo.flush();return view(id,actor);
+  String lineup=AgentTradeTools.id(body,"lineupId"),client=AgentTradeTools.id(body,"clientId");if(client.length()>60)throw new DomainException("INVALID_INPUT","clientId过长");String id="agent-"+client;
+  String target=body.has("marketPlayerId")?AgentTradeTools.id(body,"marketPlayerId"):null;
+  AgentRun old=repo.run(id,true);
+  if(old!=null){
+   if(!old.ownerId.equals(actor.id)||!old.lineupId.equals(lineup))throw new DomainException("VERSION_CONFLICT","创建请求标识已使用");
+   String original=null;
+   for(AgentStep step:repo.steps(id))if("candidate_selected".equals(step.toolName)){
+    original=AgentModelGateway.parse(step.argumentsJson).path("marketPlayerId").asText(null);break;
+   }
+   if(!Objects.equals(target,original))throw new DomainException("VERSION_CONFLICT","同一请求不能更改引援对象");
+   return view(id,actor);}
+  LineupSave s=save(lineup,actor);AgentRun r=new AgentRun();r.id=id;r.ownerId=actor.id;r.lineupId=lineup;r.scenarioId=s.scenarioId;r.clubId=s.clubId;r.title="交易助手 · "+AgentModelGateway.clip(s.teamName,100);r.status="WAITING_INPUT";r.createdAt=r.updatedAt=System.currentTimeMillis();r.nextSequence=1;
+  ObjectNode selection=target==null?null:marketSelection(r,actor,target);
+  repo.save(r);
+  if(selection!=null){
+   String name=selection.path("playerName").asText();
+   r.title=AgentModelGateway.clip("引援 · "+name,100);
+   String text="选定 "+name+"，帮我起草买入报价。先询问预算和合同条件，条件明确后再谈判，成交前由我确认。";
+   message(r,"user",text,node(Json.map("role","user","content",text)),"market-selection");
+   selection.put("selectedAtUserSequence",r.lastUserSequence);
+   step(r,"candidate_selected",node(Json.map("marketPlayerId",target)),selection,"SUCCEEDED");
+   AgentSettings configured=repo.settings(actor.id);
+   if(configured!=null && configured.encryptedKey!=null)r.status="READY";
+   else note(r,"已选定 "+name+"。请先配置模型，再告诉我总预算、年薪上限、合同年限和队内定位。");
+  }
+  repo.flush();return view(id,actor);
+ }
+ private ObjectNode marketSelection(AgentRun r,Actor actor,String target){
+  // Read the player from this save. A displayed name or price is never an authorization.
+  JsonNode facts=trade.read(r,actor,node(Json.map("resource","player","id",target)));
+  JsonNode player=facts.path("player");
+  if(!target.equals(player.path("id").asText())||!r.scenarioId.equals(player.path("scenarioId").asText()))
+   throw new DomainException("NOT_FOUND","当前存档中没有该球员");
+  String direction=AgentRecruitment.eligible(r,facts);
+  if(!"INCOMING".equals(direction))throw new DomainException("INVALID_INPUT","该球员已在本队");
+  return AgentTradeTools.object(Json.map("kind","RECRUITMENT_SELECTION","saveId",r.lineupId,
+   "scenarioId",r.scenarioId,"clubId",r.clubId,"playerId",target,"playerName",Requests.text(player,"displayName"),
+   "sourceKind","MARKET","direction",direction,"selectedAt",System.currentTimeMillis(),"financialAuthorization",false));
  }
  private Object header(AgentRun r){return Json.map("id",r.id,"lineupId",r.lineupId,"scenarioId",r.scenarioId,"clubId",r.clubId,"title",cloud.football.service.support.CoachLanguage.display(r.title),"status",r.status,"updatedAt",r.updatedAt,"version",r.version,"inputTokens",r.inputTokens,"outputTokens",r.outputTokens,"stepsThisTurn",r.stepsThisTurn,"leaseUntil",r.leaseUntil);}
  static Object messageView(AgentMessage m){String tool=null;JsonNode basis=null,tradeBasis=null,questionBasis=null,contractSearch=null,playerCards=null;boolean internal=AgentDialogue.LEGACY_PROGRESS.equals(m.text);if("assistant".equals(m.role)&&m.wireJson!=null){JsonNode wire=AgentModelGateway.parse(m.wireJson),calls=wire.path("tool_calls");if(calls.size()>0)tool=calls.size()==1?calls.get(0).path("function").path("name").asText():"multiple";internal|=wire.path("clarificationRejected").asBoolean();if(wire.has("playerCards"))playerCards=wire.get("playerCards");if(wire.has("questionBasis"))questionBasis=wire.get("questionBasis");if(wire.has("contractSearch"))contractSearch=wire.get("contractSearch");if(wire.has("scoutingBasis"))basis=wire.get("scoutingBasis");if(wire.has("tradeFactsBasis"))tradeBasis=wire.get("tradeFactsBasis");}return Json.map("id",m.id,"role",m.role,"text",internal?null:"user".equals(m.role)?m.text:cloud.football.service.support.CoachLanguage.display(m.text),"internal",internal,"questionBasis",questionBasis,"contractSearch",contractSearch,"playerCards",playerCards,"toolName",tool,"scoutingBasis",basis,"tradeFactsBasis",tradeBasis,"clientMessageId",m.clientMessageId,"sequence",m.sequenceNumber,"createdAt",m.createdAt);}

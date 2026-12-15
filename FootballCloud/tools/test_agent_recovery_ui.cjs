@@ -20,12 +20,41 @@ function fixture(options = {}) {
   window: { ...(options.window || {}), addEventListener(name, fn) { (listeners[name] ||= []).push(fn); }, dispatchEvent: event => events.push(event), fcApp: { getSession: () => options.session || ({ user: { id: 'u' } }), failureMessage: error => error.message, request: async (path, options = {}) => { const call = { path, method: options.method || 'GET', body: options.body ? JSON.parse(options.body) : undefined }; calls.push(call); return { data: await route(call) }; }, navigate(...args) { events.push({type:'navigate',args}); } } }
  };
  context.window.fcApp.formatMoney = formatMoney;
- vm.createContext(context); vm.runInContext(source.replace(/\}\)\(\);\s*$/, 'window.testAgent = { launcher, state, root, workspace, messages, tradePanel, input, composer, saveSelect, historySelect, settingsPane, showSettings, open, render, pump, control, continueRun, recover, approve, createRun, api, fail, chooseCandidate, answerDirection, submitMessage, recruitmentCard, followup, taskPane, loadTasks, taskDetail, prepareTask, startPurchase, switchTasks, changeScope }; })();'), context);
+ vm.createContext(context); vm.runInContext(source.replace(/\}\)\(\);\s*$/, 'window.testAgent = { openPlayer, launcher, state, root, workspace, messages, tradePanel, input, composer, saveSelect, historySelect, settingsPane, showSettings, open, render, pump, control, continueRun, recover, approve, createRun, api, fail, chooseCandidate, answerDirection, submitMessage, recruitmentCard, followup, taskPane, loadTasks, taskDetail, prepareTask, startPurchase, switchTasks, changeScope }; })();'), context);
  const t = context.window.testAgent; t.state.selected = 'save'; t.state.settings = { configured: true }; t.root.hidden = false;
  return { t, calls, events, buttons, emit: (name,event) => (listeners[name] || []).forEach(fn => fn(event)), setRoute: fn => { route = fn; } };
 }
 module.exports = { fixture, data, deferred };
 if (require.main === module) (async () => {
+ {
+  const f=fixture();
+  f.emit('fc:navigate',{detail:{view:'simulation'}});
+  const run={...data('READY'),lineupId:'chosen',recruitment:{playerId:'player-42',playerName:'A',phase:'NEEDS_TERMS'}};
+  f.setRoute(async c=>{
+   if(c.path==='/agent/settings')return {configured:true};
+   if(c.path==='/me/lineup-saves')return [{id:'save',saveManaged:true},{id:'chosen',saveManaged:true}];
+   if(c.path==='/agent/runs')return run;
+   if(c.path==='/agent/runs?lineupId=chosen')return [data('PAUSED'),run];
+   if(c.path==='/agent/runs/agent-r')return run;
+   if(c.path==='/agent/runs/agent-r/step')return {...run,status:'WAITING_INPUT'};
+   throw Error('unexpected endpoint '+c.path);
+  });
+  await f.t.openPlayer('chosen','player-42');
+  assert.equal(f.t.state.run.status,'WAITING_INPUT');
+  assert.equal(f.t.state.selected,'chosen');
+  assert.equal(f.t.state.run.recruitment.playerId,'player-42');
+  assert.equal(f.calls.find(c=>c.path==='/agent/runs').body.marketPlayerId,'player-42');
+  assert.equal(f.calls.filter(c=>c.method==='POST').length,2);
+ }
+ {
+  const f=fixture();
+  f.emit('fc:navigate',{detail:{view:'simulation'}});
+  f.setRoute(async c=>c.path==='/agent/settings'?{configured:true}:[{id:'other',saveManaged:true}]);
+  await f.t.openPlayer('missing','player-42');
+  assert.equal(f.calls.some(c=>c.method==='POST'),false);
+  assert.equal(f.t.state.selected,'');
+ }
+
  {
   const f = fixture(); f.t.state.run = data('WAITING_CONFIRMATION'); f.setRoute(async c => { if (c.method === 'POST') throw Object.assign(Error('incomplete response'), { status: 200 }); return data('COMPLETED'); });
   await assert.rejects(f.t.approve('approval', 'confirm')); assert.equal(f.t.state.needsSync, true);

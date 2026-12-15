@@ -727,8 +727,34 @@
     }
     // The ID is only a hint; the owned save and all context fields are re-read from the server.
     const result = await loadLineupSaves(detail.lineupId);
-    if (result) showSimTab('market');
-    return result;
+    if (!result) return false;
+    if (!detail.recommendation) { showSimTab('market'); return true; }
+    if (document.documentElement.dataset.workspaceView !== 'simulation' ||
+        state.selectedSave?.id !== detail.lineupId || state.workspace?.current() !== 'hub') return false;
+    return locateRecommendation(detail.recommendation);
+  }
+  async function locateRecommendation({playerId,sourceType}) {
+    const serial = state.serial, view = state.workspace.version();
+    const current = () => serial === state.serial && state.workspace.isCurrent(view) &&
+      document.documentElement.dataset.workspaceView === 'simulation';
+    const status = $('#trade-context-status');
+    showStatus(status,'正在定位推荐球员…');
+    try {
+      const params = query({targetSource:sourceType,targetPlayerId:playerId,page:1,pageSize:2});
+      const response = await api(`${currentScenarioPath()}/market?${params}`);
+      if (!current()) return false;
+      const matches = array(response.data);
+      if (matches.length !== 1 || Number(response.meta?.total ?? matches.length) !== 1) {
+        showStatus(status,'该存档中未找到唯一对应的球员，请返回俱乐部选择其他存档。',true);
+        return false;
+      }
+      showStatus(status,'');
+      showPlayerDetail(matches[0]);
+      return true;
+    } catch (error) {
+      if (current()) showStatus(status,app.failureMessage(error),true);
+      return false;
+    }
   }
   // 阵容表里的球员不在候选目录中，先把名单字段还原成详情所需的形状再打开同一张资料卡。
   function openRosterPlayer(row) {
@@ -828,21 +854,34 @@
     root.append(grid);
     const valuationCell = grid.querySelectorAll('dd')[5];
     renderSquadCompare(root, player);
-    const action = document.createElement('button'); action.type = 'button'; action.className = 'primary-button'; action.textContent = '起草报价';
-    const blocked = quoteBlockReason(player);
-    action.disabled = Boolean(blocked);
-    action.addEventListener('click', () => { $('#trade-player-dialog').close(); selectOfferPlayer(player); });
-    if (!options.hideQuote) {
-      root.append(action);
-      if (blocked && typeof app.explain === 'function') app.explain(action, blocked); else if (blocked) action.title = blocked;
+    const actions = document.createElement('div'); actions.className = 'trade-quote-actions';
+    const manual = document.createElement('button'), agent = document.createElement('button');
+    manual.type = agent.type = 'button';
+    manual.className = 'primary-button'; manual.textContent = '我来起草报价';
+    agent.className = 'quiet-button'; agent.textContent = 'Agent帮我起草报价';
+    actions.append(manual, agent);
+    const lineupId = state.selectedSave?.id;
+    manual.addEventListener('click', () => { $('#trade-player-dialog').close(); selectOfferPlayer(player); });
+    agent.addEventListener('click', () => {
+      if (quoteBlockReason(player) || !lineupId || state.selectedSave?.id !== lineupId) return;
+      $('#trade-player-dialog').close();
+      showSimTab('hub');
+      window.fcTradeAgent.openPlayer(lineupId, player.id);
+    });
+    function refreshQuoteActions() {
+      const blocked = quoteBlockReason(player);
+      manual.disabled = agent.disabled = Boolean(blocked);
+      manual.title = agent.title = blocked;
+      if (app.explain) app.explain(manual, blocked);
     }
+    if (!options.hideQuote) { root.append(actions); refreshQuoteActions(); }
     $('#trade-player-dialog').showModal();
-    loadPlayerProfile(root,player,action);
+    loadPlayerProfile(root,player,refreshQuoteActions);
     if (state.scenario) api(`${currentScenarioPath()}/valuation?${query({ playerId: player.id })}`)
       .then(response => { if (root.dataset.playerId !== player.id) return; const value = response.data || {}; valuationCell.textContent = money(value.amount); })
       .catch(error => { if (root.dataset.playerId === player.id) valuationCell.textContent = app.failureMessage(error); });
   }
-  async function loadPlayerProfile(root,player,quoteButton) {
+  async function loadPlayerProfile(root,player,refreshQuoteActions) {
     if (!state.scenario) return;
     const scenarioId=state.scenario.id,path=`${currentScenarioPath()}/profiles/${encodeURIComponent(player.id)}`;
     const section=document.createElement('details'); section.className='trade-profile-editor'; const summary=document.createElement('summary'); summary.textContent='模拟资料设定'; section.append(summary); root.append(section);
@@ -877,7 +916,7 @@
           if (!state.scenario || state.scenario.id!==scenarioId || root.dataset.playerId!==player.id) return;
           Object.assign(profile,saved.data && (saved.data.profile || saved.data) || body);
           Object.assign(player,{contractStatus:profile.contractStatus,annualSalary:profile.annualSalary,releaseClauseAmount:profile.releaseClauseAmount,simulatedValuation:profile.simulatedValue,contractSource:'SIMULATED',...(profile.contractStatus==='FREE_AGENT'?{owningClub:null,playingClub:null,availability:'FREE_AGENT'}:{})});
-          quoteButton.disabled=!canQuotePlayer(player);if(typeof app.explain==='function')app.explain(quoteButton,quoteBlockReason(player));info.textContent=`合同：${contractLabels[profile.contractStatus] || '—'} · 模拟身价：${money(profile.simulatedValue)} · 解约金：${money(profile.releaseClauseAmount)}`;
+          refreshQuoteActions();info.textContent=`合同：${contractLabels[profile.contractStatus] || '—'} · 模拟身价：${money(profile.simulatedValue)} · 解约金：${money(profile.releaseClauseAmount)}`;
           showStatus(status,'模拟资料已保存。');await Promise.all([loadMarket(1),loadTradeContext()]);button.disabled=false;
         } catch(error) {showStatus(status,app.failureMessage(error),true);button.disabled=false;}
       });

@@ -1,7 +1,6 @@
 /* Club training reports retain the exact edition the coach chose to print or archive. */
 (() => {
   'use strict';
-  const days = ['周一', '周二', '周三', '周四', '周五'];
   const loads = {低: 'low', 中: 'moderate', 高: 'high'};
   let active;
 
@@ -14,12 +13,12 @@
 
   const validNumber = value => value === null || Number.isFinite(value);
   const nonempty = text => typeof text === 'string' && text.trim().length > 0;
-  function isReport(report) {
+  function isReport(report, days) {
     return report && nonempty(report.summary) && nonempty(report.tactical_advice)
       && Array.isArray(report.metrics_projection) && report.metrics_projection.every(metric =>
         metric && nonempty(metric.dimension) && validNumber(metric.currentValue) && validNumber(metric.expectedValue))
-      && Array.isArray(report.weekly_schedule) && report.weekly_schedule.length === days.length
-      && report.weekly_schedule.every((lesson, i) => lesson && lesson.day === days[i]
+      && Number.isInteger(days) && days > 0 && Array.isArray(report.weekly_schedule) && report.weekly_schedule.length === days
+      && report.weekly_schedule.every((lesson, i) => lesson && lesson.day === '第' + (i + 1) + '天'
         && nonempty(lesson.theme) && nonempty(lesson.content) && Object.hasOwn(loads, lesson.load));
   }
 
@@ -29,19 +28,22 @@
     content.append(node('h3', '', '本期诊断与目标'), node('p', 'coach-report-summary', report.summary));
     const table = node('table', 'coach-report-metrics');
     const head = table.createTHead().insertRow();
-    ['技战术维度', '当前基线', '本期预计'].forEach(label => {
+    ['技战术维度', '当前基线', '本期目标'].forEach(label => {
       const th = node('th', '', label);
       th.scope = 'col';
       head.append(th);
     });
     const body = table.createTBody();
-    report.metrics_projection.forEach(metric => {
+    const metrics = report.metrics_projection.filter(metric =>
+      Number.isFinite(metric.currentValue) && Number.isFinite(metric.expectedValue));
+    metrics.forEach(metric => {
       const row = body.insertRow();
       const th = node('th', '', metric.dimension);
       th.scope = 'row';
-      row.append(th, node('td', '', metric.currentValue ?? '待评估'), node('td', '', metric.expectedValue ?? '待评估'));
+      row.append(th, node('td', '', metric.currentValue), node('td', '', metric.expectedValue));
     });
-    content.append(node('h3', '', '专项指标预估'), table, node('h3', '', '训练微周期'));
+    if (metrics.length) content.append(node('h3', '', '专项指标'), table);
+    content.append(node('h3', '', '训练安排'));
     const week = node('ol', 'coach-report-week');
     report.weekly_schedule.forEach(lesson => {
       const item = node('li');
@@ -72,7 +74,7 @@
     const status = dialog.querySelector('.coach-report-status');
     const printButton = dialog.querySelector('.coach-report-print');
     const archive = dialog.querySelector('.coach-report-archive');
-    const view = {dialog, report: isReport(session.report) ? session.report : null, archived: !!session.reportArchived, frozen: false, saving: false};
+    const view = {dialog, report: isReport(session.report, session.trainingDays) ? session.report : null, archived: !!session.reportArchived, frozen: false, saving: false};
     const visible = () => active === view && dialog.open && stillCurrent();
     const sync = () => {
       printButton.disabled = !view.report;
@@ -86,7 +88,8 @@
     };
     dialog.querySelector('.coach-report-player').textContent = name;
     const date = new Date(session.startedAt);
-    dialog.querySelector('.coach-report-context').textContent = [direction, Number.isFinite(date.getTime())
+    const duration = session.trainingDays > 0 ? session.trainingDays + ' 天' : '';
+    dialog.querySelector('.coach-report-context').textContent = [direction, duration, Number.isFinite(date.getTime())
       ? new Intl.DateTimeFormat('zh-CN', {dateStyle: 'long'}).format(date) : ''].filter(Boolean).join(' · ');
     dialog.querySelector('.coach-report-dismiss').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
@@ -115,7 +118,7 @@
           method: 'POST', body: JSON.stringify({report: view.report})
         });
         const saved = result.data;
-        if (!saved?.reportArchived || !isReport(saved.report)) throw Error('未取得归档记录，请在训练历史中核对。');
+        if (!saved?.reportArchived || !isReport(saved.report, session.trainingDays)) throw Error('未取得归档记录，请在训练历史中核对。');
         if (stillCurrent()) onArchived(saved);
         if (visible()) {
           view.archived = true;
@@ -141,7 +144,7 @@
     request('/assistant', {method: 'POST', body: JSON.stringify({playerId: session.playerId, reportSessionId: session.id})})
       .then(({data}) => {
         if (!visible() || view.frozen) return;
-        if (data?.sessionId !== session.id || !isReport(data.report)) throw Error('报告内容暂不可用');
+        if (data?.sessionId !== session.id || !isReport(data.report, session.trainingDays)) throw Error('报告内容暂不可用');
         view.report = data.report;
         view.archived = !!data.reportArchived;
         render(dialog, data.report);
